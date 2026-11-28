@@ -72,6 +72,9 @@
 - [Robin 反向风险率的 score-convexity 引理](ROBIN_SCORE_CONVEXITY_LEMMA.md)：证明若 (q=(log f_X)') 在 (q'<0) 的区域保持凸，则 (h_X=f_X/F_X) 凸；若 (q'\ge0,q\le0)，则凸性直接成立。把 (h_X''\ge0) 归约为密度 score 的单谷形状条件。
 - [Score-convexity 引理 Provenance](ROBIN_SCORE_CONVEXITY_LEMMA_PROVENANCE.json)
 
+- [Robin score-shape 探索](robin_score_shape_output.txt)：100 模、60 位精度定位 (q=(\log f_X)') 的模式、唯一候选极小点及 (q'') 变号位置；结果支持 (q) 先递减凸、再在负值区间递增。仅为探索结果，不是区间证明。
+- [score-shape 源码](robin_score_shape_exploration.py)、[输入](robin_score_shape_input.json) 与 [Provenance](robin_score_shape_provenance.json)。
+
 附录脚本和原始运行输出在本目录。部分脚本为浮点筛查，不能作为全域证明。后续归档完整性可用 SHA-256 校验：
     
     sha256sum -c FOLLOWUP_SHA256SUMS
