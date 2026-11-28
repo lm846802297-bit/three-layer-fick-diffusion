@@ -1,0 +1,62 @@
+STATUS: exploratory_only_not_interval_certified
+
+Benchmark: w1=25/66,D1=25; w2=4/33,D2=1/4; right width=1/2,Dright=1;kappa=4.
+Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0.
+Linux 6.18.57 x86_64; 5 reported CPU cores; no GPU.
+
+100-mode, 60-digit exact-characteristic-residue exploration:
+c=lambda_2 = 15.8011230646448328251472294975...
+eta_2 = 37.4274499520515175055323342148...
+B_2 = 41.9527857048419970444307817887...
+B_3 = 55.1879342341077346600351613508...
+
+Candidate roots:
+density mode q=0:
+  0.01083194543147560120095447437429452423935...
+score minimum q'=0:
+  0.02309928879723926915103582467552064479902...
+score curvature q''=0:
+  0.03140672592005169789453301569310357556973...
+
+At the score minimum:
+  q = -45.66486754274735744342266...
+  q' = 0
+  q'' = 117380.7404786371300696385...
+
+At t=0.0232:
+  q = -45.6642779345543...
+  q' = 11.6529277004828...
+  q'' = 114046.675643616...
+
+Selected samples:
+t        q                 q'                 q''
+0.0015   9572.41342437    -1.38879015219e7   2.85154416922e10
+0.003    1968.55495767    -1.59684225009e6   1.69106333139e9
+0.005    506.211688219   -301082.682334     2.04301934391e8
+0.0075   121.669699852   -71265.4322169     3.55091077219e7
+0.010    16.4734632431   -23268.5494930     9.44622711284e6
+0.012   -15.8177101229   -10824.8629280     3.93012762012e6
+0.014   -31.3240762660   -5370.02159011     1.83309424674e6
+0.016   -39.1203537918   -2723.64442495     9.30360301871e5
+0.020   -44.8932335851   -581.345008431     2.81154582594e5
+0.025   -45.4869215562    171.343012111     6.69750663481e4
+0.035   -42.4847509194    311.625509519    -9978.12170150
+0.050   -39.1896808681    133.370692281    -9329.75467049
+0.070   -37.7953932266    29.3745586600    -2315.94378574
+0.100   -37.4603976847    2.65894698167    -214.371730320
+0.150   -37.4280309003    0.0469273259242  -3.79059729465
+0.200   -37.4274601865    0.000826722708527 -0.0667812103256
+0.300   -37.4274499552    2.56568778059e-7 -2.07251853489e-5
+0.500   -37.4274499521    2.47110555452e-14 -1.99611663694e-12
+1.000   -37.4274499521    7.11393715891e-32 -5.74651628744e-30
+
+An 800-point logarithmic scan on [0.0015,1] found:
+- one q' sign change, bracket [0.0229130569,0.0231002850];
+- one q'' sign change, bracket [0.0312166704,0.0314717493].
+The q'' scan remains positive wherever q'<0. The q' root is stable to the displayed precision with 60, 80 and 100 residue modes.
+
+Interpretation:
+The numerical evidence supports a U-shaped score q: it decreases convexly to a negative minimum, then increases while remaining negative. This is exactly the sufficient score shape in ROBIN_SCORE_CONVEXITY_LEMMA.md.
+
+Critical status:
+No interval root isolation, no uniform sign enclosure, and no infinite spectral-tail enclosure were used in this exploration. It is a candidate map for the next rigorous certificate, not a theorem.
