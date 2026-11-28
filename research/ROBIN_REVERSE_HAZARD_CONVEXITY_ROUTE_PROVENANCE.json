@@ -1,0 +1,39 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha1": "68ea56354de2f212f9e06c06f120a1cd86ee1d5a"
+  },
+  "method": "Analytic proof reduction plus exploratory numerical diagnostics; no interval theorem for h_X'' is claimed in this archive.",
+  "assumptions": [
+    "The Robin half-spectrum interlacing gives 0<eta_j<rho_j for each j>=2.",
+    "The existing first-pole asymptotic gives h_X'(t)->0 as t->infinity.",
+    "The conditional convolution density is well-defined and F_X(t), F_T(t) are positive for t>0."
+  ],
+  "results": [
+    "Exact identity h_X'-h_T'= integral_0^t w_t(u){h_X''(u)+(h_T-h_X)(-h_X'(u))}du.",
+    "Convexity h_X''>=0 is a sufficient model-specific lemma for the target inequality.",
+    "The Laplace product factors into independent zero-inflated exponential components and has a Thorin/GGC representation.",
+    "Existing first-two-mode estimates close h_X''>0 for t>=0.020 because f_X'<0 and f_X''>0 there."
+  ],
+  "exploratory_status": {
+    "modes": 80,
+    "precision_digits": 70,
+    "time_scan": "400 logarithmically spaced points on [1e-3,1]",
+    "negative_samples": 0,
+    "certification": false,
+    "note": "Low-mode truncations are unreliable at early times; the h_X'' positivity scan is diagnostic only."
+  },
+  "open_items": [
+    "Derive a differentiable short-time reflection remainder proving h_X''>0 on (0,t_s].",
+    "Build a rigorous interval enclosure for H_X=f_X''F_X^2-3f_Xf_X'F_X+2f_X^3 on [t_s,0.020].",
+    "Combine the three time regions to prove h_X''>0 globally and then apply the exact integral identity."
+  ],
+  "literature": [
+    "Barlow, Marshall and Proschan (1963), Properties of Probability Distributions with Monotone Hazard Rate.",
+    "Alimohammadi, Alamatsaz and Cramer (2014), DOI 10.1017/S0269964814000060.",
+    "Bondesson (1992), Generalized Gamma Convolutions and Related Classes of Distributions and Densities."
+  ],
+  "computation": "No new certified computation was performed; the numerical scan was an exploratory local evaluation using the existing exact-residue formulas."
+}
