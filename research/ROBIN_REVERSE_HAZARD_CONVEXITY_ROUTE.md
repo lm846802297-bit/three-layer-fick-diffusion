@@ -202,3 +202,93 @@ The latter is a genuinely stronger shape restriction.
 The 2014 paper by Alimohammadi, Alamatsaz and Cramer, DOI 10.1017/S0269964814000060, studies log-concavity of reversed hazard and its implications for density shape; it likewise does not provide the needed \(h''\ge0\) theorem.
 
 **Consequence for the proof:** the convolution representation is useful to establish monotonicity \(h_X'\le0\), but the convexity \(h_X''\ge0\) must be proved from the specific Robin spectral structure. No generic DRHR/GGC closure theorem is being used to bridge this gap.
+
+
+## 9. Corrected identity: the conditional variance does not disappear
+
+A re-derivation from the conditional variance formula reveals an algebraic error in the earlier claimed simplification. The exact identity is
+\[
+h_T'(t)=\mathbb E_{\pi_t}[h_X'(U_t)]
++\operatorname{Var}_{\pi_t}(h_X(U_t)),
+\qquad U_t=t-Z_c.
+\]
+Since
+\[
+h_X'(t)-\mathbb E[h_X'(U_t)]
+=\int_0^t w_t(u)h_X''(u)\,du,
+\]
+the correct comparison is
+\[
+\boxed{
+h_X'(t)-h_T'(t)
+=\int_0^t w_t(u)h_X''(u)\,du
+-\operatorname{Var}_{\pi_t}(h_X(U_t)).
+}
+\tag{9.1}
+\]
+Thus \(h_X''\ge0\) alone is **not** sufficient. The curvature integral must dominate the conditional variance.
+
+## 10. Exact positive-kernel representation of the variance
+
+For any absolutely continuous \(g\) and \(U\) with CDF \(w\) on \([0,t]\),
+\[
+g(U)=g(0)+\int_0^t g'(u)\mathbf1_{\{U\ge u\}}\,du.
+\]
+Taking the covariance of two such representations gives
+\[
+\operatorname{Var}(g(U))
+=\int_0^t\!\!\int_0^t
+g'(u)g'(v)
+\operatorname{Cov}(\mathbf1_{\{U\ge u\}},
+                    \mathbf1_{\{U\ge v\}})\,du\,dv.
+\]
+The indicator covariance is exactly
+\[
+\operatorname{Cov}(\mathbf1_{\{U\ge u\}},
+                    \mathbf1_{\{U\ge v\}})
+=w(\min\{u,v\})[1-w(\max\{u,v\})].
+\]
+Taking \(g=h_X\) and \(w=w_t\), we obtain
+\[
+\boxed{
+\begin{aligned}
+h_X'-h_T'
+={}&\int_0^t w_t(u)h_X''(u)\,du\\
+&-\int_0^t\!\!\int_0^t
+K_t(u,v)h_X'(u)h_X'(v)\,du\,dv,
+\end{aligned}
+}
+\tag{10.1}
+\]
+where
+\[
+\boxed{
+K_t(u,v)=w_t(\min\{u,v\})
+[1-w_t(\max\{u,v\})]\ge0.
+}
+\tag{10.2}
+\]
+
+This is the correct positive-kernel problem. The first term is a one-dimensional curvature contribution; the second is a positive quadratic form in \(h_X'\), subtracted from it.
+
+Consequently the desired inequality is equivalent to the weighted Poincaré-type estimate
+\[
+\boxed{
+\int_0^t w_t(u)h_X''(u)\,du
+>
+\int_0^t\!\!\int_0^t
+K_t(u,v)h_X'(u)h_X'(v)\,du\,dv.
+}
+\tag{10.3}
+\]
+This formulation retains the conditional variance exactly and does not hide it inside a pointwise convexity assumption.
+
+## 11. Revised proof target
+
+The next step is to exploit the specific Robin structure of
+\[
+w_t'(u)=\frac{F_X(u)f_Z(t-u)}{F_T(t)}
+\]
+to prove (10.3). The established single-crossing result for \((\log f_Z)''\), together with the spectral representation of \(F_X\), supplies the coefficients of this kernel.
+
+The global convexity \(h_X''\ge0\) remains a useful sufficient shape property, but it is no longer presented as a complete proof of \(h_T'<h_X'\). The actual acceptance criterion is (10.3), with a strict margin.
