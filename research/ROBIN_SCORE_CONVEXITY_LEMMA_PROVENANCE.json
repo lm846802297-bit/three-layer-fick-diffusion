@@ -3,7 +3,7 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_SCORE_CONVEXITY_LEMMA.md",
-    "git_blob_sha1": "81fa67f35dd6bf03659f444fbdbbb5375cf2f55e"
+    "git_blob_sha1": "cc867e17ec33e72df35d78f792e43fb2520775e6"
   },
   "method": "Analytic derivation. The score-convexity lemma is proved using a tangent bound for log f and the coefficient-of-variation bound Var<=mean^2 for log-concave nonnegative distributions.",
   "assumptions": [
