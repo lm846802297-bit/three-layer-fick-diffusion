@@ -1,0 +1,179 @@
+# A convex reverse-hazard route to the Robin renewal inequality
+
+## 1. Objective
+
+For independent \(X_c,Z_c\), let \(T_c=X_c+Z_c\) and define
+\[
+h_X(t)=\frac{f_X(t)}{F_X(t)},\qquad
+h_T(t)=\frac{f_T(t)}{F_T(t)}.
+\]
+The target is
+\[
+h_T'(t)<h_X'(t).
+\]
+Previous work rewrote this as a weighted integral involving \(\psi_X=f_X'/F_X\). A simpler route is available if the reverse hazard \(h_X\) is convex.
+
+## 2. Exact convexity reduction
+
+Let \(U_t=t-Z_c\) under the conditional law \(X_c+Z_c\le t\). Its density and CDF are
+\[
+p_t(u)=\frac{F_X(u)f_Z(t-u)}{F_T(t)},\qquad
+w_t(u)=\int_0^u p_t(v)\,dv.
+\]
+Then
+\[
+h_T(t)=\mathbb E[h_X(U_t)].
+\]
+Since \(f_X(0+)=0\), differentiation of the convolution gives
+\[
+h_T'(t)=\mathbb E[\psi_X(U_t)]-h_T(t)^2,
+\qquad
+\psi_X=h_X'+h_X^2.
+\]
+Using Fubini,
+\[
+\psi_X(t)-\mathbb E[\psi_X(U_t)]
+=\int_0^t w_t(u)\psi_X'(u)\,du,
+\]
+and
+\[
+h_T(t)-h_X(t)
+=\int_0^t w_t(u)[-h_X'(u)]\,du.
+\]
+Consequently,
+\[
+\boxed{
+h_X'(t)-h_T'(t)=
+\int_0^t w_t(u)
+\left\{
+h_X''(u)+[h_T(t)-h_X(t)][-h_X'(u)]
+\right\}\,du.
+}
+\tag{2.1}
+\]
+
+If
+\[
+h_X''(u)\ge0\quad(u>0),
+\tag{2.2}
+\]
+then \(h_X'\) is increasing. Since \(h_X'(t)\to0\) at infinity by the first-pole asymptotic, it follows that \(h_X'(t)\le0\). Thus \(h_X\) is decreasing and
+\[
+h_T(t)=\mathbb E[h_X(U_t)]>h_X(t),
+\]
+because \(U_t<t\) almost surely. The integrand in (2.1) is then strictly positive, and
+\[
+\boxed{h_T'(t)<h_X'(t)\quad\text{for all }t>0.}
+\]
+
+The original variance comparison is therefore reduced to one scalar shape property:
+\[
+\boxed{\text{Prove that the Robin reverse hazard }h_X=f_X/F_X
+\text{ is convex.}}
+\]
+
+## 3. Why the Robin law has a useful convolution structure
+
+The spectral product is
+\[
+\widehat f_X(s)=
+\prod_{j\ge2}\frac{1+s/\rho_j}{1+s/\eta_j},
+\qquad 0<\eta_j<\rho_j.
+\]
+Each factor is the Laplace transform of a zero-inflated exponential variable:
+\[
+Y_j=\begin{cases}
+0,&\text{with probability }\eta_j/\rho_j,\\
+\operatorname{Exp}(\eta_j),&
+\text{with probability }1-\eta_j/\rho_j.
+\end{cases}
+\]
+Hence \(X_c\) is the weak limit of sums of independent \(Y_j\).
+
+Each component CDF is
+\[
+F_j(t)=1-\left(1-\frac{\eta_j}{\rho_j}\right)e^{-\eta_jt},
+\]
+which is log-concave. The classical closure of decreasing reversed hazard rate (DRHR) under convolution therefore gives \(h_X'\le0\) for finite sums; weak closure of log-concave CDFs gives the limiting monotonicity. This independently supports the monotone part of the convexity route.
+
+The product also has a Thorin representation:
+\[
+-\log\widehat f_X(s)
+=\sum_{j\ge2}\int_{\eta_j}^{\rho_j}
+\frac{s}{u(s+u)}\,du.
+\]
+Thus \(X_c\) is a generalized gamma convolution (GGC). This identifies a stronger structural class that may be useful in proving (2.2). No general theorem that every GGC has a convex reverse hazard is being assumed here.
+
+## 4. Literature boundary
+
+Relevant established results:
+
+- Barlow, Marshall and Proschan (1963), *Properties of Probability Distributions with Monotone Hazard Rate*, Annals of Mathematical Statistics. The DRHR convolution-closure result is also summarized as Proposition F.9 in Marshall and Olkin's treatment of nonparametric distribution classes.
+- Alimohammadi, Alamatsaz and Cramer (2014), “Some Convexity Properties of the Distribution of Lower \(k\)-Record Values with Extensions,” *Probability in the Engineering and Informational Sciences* 28, 389–399, DOI: 10.1017/S0269964814000060. This establishes implications between log-concavity of reversed hazard and log-concavity of the density, and discusses DRHR; it does not establish \(h''\ge0\).
+- Bondesson (1992), *Generalized Gamma Convolutions and Related Classes of Distributions and Densities*, Lecture Notes in Statistics 76. This supplies the Thorin/GGC framework for the product representation.
+
+The convexity claim is model-specific. Log-concavity of a generic density alone is not enough to infer convexity of its reverse hazard.
+
+## 5. Numerical diagnostic (exploratory, not a certificate)
+
+An 80-mode, 70-digit characteristic-root/residue evaluation was used to inspect
+\[
+h_X''(t)=
+\frac{f_X''(t)}{F_X(t)}
+-\frac{3f_X(t)f_X'(t)}{F_X(t)^2}
++\frac{2f_X(t)^3}{F_X(t)^3}.
+\]
+Representative values were positive:
+\[
+\begin{array}{c|c}
+t&h_X''(t)\ \text{(exploratory)}\\\hline
+0.0015&2.97007535\times10^{10}\\
+0.003&1.83848740\times10^9\\
+0.005&2.35569786\times10^8\\
+0.010&1.38717821\times10^7\\
+0.0144&3.08591671\times10^6\\
+0.020&8.12586537\times10^5\\
+0.035&8.75460789\times10^4\\
+0.070&6.21248287\times10^3\\
+0.200&3.30618934\times10^1\\
+0.500&4.38403288\times10^{-4}
+\end{array}
+\]
+A logarithmic 400-point scan over \(10^{-3}\le t\le1\) found no negative value. This is diagnostic evidence only: root seeds came from floating-point scans and no interval enclosure of \(h_X''\) has yet been produced.
+
+The low-time truncation warning is important. At \(t=0.001\), 20- and 30-mode truncations give the wrong sign of \(h_X''\), while 60–80 modes stabilize the positive value. Any proof must control the full spectral tail.
+
+## 6. Proof plan with fixed acceptance criteria
+
+The single remaining theorem is (2.2). Use three regions:
+
+1. **Short time.** From the differentiable high-frequency asymptotic
+   \[
+   f_X(t)\sim C_Xt^{-5/2}e^{-a/t},\qquad a=d_X^2/4,
+   \]
+   obtain
+   \[
+   h_X(t)\sim a t^{-2},\qquad
+   h_X''(t)\sim 6a t^{-4}>0.
+   \]
+   The reflection-path remainder must be differentiated sufficiently many times to certify a nonzero interval \((0,t_s]\).
+
+2. **Finite middle interval.** Certify
+   \[
+   H_X(t):=f_X''F_X^2-3f_Xf_X'F_X+2f_X^3>0
+   \]
+   on \([t_s,0.020]\), using the existing 100-mode root/residue enclosures and an explicit Gaussian spectral-tail bound. Since \(F_X>0\), this is exactly \(h_X''>0\).
+
+3. **Late time.** The existing first-two-mode certificate gives \(f_X'<0\) and \(f_X''>0\) for \(t\ge0.020\). Then every term in
+   \[
+   h_X''=\frac{f_X''}{F_X}
+   -\frac{3f_Xf_X'}{F_X^2}
+   +\frac{2f_X^3}{F_X^3}
+   \]
+   is positive, so no new late-time spectral calculation is required.
+
+Acceptance is reached only when all three regions have strict analytic/interval bounds and the boundaries overlap. Until then, (2.2) remains a conjectured model-specific lemma, not a proved theorem.
+
+## 7. Conclusion
+
+Equation (2.1) is the clean proof architecture. It replaces the two-density spectral comparison by convexity of one reverse-hazard function. The spectral product gives a natural independent-sum/GGC structure, while existing late-time estimates already close the final region. The next calculation should certify \(H_X>0\) on the finite middle interval; it should not continue the earlier \(\psi_X'\) single-crossing program unless this convexity route fails.
