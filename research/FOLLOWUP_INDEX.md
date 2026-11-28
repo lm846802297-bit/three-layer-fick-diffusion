@@ -69,6 +69,9 @@
 - [Robin 反向风险率凸性证明路线](ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md)：将 (h_T'<h_X') 精确归约为 (h_X''ge0)；利用谱乘积的零膨胀指数卷积结构和 GGC 表示；给出短时、有限中间区间、晚时三段验收方案。当前 (h_X'') 仅有高精度探索证据，尚无全时间区间证明。
 - [凸反向风险率路线 Provenance](ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE_PROVENANCE.json)
 
+- [Robin 反向风险率的 score-convexity 引理](ROBIN_SCORE_CONVEXITY_LEMMA.md)：证明若 (q=(log f_X)') 在 (q'<0) 的区域保持凸，则 (h_X=f_X/F_X) 凸；若 (q'\ge0,q\le0)，则凸性直接成立。把 (h_X''\ge0) 归约为密度 score 的单谷形状条件。
+- [Score-convexity 引理 Provenance](ROBIN_SCORE_CONVEXITY_LEMMA_PROVENANCE.json)
+
 附录脚本和原始运行输出在本目录。部分脚本为浮点筛查，不能作为全域证明。后续归档完整性可用 SHA-256 校验：
     
     sha256sum -c FOLLOWUP_SHA256SUMS
