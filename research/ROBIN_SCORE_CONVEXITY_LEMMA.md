@@ -193,3 +193,36 @@ The new proof architecture is therefore:
 }
 \]
 Only the first implication remains to be certified for the specific Robin spectrum.
+
+
+## 7. Exploratory score-shape map for the \(\kappa=4\) benchmark
+
+A 100-mode, 60-digit exact-characteristic-residue exploration was performed after deriving the lemma. It finds
+\[
+\begin{aligned}
+q(t)=0 &: \quad t\approx0.0108319454314756,\\
+q'(t)=0 &: \quad t\approx0.0230992887972393,\\
+q''(t)=0 &: \quad t\approx0.0314067259200517.
+\end{aligned}
+\]
+At the candidate score minimum,
+\[
+q\approx-45.66486754,\qquad q''\approx1.1738074\times10^5.
+\]
+Thus the numerical ordering is
+\[
+0<t_{\rm mode}<t_{\rm score\ min}<t_{q''=0}.
+\]
+The score is decreasing and convex up to its negative minimum; after that minimum it increases while remaining negative. An 800-point logarithmic scan found no violation of this pattern. The candidate \(q'\)-root is stable to the displayed precision with 60, 80 and 100 residue modes.
+
+These are exploratory values, not interval enclosures. In particular, the scan does not certify \(q''>0\) on the entire interval or \(q'>0\) on the entire late-time half-line.
+
+The next rigorous target is now sharply specified:
+\[
+\boxed{
+q''(t)>0\quad(0<t<t_c),\qquad
+q'(t)>0\quad(t>t_c),\qquad
+q(t_c)<0,
+}
+\]
+with \(t_c\) isolated near \(0.0230993\). The short-time part must be obtained from a differentiated reflection-path remainder; the compact middle part can use the exact-residue interval machinery; the late part can use first-two-pole dominance and a differentiated spectral-tail bound.
