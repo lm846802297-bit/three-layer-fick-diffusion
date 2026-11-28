@@ -177,3 +177,28 @@ Acceptance is reached only when all three regions have strict analytic/interval 
 ## 7. Conclusion
 
 Equation (2.1) is the clean proof architecture. It replaces the two-density spectral comparison by convexity of one reverse-hazard function. The spectral product gives a natural independent-sum/GGC structure, while existing late-time estimates already close the final region. The next calculation should certify \(H_X>0\) on the finite middle interval; it should not continue the earlier \(\psi_X'\) single-crossing program unless this convexity route fails.
+
+
+## 8. Literature check: what convolution closure does and does not give
+
+A targeted literature check confirms the standard closure statement needed for monotonicity, but not the stronger convexity claim.
+
+Sangüesa, Badía and Cha (2014), “Preservation of ageing classes in deterioration models with independent increments,” *Journal of Inequalities and Applications* 2014:200, DOI 10.1186/1029-242x-2014-200, defines DRHR by log-concavity of the CDF and explicitly invokes closure of DRHR under convolution (citing the standard reliability text, p. 179). This supports \(h_X'\le0\) for finite convolutions of the zero-inflated exponential factors.
+
+It does **not** assert preservation of
+\[
+h''(t)\ge0,
+\]
+nor does it imply it: DRHR is only the second-order condition
+\[
+(\log F)''=h'\le0,
+\]
+whereas reverse-hazard convexity is the additional third-order condition
+\[
+(\log F)'''=h''\ge0.
+\]
+The latter is a genuinely stronger shape restriction.
+
+The 2014 paper by Alimohammadi, Alamatsaz and Cramer, DOI 10.1017/S0269964814000060, studies log-concavity of reversed hazard and its implications for density shape; it likewise does not provide the needed \(h''\ge0\) theorem.
+
+**Consequence for the proof:** the convolution representation is useful to establish monotonicity \(h_X'\le0\), but the convexity \(h_X''\ge0\) must be proved from the specific Robin spectral structure. No generic DRHR/GGC closure theorem is being used to bridge this gap.
