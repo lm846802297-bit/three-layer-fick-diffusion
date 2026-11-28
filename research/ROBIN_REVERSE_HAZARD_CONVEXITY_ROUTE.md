@@ -292,3 +292,36 @@ w_t'(u)=\frac{F_X(u)f_Z(t-u)}{F_T(t)}
 to prove (10.3). The established single-crossing result for \((\log f_Z)''\), together with the spectral representation of \(F_X\), supplies the coefficients of this kernel.
 
 The global convexity \(h_X''\ge0\) remains a useful sufficient shape property, but it is no longer presented as a complete proof of \(h_T'<h_X'\). The actual acceptance criterion is (10.3), with a strict margin.
+
+
+## 12. A one-dimensional Schur bound for the variance kernel
+
+Assume the already-established DRHR property \(h_X'\le0\), and put \(a(u)=-h_X'(u)\ge0\). Since \(K_t\) is symmetric and nonnegative,
+\[
+a(u)a(v)\le\frac12(a(u)^2+a(v)^2)
+\]
+gives
+\[
+\operatorname{Var}_{\pi_t}(h_X(U_t))
+\le\int_0^t R_t(u)h_X'(u)^2\,du,
+\]
+where the exact row sum is
+\[
+\boxed{
+R_t(u)=
+[1-w_t(u)]\int_0^u w_t(v)\,dv
++w_t(u)\int_u^t[1-w_t(v)]\,dv.
+}
+\tag{12.1}
+\]
+Consequently, a sufficient (stronger, pointwise) condition for the target is
+\[
+\boxed{
+w_t(u)h_X''(u)>R_t(u)h_X'(u)^2
+\quad\text{for }0<u<t.
+}
+\tag{12.2}
+\]
+This is a scalar comparison and avoids the original double integral. It is not yet established for the Robin law. In particular, the short-time optical suppression of \(w_t(u)\) must be retained; a uniform bound \(R_t(u)\le t\,w_t(u)\) is too crude near \(u=0\).
+
+The exact variance kernel (10.1), rather than a presumed pointwise positivity of \(h_X''\), is the correct starting point for the next analytic estimate.
