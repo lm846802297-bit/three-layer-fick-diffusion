@@ -1,0 +1,33 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "global_roots_requested": 102,
+  "right_roots_requested": 101,
+  "root_scan": {
+    "maximum_wave_number": "700",
+    "step": "0.05",
+    "root_refinement": "mpmath.findroot, 60 decimal digits"
+  },
+  "residue_modes": 100,
+  "time_scan": {
+    "minimum": "0.0015",
+    "maximum": "1",
+    "points": 800,
+    "spacing": "logarithmic"
+  },
+  "quantities": [
+    "q=(log f_X)'",
+    "q'=(log f_X)''",
+    "q''=(log f_X)'''",
+    "h_X=f_X/F_X",
+    "h_X''"
+  ],
+  "purpose": "Explore the score-convexity sufficient condition. This is not an interval certificate."
+}
