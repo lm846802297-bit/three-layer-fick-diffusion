@@ -406,6 +406,7 @@ This exactly reproduces the known first-pole late-time coefficient, now obtained
 \[
 \boxed{\Delta(t)>0\quad\text{for all sufficiently large }t.}
 \tag{5.7}
+\]
 
 ## 6. Research status and next target
 
