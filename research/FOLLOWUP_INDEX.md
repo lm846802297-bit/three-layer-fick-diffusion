@@ -149,3 +149,5 @@
 - [两条 score 曲线极小点的三分区协方差分解](ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md)：以 \(a=u_\psi\)、\(b=t-z_*\) 分成共同递减区、错配区、共同递增区，给出精确 pairwise 与三块 total-covariance 分解；并证明条件密度 \(\log p_t\) 在右支 \(u>b\) 严格凹（若 \(A_X\ge0\)）。完整协方差的 cross-block 符号仍需定量控制。
 
 - [协方差导数核的四象限分解](ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md)：使用 \(\operatorname{Cov}(r(U),s(U))=\iint r'(u)s'(v)K_t(u,v)\,du\,dv\)，将 \(\psi_T'\) 精确拆成两个正象限与两个负交叉象限；完整证明目标收敛为 \(I_{++}^{(1)}+I_{++}^{(2)}>I_{-+}+I_{+-}\)。可进一步利用 Brownian-bridge 核的 TP2 比较截面比值，但尚无已证明的矩形支配不等式。
+
+- TP2 象限积分比较的精确结果：对四个象限质量 \(P,Q,R,S\)，积分 TP2 行列式得到 \(PQ\ge RS\)。这控制几何平均，但不推出所需的加法比较 \(P+Q>R+S\)；精确剩余条件是式 (10.2) 的象限失衡比值比较。详见 ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md §10。下一步需要对 \(P/Q\) 与 \(R/S\) 建立模型特定的比值界。
