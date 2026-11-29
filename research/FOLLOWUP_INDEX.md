@@ -131,3 +131,5 @@
 - [插值 score 导数的 Green 核与 TP2 归约](ROBIN_INTERPOLATION_SCORE_DERIVATIVE_GREEN_KERNEL.md)：将 \(\psi_\theta'\) 精确写为 \(\int\psi_X'(u)W_{t,\theta}(u)\,du\)，其中 \(W\) 是条件 Brownian-bridge Green 核对 \(C_{Z_\theta}\) 的积分变换；证明该核 TP2，故单次负到正变号输入的变号次数不增加。对 \(\theta=1\) 的 Robin 曲率单变号结构可推出 \(W\) 至多一次负到正变号。积分正负仍取决于 \(W\) 与 \(\psi_X'\) 的零点相对位置，尚待定量比较。
 
 - [Green 核 Dirichlet 归约](ROBIN_GREEN_KERNEL_DIRICHLET_REDUCTION.md)：把 \(W\) 写成 \(-w''=C_\theta/p\) 的 Dirichlet 解，得到端点斜率、曲率切换点和基础 score 零点处的精确加权矩判据；另外证明 \(C_\theta>0\) 时 \(\psi_X'<0\) 可直接传递为 \(\psi_\theta'<0\)。中间时间正负面积竞争仍待解决。
+
+- [Green 核零点的 score-cut 协方差恒等式](ROBIN_GREEN_KERNEL_SCORE_CUT_COVARIANCE_IDENTITY.md)：分部积分得到 \(w(P(a))=P(a)(1-P(a))[\mathbb E(\ell_Z(t-U)\mid U>a)-\mathbb E(\ell_Z(t-U)\mid U<a)]\)，并进一步得到 \(\frac d{da}w(P(a))=p(a)[h_T(t)-\ell_Z(t-a)]\)。零点问题化为中心化延迟 score 的累计面积平衡。曲率正区间内 \(w>0\) 可由 score 单调性直接推出；U 形曲率区间的条件均值差仍待定量估计。
