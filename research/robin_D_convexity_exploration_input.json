@@ -1,0 +1,9 @@
+{
+  "benchmark": {"w1": "25/66", "D1": "25", "w2": "4/33", "D2": "1/4", "right_width": "1/2", "D_right": "1", "kappa": "4"},
+  "X_modes": 100,
+  "Z_right_modes": 100,
+  "arithmetic": "mpmath 60 decimal digits",
+  "root_seeds": {"X_score_turning_point": ["0.0144", "0.0145"], "Z_curvature_zero": ["0.01102", "0.01103"]},
+  "D_scan": {"points": 475, "fraction_interval": ["0.002", "0.95"], "quantities": ["D", "D_prime", "D_second"]},
+  "acceptance_status": "exploratory_only_no_interval_arithmetic_no_infinite_tail_enclosure"
+}
