@@ -107,7 +107,7 @@ tau=I('0.0015'); Cb=I('3e7'); Ce=I(100)*iv.pi**2; al=I(14)
 def sum_tail(power):
     j=N+1
     term=I(j)**power*iv.exp(-al*tau*j*j)
-    ratio=I(j+1)**power/I(j)**power*iv.exp(-al*tau*(2*j+1))
+    ratio=(I(j+1)/j)**power*iv.exp(-al*tau*(2*j+1))
     assert ratio.b<1
     return term/(1-ratio)
 M=8
