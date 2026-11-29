@@ -590,3 +590,35 @@ The complete derivation is in
 `ROBIN_NEGATIVE_SCHWARZIAN_UNIFIED_SHAPE_LEMMA.md`.
 
 This unifies the one-crossing and unique-zero subproblems, but the negative-Schwarzian inequality itself remains to be proved on the intermediate-time Robin family. Moreover, the first-spectral-edge test applies only after its unique zero; the optical interval requires the existing short-time aggregate argument, and the interval between that certificate and the edge zero remains open.
+
+
+## 18. First spectral-edge curvature: endpoint signs and conditional uniqueness
+
+For
+\[
+Q_{u,\theta}(t)=R_{u,\theta}''(t),
+\]
+the differentiated optical saddle gives
+\[
+Q_{u,\theta}(t)\sim-\frac{2u}{\beta_\theta}<0
+\quad(t\downarrow0),
+\qquad \beta_\theta=\frac{(d_X+\theta\delta_\ell)^2}{4},
+\]
+for fixed \(u>0\). The uniform first-pole expansion gives
+\[
+Q_{u,\theta}(t)\sim
+\frac{\eta_2^2B_\theta}{u-\eta_2}e^{-\eta_2t}>0
+\quad(t\to\infty),\quad u\ge\rho_2.
+\]
+Thus the first-edge quantity has at least one zero.
+
+At every zero its derivative is
+\[
+Q'=
+\frac{u[(u+h_\theta)h_\theta''-2A_\theta^2]}
+{(u+h_\theta)^2+A_\theta}.
+\]
+If \(h_\theta<\rho_2\) and \((\log h_\theta)''\ge0\), the numerator is strictly positive for \(u=\rho_2\). Therefore every zero after that point is an upward crossing. Combined with the negative short-time and positive late-time signs, a global log-convexity theorem on the region \(h_\theta<\rho_2\) would give a unique first-edge zero.
+
+The differentiated short-time saddle remainder is required here; weak convergence of the scaled conditional age alone does not imply the derivative asymptotic. Full details and the conditional theorem are in
+`ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md`.
