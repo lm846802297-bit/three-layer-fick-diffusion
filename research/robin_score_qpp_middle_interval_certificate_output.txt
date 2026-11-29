@@ -1,0 +1,11 @@
+Sbounds [0..12] enclosed from 79 finite residues plus analytic Gaussian tail.
+M3 derivative bound: 1.952315244235360144917341410444242097877788216309080064e54.
+Taylor degree 8; 2161 boxes; maximum width 9.99537251272559e-6.
+All 2161 boxes passed.
+Certified inf Q3 lower bound: 278.8263559828799679789699618602558172076463673081043353.
+Maximum Taylor remainder: 10.46424284793332056226881042811545924242516774703432491.
+Worst box: [0.0015, 0.00150999537251272559], with Q3 enclosure [278.82635598287996797896996186, 391.73093107717157574555969189].
+Q3 = f_X''' f_X^2 - 3 f_X' f_X'' f_X + 2 (f_X')^3 = f_X^3 q_X''.
+Therefore S3 S0^2 - 3 S1 S2 S0 + 2 S1^3 < -278.8263559828799 throughout [0.0015, 0.0231].
+Runtime: 33.40384578704834 seconds.
+Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0; Linux 6.18.57 x86_64; 5 visible CPU cores; no GPU.
