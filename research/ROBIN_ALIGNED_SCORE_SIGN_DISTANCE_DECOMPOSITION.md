@@ -1,0 +1,191 @@
+# Robin aligned-score covariance: exact distance/sign decomposition
+
+## 1. Setup at the aligned time
+
+Let \(a=u_\psi\), \(t_*=a+z_*\), and \(U\) have density
+\[
+p_*(u)=\frac{F_X(u)f_Z(t_*-u)}{F_T(t_*)},\qquad 0<u<t_*.
+\]
+Define the centered U-shaped score profiles
+\[
+\phi(u)=\psi_X(u)-\psi_X(a),\qquad
+\chi(u)=\ell_Z(t_*-u)-\ell_Z(z_*).
+\]
+The target is
+\[
+\psi_T'(t_*)=\operatorname{Cov}_{p_*}(\phi(U),\chi(U)).
+\]
+Both profiles have their unique minimum zero at \(u=a\).
+
+## 2. Fold the interval around the common minimum
+
+Set
+\[
+R=|U-a|,\qquad S=\operatorname{sgn}(U-a)\in\{-1,+1\}.
+\]
+For radii at which both branches exist, define
+\[
+\phi_\pm(r)=\phi(a\pm r),\qquad
+\chi_\pm(r)=\chi(a\pm r),
+\]
+and their even/odd parts
+\[
+\phi_e(r)=\frac{\phi_+(r)+\phi_-(r)}2,\qquad
+\phi_o(r)=\frac{\phi_+(r)-\phi_-(r)}2,
+\]
+\[
+\chi_e(r)=\frac{\chi_+(r)+\chi_-(r)}2,\qquad
+\chi_o(r)=\frac{\chi_+(r)-\chi_-(r)}2.
+\]
+Let \(q(r)\) be the density of \(R\), and
+\[
+m(r)=\mathbb E[S\mid R=r]
+=\frac{p_*(a+r)-p_*(a-r)}
+{p_*(a+r)+p_*(a-r)}.
+\]
+Then
+\[
+\mathbb E[\phi(U)\mid R=r]=\phi_e(r)+m(r)\phi_o(r),
+\]
+\[
+\mathbb E[\chi(U)\mid R=r]=\chi_e(r)+m(r)\chi_o(r),
+\]
+and
+\[
+\operatorname{Cov}(\phi(U),\chi(U)\mid R=r)
+=(1-m(r)^2)\phi_o(r)\chi_o(r).
+\]
+The law of total covariance therefore gives the exact decomposition
+\[
+\boxed{
+\begin{aligned}
+\psi_T'(t_*)={}&
+\operatorname{Cov}_{q}\bigl(
+\phi_e+m\phi_o,\,
+\chi_e+m\chi_o
+\bigr)\\
+&+\mathbb E_q\bigl[(1-m^2)\phi_o\chi_o\bigr].
+\end{aligned}
+}
+\tag{2.1}
+\]
+This separates:
+- covariance of the two conditional radial means;
+- a purely left/right asymmetry correction.
+
+It is exact and does not assume symmetry of \(p_*\) or of either score.
+
+For radii beyond one endpoint distance, only one branch exists. The same formula remains valid by setting the missing branch density to zero, so \(m=+1\) or \(-1\), and the conditional asymmetry term vanishes. Equivalently, (2.1) can be read on \(0<r<\min(a,t_*-a)=z_*\), plus the one-branch tail \(z_*<r<a\) (since \(a>z_*\)).
+
+## 3. The Robin conditional sign bias
+
+The density ratio of the two branches is
+\[
+\frac{p_*(a+r)}{p_*(a-r)}
+=\frac{F_X(a+r)}{F_X(a-r)}
+\frac{f_Z(z_*-r)}{f_Z(z_*+r)}.
+\]
+Hence
+\[
+\boxed{
+m(r)=\tanh\!\left[
+\frac12\int_{a-r}^{a+r}
+\{h_X(u)-\ell_Z(t_*-u)\}\,du
+\right].
+}
+\tag{3.1}
+\]
+In particular,
+\[
+m(0)=0,\qquad
+m'(0)=h_X(a)-\ell_Z(z_*)>0,
+\]
+because \(h_X(a)>0\) and the score at its minimum satisfies
+\(\ell_Z(z_*)<-\rho_2<0\).
+
+Differentiating the log branch ratio gives
+\[
+\boxed{
+m'(r)=\frac{1-m(r)^2}{2}
+\left[
+s_*(a+r)+s_*(a-r)
+\right],
+\qquad
+s_*(u)=h_X(u)-\ell_Z(t_*-u).
+}
+\tag{3.2}
+\]
+Thus monotonicity of the conditional sign bias is reduced to the scalar Robin inequality
+\[
+s_*(a+r)+s_*(a-r)>0.
+\tag{3.3}
+\]
+The value at \(r=0\) is strictly positive, but (3.3) over the full radius range has not been established.
+
+## 4. Local expansion at the aligned minimum
+
+Since both scores are stationary at \(a\),
+\[
+\phi_\pm(r)
+=\frac12\psi_X''(a)r^2
+\pm\frac16\psi_X'''(a)r^3+O(r^4),
+\]
+\[
+\chi_\pm(r)
+=\frac12[-C_Z'(z_*)]r^2
+\pm\frac16 C_Z''(z_*)r^3+O(r^4).
+\]
+Therefore
+\[
+\phi_e(r)=\frac12\psi_X''(a)r^2+O(r^4),\quad
+\phi_o(r)=\frac16\psi_X'''(a)r^3+O(r^5),
+\]
+\[
+\chi_e(r)=\frac12[-C_Z'(z_*)]r^2+O(r^4),\quad
+\chi_o(r)=\frac16 C_Z''(z_*)r^3+O(r^5).
+\]
+The leading radial profiles are both positive quadratic functions. The leading asymmetry correction in (2.1) is
+\[
+\mathbb E_q[(1-m^2)\phi_o\chi_o]
+=\frac{\psi_X'''(a)C_Z''(z_*)}{36}
+\mathbb E_q[r^6]+O(\mathbb E_q[r^8]).
+\]
+Its sign depends on the product of the two cubic asymmetry coefficients. Thus local curvature positivity alone does not determine the sign of the full covariance; the even radial covariance and the cubic asymmetry correction must be compared.
+
+## 5. Exact acceptance inequality
+
+Define
+\[
+A(r)=\phi_e(r)+m(r)\phi_o(r),\qquad
+B(r)=\chi_e(r)+m(r)\chi_o(r).
+\]
+Then the aligned-time positivity is exactly
+\[
+\boxed{
+\operatorname{Cov}_q(A(R),B(R))
+>
+-\mathbb E_q[(1-m(R)^2)\phi_o(R)\chi_o(R)].
+}
+\tag{5.1}
+\]
+A convenient sufficient condition is:
+1. \(A\) and \(B\) are both nondecreasing in \(r\), so their covariance is nonnegative;
+2. \(\mathbb E_q[(1-m^2)\phi_o\chi_o]\ge0\).
+
+If the second term is negative, its magnitude must instead be absorbed by a strict positive lower bound for the radial covariance.
+
+## 6. What is established and what remains
+
+Established exactly:
+- the folded-distance decomposition (2.1);
+- the explicit Robin formula (3.1) for the left/right probability bias;
+- the derivative formula (3.2);
+- the local even/odd expansions around the common minimum.
+
+Not established:
+- global monotonicity of \(m(r)\);
+- monotonicity of both radial conditional means \(A,B\);
+- the sign of the asymmetry correction;
+- positivity of \(\psi_T'(t_*)\).
+
+The next model-specific estimate should target (3.3), or directly certify monotonicity of \(A,B\) and the asymmetry correction using the existing Robin spectral enclosures. No numerical scan or new spectral calculation is claimed here.
