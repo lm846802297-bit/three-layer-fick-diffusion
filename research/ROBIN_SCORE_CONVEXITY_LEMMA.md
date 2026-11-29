@@ -243,3 +243,18 @@ q(t_c)<0,
 }
 \]
 with \(t_c\) isolated near \(0.0230993\). The short-time part must be obtained from a differentiated reflection-path remainder; the compact middle part can use the exact-residue interval machinery; the late part can use first-two-pole dominance and a differentiated spectral-tail bound.
+
+
+## 8. Application to the fixed three-layer Robin benchmark
+
+The model-specific score-shape condition has now been established by three complementary certificates:
+
+1. The analytic short-time transfer-matrix estimate proves \(q_X''>0\) on \((0,0.0015]\).
+2. The 2,161-box spectral Taylor certificate proves \(q_X''>0\) on \([0.0015,0.0231]\).
+3. The Q2 bridge and first-pair dominance certificate proves \(q_X'>0\) on \([0.0231,\infty)\), with \(q_X(0.0231)<0\).
+
+The short-time asymptotic gives \(q_X'<0\) near zero. Thus \(q_X'\) has exactly one zero before \(0.0231\); at that zero \(q_X<0\). The lemma applies and yields
+\[
+\boxed{h_X''(t)\ge0,\qquad t>0.}
+\]
+This is a benchmark-specific conclusion for the stated \(\kappa=4\) geometry. The original renewal inequality still requires the independent Brascamp--Lieb harmonic-curvature comparison.
