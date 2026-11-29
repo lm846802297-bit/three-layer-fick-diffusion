@@ -145,3 +145,5 @@
 - [基础 score 转折点处 Green 截点的全时间正性定理](ROBIN_GREEN_CUT_POSITIVITY_ALL_TIMES.md)：利用 \(a=u_\psi>z_*\)、端点差 \(D_0(t)=\ell_Z(t)-\ell_Z(t-a)\) 的严格单调性，分 \(a<t\le t_0(a)\)、\(t_0(a)\le t<a+z_*\)、\(t\ge a+z_*\) 三段解析证明 \(W_t(u_\psi)>0\) 对所有 \(t>u_\psi\)。这只定位 Green 变号点，不等同于完整积分 \(\psi_\theta'(t)>0\)。
 
 - [插值 score 协方差恒等式与 Green 截点局部化](ROBIN_INTERPOLATION_SCORE_COVARIANCE_AND_CUT_LOCALIZATION.md)：由分部积分得到 \(\psi_T'=\operatorname{Cov}_{p_t}(\psi_X(U),\ell_Z(t-U))\)，并写成双变量对称积分；将全时间 Green 截点正性推广到任意 \(a>z_*\)，因此 \(W_t(u)>0\) 对所有 \(u>z_*\)。进一步在基础 score 最小点处分块，得到两个时间区间中一侧块协方差严格非负，剩余困难精确归结为 mismatch strip 与两块均值差的竞争。
+
+- [两条 score 曲线极小点的三分区协方差分解](ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md)：以 \(a=u_\psi\)、\(b=t-z_*\) 分成共同递减区、错配区、共同递增区，给出精确 pairwise 与三块 total-covariance 分解；并证明条件密度 \(\log p_t\) 在右支 \(u>b\) 严格凹（若 \(A_X\ge0\)）。完整协方差的 cross-block 符号仍需定量控制。
