@@ -1,0 +1,223 @@
+# Robin score-cut covariance: U-shaped split and early-tail dominance criterion
+
+## 1. Exact pairwise covariance
+
+Fix \(t>z_*\), and let
+\[
+p_t(u)=\frac{F_X(u)f_Z(t-u)}{F_T(t)},\qquad
+P_t(a)=\int_0^a p_t(u)\,du.
+\]
+Put
+\[
+g_t(u)=\ell_Z(t-u),\qquad \ell_Z=(\log f_Z)'.
+\]
+For an interior cut \(a\), the score-cut covariance is
+\[
+H_t(a)=P_t(a)[1-P_t(a)]
+\left(\mathbb E[g_t(U)\mid U>a]-\mathbb E[g_t(U)\mid U<a]\right).
+\]
+Equivalently,
+\[
+\boxed{
+H_t(a)=
+\int_a^t\int_0^a
+p_t(u)p_t(v)[g_t(u)-g_t(v)]\,dv\,du.
+}
+\tag{1.1}
+\]
+This identity makes the source of a possible negative contribution explicit: pairs \(v<a<u\) for which the U-shaped score is larger on the left than on the right.
+
+The Robin curvature theorem says
+\[
+g_t'(u)=C_Z(t-u)
+\begin{cases}
+<0,&u<t-z_*,\\
+>0,&u>t-z_*.
+\end{cases}
+\]
+Thus \(g_t\) is strictly U-shaped with its unique minimum at
+\[
+b=t-z_*.
+\]
+
+## 2. A two-region decomposition when the cut is on the increasing branch
+
+Assume
+\[
+b=t-z_*<a<t.
+\tag{2.1}
+\]
+Then \(g_t\) is increasing on \([a,t]\), so
+\[
+R_a:=\int_a^t p_t(u)[g_t(u)-g_t(a)]\,du>0.
+\]
+On the left, define \(v_0\in[0,b)\) as follows:
+- if \(g_t(0)\le g_t(a)\), set \(v_0=0\);
+- if \(g_t(0)>g_t(a)\), let \(v_0\) be the unique solution of \(g_t(v_0)=g_t(a)\) on the decreasing branch \([0,b]\).
+
+Then
+\[
+g_t(v)>g_t(a)\quad(0<v<v_0),
+\]
+and
+\[
+g_t(v)\le g_t(a)\quad(v_0\le v\le a).
+\]
+Define
+\[
+L_+=\int_{v_0}^a p_t(v)[g_t(a)-g_t(v)]\,dv\ge0,
+\]
+\[
+L_-=\int_0^{v_0}p_t(v)[g_t(v)-g_t(a)]\,dv\ge0,
+\]
+and \(P_L=P_t(a)\), \(P_R=1-P_t(a)\). Adding and subtracting \(g_t(a)\) in (1.1) gives the exact decomposition
+\[
+\boxed{
+H_t(a)=P_LR_a+P_R(L_+-L_-).
+}
+\tag{2.2}
+\]
+Therefore the cut covariance is positive if and only if
+\[
+\boxed{
+P_LR_a+P_RL_+>P_RL_-.
+}
+\tag{2.3}
+\]
+All terms except \(L_-\) are nonnegative. The entire obstruction is the early-\(U\) tail \(0<U<v_0\), where the decreasing branch of the U-shaped score can exceed its value at the cut.
+
+## 3. One-dimensional curvature-integral representations
+
+Since \(g_t'(s)=C_Z(t-s)\), Fubini gives
+\[
+\boxed{
+R_a=\int_a^t[1-P_t(s)]C_Z(t-s)\,ds>0.
+}
+\tag{3.1}
+\]
+Likewise,
+\[
+\boxed{
+L_-=\int_0^{v_0}P_t(s)[-C_Z(t-s)]\,ds.
+}
+\tag{3.2}
+\]
+For the remaining positive term,
+\[
+\boxed{
+L_+=\int_{v_0}^a
+[P_t(s)-P_t(v_0)]C_Z(t-s)\,ds\ge0.
+}
+\tag{3.3}
+\]
+The integrand in (3.3) changes sign at \(s=b\), but the full integral is nonnegative by its original representation as \(L_+\).
+
+Thus the desired zero-location sign has been reduced to a competition between:
+- a right-side positive curvature integral (3.1);
+- a nonnegative left-side recovery integral (3.3);
+- an early-tail negative curvature integral (3.2).
+
+This is a one-dimensional formulation with explicit positive probability weights.
+
+## 4. A simple upper bound on the obstruction
+
+For \(0<s\le v_0\), the conditional CDF satisfies
+\[
+P_t(s)
+=\frac1{F_T(t)}
+\int_0^sF_X(u)f_Z(t-u)\,du.
+\]
+Since \(F_X\) is increasing,
+\[
+\boxed{
+P_t(s)\le
+\frac{sF_X(v_0)}{F_T(t)}
+\sup_{r\in[t-v_0,t]}f_Z(r).
+}
+\tag{4.1}
+\]
+Let
+\[
+C_{\rm early}(t,v_0)
+=\sup_{0\le s\le v_0}[-C_Z(t-s)].
+\]
+Then (3.2) and (4.1) imply
+\[
+\boxed{
+L_-\le
+\frac{v_0^2}{2}\,
+C_{\rm early}(t,v_0)\,
+\frac{F_X(v_0)}{F_T(t)}
+\sup_{r\in[t-v_0,t]}f_Z(r).
+}
+\tag{4.2}
+\]
+This bound exposes the Robin optical suppression through \(F_X(v_0)\). In the short-time regime,
+\[
+F_X(v_0)\asymp v_0^{-1/2}
+\exp\!\left[-\frac{d_X^2}{4v_0}\right],
+\]
+so the adverse early-\(U\) contribution has an explicit exponentially small factor as \(v_0\downarrow0\).
+
+A sufficient condition for \(H_t(a)>0\) is therefore
+\[
+\boxed{
+P_LR_a+P_RL_+
+>
+P_R\frac{v_0^2}{2}\,
+C_{\rm early}(t,v_0)
+\frac{F_X(v_0)}{F_T(t)}
+\sup_{r\in[t-v_0,t]}f_Z(r).
+}
+\tag{4.3}
+\]
+The right-hand side can be bounded using the existing Robin optical estimates and spectral residue bounds. The left-hand side can be bounded from below using certified lower envelopes for \(C_Z\), \(1-P_t\), and the conditional mass on \([v_0,a]\) and \([a,t]\).
+
+## 5. Why U-shape alone is insufficient
+
+A U-shaped score does not by itself determine the sign of the cut covariance. For example, let \(g(u)=(u-1)^2\), which has a unique minimum at \(1\), and take a two-point distribution with mass \(1/2\) at \(u=0.1\) and \(1/2\) at \(u=1.2\). At the cut \(a=1.1>1\),
+\[
+\mathbb E[g(U)\mid U>a]=0.04
+<
+0.81=\mathbb E[g(U)\mid U<a].
+\]
+Thus the cut covariance is negative despite the cut lying on the increasing branch.
+
+The Robin proof must use the special conditional weight
+\[
+p_t(u)\propto F_X(u)f_Z(t-u),
+\]
+especially the optical suppression of its small-\(u\) tail. No general U-shape argument can replace this model-specific estimate.
+
+## 6. Application to the score turning point
+
+For the base score turning point \(a=u_\psi\), condition (2.1) becomes
+\[
+t-z_*<u_\psi<t,
+\qquad\text{equivalently}\qquad
+u_\psi<t<u_\psi+z_*.
+\]
+The existing exploratory location \(u_\psi\simeq0.01445\) and certified \(z_*\in(0.01102,0.01103)\) identify the relevant interval approximately as
+\[
+0.01445<t<0.02548.
+\]
+The endpoints here are only a guide until \(u_\psi\) itself is enclosed by a dedicated interval certificate.
+
+Within this interval, (4.3) is the fixed acceptance criterion for the sign of \(w(P_t(u_\psi))\). Once this sign is established, the Green-transform zero is located relative to the base-score zero. The remaining positive-versus-negative area comparison in the Green pairing must still be completed.
+
+## 7. Current status and next step
+
+Established exactly:
+- pairwise representation (1.1);
+- U-shaped split (2.2);
+- curvature-integral forms (3.1)--(3.3);
+- early-tail upper bound (4.2);
+- the fact that U-shape alone is insufficient.
+
+Not established:
+- a numerical or analytic bound on \(v_0(t)\);
+- a uniform lower bound on \(P_LR_a+P_RL_+\);
+- a verified comparison (4.3) over the relevant \(t,\theta\) range;
+- the final Green pairing sign.
+
+The next calculation should target the early-tail factor \(F_X(v_0)\) and the right-side positive curvature integral \(R_a\), using existing spectral enclosures rather than recomputing the spectrum. No new numerical certificate or sign claim is made in this note.
