@@ -325,3 +325,53 @@ w_t(u)h_X''(u)>R_t(u)h_X'(u)^2
 This is a scalar comparison and avoids the original double integral. It is not yet established for the Robin law. In particular, the short-time optical suppression of \(w_t(u)\) must be retained; a uniform bound \(R_t(u)\le t\,w_t(u)\) is too crude near \(u=0\).
 
 The exact variance kernel (10.1), rather than a presumed pointwise positivity of \(h_X''\), is the correct starting point for the next analytic estimate.
+
+
+## 13. Exact cross-curvature identity: absorption of the conditional variance
+
+A direct score-covariance calculation gives a second exact representation of the target. Under the conditional delay law
+\[
+p_t(z)=\frac{F_X(t-z)f_Z(z)}{F_T(t)},
+\]
+put
+\[
+q_t(z)=h_X(t-z),\qquad \ell_Z(z)=(\log f_Z(z))'.
+\]
+The vanishing of \(f_X(0+)\) and \(f_Z(0+)\) yields
+\[
+h_T(t)=\mathbb E q_t(Z_t)=\mathbb E\ell_Z(Z_t),
+\qquad
+h_T'(t)=\operatorname{Cov}(q_t(Z_t),\ell_Z(Z_t)).
+\]
+Hoeffding's covariance identity, with
+\[
+q_t'(z)=A(t-z),\qquad \ell_Z'(z)=-C(z),
+\]
+therefore gives
+\[
+\boxed{
+h_X'(t)-h_T'(t)
+=\iint K_t(u,v)A(u)C(t-v)\,du\,dv-A(t).
+}
+\]
+Here \(K_t\) is the covariance kernel of \(U_t=t-Z_t\).
+
+Equivalently, if \(V_t=-\log p_t^U\), then
+\[
+V_t''(u)=A(u)+C(t-u),\qquad
+\int_0^t K_t(u,v)V_t''(v)\,dv=p_t^U(u).
+\]
+Multiplication by \(A(u)\), integration in \(u\), and subtraction of
+\[
+\operatorname{Var}(h_X(U_t))=\iint K_t(u,v)A(u)A(v)\,du\,dv
+\]
+show that the \(A\times A\) part of the total conditional curvature is exactly the variance term. Only the cross-curvature term \(A\times C\) remains.
+
+The full derivation and pairwise-increment representation are recorded in
+`ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md`.
+
+This identity is exact for every \(t>0\), subject to the Robin endpoint decay. For \(t<z_*\), \(A\ge0\) and \(C>0\), so the cross-kernel integrand is positive. The remaining strict comparison is
+\[
+\iint K_t(u,v)A(u)C(t-v)\,du\,dv>A(t).
+\]
+The identity absorbs the variance exactly; it does not by itself prove this final inequality. For \(t\ge z_*\), \(C\) changes sign and the paired spectral cancellation must be retained.
