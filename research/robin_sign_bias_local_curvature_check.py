@@ -95,8 +95,9 @@ def xeval(t, n=100):
     h = f/F
     return f, F, f1, f2, q, qp, h
 
-a = mp.findroot(lambda t: xeval(t)[5],
-                (mp.mpf('.022'), mp.mpf('.024')))
+a = mp.findroot(lambda t: xeval(t)[3]/xeval(t)[1]
+                         - xeval(t)[0]*xeval(t)[2]/xeval(t)[1]**2,
+                (mp.mpf('.0144'), mp.mpf('.0145')))
 f, F, f1, f2, q, qp, h = xeval(a)
 hXpp = 2*h*h*(h-q)
 
@@ -176,8 +177,9 @@ for n in (40, 60, 80, 100):
         Fx = 1-mp.fsum(B[i]/eta[i]*ex[i] for i in range(n))
         qx = f1x/fx
         return fx, Fx, f1x, f2x, qx, f2x/fx-qx*qx, fx/Fx
-    an = mp.findroot(lambda t: xe_n(t)[5],
-                     (mp.mpf('.022'), mp.mpf('.024')))
+    an = mp.findroot(lambda t: xe_n(t)[3]/xe_n(t)[1]
+                          - xe_n(t)[0]*xe_n(t)[2]/xe_n(t)[1]**2,
+                     (mp.mpf('.0144'), mp.mpf('.0145')))
     fx, Fx, f1x, f2x, qx, qpx, hx = xe_n(an)
     hppx = 2*hx*hx*(hx-qx)
 
