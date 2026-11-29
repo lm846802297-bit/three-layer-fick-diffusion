@@ -195,3 +195,32 @@ The first-edge route should now be pursued in two regions:
 For the interpolation estimate, start from the size-bias identities (3.1)--(3.4). Preserve the two conditional measures separately; replacing them by one common expectation would discard the variance correction and is not valid.
 
 No numerical scan, spectrum recomputation, or unverified all-\(\theta\) sign claim is made in this note.
+
+
+### 1.1 Direct verification of the factor two
+
+Differentiating
+\[
+R'=h-(u+h)R
+\]
+once gives
+\[
+R''=h'(1-R)-(u+h)R'.
+\]
+Differentiating this expression carefully gives
+\[
+\boxed{
+R'''=h''(1-R)-2h'R'-(u+h)R''.
+}
+\]
+At a zero of \(R''\), put \(D=(u+h)^2+A\). Solving \(R''=0\) together with the first-order ODE yields
+\[
+1-R=\frac{u(u+h)}{D},\qquad
+R'=-\frac{uA}{D}.
+\]
+Since \(h'=-A\), substitution gives
+\[
+R'''=
+\frac{u[(u+h)h''-2A^2]}{D}.
+\]
+The coefficient is therefore exactly two. In the earlier temporary factor-three calculation, the term from differentiating \(-(u+h)R'\) was counted twice in addition to the derivative of \(h'(1-R)\); the corrected expression above keeps the product rule terms exactly once.
