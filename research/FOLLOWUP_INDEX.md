@@ -108,3 +108,9 @@
 - [Robin score 导数桥与首谱对支配证书](ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md)：50/60 位向外区间算术、102 个全谱根与 Sturm-Pruefer 节点计数，证明 Q2=f_X f_X''-(f_X')^2>35.34649 于 [0.0231,0.025]；首谱对 (2,3) 的全谱绝对支配证明 q_X'>0 于 [0.025,∞)。并认证 q_X(0.0231)<0。源码、输入、原生输出与 Provenance 均已归档。
 - 配套文件：robin_score_qprime_late_interval_certificate.py、robin_score_qprime_late_interval_certificate_input.json、robin_score_qprime_late_interval_certificate_output.txt、robin_score_qprime_late_interval_certificate_provenance.json。
 - **Score-shape 阶段结论：** 结合短时解析证书、中间时间 Q3 区间证书和本次 Q2 晚时证书，固定 κ=4 基准的 score-shape 引理已关闭，得到 h_X''≥0。Brascamp--Lieb 调和曲率积分仍是路线 A 的剩余验收条件。
+
+- [Robin score 导数桥与首谱对支配证书](ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md)：50/60 位向外区间算术、102 个全谱根与 Sturm-Pruefer 节点计数，证明 Q2=f_X f_X''-(f_X')^2>35.34649 于 [0.0231,0.025]；首谱对 (2,3) 的全谱绝对支配证明 q_X'>0 于 [0.025,∞)，并认证 q_X(0.0231)<0。由短时、中间 Q3 和本证书组合，score-shape 阶段关闭，得到 h_X''≥0。
+- 配套文件：robin_score_qprime_late_interval_certificate.py、robin_score_qprime_late_interval_certificate_input.json、robin_score_qprime_late_interval_certificate_output.txt、robin_score_qprime_late_interval_certificate_provenance.json。
+- [Robin Brascamp--Lieb merge 独立复核](ROBIN_BRASCAMP_LIEB_MERGE_RECHECK.md)：重新核对四个时间 slab 的凸端点归约和条件质量合并，得到 E_pi[H]/A_X>1.0369359057，因而 Δ>0 于 0<t≤z*<0.01103。注意该 checker 验证的是合并算术；alpha_X 与 gamma_Z 上游输出的原始源码目前不在分支树中。
+- 配套文件：robin_bl_merge_recheck.py、robin_bl_merge_recheck_input.json、robin_bl_merge_recheck_output.txt、robin_bl_merge_recheck_provenance.json。
+- **当前总状态：** 固定 κ=4 基准的 \(h_X''\ge0\) 已证明；Brascamp--Lieb 路线已覆盖 \(0<t\le z_*\)；完整时间轴的剩余核心是 \(t>z_*\) 的插值/首谱边缘证明，并连接已有的均匀晚时正性。
