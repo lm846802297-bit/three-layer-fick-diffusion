@@ -24,7 +24,7 @@ At every zero of \(Q\),
 \[
 \boxed{
 Q'=
-\frac{u[(u+h_\theta)h_\theta''-3A_\theta^2]}
+\frac{u[(u+h_\theta)h_\theta''-2A_\theta^2]}
 {(u+h_\theta)^2+A_\theta}.
 }
 \tag{1.3}
@@ -87,7 +87,7 @@ uniformly for \(u\ge\rho_2\) and \(0\le\theta\le1\). Thus, for the first spectra
 
 Suppose on an interval \(t\ge t_0\) that
 \[
-h_\theta(t)<\frac u2,\qquad
+h_\theta(t)<u,\qquad
 (\log h_\theta)''(t)\ge0.
 \tag{4.1}
 \]
@@ -100,10 +100,10 @@ h_\theta''\ge\frac{A_\theta^2}{h_\theta}.
 Consequently
 \[
 \begin{aligned}
-(u+h_\theta)h_\theta''-3A_\theta^2
+(u+h_\theta)h_\theta''-2A_\theta^2
 &\ge
-\frac{u+h_\theta}{h_\theta}A_\theta^2-3A_\theta^2\\
-&=\frac{u-2h_\theta}{h_\theta}A_\theta^2>0.
+\frac{u+h_\theta}{h_\theta}A_\theta^2-2A_\theta^2\\
+&=\frac{u-h_\theta}{h_\theta}A_\theta^2>0.
 \end{aligned}
 \tag{4.2}
 \]
@@ -115,7 +115,7 @@ For the first Robin edge, this yields the conditional theorem:
 \[
 \boxed{
 \begin{gathered}
-h_\theta(t)<\frac{\rho_2}{2},\quad
+h_\theta(t)<\rho_2,\quad
 (\log h_\theta)''(t)\ge0
 \quad(t\ge t_0),\\
 Q_{\rho_2,\theta}(t_0)<0
@@ -135,7 +135,7 @@ Q_{\rho_2,\theta}(t)\ge0
 \quad\Longrightarrow\quad
 J_\theta''(t)\ge0.
 \]
-Section 4 gives a possible way to control the sign of \(Q_{\rho_2,\theta}\) after its unique zero. The corrected sufficient structural lemma is therefore
+Section 4 gives a possible way to control the sign of \(Q_{\rho_2,\theta}\) after its unique zero. The sufficient structural lemma is therefore
 \[
 \boxed{
 (\log h_\theta)''\ge0
@@ -146,7 +146,7 @@ Section 4 gives a possible way to control the sign of \(Q_{\rho_2,\theta}\) afte
 \]
 A proof of (5.1), together with the one-crossing inequality for \(H_{\theta,t}\), would close the spectral-edge route. If (5.1) fails, the exact zero derivative (1.3) still identifies the weaker condition that must be proved:
 \[
-(u+h_\theta)h_\theta''>3A_\theta^2.
+(u+h_\theta)h_\theta''>2A_\theta^2.
 \]
 
 ## 6. Status
