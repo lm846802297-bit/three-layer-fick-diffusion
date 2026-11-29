@@ -32,19 +32,17 @@ R_{u,\theta}(t)
 the exact ODE gives, at every zero of \(Q_{u,\theta}\),
 \[
 Q_{u,\theta}'=
-\frac{u[(u+h_\theta)h_\theta''-2A_\theta^2]}
+\frac{u[(u+h_\theta)h_\theta''-3A_\theta^2]}
 {(u+h_\theta)^2+A_\theta}.
 \tag{1.3}
 \]
 Substitute (1.2) and use \(A_\theta=h_\theta(h_\theta-\ell_\theta)\):
 \[
 \begin{aligned}
-(u+h_\theta)h_\theta''-2A_\theta^2
-&=(u+h_\theta)(\psi_\theta'+2h_\theta A_\theta)-2A_\theta^2\\
-&=(u+h_\theta)\psi_\theta'
-+2A_\theta[h_\theta(u+h_\theta)-A_\theta]\\
+(u+h_\theta)h_\theta''-3A_\theta^2
+&=(u+h_\theta)(\psi_\theta'+2h_\theta A_\theta)-3A_\theta^2\\
 &=\boxed{(u+h_\theta)\psi_\theta'
-+2A_\theta h_\theta(u+\ell_\theta).}
++A_\theta[2h_\theta(u+h_\theta)-3A_\theta]}.
 \end{aligned}
 \tag{1.4}
 \]
@@ -52,7 +50,7 @@ Thus the exact upward-crossing criterion is
 \[
 \boxed{
 (u+h_\theta)\psi_\theta'
-+2A_\theta h_\theta(u+\ell_\theta)>0.
++A_\theta[2h_\theta(u+h_\theta)-3A_\theta]>0.
 }
 \tag{1.5}
 \]
@@ -100,18 +98,27 @@ This is a large candidate margin, but the global score minimum has not yet been 
 
 ## 3. A conditional first-edge theorem
 
-Take \(u=\rho_2\). If the score lower bound (2.2) holds, then the second term in (1.5) is strictly positive:
-\[
-2A_\theta h_\theta(\rho_2+\ell_\theta)>0.
-\]
-Therefore the following is sufficient for every zero of \(Q_{\rho_2,\theta}\) to be an upward crossing:
+Take \(u=\rho_2\). The score lower bound (2.2) remains useful for controlling the interpolation family, but it does not by itself make the correction term in the corrected crossing numerator positive. The exact criterion is
 \[
 \boxed{
 (\rho_2+h_\theta)\psi_\theta'
->
--2A_\theta h_\theta(\rho_2+\ell_\theta).
++A_\theta[2h_\theta(\rho_2+h_\theta)-3A_\theta]>0.
 }
 \tag{3.1}
+\]
+A more transparent equivalent form is obtained by setting \(r_\theta=h_\theta-\ell_\theta\):
+\[
+\boxed{
+N_{\rho_2,\theta}
+=h_\theta[-(\rho_2+h_\theta)r_\theta'
++(\rho_2-2h_\theta)r_\theta^2].
+}
+\tag{3.2}
+\]
+Thus \(h_\theta<\rho_2/2\) and \(r_\theta'<0\) are sufficient for an upward crossing. When \(h_\theta>\rho_2/2\), the required compensation is
+\[
+-r_\theta'>
+\frac{2h_\theta-\rho_2}{\rho_2+h_\theta}r_\theta^2.
 \]
 In particular, \(\psi_\theta'\ge0\) is sufficient, but not necessary.
 
@@ -194,11 +201,18 @@ The global log-convexity target
 \[
 h_\theta h_\theta''-(h_\theta')^2\ge0
 \]
-is no longer the preferred acceptance condition. The precise first-edge task is
+is no longer the preferred acceptance condition. The corrected first-edge task is
 \[
 \boxed{
 (\rho_2+h_\theta)\psi_\theta'
-+2A_\theta h_\theta(\rho_2+\ell_\theta)>0.
++A_\theta[2h_\theta(\rho_2+h_\theta)-3A_\theta]>0,
+}
+\]
+or equivalently
+\[
+\boxed{
+-(\rho_2+h_\theta)r_\theta'
++(\rho_2-2h_\theta)r_\theta^2>0.
 }
 \tag{6.1}
 \]
