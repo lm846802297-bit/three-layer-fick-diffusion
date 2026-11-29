@@ -135,11 +135,11 @@ Q_{\rho_2,\theta}(t)\ge0
 \quad\Longrightarrow\quad
 J_\theta''(t)\ge0.
 \]
-Section 4 gives a possible way to control the sign of \(Q_{\rho_2,\theta}\) after its unique zero. The remaining structural lemma is therefore
+Section 4 gives a possible way to control the sign of \(Q_{\rho_2,\theta}\) after its unique zero. The corrected sufficient structural lemma is therefore
 \[
 \boxed{
 (\log h_\theta)''\ge0
-\quad\text{once }h_\theta<\rho_2,
+\quad\text{once }h_\theta<\frac{\rho_2}{2},
 \qquad 0\le\theta\le1.
 }
 \tag{5.1}
