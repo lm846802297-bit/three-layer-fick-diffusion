@@ -57,18 +57,18 @@ Equivalently, after setting \(y=t^2z\) in its density,
 The exponential moment therefore has the leading profile
 \[
 R_{u,\theta}(t)
-=1-\frac{u}{\beta_\theta}t^2+o(t^2),
+=1-\frac{u}{\beta_\theta}t^2+O(t^3),
 \]
-and hence
+provided the optical saddle expansion is differentiated twice with a uniform remainder (the required derivative expansion follows by applying the same Laplace method to the first two (t)-derivatives of the conditional-age integral). It then gives
 \[
 \boxed{
 Q_{u,\theta}(t)
-=-\frac{2u}{\beta_\theta}+o(1)<0
+=-\frac{2u}{\beta_\theta}+O(t)<0
 \qquad(t\downarrow0).
 }
 \tag{2.1}
 \]
-This holds for each fixed \(u>0\), uniformly in \(\theta\) on compact interpolation intervals when the optical saddle expansion is uniform.
+The conclusion holds for each fixed (u>0), uniformly in (	hetain[0,1]) once the differentiated optical expansion is uniform in (	heta). Weak convergence of (D_{	heta,t}/t^2) alone is not used to infer a derivative asymptotic.
 
 ## 3. Late-time sign
 
