@@ -1,0 +1,60 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_FINAL_MERGE_CERTIFICATE.md",
+    "status": "PASS"
+  },
+  "source": {
+    "path": "research/robin_brascamp_lieb_final_merge_certificate.py",
+    "git_blob_sha1": "7b5b113e6c6e7ce31f6da26483eaffe303a0723e",
+    "sha256": "6accd7e24f627fc96eb25452d0324a3c9cd8534839bc5567b8eeb76e54a60d9d"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_final_merge_certificate_input.json",
+    "sha256": "7d15aa1e9130ac5735b4e1e14d4b4efe17c41ea27fb8a9cc290ec6edacaf4698"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_final_merge_certificate_output.txt",
+    "sha256": "9c124cc6328f85140b7d3ab492a242d4c6633b149ded6486e1e3282043b29723",
+    "status": "PASS"
+  },
+  "dependencies": [
+    {
+      "path": "research/robin_alphaX_envelope_certificate_output.txt",
+      "role": "certified alpha_X envelopes"
+    },
+    {
+      "path": "research/robin_gamma_interval_certificate_output.txt",
+      "role": "certified gamma_Z envelopes"
+    },
+    {
+      "path": "research/robin_brascamp_lieb_phase_mass_certificate_output.txt",
+      "role": "true conditional central mass lower bound"
+    },
+    {
+      "path": "research/robin_brascamp_lieb_monotone_score_certificate_output.txt",
+      "role": "transfer factor ratio <1.7"
+    },
+    {
+      "path": "research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md",
+      "role": "C_Z positive for v<z_star"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath_interval_digits": 80,
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "seconds": 0.013824
+  },
+  "results": {
+    "global_pointwise_lower": "1.218328211879942476523590395419582449809138551473920333248539014340442600333691774049",
+    "conditional_expectation_lower": "1.036935905709646810284273508675348403039440092199832505239273379863588350548251989594",
+    "strict_margin_lower": "0.03693590570964681028427350867534840303944009219983250523927337986358835054825198959408",
+    "time_interval": "0<t<=z_star"
+  },
+  "status": "PASS"
+}
