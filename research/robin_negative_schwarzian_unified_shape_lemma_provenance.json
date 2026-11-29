@@ -1,0 +1,78 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_NEGATIVE_SCHWARZIAN_UNIFIED_SHAPE_LEMMA.md",
+    "git_blob_sha": "0f33dcf843edca9179b8f576d4885c826e0d718f"
+  },
+  "updated_route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "16ba7aa56a726a5f7051e2d9b105dd2c5f4f58dd"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "4e23cbc5a76b2a2a4609ca71436afb4c4143863b"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md",
+      "git_blob_sha": "86afd1a191717e34a3b1c9946d29dc1d3670524a",
+      "role": "first-spectral-edge moment identity and uniform late-time sign"
+    },
+    {
+      "path": "research/ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md",
+      "git_blob_sha": "d32bc424b0771c95e1825216576779a0b02eda1d",
+      "role": "conditional-age primitive, H sign and exponential-moment transform"
+    },
+    {
+      "path": "research/ROBIN_BRASCAMP_LIEB_SHORT_TIME_CERTIFICATE.md",
+      "git_blob_sha": "a6fbc544c79fdf8077f2653b6ce84d9757a2345e",
+      "role": "already certified short-time Brascamp-Lieb margin and optical asymptotics"
+    }
+  ],
+  "literature_checked": [
+    {
+      "authors": "H. J. Brascamp and E. H. Lieb",
+      "title": "On extensions of the Brunn-Minkowski and Prékopa-Leindler theorems...",
+      "journal": "Journal of Functional Analysis 22 (1976), 366–389",
+      "role": "one-dimensional variance inequality"
+    },
+    {
+      "authors": "Eric A. Carlen, Dario Cordero-Erausquin and Elliott H. Lieb",
+      "title": "Asymmetric Covariance Estimates of Brascamp-Lieb Type and Related Inequalities for Log-concave Measures",
+      "doi": "10.1214/11-AIHP462",
+      "role": "asymmetric covariance framework"
+    },
+    {
+      "authors": "I. J. Schoenberg",
+      "title": "On Pólya Frequency Functions",
+      "role": "PF infinity and variation-diminishing convolution background; no negative-Schwarzian theorem for the Robin reverse hazard was found"
+    },
+    {
+      "authors": "M. S. Finkelstein",
+      "title": "On the reversed hazard rate",
+      "doi": "10.1016/S0951-8320(02)00113-8",
+      "role": "general reversed-hazard background"
+    }
+  ],
+  "established": [
+    "The single-crossing future-average inequality follows from Lambda' > -Lambda^2/2.",
+    "The differential inequality Lambda' > -Lambda^2/2 is equivalent to 3(A')^2-2AA''>0.",
+    "The same condition makes K=2A^2/h''-h strictly decreasing.",
+    "Under the shape condition and the optical/first-pole endpoint signs, each R''_{u,theta} has exactly one zero, from negative to positive.",
+    "The shape condition is strictly satisfied in both endpoint asymptotic regimes."
+  ],
+  "open": [
+    "Prove 3(A_theta')^2-2A_theta A_theta''>0 for the intermediate-time Robin interpolation family, uniformly in theta.",
+    "Control the aggregate spectral integral before the first spectral-edge zero; the edge test only applies after that zero.",
+    "Close the remaining interval between the existing short-time certificate and the edge-zero region."
+  ],
+  "computation_scope": {
+    "new_numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false,
+    "source_code_changed": false
+  },
+  "status": "Exact conditional shape theorem established. Its Robin intermediate-time hypothesis and the pre-edge aggregate sign remain open."
+}
