@@ -145,3 +145,37 @@ Not established:
 - the all-\(\theta\) negative-Schwarzian condition.
 
 No new numerical computation or interval certificate is claimed in this note.
+
+
+## 8. Completed short- and middle-time certificates
+
+The optical interval has now been closed analytically in ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md:
+\[
+q_X''(t)>2.65\times10^{10}>0,\qquad 0<t\le0.0015.
+\]
+The proof differentiates the exact high-frequency transfer-matrix factorization through three orders and bounds the longer reflected paths.
+
+The middle interval has now been closed by the outward-rounded Taylor-box certificate ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md:
+\[
+Q_3(t)=f_X'''f_X^2-3f_X'f_X''f_X+2(f_X')^3
+=f_X^3q_X''>278.82635598
+\]
+for \(0.0015\le t\le0.0231\). It uses 82 interval-enclosed global roots, 79 exact residues, the analytic Gaussian infinite tail, and 2,161 degree-8 common-centre Taylor boxes.
+
+Combining the two gives the model-specific result
+\[
+\boxed{
+q_X''(t)>0,\qquad 0<t\le0.0231,
+}
+\]
+or, equivalently,
+\[
+\boxed{
+S_3S_0^2-3S_1S_2S_0+2S_1^3<0,
+\qquad 0<t\le0.0231.
+}
+\]
+
+The remaining score-shape task is to certify \(q_X'(t)\ge0\) for all \(t\ge0.0231\), with a strict positive bridge immediately after its first zero. Once this is established, the already available \(f_X'<0\) late-time bound supplies \(q_X<0\), and the score-convexity lemma closes \(h_X''\ge0\) for the fixed benchmark.
+
+This still does not by itself close the original renewal inequality: the separate Brascamp--Lieb harmonic-curvature comparison remains necessary. The all-\(\theta\) spectral-edge route is also independent.
