@@ -622,3 +622,37 @@ If \(h_\theta<\rho_2\) and \((\log h_\theta)''\ge0\), the numerator is strictly 
 
 The differentiated short-time saddle remainder is required here; weak convergence of the scaled conditional age alone does not imply the derivative asymptotic. Full details and the conditional theorem are in
 `ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md`.
+
+
+## 19. First-edge score factorization: log-convexity is stronger than needed
+
+Let \(\ell_\theta=(\log f_\theta)'\), \(\psi_\theta=f_\theta'/F_\theta\), and \(A_\theta=-h_\theta'\). At every zero of \(Q_{u,\theta}=R_{u,\theta}''\), the upward-crossing numerator factors exactly as
+\[
+\boxed{
+(u+h_\theta)h_\theta''-2A_\theta^2
+=(u+h_\theta)\psi_\theta'
++2A_\theta h_\theta(u+\ell_\theta).
+}
+\]
+Thus the exact sufficient condition is
+\[
+(u+h_\theta)\psi_\theta'
++2A_\theta h_\theta(u+\ell_\theta)>0,
+\]
+which permits \(\psi_\theta'<0\) and is weaker than global log-convexity of \(h_\theta\).
+
+The convolution score satisfies
+\[
+\ell_\theta(t)
+=\mathbb E[\ell_X(X_c)\mid X_c+Z_\theta=t].
+\]
+Hence the single score-floor condition \(\ell_X>-\rho_2\) transfers to every interpolation parameter. The remaining term is controlled by the exact conditional identity
+\[
+\psi_\theta'
+=\mathbb E_{\pi_{t,\theta}}[\psi_X'(U_t)]
++\operatorname{Cov}_{\pi_{t,\theta}}(\psi_X(U_t),h_X(U_t)).
+\]
+The covariance can be negative, so the sign of \(\psi_X'\) alone is not sufficient.
+
+The full derivation and the direct alternative via \(h_X''\ge0\) are in
+`ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md`.
