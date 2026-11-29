@@ -295,6 +295,19 @@ where the error is uniform in \(\theta\in[0,1]\), and
 0<B_X\le B_\theta\le
 B_X\mathbb E e^{\eta Z_1}<\infty.
 \]
+The coefficient is explicit:
+\[
+\boxed{
+B_\theta=B_XM^\theta,\qquad
+M=\mathbb E e^{\eta Z_1}
+=\widehat f_Z(-\eta)
+=\prod_{i\ge2}
+\frac{1-\eta/\sigma_i}{1-\eta/\rho_i}>1.
+}
+\tag{5.2a}
+\]
+The product converges because \(\eta<\rho_2\) and the Robin spectral gaps have the established high-frequency summability.
+
 In particular,
 \[
 F_\theta(t)=1+O(e^{-\eta t}),\quad
@@ -366,13 +379,33 @@ J_\theta''(t)
 \]
 The spectral integral is finite because \(m(u)=O(\sqrt u)\) at infinity, and strictly positive because the first Robin interval \([\rho_2,\sigma_2)\) is nonempty. Integration in \(\theta\) gives
 \[
+\Delta(t)\sim
+\eta^2B_Xe^{-\eta t}
+\left(\int_0^1M^\theta\,d\theta\right)
+\left(\int_{\rho_2}^\infty\frac{m(u)}{u(u-\eta)}\,du\right).
+\]
+The two factors simplify exactly:
+\[
+\int_0^1M^\theta\,d\theta=\frac{M-1}{\log M},
+\]
+and, by the Lévy representation and Tonelli,
+\[
+\log M
+=\int_0^\infty(e^{\eta x}-1)\Pi_Z(x)\,dx
+=\eta\int_{\rho_2}^\infty\frac{m(u)}{u(u-\eta)}\,du.
+\]
+Consequently
+\[
 \boxed{
-\Delta(t)>0
-\quad\text{for all sufficiently large }t.
+\Delta(t)\sim
+\eta B_X(M-1)e^{-\eta t}>0.
 }
 \tag{5.6}
 \]
-This is a uniform-in-\(\theta\) proof of late-time positivity in the Lévy interpolation framework. It is consistent with, and provides an independent representation of, the existing first-pole late-time asymptotic.
+This exactly reproduces the known first-pole late-time coefficient, now obtained by integrating the uniformly positive \(R_{u,\theta}''\) over the entire continuous spectral family. In particular,
+\[
+\boxed{\Delta(t)>0\quad\text{for all sufficiently large }t.}
+\tag{5.7}
 
 ## 6. Research status and next target
 
