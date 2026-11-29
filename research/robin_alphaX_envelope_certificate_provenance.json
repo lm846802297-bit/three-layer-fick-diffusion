@@ -1,0 +1,85 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_ALPHA_X_ENVELOPE_CERTIFICATE.md",
+    "status": "PASS"
+  },
+  "source": {
+    "path": "research/robin_alphaX_envelope_certificate.py",
+    "git_blob_sha1": "994ba23541595667fe8a89ab6611cf6eb5d794b9",
+    "sha256": "57d77fb76ad9c147906be654c0815262b01566bb7ddac74e7107885bfc041723"
+  },
+  "input": {
+    "path": "research/robin_alphaX_envelope_certificate_input.json",
+    "sha256": "387c4614c7bac986a326b30054f50b0429271a8c1d32ba48248beb80acbb1e4f"
+  },
+  "native_output": {
+    "path": "research/robin_alphaX_envelope_certificate_output.txt",
+    "sha256": "5a5a327ec9bf63e3247ea0b18099e8b16751e30edd1f547ec356e12fc8041b1d",
+    "status": "PASS"
+  },
+  "dependencies": [
+    {
+      "path": "research/robin_brascamp_lieb_monotone_score_certificate_output.txt",
+      "role": "short-time transfer-factor bounds for m_X and its derivative"
+    },
+    {
+      "path": "research/robin_q30_interval_certificate_output.txt",
+      "role": "reused low-root enclosures L1, R1, lambda2"
+    },
+    {
+      "path": "research/robin_q50_taylor_box_300_output.txt",
+      "role": "analytic Gaussian residue-tail bounds"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_digits": 90,
+    "interval_digits": 80,
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "seconds": 30.491219
+  },
+  "computation_scope": {
+    "full_roots_reenclosed": 82,
+    "sturm_node_counts": "0 through 81",
+    "finite_residues": "B_2 through B_80",
+    "tail_start": 81,
+    "tail_method": "Gaussian majorant for f derivatives through order five",
+    "time_grid_sampling": false,
+    "taylor_boxes": 4870,
+    "box_width": "5e-6"
+  },
+  "results": {
+    "short_time": {
+      "interval": "(0,0.0015]",
+      "alpha_lower": "0.96821753524853117",
+      "alpha_upper": "0.994178609116373488"
+    },
+    "I1": {
+      "alpha_t_upper": "0.99270463764272583937",
+      "alpha_u_lower": "0.95237460494987211525",
+      "t_boxes": 701,
+      "u_boxes": 620
+    },
+    "I2": {
+      "alpha_t_upper": "0.94712254806068805355",
+      "alpha_u_lower": "0.90280544422458266469",
+      "t_boxes": 800,
+      "u_boxes": 1176
+    },
+    "I3": {
+      "alpha_t_upper": "0.89484729424787135371",
+      "alpha_u_lower": "0.88425580254870920216",
+      "t_boxes": 407,
+      "u_boxes": 1166
+    }
+  },
+  "status": "PASS"
+}
