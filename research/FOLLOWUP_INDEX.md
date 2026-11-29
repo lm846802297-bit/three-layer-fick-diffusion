@@ -100,3 +100,7 @@
 - [形状泛函探测源码](robin_shape_functional_probe.py)、[原生输出](robin_shape_functional_output.txt)、[Provenance](robin_shape_functional_provenance.json)。
 
 - [Robin score 的精确三阶谱矩归约](ROBIN_SCORE_THIRD_CUMULANT_SPECTRAL_REDUCTION.md)：将 q_X'' 化为全谱三阶组合 M_3=S_3 S_0^2−3S_1S_2S_0+2S_1^3 的严格负性问题；给出低模/高模统一区间认证方案，并明确有符号留数不能直接套用概率偏度不等式。尚未执行新的区间计算。
+
+- [Robin score 三阶谱矩的短时间解析证书](ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md)：利用精确高频传递矩阵分解，将 \(q_X''\) 写成光学主项加三阶对数修正；通过三阶主路径与反射路径导数界证明 \(q_X''>2.65\times10^{10}\) 于 \(0<t\le0.0015\)。
+- [Robin score 三阶谱矩的中间时间区间证书](ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md)：50 位向外区间算术、82 个全谱根及 Sturm-Pruefer 节点计数、79 个精确留数和解析无限谱尾；2,161 个八阶 Taylor 盒证明 \(f_X^3q_X''>278.82635598\) 于 \(0.0015\le t\le0.0231\)。源码、输入、原生输出和 provenance 已归档。
+- 配套文件：robin_score_qpp_middle_interval_certificate.py、robin_score_qpp_middle_interval_certificate_input.json、robin_score_qpp_middle_interval_certificate_output.txt、robin_score_qpp_middle_interval_certificate_provenance.json。
