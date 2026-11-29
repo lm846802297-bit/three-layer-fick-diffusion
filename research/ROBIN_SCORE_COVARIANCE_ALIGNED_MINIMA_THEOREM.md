@@ -51,31 +51,34 @@ Both functions are U-shaped with the same minimizer \(a\).
 
 ## 3. Why aligned minima alone do not determine covariance
 
-For arbitrary probability laws, two nonnegative U-shaped functions with the same minimizer can have either sign of covariance. A concrete discrete counterexample is obtained by taking a random variable \(U\) with masses
+For arbitrary probability laws, two nonnegative U-shaped functions with the same minimizer can have negative covariance. Take a two-point random variable
 \[
-\Pr(U=-1)=0.99,\qquad \Pr(U=10)=0.01,
+\Pr(U=-1)=\Pr(U=1)=\frac12,
 \]
-and
-\[
-\phi(U)=U^2,\qquad \chi(U)=(U-0)^2.
-\]
-This particular identical-profile example has nonnegative covariance, so it does not furnish a counterexample. A valid counterexample requires distinct asymmetric U-shaped profiles, for example
+and define two continuous, strictly U-shaped profiles with common unique minimum at zero:
 \[
 \phi(u)=
 \begin{cases}
-2(a-u)^2,&u<a,\\
-(u-a)^2,&u\ge a,
+2u^2,&u\le0,\\
+u^2,&u\ge0,
 \end{cases}
 \qquad
 \chi(u)=
 \begin{cases}
-(u-a)^2,&u<a,\\
-2(u-a)^2,&u\ge a,
+u^2,&u\le0,\\
+2u^2,&u\ge0.
 \end{cases}
 \]
-with a suitably skewed distribution. The sign must be evaluated for the chosen weights before using it as a counterexample.
-
-Accordingly, no general theorem or counterexample is asserted here beyond the elementary fact that pointwise nonnegativity of \(\phi,\chi\) does not itself imply nonnegative covariance.
+Then
+\[
+(\phi(-1),\phi(1))=(2,1),\qquad
+(\chi(-1),\chi(1))=(1,2),
+\]
+and therefore
+\[
+\boxed{\operatorname{Cov}(\phi(U),\chi(U))=-\frac14<0.}
+\]
+Thus aligned minima and nonnegative U-shaped profiles do not determine the covariance sign.
 
 The special Robin density matters:
 \[
@@ -84,7 +87,7 @@ The special Robin density matters:
 \[
 (\log p_{t_*})''(u)=-A_X(u)-C_Z(t_*-u).
 \]
-The second derivative changes its controlling curvature contribution at \(u=a\). A proof must use this structure quantitatively.
+A proof must use this structure quantitatively.
 
 ## 4. A valid sufficient condition
 
