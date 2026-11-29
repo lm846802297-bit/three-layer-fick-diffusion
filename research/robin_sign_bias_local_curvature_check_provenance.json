@@ -1,0 +1,49 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_sign_bias_local_curvature_check.py",
+    "git_blob_sha1": "e32a8a44a1bb1beef5f34bdc402748e1aa31ddf4",
+    "sha256": "ca089b11f096635d0a7a617a35fcb602759aaa8b61ac663b7ec1ebb56783b5c2"
+  },
+  "input": {
+    "path": "research/robin_sign_bias_local_curvature_check_input.json",
+    "git_blob_sha1": "cf3f8d87047219737d4fad7168d51850d357838c",
+    "sha256": "eaaadae7e4bbb84a226cccc2f4d295fa4c3ee790ea661eba18739c8cfa6eb805"
+  },
+  "native_output": {
+    "path": "research/robin_sign_bias_local_curvature_check_output.txt",
+    "git_blob_sha1": "e60c5b91e777c4336026f9026f5a9efee0b7d257",
+    "sha256": "1b70cbb116239e4009cfdd7b742970b5f9241ad2a846557fb1eebf8c58db37b5",
+    "status": "EXPLORATORY_NOT_INTERVAL_CERTIFIED"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux 6.18.57 x86_64",
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "wall_time_seconds": "not recorded"
+  },
+  "method": {
+    "X_global_roots_refined": 102,
+    "Z_right_roots_refined": 101,
+    "X_density_modes": 100,
+    "Z_density_modes": 100,
+    "precision_digits": 60,
+    "root_seeds": "floating scan",
+    "interval_arithmetic": false,
+    "infinite_spectral_tail_enclosed": false
+  },
+  "results": {
+    "a": "0.02309928879723926915103582467552064479902",
+    "z_star": "0.0110231554306793050395557022530066794233",
+    "h_X_second_at_a": "293123.0197853574067959253359306053726589",
+    "minus_C_Z_prime_at_z_star": "1639217.531261824180890547161035606932926",
+    "G_star": "1346094.511476466774094621825105001560267",
+    "relative_margin": "0.821181134172156249515627287731"
+  },
+  "status": "EXPLORATORY_ONLY"
+}
