@@ -155,3 +155,5 @@
 - [对齐极小点的协方差归约](ROBIN_SCORE_COVARIANCE_ALIGNED_MINIMA_THEOREM.md)：确定两 score 极小点对齐时间 \(t_*=u_\psi+z_*\in(0.02542,0.02553)\)，将 \(\psi_T'(t_*)\) 化为两个共同极小点的非负 U 形 profile 的协方差；同时给出同极小点仍可产生负协方差的显式两点反例，说明必须使用 Robin 条件密度的特殊结构。当前未证明 \(\psi_T'(t_*)\) 的符号。
 
 - [对齐极小点的距离/左右分支分解](ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md)：将协方差按 \(R=|U-a|\) 与左右符号 \(S\) 精确分解，得到 Robin 条件分布的 sign-bias \(m(r)=\tanh[\frac12\int_{a-r}^{a+r}(h_X-\ell_Z(t_*-u))du]\)。进一步证明共同双分支区 \(0<r<z_*\) 上两个 even radial profile 严格递增，因此它们的径向协方差严格为正；完整结论剩下左右不对称修正项及单分支尾部的比较。
+
+- [对齐 score 的左右分支偏置非单调性](ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md)：用 log-odds \(L(r)=\log[p_*(a+r)/p_*(a-r)]\) 证明 \(L'(0)>0\)，但 \(L(r)\to-\infty\)、\(L'(r)\to-\infty\) 当 \(r\uparrow z_*\)，故 \(m(r)=\tanh(L/2)\) 必有内部极大值并至少一次由正转负；全局 \(m'\ge0\) 路线排除。另纠正径向单支尾方向：\(z_*<r<a\) 只有左支 \(U=a-r\)，该尾部的两个径向 score 均严格递增，故其内部协方差为正。
