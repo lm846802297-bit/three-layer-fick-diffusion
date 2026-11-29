@@ -31,7 +31,7 @@
 - [首模逆序导数比值的精确卷积归约](FIRST_INVERSION_RATIO_SHAPE_REDUCTION.md)：将 (G_R'/G_L') 化为正延迟卷积与公共对数凹核的组合；单峰传递引理已证，Robin 比值对数凹性仍待证明。
 
 - [Robin 条件方差的精确交叉曲率核恒等式](ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md)：通过 Hoeffding 协方差表示证明 Δ(t)=∬K_t(u,v)A(u)C(t-v)dudv−A(t)，并由核归一化恒等式显示 A×A 曲率部分与条件方差精确抵消；最终符号比较仍待证明。
-- [Robin 条件方差的精确交叉曲率核恒等式](ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md)：用 Hoeffding 协方差表示得到 Δ(t)=∬K_t(u,v)A(u)C(t-v)dudv−A(t)，并由核归一化恒等式证明 A×A 曲率项与条件方差精确抵消；严格符号比较仍待完成。
+- [Robin Green 算子与谱因子插值](ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md)：将条件方差写成 Sturm–Liouville Green 能量；利用 η_i≤ρ_i≤σ_i 的公共中间谱，建立零膨胀指数因子的逐模态配对及有限谱 activation interpolation，严格符号归约到标量凸性条件 (4.4)。该标量引理仍待证明。
 - [条件方差的加權控制与首次通过时间文献边界](WEIGHTED_CONDITIONAL_VARIANCE_AND_FIRST_PASSAGE_LITERATURE.md)：区分 Keilson/Assaf 的单一首次通过密度结论，建立 Stein-kernel 条件方差判据，并得到近打平晚时的谱渐近方差裕量。
 - [条件 CDF 差的概率解释与峰值位置两端渐近](CONDITIONAL_CDF_GAP_PEAK_ASYMPTOTICS.md)：将单峰权重解释为两个条件分布的 CDF 差，得到峰值位置的光学小时间极限与指数倾斜晚时间极限，并证明目标方差不等式在两端时间区间成立。
 - [Robin 延迟谱乘积的 Lévy 表示与 bell-shaped 判据：静态打平基准的反例](ROBIN_DELAY_LEVY_BELLSHAPE_REDUCTION.md)：建立完全单调 Lévy 表示，并用 k=12 的区间谱证书证明当前静态打平基准不满足 Kwaśnicki–Simon 条件；因此 f_Z 不是 bell-shaped，原先相邻谱间距有限化论证撤回。
@@ -45,7 +45,7 @@
 - [Robin 谱更新核与反向风险率导数比较](ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md)：将曲率积分化为 h_T'，建立 Robin 更新核的加法分解、score-renewal 历史输运，并给出中间时间的单峰权重曲率竞争判据。
 - [更新核推导的 provenance](ROBIN_SPECTRAL_RENEWAL_KERNEL_PROVENANCE.json)
 - [中间时间区域的加权 Poincaré 谱算子](MIDDLE_TIME_WEIGHTED_POINCARE_OPERATOR.md)：给出加权 Sturm–Liouville、Muckenhoupt 与 Chen–Wang 上界；进一步得到精确 score-covariance 曲率恒等式，并证明其正权重严格单峰。
-- [Brascamp–Lieb 无量纲曲率归约](ROBIN_BRASCAMP_LIEB_DIMENSIONLESS_CURVATURE_MONOTONICITY.md)：给出 α_X、γ_Z 的无量纲调和曲率公式及其单调性判据；Z 侧下界现已由独立 Taylor-box 证书完成，X 侧 α_X 系数仍待区间认证。
+- [Brascamp–Lieb 无量纲曲率归约](ROBIN_BRASCAMP_LIEB_DIMENSIONLESS_CURVATURE_MONOTONICITY.md)：给出 α_X、γ_Z 的无量纲调和曲率公式及其单调性判据；Z 侧区间计算草案尚未执行，X 侧 α_X 系数也仍待认证。
 - [Brascamp–Lieb 的 Z 侧无量纲曲率区间计算草案](ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md)：源码与输入已归档，但尚未实际运行；此前写入的数值输出已撤回，不能视为认证结果。
 - [Robin 中间时间 Brascamp–Lieb 桥](ROBIN_BRASCAMP_LIEB_MIDDLE_INTERVAL_BRIDGE.md)：把调和曲率比较化为无量纲点态界与主相位条件质量；主相位经精确变量变换得到解析尾界，Z 侧曲率草案尚未运行，X 侧系数与修正因子也仍待认证。
 - [中间时间 300 模探索源码](robin_brascamp_lieb_middle_probe.py)、[输入](robin_brascamp_lieb_middle_probe_input.json)、[原生输出](robin_brascamp_lieb_middle_probe_output.txt) 与 [Provenance](robin_brascamp_lieb_middle_probe_provenance.json)：仅作高精度形状探测，不作为区间证明。
