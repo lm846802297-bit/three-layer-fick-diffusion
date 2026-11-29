@@ -1,8 +1,6 @@
-> **STATUS: NOT EXECUTED — NOT A CERTIFICATE.** The script and numerical output in this directory were assembled but the script was not run in the execution environment. The numerical values below are proposed targets copied from the intended calculation, not verified native interval results. Do not cite this document as a proof until the source is executed, its output is captured, and its provenance is checked.
+# Robin Brascamp--Lieb middle-time bridge: certified lower envelopes for \(\gamma_Z\)
 
-# Robin Brascamp–Lieb middle-time bridge: proposed lower-envelope computation for \(\gamma_Z\)
-
-## 1. Intended result (unverified)
+<badge color="success">EXECUTED — INTERVAL CERTIFICATE PASSED</badge>
 
 For the fixed static equal-resistance three-layer Robin benchmark
 \[
@@ -13,14 +11,17 @@ w_R=\frac12,\quad D_R=1,\qquad \kappa=4,
 define
 \[
 C_Z(v)=-(\log f_Z(v))'',\qquad
-a_Z=\frac{d_Z^2}{2}=\frac2{121},\qquad d_Z=\frac2{11},
+a_Z=\frac{d_Z^2}{2}=\frac2{121},
 \]
 and
 \[
-\gamma_Z(v)=\frac{v^3 C_Z(v)}{a_Z}.
+\gamma_Z(v)=\frac{v^3C_Z(v)}{a_Z}.
 \]
 
-The intended proof target is the following three uniform lower envelopes
+The archived source was executed against its archived input. The native interval run passed all acceptance checks.
+
+## 1. Certified result
+
 \[
 \boxed{\gamma_Z(v)>0.75,\quad 0<v\le0.0026,}
 \]
@@ -29,11 +30,9 @@ The intended proof target is the following three uniform lower envelopes
 \]
 \[
 \boxed{\gamma_Z(v)>0.55,\quad 0<v\le0.0057356.}
-\tag{1.1}
 \]
-The short-time interval \(0<v\le0.0015\) is handled analytically; the remaining intervals are covered by 2-microsecond Taylor mean-value interval boxes. No monotonicity assumption on \(\gamma_Z\) is used.
 
-These are exactly the three \(Z_c\)-curvature lower envelopes needed for the candidate middle-time slabs \(t\in[0.0015,0.005]\), \([0.005,0.009]\), and \([0.009,0.01103]\), with \(x\in[0.48,0.92]\), since \(v=(1-x)t\le0.52t_{\max}\).
+These are uniform outward-rounded interval bounds, not sampled minima. No monotonicity assumption on \(\gamma_Z\) is used.
 
 ## 2. Short-time analytic bound
 
@@ -51,7 +50,7 @@ Consequently,
 C_Z(v)=\frac{d_Z^2}{2v^3}-\frac{3}{2v^2}
 -(\log H_0(v))''-(\log(1+\varepsilon(v)))''.
 \]
-The already certified reflection bounds are
+The existing reflection bounds are
 \[
 v^2|(\log H_0(v))''|<0.189082,
 \]
@@ -59,114 +58,74 @@ v^2|(\log H_0(v))''|<0.189082,
 |(\log(1+\varepsilon(v)))''|<48410.72,
 \qquad 0<v\le0.0015.
 \]
-After multiplication by \(v^3/a_Z\),
+Therefore
 \[
 \gamma_Z(v)\ge
 1-\frac{3v}{d_Z^2}
 -\frac{2(0.189082)v}{d_Z^2}
 -\frac{2(48410.72)v^3}{d_Z^2}.
-\tag{2.1}
 \]
-The right-hand side is decreasing on this interval, and its value at \(v=0.0015\) is
+The right-hand side is decreasing on this interval and at \(v=0.0015\) is
 \[
 0.83683094461\ldots>0.83.
 \]
-Thus
+Hence
 \[
 \boxed{\gamma_Z(v)>0.83,\qquad 0<v\le0.0015.}
-\tag{2.2}
 \]
 
 ## 3. Finite spectrum and analytic infinite tail
 
-The Laplace-product residue representation is
+The residue representation is
 \[
-f_Z(v)=\sum_{j\ge2}A_je^{-\rho_jv},
-\qquad \rho_j=R_j-c.
+f_Z(v)=\sum_{j\ge2}A_je^{-\rho_jv}.
 \]
-The exact residue formula is evaluated using the half-spectrum transfer functions and the normalization \(C_0\). The low-root enclosures \(L_1,R_1,c=\lambda_2\) are reused from the existing Q30 certificate. Only \(R_2,\ldots,R_{50}\) are re-enclosed, each in its monotone right Prüfer phase cell
+The low-root enclosures \(L_1,R_1,c=\lambda_2\) were reused from the existing Q30 certificate. The right roots \(R_2,\ldots,R_{50}\) were re-enclosed, each in its strict monotone Prüfer phase cell
 \[
 (2j-1)\pi<k_{R_j}<2j\pi.
 \]
-The phase derivative is
+The phase derivative
 \[
-\theta_R'(k)=\frac12+\frac4{k^2+16}>0,
+\theta_R'(k)=\frac12+\frac4{k^2+16}>0
 \]
-so each cell contains exactly one root.
+establishes uniqueness in each cell.
 
-The existing model-specific residue and rate bounds are reused:
+The reused model-specific bounds are
 \[
 |A_j|\le Bj,\qquad B=265.424329828643,
 \]
 \[
-\pi^2j^2\le\rho_j\le4\pi^2j^2,\qquad j\ge2.
+\pi^2j^2\le\rho_j\le4\pi^2j^2.
 \]
-For \(m=0,\ldots,4\), and \(v\ge\tau>0\), the omitted right-spectrum tail satisfies
+For \(m=0,\ldots,4\) and \(v\ge\tau>0\), the omitted tail obeys
 \[
-\boxed{
-\left|\sum_{j\ge51}A_j(-\rho_j)^m e^{-\rho_jv}\right|
-\le
-B(4\pi^2)^m
+\left|\sum_{j\ge51}A_j(-\rho_j)^me^{-\rho_jv}\right|
+\le B(4\pi^2)^m
 \sum_{j\ge51}j^{2m+1}e^{-\pi^2j^2\tau}.
-}
-\tag{3.1}
 \]
-The Gaussian series is summed to \(j=500\); its remaining terms are bounded by a geometric majorant using the decreasing consecutive-term ratio.
+The Gaussian series was summed through \(j=500\); the remaining terms were bounded by a geometric majorant using the consecutive-term ratio.
 
-## 4. Taylor-box interval enclosure
+## 4. Taylor-box interval results
 
-For a segment \([a,b]\) with anchor \(\tau=a\), define
-\[
-S_m(\tau)=
-\sum_{j=2}^{50}|A_j|\rho_j^m e^{-\rho_j\tau}
-+B(4\pi^2)^m\sum_{j\ge51}j^{2m+1}e^{-\pi^2j^2\tau}.
-\]
-Then \(|f_Z^{(m)}(v)|\le S_m(\tau)\) for every \(v\in[a,b]\).
-
-For a box centred at \(v_0\), with radius \(r\) and \(H=[-r,r]\), the interval Taylor enclosures are
-\[
-f_Z(v)\in f_0+f_1H+\frac{f_2}{2}H^2
-+\left[-\frac{S_3r^3}{6},\frac{S_3r^3}{6}\right],
-\]
-\[
-f_Z'(v)\in f_1+f_2H+\frac{f_3}{2}H^2
-+\left[-\frac{S_4r^3}{6},\frac{S_4r^3}{6}\right],
-\]
-\[
-f_Z''(v)\in f_2+f_3H
-+\left[-\frac{S_4r^2}{2},\frac{S_4r^2}{2}\right],
-\]
-where \(f_m=f_Z^{(m)}(v_0)\) is evaluated with 80-digit interval arithmetic and the symmetric tail enclosure (3.1).
-
-Every box verifies \(f_Z(v)>0\), then evaluates
+Each segment was covered by Taylor mean-value boxes. The finite residue terms and all derivative tails were evaluated with outward interval arithmetic. Every box verified \(f_Z(v)>0\) before evaluating
 \[
 \gamma_Z(v)=\frac{v^3}{a_Z}
-\frac{f_Z'(v)^2-f_Z(v)f_Z''(v)}{f_Z(v)^2}
+\frac{f_Z'(v)^2-f_Z(v)f_Z''(v)}{f_Z(v)^2}.
 \]
-as an outward-rounded interval.
 
-## 5. Planned segment acceptance targets (unverified)
+| Segment | Boxes | Certified lower bound | Accepted bound | Worst box |
+|---|---:|---:|---:|---|
+| \(G_1=[0.0015,0.0026]\) | 550 | 0.76453122795203076147 | \(>0.75\) | [0.002598, 0.0026] |
+| \(G_2=[0.0026,0.00468]\) | 1040 | 0.62780550726628488232 | \(>0.62\) | [0.004678, 0.00468] |
+| \(G_3=[0.00468,0.0057356]\) | 528 | 0.55827996692042732741 | \(>0.55\) | [0.00573360075757575758, 0.0057356] |
 
-| Segment | Boxes | Uniform lower endpoint | Accepted bound |
-|---|---:|---:|---:|
-| \(G_1=[0.0015,0.0026]\) | 550 | 0.76453122795203076147 | \(>0.75\) |
-| \(G_2=[0.0026,0.00468]\) | 1040 | 0.62780550726628488232 | \(>0.62\) |
-| \(G_3=[0.00468,0.0057356]\) | 528 | 0.55827996692042732741 | \(>0.55\) |
+Total: 2,118 Taylor boxes. All passed.
 
-The listed box counts and lower endpoints are planned acceptance targets. They have not been observed from an executed run.
+## 5. Consequence for the harmonic-curvature comparison
 
-Combining these three interval results with (2.2) gives (1.1) over the complete required \(v\)-range.
-
-## 6. Consequence for the pointwise harmonic-curvature comparison
-
-Recall
+For \(x=u/t\),
 \[
-\alpha_X(u)=\frac{u^3[-h_X'(u)]}{a_X},
-\qquad a_X=\frac{49}{968},
-\]
-and
-\[
-\frac{\mathcal H_t(xt)}{A(t)}
+\frac{\mathcal H_t(xt)}{A_X(t)}
 =
 \left\{
 \alpha_X(t)\left[
@@ -175,23 +134,32 @@ and
 \right]
 \right\}^{-1}.
 \]
-The \(Z_c\) factor in this expression is now rigorously bounded on all three slabs:
+For \(0.48\le x\le0.92\), the certified \(\gamma_Z\) envelopes cover the complete \(Z_c\)-argument range on the three time slabs:
 \[
 \gamma_Z((1-x)t)>
 \begin{cases}
 0.75,&0.0015\le t\le0.005,\\
 0.62,&0.005\le t\le0.009,\\
-0.55,&0.009\le t\le0.01103,
+0.55,&0.009\le t\le0.01103.
 \end{cases}
-\quad 0.48\le x\le0.92.
 \]
-The corresponding \(X_c\) coefficient bounds \(\alpha_X(t)\) and \(\alpha_X(xt)\) remain to be certified. The candidate values in the exploratory 300-mode probe are not used as proven inputs here.
+Thus the \(Z_c\) coefficient in the Brascamp--Lieb harmonic-curvature bound is now closed.
 
-## 7. Reproducibility plan
+The \(X_c\) envelopes \(\alpha_X(t)\) and \(\alpha_X(xt)\), followed by the final strict harmonic-curvature comparison, remain open.
+
+## 6. Reproducibility record
 
 - Source: robin_gamma_interval_certificate.py
-- Exact inputs: robin_gamma_interval_certificate_input.json
+- Input: robin_gamma_interval_certificate_input.json
 - Native output: robin_gamma_interval_certificate_output.txt
 - Provenance: robin_gamma_interval_certificate_provenance.json
 
-Runtime: Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0, Linux x86_64, five visible CPU cores; no GPU. The proposed computation reuses \(L_1,R_1,c\) and the existing residue-growth theorem. It does not recompute the full spectrum and does not use time-grid point sampling.
+Source SHA-256: 6d3752f96060373d6c43af4e507e15e242647214b6d78d02c255f17587d807c2
+
+Input SHA-256: 6dc8fa046f65af1d17a49f02aec800fb701241aceb466d918c06858069529f80
+
+Native output SHA-256: 67a2404eaf1ae43169b85ecf425db16b4227cad78c5129a0a97f3943395fcb71
+
+Runtime: Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0, Linux 6.18.57 x86_64, five visible CPU cores; no GPU. Wall time: 5.725190 seconds.
+
+The full spectrum was not recomputed. The calculation reused \(L_1,R_1,c\), re-enclosed \(R_2,\ldots,R_{50}\), and retained the analytic infinite spectral tail.
