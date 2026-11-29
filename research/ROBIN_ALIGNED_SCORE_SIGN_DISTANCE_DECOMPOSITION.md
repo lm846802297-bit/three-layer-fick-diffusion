@@ -251,17 +251,17 @@ Expanding the radial covariance gives
 \]
 The conditional-sign contribution is
 \[
-\mathbb E_q[(1-m^2)\phi_o\chi_o].
+\mathbb E_{q_{\rm com}}[(1-m^2)\phi_o\chi_o].
 \]
 Thus the first term in (8.1) is strictly positive by (7.3), while all remaining terms are explicit asymmetry corrections. The target inequality becomes
 \[
 \boxed{
-\operatorname{Cov}_q(\phi_e,\chi_e)
+\operatorname{Cov}_{q_{\rm com}}(\phi_e,\chi_e)
 >
 -\Bigl[
-\operatorname{Cov}_q(\phi_e,m\chi_o)
-+\operatorname{Cov}_q(m\phi_o,\chi_e)
-+\operatorname{Cov}_q(m\phi_o,m\chi_o)
+\operatorname{Cov}_{q_{\rm com}}(\phi_e,m\chi_o)
++\operatorname{Cov}_{q_{\rm com}}(m\phi_o,\chi_e)
++\operatorname{Cov}_{q_{\rm com}}(m\phi_o,m\chi_o)
 +\mathbb E_q((1-m^2)\phi_o\chi_o)
 \Bigr],
 }
@@ -272,7 +272,35 @@ with the additional one-branch tail and between-region terms included when using
 This is a sharper target than an unconstrained positive-association claim: the positive baseline is now rigorously identified, and only the four asymmetry terms need to be bounded.
 
 
-## 9. The conditional sign bias is necessarily nonmonotone
+## 9. The one-branch radial tail is positively ordered
+
+The support of \(U\) is \(0<U<t_*=a+z_*\). For \(r>z_*\), the right branch \(a+r\) lies outside this support. Thus only the left branch \(U=a-r\) remains, and
+\[
+m(r)=-1,\qquad z_*<r<a.
+\]
+On this tail,
+\[
+A(r)=\phi(a-r),\qquad
+B(r)=\chi(a-r)=\ell_Z(z_*+r)-\ell_Z(z_*).
+\]
+Because \(\psi_X\) is strictly decreasing on \(u<a\),
+\[
+A'(r)=-\psi_X'(a-r)>0.
+\]
+Because \(C_Z(s)<0\) for \(s>z_*\),
+\[
+B'(r)=\ell_Z'(z_*+r)=-C_Z(z_*+r)>0.
+\]
+Therefore
+\[
+\boxed{
+\operatorname{Cov}(A(R),B(R)\mid R>z_*)>0.
+}
+\tag{9.1}
+\]
+The within-tail covariance sign is thus settled. In the full law of total covariance, the remaining coupling between \(R<z_*\) and \(R>z_*\) is the between-region mean product. Its sign depends on the ordering of the conditional means of \(A\) and \(B\) on the two regions.
+
+## 10. The conditional sign bias is necessarily nonmonotone
 
 The derivative test (3.3) cannot hold on the whole common-branch interval. This follows directly from the optical endpoint.
 
@@ -343,7 +371,7 @@ It follows that \(m\) initially increases from zero, is positive for sufficientl
 
 No uniqueness of the maximum or of the nonzero root is asserted. Establishing either would require a sign-variation bound for \(L'\), which is not supplied by the one-zero theorem for \(C_Z\) alone.
 
-## 10. Consequence for the covariance decomposition
+## 11. Consequence for the covariance decomposition
 
 The sign change of \(m\) is directly relevant to the asymmetry terms:
 \[
