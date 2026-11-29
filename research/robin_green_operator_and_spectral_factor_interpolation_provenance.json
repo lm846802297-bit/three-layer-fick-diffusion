@@ -1,0 +1,66 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md",
+    "git_blob_sha": "25575aa1e1a37bc8d3da3d13d3f22f0fbc34ac7d"
+  },
+  "updated_route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "e1997b1f13190319fd0c19026d97c5d6602498e8"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "c418ace8ac6225f5426c66b24b6b0fcb9f5adc0e"
+  },
+  "exact_cross_curvature_identity": {
+    "path": "research/ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md",
+    "git_blob_sha": "60ed852f185c206e7730acc382b8ee62a8387089"
+  },
+  "spectral_renewal_source": {
+    "path": "research/ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md",
+    "git_blob_sha": "975a23e5289bceea16a5eeb62362f0c004059e5d"
+  },
+  "literature": [
+    {
+      "authors": "Yaming Yu",
+      "title": "Stochastic Ordering of Exponential Family Distributions and Their Mixtures",
+      "journal": "Journal of Applied Probability 46 (2009), 244–254",
+      "doi": "10.1239/jap/1238592127",
+      "use": "relative log-concavity and reversed-hazard ordering boundary"
+    },
+    {
+      "authors": "Adrien Saumard and Jon A. Wellner",
+      "title": "Log-concavity and strong log-concavity: A review",
+      "journal": "Statistics Surveys 8 (2014), 45–114",
+      "doi": "10.1214/14-SS107",
+      "use": "convolution preservation of log-concavity; does not imply third-order reverse-hazard curvature"
+    },
+    {
+      "authors": "Marie Ernst, Gesine Reinert and Yvik Swan",
+      "title": "First-order covariance inequalities via Stein's method",
+      "journal": "Bernoulli 26 (2020), 2051–2081",
+      "doi": "10.3150/19-BEJ1182",
+      "use": "Hoeffding covariance and Stein-kernel framework"
+    }
+  ],
+  "computation_scope": {
+    "numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false
+  },
+  "established": {
+    "green_operator_identity": true,
+    "dirichlet_energy_identity": true,
+    "common_intermediate_spectral_factorization": true,
+    "modewise_zero_inflated_exponential_pairing": true,
+    "finite_product_activation_interpolation_identity": true
+  },
+  "open": {
+    "scalar_factor_convexity": "R_i''(1-pR_i)+2p(R_i')^2>0 for the nonempty leave-one-factor-out Robin distributions",
+    "infinite_product_limit": "locally uniform convergence of the finite-product derivative comparison, retaining strict positivity",
+    "green_spectral_sign": "control the signed cross-projections in the Green-operator spectral expansion"
+  },
+  "status": "Exact reductions archived; no proof of Delta(t)>0 is claimed."
+}
