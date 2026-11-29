@@ -81,7 +81,7 @@
 - [Robin \\(X_c\\) 中间时间区间严格负性证书](ROBIN_PSI_X_MIDDLE_INTERVAL_CERTIFICATE.md)：80 位区间算术、82 个全谱根的区间 Sturm 节点计数、精确留数与解析无限谱尾，证明 \\(N_X(t)<-0.01122\\) 于 \\(0.0015\\le t\\le0.010\\)；与晚时证书连接后，\\(\\psi_X'\\) 在 \\( [0.0015,\\infty)\\) 上恰好一次变号。
 - [中间时间区间证书源码](robin_psi_x_middle_interval_certificate.py)、[精确输入](robin_psi_x_middle_interval_certificate_input.json)、[原生输出](robin_psi_x_middle_interval_certificate_output.txt) 与 [Provenance](robin_psi_x_middle_interval_certificate_provenance.json)。
 
-- [Robin 反向风险率凸性证明路线](ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md)：将 (h_T'<h_X') 精确归约为 (h_X''ge0)；利用谱乘积的零膨胀指数卷积结构和 GGC 表示；给出短时、有限中间区间、晚时三段验收方案。当前 (h_X'') 仅有高精度探索证据，尚无全时间区间证明。
+- [Robin 反向风险率凸性证明路线](ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md)：保留 score-shape 对 h_X'' 的归约，并修正条件方差恒等式；h_X''≥0 本身不关闭 Δ，真正验收条件是 Brascamp–Lieb 调和曲率裕量。原 GGC 分类已更正：当前谱计数函数存在下降间隙，不使用 GGC 闭包。
 - [凸反向风险率路线 Provenance](ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE_PROVENANCE.json)
 
 - [Robin 反向风险率的 score-convexity 引理](ROBIN_SCORE_CONVEXITY_LEMMA.md)：证明若 (q=(log f_X)') 在 (q'<0) 的区域保持凸，则 (h_X=f_X/F_X) 凸；若 (q'\ge0,q\le0)，则凸性直接成立。把 (h_X''\ge0) 归约为密度 score 的单谷形状条件。
@@ -95,3 +95,6 @@
     sha256sum -c FOLLOWUP_SHA256SUMS
 
 **首模逆序子域以及整个三层模型的全时间反超上限均仍未证明。**
+
+- [Robin 反向风险率形状泛函的重新比较](ROBIN_SHAPE_FUNCTIONAL_REASSESSMENT.md)：精确区分负 Schwarzian、局部 α_X 单调性和更强的三次根曲率条件；100 模探测表明更强条件在中间时间失效，而 θ=0 的负 Schwarzian与所需局部 α_X 单调性仍有探索性正裕量。附源码、原生输出与 provenance。
+- [形状泛函探测源码](robin_shape_functional_probe.py)、[原生输出](robin_shape_functional_output.txt)、[Provenance](robin_shape_functional_provenance.json)。
