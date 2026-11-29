@@ -163,25 +163,30 @@ The second term can be negative when \(\psi_X\) is increasing while \(h_X\) is d
 
 ## 5. Relation to the direct \(X_c\) score-convexity route
 
-The exact identity already archived for the original comparison is
+The exact identity for the original comparison is
 \[
 \boxed{
 \Delta(t)=h_X'(t)-h_T'(t)
-=\int_0^t w_t(u)
-\left[
-h_X''(u)+(h_T(t)-h_X(t))A_X(u)
-\right]du.
+=\int_0^t w_t(u)h_X''(u)\,du
+-\operatorname{Var}_{\pi_t}(h_X(U_t)).
 }
 \tag{5.1}
 \]
-Thus a direct proof of \(h_X''\ge0\) closes \(\Delta>0\) without proving any interpolation-family log-convexity. The score-convexity lemma in ROBIN_SCORE_CONVEXITY_LEMMA.md reduces that direct route to the shape of \(\ell_X=(\log f_X)'\).
+Hence a proof of \(h_X''\ge0\) is an important shape input, but it does not by itself close \(\Delta>0\). The score-convexity lemma reduces that input to the shape of \(\ell_X=(\log f_X)'\).
 
-The two approaches now have a clear division:
+On intervals where \(C_Z=-(\log f_Z)''>0\), Brascamp--Lieb gives the separate sufficient condition
+\[
+\boxed{
+\mathbb E_{\pi_t}\left[
+\frac{A_X(U_t)C_Z(t-U_t)}
+{A_X(U_t)+C_Z(t-U_t)}
+\right]>A_X(t).
+}
+\tag{5.2}
+\]
+Thus the direct route consists of score-shape certification followed by the finite-time harmonic-curvature estimate. The spectral-edge route instead uses (1.5), the transferred score floor (2.2), and the conditional covariance formula (4.2) to prove (3.1) for all \(\theta\).
 
-1. **Direct route:** certify the score-shape condition for \(f_X\), obtain \(h_X''\ge0\), and use (5.1).
-2. **Spectral-edge route:** use (1.5), the transferred score floor (2.2), and the conditional covariance formula (4.2) to prove (3.1) for all \(\theta\).
-
-The direct route is algebraically shorter. The spectral-edge route remains useful if the score-shape condition for \(X_c\) is harder to close than the weighted condition (3.1).
+The two routes remain distinct: the direct route works with \(X_c\) and a conditional variance bound; the spectral-edge route controls the full interpolation family and the infinite spectral integral.
 
 ## 6. Exact remaining task
 
