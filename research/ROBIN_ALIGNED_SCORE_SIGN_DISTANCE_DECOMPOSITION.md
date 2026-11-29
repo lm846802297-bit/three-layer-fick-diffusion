@@ -75,7 +75,7 @@ This separates:
 
 It is exact and does not assume symmetry of \(p_*\) or of either score.
 
-For radii beyond one endpoint distance, only one branch exists. The same formula remains valid by setting the missing branch density to zero, so \(m=+1\) or \(-1\), and the conditional asymmetry term vanishes. Equivalently, (2.1) can be read on \(0<r<\min(a,t_*-a)=z_*\), plus the one-branch tail \(z_*<r<a\) (since \(a>z_*\)).
+For radii beyond one endpoint distance, only one branch exists. The same formula remains valid by setting the missing branch density to zero, so \(m=-1\) on the one-branch tail, and the conditional asymmetry term vanishes. Equivalently, (2.1) can be read on \(0<r<\min(a,t_*-a)=z_*\), plus the one-branch tail \(z_*<r<a\) (since \(a>z_*\)).
 
 ## 3. The Robin conditional sign bias
 
@@ -229,7 +229,7 @@ Therefore, on the common two-branch radial interval \(0<r<z_*\), both even parts
 \]
 This is a rigorous positive baseline for the aligned-time covariance. It uses only the single-minimum sign structures, not a numerical approximation.
 
-The full radial law also has a one-branch tail \(z_*<R<a\), where only \(U=a+R\) is possible. On this tail the folded conditional sign is \(m=1\), and the radial profiles coincide with the right-branch values. The full covariance can be decomposed into the positive common-branch covariance, the one-branch tail covariance, and the between-region mean term. The latter two need separate control.
+The full radial law also has a one-branch tail \(z_*<R<a\), where only \(U=a-R\) is possible. On this tail the folded conditional sign is \(m=-1\), and the radial profiles coincide with the left-branch values. The full covariance can be decomposed into the positive common-branch covariance, the one-branch tail covariance, and the between-region mean term. The latter two need separate control.
 
 ## 8. Exact separation of the positive baseline and asymmetry corrections
 
