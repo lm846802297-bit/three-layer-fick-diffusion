@@ -60,10 +60,11 @@
     "weyl_leading_short_time_coefficient_recovered": true
   },
   "open": {
-    "scalar_factor_convexity": "R_i''(1-pR_i)+2p(R_i')^2>0 for the nonempty leave-one-factor-out Robin distributions",
+    "scalar_factor_convexity": "The factorwise condition is not globally valid in the atomless short-time limit: for fixed u and p<1, R_{u,theta}/(1-pR_{u,theta}) has negative second derivative as t approaches zero. Factor contributions must be aggregated before the infinite-product limit.",
     "infinite_product_limit": "locally uniform convergence of the finite-product derivative comparison, retaining strict positivity",
     "green_spectral_sign": "control the signed cross-projections in the Green-operator spectral expansion",
-    "aggregate_sign_against_exact_spectral_count": "The integrand R''_{u,theta} changes sign in u; prove positivity of the integral against the exact nonnegative staircase m(u)/u, including its oscillatory deviation from the Weyl term."
+    "aggregate_sign_against_exact_spectral_count": "Prove positivity of integral_0^1 integral_0^infty [m(u)/u] R''_{u,theta}(t) du dtheta for all t, controlling the sign-changing R'' against the exact positive spectral staircase m(u)."
   },
-  "status": "Exact reductions archived; no proof of Delta(t)>0 is claimed."
+  "status": "Exact reductions archived; no proof of Delta(t)>0 is claimed.",
+  "mathematical_status": "Exact Green and continuous Lévy interpolation identities established. The Weyl leading term recovers the known short-time coefficient 9/121. The global sign of the aggregate spectral-count integral remains open."
 }
