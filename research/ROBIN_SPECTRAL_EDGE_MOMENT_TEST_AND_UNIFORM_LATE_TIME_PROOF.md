@@ -1,0 +1,393 @@
+# Robin tail-kernel sign: spectral-edge moment test and uniform late-time positivity
+
+## 1. Setup and exact identities
+
+For \(0\le\theta\le1\), let \(Z_\theta\) be the Lévy interpolation with
+\[
+\mathbb E e^{-sZ_\theta}=e^{-\theta\phi_Z(s)},\qquad
+F_\theta(t)=\Pr(X_c+Z_\theta\le t),\qquad f_\theta=F_\theta'.
+\]
+Write
+\[
+h_\theta=\frac{f_\theta}{F_\theta},\qquad
+A_\theta=-h_\theta'.
+\]
+The target is
+\[
+\Delta(t)=h_X'(t)-h_T'(t)=\int_0^1J_\theta''(t)\,d\theta.
+\]
+
+The tail-Lévy representation gives
+\[
+J_\theta''(t)
+=-\int_0^t\Pi_Z(t-x)H_{\theta,t}(x)\,dx,
+\tag{1.1}
+\]
+where
+\[
+H_{\theta,t}(x)=\frac{F_\theta(x)}{F_\theta(t)}
+\left\{[h_\theta(x)-h_\theta(t)]^2
++A_\theta(t)-A_\theta(x)\right\},
+\tag{1.2}
+\]
+and
+\[
+H_{\theta,t}(0+)=H_{\theta,t}(t-)=0.
+\]
+The Robin Lévy kernel has the positive spectral representation
+\[
+\Pi_Z(y)=\int_{\rho_2}^{\infty}e^{-uy}m(u)\,du,
+\qquad
+m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)\ge0.
+\tag{1.3}
+\]
+The support begins at the first nonempty Robin interval \(\rho_2\).
+
+## 2. Exact exponential-moment identity
+
+Define
+\[
+R_{u,\theta}(t)
+=\mathbb E[e^{-uD_{\theta,t}}],
+\qquad
+D_{\theta,t}=t-(X_c+Z_\theta)\mid X_c+Z_\theta\le t.
+\]
+Equivalently,
+\[
+R_{u,\theta}(t)
+=\frac1{F_\theta(t)}
+\int_0^t e^{-u(t-x)}f_\theta(x)\,dx.
+\tag{2.1}
+\]
+Differentiating twice in \(t\), using the optical endpoint conditions, gives
+\[
+R_{u,\theta}''(t)
+=\frac{e^{-ut}}{F_\theta(t)}
+\int_0^t e^{ux}S_{\theta,t}(x)\,dx,
+\]
+where \(S_{\theta,t}=F_\theta H_{\theta,t}'\). Integration by parts, with \(H_{\theta,t}(0)=H_{\theta,t}(t)=0\), yields
+\[
+\boxed{
+\mathcal M_{\theta,t}(u)
+:=\int_0^t e^{ux}H_{\theta,t}(x)\,dx
+=-\frac{e^{ut}}uR_{u,\theta}''(t),
+\qquad u>0.
+}
+\tag{2.2}
+\]
+Substitution of (1.3) into (1.1) now gives
+\[
+\boxed{
+J_\theta''(t)
+=\int_{\rho_2}^{\infty}
+\frac{m(u)}uR_{u,\theta}''(t)\,du.
+}
+\tag{2.3}
+\]
+This recovers the continuous Lévy interpolation formula directly from the conditional-age primitive.
+
+## 3. A spectral-edge test: one crossing plus one scalar inequality
+
+Assume, for a fixed \((\theta,t)\), that \(H_{\theta,t}\) has exactly one sign change:
+\[
+H_{\theta,t}(x)\ge0\quad (0<x<c_{\theta,t}),
+\qquad
+H_{\theta,t}(x)\le0\quad (c_{\theta,t}<x<t),
+\tag{3.1}
+\]
+with both lobes nontrivial.
+
+For any \(u>u_0\), put \(a=e^{(u-u_0)c_{\theta,t}}\). Since
+\[
+e^{(u-u_0)x}\le a\quad(x<c_{\theta,t}),
+\qquad
+e^{(u-u_0)x}\ge a\quad(x>c_{\theta,t}),
+\]
+multiplication by the respective signs of \(H_{\theta,t}\) and integration gives
+\[
+\boxed{
+\mathcal M_{\theta,t}(u)
+\le e^{(u-u_0)c_{\theta,t}}
+\mathcal M_{\theta,t}(u_0).
+}
+\tag{3.2}
+\]
+Consequently, if
+\[
+R_{\rho_2,\theta}''(t)\ge0,
+\tag{3.3}
+\]
+then \(\mathcal M_{\theta,t}(\rho_2)\le0\), and (3.2) implies
+\[
+\mathcal M_{\theta,t}(u)\le0
+\quad\text{for every }u\ge\rho_2.
+\]
+Equation (1.3) therefore gives
+\[
+\boxed{J_\theta''(t)\ge0.}
+\tag{3.4}
+\]
+The inequality is strict if (3.3) is strict, or if equality holds at the spectral edge while the two sign lobes are strict and \(m\) has positive measure above \(\rho_2\).
+
+Thus the entire infinite spectral integral can, conditionally on a one-crossing theorem, be controlled by the single first-edge quantity \(R_{\rho_2,\theta}''(t)\).
+
+### 3.1 The one-crossing condition in terms of the decay rate of \(A_\theta\)
+
+Suppose \(A_\theta=-h_\theta'>0\) is strictly decreasing, and define
+\[
+\Lambda_\theta(x)
+=-\frac{A_\theta'(x)}{A_\theta(x)}
+=\frac{h_\theta''(x)}{A_\theta(x)}.
+\]
+Then
+\[
+h_\theta(x)-h_\theta(t)=\int_x^tA_\theta(s)\,ds,
+\qquad
+A_\theta(x)-A_\theta(t)=\int_x^t\Lambda_\theta(s)A_\theta(s)\,ds.
+\]
+The derivative condition for
+\[
+\Xi_{\theta,t}(x)
+=\frac{[h_\theta(x)-h_\theta(t)]^2}
+{A_\theta(x)-A_\theta(t)}
+\]
+to be negative is exactly
+\[
+\boxed{
+2\int_x^t\Lambda_\theta(s)A_\theta(s)\,ds
+>
+\Lambda_\theta(x)\int_x^tA_\theta(s)\,ds.
+}
+\tag{3.5}
+\]
+Equivalently, the \(A_\theta\)-weighted future average of the logarithmic decay rate \(\Lambda_\theta\) must exceed half its value at the left endpoint.
+
+A simple, stronger sufficient condition is
+\[
+\Lambda_\theta(s)\ge\frac12\Lambda_\theta(x)
+\quad\text{for all }s\in[x,t].
+\]
+The short-time optical profile \(A_\theta(x)\sim C_\theta x^{-3}\) gives
+\[
+\Lambda_\theta(x)\sim\frac3x.
+\]
+For this power-law model the weighted average in (3.5) is
+\[
+\frac{\int_x^t(3/s)Cs^{-3}\,ds}{\int_x^tCs^{-3}\,ds}
+=
+2\,\frac{x^{-3}-t^{-3}}{x^{-2}-t^{-2}}
+>
+\frac{3}{2x}
+=\frac12\Lambda_\theta(x).
+\]
+The late-time one-pole profile \(A_\theta(x)\sim C_\theta e^{-\eta_2x}\) gives \(\Lambda_\theta\sim\eta_2\), for which (3.5) is also strict. The unresolved part of this route is the finite intermediate-time control of the weighted future average.
+
+## 4. A differential test for the first-edge convexity
+
+The function \(R=R_{u,\theta}\) satisfies the exact ODE
+\[
+R'=h_\theta-(u+h_\theta)R.
+\tag{4.1}
+\]
+Differentiating,
+\[
+R''=[(u+h_\theta)^2+A_\theta]R
+-[h_\theta(u+h_\theta)+A_\theta].
+\tag{4.2}
+\]
+Let \(Q=R''\). A further derivative gives
+\[
+Q'=h_\theta''(1-R)+2A_\theta R'-(u+h_\theta)Q.
+\]
+At any zero of \(Q\), (4.2) gives
+\[
+1-R=\frac{u(u+h_\theta)}{(u+h_\theta)^2+A_\theta},
+\qquad
+R'=-\frac{uA_\theta}{(u+h_\theta)^2+A_\theta}.
+\]
+Hence the derivative at every zero is exactly
+\[
+\boxed{
+Q'(t)\big|_{Q(t)=0}
+=
+\frac{u\{(u+h_\theta(t))h_\theta''(t)-2A_\theta(t)^2\}}
+{(u+h_\theta(t))^2+A_\theta(t)}.
+}
+\tag{4.3}
+\]
+Therefore, on any interval where
+\[
+\boxed{
+(u+h_\theta)h_\theta''>2A_\theta^2,
+}
+\tag{4.4}
+\]
+every zero of \(R_{u,\theta}''\) is an upward crossing. In particular, there can be at most one zero on that interval.
+
+There is a useful sufficient condition for (4.4). If \(h_\theta\) is log-convex, write
+\[
+a_\theta=-\frac{h_\theta'}{h_\theta}
+=\frac{A_\theta}{h_\theta}.
+\]
+Log-convexity gives \(a_\theta'\le0\), and
+\[
+h_\theta''=(a_\theta^2-a_\theta')h_\theta
+\ge a_\theta^2h_\theta.
+\]
+Consequently
+\[
+(u+h_\theta)h_\theta''-2A_\theta^2
+\ge a_\theta^2h_\theta(u-h_\theta).
+\]
+Thus
+\[
+\boxed{
+h_\theta\text{ log-convex and }h_\theta(t)<u
+\quad\Longrightarrow\quad
+(u+h_\theta)h_\theta''>2A_\theta^2.
+}
+\tag{4.5}
+\]
+For the first spectral edge \(u=\rho_2\), this would give an upward-crossing theorem after \(h_\theta\) has fallen below \(\rho_2\), provided log-convexity of \(h_\theta\) is established there. This log-convexity is a sufficient hypothesis, not an established global Robin property.
+
+## 5. Uniform late-time positivity for the whole Lévy interpolation
+
+This section closes the late-time region directly in the continuous interpolation representation.
+
+Let
+\[
+\eta=\eta_2=\lambda_3-c.
+\]
+The Robin spectral ordering gives
+\[
+0<\eta<\rho_2.
+\]
+The first-pole expansion of the \(X_c\) density is
+\[
+f_X^{(k)}(t)
+=(-\eta)^kB_Xe^{-\eta t}
++O(e^{-(\eta+\delta)t}),
+\qquad k=0,1,2,
+\tag{5.1}
+\]
+for some \(B_X>0\) and any sufficiently small
+\[
+0<\delta<\min\{\eta_3-\eta,\rho_2-\eta\}.
+\]
+Since
+\[
+\sup_{0\le\theta\le1}
+\mathbb E e^{(\eta+\delta)Z_\theta}<\infty,
+\]
+convolution with \(Z_\theta\) preserves this expansion uniformly:
+\[
+\boxed{
+f_\theta^{(k)}(t)
+=(-\eta)^kB_\theta e^{-\eta t}
++O(e^{-(\eta+\delta)t}),
+\qquad
+B_\theta=B_X\mathbb E e^{\eta Z_\theta},
+}
+\tag{5.2}
+\]
+where the error is uniform in \(\theta\in[0,1]\), and
+\[
+0<B_X\le B_\theta\le
+B_X\mathbb E e^{\eta Z_1}<\infty.
+\]
+In particular,
+\[
+F_\theta(t)=1+O(e^{-\eta t}),\quad
+h_\theta(t)=B_\theta e^{-\eta t}(1+O(e^{-\delta_1t})),
+\quad
+A_\theta(t)=\eta B_\theta e^{-\eta t}(1+O(e^{-\delta_1t}))
+\tag{5.3}
+\]
+for some \(\delta_1>0\), uniformly in \(\theta\).
+
+Define
+\[
+I_{u,\theta}(t)
+=\int_0^t e^{-u(t-x)}f_\theta(x)\,dx.
+\]
+The endpoint conditions \(f_\theta(0+)=f_\theta'(0+)=0\) imply
+\[
+I_{u,\theta}^{(k)}(t)
+=\int_0^t e^{-u(t-x)}f_\theta^{(k)}(x)\,dx,
+\qquad k=0,1,2.
+\]
+For \(u\ge\rho_2>\eta+\delta\), (5.2) therefore yields the uniform expansions
+\[
+\boxed{
+I_{u,\theta}^{(k)}(t)
+=
+\frac{(-\eta)^kB_\theta}{u-\eta}e^{-\eta t}
+\left(1+O(e^{-\delta_2t})\right),
+\qquad k=0,1,2,
+}
+\tag{5.4}
+\]
+where the error is uniform over all \(\theta\in[0,1]\) and \(u\ge\rho_2\). The uniformity follows from
+\[
+\sup_{u\ge\rho_2}\frac{u-\eta}{u-\eta-\delta}
+=\frac{\rho_2-\eta}{\rho_2-\eta-\delta}<\infty.
+\]
+
+Since \(R_{u,\theta}=I_{u,\theta}/F_\theta\),
+\[
+R_{u,\theta}''
+=
+\frac{I_{u,\theta}''}{F_\theta}
+-2h_\theta\frac{I_{u,\theta}'}{F_\theta}
++(h_\theta^2+A_\theta)R_{u,\theta}.
+\]
+The first term is of order \(e^{-\eta t}/(u-\eta)\), while the last two are of order \(e^{-2\eta t}/(u-\eta)\). Therefore
+\[
+\boxed{
+R_{u,\theta}''(t)
+=
+\frac{\eta^2B_\theta}{u-\eta}e^{-\eta t}
+\left(1+O(e^{-\delta_3t})\right)>0
+}
+\tag{5.5}
+\]
+for all \(u\ge\rho_2\), \(\theta\in[0,1]\), and all sufficiently large \(t\). The error is uniform in both \(u\) and \(\theta\).
+
+Substituting into (2.3),
+\[
+J_\theta''(t)
+=
+\eta^2B_\theta e^{-\eta t}
+\left[
+\int_{\rho_2}^\infty
+\frac{m(u)}{u(u-\eta)}\,du
+\right]
+(1+O(e^{-\delta_3t}))>0.
+\]
+The spectral integral is finite because \(m(u)=O(\sqrt u)\) at infinity, and strictly positive because the first Robin interval \([\rho_2,\sigma_2)\) is nonempty. Integration in \(\theta\) gives
+\[
+\boxed{
+\Delta(t)>0
+\quad\text{for all sufficiently large }t.
+}
+\tag{5.6}
+\]
+This is a uniform-in-\(\theta\) proof of late-time positivity in the Lévy interpolation framework. It is consistent with, and provides an independent representation of, the existing first-pole late-time asymptotic.
+
+## 6. Research status and next target
+
+Established in this note:
+
+1. The exponential moment of \(H_{\theta,t}\) is exactly \(-e^{ut}R_{u,\theta}''/u\).
+2. Under a one-crossing hypothesis for \(H_{\theta,t}\), positivity of the first-edge curvature \(R_{\rho_2,\theta}''\) controls the entire infinite Robin spectral integral.
+3. The one-crossing condition is reduced to the weighted future-average inequality (3.5) for the logarithmic decay rate of \(A_\theta\).
+4. The zero-crossing derivative of \(R_{u,\theta}''\) is given exactly by (4.3).
+5. The late-time region is strictly positive uniformly in the interpolation parameter and in all spectral rates \(u\ge\rho_2\).
+
+Still open:
+
+- Prove (3.5) for the intermediate-time Robin family, or establish a different sign-variation theorem for \(H_{\theta,t}\).
+- Prove \(R_{\rho_2,\theta}''(t)\ge0\) on the required intermediate interval. Equation (4.3) gives a possible uniqueness criterion; (4.5) is one sufficient route if its log-convexity hypothesis can be proved on the relevant interval.
+- Combine these results with the already established short-time estimate to close the full time axis.
+
+No new spectrum was computed, no time-grid scan was performed, and no unverified numerical threshold is asserted.
