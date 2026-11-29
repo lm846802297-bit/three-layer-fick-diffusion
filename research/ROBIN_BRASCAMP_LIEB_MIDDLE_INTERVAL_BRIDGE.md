@@ -150,9 +150,19 @@ q_+= \sqrt{\frac{46}{7}}.
 
 取 \(z_*<0.01103\)，故
 \[
-\gamma\ge\gamma_0=\frac7{484(0.01103)}.
+\gamma\ge\gamma_0=\frac7{484(0.01103)}>1.3112.
 \]
-代入上述高斯尾积分，得到主相位分布的解析界
+对左、右尾的归一化高斯上界分别记为 \(B_L(\gamma),B_R(\gamma)\)。其一般形式为
+\[
+B(\gamma)=\frac{2\sqrt\gamma}{\sqrt\pi}
+e^{-\gamma\Delta}
+\int_0^\infty e^{-\gamma(ay+my^2/2)}\,dy,
+\]
+其中 \(\Delta=\psi(q_\pm)-2\)。微分后有
+\[
+B'(\gamma)\le B(\gamma)\left(\frac1{2\gamma}-\Delta\right)<0
+\]
+（左尾 \(\Delta>0.423\)，右尾更大）。因此最坏情形确实发生在 \(\gamma=\gamma_0\)，无需对时间作扫描。代入上述高斯尾积分，得到主相位分布的解析界
 \[
 \boxed{
 \mathbb P_0(x\notin[0.48,0.92])<0.0933,
