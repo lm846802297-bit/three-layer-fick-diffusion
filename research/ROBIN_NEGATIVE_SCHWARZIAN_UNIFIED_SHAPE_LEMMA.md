@@ -257,7 +257,7 @@ so
 Q_{u,\theta}(t)
 =-\frac{2u}{\beta_\theta}+O(t)<0
 \]
-near zero. The uniform first-pole expansion gives \(Q_{u,\theta}(t)>0\) for sufficiently large \(t\).
+near zero. The fixed-u first-pole/tail expansion gives \(Q_{u,\theta}(t)>0\) for sufficiently large \(t\).
 
 There can be no zero of \(Q\) before \(t_{\theta,u}\), because every such zero would have negative derivative, contradicting the first-zero property from the initially negative sign. At \(t=t_{\theta,u}\), if \(Q=0\), then \(Q'=0\) and direct differentiation of the ODE gives
 \[
