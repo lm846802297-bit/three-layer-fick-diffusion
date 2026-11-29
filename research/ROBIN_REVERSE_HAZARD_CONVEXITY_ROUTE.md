@@ -720,3 +720,26 @@ A_\theta=\mathbb E_{\pi^-}A_X-\operatorname{Var}_{\pi^-}(h_X).
 \]
 These exact identities put the score-coordinate Schwarzian residual into conditional moments of the original \(X_c\) score. The variance correction in \(q_\theta'\) is positive; the covariance and third-cumulant terms in \(q_\theta''\) determine the remaining sign. Full derivation is in
 `ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md`.
+
+
+## 8. Updated score-shape status
+
+The score-convexity hypothesis for the fixed \(\kappa=4\) Robin benchmark is now established:
+\[
+q_X''(t)>0\quad(0<t\le0.0231),\qquad
+q_X'(t)>0\quad(t\ge0.0231),\qquad
+q_X(0.0231)<0.
+\]
+The short-time score asymptotic fixes \(q_X'<0\) near zero, so the score has a unique minimum while remaining negative. The score-convexity lemma therefore proves
+\[
+h_X''(t)\ge0\quad(t>0).
+\]
+
+This removes the score-shape obstruction from route A. The remaining route-A acceptance condition is the strict Brascamp--Lieb harmonic-curvature comparison
+\[
+\mathbb E_{\pi_t}\left[
+\frac{A_X(U_t)C_Z(t-U_t)}
+{A_X(U_t)+C_Z(t-U_t)}
+\right]>A_X(t)
+\]
+on the time range where the conditional density is log-concave, together with the required treatment of the remaining times. The existing short-time BL certificate covers \(0<t\le10^{-4}\); the middle-time merge result must be checked against its actual source and dependency files before it is used as a completed certificate.
