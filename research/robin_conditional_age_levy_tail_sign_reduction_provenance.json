@@ -3,7 +3,7 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md",
-    "git_blob_sha": "822747a5fa1061b1bfb85b8b26eb78ce5d99df0f"
+    "git_blob_sha": "4a716be7f9b8d1e4719dbb80046564e004486787"
   },
   "dependencies": [
     {
@@ -61,5 +61,13 @@
     "time_grid_scan": false,
     "interval_certificate": false
   },
-  "status": "Exact conditional-age and signed-source reductions established. The strict sign Delta(t)>0 remains open."
+  "status": "Exact conditional-age and signed-source reductions established. The strict sign Delta(t)>0 remains open.",
+  "route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "9a1b8ea925bc64e6cf8b03975d727a9a654871c1"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "c7818d29cef9c4ab7e2422497b93b7169fe2df77"
+  }
 }
