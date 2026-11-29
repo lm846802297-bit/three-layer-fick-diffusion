@@ -1,0 +1,75 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md",
+    "git_blob_sha": "86afd1a191717e34a3b1c9946d29dc1d3670524a"
+  },
+  "updated_route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "5cc043a97fd4d9faa62772286aa89753a172a2cf"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "dd23d89e2fc8f63fa3cd58402d09cfe576983a0b"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md",
+      "git_blob_sha": "c3eb2a78adef90625236e516ed54a6b27c4573c6",
+      "role": "continuous Levy interpolation and first spectral edge"
+    },
+    {
+      "path": "research/ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md",
+      "git_blob_sha": "d32bc424b0771c95e1825216576779a0b02eda1d",
+      "role": "conditional-age primitive and signed-kernel representation"
+    },
+    {
+      "path": "research/ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md",
+      "git_blob_sha": "975a23e5289bceea16a5eeb62362f0c004059e5d",
+      "role": "Robin spectral rates, update kernel and existing first-pole asymptotic"
+    }
+  ],
+  "literature_checked": [
+    {
+      "authors": "Antonio Di Crescenzo and Abdolsaeed Toomaj",
+      "title": "Weighted Mean Inactivity Time Function with Applications",
+      "doi": "10.3390/math10162828",
+      "use": "conditional inactivity-time function and derivative identities"
+    },
+    {
+      "authors": "Carmen Sanguesa, Francisco German Badia and Ji Hwan Cha",
+      "title": "Preservation of ageing classes in deterioration models with independent increments",
+      "doi": "10.1186/1029-242x-2014-200",
+      "use": "positive-operator preservation framework; no direct theorem for the present second-derivative comparison"
+    },
+    {
+      "authors": "Mansour Shrahili and Mohamed Kayid",
+      "title": "Laplace transform ordering of bivariate inactivity times",
+      "doi": "10.3934/math.2022728",
+      "use": "related transform-order framework for inactivity times"
+    }
+  ],
+  "established": [
+    "Exact identity integral_0^t exp(u x) H_{theta,t}(x) dx = -exp(u t) R''_{u,theta}(t)/u.",
+    "One-crossing plus R''_{rho_2,theta}(t)>=0 implies J''_{theta}(t)>=0 over the full Robin spectral support.",
+    "One-crossing differential condition is exactly a weighted future-average bound on Lambda_theta=-A_theta'/A_theta.",
+    "At a zero of R''_{u,theta}, its time derivative is u[(u+h_theta)h_theta''-2A_theta^2]/[(u+h_theta)^2+A_theta].",
+    "For all sufficiently large t, R''_{u,theta}(t)>0 uniformly for theta in [0,1] and u>=rho_2.",
+    "The continuous interpolation late-time coefficient reduces exactly to eta_2 B_X(M-1), matching the first-pole asymptotic."
+  ],
+  "open": [
+    "Prove the weighted future-average inequality for Lambda_theta in the intermediate-time Robin family, or an alternative one-crossing theorem for H.",
+    "Establish R''_{rho_2,theta}(t)>=0 on the intermediate-time interval if the one-crossing route is used.",
+    "Combine the existing short-time result, the new uniform late-time proof, and a rigorous middle-time argument to close Delta(t)>0."
+  ],
+  "computation_scope": {
+    "new_numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false,
+    "source_code_changed": false,
+    "note": "This turn contains analytic derivations and literature checks only. Existing spectral data and first-pole asymptotics were reused; no new numerical values or certificates were generated."
+  },
+  "status": "Spectral-edge reduction established; uniform late-time positivity established in the continuous interpolation representation; intermediate-time sign remains open."
+}
