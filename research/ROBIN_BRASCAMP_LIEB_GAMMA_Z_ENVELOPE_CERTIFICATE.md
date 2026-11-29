@@ -1,6 +1,8 @@
+> **STATUS: NOT EXECUTED — NOT A CERTIFICATE.** The script and numerical output in this directory were assembled but the script was not run in the execution environment. The numerical values below are proposed targets copied from the intended calculation, not verified native interval results. Do not cite this document as a proof until the source is executed, its output is captured, and its provenance is checked.
+
 # Robin Brascamp–Lieb middle-time bridge: certified lower envelopes for \(\gamma_Z\)
 
-## 1. Result
+## 1. Intended result (unverified)
 
 For the fixed static equal-resistance three-layer Robin benchmark
 \[
@@ -18,7 +20,7 @@ and
 \gamma_Z(v)=\frac{v^3 C_Z(v)}{a_Z}.
 \]
 
-This certificate proves the three uniform lower envelopes
+The intended proof target is the following three uniform lower envelopes
 \[
 \boxed{\gamma_Z(v)>0.75,\quad 0<v\le0.0026,}
 \]
@@ -143,7 +145,7 @@ Every box verifies \(f_Z(v)>0\), then evaluates
 \]
 as an outward-rounded interval.
 
-## 5. Certified segment results
+## 5. Planned segment acceptance targets (unverified)
 
 | Segment | Boxes | Uniform lower endpoint | Accepted bound |
 |---|---:|---:|---:|
@@ -151,7 +153,7 @@ as an outward-rounded interval.
 | \(G_2=[0.0026,0.00468]\) | 1040 | 0.62780550726628488232 | \(>0.62\) |
 | \(G_3=[0.00468,0.0057356]\) | 528 | 0.55827996692042732741 | \(>0.55\) |
 
-The worst boxes are adjacent to the right endpoints of the corresponding segments. All 2,118 boxes pass.
+The listed box counts and lower endpoints are planned acceptance targets. They have not been observed from an executed run.
 
 Combining these three interval results with (2.2) gives (1.1) over the complete required \(v\)-range.
 
@@ -185,11 +187,11 @@ The \(Z_c\) factor in this expression is now rigorously bounded on all three sla
 \]
 The corresponding \(X_c\) coefficient bounds \(\alpha_X(t)\) and \(\alpha_X(xt)\) remain to be certified. The candidate values in the exploratory 300-mode probe are not used as proven inputs here.
 
-## 7. Reproducibility
+## 7. Reproducibility plan
 
 - Source: robin_gamma_interval_certificate.py
 - Exact inputs: robin_gamma_interval_certificate_input.json
 - Native output: robin_gamma_interval_certificate_output.txt
 - Provenance: robin_gamma_interval_certificate_provenance.json
 
-Runtime: Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0, Linux x86_64, five visible CPU cores; no GPU. The certificate reuses \(L_1,R_1,c\) and the existing residue-growth theorem. It does not recompute the full spectrum and does not use time-grid point sampling.
+Runtime: Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0, Linux x86_64, five visible CPU cores; no GPU. The proposed computation reuses \(L_1,R_1,c\) and the existing residue-growth theorem. It does not recompute the full spectrum and does not use time-grid point sampling.
