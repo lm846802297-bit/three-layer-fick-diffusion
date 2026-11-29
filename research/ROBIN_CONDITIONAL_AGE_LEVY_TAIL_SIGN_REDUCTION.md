@@ -270,6 +270,35 @@ This identifies the terminal positive contribution and the competing interior si
 
 The Weyl term reproduces the previously obtained short-time coefficient \(9/121\); the present note does not replace the existing short-time remainder certificate.
 
+
+
+The spectral representation also gives an exact logarithmic-slope identity. Define the probability measure
+\[
+\nu_y(du)=\frac{m(u)e^{-uy}}{\Pi_Z(y)}\,du.
+\]
+Then
+\[
+\boxed{
+-\frac{d}{dy}\log\Pi_Z(y)=\mathbb E_{\nu_y}[U]\ge\rho_2,
+\qquad
+\frac{d^2}{dy^2}\log\Pi_Z(y)=\operatorname{Var}_{\nu_y}(U)\ge0.
+}
+\tag{5.3}
+\]
+Consequently \(x\mapsto\Pi_Z(t-x)\) is increasing and log-convex, with
+\[
+\frac{d}{dx}\log\Pi_Z(t-x)\ge\rho_2.
+\]
+In particular, for \(0\le x_1<x_2<t\),
+\[
+\boxed{
+\frac{\Pi_Z(t-x_2)}{\Pi_Z(t-x_1)}
+\ge e^{\rho_2(x_2-x_1)}.
+}
+\tag{5.4}
+\]
+This gives a model-specific exponential amplification of the terminal negative lobe in (4.2). It is a structural property of the exact Robin spectral intervals, not a numerical estimate.
+
 ## 6. Relation to mean inactivity time literature
 
 The conditional age mean
@@ -305,7 +334,7 @@ Relevant background:
 - Y. Yu, “Stochastic Ordering of Exponential Family Distributions and Their Mixtures,” *Journal of Applied Probability* **46** (2009), 244–254, DOI [10.1239/jap/1238592127]. Relative log-concavity gives reversed-hazard ordering under its endpoint hypotheses, but not the derivative ordering \(h_T'<h_X'\).
 - M. Ernst, G. Reinert and Y. Swan, “First-order covariance inequalities via Stein's method,” *Bernoulli* **26** (2020), 2051–2081, DOI [10.3150/19-BEJ1182]. This supplies the covariance/Stein representation used in the Green-kernel route.
 
-## 7. Exact remaining sign problem
+## 8. Exact remaining sign problem
 
 The continuous spectral interpolation is now equivalent to
 \[
