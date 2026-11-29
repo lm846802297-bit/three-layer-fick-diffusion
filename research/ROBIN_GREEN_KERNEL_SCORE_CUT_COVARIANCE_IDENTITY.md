@@ -180,3 +180,64 @@ U\sim p_{t,\theta}.
 At \(a=u_\psi\), prove a strict sign or a quantitative lower bound for \(D_t(a)\). The Robin spectral representation of \(\ell_Z\), together with the exact conditional density \(p\), is the appropriate input. The U-shaped curvature profile means a generic monotonicity argument is insufficient.
 
 No numerical scan, spectral recomputation, or sign claim for \(D_t(u_\psi)\) is made here.
+
+
+## 7. The cut-covariance derivative is a centered score
+
+For fixed \(t,\theta\), abbreviate
+\[
+g(a)=\ell_\theta(t-a),\qquad
+h=h_\theta(t)=\int_0^t p(u)g(u)\,du,
+\]
+and
+\[
+H(a)=w(P(a))
+=P(a)h-\int_0^a p(u)g(u)\,du.
+\]
+Differentiating this exact expression gives the additional identity
+\[
+\boxed{
+H'(a)=p(a)[h-g(a)].
+}
+\tag{7.1}
+\]
+Thus the derivative of the Green transform at a probability cut is the conditional density times the difference between the global mean score and the score at the cut.
+
+Since
+\[
+g'(a)=C_\theta(t-a),
+\]
+the Robin curvature sign pattern controls the critical points of \(H\). If \(C_\theta\) is positive before one curvature zero and negative after it as a function of its own argument, then \(g(a)\) is U-shaped: it decreases until \(a=t-z_*\) and increases afterwards. The equation
+\[
+g(a)=h
+\]
+therefore has at most two solutions. Hence \(H(a)\) has at most two interior critical points.
+
+The endpoint conditions are
+\[
+H(0)=H(t)=0.
+\]
+Together with the one-sign-change conclusion for \(w\) from the TP2 Green transform, (7.1) supplies a useful geometric description: the unique zero of \(w\), if it exists, is controlled by the cumulative signed area of the centered score \(h-g(a)\):
+\[
+\boxed{
+H(a)=\int_0^a p(u)[h-g(u)]\,du.
+}
+\tag{7.2}
+\]
+The zero-location problem is therefore a one-dimensional centered-score balance, rather than a two-dimensional curvature integral.
+
+At the base-score cut \(a=u_\psi\), the exact value is still the conditional-mean difference (3.3). Equation (7.1) adds its local slope:
+\[
+\boxed{
+\frac{d}{da}w(P(a))\bigg|_{a=u_\psi}
+=p(u_\psi)\left[
+h_\theta(t)-\ell_\theta(t-u_\psi)
+\right].
+}
+\tag{7.3}
+\]
+This can be used to bracket the Green zero from a certified value at \(u_\psi\) and a certified sign of the centered score on a short interval around it.
+
+For \(t\le z_*\), \(g'(a)=C_\theta(t-a)>0\) for the endpoint family, so \(g\) is increasing. Its global mean \(h\) is crossed once, and \(H'\) changes from positive to negative. With \(H(0)=H(t)=0\), this gives \(H(a)>0\) in the interior, recovering the positive Green-transform regime.
+
+For \(t>z_*\), \(g\) is U-shaped and the mean equation can have two roots. The signs of the two centered-score crossings and the cumulative balance (7.2) determine whether \(H\) has the required negative-to-positive zero. No sign of \(H(u_\psi)\) is inferred from U-shape alone.
