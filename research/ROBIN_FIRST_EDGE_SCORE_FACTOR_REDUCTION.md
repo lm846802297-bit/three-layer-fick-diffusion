@@ -54,7 +54,7 @@ Thus the exact upward-crossing criterion is
 }
 \tag{1.5}
 \]
-This is strictly weaker than requiring \((\log h_\theta)''\ge0\). It allows \(\psi_\theta'<0\), provided the second, positive score-gap term compensates it.
+This is the exact zero-crossing criterion. Its correction term has no fixed sign across the full time axis; the reverse-hazard-gap form in the companion note separates the regimes \(h_\theta<u/2\) and \(h_\theta\ge u/2\).
 
 ## 2. The score lower bound transfers through the Lévy interpolation
 
