@@ -135,3 +135,5 @@
 - [Green 核零点的 score-cut 协方差恒等式](ROBIN_GREEN_KERNEL_SCORE_CUT_COVARIANCE_IDENTITY.md)：分部积分得到 \(w(P(a))=P(a)(1-P(a))[\mathbb E(\ell_Z(t-U)\mid U>a)-\mathbb E(\ell_Z(t-U)\mid U<a)]\)，并进一步得到 \(\frac d{da}w(P(a))=p(a)[h_T(t)-\ell_Z(t-a)]\)。零点问题化为中心化延迟 score 的累计面积平衡。曲率正区间内 \(w>0\) 可由 score 单调性直接推出；U 形曲率区间的条件均值差仍待定量估计。
 
 - [U 形 score 的早尾占优判据](ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md)：将 score-cut 协方差拆成右侧正贡献、左侧恢复贡献与早 \(U\) 尾负贡献；并证明对任意固定 cut \(a\)，在 \(a<t\le t_0(a)<a+z_*\) 有 \(w(P_t(a))>0\)。其中 \(t_0(a)\) 是唯一解 \(\ell_Z(t_0)=\ell_Z(t_0-a)\)，唯一性由 \(D_0'(t)=C_Z(t-a)-C_Z(t)>0\) 得到。对 \(a=u_\psi\in(0.0144,0.0145)\) 直接适用；\(t_0\) 的数值括区和之后的早尾占优仍待处理。
+
+- U 形 score 的进一步解析：定义 score 反射映射 \(\mathcal R(s)\)（其有效域为 \(s\in(s_-,z_*)\)，其中 \(\ell_Z(s_-)=-\rho_2\)），满足 \(\ell_Z(\mathcal R(s))=\ell_Z(s)\)。得到 \(v_0(t,a)=t-\mathcal R(t-a)\)、\(\partial_t v_0=1-\mathcal R'(t-a)>1\)，以及 \(t_0'(a)\in(0,1)\)。这精确描述早尾负贡献区间从零开始的生成与扩张；尚未给出 \(L_-\) 与正贡献的最终比较。详见 ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md §9。
