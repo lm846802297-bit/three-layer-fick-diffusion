@@ -743,3 +743,23 @@ This removes the score-shape obstruction from route A. The remaining route-A acc
 \right]>A_X(t)
 \]
 on the time range where the conditional density is log-concave, together with the required treatment of the remaining times. The existing short-time BL certificate covers \(0<t\le10^{-4}\); the middle-time merge result must be checked against its actual source and dependency files before it is used as a completed certificate.
+
+
+## 9. Updated Brascamp--Lieb status
+
+The archived \(\alpha_X\), \(\gamma_Z\), phase-mass, and score-ratio envelope outputs give a positive Brascamp--Lieb margin through the first curvature zero \(z_*<0.01103\). An independent interval checker of the deterministic merge arithmetic gives
+\[
+\boxed{
+\frac{\mathbb E_{\pi_t}[\mathcal H_t(U)]}{A_X(t)}
+>1.0369359057,\qquad 0<t\le z_*.
+}
+\]
+Thus
+\[
+\boxed{\Delta(t)>0,\qquad 0<t\le z_*<0.01103.}
+\]
+The new checker and its provenance are archived in ROBIN_BRASCAMP_LIEB_MERGE_RECHECK.md and the four robin_bl_merge_recheck_* files.
+
+Dependency boundary: the original alpha-X and gamma-Z source files are absent from the current branch tree, although their native outputs and provenance records remain. The new checker verifies the merge arithmetic conditional on those archived envelope outputs; it does not recompute those upstream interval certificates.
+
+The remaining time range \(t>z_*\) is still open for the full renewal comparison. The first-edge/interpolation route remains the main candidate for this range.
