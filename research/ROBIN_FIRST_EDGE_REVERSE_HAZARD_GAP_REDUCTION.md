@@ -16,7 +16,7 @@ A_\theta=h_\theta r_\theta.
 At a zero of \(Q_{u,\theta}=R_{u,\theta}''\), the exact crossing numerator is
 \[
 N_{u,\theta}
-=(u+h_\theta)h_\theta''-3A_\theta^2.
+=(u+h_\theta)h_\theta''-2A_\theta^2.
 \]
 The score-coordinate expression already established is
 \[
@@ -34,7 +34,7 @@ substitution and collection of terms give the exact identity
 \boxed{
 N_{u,\theta}
 =h_\theta\left[
-(u-2h_\theta)r_\theta^2
+(u-h_\theta)r_\theta^2
 -(u+h_\theta)r_\theta'
 \right].
 }
@@ -45,7 +45,7 @@ Equivalently,
 \boxed{
 \frac{N_{u,\theta}}{h_\theta}
 =(u+h_\theta)(\log h_\theta)''
-+(u-2h_\theta)\bigl((\log h_\theta)'\bigr)^2.
++(u-h_\theta)\bigl((\log h_\theta)'\bigr)^2.
 }
 \tag{1.2}
 \]
@@ -55,25 +55,25 @@ This is an algebraic identity for every \(u>0\), \(t>0\), and interpolation para
 
 Set \(u=\rho_2\). On any region where
 \[
-h_\theta(t)<\frac{\rho_2}{2},\qquad r_\theta'(t)<0,
+h_\theta(t)<\rho_2,\qquad r_\theta'(t)<0,
 \]
 both terms in (1.1) are strictly positive. Hence every zero of \(Q_{\rho_2,\theta}\) in that region is a strict upward crossing.
 
 This reduces the previous compensation inequality to two scalar shape questions:
 \[
-h_\theta<\frac{\rho_2}{2},\qquad
+h_\theta<\rho_2,\qquad
 (\log h_\theta)''>0.
 \]
-The region \(h_\theta\ge\rho_2/2\) remains separate. There the squared-gap term in (1.1) is nonpositive, and one needs the quantitative inequality
+The region \(h_\theta\ge\rho_2\) remains separate. There the squared-gap term in (1.1) is nonpositive, and one needs the quantitative inequality
 \[
 \boxed{
 -r_\theta'(t)>
-\frac{2h_\theta(t)-\rho_2}{h_\theta(t)+\rho_2}
+\frac{h_\theta(t)-\rho_2}{h_\theta(t)+\rho_2}
 r_\theta(t)^2.
 }
 \tag{2.1}
 \]
-The proof strategy should therefore be split at the level set \(h_\theta=\rho_2/2\), rather than trying to prove \(N_{\rho_2,\theta}>0\) everywhere.
+The proof strategy should therefore be split at the level set \(h_\theta=\rho_2\), rather than trying to prove \(N_{\rho_2,\theta}>0\) everywhere.
 
 ## 3. Exact conditional representation of the interpolation gap
 
