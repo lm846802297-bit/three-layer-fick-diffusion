@@ -196,3 +196,35 @@ Not established:
 - uniformity over \(0\le\theta\le1\).
 
 The next analytic step is to estimate the two weighted curvature moments in (3.2)--(3.3) from the Robin spectral representation of \(C_\theta\), then use the resulting zero-location information to close the area inequality. No numerical scan or new spectrum computation is claimed here.
+
+
+## 7. Immediate early-time sign transfer
+
+If
+\[
+C_\theta(s)>0\qquad(0<s<t),
+\]
+then the source in (1.1) is strictly positive. Since the Dirichlet Green function \(G(x,y)\) is strictly positive in the open square,
+\[
+w_{t,\theta}(x)>0\qquad(0<x<1).
+\]
+Consequently,
+\[
+\boxed{
+\psi_X'(u)<0\quad(0<u<t)
+\quad\Longrightarrow\quad
+\psi_\theta'(t)<0.
+}
+\tag{7.1}
+\]
+This implication requires no zero-location or positive/negative area comparison.
+
+For the endpoint \(Z_c\), the archived curvature certificate gives
+\[
+\gamma_Z(s)>0.55,\qquad 0<s\le0.0057356,
+\]
+so \(C_1(s)>0\) on that interval. Thus (7.1) applies whenever \(t\le0.0057356\) and the base score derivative is known to be negative throughout \((0,t)\).
+
+The base sign is interval-certified from \(0.0015\) onward up to \(0.0144\), but the optical segment \((0,0.0015)\) still needs the independent outward-rounded derivative remainder check. Therefore (7.1) is an exact transfer theorem; its full numerical application on the entire interval \(0<t\le0.0057356\) remains conditional on that short-time base-score check.
+
+For general \(0\le\theta<1\), the same conclusion holds on any interval where \(C_\theta>0\). The endpoint \(Z_c\) curvature certificate is not automatically a uniform-in-\(\theta\) certificate.
