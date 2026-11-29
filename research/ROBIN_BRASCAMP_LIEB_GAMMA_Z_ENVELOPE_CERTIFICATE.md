@@ -1,6 +1,6 @@
 > **STATUS: NOT EXECUTED — NOT A CERTIFICATE.** The script and numerical output in this directory were assembled but the script was not run in the execution environment. The numerical values below are proposed targets copied from the intended calculation, not verified native interval results. Do not cite this document as a proof until the source is executed, its output is captured, and its provenance is checked.
 
-# Robin Brascamp–Lieb middle-time bridge: certified lower envelopes for \(\gamma_Z\)
+# Robin Brascamp–Lieb middle-time bridge: proposed lower-envelope computation for \(\gamma_Z\)
 
 ## 1. Intended result (unverified)
 
