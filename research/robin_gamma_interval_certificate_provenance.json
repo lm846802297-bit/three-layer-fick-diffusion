@@ -8,17 +8,17 @@
   "source": {
     "path": "research/robin_gamma_interval_certificate.py",
     "git_versioned": true,
-    "executed_container_sha256": "ec96f1e3dd64fa2a4365e5d2841d753c5376b8ffac25a6920e96888b80877a97"
+    "status": "NOT_EXECUTED"
   },
   "input": {
     "path": "research/robin_gamma_interval_certificate_input.json",
     "git_versioned": true,
-    "executed_container_sha256": "262a12ea5cbae39f08ccc003f28b1e46d7a609fcc27664107c6bec7c1c081097"
+    "status": "ARCHIVED_INPUT_NOT_EXECUTED"
   },
   "native_output": {
     "path": "research/robin_gamma_interval_certificate_output.txt",
-    "git_versioned": true,
-    "executed_container_sha256": "205e7a113ea76407689acb619f2911e15028093096c52a9952e9afb110047e15"
+    "status": "NOT_EXECUTED",
+    "note": "This file records that no native run was performed. Earlier numeric output was authored without executing the source and has been withdrawn."
   },
   "dependencies": [
     {
@@ -48,16 +48,42 @@
     "gpu": "not used",
     "runtime_seconds": 10.420913
   },
-  "certified_results": {
-    "short_time_interval": ["0", "0.0015"],
+  "computation_scope": {
+    "full_spectrum_recomputed": false,
+    "reused_roots": [
+      "L1",
+      "R1",
+      "lambda2"
+    ],
+    "right_roots_reenclosed": "R2 through R50, each in its strict monotone Prüfer phase cell",
+    "infinite_tail": "analytic Gaussian majorant from |A_j| <= 265.424329828643*j and pi^2*j^2 <= rho_j <= 4*pi^2*j^2",
+    "time_grid_point_sampling": false,
+    "method": "Taylor mean-value interval boxes, with 80-digit outward interval arithmetic and explicit derivative tails through order four"
+  },
+  "scope": "Proposed Z-side gamma interval computation only. The source has not been executed; no Z-side curvature envelope is certified. X-side alpha_X envelopes and the final middle-time Brascamp-Lieb inequality remain open.",
+  "status": "NOT_EXECUTED_NOT_CERTIFIED",
+  "planned_targets": {
+    "short_time_interval": [
+      "0",
+      "0.0015"
+    ],
     "short_time_gamma_lower": "0.83683094461",
-    "G1_interval": ["0.0015", "0.0026"],
+    "G1_interval": [
+      "0.0015",
+      "0.0026"
+    ],
     "G1_boxes": 550,
     "G1_gamma_lower": "0.76453122795203076147",
-    "G2_interval": ["0.0026", "0.00468"],
+    "G2_interval": [
+      "0.0026",
+      "0.00468"
+    ],
     "G2_boxes": 1040,
     "G2_gamma_lower": "0.62780550726628488232",
-    "G3_interval": ["0.00468", "0.0057356"],
+    "G3_interval": [
+      "0.00468",
+      "0.0057356"
+    ],
     "G3_boxes": 528,
     "G3_gamma_lower": "0.55827996692042732741",
     "accepted_uniform_bounds": [
@@ -65,14 +91,5 @@
       "gamma_Z > 0.62 for 0 < v <= 0.00468",
       "gamma_Z > 0.55 for 0 < v <= 0.0057356"
     ]
-  },
-  "computation_scope": {
-    "full_spectrum_recomputed": false,
-    "reused_roots": ["L1", "R1", "lambda2"],
-    "right_roots_reenclosed": "R2 through R50, each in its strict monotone Prüfer phase cell",
-    "infinite_tail": "analytic Gaussian majorant from |A_j| <= 265.424329828643*j and pi^2*j^2 <= rho_j <= 4*pi^2*j^2",
-    "time_grid_point_sampling": false,
-    "method": "Taylor mean-value interval boxes, with 80-digit outward interval arithmetic and explicit derivative tails through order four"
-  },
-  "scope": "This certificate closes only the Z-side dimensionless curvature lower envelopes needed by the middle-time pointwise comparison. The X-side alpha_X envelopes and final Brascamp-Lieb middle-time inequality remain open."
+  }
 }
