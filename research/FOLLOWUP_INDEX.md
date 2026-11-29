@@ -143,3 +143,5 @@
 - [Green score-cut 的晚时间正性与 size-bias CDF 表示](ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md)：由 \(\partial_aH_t(a)=p_t(a)[h_T(t)-\ell_Z(t-a)]\) 及 \(\ell_Z(s)<-\rho_2<0\)（\(s>z_*\)）证明 \(H_t(a)>0\) 对所有 \(t\ge a+z_*\)；并得到 \(H_t(a)=p_t(a)-h_T(t)[P_t^0(a)-P_t^-(a)]\)，即边界密度减去 size-bias CDF gap。结合早区间 \(a<t\le t_0(a)\) 的既有结果，剩余 cut 零点问题缩至 \(t_0(a)<t<a+z_*\)。
 
 - [基础 score 转折点处 Green 截点的全时间正性定理](ROBIN_GREEN_CUT_POSITIVITY_ALL_TIMES.md)：利用 \(a=u_\psi>z_*\)、端点差 \(D_0(t)=\ell_Z(t)-\ell_Z(t-a)\) 的严格单调性，分 \(a<t\le t_0(a)\)、\(t_0(a)\le t<a+z_*\)、\(t\ge a+z_*\) 三段解析证明 \(W_t(u_\psi)>0\) 对所有 \(t>u_\psi\)。这只定位 Green 变号点，不等同于完整积分 \(\psi_\theta'(t)>0\)。
+
+- [插值 score 协方差恒等式与 Green 截点局部化](ROBIN_INTERPOLATION_SCORE_COVARIANCE_AND_CUT_LOCALIZATION.md)：由分部积分得到 \(\psi_T'=\operatorname{Cov}_{p_t}(\psi_X(U),\ell_Z(t-U))\)，并写成双变量对称积分；将全时间 Green 截点正性推广到任意 \(a>z_*\)，因此 \(W_t(u)>0\) 对所有 \(u>z_*\)。进一步在基础 score 最小点处分块，得到两个时间区间中一侧块协方差严格非负，剩余困难精确归结为 mismatch strip 与两块均值差的竞争。
