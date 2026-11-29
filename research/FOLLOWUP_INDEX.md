@@ -32,6 +32,7 @@
 
 - [Robin 条件方差的精确交叉曲率核恒等式](ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md)：通过 Hoeffding 协方差表示证明 Δ(t)=∬K_t(u,v)A(u)C(t-v)dudv−A(t)，并由核归一化恒等式显示 A×A 曲率部分与条件方差精确抵消；最终符号比较仍待证明。
 - [Robin 负 Schwarzian 统一形状引理](ROBIN_NEGATIVE_SCHWARZIAN_UNIFIED_SHAPE_LEMMA.md)：证明单一条件 3(A′)²−2AA″>0 同时推出 Hθ,t 的严格单穿越和所有 R″_{u,θ} 的唯一负到正零点；该条件在光学短时与首极点晚时渐近下均严格成立，中间时间证明仍待完成。首谱边缘判据只在其唯一零点之后适用。
+- [Robin 首谱边缘曲率的唯一穿越判据](ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md)：推导 R''_{u,θ} 的短时负号、晚时正号及零点处精确导数；证明若 h_θ<ρ₂ 且 log h_θ 对数凸，则所有零点均向上穿越，结合端点符号可得唯一零点。对数凸性仍待证明。
 - [Robin 谱边缘矩判据与统一晚时正性](ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md)：将 H 的指数矩精确等于 −e^{ut}R''_{u,θ}/u；在 H 单穿越时，只需检查首谱边缘 R''_{ρ₂,θ}≥0 即可控制整个连续谱积分；并用 η₂<ρ₂ 的谱隙证明 R''_{u,θ}>0 对所有 u≥ρ₂、θ∈[0,1] 在充分晚时一致成立，精确重现首极点系数 η₂B_X(M−1)。中间时间单穿越及首边缘凸性仍待证明。
 - [Robin 条件年龄与 Lévy 尾核符号归约](ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md)：把连续谱积分化为 Jθ(t)=E[Π̄_Z(Dθ,t)]，得到 Jθ''=Fθ^{-1}∫Π̄_Z(t−x)Sθ,t(x)dx=−∫Π_Z(t−x)Hθ,t(x)dx；给出 H 的显式反向风险率表达、单穿越判据及 Π_Z(t−x) 的指数对数斜率下界。严格符号仍待完成。
 - [Robin Green 算子与连续谱因子插值](ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md)：将条件方差写成 Sturm–Liouville Green 能量；利用 η_i≤ρ_i≤σ_i 的公共中间谱，建立逐模态零膨胀指数配对，并进一步得到 Lévy 插值恒等式 Δ=∫∫[m(u)/u]R''_{u,θ} dudθ。Weyl 主项精确重现短时系数 9/121；全局符号仍需控制振荡谱计数余项。
