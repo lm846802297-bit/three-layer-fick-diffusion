@@ -326,7 +326,7 @@ D_0(t,a)=\ell_Z(t)-\ell_Z(t-a).
 At its unique zero, \(a<t_0(a)<a+z_*\), and
 \[
 \partial_tD_0=C_Z(t-a)-C_Z(t)>0,\qquad
-\partial_aD_0=C_Z(t-a)>0.
+\partial_aD_0=-C_Z(t-a)<0.
 \]
 Implicit differentiation therefore gives
 \[
