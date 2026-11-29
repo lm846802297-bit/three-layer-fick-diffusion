@@ -422,3 +422,37 @@ The exact derivation, the equivalent ODEs for \(R_i\), and the limit passage req
 `ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md`.
 
 This is a new reduction, not yet a proof of the scalar criterion. The finite-product activation interpolation must be combined with locally uniform convergence as the number of spectral factors tends to infinity; strictness in the limit must be retained.
+
+
+## 15. Continuous spectral interpolation and the Weyl coefficient
+
+The positive spectral interval count
+\[
+m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)
+\]
+gives the Lévy density
+\[
+\Pi_Z(x)=\int_0^\infty e^{-ux}m(u)\,du.
+\]
+Interpolating the subordinator by \(Z_\theta\), with Laplace transform
+\[
+\mathbb E e^{-sZ_\theta}=\exp[-\theta\phi_Z(s)],
+\]
+and differentiating \(\log F_{X+Z_\theta}(t)\) along \(\theta\), yields the exact aggregate identity
+\[
+\boxed{
+\Delta(t)=
+\int_0^1\int_0^\infty
+\frac{m(u)}u R_{u,\theta}''(t)\,du\,d\theta,
+}
+\]
+where \(R_{u,\theta}=1-F_{X+Z_\theta+E_u}/F_{X+Z_\theta}\). The integrand is not pointwise nonnegative; the exact staircase \(m(u)\) must be retained.
+
+The Weyl asymptotic \(m(u)\sim(\delta_\ell/\pi)\sqrt u\), combined with the optical profile \(F_\theta(t)\sim t^{-1/2}e^{-d_\theta^2/(4t)}\), gives
+\[
+\Delta(t)\sim\frac{d_T^2-d_X^2}{2t^3}.
+\]
+For the benchmark this coefficient is \(9/121\), matching the independent short-time certificate. The detailed derivation and the remaining oscillatory-count comparison are in
+`ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md`.
+
+This identifies the global intermediate-time problem as a signed integral against a positive spectral counting measure, with the Weyl part explicit and the Prüfer/counting staircase as the remaining correction.
