@@ -105,13 +105,7 @@ are certified, then \(\alpha_X\) and \(\gamma_Z\) are decreasing on their respec
 - \(\alpha_X(xt)\) lower: evaluate at \(u_{\max}=0.92t_{\max}\);
 - \(\gamma_Z((1-x)t)\) lower: evaluate at \(v_{\max}=0.52t_{\max}\).
 
-For \(s\le0.0015\), the existing high-frequency transfer-matrix estimates give a separate short-time lower bound for \(\alpha_X(s)\), while the existing \(Z_c\) reflection certificate gives
-\[
-\gamma_Z(s)\ge
-1-\frac{3.4s}{d_Z^2}-\frac{96822s^3}{d_Z^2},
-\qquad d_Z=\frac2{11}.
-\]
-At \(s=0.0015\), this lower bound is approximately \(0.8457\), so it is stronger than the required \(I_1\) and \(I_2\) lower targets whenever their \(v\)-range enters the short-time region.
+For \(Z_c\), the short-time reflection certificate and the new Taylor-box certificate now give the rigorous lower envelopes recorded in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md. For \(X_c\), the corresponding short-time \(\alpha_X\) bound on the full interval needed by \(u=xt\) still requires a separately recorded interval certificate; the earlier exploratory coefficient is not used as a theorem input.
 
 ## 5. Spectral Taylor-box implementation
 
@@ -133,11 +127,25 @@ The first 82 full roots and first 50 right-half roots are sufficient for the fin
 
 The pointwise middle-time task closes when the following all pass:
 
-1. \(P_X<0\) on \([0.0015,0.01103]\);
-2. \(P_Z<0\) on \([0.0015,0.0057356]\);
-3. the six endpoint evaluations certify the three rows of the envelope table in Section 3;
-4. the resulting convex endpoint comparison gives \(\mathcal H_t(xt)>1.19A(t)\) for all \(x\in[0.48,0.92]\) and \(t\in[0.0015,z_*]\).
+1. Direct interval Taylor boxes certify the three \(\alpha_X(t)\) upper bounds and the three \(\alpha_X(xt)\) lower bounds in Section 3. Proving \(P_X<0\) is an optional way to reduce these to endpoint evaluations, not a required premise.
+2. The \(\gamma_Z\) lower envelopes are already certified in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md; no \(P_Z<0\) monotonicity claim is needed.
+3. The resulting convex endpoint comparison gives \(\mathcal H_t(xt)>1.19A(t)\) for all \(x\in[0.48,0.92]\) and \(t\in[0.0015,z_*]\).
 
 The short-time theorem \(0<t\le10^{-4}\) remains independent. The interval \((10^{-4},0.0015)\) still requires a separate bridge for the full convolution inequality; this note addresses only the pointwise-curvature component of the middle-time Brascamp–Lieb route.
 
 **Status:** exact derivative identities (1.1)–(1.3) and the fixed rational-envelope calculation are established. The Taylor-box sign certificates and endpoint envelope checks must be recorded from their native interval outputs before the middle-time pointwise theorem is marked complete.
+
+
+## 7. Updated status: the \(Z_c\) curvature envelopes are certified
+
+The direct interval certificate in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proves
+\[
+\gamma_Z(v)>0.75\quad(0<v\le0.0026),\qquad
+\gamma_Z(v)>0.62\quad(0<v\le0.00468),
+\]
+\[
+\gamma_Z(v)>0.55\quad(0<v\le0.0057356).
+\]
+It uses the short-time reflection estimate on \((0,0.0015]\) and 2,118 Taylor mean-value interval boxes on the remaining three segments. This is a direct enclosure of \(\gamma_Z\); no monotonicity of \(\gamma_Z\) is assumed.
+
+The only coefficient family still needed for the pointwise harmonic-curvature bound is \(\alpha_X\). The three \(Z_c\) lower targets in Section 3 are now established.
