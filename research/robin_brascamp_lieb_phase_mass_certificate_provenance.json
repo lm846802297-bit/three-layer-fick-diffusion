@@ -1,0 +1,58 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_PHASE_MASS_CERTIFICATE.md",
+    "status": "PASS"
+  },
+  "source": {
+    "path": "research/robin_brascamp_lieb_phase_mass_certificate.py",
+    "git_blob_sha1": "2022c10bd65b74ef0263295595b5bd879e21c29a",
+    "sha256": "6e42ec58bc7ec2c60ad325db2c8e702b950c3f16ed6e8fc0c0bad45679a5ac82"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_phase_mass_certificate_input.json",
+    "sha256": "b3206e6291c8c62b3a194243c1bf8327690e354a2832d1a71712a6c36c262009"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_phase_mass_certificate_output.txt",
+    "sha256": "cc2ccbb3b0b58d2d5ed96a4885561a71714cf141d96cbad3ac2863ee78a0a28d",
+    "status": "PASS"
+  },
+  "dependencies": [
+    {
+      "path": "research/robin_brascamp_lieb_monotone_score_certificate_output.txt",
+      "role": "sup R/inf R < 1.7 transfer factor"
+    },
+    {
+      "path": "research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md",
+      "role": "z_star upper bound 0.01103"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 80,
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "seconds": 3.171125
+  },
+  "method": {
+    "left_riemann_boxes": 50001,
+    "right_riemann_boxes": 50001,
+    "step": "0.0001",
+    "Y": "5.0001",
+    "tail": "exponential tangent bound",
+    "monotonicity": "B'(gamma) <= B*(1/(2 gamma)-Delta) < 0"
+  },
+  "results": {
+    "B_L_upper": "0.09290152989229836037860264296816020583493445741991834607272220325094528886846939176396",
+    "B_R_upper": "0.0003810090609218346859609956050696531874384034588534768590199781345742268745184654769389",
+    "B_sum_upper": "0.09328253895322019506456363857322985902237286087877182293174218138551951574298785736496",
+    "phase_mass_lower": "0.9067174610467798049354363614267701409776271391212281770682578186144804842570121422397",
+    "conditional_mass_lower": "0.8511137603138992405966338436699176765448554880738939839107865316199040654832865521889"
+  },
+  "status": "PASS"
+}
