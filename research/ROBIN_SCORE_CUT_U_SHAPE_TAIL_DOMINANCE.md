@@ -348,12 +348,21 @@ t_0(0.0144)<t_0(u_\psi)<t_0(0.0145),
 \]
 without needing to know the exact value of \(u_\psi\). The two endpoint values still require a scalar root enclosure if a numerical time bracket is desired.
 
-A second useful object is the score-reflection map. For \(0<s<z_*\), let \(\mathcal R(s)>z_*\) be the unique solution of
+A second useful object is the score-reflection map. The late-time spectral asymptotic gives
+\[
+\ell_Z(s)\longrightarrow-\rho_2
+\quad(s\to\infty),
+\]
+with approach from below, while \(\ell_Z(s)\to+\infty\) as \(s\downarrow0\). Since \(\ell_Z\) has a strict minimum at \(z_*\) and \(\ell_Z(z_*)<-\rho_2\), there is a unique \(s_-\in(0,z_*)\) such that
+\[
+\ell_Z(s_-)=-\rho_2.
+\]
+For \(s\in(s_-,z_*)\), let \(\mathcal R(s)>z_*\) be the unique solution of
 \[
 \boxed{\ell_Z(\mathcal R(s))=\ell_Z(s).}
 \tag{9.2}
 \]
-Existence and uniqueness follow because \(\ell_Z\) is strictly decreasing on \((0,z_*)\), strictly increasing on \((z_*,\infty)\), and tends to \(+\infty\) at both endpoints \(0+\) and \(+\infty\). Differentiating (9.2) gives
+Existence and uniqueness follow from strict monotonicity of \(\ell_Z\) on either side of its minimum, with the right branch taking values in \((\ell_Z(z_*),-\rho_2)\). Differentiating (9.2) gives
 \[
 \boxed{
 \mathcal R'(s)
@@ -394,7 +403,7 @@ This gives an exact description of how the adverse early-\(U\) interval is born 
 
 ### Consequence for the remaining tail estimate
 
-The upper bound (4.2) can now be written with no implicit root:
+The upper bound (4.2) can now be written with no additional implicit root:
 \[
 L_-(t,a)\le
 \frac{[t-\mathcal R(t-a)]^2}{2}
