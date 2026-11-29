@@ -127,3 +127,5 @@
 - 状态校正：Q3 中间时间证书已实际运行；短时 \(q_X''\) 的反射路径三阶导数推导尚缺独立向外区间 checker，故固定基准的全时间 score-shape 定理仍标记为待完成，不能据此宣称路线 A 已完全关闭。
 
 - 首谱边缘求导复核：从 \(R'=h-(u+h)R\) 直接求导，确认在 \(R''=0\) 时的分子系数确为 \(2A^2\)；此前一次临时重算将乘积项重复计数，已撤销相应改动。当前首谱边缘判据仍为 \(N=h[(u-h)r^2-(u+h)r']\)。
+
+- [插值 score 导数的 Green 核与 TP2 归约](ROBIN_INTERPOLATION_SCORE_DERIVATIVE_GREEN_KERNEL.md)：将 \(\psi_\theta'\) 精确写为 \(\int\psi_X'(u)W_{t,\theta}(u)\,du\)，其中 \(W\) 是条件 Brownian-bridge Green 核对 \(C_{Z_\theta}\) 的积分变换；证明该核 TP2，故单次负到正变号输入的变号次数不增加。对 \(\theta=1\) 的 Robin 曲率单变号结构可推出 \(W\) 至多一次负到正变号。积分正负仍取决于 \(W\) 与 \(\psi_X'\) 的零点相对位置，尚待定量比较。
