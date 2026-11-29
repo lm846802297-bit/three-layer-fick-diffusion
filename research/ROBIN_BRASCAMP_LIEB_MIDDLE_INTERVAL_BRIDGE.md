@@ -264,7 +264,7 @@ f_Z(v)=K_Ze^{cv}g_{d_Z}(v)M_Z(v).
 
 ## 7. Updated \(Z_c\) curvature status
 
-The exploratory \(Z_c\) ranges in Section 5 have now been replaced by a direct interval certificate. The companion document ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proves
+The exploratory \(Z_c\) ranges in Section 5 have now been replaced by a direct interval certificate. The companion draft ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proposes
 \[
 \gamma_Z(v)>0.75\quad(0<v\le0.0026),
 \]
