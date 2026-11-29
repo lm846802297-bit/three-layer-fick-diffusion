@@ -260,3 +260,19 @@ f_Z(v)=K_Ze^{cv}g_{d_Z}(v)M_Z(v).
 
 目前 (3.1) 的变量变换和归一化恒等式已解析建立；(3.2) 的尾积分上界公式已解析建立，其 0.9067 数值舍入仍需补一个向外区间核验。第 2 节的系数界和第 4 节的修正因子界也仍待区间认证。短时证书仍独立成立，不受这些待办影响。
 
+
+
+## 7. Updated \(Z_c\) curvature status
+
+The exploratory \(Z_c\) ranges in Section 5 have now been replaced by a direct interval certificate. The companion document ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proves
+\[
+\gamma_Z(v)>0.75\quad(0<v\le0.0026),
+\]
+\[
+\gamma_Z(v)>0.62\quad(0<v\le0.00468),
+\qquad
+\gamma_Z(v)>0.55\quad(0<v\le0.0057356).
+\]
+The proof uses the short-time reflection expansion through \(v=0.0015\), then 2,118 Taylor mean-value interval boxes with the analytic Gaussian right-spectrum tail. It does not assume that \(\gamma_Z\) is monotone.
+
+Thus the \(Z_c\) factor in the pointwise harmonic-curvature formula is now rigorously controlled throughout the required middle-time range. The \(X_c\) factors \(\alpha_X(t)\) and \(\alpha_X(xt)\) remain to be certified; the 300-mode ranges in Section 5 remain exploratory and are not used as theorem inputs.
