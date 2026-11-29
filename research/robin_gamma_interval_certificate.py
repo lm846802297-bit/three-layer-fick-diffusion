@@ -167,8 +167,6 @@ lines=[
  "reused low roots: L1, R1, lambda2 from existing Q30 interval certificate",
  "right roots: R2,...,R50 enclosed in monotone Prüfer phase cells",
  "right residue bound: |A_j|<=265.424329828643*j; pi^2*j^2<=rho_j<=4*pi^2*j^2",
- "finite right residues: j=2,...,50; infinite tails included for f_Z derivatives through order 4",
- "each Taylor box verifies the lower interval endpoint of f_Z is strictly positive",
  f"interval precision: mpmath {mp.mp.dps} digits; mpmath.iv {iv.dps} digits; root bracket radius {CFG['right_spectrum']['root_bracket_radius']}",
  f"short-time analytic bound: gamma_Z(t) >= {mp.nstr(lo(short_gamma),18)} > 0.83 for 0<t<=0.0015"
 ]
