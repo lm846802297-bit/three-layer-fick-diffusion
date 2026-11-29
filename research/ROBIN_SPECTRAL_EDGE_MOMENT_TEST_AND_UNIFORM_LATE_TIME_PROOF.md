@@ -425,3 +425,25 @@ Still open:
 - Combine these results with the already established short-time estimate to close the full time axis.
 
 No new spectrum was computed, no time-grid scan was performed, and no unverified numerical threshold is asserted.
+
+
+## 7. Updated connection to the direct score-shape result
+
+The fixed \(\kappa=4\) base density \(f_X\) now has a certified score shape:
+\[
+q_X''>0\quad(0<t\le0.0231),\qquad
+q_X'>0\quad(t\ge0.0231),\qquad q_X(0.0231)<0.
+\]
+Hence the base reverse hazard satisfies \(h_X''\ge0\). This supplies the \(\theta=0\) endpoint information for the interpolation problem.
+
+It does not transfer automatically to \(\theta>0\). The conditional score transport still contains
+\[
+3\operatorname{Cov}_{\pi^0}(q_X,q_X')
++\kappa_{3,\pi^0}(q_X),
+\]
+and the first-edge crossing still requires a uniform sign for the compensated expression
+\[
+(\rho_2+h_\theta)\psi_\theta'
++2A_\theta h_\theta(\rho_2+\ell_\theta).
+\]
+The short-time Brascamp--Lieb route already proves \(\Delta>0\) through \(z_*<0.01103\). The spectral-edge route should now focus on the remaining \(t>z_*\) interval and connect to the uniform late-time positivity result in Section 5.
