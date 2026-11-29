@@ -1,0 +1,101 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_MIDDLE_INTERVAL_BRIDGE.md",
+    "sha256": "af4c40e983202b66611ccbb8ec6aa7c04d9f64f2abb7147f6c49fe3be8a721ca"
+  },
+  "source": {
+    "path": "research/robin_brascamp_lieb_middle_probe.py",
+    "sha256": "753914273b6c76580c6a99b67a0655fcb689b7a1eac54d4ebf80cd23366115d6"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_middle_probe_input.json",
+    "sha256": "5ebe54826cfd64c3fa28e94f8f467957cdbfb8e8180a83e83468c8c9557aba6f"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_middle_probe_output.txt",
+    "sha256": "2b53e9794cead29e283a65916f63abc55fb19aa92456e26c482ab092abd231e9"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_decimal_digits": 60,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "processor": "not exposed",
+    "gpu": "not used"
+  },
+  "method": "The exact full and right-half characteristic functions are used to seed 300 full and 300 right-half roots. Roots are refined with mpmath at 60 decimal digits. Exact residue formulas evaluate f_X, F_X, f_Z and their derivatives. Fifty-point Gauss-Legendre quadrature probes conditional masses on a truncated x interval. Fifteen-point coefficient probes identify candidate dimensionless envelopes on three time slabs.",
+  "exploratory_results": {
+    "dimensionless_A_t_ranges": {
+      "I1": [0.9471219972921093, 0.985234798894327],
+      "I2": [0.8948472860381782, 0.9471219972921093],
+      "I3": [0.8778181464309505, 0.8948472860381782]
+    },
+    "dimensionless_A_u_ranges": {
+      "I1": [0.9523757310683202, 0.9928945103813065],
+      "I2": [0.9028054735399387, 0.9764599346890153],
+      "I3": [0.8842558184292184, 0.9558892747105288]
+    },
+    "dimensionless_C_v_ranges": {
+      "I1": [0.7672000085951401, 0.989109647830798],
+      "I2": [0.6286501120518079, 0.9636878625889957],
+      "I3": [0.5590762734156559, 0.9345941376444247]
+    },
+    "central_interval": ["0.48", "0.92"],
+    "central_mass_ratio_to_truncated_core": {
+      "0.0015": 0.998593387546,
+      "0.005": 0.964430663497,
+      "0.009": 0.93353880345,
+      "0.01102": 0.925156213869
+    },
+    "sampled_pointwise_harmonic_curvature_ratio_min": {
+      "0.0015": 1.28316575731,
+      "0.005": 1.28877031584,
+      "0.009": 1.293117019,
+      "0.01102": 1.28427022049
+    },
+    "sampled_mean_harmonic_curvature_ratio_to_A_t": {
+      "0.0015": 2.36715681624,
+      "0.005": 2.18125442726,
+      "0.009": 2.03808915068,
+      "0.01102": 1.96157197884
+    }
+  },
+  "analytic_reduction": {
+    "optical_parameters": {
+      "d_X": "7/22",
+      "d_Z": "2/11",
+      "a_X": "49/968",
+      "a_Z": "2/121",
+      "a_X_over_a_Z": "49/16"
+    },
+    "phase_change_of_variables": "q^2=(4/7)*x/(1-x)",
+    "base_phase_density": "proportional to exp[-gamma*(q^2+q^-2)] on q>0",
+    "base_normalizer": "sqrt(pi)/(2*sqrt(gamma))*exp(-2*gamma)",
+    "base_central_probability_lower": ">0.9067 for x in [0.48,0.92] and t<=0.01103",
+    "sufficient_correction_factor_ratio": "sup_x R_t(x)/inf_x R_t(x)<=1.7",
+    "conditional_central_probability_if_ratio_bound_holds": ">0.851",
+    "candidate_pointwise_harmonic_curvature_lower": ">1.19*A(t)",
+    "candidate_combined_margin": ">1.01*A(t)"
+  },
+  "computation_scope": {
+    "new_spectral_roots": true,
+    "root_count_certified": false,
+    "interval_arithmetic": false,
+    "infinite_tail_certificate": false,
+    "time_grid_scan": false,
+    "time_samples": ["0.0015", "0.005", "0.009", "0.01102"],
+    "purpose": "Exploratory shape diagnostics only; no middle-time theorem is claimed."
+  },
+  "open_items": [
+    "Certify the dimensionless coefficient bounds on all three time slabs with interval-enclosed roots and analytic spectral tails.",
+    "Prove the transfer-matrix correction factor oscillation bound sup R_t/inf R_t <= 1.7.",
+    "Replace the truncated-core mass ratios by a rigorous full conditional probability bound.",
+    "Only after those checks, conclude the middle-time Brascamp-Lieb inequality."
+  ]
+}
