@@ -147,70 +147,21 @@ Not established:
 No new numerical computation or interval certificate is claimed in this note.
 
 
-## 8. Completed short- and middle-time certificates
+## 8. Current short- and middle-time certificate status
 
-The optical interval has now been closed analytically in ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md:
-\[
-q_X''(t)>2.65\times10^{10}>0,\qquad 0<t\le0.0015.
-\]
-The proof differentiates the exact high-frequency transfer-matrix factorization through three orders and bounds the longer reflected paths.
-
-The middle interval has now been closed by the outward-rounded Taylor-box certificate ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md:
+The middle interval has been closed by the outward-rounded Taylor-box certificate ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md:
 \[
 Q_3(t)=f_X'''f_X^2-3f_X'f_X''f_X+2(f_X')^3
 =f_X^3q_X''>278.82635598
 \]
 for \(0.0015\le t\le0.0231\). It uses 82 interval-enclosed global roots, 79 exact residues, the analytic Gaussian infinite tail, and 2,161 degree-8 common-centre Taylor boxes.
 
-Combining the two gives the model-specific result
+The separate optical transfer-matrix derivation proposes
 \[
-\boxed{
-q_X''(t)>0,\qquad 0<t\le0.0231,
-}
+q_X''(t)>2.65\times10^{10}>0,\qquad 0<t\le0.0015.
 \]
-or, equivalently,
-\[
-\boxed{
-S_3S_0^2-3S_1S_2S_0+2S_1^3<0,
-\qquad 0<t\le0.0231.
-}
-\]
+Its third-derivative reflected-tail constants have not yet been independently checked by an outward-rounded checker. Thus the full statement \(q_X''>0\) on \((0,0.0231]\) remains conditional on completing that verification.
 
-The remaining score-shape task is to certify \(q_X'(t)\ge0\) for all \(t\ge0.0231\), with a strict positive bridge immediately after its first zero. Once this is established, the already available \(f_X'<0\) late-time bound supplies \(q_X<0\), and the score-convexity lemma closes \(h_X''\ge0\) for the fixed benchmark.
+The late-time certificate establishes \(q_X'(t)>0\) for \(t\ge0.0231\), and the score value at \(0.0231\) is rigorously negative. The complete score-shape conclusion \(h_X''\ge0\) therefore still depends on the short-time derivative verification.
 
-This still does not by itself close the original renewal inequality: the separate Brascamp--Lieb harmonic-curvature comparison remains necessary. The all-\(\theta\) spectral-edge route is also independent.
-
-
-## 9. Completed global score-shape criterion for the fixed benchmark
-
-The short-time transfer-matrix derivation and the middle-time interval certificate together establish
-\[
-q_X''(t)>0,\qquad 0<t\le0.0231.
-\]
-The new Q2 bridge and first-pair certificate establish
-\[
-q_X'(t)>0,\qquad t\ge0.0231,
-\]
-and
-\[
-q_X(0.0231)<0.
-\]
-The short-time score asymptotic gives \(q_X'(t)<0\) near zero. Since \(q_X''>0\) up to \(0.0231\), \(q_X'\) is strictly increasing there and has exactly one zero \(t_c\in(0,0.0231)\). Since \(q_X\) decreases before \(t_c\),
-\[
-q_X(t_c)<q_X(0.0231)<0.
-\]
-For \(t\ge t_c\), \(q_X'>0\) and \(q_X(t)\) increases to the negative limit \(-\eta_2\), hence \(q_X(t)<0\) throughout that region.
-
-Therefore the score-shape hypothesis of ROBIN_SCORE_CONVEXITY_LEMMA.md is established for the fixed \(\kappa=4\) benchmark:
-\[
-\boxed{
-q_X''\ge0\text{ wherever }q_X'<0,\qquad
-q_X\le0\text{ wherever }q_X'\ge0.
-}
-\]
-The lemma consequently yields
-\[
-\boxed{h_X''(t)\ge0\quad(t>0).}
-\]
-
-This closes the score-shape part of route A. It does not yet close the renewal comparison, whose separate Brascamp--Lieb harmonic-curvature inequality remains to be completed.
+The original renewal comparison additionally requires the Brascamp--Lieb harmonic-curvature inequality beyond its certified interval. The all-\(\theta\) spectral-edge route is independent.
