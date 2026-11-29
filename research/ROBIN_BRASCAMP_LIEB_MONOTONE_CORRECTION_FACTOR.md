@@ -326,3 +326,38 @@ would yield
 closing the Brascamp–Lieb middle-time inequality.
 
 **Current status:** the exact monotone correction-factor identity and both short-time score signs are proved. The two remaining score-sign intervals, endpoint ratio, and three-slab curvature bounds remain to be interval-certified. No middle-time theorem is claimed yet.
+
+
+## 8. Updated status: score signs and endpoint oscillation are now certified
+
+The previously open checks in Section 6 have now been completed by the companion interval certificate
+`ROBIN_BRASCAMP_LIEB_MONOTONE_CORRECTION_CERTIFICATE.md`.
+
+For the fixed \(\kappa=4\) benchmark, the certificate proves
+\[
+\chi_X(t)>0,\qquad \chi_Z(t)<0,\qquad 0<t\le0.01103.
+\]
+The short-time portions are analytic:
+\[
+\chi_X(t)>4.8\quad(0<t\le0.002),\qquad
+\chi_Z(t)<-4.6\quad(0<t\le0.0015).
+\]
+The remaining intervals are covered by 45,150 and 47,651 interval mean-value boxes, respectively, with 70-digit interval arithmetic and the previously proved analytic spectral tails. The uniform bounds are
+\[
+\chi_X(t)>0.822970031365,\qquad
+\chi_Z(t)<-9.860934807153.
+\]
+
+The exact high-frequency normalizations give
+\[
+E(0.01103)=\frac{M_X(0.01103)}{M_Z(0.01103)}
+\in[1.6683758207896382,\ 1.6683758207896630].
+\]
+Since \(E'(t)>0\), it follows that
+\[
+\boxed{
+\frac{\sup_x\mathcal R_t(x)}{\inf_x\mathcal R_t(x)}
+=E(t)<1.7,\qquad 0<t\le z_*.
+}
+\]
+Thus the correction-factor oscillation part of the middle-time bridge is closed. The pointwise harmonic-curvature estimate in Section 2 remains a separate open certification task; no middle-time theorem is inferred yet.
