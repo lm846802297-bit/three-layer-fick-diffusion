@@ -43,8 +43,9 @@
 - [Robin 谱更新核与反向风险率导数比较](ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md)：将曲率积分化为 h_T'，建立 Robin 更新核的加法分解、score-renewal 历史输运，并给出中间时间的单峰权重曲率竞争判据。
 - [更新核推导的 provenance](ROBIN_SPECTRAL_RENEWAL_KERNEL_PROVENANCE.json)
 - [中间时间区域的加权 Poincaré 谱算子](MIDDLE_TIME_WEIGHTED_POINCARE_OPERATOR.md)：给出加权 Sturm–Liouville、Muckenhoupt 与 Chen–Wang 上界；进一步得到精确 score-covariance 曲率恒等式，并证明其正权重严格单峰。
-- [Brascamp–Lieb 无量纲曲率单调性归约](ROBIN_BRASCAMP_LIEB_DIMENSIONLESS_CURVATURE_MONOTONICITY.md)：将 α_X'(t) 与 γ_Z'(t) 的符号分别精确归约为无除法的谱多项式 P_X、P_Z；给出四段端点包络的固定验收目标，尚未将其标记为已认证。
-- [Robin 中间时间 Brascamp–Lieb 桥](ROBIN_BRASCAMP_LIEB_MIDDLE_INTERVAL_BRIDGE.md)：把调和曲率比较化为无量纲点态界与主相位条件质量；主相位经精确变量变换得到解析尾界，Robin 修正因子和系数包络仍待区间认证。
+- [Brascamp–Lieb 无量纲曲率归约](ROBIN_BRASCAMP_LIEB_DIMENSIONLESS_CURVATURE_MONOTONICITY.md)：给出 α_X、γ_Z 的无量纲调和曲率公式及其单调性判据；Z 侧下界现已由独立 Taylor-box 证书完成，X 侧 α_X 系数仍待区间认证。
+- [Brascamp–Lieb 的 Z 侧无量纲曲率下界证书](ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md)：对 κ=4 基准，短时反射解析界加 2,118 个 Taylor 均值区间盒，证明 γ_Z>0.75（v≤0.0026）、>0.62（v≤0.00468）、>0.55（v≤0.0057356）；不使用 γ_Z 单调性假设。配套源码、输入、原生输出与 Provenance 已归档。
+- [Robin 中间时间 Brascamp–Lieb 桥](ROBIN_BRASCAMP_LIEB_MIDDLE_INTERVAL_BRIDGE.md)：把调和曲率比较化为无量纲点态界与主相位条件质量；主相位经精确变量变换得到解析尾界，Z 侧曲率下界已认证，X 侧系数与修正因子仍待区间认证。
 - [中间时间 300 模探索源码](robin_brascamp_lieb_middle_probe.py)、[输入](robin_brascamp_lieb_middle_probe_input.json)、[原生输出](robin_brascamp_lieb_middle_probe_output.txt) 与 [Provenance](robin_brascamp_lieb_middle_probe_provenance.json)：仅作高精度形状探测，不作为区间证明。
 - [Brascamp–Lieb 短时条件方差证书](ROBIN_BRASCAMP_LIEB_SHORT_TIME_CERTIFICATE.md)：对 κ=4 静态等阻力基准，在 0<t≤10^-4 证明 h_X'(t)-h_T'(t)>0.017/t^3；以精确三层传递矩阵、可微反射余项、条件分布集中和 Brascamp–Lieb 方差界得到显式裕量。
 - 配套认证文件：robin_brascamp_lieb_short_time_certificate.py、robin_brascamp_lieb_short_time_certificate_input.json、robin_brascamp_lieb_short_time_certificate_output.txt、robin_brascamp_lieb_short_time_certificate_provenance.json。
