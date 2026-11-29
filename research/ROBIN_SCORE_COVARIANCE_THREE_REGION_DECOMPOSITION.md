@@ -171,7 +171,7 @@ The natural local quantities are
 \sim \frac12\psi_X''(a)(u-a)^2,
 \qquad
 g_t(u)-g_t(b)
-\sim \frac12 C_Z(z_*)(u-b)^2.
+\sim -\frac12 C_Z'(z_*)(u-b)^2.
 \]
 The two minima can be separated by at most \(|a-b|\), so a local mismatch estimate should scale with a fourth-order power of that separation, while the outer same-direction regions contribute positive quadratic-profile covariance.
 
