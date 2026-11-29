@@ -191,3 +191,77 @@ Not established:
 - positivity of the full interpolation score derivative.
 
 No new numerical computation or spectrum recalculation is claimed.
+
+
+## 8. Derivative-kernel representation: the four sign quadrants
+
+For \(U\sim p_t\), let
+\[
+K_t(u,v)=P_t(u\wedge v)[1-P_t(u\vee v)].
+\]
+The one-dimensional covariance identity for absolutely continuous \(r,s\) is
+\[
+\boxed{
+\operatorname{Cov}_{p_t}(r(U),s(U))
+=\int_0^t\int_0^t r'(u)s'(v)K_t(u,v)\,du\,dv.
+}
+\tag{8.1}
+\]
+It follows by writing \(r(U)-\mathbb E r(U)\) and \(s(U)-\mathbb E s(U)\) as integrated centered indicators, or by two integrations by parts. The kernel is symmetric and strictly positive in the open square.
+
+Apply (8.1) to \(r=\psi_X\) and \(s=g_t\):
+\[
+\boxed{
+\psi_T'(t)=
+\int_0^t\int_0^t
+\psi_X'(u)C_Z(t-v)K_t(u,v)\,du\,dv.
+}
+\tag{8.2}
+\]
+The two derivative sign changes are at \(u=a=u_\psi\) and \(v=b=t-z_*\). Thus (8.2) splits into four exact quadrants:
+\[
+\begin{aligned}
+\psi_T'={}&
+\underbrace{\int_{u<a,v<b}|\psi_X'(u)|C_Z(t-v)K_t}_{++}\\
+&+\underbrace{\int_{u>a,v>b}\psi_X'(u)|C_Z(t-v)|K_t}_{++}\\
+&-\underbrace{\int_{u<a,v>b}|\psi_X'(u)||C_Z(t-v)|K_t}_{-}\\
+&-\underbrace{\int_{u>a,v<b}\psi_X'(u)C_Z(t-v)K_t}_{-}.
+\end{aligned}
+\tag{8.3}
+\]
+All integrals are over the indicated rectangles. The first two are positive; the last two are negative.
+
+This is a sharper accounting than the three-region pair decomposition: it isolates the entire difficulty into two cross-quadrant integrals. Moreover, the same symmetric kernel \(K_t\) weights both, so comparison can exploit its TP2 structure.
+
+## 9. A useful symmetry reduction of the two negative quadrants
+
+By symmetry \(K_t(u,v)=K_t(v,u)\), the second negative term in (8.3) can be rewritten as
+\[
+\int_{u>a,v<b}\psi_X'(u)C_Z(t-v)K_t(u,v)\,du\,dv
+=
+\int_{u<b,v>a}\psi_X'(v)C_Z(t-u)K_t(u,v)\,du\,dv.
+\]
+Hence the two negative rectangles can be combined on the common region
+\[
+0<u<\min(a,b),\qquad \max(a,b)<v<t
+\]
+only when the two cut orderings permit such a mapping; in general their domains are distinct and must remain separate.
+
+The useful consequence is that TP2 comparisons should be applied to the ratios
+\[
+\frac{K_t(u_2,v)}{K_t(u_1,v)}
+\quad\text{or}\quad
+\frac{K_t(u,v_2)}{K_t(u,v_1)},
+\]
+which are monotone in the other coordinate. A possible proof strategy is to compare each negative rectangle against a corresponding slice of one of the positive rectangles by monotone likelihood ratio, rather than bounding the four integrals independently.
+
+No such rectangle domination is asserted yet. The exact acceptance target is
+\[
+\boxed{
+I_{++}^{(1)}+I_{++}^{(2)}
+>
+I_{-+}+I_{+-}.
+}
+\tag{9.1}
+\]
+This is the derivative-kernel form of the original positive-area comparison and is the most localized form currently available.
