@@ -3,7 +3,7 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md",
-    "git_blob_sha": "4a716be7f9b8d1e4719dbb80046564e004486787"
+    "git_blob_sha": "f156c71ea25213683828457e1702dfd991eab047"
   },
   "dependencies": [
     {
