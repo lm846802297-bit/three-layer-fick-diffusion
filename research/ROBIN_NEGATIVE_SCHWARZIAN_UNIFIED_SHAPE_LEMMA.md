@@ -366,3 +366,18 @@ It is sufficient for both the one-crossing of \(H_{\theta,t}\) and the unique-ze
 The final global inequality \(\Delta(t)>0\) is not claimed. The first-edge criterion applies only after the unique first-edge zero; the interval from the end of the existing short-time certificate to that zero remains open.
 
 No numerical scan, new spectral-root computation, or interval certificate was performed in this step.
+
+
+## 9. Score-coordinate form
+
+The common score-coordinate identities are now recorded in
+`ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md`:
+\[
+\frac{\mathfrak S_\theta}{h_\theta^2}
+=
+3\left(q_\theta'+\frac{2h_\theta r_\theta}{3}\right)^2
++r_\theta^2\left(q_\theta^2-\frac43h_\theta^2\right)
++2r_\theta q_\theta'',
+\qquad r_\theta=h_\theta-q_\theta.
+\]
+This gives a sharper pointwise sufficient test than replacing the square term by zero. The companion first-edge crossing numerator is expressed in the same variables there. The intermediate-time sign of these score expressions remains open.
