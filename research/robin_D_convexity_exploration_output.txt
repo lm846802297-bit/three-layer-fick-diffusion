@@ -1,0 +1,40 @@
+ROBIN_D_CONVEXITY_EXPLORATION: COMPLETED
+status: exploratory high-precision spectral truncation; NOT an interval certificate
+benchmark: static equal-resistance three-layer Robin; kappa=4
+X density modes: 100; Z right-half density modes: 100
+arithmetic: mpmath 60 decimal digits; roots seeded by floating scans and refined with findroot
+interval arithmetic: not used; infinite spectral tails: not enclosed
+runtime: Linux container; Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0; GPU not used
+wall time: 19.04 s; maximum RSS: 128140 KiB
+
+Turning points:
+a=u_psi = 0.01443071800683619968012010550743145847252...
+z_star = 0.0110231554306793050395557022530066794233...
+t_aligned = 0.02545387343751550471967580776043813789582...
+
+Local curvature competition:
+G_star = -1419869.242619286935120962124585979498222...
+D_prime(0)=2 G_star = -2839738.485238573870241924249171958996444...
+
+D minimum:
+r_min = 0.00375048787927124709845759260011...
+D(r_min) = -8138.72187902499375437560218762...
+
+Unique sampled D crossing:
+r_D = 0.00544947856263531526202299482321...
+r_D/z_star = 0.4943664812589410816206169...
+
+D-second-derivative scan:
+points = 475
+fraction interval = [0.002, 0.95]
+minimum sampled D'' = 3360689.778948985400674548...
+location fraction = 0.002
+minimum sampled D''/r = 152437738907.1198986150185...
+D'''(0) = 152426431132.137679781960781446...
+sampled sign changes of D'' = 0
+
+Derivative identity cross-check:
+At r/z_star = 0.1, 0.3, 0.6, analytic D'' and numerical derivative of D' agree to about 1e-49.
+
+Interpretation:
+The sampled profile supports strict convexity D''>0, a unique minimum of D, and a unique nonzero zero of D. The scan only covers 0.002 z_star through 0.95 z_star. The optical endpoint layer (0.95 z_star,z_star) requires a differentiated reflection-path estimate. No theorem about global convexity or unique branch-bias reversal is claimed.
