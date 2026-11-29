@@ -1,6 +1,6 @@
-# Robin score third cumulant: analytic short-time negativity
+# Robin score third cumulant: short-time analytic derivation (verification pending)
 
-## 1. Result
+## 1. Candidate analytic bound and verification status
 
 For the fixed \(\kappa=4\) three-layer benchmark, the exact high-frequency transfer-matrix factorization gives a short-time representation
 \[
@@ -364,7 +364,7 @@ q_X''(t)
 &>2.65\times10^{10}>0.
 \end{aligned}
 \]
-This proves (1.1)--(1.2).
+This gives the proposed estimate (1.1)--(1.2), conditional on the derivative and contour bounds in Sections 3--4. A separate outward-rounded checker for the newly differentiated reflection terms of orders two and three has not yet been run, so this short-time segment is not yet counted as an interval-certified result.
 
 ## 6. Consequence for the score-shape route
 
