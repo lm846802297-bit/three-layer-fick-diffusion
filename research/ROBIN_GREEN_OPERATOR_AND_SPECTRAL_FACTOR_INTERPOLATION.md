@@ -519,3 +519,88 @@ The two routes now meet at the same object:
   \]
 
 The next analytic task is to control the aggregate \(u\)-integral using the exact interval-counting function \(m(u)\), its Weyl asymptotic, and its finite low-frequency staircase. No pointwise sign of \(R_{u,\theta}''\) is assumed.
+
+
+## 11. Weyl-scale evaluation: the spectral interpolation reproduces the short-time coefficient
+
+The continuous representation (9.2) identifies the dominant spectral scale as \(u\asymp t^{-2}\). For fixed \(\theta\), the high-frequency Laplace exponent gives the optical length
+\[
+d_\theta=d_X+\theta\delta_\ell,\qquad
+\beta_\theta=\frac{d_\theta^2}{4}.
+\]
+The short-time CDF therefore has the leading form
+\[
+F_\theta(t)\asymp t^{-1/2}e^{-\beta_\theta/t}.
+\]
+For \(u=y/t^2\), the exponential-convolution ratio has the leading profile
+\[
+\frac{G_{u,\theta}(t)}{F_\theta(t)}
+\sim\frac{y}{\beta_\theta+y},
+\qquad
+R_{u,\theta}(t)\sim\frac{\beta_\theta}{\beta_\theta+ut^2}.
+\]
+Differentiating with respect to \(t\) at fixed \(u\),
+\[
+R_{u,\theta}''(t)
+\sim
+\frac{2\beta_\theta u(-\beta_\theta+3ut^2)}
+{(\beta_\theta+ut^2)^3}.
+\]
+The Robin Weyl count is
+\[
+m(u)\sim\frac{\delta_\ell}{\pi}\sqrt u.
+\]
+Substituting these leading terms into (9.2), and setting \(u=y/t^2\), gives
+\[
+\begin{aligned}
+\int_0^\infty\frac{m(u)}uR_{u,\theta}''(t)\,du
+&\sim\frac{\delta_\ell}{\pi t^3}
+\int_0^\infty
+\frac{2\beta_\theta\sqrt y(-\beta_\theta+3y)}
+{(\beta_\theta+y)^3}\,dy\\
+&=\frac{2\delta_\ell\sqrt{\beta_\theta}}{t^3}
+=\frac{\delta_\ell d_\theta}{t^3}.
+\end{aligned}
+\]
+Here the dimensionless integral is exact:
+\[
+\int_0^\infty
+\frac{2\beta\sqrt y(-\beta+3y)}{(\beta+y)^3}\,dy
+=2\pi\sqrt\beta.
+\]
+Integrating over \(\theta\in[0,1]\) yields
+\[
+\boxed{
+\Delta(t)\sim
+\frac{\delta_\ell}{t^3}
+\int_0^1(d_X+\theta\delta_\ell)\,d\theta
+=
+\frac{d_T^2-d_X^2}{2t^3}.
+}
+\tag{11.1}
+\]
+For the present geometry \(d_X=7/22\), \(\delta_\ell=2/11\), and \(d_T=1/2\), so the coefficient is
+\[
+\frac{d_T^2-d_X^2}{2}=\frac9{121}.
+\]
+This independently recovers the established short-time asymptotic coefficient directly from the positive Robin spectral counting function. The calculation is a leading-order Weyl/Laplace asymptotic; a uniform remainder estimate for the \(u\sim t^{-2}\) scaling is still needed if it is to replace the existing short-time certificate.
+
+## 12. Remaining global spectral comparison
+
+The global sign is now isolated in
+\[
+\mathfrak I_\theta(t)=
+\int_0^\infty\frac{m(u)}uR_{u,\theta}''(t)\,du.
+\]
+The Weyl term gives the correct positive short-time leading coefficient. The full function \(R_{u,\theta}''\) changes sign in \(u\), so positivity must come from the aggregate against the exact staircase \(m(u)\), not from pointwise positivity of the integrand.
+
+A natural next decomposition is
+\[
+m(u)=\frac{\delta_\ell}{\pi}\sqrt u+\mathfrak m_{\rm osc}(u),
+\]
+with the low-frequency staircase retained exactly and the high-frequency discrepancy \(\mathfrak m_{\rm osc}\) bounded through Sturm counting/Prüfer phase estimates. The objective is to control
+\[
+\int_0^\infty
+\frac{\mathfrak m_{\rm osc}(u)}uR_{u,\theta}''(t)\,du
+\]
+against the explicit Weyl contribution. This is the current structural target for the intermediate-time region.
