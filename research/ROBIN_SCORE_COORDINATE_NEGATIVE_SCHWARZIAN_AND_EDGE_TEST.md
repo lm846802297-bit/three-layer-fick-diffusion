@@ -108,7 +108,7 @@ Using \(h_\theta''=h_\theta(q_\theta'+r_\theta^2+h_\theta r_\theta)\) gives
 N_{u,\theta}
 =h_\theta\left[
 (u+h_\theta)q_\theta'
-+(u-2h_\theta)r_\theta^2
++(u-h_\theta)r_\theta^2
 +h_\theta(u+h_\theta)r_\theta
 \right].
 }
@@ -120,7 +120,7 @@ Using \(r_\theta'=-h_\theta r_\theta-q_\theta'\), this simplifies to
 N_{u,\theta}
 =h_\theta\left[
 -(u+h_\theta)r_\theta'
-+(u-2h_\theta)r_\theta^2
++(u-h_\theta)r_\theta^2
 \right].
 }
 \tag{3.2}
