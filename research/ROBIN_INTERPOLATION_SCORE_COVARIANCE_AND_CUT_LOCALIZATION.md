@@ -208,3 +208,85 @@ Not established:
 - uniformity over the full interpolation parameter family.
 
 No new spectrum calculation or numerical sign scan is claimed.
+
+
+## 6. Exact two-block covariance decomposition at the base-score minimum
+
+Let \(a=u_\psi\), \(P_L=P_t(a)\), \(P_R=1-P_L\), and define the conditional means and covariances
+\[
+\mu_{\psi,\pm}=\mathbb E[\psi_X(U)\mid U\lessgtr a],\qquad
+\mu_{g,\pm}=\mathbb E[g_t(U)\mid U\lessgtr a],
+\]
+\[
+\operatorname{Cov}_\pm
+=\operatorname{Cov}(\psi_X(U),g_t(U)\mid U\lessgtr a).
+\]
+The law of total covariance gives the exact identity
+\[
+\boxed{
+\begin{aligned}
+\psi_T'(t)
+={}&P_L\operatorname{Cov}_-
++P_R\operatorname{Cov}_+\\
+&+P_LP_R(\mu_{\psi,+}-\mu_{\psi,-})
+(\mu_{g,+}-\mu_{g,-}).
+\end{aligned}
+}
+\tag{6.1}
+\]
+Equivalently,
+\[
+\boxed{
+\psi_T'(t)
+=P_L\operatorname{Cov}_-
++\int_a^t p_t(u)
+[\psi_X(u)-\mu_{\psi,-}]
+[g_t(u)-\mu_{g,-}]\,du.
+}
+\tag{6.2}
+\]
+This formulation is useful because the within-block monotonicity is known on one side in each of the two time regimes.
+
+### Regime I: \(a<t<a+z_*\)
+
+Here \(b=t-z_*<a\). On the right block \([a,t]\), both \(\psi_X\) and \(g_t\) are strictly increasing. Therefore
+\[
+\boxed{\operatorname{Cov}_+\ge0.}
+\]
+On the left block \([0,a]\), both functions decrease on \([0,b]\), while their monotonicities oppose on the short strip \([b,a]\). The only unresolved pieces in (6.1) are the left-block covariance and the between-block mean product.
+
+### Regime II: \(t\ge a+z_*\)
+
+Here \(b=t-z_*\ge a\). On the left block \([0,a]\), both \(\psi_X\) and \(g_t\) are strictly decreasing. Therefore
+\[
+\boxed{\operatorname{Cov}_-\ge0.}
+\]
+On the right block \([a,t]\), the two monotonicities oppose only on \([a,b]\); after \(b\), both increase. Again, the remaining terms are localized to the mismatch strip and the between-block means.
+
+The covariance positivity of two monotone functions on the same interval follows from the independent-copy identity
+\[
+\operatorname{Cov}(r(U),s(U))
+=\frac12\mathbb E[(r(U)-r(V))(s(U)-s(V))]\ge0
+\]
+when \(r,s\) are monotone in the same direction.
+
+## 7. Consequence for the next proof step
+
+The global covariance problem has now been reduced to:
+1. one within-block covariance on the side containing the mismatch strip;
+2. the between-block mean product in (6.1).
+
+The sign of the right-block covariance in Regime I and the left-block covariance in Regime II is already fixed and nonnegative. A sufficient condition in either regime is
+\[
+(\mu_{\psi,+}-\mu_{\psi,-})
+(\mu_{g,+}-\mu_{g,-})\ge0
+\]
+together with nonnegativity of the remaining within-block covariance. If the between-block product is negative, its magnitude must be compared with the nonnegative same-monotonicity block contribution.
+
+The remaining estimates should use the explicit conditional density
+\[
+p_t(u)\propto F_X(u)f_Z(t-u),
+\]
+not an unweighted comparison of the score curves. In particular, the optical suppression of \(F_X(u)\) near zero controls the left conditional block, while first-pole dominance controls the late part of the right block.
+
+No sign of the full covariance is claimed from (6.1) alone.
