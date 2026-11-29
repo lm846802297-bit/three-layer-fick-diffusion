@@ -108,8 +108,11 @@ d2 = d**2
 R1max = I(21)
 r0 = 2 * t / d / (1 - 2 * t / d2)
 r0p = 2 / d / (1 - 2 * t / d2)**2
-r_alpha = 2 * t / d
-r_alpha_p = 2 / d + 4 * alpha * t / d2
+beta_alpha = 2 * t / d2
+r_alpha = 2 * t / d * (1 + beta_alpha)
+r_alpha_p = ((2 / d) * (1 + beta_alpha)
+             + (2 * t / d) * ((4 + 6 * beta_alpha) / d2
+                              + (2 * alpha / d) * (1 + 2 * beta_alpha)))
 j = 4 * t**2 / d2
 j_p = 10 * t / d2 + 4 * R1max * t**2 / d2
 r_b = 4 * t**2 / (d2 - 2 * t)
@@ -121,7 +124,7 @@ j_q_p = r_b_p * (1 + R1max * t) + r_b * R1max * J_p
 assert_lt(r0, "0.00063")
 assert_lt(r0p, "6.32")
 assert_lt(r_alpha, "0.00063")
-assert_lt(r_alpha_p, "6.30")
+assert_lt(r_alpha_p, "6.33")
 assert_lt(j, "4e-7")
 assert_lt(j_p, "0.01")
 assert_lt(j_q, "4e-7")
