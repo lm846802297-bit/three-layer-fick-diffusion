@@ -114,3 +114,6 @@
 - [Robin Brascamp--Lieb merge 独立复核](ROBIN_BRASCAMP_LIEB_MERGE_RECHECK.md)：重新核对四个时间 slab 的凸端点归约和条件质量合并，得到 E_pi[H]/A_X>1.0369359057，因而 Δ>0 于 0<t≤z*<0.01103。注意该 checker 验证的是合并算术；alpha_X 与 gamma_Z 上游输出的原始源码目前不在分支树中。
 - 配套文件：robin_bl_merge_recheck.py、robin_bl_merge_recheck_input.json、robin_bl_merge_recheck_output.txt、robin_bl_merge_recheck_provenance.json。
 - **当前总状态：** 固定 κ=4 基准的 \(h_X''\ge0\) 已证明；Brascamp--Lieb 路线已覆盖 \(0<t\le z_*\)；完整时间轴的剩余核心是 \(t>z_*\) 的插值/首谱边缘证明，并连接已有的均匀晚时正性。
+
+- [Robin Brascamp--Lieb merge 独立复核](ROBIN_BRASCAMP_LIEB_MERGE_RECHECK.md)：用新的 80 位区间 checker 独立复核 \(\alpha_X,\gamma_Z\) 包络和 phase-mass 输出的确定性合并，得到 \(\mathbb E_{\pi_t}[\mathcal H_t(U)]/A_X(t)>1.0369359057\)，从而 \(\Delta(t)>0\) 于 \(0<t\le z_*<0.01103\)。上游 alpha-X 与 gamma-Z 源码当前不在分支树，故本 checker 明确只验收合并算术。
+- 配套文件：robin_bl_merge_recheck.py、robin_bl_merge_recheck_input.json、robin_bl_merge_recheck_output.txt、robin_bl_merge_recheck_provenance.json。
