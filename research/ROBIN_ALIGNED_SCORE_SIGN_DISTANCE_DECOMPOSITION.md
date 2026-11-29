@@ -445,7 +445,16 @@ Thus a necessary local condition for strict concavity immediately to the right o
 \boxed{-C_Z'(z_*)>h_X''(a).}
 \tag{12.3}
 \]
-This local inequality is not yet numerically certified. If it fails, the global concavity criterion (12.2) cannot hold, although \(L'\) and \(L\) may still have the required single-turning-point structure by a weaker argument.
+The corrected 100-mode exploratory evaluation uses the actual root \(a=u_\psi\) of \(\psi_X'=0\), and gives
+\[
+-C_Z'(z_*)\approx1.6392\times10^6
+< h_X''(a)\approx3.0591\times10^6.
+\]
+Thus the local strict-concavity condition fails with a substantial margin, and \(L''(r)>0\) for sufficiently small \(r>0\) is the numerical prediction. The global criterion (12.2) is therefore ruled out by this local test. A different route remains possible: prove that
+\[
+\mathcal D(r)=C_Z(z_*-r)-C_Z(z_*+r)-\int_{a-r}^{a+r}h_X''(u)\,du
+\]
+has exactly one zero, changing from negative to positive. Then \(L''=-\mathcal D\) changes from positive to negative, so \(L'\) first increases and then decreases; since \(L'(0)>0\) and \(L'(r)\to-\infty\), this would still give exactly one zero of \(L'\), and hence a unique nonzero zero of \(L\). This one-crossing property of \(\mathcal D\) is not yet proved.
 
 The spectral input for a direct interval test is already available in principle:
 - \(C_Z\) and its derivative are obtained from the exact Robin residue series and the existing \(z_*\) root enclosure;
