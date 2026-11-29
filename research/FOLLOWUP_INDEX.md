@@ -147,3 +147,5 @@
 - [插值 score 协方差恒等式与 Green 截点局部化](ROBIN_INTERPOLATION_SCORE_COVARIANCE_AND_CUT_LOCALIZATION.md)：由分部积分得到 \(\psi_T'=\operatorname{Cov}_{p_t}(\psi_X(U),\ell_Z(t-U))\)，并写成双变量对称积分；将全时间 Green 截点正性推广到任意 \(a>z_*\)，因此 \(W_t(u)>0\) 对所有 \(u>z_*\)。进一步在基础 score 最小点处分块，得到两个时间区间中一侧块协方差严格非负，剩余困难精确归结为 mismatch strip 与两块均值差的竞争。
 
 - [两条 score 曲线极小点的三分区协方差分解](ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md)：以 \(a=u_\psi\)、\(b=t-z_*\) 分成共同递减区、错配区、共同递增区，给出精确 pairwise 与三块 total-covariance 分解；并证明条件密度 \(\log p_t\) 在右支 \(u>b\) 严格凹（若 \(A_X\ge0\)）。完整协方差的 cross-block 符号仍需定量控制。
+
+- [协方差导数核的四象限分解](ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md)：使用 \(\operatorname{Cov}(r(U),s(U))=\iint r'(u)s'(v)K_t(u,v)\,du\,dv\)，将 \(\psi_T'\) 精确拆成两个正象限与两个负交叉象限；完整证明目标收敛为 \(I_{++}^{(1)}+I_{++}^{(2)}>I_{-+}+I_{+-}\)。可进一步利用 Brownian-bridge 核的 TP2 比较截面比值，但尚无已证明的矩形支配不等式。
