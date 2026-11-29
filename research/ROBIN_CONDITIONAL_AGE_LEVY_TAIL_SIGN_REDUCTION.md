@@ -49,9 +49,12 @@ Tonelli's theorem yields the exact representation
 \[
 \boxed{
 \overline\Pi_Z(y)
-=\int_0^\infty\frac{m(u)}u e^{-uy}\,du.
+=\int_0^\infty\frac{m(u)}u e^{-uy}\,du
+=\sum_{i\ge2}\left[E_1(\rho_i y)-E_1(\sigma_i y)\right],
 }
 \tag{2.1}
+\]
+where \(E_1(z)=\int_z^\infty e^{-r}r^{-1}\,dr\).
 \]
 
 Let
