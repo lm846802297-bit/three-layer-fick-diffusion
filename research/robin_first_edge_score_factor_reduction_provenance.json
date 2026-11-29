@@ -1,0 +1,57 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md",
+    "git_blob_sha": "29add72381b72e08e393d03dff0aad38842a34e7"
+  },
+  "updated_route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "1f9cc45e0f91885b7aa03a5b1aba2c48efe420e5"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "7a896e80d543c546d25a4da8c2ed281fe0dc594f"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md",
+      "git_blob_sha": "350efc1da2a28bd988941397b9d700e0e9a627ec",
+      "role": "first-edge zero derivative and endpoint sign structure"
+    },
+    {
+      "path": "research/ROBIN_SCORE_CONVEXITY_LEMMA.md",
+      "git_blob_sha": "cc867e17ec33e72df35d78f792e43fb2520775e6",
+      "role": "direct X score-shape lemma for reverse-hazard convexity"
+    },
+    {
+      "path": "research/robin_psi_x_middle_interval_certificate_output.txt",
+      "git_blob_sha": "ce6b8de22735c44eafedf343f7e34c729cc2db5c",
+      "role": "certified psi_X' negativity on [0.0015,0.010]"
+    },
+    {
+      "path": "research/robin_psi_x_late_single_crossing_certificate_output.txt",
+      "git_blob_sha": "6fb537b653be75ca402c5d8331a2633f3b1d9faf",
+      "role": "certified psi_X' unique crossing and late positivity from 0.010 onward"
+    }
+  ],
+  "established": [
+    "At every zero of Q=R'' the crossing numerator factors exactly as (u+h)psi'+2*A*h*(u+ell).",
+    "The log-convexity premise for h is stronger than the exact first-edge upward-crossing condition.",
+    "The score ell_theta of the convolution density is the conditional expectation of ell_X given X+Z_theta=t.",
+    "Therefore a global score floor ell_X> -rho_2 transfers to every theta in [0,1].",
+    "psi_theta' has an exact conditional expectation plus covariance representation under the sum<=t delay law."
+  ],
+  "open": [
+    "Interval-certify the global score floor ell_X> -rho_2; current score minimum value is exploratory only.",
+    "Control the conditional covariance in psi_theta' strongly enough to prove (rho_2+h_theta)psi_theta'+2*A_theta*h_theta(rho_2+ell_theta)>0 for every theta and t in the needed interval.",
+    "Alternatively close the direct route by proving the score-shape condition of ROBIN_SCORE_CONVEXITY_LEMMA, which yields h_X''>=0 and then Delta>0 from the exact one-dimensional identity."
+  ],
+  "computation_scope": {
+    "new_numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false
+  },
+  "status": "Exact algebraic score factorization and convolution score transfer established. The all-theta first-edge sign remains open."
+}
