@@ -337,7 +337,7 @@ Relevant background:
 - Y. Yu, “Stochastic Ordering of Exponential Family Distributions and Their Mixtures,” *Journal of Applied Probability* **46** (2009), 244–254, DOI [10.1239/jap/1238592127]. Relative log-concavity gives reversed-hazard ordering under its endpoint hypotheses, but not the derivative ordering \(h_T'<h_X'\).
 - M. Ernst, G. Reinert and Y. Swan, “First-order covariance inequalities via Stein's method,” *Bernoulli* **26** (2020), 2051–2081, DOI [10.3150/19-BEJ1182]. This supplies the covariance/Stein representation used in the Green-kernel route.
 
-## 8. Exact remaining sign problem
+## 7. Exact remaining sign problem
 
 The continuous spectral interpolation is now equivalent to
 \[
