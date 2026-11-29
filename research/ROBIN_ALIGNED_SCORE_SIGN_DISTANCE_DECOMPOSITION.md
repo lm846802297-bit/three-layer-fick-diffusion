@@ -468,3 +468,69 @@ This equation has a direct interpretation: the right-to-left cumulative-mass rat
 The equation is better suited to interval root isolation than differentiating the hyperbolic tangent \(m\). Once \(r_m\) is enclosed, the common-branch asymmetry corrections in (8.2) can be split into the two intervals \((0,r_m)\) and \((r_m,z_*)\), on which the sign of \(m\) is fixed.
 
 Current status: (12.1) and (13.1) are exact; (12.2) and uniqueness of \(r_m\) remain unproved.
+
+
+## 14. Simplification of the local concavity test at the base-score minimum
+
+Let
+\[
+q_X=(\log f_X)',\qquad h_X=f_X/F_X,\qquad
+\psi_X=f_X'/F_X=h_Xq_X.
+\]
+At \(a=u_\psi\), the defining equation is \(\psi_X'(a)=0\). Since
+\[
+h_X'=h_X(q_X-h_X),
+\]
+we obtain
+\[
+0=\psi_X'(a)
+=h_X(a)\{q_X'(a)+q_X(a)[q_X(a)-h_X(a)]\}.
+\]
+Therefore
+\[
+\boxed{
+q_X'(a)=q_X(a)[h_X(a)-q_X(a)].
+}
+\tag{14.1}
+\]
+A direct differentiation gives
+\[
+h_X''
+=h_X\{(q_X-h_X)(q_X-2h_X)+q_X'\}.
+\]
+Substituting (14.1) and simplifying yields
+\[
+\boxed{
+h_X''(a)=2h_X(a)^2[h_X(a)-q_X(a)].
+}
+\tag{14.2}
+\]
+Consequently the local condition (12.3) is exactly
+\[
+\boxed{
+-C_Z'(z_*)>
+2h_X(a)^2[h_X(a)-q_X(a)].
+}
+\tag{14.3}
+\]
+This is a useful reduction for interval certification: the right-hand side only requires enclosures of \(h_X(a)\) and \(q_X(a)\), while the left-hand side requires the derivative of the \(Z\)-curvature at its certified zero.
+
+For completeness, the required derivative can be evaluated directly from the density:
+\[
+\boxed{
+C_Z'(s)=
+\frac{3f_Z'(s)f_Z''(s)}{f_Z(s)^2}
+-\frac{2f_Z'(s)^3}{f_Z(s)^3}
+-\frac{f_Z'''(s)}{f_Z(s)}.
+}
+\tag{14.4}
+\]
+All terms are computable from the same Robin spectral residues:
+\[
+f_Z^{(k)}(s)=\sum_{j\ge2}A_j(-\rho_j)^k e^{-\rho_js}.
+\]
+The existing gamma certificate encloses \(C_Z\) itself on short and middle intervals, but it does not provide an interval enclosure of \(C_Z'(z_*)\). The existing score exploration gives candidate values of the \(X\)-score, but not interval enclosures of \(h_X(a)\) and \(q_X(a)\). Thus (14.3) is now the exact first acceptance test, not a numerically verified inequality.
+
+### Certification status correction
+
+The archived score-convexity note contains a summary sentence claiming the full \(h_X''\ge0\) result, while its companion short-time derivation explicitly says that the differentiated reflection-tail estimates of orders two and three have not been independently checked by an outward-rounded checker. The Q3 middle certificate and Q2 late certificate are executed interval certificates; the short-time Q3 argument remains analytic with this separate verification outstanding. Accordingly, any use of \(h_X''\ge0\) in (12.2) must be labelled conditional until that short-time checker is completed. This does not affect the algebraic identities (12.1), (14.1)--(14.4), or the endpoint asymptotics.
