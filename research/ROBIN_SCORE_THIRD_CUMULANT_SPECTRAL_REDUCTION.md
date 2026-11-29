@@ -179,3 +179,38 @@ S_3S_0^2-3S_1S_2S_0+2S_1^3<0,
 The remaining score-shape task is to certify \(q_X'(t)\ge0\) for all \(t\ge0.0231\), with a strict positive bridge immediately after its first zero. Once this is established, the already available \(f_X'<0\) late-time bound supplies \(q_X<0\), and the score-convexity lemma closes \(h_X''\ge0\) for the fixed benchmark.
 
 This still does not by itself close the original renewal inequality: the separate Brascamp--Lieb harmonic-curvature comparison remains necessary. The all-\(\theta\) spectral-edge route is also independent.
+
+
+## 9. Completed global score-shape criterion for the fixed benchmark
+
+The short-time transfer-matrix derivation and the middle-time interval certificate together establish
+\[
+q_X''(t)>0,\qquad 0<t\le0.0231.
+\]
+The new Q2 bridge and first-pair certificate establish
+\[
+q_X'(t)>0,\qquad t\ge0.0231,
+\]
+and
+\[
+q_X(0.0231)<0.
+\]
+The short-time score asymptotic gives \(q_X'(t)<0\) near zero. Since \(q_X''>0\) up to \(0.0231\), \(q_X'\) is strictly increasing there and has exactly one zero \(t_c\in(0,0.0231)\). Since \(q_X\) decreases before \(t_c\),
+\[
+q_X(t_c)<q_X(0.0231)<0.
+\]
+For \(t\ge t_c\), \(q_X'>0\) and \(q_X(t)\) increases to the negative limit \(-\eta_2\), hence \(q_X(t)<0\) throughout that region.
+
+Therefore the score-shape hypothesis of ROBIN_SCORE_CONVEXITY_LEMMA.md is established for the fixed \(\kappa=4\) benchmark:
+\[
+\boxed{
+q_X''\ge0\text{ wherever }q_X'<0,\qquad
+q_X\le0\text{ wherever }q_X'\ge0.
+}
+\]
+The lemma consequently yields
+\[
+\boxed{h_X''(t)\ge0\quad(t>0).}
+\]
+
+This closes the score-shape part of route A. It does not yet close the renewal comparison, whose separate Brascamp--Lieb harmonic-curvature inequality remains to be completed.
