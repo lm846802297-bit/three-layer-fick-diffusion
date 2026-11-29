@@ -26,7 +26,6 @@
     "finite_modes": [2, 50],
     "root_bracket_radius": "1e-30",
     "phase_cells": "(2j-1)pi < k_Rj < 2j*pi",
-    "residue_growth_constant": "265.424329828643",
     "residue_growth_bound": "|A_j| <= 265.424329828643*j",
     "rate_bounds": "pi^2*j^2 <= rho_j <= 4*pi^2*j^2"
   },
