@@ -249,19 +249,19 @@ This formulation is useful because the within-block monotonicity is known on one
 
 ### Regime I: \(a<t<a+z_*\)
 
-Here \(b=t-z_*<a\). On the right block \([a,t]\), both \(\psi_X\) and \(g_t\) are strictly increasing. Therefore
+Here \(b=t-z_*<a\). On the right block \([a,t]\), both \(\psi_X\) and \(g_t\) are strictly increasing, using the certified sign \(\psi_X'>0\) to the right of \(a=u_\psi\). Therefore
 \[
 \boxed{\operatorname{Cov}_+\ge0.}
 \]
-On the left block \([0,a]\), both functions decrease on \([0,b]\), while their monotonicities oppose on the short strip \([b,a]\). The only unresolved pieces in (6.1) are the left-block covariance and the between-block mean product.
+On the left block \([0,a]\), \(g_t\) decreases on \([0,b]\) and increases on \([b,a]\), while \(\psi_X\) is certified decreasing on \([0.0015,a]\). Thus the common-monotonicity part \([0.0015,b]\), when nonempty, contributes nonnegative pairwise covariance. The optical interval \((0,0.0015)\) still needs its independent outward-rounded sign check. The unresolved pieces are the left-block covariance and the between-block mean product.
 
 ### Regime II: \(t\ge a+z_*\)
 
-Here \(b=t-z_*\ge a\). On the left block \([0,a]\), both \(\psi_X\) and \(g_t\) are strictly decreasing. Therefore
+Here \(b=t-z_*\ge a\). On the left block \([0,a]\), \(g_t\) is strictly decreasing, and \(\psi_X\) is certified decreasing on \([0.0015,a]\). The common-monotonicity contribution from that certified subinterval is nonnegative. Therefore
 \[
 \boxed{\operatorname{Cov}_-\ge0.}
 \]
-On the right block \([a,t]\), the two monotonicities oppose only on \([a,b]\); after \(b\), both increase. Again, the remaining terms are localized to the mismatch strip and the between-block means.
+On the right block \([a,t]\), the two monotonicities oppose only on \([a,b]\); after \(b\), both increase. The optical segment \((0,0.0015)\) on the left remains a separate base-score verification item. The remaining terms are localized to the mismatch strip and the between-block means.
 
 The covariance positivity of two monotone functions on the same interval follows from the independent-copy identity
 \[
