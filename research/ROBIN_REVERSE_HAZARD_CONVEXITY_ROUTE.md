@@ -456,3 +456,57 @@ For the benchmark this coefficient is \(9/121\), matching the independent short-
 `ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md`.
 
 This identifies the global intermediate-time problem as a signed integral against a positive spectral counting measure, with the Weyl part explicit and the Prüfer/counting staircase as the remaining correction.
+
+
+## 16. Conditional-age tail-Lévy sign reduction
+
+The continuous interpolation can be rewritten without the Laplace parameter. Define
+\[
+\overline\Pi_Z(y)=\int_y^\infty\Pi_Z(x)\,dx
+=\int_0^\infty\frac{m(u)}u e^{-uy}\,du.
+\]
+For \(D_{\theta,t}=t-(X_c+Z_\theta)\mid X_c+Z_\theta\le t\),
+\[
+J_\theta(t)=\mathbb E[\overline\Pi_Z(D_{\theta,t})],
+\qquad
+\Delta(t)=\int_0^1J_\theta''(t)\,d\theta.
+\]
+The second derivative has the exact signed-source representation
+\[
+J_\theta''(t)=\frac1{F_\theta(t)}
+\int_0^t\overline\Pi_Z(t-x)
+\{f_\theta''(x)-2h_\theta(t)f_\theta'(x)
++[h_\theta(t)^2+A_\theta(t)]f_\theta(x)\}\,dx.
+\]
+Its primitive is
+\[
+H_{\theta,t}(x)=\frac{F_\theta(x)}{F_\theta(t)}
+\{[h_\theta(x)-h_\theta(t)]^2+A_\theta(t)-A_\theta(x)\},
+\]
+and integration by parts gives
+\[
+\boxed{
+J_\theta''(t)=-\int_0^t\Pi_Z(t-x)H_{\theta,t}(x)\,dx.
+}
+\]
+The spectral representation also gives
+\[
+-\partial_y\log\Pi_Z(y)=\mathbb E_{\nu_y}U\ge\rho_2,\qquad
+(\log\Pi_Z)''(y)=\operatorname{Var}_{\nu_y}(U)\ge0.
+\]
+Thus the exact spectral weight amplifies the terminal part of \(H_{\theta,t}\) at least exponentially in \(x\).
+
+The primitive has a one-crossing diagnostic: with
+\[
+\Xi_{\theta,t}(x)=
+\frac{[h_\theta(x)-h_\theta(t)]^2}{A_\theta(x)-A_\theta(t)},
+\]
+the sign of \(H_{\theta,t}\) is the sign of \(\Xi_{\theta,t}-1\). The sufficient differential inequality
+\[
+[h_\theta(x)-h_\theta(t)]h_\theta''(x)
+<2A_\theta(x)[A_\theta(x)-A_\theta(t)]
+\]
+would make \(\Xi_{\theta,t}\) strictly decreasing. This inequality has not yet been established for the Robin family. Even with one crossing, the weighted terminal-lobe dominance remains the central sign problem.
+
+Full derivation and the relation to weighted mean-inactivity-time literature are in
+`ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md`.
