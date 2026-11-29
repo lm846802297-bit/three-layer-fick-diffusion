@@ -117,3 +117,5 @@
 
 - [Robin Brascamp--Lieb merge 独立复核](ROBIN_BRASCAMP_LIEB_MERGE_RECHECK.md)：用新的 80 位区间 checker 独立复核 \(\alpha_X,\gamma_Z\) 包络和 phase-mass 输出的确定性合并，得到 \(\mathbb E_{\pi_t}[\mathcal H_t(U)]/A_X(t)>1.0369359057\)，从而 \(\Delta(t)>0\) 于 \(0<t\le z_*<0.01103\)。上游 alpha-X 与 gamma-Z 源码当前不在分支树，故本 checker 明确只验收合并算术。
 - 配套文件：robin_bl_merge_recheck.py、robin_bl_merge_recheck_input.json、robin_bl_merge_recheck_output.txt、robin_bl_merge_recheck_provenance.json。
+
+- [首谱边缘的反向风险率间隙归约](ROBIN_FIRST_EDGE_REVERSE_HAZARD_GAP_REDUCTION.md)：将首谱上穿分子精确化为 \(N_{u,\theta}=h_\theta[(u-h_\theta)r_\theta^2-(u+h_\theta)r_\theta']\)，并建立插值 gap \(r_\theta\) 的 size-bias 表示与导数恒等式。尚未声称全插值族符号成立。
