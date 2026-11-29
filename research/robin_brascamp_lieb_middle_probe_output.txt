@@ -8,7 +8,7 @@ I2 A_t_dimless (0.8948472860381782, 0.9471219972921093) A_u_dimless (0.902805473
 I3 A_t_dimless (0.8778181464309505, 0.8948472860381782) A_u_dimless (0.8842558184292184, 0.9558892747105288) C_v_dimless (0.5590762734156559, 0.9345941376444247)
 0.0015 Pcentral_truncated 0.998593387546 pointwise_min_H_over_A 1.28316575731 mean_H_over_A_truncated 2.36715681624
 0.005 Pcentral_truncated 0.964430663497 pointwise_min_H_over_A 1.28877031584 mean_H_over_A_truncated 2.18125442726
-0.009 Pcentral_truncated 0.93353880345 pointwise_min_H_over_A 1.293117019 pointwise_min_x 0.92 mean_H_over_A_truncated 2.03808915068
-0.01102 Pcentral_truncated 0.925156213869 pointwise_min_H_over_A 1.28427022049 pointwise_min_x 0.48 mean_H_over_A_truncated 1.96157197884
+0.009 Pcentral_truncated 0.93353880345 pointwise_min_H_over_A 1.293117019 mean_H_over_A_truncated 2.03808915068
+0.01102 Pcentral_truncated 0.925156213869 pointwise_min_H_over_A 1.28427022049 mean_H_over_A_truncated 1.96157197884
 
 Important: Pcentral_truncated is central mass divided by mass restricted to x in [0.1,0.99]; it is not the full conditional probability. The pointwise minimum is sampled on 101 equally spaced x values, not certified.
