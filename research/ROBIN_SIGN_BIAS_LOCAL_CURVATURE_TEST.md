@@ -149,11 +149,11 @@ First construct outward-rounded enclosures for
 a,\quad z_*,\quad h_X(a),\quad q_X(a),\quad
 S_0(z_*),\ldots,S_3(z_*),
 \]
-using the existing root brackets, residue formulae and Gaussian tails. Accept the local criterion only if the resulting interval for \(\mathcal G_*\) has a strictly positive lower endpoint.
+using the existing root brackets, residue formulae and Gaussian tails. The exploratory result predicts \(\mathcal G_*<0\), so the acceptance test should certify a strictly negative upper endpoint. This will close the local sign and confirm that \(L''>0\) immediately to the right of the origin.
 
-Only after this local check passes should the global function
+The next structural target is not global concavity but a one-crossing theorem for
 \[
 \mathcal D(r)=C_Z(z_*-r)-C_Z(z_*+r)
--\int_{a-r}^{a+r}h_X''(u)\,du
+-\int_{a-r}^{a+r}h_X''(u)\,du.
 \]
-be interval-tested. No full-interval sign claim is made in this note.
+The endpoint behavior is \(\mathcal D(r)<0\) for sufficiently small \(r>0\) according to the local test, while \(\mathcal D(r)\to+\infty\) as \(r\uparrow z_*\) because of the optical singularity in \(C_Z(z_*-r)\). Prove that \(\mathcal D\) has exactly one zero, changing from negative to positive. No such one-crossing result is established yet.
