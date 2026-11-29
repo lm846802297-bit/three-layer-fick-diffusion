@@ -265,3 +265,72 @@ I_{-+}+I_{+-}.
 \tag{9.1}
 \]
 This is the derivative-kernel form of the original positive-area comparison and is the most localized form currently available.
+
+
+## 10. Integrated TP2 determinant inequality and its exact limitation
+
+Assume first \(b\ge a\), and retain the four positive quadrant masses \(P,Q,R,S\) from (8.3), ordered so that
+\[
+\psi_T'=P+Q-R-S.
+\]
+For \(u<a<u'\) and \(v<b<v'\), TP2 gives
+\[
+K_t(u,v)K_t(u',v')
+\ge K_t(u,v')K_t(u',v).
+\]
+Multiply by
+\[
+|\psi_X'(u)|\,\psi_X'(u')\,
+|C_Z(t-v)|\,C_Z(t-v')
+\]
+and integrate over
+\[
+0<u<a<u'<t,\qquad 0<v<b<v'<t.
+\]
+Tonelli's theorem applies because all factors are nonnegative. The two sides factor into products of the quadrant integrals, giving
+\[
+\boxed{PQ\ge RS.}
+\tag{10.1}
+\]
+For \(a\ge b\), the same argument with the roles of the two coordinates interchanged gives the corresponding determinant-product inequality after relabelling the two positive and two negative quadrants.
+
+This is a genuine strengthening of the bare sign decomposition: the positive quadrant masses have geometric mean at least that of the negative quadrant masses.
+
+However, (10.1) alone does not imply the required sum inequality. For example,
+\[
+P=1,\quad Q=1,\quad R=5,\quad S=0.1
+\]
+satisfies \(PQ=1>0.5=RS\), while \(P+Q=2<5.1=R+S\). Thus a product comparison cannot be substituted for the additive acceptance condition.
+
+An exact way to isolate the missing information is to write
+\[
+P+Q=2\sqrt{PQ}\,\cosh\!\left(\frac12\log\frac PQ\right),
+\]
+\[
+R+S=2\sqrt{RS}\,\cosh\!\left(\frac12\log\frac RS\right).
+\]
+Hence
+\[
+\boxed{
+\psi_T'>0
+\iff
+\sqrt{\frac{PQ}{RS}}>
+\frac{\cosh\!\left(\frac12\log(R/S)\right)}
+{\cosh\!\left(\frac12\log(P/Q)\right)}.
+}
+\tag{10.2}
+\]
+The TP2 determinant controls the left-hand side by making it at least one. The remaining issue is the imbalance of the two positive quadrant masses relative to the imbalance of the two negative quadrant masses.
+
+A sufficient condition, now sharply separated into a TP2 part and a balance part, is
+\[
+\boxed{
+\frac12\log\frac{PQ}{RS}>
+\log\cosh\!\left(\frac12\log\frac RS\right)
+-\log\cosh\!\left(\frac12\log\frac PQ\right).
+}
+\tag{10.3}
+\]
+This suggests the next useful estimates: obtain upper/lower bounds on the quadrant ratios \(P/Q\) and \(R/S\), rather than attempting to compare all four integrals independently.
+
+No claim that (10.2) or (10.3) has yet been verified for the Robin benchmark is made.
