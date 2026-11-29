@@ -31,6 +31,7 @@
 - [首模逆序导数比值的精确卷积归约](FIRST_INVERSION_RATIO_SHAPE_REDUCTION.md)：将 (G_R'/G_L') 化为正延迟卷积与公共对数凹核的组合；单峰传递引理已证，Robin 比值对数凹性仍待证明。
 
 - [Robin 条件方差的精确交叉曲率核恒等式](ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md)：通过 Hoeffding 协方差表示证明 Δ(t)=∬K_t(u,v)A(u)C(t-v)dudv−A(t)，并由核归一化恒等式显示 A×A 曲率部分与条件方差精确抵消；最终符号比较仍待证明。
+- [Robin 条件年龄与 Lévy 尾核符号归约](ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md)：把连续谱积分化为 Jθ(t)=E[Π̄_Z(Dθ,t)]，得到 Jθ''=Fθ^{-1}∫Π̄_Z(t−x)Sθ,t(x)dx=−∫Π_Z(t−x)Hθ,t(x)dx；给出 H 的显式反向风险率表达、单穿越判据及 Π_Z(t−x) 的指数对数斜率下界。严格符号仍待完成。
 - [Robin Green 算子与连续谱因子插值](ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md)：将条件方差写成 Sturm–Liouville Green 能量；利用 η_i≤ρ_i≤σ_i 的公共中间谱，建立逐模态零膨胀指数配对，并进一步得到 Lévy 插值恒等式 Δ=∫∫[m(u)/u]R''_{u,θ} dudθ。Weyl 主项精确重现短时系数 9/121；全局符号仍需控制振荡谱计数余项。
 - [条件方差的加權控制与首次通过时间文献边界](WEIGHTED_CONDITIONAL_VARIANCE_AND_FIRST_PASSAGE_LITERATURE.md)：区分 Keilson/Assaf 的单一首次通过密度结论，建立 Stein-kernel 条件方差判据，并得到近打平晚时的谱渐近方差裕量。
 - [条件 CDF 差的概率解释与峰值位置两端渐近](CONDITIONAL_CDF_GAP_PEAK_ASYMPTOTICS.md)：将单峰权重解释为两个条件分布的 CDF 差，得到峰值位置的光学小时间极限与指数倾斜晚时间极限，并证明目标方差不等式在两端时间区间成立。
