@@ -3,7 +3,7 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md",
-    "git_blob_sha": "4c4a99a76885068073e40939194495c68e7d6ff8"
+    "git_blob_sha": "d1074191da7077bcc9ae02dea0542f869c34291c"
   },
   "dependencies": [
     {
@@ -13,12 +13,12 @@
     },
     {
       "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
-      "git_blob_sha": "23e8b13269b47672177aeeb6c5efd46b2d32bf8b",
+      "git_blob_sha": "4346c1fee20f44b2dac8ff83c6ae73f98bd18e69",
       "role": "current reverse-hazard proof route"
     },
     {
       "path": "research/FOLLOWUP_INDEX.md",
-      "git_blob_sha": "e5b60899cceb6731db3cf7cc2639828597395d9d",
+      "git_blob_sha": "b3876e6f050b0cdccc53067f8a729c4150d4f480",
       "role": "research index"
     },
     {
@@ -36,12 +36,16 @@
     "Exact identity S/h^2 = 3(q'+2hr/3)^2 + r^2(q^2-4h^2/3)+2r q'', with q=(log f)' and r=h-q=A/h.",
     "Exact identity ((u+h)h''-2A^2)/h = (u+h)q' + r[2hu+(h-u)q].",
     "A pointwise sufficient condition for the negative-Schwarzian shape criterion is retained with the square term in the score coordinates.",
-    "For u=rho_2 and h<u, -u<q<0, the positive score-gap term in the first-edge criterion is explicit."
+    "For u=rho_2 and h<u, -u<q<0, the positive score-gap term in the first-edge criterion is explicit.",
+    "Exact conditional-cumulant transport identities for q_theta, q_theta', and q_theta'' under the equality-conditioned law.",
+    "Exact reverse-hazard transport identities h_theta=E_piMinus h_X and A_theta=E_piMinus A_X-Var_piMinus(h_X)."
   ],
   "open": [
     "Prove the score-coordinate Schwarzian residual is positive on the intermediate-time Robin interpolation family.",
     "Prove the first-edge score-coordinate residual is positive on the needed interval.",
-    "Combine the shape condition with the pre-edge aggregate spectral sign and existing short-time/late-time results."
+    "Combine the shape condition with the pre-edge aggregate spectral sign and existing short-time/late-time results.",
+    "Control the conditional covariance and third-cumulant corrections in q_theta'' so that the score-coordinate Schwarzian residual remains positive for all theta.",
+    "Control the corresponding conditional moments in the first-edge score residual."
   ],
   "computation_scope": {
     "new_numerical_computation": false,
