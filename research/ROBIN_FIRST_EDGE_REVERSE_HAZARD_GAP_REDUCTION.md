@@ -64,7 +64,7 @@ This reduces the previous compensation inequality to two scalar shape questions:
 h_\theta<\frac{\rho_2}{2},\qquad
 (\log h_\theta)''>0.
 \]
-The region \(h_\theta\ge\rho_2\) remains separate. There the squared-gap term in (1.1) is nonpositive, and one needs the quantitative inequality
+The region \(h_\theta\ge\rho_2/2\) remains separate. There the squared-gap term in (1.1) is nonpositive, and one needs the quantitative inequality
 \[
 \boxed{
 -r_\theta'(t)>
@@ -73,7 +73,7 @@ r_\theta(t)^2.
 }
 \tag{2.1}
 \]
-The proof strategy should therefore be split at the level set \(h_\theta=\rho_2\), rather than trying to prove \(N_{\rho_2,\theta}>0\) everywhere.
+The proof strategy should therefore be split at the level set \(h_\theta=\rho_2/2\), rather than trying to prove \(N_{\rho_2,\theta}>0\) everywhere.
 
 ## 3. Exact conditional representation of the interpolation gap
 
