@@ -105,13 +105,13 @@ Together with the present result, this gives:
 - \(q_X(0.0231)<0\);
 - \(q_X(t)\to-\eta_2<0\) as \(t\to\infty\).
 
-The short-time asymptotic gives \(q_X'(t)<0\) near zero. Since \(q_X''>0\) through \(0.0231\), \(q_X'\) has exactly one zero on \((0,0.0231)\). At that score minimum, \(q_X<0\). Thus the score-shape criterion in ROBIN_SCORE_CONVEXITY_LEMMA.md is satisfied for the fixed benchmark, using the separate short-time score expansion.
+The short-time asymptotic gives \(q_X'(t)<0\) near zero. The middle-time certificate proves \(q_X''>0\) on \([0.0015,0.0231]\). The companion transfer-matrix derivation proposes \(q_X''>0\) on \((0,0.0015]\), but its third-derivative reflected-tail bounds have not yet been checked by a separate outward-rounded checker. Accordingly, the implication that \(q_X'\) has exactly one zero on the full interval \((0,0.0231)\) remains conditional on completing that short-time verification.
 
-Consequently,
+Once the short-time derivative bounds are independently checked, the score-convexity lemma gives
 \[
 \boxed{h_X''(t)\ge0\quad(t>0)}
 \]
-follows from the score-convexity lemma. This closes the score-shape part of route A. The original renewal comparison still requires the separate Brascamp--Lieb harmonic-curvature inequality.
+for the fixed benchmark. The present note therefore closes the middle/late score intervals; it does not mark the entire score-shape route as fully certified. The original renewal comparison also requires the separate Brascamp--Lieb harmonic-curvature inequality beyond its certified time range.
 
 ## 5. Reproducibility
 
