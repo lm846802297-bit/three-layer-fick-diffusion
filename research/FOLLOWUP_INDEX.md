@@ -161,3 +161,5 @@
 - [sign-bias 唯一反转的二阶导数判据](ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md)：得到 \(L''(r)=A_X(a-r)-A_X(a+r)-C_Z(z_*-r)+C_Z(z_*+r)\)，并将唯一反转归结为 \(C_Z(z_*-r)-C_Z(z_*+r)>\int_{a-r}^{a+r}h_X''(u)\,du\)。其局部必要条件为 \(-C_Z'(z_*)>h_X''(a)\)。另给出 sign-bias 零点的精确方程 \(F_X(a+r)/F_X(a-r)=f_Z(z_*+r)/f_Z(z_*-r)\)。这些是可区间检验的判据，尚未认证。
 
 - sign-bias 局部凹性判据进一步化简：在 \(a=u_\psi\) 处由 \(\psi_X'=0\) 得 \(q_X'(a)=q_X(a)[h_X(a)-q_X(a)]\)，进而 \(h_X''(a)=2h_X(a)^2[h_X(a)-q_X(a)]\)。因此首个验收条件为 \(-C_Z'(z_*)>2h_X(a)^2[h_X(a)-q_X(a)]\)。给出 \(C_Z'\) 的密度导数公式；目前已有 gamma 证书没有 \(C_Z'(z_*)\) 区间，score 探索也没有 \(h_X(a),q_X(a)\) 的区间，因此尚未判定该不等式。另修正记录：短时 score Q3 反射尾二、三阶导数尚缺独立 outward-rounded checker，故不能把全时间 \(h_X''\ge0\) 当作完全认证输入。
+
+- 关键纠错：sign-bias 局部测试必须取 \(a=u_\psi\) 满足 \(\psi_X'(a)=0\)，不能误用 \(q_X'(a)=0\)。正确 100 模探索给出 \(a=0.0144307180068362\)、\(h_X''(a)\approx3.0591\times10^6\)、\(-C_Z'(z_*)\approx1.6392\times10^6\)，故 \(\mathcal G_*=-1.41987\times10^6<0\)。因此 \(L''<0\) 的全局严格凹性路线已排除；下一条可行路线是证明 \(\mathcal D(r)=C_Z(z_*-r)-C_Z(z_*+r)-\int_{a-r}^{a+r}h_X''\) 恰有一次由负到正的穿越。数值结果仍是探索性，未做区间尾界认证。详见 ROBIN_SIGN_BIAS_LOCAL_CURVATURE_TEST.md。
