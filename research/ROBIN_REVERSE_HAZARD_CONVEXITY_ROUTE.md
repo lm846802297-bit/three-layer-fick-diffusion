@@ -510,3 +510,51 @@ would make \(\Xi_{\theta,t}\) strictly decreasing. This inequality has not yet b
 
 Full derivation and the relation to weighted mean-inactivity-time literature are in
 `ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md`.
+
+
+## 17. Spectral-edge exponential-moment test and uniform late-time positivity
+
+For the conditional-age primitive \(H_{\theta,t}\), the exact transform identity is
+\[
+\int_0^t e^{ux}H_{\theta,t}(x)\,dx
+=-\frac{e^{ut}}uR_{u,\theta}''(t).
+\]
+If \(H_{\theta,t}\) has one sign change from positive to negative, its exponential moment can only decrease in sign as \(u\) increases. Therefore it is enough to check the first spectral edge:
+\[
+R_{\rho_2,\theta}''(t)\ge0
+\quad\Longrightarrow\quad
+J_\theta''(t)\ge0.
+\]
+The one-crossing condition is equivalent to the weighted future-average inequality
+\[
+2\int_x^t\Lambda_\theta(s)A_\theta(s)\,ds
+>
+\Lambda_\theta(x)\int_x^tA_\theta(s)\,ds,
+\qquad
+\Lambda_\theta=-A_\theta'/A_\theta.
+\]
+This is the remaining shape condition for the middle-time route.
+
+A separate exact ODE calculation gives, at every zero of \(R_{u,\theta}''\),
+\[
+\partial_tR_{u,\theta}''
+=
+\frac{u[(u+h_\theta)h_\theta''-2A_\theta^2]}
+{(u+h_\theta)^2+A_\theta}.
+\]
+Thus positivity of the bracket forces every zero to be an upward crossing. Log-convexity of \(h_\theta\) together with \(h_\theta<u\) is a sufficient condition for this bracket to be positive; it is not asserted globally.
+
+Finally, the first-pole tail \(f_X^{(k)}(t)=(-\eta_2)^kB_Xe^{-\eta_2t}+O(e^{-(\eta_2+\delta)t})\), combined with the exponential-moment gap \(\eta_2<\rho_2\), gives uniformly in \(\theta\in[0,1]\) and \(u\ge\rho_2\)
+\[
+R_{u,\theta}''(t)
+=\frac{\eta_2^2B_\theta}{u-\eta_2}e^{-\eta_2t}
+(1+O(e^{-\delta' t}))>0.
+\]
+Integrating the spectral representation reproduces
+\[
+h_X'(t)-h_T'(t)
+\sim\eta_2B_X(M-1)e^{-\eta_2t},
+\qquad M=\mathbb E e^{\eta_2Z_1}.
+\]
+The full proof and exact coefficient reduction are in
+`ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md`.
