@@ -1,0 +1,25 @@
+{
+  "benchmark": "fixed kappa=4 static three-layer Robin",
+  "central_x_interval": ["0.48", "0.92"],
+  "slabs": {
+    "short": {"alpha_t_upper": "0.995", "alpha_u_lower": "0.968", "gamma_z_lower": "0.83"},
+    "I1": {"alpha_t_upper": "0.993", "alpha_u_lower": "0.952", "gamma_z_lower": "0.75"},
+    "I2": {"alpha_t_upper": "0.948", "alpha_u_lower": "0.902", "gamma_z_lower": "0.62"},
+    "I3": {"alpha_t_upper": "0.895", "alpha_u_lower": "0.884", "gamma_z_lower": "0.55"}
+  },
+  "phase_mass_lower": "0.9067",
+  "oscillation_ratio_upper": "1.7",
+  "acceptance": {
+    "pointwise_minimum": "1.218",
+    "central_mass_minimum": "0.851",
+    "expectation_minimum": "1.036",
+    "margin_minimum": "0.036"
+  },
+  "dependencies": [
+    "robin_alphaX_envelope_certificate_output.txt",
+    "robin_gamma_interval_certificate_output.txt",
+    "robin_brascamp_lieb_phase_mass_certificate_output.txt",
+    "robin_brascamp_lieb_monotone_score_certificate_output.txt"
+  ],
+  "scope": "Recheck only the deterministic merge arithmetic; upstream interval certificates are treated as archived inputs, not recomputed here."
+}
