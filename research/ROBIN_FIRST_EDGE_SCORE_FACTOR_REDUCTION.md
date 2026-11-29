@@ -120,7 +120,7 @@ Thus \(h_\theta<\rho_2/2\) and \(r_\theta'<0\) are sufficient for an upward cros
 -r_\theta'>
 \frac{2h_\theta-\rho_2}{\rho_2+h_\theta}r_\theta^2.
 \]
-In particular, \(\psi_\theta'\ge0\) is sufficient, but not necessary.
+Positivity of \(\psi_\theta'\) alone is not sufficient; the full corrected numerator must be controlled.
 
 Combining (3.1) with the established endpoint signs
 \[
