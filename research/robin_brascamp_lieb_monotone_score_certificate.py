@@ -21,7 +21,7 @@ from scipy.optimize import brentq
 HERE = Path(__file__).resolve().parent
 CFG = json.loads((HERE / "robin_brascamp_lieb_monotone_score_certificate_input.json").read_text(encoding="utf-8"))
 mp.mp.dps = 80
-iv.dps = 60
+iv.dps = 70
 I = iv.mpf
 
 KAPPA = I(4)
