@@ -3,37 +3,34 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md",
-    "sha256": "43f5109a488ad087ec5a222ca5c9c09e8168d6d2055013b76cd32ef0c242f219"
+    "git_versioned": true
   },
   "source": {
     "path": "research/robin_gamma_interval_certificate.py",
-    "archived_sha256": "25be4843fe412487c57e98e18e223150b6ed662d2432ddf7122a862713022ec6",
+    "git_versioned": true,
     "executed_container_sha256": "ec96f1e3dd64fa2a4365e5d2841d753c5376b8ffac25a6920e96888b80877a97"
   },
   "input": {
     "path": "research/robin_gamma_interval_certificate_input.json",
-    "archived_sha256": "4349df96752df2633e9c84d7d41afcdebd1533dfb3424adc64119d097e0a1188",
+    "git_versioned": true,
     "executed_container_sha256": "262a12ea5cbae39f08ccc003f28b1e46d7a609fcc27664107c6bec7c1c081097"
   },
   "native_output": {
     "path": "research/robin_gamma_interval_certificate_output.txt",
-    "archived_sha256": "b9494c092070f10016a44cacd2828954e31f16f1c4610600d1f8f0520dd6b9a2",
+    "git_versioned": true,
     "executed_container_sha256": "205e7a113ea76407689acb619f2911e15028093096c52a9952e9afb110047e15"
   },
   "dependencies": [
     {
       "path": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
-      "sha256": "e83aa8f1344a39816b96747ec2c4d94f58c77e2e264b29c5a9236f0ad68eec85",
       "role": "short-time bound on t^2 times the logarithmic second derivative of H0 and absolute logarithmic reflection remainder bound"
     },
     {
       "path": "research/robin_q30_interval_certificate_output.txt",
-      "sha256": "cc8340c42bcc5291259c0d64a62887d7d98f1ce002bd9e73fb7669fb72822a06",
       "role": "reused interval enclosures for L1, R1 and lambda2"
     },
     {
       "path": "research/robin_q50_taylor_box_300_output.txt",
-      "sha256": "c9e170cecf0d3cd16b1ac48f906949b54ac7c89e681dced95e6c32359a553667",
       "role": "model-specific residue growth and right-half spectral rate bounds"
     }
   ],
