@@ -200,3 +200,39 @@ is no longer the preferred acceptance condition. The precise first-edge task is
 The score lower bound \(\ell_\theta>-\rho_2\) can be reduced to \(X_c\) by (2.1)–(2.2). The remaining work is to control the conditional average/covariance in (4.2), especially the contribution from \(U_t\) below the unique minimum of \(\psi_X\).
 
 No numerical certificate or all-\(\theta\) sign claim is made in this note.
+
+
+### 4.1 Hoeffding-kernel form of the conditional covariance
+
+Let \(K_{t,\theta}^{\pi}(u,v)\) be the covariance kernel of the conditional law \(\pi_{t,\theta}\):
+\[
+K_{t,\theta}^{\pi}(u,v)
+=P_{t,\theta}(u\wedge v)
+[1-P_{t,\theta}(u\vee v)].
+\]
+Hoeffding's identity and \(h_X'=-A_X\) give
+\[
+\boxed{
+\operatorname{Cov}_{\pi_{t,\theta}}
+(\psi_X(U_t),h_X(U_t))
+=
+-\iint_{[0,t]^2}
+K_{t,\theta}^{\pi}(u,v)
+\psi_X'(u)A_X(v)\,du\,dv.
+}
+\tag{4.3}
+\]
+Consequently
+\[
+\boxed{
+\begin{aligned}
+\psi_\theta'(t)
+={}&\int_0^t\psi_X'(u)\,\pi_{t,\theta}(du)\\
+&-\iint_{[0,t]^2}
+K_{t,\theta}^{\pi}(u,v)
+\psi_X'(u)A_X(v)\,du\,dv.
+\end{aligned}
+}
+\tag{4.4}
+\]
+The first term is the conditional average of the already studied one-sign-change function \(\psi_X'\); the second is its exact covariance correction. The known sign change of \(\psi_X'\) is therefore retained in the integrand rather than replaced by a global monotonicity assumption. The next task is to compare this signed average/covariance combination with the positive score-gap term in (3.1).
