@@ -119,3 +119,6 @@
 - 配套文件：robin_bl_merge_recheck.py、robin_bl_merge_recheck_input.json、robin_bl_merge_recheck_output.txt、robin_bl_merge_recheck_provenance.json。
 
 - [首谱边缘的反向风险率间隙归约](ROBIN_FIRST_EDGE_REVERSE_HAZARD_GAP_REDUCTION.md)：将首谱上穿分子精确化为 \(N_{u,\theta}=h_\theta[(u-h_\theta)r_\theta^2-(u+h_\theta)r_\theta']\)，并建立插值 gap \(r_\theta\) 的 size-bias 表示与导数恒等式。尚未声称全插值族符号成立。
+
+- [首谱边缘反向风险率间隙归约](ROBIN_FIRST_EDGE_REVERSE_HAZARD_GAP_REDUCTION.md)：得到 \(N_{u,\theta}=h_\theta[(u-h_\theta)r_\theta^2-(u+h_\theta)r_\theta']\)，并用 size-bias 关系精确表达插值 \(r_\theta\) 与 \(r_\theta'\)。下一步是控制 \(h_\theta\ge\rho_2\) 区域的无穿越，以及 \(h_\theta<\rho_2\) 区域的 \(r_\theta'\)。
+- 状态校正：Q3 中间时间证书已实际运行；短时 \(q_X''\) 的反射路径三阶导数推导尚缺独立向外区间 checker，故固定基准的全时间 score-shape 定理仍标记为待完成，不能据此宣称路线 A 已完全关闭。
