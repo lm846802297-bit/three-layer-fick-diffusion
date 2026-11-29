@@ -315,3 +315,95 @@ The interval is nonempty and lies strictly below \(u_\psi+z_*\). A numerical enc
 If the Green transform has its TP2-certified negative-to-positive zero, (8.3) places that zero to the left of \(P_t(u_\psi)\). This determines the ordering of the two sign changes on this first subinterval. The positive-versus-negative area comparison in (4.1) is still required to determine the sign of \(\psi_\theta'\).
 
 For \(t>t_0(a)\), the early endpoint satisfies \(g_t(0)>g_t(a)\); the negative early-\(U\) contribution \(L_-\) is then nonzero and must be controlled by (4.2)--(4.3).
+
+
+## 9. The adverse-tail endpoint is an involution of the Robin score
+
+The root \(t_0(a)\) from (8.2) has an implicit derivative. Define
+\[
+D_0(t,a)=\ell_Z(t)-\ell_Z(t-a).
+\]
+At its unique zero, \(a<t_0(a)<a+z_*\), and
+\[
+\partial_tD_0=C_Z(t-a)-C_Z(t)>0,\qquad
+\partial_aD_0=C_Z(t-a)>0.
+\]
+Implicit differentiation therefore gives
+\[
+\boxed{
+t_0'(a)
+=\frac{C_Z(t_0-a)}
+{C_Z(t_0-a)-C_Z(t_0)}
+\in(0,1).
+}
+\tag{9.1}
+\]
+Thus \(t_0(a)\) is strictly increasing and 1-Lipschitz. For the certified interval
+\[
+a=u_\psi\in(0.0144,0.0145),
+\]
+this yields the rigorous enclosure
+\[
+t_0(0.0144)<t_0(u_\psi)<t_0(0.0145),
+\]
+without needing to know the exact value of \(u_\psi\). The two endpoint values still require a scalar root enclosure if a numerical time bracket is desired.
+
+A second useful object is the score-reflection map. For \(0<s<z_*\), let \(\mathcal R(s)>z_*\) be the unique solution of
+\[
+\boxed{\ell_Z(\mathcal R(s))=\ell_Z(s).}
+\tag{9.2}
+\]
+Existence and uniqueness follow because \(\ell_Z\) is strictly decreasing on \((0,z_*)\), strictly increasing on \((z_*,\infty)\), and tends to \(+\infty\) at both endpoints \(0+\) and \(+\infty\). Differentiating (9.2) gives
+\[
+\boxed{
+\mathcal R'(s)
+=\frac{\ell_Z'(s)}{\ell_Z'(\mathcal R(s))}
+=\frac{C_Z(s)}{C_Z(\mathcal R(s))}<0.
+}
+\tag{9.3}
+\]
+Hence the score-reflection map is strictly decreasing.
+
+For \(a<t<a+z_*\), put \(s=t-a\). The adverse-tail endpoint \(v_0\), when positive, is exactly
+\[
+\boxed{
+v_0(t,a)=t-\mathcal R(t-a).
+}
+\tag{9.4}
+\]
+Indeed, \(g_t(v_0)=g_t(a)\) is equivalent to
+\(\ell_Z(t-v_0)=\ell_Z(t-a)\), and the nontrivial solution lies on the opposite side of the score minimum.
+
+The root \(t_0(a)\) is characterized by
+\[
+\mathcal R(t_0-a)=t_0.
+\]
+Consequently:
+- \(v_0=0\) for \(a<t\le t_0(a)\);
+- \(v_0>0\) for \(t_0(a)<t<a+z_*\);
+- \(v_0(t,a)\) is strictly increasing, since
+  \[
+  \boxed{
+  \partial_t v_0(t,a)=1-\mathcal R'(t-a)>1;
+  }
+  \tag{9.5}
+  \]
+- \(v_0(t,a)\to a\) as \(t\uparrow a+z_*\).
+
+This gives an exact description of how the adverse early-\(U\) interval is born and grows. It is controlled entirely by the two branches of the Robin score \(\ell_Z\), before any probability weight \(p_t\) is introduced.
+
+### Consequence for the remaining tail estimate
+
+The upper bound (4.2) can now be written with no implicit root:
+\[
+L_-(t,a)\le
+\frac{[t-\mathcal R(t-a)]^2}{2}
+C_{\rm early}(t,a)
+\frac{F_X(t-\mathcal R(t-a))}{F_T(t)}
+\sup_{r\in[\mathcal R(t-a),t]}f_Z(r),
+\]
+whenever \(t_0(a)<t<a+z_*\).
+
+The optical factor is evaluated at the explicit score-reflection point \(v_0=t-\mathcal R(t-a)\). A useful next estimate is a lower bound on \(\mathcal R(s)-z_*\) as \(s\uparrow z_*\), obtained from the local quadratic expansion of \(\ell_Z\) at its strict minimum. This would quantify the rate at which \(v_0\) approaches \(a\) near the end of the first subinterval.
+
+No numerical root solve or interval certificate for \(t_0\), \(\mathcal R\), or \(v_0\) is claimed in this section.
