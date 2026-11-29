@@ -98,3 +98,5 @@
 
 - [Robin 反向风险率形状泛函的重新比较](ROBIN_SHAPE_FUNCTIONAL_REASSESSMENT.md)：精确区分负 Schwarzian、局部 α_X 单调性和更强的三次根曲率条件；100 模探测表明更强条件在中间时间失效，而 θ=0 的负 Schwarzian与所需局部 α_X 单调性仍有探索性正裕量。附源码、原生输出与 provenance。
 - [形状泛函探测源码](robin_shape_functional_probe.py)、[原生输出](robin_shape_functional_output.txt)、[Provenance](robin_shape_functional_provenance.json)。
+
+- [Robin score 的精确三阶谱矩归约](ROBIN_SCORE_THIRD_CUMULANT_SPECTRAL_REDUCTION.md)：将 q_X'' 化为全谱三阶组合 M_3=S_3 S_0^2−3S_1S_2S_0+2S_1^3 的严格负性问题；给出低模/高模统一区间认证方案，并明确有符号留数不能直接套用概率偏度不等式。尚未执行新的区间计算。
