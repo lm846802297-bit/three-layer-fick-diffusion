@@ -262,9 +262,9 @@ f_Z(v)=K_Ze^{cv}g_{d_Z}(v)M_Z(v).
 
 
 
-## 7. Updated \(Z_c\) curvature status
+## 7. Updated \(Z_c\) curvature status — executed certificate
 
-The exploratory \(Z_c\) ranges in Section 5 have now been replaced by a direct interval certificate. The companion draft ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proposes
+The archived source robin_gamma_interval_certificate.py has now been executed against its archived input. The native run passed the short-time reflection bound and all 2,118 Taylor mean-value interval boxes. The certified bounds are
 \[
 \gamma_Z(v)>0.75\quad(0<v\le0.0026),
 \]
@@ -273,6 +273,6 @@ The exploratory \(Z_c\) ranges in Section 5 have now been replaced by a direct i
 \qquad
 \gamma_Z(v)>0.55\quad(0<v\le0.0057356).
 \]
-The proof uses the short-time reflection expansion through \(v=0.0015\), then 2,118 Taylor mean-value interval boxes with the analytic Gaussian right-spectrum tail. It does not assume that \(\gamma_Z\) is monotone.
+The three interval lower endpoints are respectively \(0.76453122795203076147\), \(0.62780550726628488232\), and \(0.55827996692042732741\). The calculation uses the analytic Gaussian right-spectrum tail and does not assume that \(\gamma_Z\) is monotone. Native output and source/input/output hashes are recorded in robin_gamma_interval_certificate_provenance.json.
 
-Thus the \(Z_c\) factor in the pointwise harmonic-curvature formula is now rigorously controlled throughout the required middle-time range. The \(X_c\) factors \(\alpha_X(t)\) and \(\alpha_X(xt)\) remain to be certified; the 300-mode ranges in Section 5 remain exploratory and are not used as theorem inputs.
+Thus the \(Z_c\) factor in the pointwise harmonic-curvature formula is rigorously controlled throughout the required middle-time range. The \(X_c\) factors \(\alpha_X(t)\) and \(\alpha_X(xt)\) remain to be certified; the 300-mode ranges in Section 5 remain exploratory and are not used as theorem inputs.
