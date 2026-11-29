@@ -32,6 +32,7 @@
 
 - [Robin 条件方差的精确交叉曲率核恒等式](ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md)：通过 Hoeffding 协方差表示证明 Δ(t)=∬K_t(u,v)A(u)C(t-v)dudv−A(t)，并由核归一化恒等式显示 A×A 曲率部分与条件方差精确抵消；最终符号比较仍待证明。
 - [Robin 负 Schwarzian 统一形状引理](ROBIN_NEGATIVE_SCHWARZIAN_UNIFIED_SHAPE_LEMMA.md)：证明单一条件 3(A′)²−2AA″>0 同时推出 Hθ,t 的严格单穿越和所有 R″_{u,θ} 的唯一负到正零点；该条件在光学短时与首极点晚时渐近下均严格成立，中间时间证明仍待完成。首谱边缘判据只在其唯一零点之后适用。
+- [Robin Schwarzian 与首谱边缘的统一 score 坐标](ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md)：精确得到 Sθ/hθ²=r²q²+4hrq′+3(q′)²+2rq′′，以及首谱边缘零点导数分解 Nᵤ/h=(u+h)q′+r[2hu+(h−u)q]；给出保留平方项的点态充分条件，将两条路线统一为同一组 score 变量。中间时间符号仍待证明。
 - [Robin 首谱边缘的 score 因式分解](ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md)：得到零点导数精确分解 (u+h)ψ′+2Ah(u+ℓ)，将 hθ 对数凸性替换为更弱的 score-gap 补偿条件；并证明 ℓθ 是 ℓX 在 X+Zθ=t 条件下的平均，因此 ℓX>−ρ₂ 可传递到全插值族。ψθ′ 的条件均值/协方差项仍待控制。
 - [Robin 首谱边缘曲率的唯一穿越判据](ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md)：推导 R''_{u,θ} 的短时负号、晚时正号及零点处精确导数；原对数凸条件已有更弱的 score 因式分解替代，详见 ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md；全插值族的 score-gap 条件仍待证明。
 - [Robin 谱边缘矩判据与统一晚时正性](ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md)：将 H 的指数矩精确等于 −e^{ut}R''_{u,θ}/u；在 H 单穿越时，只需检查首谱边缘 R''_{ρ₂,θ}≥0 即可控制整个连续谱积分；并用 η₂<ρ₂ 的谱隙证明 R''_{u,θ}>0 对所有 u≥ρ₂、θ∈[0,1] 在充分晚时一致成立，精确重现首极点系数 η₂B_X(M−1)。中间时间单穿越及首边缘凸性仍待证明。
