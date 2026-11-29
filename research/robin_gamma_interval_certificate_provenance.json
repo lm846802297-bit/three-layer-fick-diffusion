@@ -1,0 +1,81 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md",
+    "sha256": "2aa2a2da294a281bcc4af8bc2c0f148526d824424dedf4433bdfdd16a5387883"
+  },
+  "source": {
+    "path": "research/robin_gamma_interval_certificate.py",
+    "archived_sha256": "dee52534feacc0c3d59ada0adeef1411f51086838af8382a9c5c0fce7185289d",
+    "executed_container_sha256": "ec96f1e3dd64fa2a4365e5d2841d753c5376b8ffac25a6920e96888b80877a97"
+  },
+  "input": {
+    "path": "research/robin_gamma_interval_certificate_input.json",
+    "archived_sha256": "9726aa2113df95685a3cad323fae74c1829f83535e6ef62de426df83bb61dd4c",
+    "executed_container_sha256": "262a12ea5cbae39a0c0c3c7c1c4a4f0b6b3b"
+  },
+  "native_output": {
+    "path": "research/robin_gamma_interval_certificate_output.txt",
+    "archived_sha256": "b4595dbcffc517f4bff576cab3a431adcd51a1d798b26be0dafd3f7325c18b18",
+    "executed_container_sha256": "205e7a113ea76407689acb619f2911e15028093096c52a9952e9afb110047e15"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
+      "sha256": "e83aa8f1344a39816b96747ec2c4d94f58c77e2e264b29c5a9236f0ad68eec85",
+      "role": "short-time bound on t^2 times the logarithmic second derivative of H0 and absolute logarithmic reflection remainder bound"
+    },
+    {
+      "path": "research/robin_q30_interval_certificate_output.txt",
+      "sha256": "cc8340c42bcc5291259c0d64a62887d7d98f1ce002bd9e73fb7669fb72822a06",
+      "role": "reused interval enclosures for L1, R1 and lambda2"
+    },
+    {
+      "path": "research/robin_q50_taylor_box_300_output.txt",
+      "sha256": "c9e170cecf0d3cd16b1ac48f906949b54ac7c89e681dced95e6c32359a553667",
+      "role": "model-specific residue growth and right-half spectral rate bounds"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_decimal_digits": 90,
+    "interval_decimal_digits": 80,
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "processor": "not exposed",
+    "gpu": "not used",
+    "runtime_seconds": 10.420913
+  },
+  "certified_results": {
+    "short_time_interval": ["0", "0.0015"],
+    "short_time_gamma_lower": "0.83683094461",
+    "G1_interval": ["0.0015", "0.0026"],
+    "G1_boxes": 550,
+    "G1_gamma_lower": "0.76453122795203076147",
+    "G2_interval": ["0.0026", "0.00468"],
+    "G2_boxes": 1040,
+    "G2_gamma_lower": "0.62780550726628488232",
+    "G3_interval": ["0.00468", "0.0057356"],
+    "G3_boxes": 528,
+    "G3_gamma_lower": "0.55827996692042732741",
+    "accepted_uniform_bounds": [
+      "gamma_Z > 0.75 for 0 < v <= 0.0026",
+      "gamma_Z > 0.62 for 0 < v <= 0.00468",
+      "gamma_Z > 0.55 for 0 < v <= 0.0057356"
+    ]
+  },
+  "computation_scope": {
+    "full_spectrum_recomputed": false,
+    "reused_roots": ["L1", "R1", "lambda2"],
+    "right_roots_reenclosed": "R2 through R50, each in its strict monotone Prüfer phase cell",
+    "infinite_tail": "analytic Gaussian majorant from |A_j| <= 265.424329828643*j and pi^2*j^2 <= rho_j <= 4*pi^2*j^2",
+    "time_grid_point_sampling": false,
+    "method": "Taylor mean-value interval boxes, with 80-digit outward interval arithmetic and explicit derivative tails through order four"
+  },
+  "scope": "This certificate closes only the Z-side dimensionless curvature lower envelopes needed by the middle-time pointwise comparison. The X-side alpha_X envelopes and final Brascamp-Lieb middle-time inequality remain open."
+}
