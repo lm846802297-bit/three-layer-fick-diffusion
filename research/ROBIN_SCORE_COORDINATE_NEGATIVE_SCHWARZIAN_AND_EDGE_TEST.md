@@ -10,7 +10,7 @@ The two useful shape conditions already obtained are
 \]
 and, at a zero of \(Q_{u,\theta}=R_{u,\theta}''\),
 \[
-(u+h_\theta)h_\theta''-3A_\theta^2>0.
+(u+h_\theta)h_\theta''-2A_\theta^2>0.
 \]
 
 This note rewrites both conditions in the same density-score coordinates. It does not assume either condition and does not claim their global positivity.
@@ -100,7 +100,7 @@ A_\theta=h_\theta(h_\theta-q_\theta)=h_\theta r_\theta.
 The zero-crossing numerator from the first-edge ODE is
 \[
 N_{u,\theta}
-=(u+h_\theta)h_\theta''-3A_\theta^2.
+=(u+h_\theta)h_\theta''-2A_\theta^2.
 \]
 Using \(h_\theta''=h_\theta(q_\theta'+r_\theta^2+h_\theta r_\theta)\) gives
 \[
@@ -167,8 +167,8 @@ The negative-Schwarzian test and the first-edge test are now the following two s
 \boxed{
 \mathcal C_{u,\theta}
 :=
--(u+h_\theta)r_\theta'
-+(u-2h_\theta)r_\theta^2>0.
+(u+h_\theta)q_\theta'
++r_\theta[2h_\theta u+(h_\theta-u)q_\theta]>0.
 }
 \tag{4.2}
 \]
@@ -179,11 +179,11 @@ They have distinct roles:
 
 The common variables \(h_\theta,q_\theta,q_\theta',q_\theta''\) make it possible to seek a joint score estimate rather than two unrelated global convexity assumptions.
 
-In particular, if \(h_\theta<u/2\) and \(r_\theta'<0\), then (4.2) is strictly positive. If \(h_\theta\ge u/2\), the exact compensation condition is
+In particular, if \(h_\theta<u\) and \(r_\theta'<0\), then (4.2) is strictly positive. If \(h_\theta\ge u\), the exact compensation condition is
 \[
 -r_\theta'>
-\frac{2h_\theta-u}{u+h_\theta}r_\theta^2.
-\]
+\frac{h_\theta-u}{u+h_\theta}r_\theta^2.
+]
 
 
 ## 5. Endpoint checks in these coordinates
