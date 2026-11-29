@@ -385,3 +385,86 @@ The even-profile result in §7 remains valid:
 \phi_e'(r)>0,\qquad \chi_e'(r)>0,\qquad 0<r<z_*.
 \]
 Thus the positive radial baseline is intact. The next useful decomposition is to split the common-branch radius at the first zero of \(m\), and bound the asymmetry corrections separately on the \(m>0\) and \(m<0\) subintervals. A rigorous count of the zeros of \(m\) is not yet available.
+
+
+## 12. Second-derivative criterion for a unique sign-bias reversal
+
+Recall
+\[
+L(r)=\log\frac{p_*(a+r)}{p_*(a-r)},\qquad
+m(r)=\tanh\frac{L(r)}2.
+\]
+Differentiating (9.2) gives
+\[
+\boxed{
+L''(r)=
+A_X(a-r)-A_X(a+r)
+-C_Z(z_*-r)+C_Z(z_*+r),
+}
+\tag{12.1}
+\]
+where \(A_X=-h_X'\).
+
+The two terms have opposite signs under the established score-shape and curvature results:
+\[
+A_X(a-r)-A_X(a+r)
+=\int_{a-r}^{a+r}h_X''(u)\,du\ge0,
+\]
+whereas
+\[
+C_Z(z_*-r)-C_Z(z_*+r)>0.
+\]
+Consequently the following is a sufficient model-specific condition:
+\[
+\boxed{
+C_Z(z_*-r)-C_Z(z_*+r)
+>
+\int_{a-r}^{a+r}h_X''(u)\,du,
+\qquad 0<r<z_*.
+}
+\tag{12.2}
+\]
+If (12.2) holds, then \(L''(r)<0\) on the whole common-branch interval. Since
+\[
+L'(0)=2[h_X(a)-\ell_Z(z_*)]>0,\qquad
+L'(r)\to-\infty\quad(r\uparrow z_*),
+\]
+\(L'\) has exactly one zero. Thus \(L\) first increases and then decreases. Together with
+\[
+L(0)=0,\quad L(r)>0\text{ for small }r>0,\quad
+L(r)\to-\infty\text{ as }r\uparrow z_*,
+\]
+this proves that \(L\), and hence \(m\), has exactly one nontrivial zero in \((0,z_*)\), with \(m\) changing from positive to negative there.
+
+The criterion has a useful local form. As \(r\downarrow0\),
+\[
+L''(r)=2r\,[h_X''(a)+C_Z'(z_*)]+O(r^3).
+\]
+Thus a necessary local condition for strict concavity immediately to the right of zero is
+\[
+\boxed{-C_Z'(z_*)>h_X''(a).}
+\tag{12.3}
+\]
+This local inequality is not yet numerically certified. If it fails, the global concavity criterion (12.2) cannot hold, although \(L'\) and \(L\) may still have the required single-turning-point structure by a weaker argument.
+
+The spectral input for a direct interval test is already available in principle:
+- \(C_Z\) and its derivative are obtained from the exact Robin residue series and the existing \(z_*\) root enclosure;
+- \(h_X''\) is obtained from the certified score-shape derivatives and \(h_X=f_X/F_X\).
+No new eigenvalue computation is required. A rigorous implementation must use interval enclosures for the complete sums and their infinite tails, especially near \(r=z_*\), where \(C_Z(z_*-r)\) has an optical singularity.
+
+## 13. Exact equation for the sign-bias zero
+
+The unique nonzero zero of \(m\), if the criterion (12.2) is established, is the unique solution \(r_m\in(0,z_*)\) of
+\[
+\boxed{
+\frac{F_X(a+r_m)}{F_X(a-r_m)}
+=
+\frac{f_Z(z_*+r_m)}{f_Z(z_*-r_m)}.
+}
+\tag{13.1}
+\]
+This equation has a direct interpretation: the right-to-left cumulative-mass ratio of the \(X\)-factor balances the inverse right-to-left density ratio of the \(Z\)-factor.
+
+The equation is better suited to interval root isolation than differentiating the hyperbolic tangent \(m\). Once \(r_m\) is enclosed, the common-branch asymmetry corrections in (8.2) can be split into the two intervals \((0,r_m)\) and \((r_m,z_*)\), on which the sign of \(m\) is fixed.
+
+Current status: (12.1) and (13.1) are exact; (12.2) and uniqueness of \(r_m\) remain unproved.
