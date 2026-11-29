@@ -3,7 +3,7 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md",
-    "git_blob_sha": "29add72381b72e08e393d03dff0aad38842a34e7"
+    "git_blob_sha": "fc68d0987f30aceb1069eb200e8fa8403e411768"
   },
   "updated_route": {
     "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
@@ -40,12 +40,14 @@
     "The log-convexity premise for h is stronger than the exact first-edge upward-crossing condition.",
     "The score ell_theta of the convolution density is the conditional expectation of ell_X given X+Z_theta=t.",
     "Therefore a global score floor ell_X> -rho_2 transfers to every theta in [0,1].",
-    "psi_theta' has an exact conditional expectation plus covariance representation under the sum<=t delay law."
+    "psi_theta' has an exact conditional expectation plus covariance representation under the sum<=t delay law.",
+    "The conditional covariance correction in psi_theta' has an exact Hoeffding-kernel representation against psi_X' and A_X."
   ],
   "open": [
     "Interval-certify the global score floor ell_X> -rho_2; current score minimum value is exploratory only.",
     "Control the conditional covariance in psi_theta' strongly enough to prove (rho_2+h_theta)psi_theta'+2*A_theta*h_theta(rho_2+ell_theta)>0 for every theta and t in the needed interval.",
-    "Alternatively close the direct route by proving the score-shape condition of ROBIN_SCORE_CONVEXITY_LEMMA, which yields h_X''>=0 and then Delta>0 from the exact one-dimensional identity."
+    "Alternatively close the direct route by proving the score-shape condition of ROBIN_SCORE_CONVEXITY_LEMMA, which yields h_X''>=0 and then Delta>0 from the exact one-dimensional identity.",
+    "Control the signed Hoeffding-kernel average in psi_theta' against the positive score-gap term in the first-edge condition."
   ],
   "computation_scope": {
     "new_numerical_computation": false,
