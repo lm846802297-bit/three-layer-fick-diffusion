@@ -208,6 +208,28 @@ under (3.1). Also,
 \]
 Thus every zero of \(Q_{u,\theta}\) is a downward crossing while \(K_\theta>u\), and an upward crossing while \(K_\theta<u\).
 
+For every fixed \(u>0\), the late-time sign \(Q_{u,\theta}>0\) follows by splitting at the first decay rate \(\eta_2\). Write
+\[
+I_{u,\theta}(t)=e^{-ut}\int_0^t e^{ux}f_\theta(x)\,dx,
+\qquad R_{u,\theta}=I_{u,\theta}/F_\theta.
+\]
+If \(0<u<\eta_2\), the integral converges to the positive exponential moment \(\mathbb E e^{u(X_c+Z_\theta)}\), so
+\[
+R_{u,\theta}''(t)\sim
+u^2\mathbb E e^{u(X_c+Z_\theta)}e^{-ut}>0.
+\]
+If \(u=\eta_2\), the integral grows as \(B_\theta t\), giving
+\[
+R_{u,\theta}''(t)\sim
+\eta_2^2B_\theta t e^{-\eta_2t}>0.
+\]
+If \(u>\eta_2\), the first pole dominates the convolution and
+\[
+R_{u,\theta}''(t)\sim
+\frac{\eta_2^2B_\theta}{u-\eta_2}e^{-\eta_2t}>0.
+\]
+The \(F_\theta^{-1}\) correction is lower order in all three cases. Thus the positive late-time sign needed below holds for every fixed \(u>0\); the previously established uniform estimate for \(u\ge\rho_2\) is stronger on the Robin spectral support.
+
 The Robin endpoint asymptotics give
 \[
 K_\theta(t)\sim\frac{\beta_\theta}{3t^2}
