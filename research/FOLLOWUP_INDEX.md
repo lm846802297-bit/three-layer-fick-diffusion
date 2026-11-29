@@ -153,3 +153,5 @@
 - TP2 象限积分比较的精确结果：对四个象限质量 \(P,Q,R,S\)，积分 TP2 行列式得到 \(PQ\ge RS\)。这控制几何平均，但不推出所需的加法比较 \(P+Q>R+S\)；精确剩余条件是式 (10.2) 的象限失衡比值比较。详见 ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md §10。下一步需要对 \(P/Q\) 与 \(R/S\) 建立模型特定的比值界。
 
 - [对齐极小点的协方差归约](ROBIN_SCORE_COVARIANCE_ALIGNED_MINIMA_THEOREM.md)：确定两 score 极小点对齐时间 \(t_*=u_\psi+z_*\in(0.02542,0.02553)\)，将 \(\psi_T'(t_*)\) 化为两个共同极小点的非负 U 形 profile 的协方差；同时给出同极小点仍可产生负协方差的显式两点反例，说明必须使用 Robin 条件密度的特殊结构。当前未证明 \(\psi_T'(t_*)\) 的符号。
+
+- [对齐极小点的距离/左右分支分解](ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md)：将协方差按 \(R=|U-a|\) 与左右符号 \(S\) 精确分解，得到 Robin 条件分布的 sign-bias \(m(r)=\tanh[\frac12\int_{a-r}^{a+r}(h_X-\ell_Z(t_*-u))du]\)。进一步证明共同双分支区 \(0<r<z_*\) 上两个 even radial profile 严格递增，因此它们的径向协方差严格为正；完整结论剩下左右不对称修正项及单分支尾部的比较。
