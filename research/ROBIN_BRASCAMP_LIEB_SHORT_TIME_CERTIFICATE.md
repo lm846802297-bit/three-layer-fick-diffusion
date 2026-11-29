@@ -184,17 +184,41 @@ r_\alpha=\frac{g_d*h_\alpha}{g_d},\quad
 j=\frac{g_d*e^{-R_1\cdot}}{g_d},\quad
 r_q=\frac{g_q*e^{-R_1\cdot}}{g_q}.
 \]
-For \(0<t\le t_s:=10^{-4}\), the explicit convolution estimates are
+For the only non-elementary ratio, use the positive mixture identity
+\[
+h_\alpha(t)=\int_0^\infty e^{-\alpha y}g_y(t)\,dy,
+\qquad
+(g_d*h_\alpha)(t)=\int_0^\infty e^{-\alpha y}g_{d+y}(t)\,dy.
+\]
+Consequently, after setting \(z=dy/(2t)\),
+\[
+r_\alpha(t)=\frac{2t}{d}\int_0^\infty
+e^{-z}\left(1+\frac{2tz}{d^2}\right)
+\exp\left[-\frac{tz^2}{d^2}-\frac{2\alpha tz}{d}\right]dz.
+\]
+Writing \(\beta=2t/d^2\), dropping the two nonpositive exponential corrections gives
+\[
+r_\alpha(t)\leq\frac{2t}{d}(1+\beta).
+\]
+Differentiating under the integral and using
+\(\int_0^\infty z^ne^{-z}dz=n!\) gives
+\[
+|r_\alpha'(t)|\leq
+\frac2d(1+\beta)+\frac{2t}{d}
+\left[\frac{4+6\beta}{d^2}
++\frac{2\alpha}{d}(1+2\beta)\right].
+\]
+The right-hand sides increase on \((0,t_s]\). For \(t_s=10^{-4}\), interval evaluation gives
+\[
+r_\alpha<6.30\times10^{-4},\qquad |r_\alpha'|<6.33.
+\]
+Together with the elementary bounds for the other ratios,
 \[
 r_0<6.30\times10^{-4},\quad |r_0'|<6.32,
 \]
 \[
-r_\alpha<6.30\times10^{-4},\quad |r_\alpha'|<6.30,
-\]
-\[
 j<4\times10^{-7},\quad |j'|<0.01,
-\]
-\[
+\qquad
 r_q<4\times10^{-7},\quad |r_q'|<0.011.
 \tag{4.2}
 \]
