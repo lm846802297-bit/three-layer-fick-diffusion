@@ -216,3 +216,68 @@ The next analytic target is to prove (4.1) using the score structure of the Robi
 For the first-edge route, the companion target is (4.2) at \(u=\rho_2\), with the exact compensation term in (3.2) retained.
 
 No numerical scan, spectrum recomputation, or interval certificate is claimed in this note.
+
+
+## 7. Conditional-cumulant transport of the density score
+
+There are two natural conditional laws for the convolution \(X_\theta=X_c+Z_\theta\). For \(0<\theta\le1\), define
+\[
+\pi^0_{t,\theta}(du)
+=\frac{f_X(u)f_{Z_\theta}(t-u)}{f_\theta(t)}\,du,
+\qquad
+\pi^-_{t,\theta}(du)
+=\frac{F_X(u)f_{Z_\theta}(t-u)}{F_\theta(t)}\,du.
+\]
+The optical endpoint suppression makes the boundary terms vanish. With \(q_X=(\log f_X)'\), differentiation in the delay coordinate \(z=t-u\) gives the exact score identities
+\[
+\boxed{
+q_\theta(t)=\mathbb E_{\pi^0_{t,\theta}}[q_X(U)].
+}
+\tag{7.1}
+\]
+For any smooth \(\varphi\),
+\[
+\frac{d}{dt}\mathbb E_{\pi^0_{t,\theta}}[\varphi(U)]
+=
+\mathbb E_{\pi^0_{t,\theta}}[\varphi'(U)]
++\operatorname{Cov}_{\pi^0_{t,\theta}}(\varphi(U),q_X(U)).
+\tag{7.2}
+\]
+Applying (7.2) successively to \(q_X\) and \(q_X'\) yields
+\[
+\boxed{
+q_\theta'
+=
+\mathbb E_{\pi^0}[q_X']
++\operatorname{Var}_{\pi^0}(q_X),
+}
+\tag{7.3}
+\]
+\[
+\boxed{
+q_\theta''
+=
+\mathbb E_{\pi^0}[q_X'']
++3\operatorname{Cov}_{\pi^0}(q_X,q_X')
++\kappa_{3,\pi^0}(q_X),
+}
+\tag{7.4}
+\]
+where \(\kappa_{3,\pi^0}\) is the third centered cumulant of \(q_X(U)\).
+
+The reverse-hazard side is transported by the truncated law:
+\[
+\boxed{
+h_\theta=\mathbb E_{\pi^-}[h_X(U)],
+\qquad
+A_\theta
+=\mathbb E_{\pi^-}[A_X(U)]
+-\operatorname{Var}_{\pi^-}(h_X(U)).
+}
+\tag{7.5}
+\]
+The second identity follows by differentiating the first and using the conditional score \(h_X-h_\theta\).
+
+Equations (7.3)–(7.5) give an exact representation of every variable in the score residual (4.1) through conditional moments of the original \(X_c\) score and reverse hazard. In particular, the interpolation changes \(q_X'\) by a positive variance term, while the third derivative contains a covariance and a third-cumulant correction. This identifies the precise terms that must be controlled to transfer the negative-Schwarzian condition from \(X_c\) to \(X_c+Z_\theta\).
+
+At \(\theta=0\), both conditional laws collapse to \(U=t\), and (7.1)–(7.5) reduce to the corresponding \(X_c\) identities.
