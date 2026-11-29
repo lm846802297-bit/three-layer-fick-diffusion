@@ -1,0 +1,50 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md",
+    "git_blob_sha": "60ed852f185c206e7730acc382b8ee62a8387089",
+    "commit": "986acaf39fc9343e54cf4dc6d5d5d68212346704"
+  },
+  "updated_route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "222d6afe90b2f5f5926ddfd3fae3e6f8d008b710"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "3e6e404ea80bf71d01cb529fa4879366f491bbc5"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_REVERSE_HAZARD_DERIVATIVE_REDUCTION.md",
+      "git_blob_sha": "b9c12bdc52c244c271f2d9830a6225f0994255a7",
+      "role": "previous exact conditional variance and one-dimensional weighted identity"
+    },
+    {
+      "path": "research/ROBIN_BRASCAMP_LIEB_SHORT_TIME_CERTIFICATE.md",
+      "git_blob_sha": "a6fbc544c79fdf8077f2653b6ce84d9757a2345e",
+      "role": "short-time optical endpoint asymptotics used to justify boundary terms"
+    }
+  ],
+  "literature": [
+    {
+      "authors": "Marie Ernst, Gesine Reinert, Yvik Swan",
+      "title": "First-order covariance inequalities via Stein's method",
+      "journal": "Bernoulli 26(3), 2020, 2051–2081",
+      "doi": "10.3150/19-BEJ1182",
+      "role": "Hoeffding covariance representation and weighted covariance framework"
+    }
+  ],
+  "computation_scope": {
+    "numerical_computation": false,
+    "spectral_roots_recomputed": false,
+    "time_grid_scan": false,
+    "note": "This is an exact analytic derivation. No numerical result or interval certificate is claimed."
+  },
+  "mathematical_status": {
+    "exact_identity_established": true,
+    "variance_absorbed_into_cross_curvature": true,
+    "target_sign_established": false,
+    "remaining_target": "double integral of K_t A(u) C(t-v) is strictly larger than A(t)"
+  }
+}
