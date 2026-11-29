@@ -87,22 +87,25 @@ Combining (2.1) and (3.1), the first acceptance test is
 \tag{3.2}
 \]
 
-## 4. Exploratory 100-mode evaluation
+## 4. Corrected exploratory 100-mode evaluation
 
-The existing characteristic-residue exploration was reused without recomputing the model geometry. The same transfer matrices and residue formulae were evaluated with 100 \(X\)-density modes and 100 right-half \(Z\)-density modes. The candidate roots were refined at 60 decimal digits with mpmath. This is a floating/high-precision exploration, not an outward-rounded interval certificate; no infinite spectral tail was enclosed in this local test.
+A root-definition error in the first exploratory pass has been corrected. The relevant turning point is the root of
+\[
+\psi_X'(a)=0,\qquad \psi_X=f_X'/F_X,
+\]
+not the root of \(q_X'=0\), where \(q_X=(\log f_X)'\). The latter is a different point, near \(0.0230993\).
 
-The resulting values are:
-
+Using the correct equation, the 100-mode calculation gives
 \[
 \begin{aligned}
-a&=0.0230992887972392691510358246755\ldots,\\
+a&=0.0144307180068361996801201055074\ldots,\\
 z_*&=0.0110231554306793050395557022530\ldots,\\
-h_X(a)&=41.09970842973423556635\ldots,\\
-q_X(a)&=-45.66486754274735744342\ldots,\\
-h_X''(a)&=293123.01978535740680\ldots.
+h_X(a)&=105.07108063525303483511\ldots,\\
+q_X(a)&=-33.47536955118142853970\ldots,\\
+h_X''(a)&=3059086.77388111111601\ldots.
 \end{aligned}
 \]
-The \(Z\)-spectral moments at \(z_*\) are
+The \(Z\)-moments are unchanged:
 \[
 \begin{aligned}
 S_0&=44.37457635785868357961\ldots,\\
@@ -111,26 +114,26 @@ S_2&=647011.4127191178979185\ldots,\\
 S_3&=5387354.226167050898224\ldots.
 \end{aligned}
 \]
-They give
+Thus
 \[
 -C_Z'(z_*)=1639217.53126182418089\ldots,
 \]
-and therefore
+and
 \[
 \boxed{
-\mathcal G_*=1346094.51147646677409\ldots>0.
+\mathcal G_*=-1419869.24261928693512\ldots<0.
 }
 \tag{4.1}
 \]
-The margin is about \(82.1\%\) of \(-C_Z'(z_*)\). Truncations at 40, 60, 80 and 100 modes agree to all displayed digits.
+The alignment time is
+\[
+t_*=a+z_*=0.0254538734375155047197\ldots.
+\]
+Truncations at 40, 60, 80 and 100 modes agree to all displayed digits.
 
 ## 5. What this does and does not establish
 
-The exploratory result strongly supports
-\[
--C_Z'(z_*)>h_X''(a).
-\]
-If this inequality is confirmed with interval enclosures, then \(L''(r)<0\) on some right-neighborhood of \(r=0\). This would prove that the branch bias initially has a unique local maximum structure near the aligned point.
+The corrected exploratory result gives the opposite inequality, with a large margin. It therefore predicts \(L''(r)>0\) for sufficiently small \(r>0\). The proposed global strict-concavity criterion cannot hold on the full interval. This does not exclude a unique nonzero root of \(L\); it only rules out the current proof route based on \(L''<0\) from the origin.
 
 It does **not** establish \(L''<0\) on all \(0<r<z_*\), nor does it prove that \(L'\) has only one zero globally. The full criterion
 \[
