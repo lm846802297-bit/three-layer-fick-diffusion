@@ -179,6 +179,13 @@ They have distinct roles:
 
 The common variables \(h_\theta,q_\theta,q_\theta',q_\theta''\) make it possible to seek a joint score estimate rather than two unrelated global convexity assumptions.
 
+In particular, if \(h_\theta<u/2\) and \(r_\theta'<0\), then (4.2) is strictly positive. If \(h_\theta\ge u/2\), the exact compensation condition is
+\[
+-r_\theta'>
+\frac{2h_\theta-u}{u+h_\theta}r_\theta^2.
+\]
+
+
 ## 5. Endpoint checks in these coordinates
 
 At the optical endpoint,
