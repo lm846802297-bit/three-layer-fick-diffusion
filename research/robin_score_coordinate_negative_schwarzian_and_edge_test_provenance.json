@@ -1,0 +1,54 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md",
+    "git_blob_sha": "4c4a99a76885068073e40939194495c68e7d6ff8"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_NEGATIVE_SCHWARZIAN_UNIFIED_SHAPE_LEMMA.md",
+      "git_blob_sha": "069e8f9f64bc8a987c489de1e0d9186e4c6b3c0a",
+      "role": "negative-Schwarzian unified shape criterion"
+    },
+    {
+      "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+      "git_blob_sha": "23e8b13269b47672177aeeb6c5efd46b2d32bf8b",
+      "role": "current reverse-hazard proof route"
+    },
+    {
+      "path": "research/FOLLOWUP_INDEX.md",
+      "git_blob_sha": "e5b60899cceb6731db3cf7cc2639828597395d9d",
+      "role": "research index"
+    },
+    {
+      "path": "research/ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md",
+      "git_blob_sha": "fc68d0987f30aceb1069eb200e8fa8403e411768",
+      "role": "first-edge score factorization"
+    },
+    {
+      "path": "research/ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md",
+      "git_blob_sha": "86afd1a191717e34a3b1c9946d29dc1d3670524a",
+      "role": "spectral-edge moment and late-time result"
+    }
+  ],
+  "established": [
+    "Exact identity S/h^2 = 3(q'+2hr/3)^2 + r^2(q^2-4h^2/3)+2r q'', with q=(log f)' and r=h-q=A/h.",
+    "Exact identity ((u+h)h''-2A^2)/h = (u+h)q' + r[2hu+(h-u)q].",
+    "A pointwise sufficient condition for the negative-Schwarzian shape criterion is retained with the square term in the score coordinates.",
+    "For u=rho_2 and h<u, -u<q<0, the positive score-gap term in the first-edge criterion is explicit."
+  ],
+  "open": [
+    "Prove the score-coordinate Schwarzian residual is positive on the intermediate-time Robin interpolation family.",
+    "Prove the first-edge score-coordinate residual is positive on the needed interval.",
+    "Combine the shape condition with the pre-edge aggregate spectral sign and existing short-time/late-time results."
+  ],
+  "computation_scope": {
+    "new_numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false,
+    "note": "This turn consists only of exact algebraic derivations and literature-boundary checks."
+  },
+  "status": "Exact common score-coordinate reductions established; no new global sign theorem is claimed."
+}
