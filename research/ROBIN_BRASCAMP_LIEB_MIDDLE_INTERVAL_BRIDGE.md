@@ -181,7 +181,16 @@ B'(\gamma)\le B(\gamma)\left(\frac1{2\gamma}-\Delta\right)<0
 \frac{F_X(tx)}{b_{d_X}(tx)}
 \frac{f_Z(t(1-x))}{g_{d_Z}(t(1-x))}.
 \]
-常数因子在归一化时消去。真实条件概率满足
+在移位后的谱乘积分解中，可写成
+\[
+F_X(u)=K_Xe^{cu}b_{d_X}(u)M_X(u),\qquad
+f_Z(v)=K_Ze^{cv}g_{d_Z}(v)M_Z(v).
+\]
+由于 \(u+v=t\)，乘积中的 \(e^{cu}e^{cv}=e^{ct}\) 与 \(x\) 无关，并在条件归一化时完全消去。因此，真正需要控制的是残余传递矩阵因子
+\[
+\boxed{\mathcal R_t(x)\propto M_X(tx)M_Z((1-x)t),}
+\]
+而不是移位指数本身。常数因子在归一化时消去。真实条件概率满足
 \[
 \pi_t(x\in\mathcal I)
 =
