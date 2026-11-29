@@ -151,3 +151,5 @@
 - [协方差导数核的四象限分解](ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md)：使用 \(\operatorname{Cov}(r(U),s(U))=\iint r'(u)s'(v)K_t(u,v)\,du\,dv\)，将 \(\psi_T'\) 精确拆成两个正象限与两个负交叉象限；完整证明目标收敛为 \(I_{++}^{(1)}+I_{++}^{(2)}>I_{-+}+I_{+-}\)。可进一步利用 Brownian-bridge 核的 TP2 比较截面比值，但尚无已证明的矩形支配不等式。
 
 - TP2 象限积分比较的精确结果：对四个象限质量 \(P,Q,R,S\)，积分 TP2 行列式得到 \(PQ\ge RS\)。这控制几何平均，但不推出所需的加法比较 \(P+Q>R+S\)；精确剩余条件是式 (10.2) 的象限失衡比值比较。详见 ROBIN_SCORE_COVARIANCE_THREE_REGION_DECOMPOSITION.md §10。下一步需要对 \(P/Q\) 与 \(R/S\) 建立模型特定的比值界。
+
+- [对齐极小点的协方差归约](ROBIN_SCORE_COVARIANCE_ALIGNED_MINIMA_THEOREM.md)：确定两 score 极小点对齐时间 \(t_*=u_\psi+z_*\in(0.02542,0.02553)\)，将 \(\psi_T'(t_*)\) 化为两个共同极小点的非负 U 形 profile 的协方差；同时给出同极小点仍可产生负协方差的显式两点反例，说明必须使用 Robin 条件密度的特殊结构。当前未证明 \(\psi_T'(t_*)\) 的符号。
