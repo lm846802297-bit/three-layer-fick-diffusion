@@ -3,19 +3,20 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_BRASCAMP_LIEB_SHORT_TIME_CERTIFICATE.md",
-    "version_controlled": true
+    "version_controlled": true,
+    "sha256": "18a1a7e960c56ee81059e0342d1b7721528436fd67931df94c0f7f991678e611"
   },
   "source": {
     "path": "research/robin_brascamp_lieb_short_time_certificate.py",
-    "sha256": "2fd68874b6b3fe8c512fe8649d0b3b25219419194e85e5ded643c9ab1385ab65"
+    "sha256": "f3ab069947fac1d1f1d67e850937340198806e208dfd4a9ad4c46e4bd086d500"
   },
   "input": {
     "path": "research/robin_brascamp_lieb_short_time_certificate_input.json",
-    "sha256": "a6edee7bfe11cdbfe13a4266db902aeb5b0b075f8569746b6096575216881fc4"
+    "sha256": "be51cdac4fd60eb611c34889e7862b41732a2b4b427c3b7e550313cf91980711"
   },
   "native_output": {
     "path": "research/robin_brascamp_lieb_short_time_certificate_output.txt",
-    "sha256": "845978fa832880993b651ed8c334a847c84585ddb27b7f0f8c67eb2e62d37891"
+    "sha256": "eb00ebe9a9b6f012c2f0331b6ad1029426224e8fc7ba017e8eedd8b86b8de61d"
   },
   "dependencies": [
     {
@@ -75,10 +76,16 @@
     "processor": "not exposed by runtime",
     "gpu": "not used"
   },
-  "method": "Exact three-layer hyperbolic transfer-matrix factorization for f_X; exact rational partial fractions; positive convolution-ratio bounds for the main inverse Laplace term; differentiated Bromwich control of the first reflected optical path; reused f_Z reflection certificate; one-dimensional Brascamp-Lieb variance inequality; explicit Laplace-phase tail bounds on the conditional law; exact rational final margin.",
+  "method": "Exact three-layer hyperbolic transfer-matrix factorization for f_X; exact rational partial fractions; positive convolution-ratio bounds for the main inverse Laplace term; differentiated Bromwich control of the first reflected optical path; reused f_Z reflection certificate; one-dimensional Brascamp-Lieb variance inequality; explicit Laplace-phase tail bounds on the conditional law; exact rational final margin. The h_alpha convolution ratio is bounded by its exact positive mixture representation; the derivative bound was corrected from 6.30 to 6.33.",
   "certified_results": {
-    "time_interval": ["0", "0.0001"],
-    "lambda_1_coarse_interval": ["5", "6"],
+    "time_interval": [
+      "0",
+      "0.0001"
+    ],
+    "lambda_1_coarse_interval": [
+      "5",
+      "6"
+    ],
     "lambda_1_endpoint_signs": {
       "D_G_sqrt5": ">1.89074532852713286985100129195599936192721958744341223877527813824326550592",
       "D_G_sqrt6": "<-0.28506879193032177803062235668241686039130357431447898531050305705746119317"
@@ -91,8 +98,9 @@
       "abs_G": "<8"
     },
     "main_inverse_laplace_correction": {
-      "abs_delta": "<0.0006",
-      "abs_delta_prime": "<5.3"
+      "abs_delta": "<0.000509804935719",
+      "abs_delta_prime": "<5.18677581229",
+      "abs_m_X_prime": "<21.2288717276"
     },
     "reflected_remainder": {
       "abs_m_ref": "<1e-120",
@@ -110,7 +118,12 @@
     "A_endpoint_upper_coefficient": "9849/193600",
     "strict_margin_coefficient": "7740228993/449001572800",
     "strict_margin_decimal": "0.01723875697078627",
-    "accepted_inequality": "h_X'(t)-h_T'(t)>0.017/t^3 for 0<t<=1e-4"
+    "accepted_inequality": "h_X'(t)-h_T'(t)>0.017/t^3 for 0<t<=1e-4",
+    "exact_convolution_mixture": {
+      "r_alpha": "<0.000629813177843",
+      "abs_r_alpha_prime": "<6.32621366128",
+      "derivation": "r_alpha=(2t/d) int_0^infty e^-z(1+2tz/d^2)exp(-tz^2/d^2-2alpha tz/d)dz"
+    }
   },
   "acceptance_criteria": {
     "A_relative_lower": "0.995",
@@ -125,7 +138,8 @@
     "time_grid_scan": false,
     "new_physical_simulation": false,
     "independent_transfer_matrix_validation": true,
-    "note": "Only scalar interval arithmetic and three independent high-precision transfer-matrix identity checks were run. Existing c, R1 and full-root indexing certificates were reused."
+    "note": "Only scalar interval arithmetic and three independent high-precision transfer-matrix identity checks were run. Existing c, R1 and full-root indexing certificates were reused.",
+    "corrected_subbound_independently_checked": true
   },
   "limitations": [
     "The theorem is for the fixed kappa=4 static equal-resistance benchmark.",
