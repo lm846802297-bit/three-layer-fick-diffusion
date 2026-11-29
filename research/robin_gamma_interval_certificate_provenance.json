@@ -3,7 +3,7 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "artifact": {
     "path": "research/ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md",
-    "sha256": "2aa2a2da294a281bcc4af8bc2c0f148526d824424dedf4433bdfdd16a5387883"
+    "sha256": "b8cc534f608541f361a055bcbdb9f3605f243f1189faa90a9dc191ec3f5ab5e9"
   },
   "source": {
     "path": "research/robin_gamma_interval_certificate.py",
