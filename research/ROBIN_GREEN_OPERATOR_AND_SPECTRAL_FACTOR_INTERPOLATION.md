@@ -326,7 +326,30 @@ For the empty leave-one-out sum, \(F_i\equiv1\), so \(R_i(t)=e^{-\eta_i t}\), an
 \]
 The first factor is therefore strictly positive. For a nonempty leave-one-factor-out sum, (4.4) is the remaining condition; it has not yet been proved for the full Robin family.
 
-If (4.4) is established for the infinite leave-one-factor-out laws, then every spectral-factor contribution in (4.2) is nonnegative and any one strict contribution gives \(\Delta(t)>0\). Alternatively, one can first prove the finite-\(N\) inequalities and then establish locally uniform convergence of \(h_{X_N}'\) and \(h_{T_N}'\) on compact subsets of \(t>0\), retaining a strict contribution in the limit.
+The criterion (4.4) is a useful diagnostic, but it is not a valid global termwise proof target in the atomless infinite-product limit. Indeed, removing one fixed spectral factor does not change the short-time optical length. If
+\[
+F_i(t)\sim C_i t^{-1/2}e^{-\beta_X/t},
+\qquad h_i(t)\sim\frac{\beta_X}{t^2},
+\qquad \beta_X=\frac{d_X^2}{4},
+\]
+then for fixed \(\eta_i\)
+\[
+\frac{G_i(t)}{F_i(t)}
+\sim\frac{\eta_i}{h_i(t)}
+\sim\frac{\eta_i t^2}{\beta_X},
+\qquad
+R_i(t)=1-\frac{G_i(t)}{F_i(t)}
+\sim1-\frac{\eta_i t^2}{\beta_X}.
+\]
+For any fixed \(p_i<1\),
+\[
+\frac{R_i(t)}{1-p_iR_i(t)}
+=
+\frac1{1-p_i}
+-\frac{\eta_i t^2}{\beta_X(1-p_i)^2}
++o(t^2),
+\]
+so its second derivative is negative for sufficiently small \(t\). Thus the individual mode contributions need not be positive. The finite-product atom at zero changes this endpoint asymptotic, and the limits \(N\to\infty\) and \(t\downarrow0\) do not commute. The correct spectral strategy is to aggregate the mode contributions before taking the infinite-product limit.
 
 ## 6. How the two routes fit together
 
@@ -378,3 +401,121 @@ for the nonempty leave-one-factor-out Robin distributions.
 This scalar lemma is now the preferred target for the spectral-factor route. In parallel, the Green route should study the sign of the cross projections in (2.7), retaining the full Robin spectral pairing rather than bounding individual residues by absolute values.
 
 No numerical certificate is claimed and no full spectrum has been recomputed.
+
+
+## 9. Continuous Lévy interpolation: the aggregate spectral-pairing identity
+
+The modewise factorization has a continuous counterpart which keeps the entire spectral interval count together.
+
+Let \(Z_\theta\), \(0\le\theta\le1\), be the subordinator with Laplace transform
+\[
+\mathbb E e^{-sZ_\theta}=e^{-\theta\phi_Z(s)},
+\qquad
+\phi_Z(s)=\int_0^\infty(1-e^{-sx})\Pi_Z(x)\,dx.
+\]
+Set
+\[
+F_\theta(t)=\Pr(X_c+Z_\theta\le t).
+\]
+The generator of this finite-variation subordinator gives
+\[
+\partial_\theta F_\theta(t)
+=\int_0^\infty[F_\theta(t-x)-F_\theta(t)]\Pi_Z(x)\,dx.
+\]
+Define
+\[
+R_{x,\theta}(t)=1-\frac{F_\theta(t-x)}{F_\theta(t)},
+\]
+where \(F_\theta(s)=0\) for \(s\le0\). Then
+\[
+\partial_\theta\log F_\theta(t)
+=-\int_0^\infty R_{x,\theta}(t)\Pi_Z(x)\,dx.
+\]
+Integrating from \(\theta=0\) to \(1\), and differentiating twice in \(t\), yields the exact identity
+\[
+\boxed{
+\Delta(t)=
+\int_0^1\int_0^\infty
+\partial_t^2R_{x,\theta}(t)\,
+\Pi_Z(x)\,dx\,d\theta.
+}
+\tag{9.1}
+\]
+The interchange is justified on compact \(t\)-intervals by the Robin endpoint suppression and the Lévy integrability \(\int_0^1x\Pi_Z(x)\,dx<\infty\).
+
+Now use the exact Robin spectral counting representation
+\[
+\Pi_Z(x)=\int_0^\infty e^{-ux}m(u)\,du,
+\qquad
+m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)\ge0.
+\]
+For fixed \(u,\theta\), let
+\[
+G_{u,\theta}(t)
+=u e^{-ut}\int_0^t e^{us}F_\theta(s)\,ds
+=\Pr(X_c+Z_\theta+E_u\le t),
+\]
+where \(E_u\sim\operatorname{Exp}(u)\), and put
+\[
+R_{u,\theta}(t)=1-\frac{G_{u,\theta}(t)}{F_\theta(t)}.
+\]
+Fubini's theorem gives
+\[
+\int_0^\infty e^{-ux}R_{x,\theta}(t)\,dx
+=\frac1u R_{u,\theta}(t).
+\]
+Therefore (9.1) becomes
+\[
+\boxed{
+\Delta(t)=
+\int_0^1\int_0^\infty
+\frac{m(u)}u\,R_{u,\theta}''(t)\,du\,d\theta.
+}
+\tag{9.2}
+\]
+This is the continuous spectral-factor pairing: all modes are aggregated into the nonnegative counting weight \(m(u)/u\), rather than estimated one at a time.
+
+The scalar function \(R_{u,\theta}\) satisfies
+\[
+R_{u,\theta}'=h_\theta-(u+h_\theta)R_{u,\theta},
+\]
+\[
+R_{u,\theta}''
+=u(u+h_\theta)
+-(1-R_{u,\theta})[(u+h_\theta)^2+A_\theta],
+\]
+where \(h_\theta=F_\theta'/F_\theta\) and \(A_\theta=-h_\theta'\). Thus the remaining proof is a signed integral comparison:
+\[
+\boxed{
+\int_0^\infty\frac{m(u)}u R_{u,\theta}''(t)\,du
+}
+\]
+must be shown positive after the full spectral count is retained.
+
+Importantly, \(R_{u,\theta}''\) is not pointwise nonnegative in \(u\). For fixed \(u\) and short \(t\), the optical asymptotic gives
+\[
+R_{u,\theta}(t)
+=1-\frac{u t^2}{\beta_\theta}+o(t^2),
+\qquad
+\beta_\theta=\frac{(\text{optical length of }X_c+Z_\theta)^2}{4},
+\]
+so
+\[
+R_{u,\theta}''(t)\sim-\frac{2u}{\beta_\theta}<0.
+\]
+The positive short-time result therefore comes from the aggregate integral over \(u\), with its \(u\sim t^{-2}\) region retained. This rules out a naive termwise positivity argument and identifies the correct place for the Robin Weyl counting asymptotic
+\[
+m(u)=\frac{\delta_\ell}{\pi}\sqrt u+O(1).
+\]
+
+## 10. Updated proof target
+
+The two routes now meet at the same object:
+
+- Green route: \(\Delta+A(t)=\langle A,\mathcal G_t C_t\rangle\).
+- Spectral interpolation route:
+  \[
+  \Delta(t)=\int_0^1\int_0^\infty\frac{m(u)}uR_{u,\theta}''(t)\,du\,d\theta.
+  \]
+
+The next analytic task is to control the aggregate \(u\)-integral using the exact interval-counting function \(m(u)\), its Weyl asymptotic, and its finite low-frequency staircase. No pointwise sign of \(R_{u,\theta}''\) is assumed.
