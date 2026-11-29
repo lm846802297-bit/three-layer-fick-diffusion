@@ -221,3 +221,97 @@ Not established:
 - the final Green pairing sign.
 
 The next calculation should target the early-tail factor \(F_X(v_0)\) and the right-side positive curvature integral \(R_a\), using existing spectral enclosures rather than recomputing the spectrum. No new numerical certificate or sign claim is made in this note.
+
+
+## 8. An exact first subinterval where the cut covariance is positive
+
+Take a fixed cut \(a>0\) and restrict to
+\[
+a<t<a+z_*.
+\]
+Then \(b=t-z_*<a\), so \(g_t(u)=\ell_Z(t-u)\) decreases on \([0,b]\) and increases on \([b,t]\). Define the endpoint score difference
+\[
+D_0(t)=g_t(0)-g_t(a)
+=\ell_Z(t)-\ell_Z(t-a).
+\]
+Its derivative is
+\[
+\boxed{
+D_0'(t)=\ell_Z'(t)-\ell_Z'(t-a)
+=C_Z(t-a)-C_Z(t)>0,
+}
+\tag{8.1}
+\]
+because \(0<t-a<z_*<t\), so \(C_Z(t-a)>0\) and \(C_Z(t)<0\).
+
+The optical small-time asymptotic gives
+\[
+\ell_Z(s)=\frac{d_Z^2}{4s^2}-\frac{3}{2s}+O(s^{-1})
+\longrightarrow+\infty,\qquad s\downarrow0.
+\]
+Hence
+\[
+D_0(t)\longrightarrow-\infty
+\qquad(t\downarrow a).
+\]
+At the other endpoint,
+\[
+D_0(t)\longrightarrow
+\ell_Z(a+z_*)-\ell_Z(z_*)>0
+\qquad(t\uparrow a+z_*),
+\]
+because \(z_*\) is the unique strict minimum of \(\ell_Z\).
+
+Therefore there is a unique
+\[
+\boxed{t_0(a)\in(a,a+z_*)}
+\]
+such that
+\[
+\ell_Z(t_0)=\ell_Z(t_0-a).
+\tag{8.2}
+\]
+For \(a<t\le t_0(a)\),
+\[
+g_t(0)\le g_t(a).
+\]
+Since \(g_t\) decreases and then increases with its only minimum at \(b\), its maximum on \([0,a]\) is attained at one of the endpoints. Thus
+\[
+g_t(v)\le g_t(a)\quad(0\le v\le a).
+\]
+On the right, \(g_t\) is strictly increasing, so
+\[
+g_t(u)>g_t(a)\quad(a<u<t).
+\]
+Every pair in (1.1) is therefore strictly positive, and we obtain the rigorous result
+\[
+\boxed{
+H_t(a)=w(P_t(a))>0,
+\qquad a<t\le t_0(a).
+}
+\tag{8.3}
+\]
+
+This proves the sign of the Green transform at the cut without estimating any conditional means or spectral residues.
+
+### Application to the certified base-score zero
+
+The existing interval certificate gives a unique zero
+\[
+a=u_\psi\in(0.0144,0.0145)
+\]
+of \(\psi_X'\) in that interval. Taking this \(a\), equation (8.3) proves
+\[
+w_{t,\theta=1}(P_{t,1}(u_\psi))>0,
+\qquad
+u_\psi<t\le t_0(u_\psi),
+\]
+where \(t_0(u_\psi)\) is the unique solution of
+\[
+\ell_Z(t_0)=\ell_Z(t_0-u_\psi).
+\]
+The interval is nonempty and lies strictly below \(u_\psi+z_*\). A numerical enclosure of \(t_0\) is not yet computed.
+
+If the Green transform has its TP2-certified negative-to-positive zero, (8.3) places that zero to the left of \(P_t(u_\psi)\). This determines the ordering of the two sign changes on this first subinterval. The positive-versus-negative area comparison in (4.1) is still required to determine the sign of \(\psi_\theta'\).
+
+For \(t>t_0(a)\), the early endpoint satisfies \(g_t(0)>g_t(a)\); the negative early-\(U\) contribution \(L_-\) is then nonzero and must be controlled by (4.2)--(4.3).
