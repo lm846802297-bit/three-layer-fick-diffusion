@@ -656,3 +656,26 @@ The covariance can be negative, so the sign of \(\psi_X'\) alone is not sufficie
 
 The full derivation and the direct alternative via \(h_X''\ge0\) are in
 `ROBIN_FIRST_EDGE_SCORE_FACTOR_REDUCTION.md`.
+
+
+## 20. Unified score coordinates for the Schwarzian and first-edge tests
+
+Let \(q_\theta=(\log f_\theta)'\) and \(r_\theta=h_\theta-q_\theta=A_\theta/h_\theta\). The negative-Schwarzian functional has the exact form
+\[
+\frac{3(A_\theta')^2-2A_\theta A_\theta''}{h_\theta^2}
+=
+3\left(q_\theta'+\frac{2h_\theta r_\theta}{3}\right)^2
++r_\theta^2\left(q_\theta^2-\frac43h_\theta^2\right)
++2r_\theta q_\theta''.
+\]
+The first-edge zero-crossing numerator has the companion form
+\[
+\frac{(\rho_2+h_\theta)h_\theta''-2A_\theta^2}{h_\theta}
+=
+(\rho_2+h_\theta)q_\theta'
++r_\theta[2h_\theta\rho_2+(h_\theta-\rho_2)q_\theta].
+\]
+These identities put the one-crossing and first-edge criteria in the same density-score coordinates. The square term in the first identity should be retained; discarding it produces a stronger sufficient condition than necessary.
+
+Full derivation and pointwise sufficient conditions are in
+`ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md`.
