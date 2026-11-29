@@ -40,37 +40,42 @@ and
 h_T(t)-h_X(t)
 =\int_0^t w_t(u)[-h_X'(u)]\,du.
 \]
-Consequently,
+The exact comparison retains the conditional variance:
 \[
 \boxed{
-h_X'(t)-h_T'(t)=
-\int_0^t w_t(u)
-\left\{
-h_X''(u)+[h_T(t)-h_X(t)][-h_X'(u)]
-\right\}\,du.
+\Delta(t):=h_X'(t)-h_T'(t)
+=\int_0^t w_t(u)h_X''(u)\,du
+-\operatorname{Var}_{\pi_t}(h_X(U_t)).
 }
 \tag{2.1}
 \]
-
-If
+Equivalently, with \(A_X=-h_X'\),
 \[
-h_X''(u)\ge0\quad(u>0),
+\boxed{
+\Delta(t)=\int_0^t w_t(u)
+\left[
+h_X''(u)+
+\bigl(h_T(t)+h_X(t)-2h_X(u)\bigr)A_X(u)
+\right]du.
+}
 \tag{2.2}
 \]
-then \(h_X'\) is increasing. Since \(h_X'(t)\to0\) at infinity by the first-pole asymptotic, it follows that \(h_X'(t)\le0\). Thus \(h_X\) is decreasing and
-\[
-h_T(t)=\mathbb E[h_X(U_t)]>h_X(t),
-\]
-because \(U_t<t\) almost surely. The integrand in (2.1) is then strictly positive, and
-\[
-\boxed{h_T'(t)<h_X'(t)\quad\text{for all }t>0.}
-\]
+Thus \(h_X''\ge0\) is useful but does not by itself imply \(\Delta>0\).
 
-The original variance comparison is therefore reduced to one scalar shape property:
+If \(h_X''\ge0\) and \(h_X'(t)\to0\) at infinity, then \(h_X'\le0\), so \(h_X\) is decreasing and \(h_T(t)=\mathbb E[h_X(U_t)]>h_X(t)\). These facts establish the sign of the reverse-hazard slope and the score gap. The remaining task is to absorb the conditional variance.
+
+On intervals where \(C_Z=-(\log f_Z)''>0\), the Brascamp–Lieb inequality gives the useful sufficient bound
 \[
-\boxed{\text{Prove that the Robin reverse hazard }h_X=f_X/F_X
-\text{ is convex.}}
+\boxed{
+\Delta(t)\ge
+\mathbb E_{\pi_t}\left[
+\frac{A_X(U_t)C_Z(t-U_t)}
+{A_X(U_t)+C_Z(t-U_t)}
+\right]-A_X(t).
+}
+\tag{2.3}
 \]
+The middle-time acceptance condition is therefore the strict positivity of the right-hand side of (2.3), or equivalently the weighted variance inequality in (10.3).
 
 ## 3. Why the Robin law has a useful convolution structure
 
@@ -96,13 +101,18 @@ F_j(t)=1-\left(1-\frac{\eta_j}{\rho_j}\right)e^{-\eta_jt},
 \]
 which is log-concave. The classical closure of decreasing reversed hazard rate (DRHR) under convolution therefore gives \(h_X'\le0\) for finite sums; weak closure of log-concave CDFs gives the limiting monotonicity. This independently supports the monotone part of the convexity route.
 
-The product also has a Thorin representation:
+The same product has the positive-kernel Lévy representation
 \[
 -\log\widehat f_X(s)
-=\sum_{j\ge2}\int_{\eta_j}^{\rho_j}
-\frac{s}{u(s+u)}\,du.
+=\int_0^\infty\frac{s\,m_X(u)}{u(s+u)}\,du,
+\qquad
+m_X(u)=\sum_{j\ge2}\mathbf1_{[\eta_j,\rho_j)}(u),
 \]
-Thus \(X_c\) is a generalized gamma convolution (GGC). This identifies a stronger structural class that may be useful in proving (2.2). No general theorem that every GGC has a convex reverse hazard is being assumed here.
+with Lévy density
+\[
+\nu_X(x)=\int_0^\infty e^{-ux}m_X(u)\,du.
+\]
+This establishes complete monotonicity of the Lévy density. The stronger GGC/Thorin property would require \(x\nu_X(x)\) to be completely monotone; in this representation that requires \(m_X\) to be nondecreasing. For the present benchmark the first spectral intervals have \(\rho_2<\eta_3\), so \(m_X\) drops to zero between these endpoints. The GGC classification is therefore not used in this proof route.
 
 ## 4. Literature boundary
 
@@ -176,7 +186,7 @@ Acceptance is reached only when all three regions have strict analytic/interval 
 
 ## 7. Conclusion
 
-Equation (2.1) is the clean proof architecture. It replaces the two-density spectral comparison by convexity of one reverse-hazard function. The spectral product gives a natural independent-sum/GGC structure, while existing late-time estimates already close the final region. The next calculation should certify \(H_X>0\) on the finite middle interval; it should not continue the earlier \(\psi_X'\) single-crossing program unless this convexity route fails.
+The score-convexity lemma is a useful reduction for establishing \(h_X''\ge0\), but the corrected variance identity shows that this shape property is not the final acceptance condition. The direct route should combine the score-shape proof with the Brascamp–Lieb harmonic-curvature bound (2.3), then certify its finite middle-time margin. The spectral product supplies an independent-sum representation and a completely monotone Lévy density; no GGC property is required or assumed.
 
 
 ## 8. Literature check: what convolution closure does and does not give
