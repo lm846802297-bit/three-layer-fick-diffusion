@@ -99,8 +99,12 @@
 - [Robin 反向风险率形状泛函的重新比较](ROBIN_SHAPE_FUNCTIONAL_REASSESSMENT.md)：精确区分负 Schwarzian、局部 α_X 单调性和更强的三次根曲率条件；100 模探测表明更强条件在中间时间失效，而 θ=0 的负 Schwarzian与所需局部 α_X 单调性仍有探索性正裕量。附源码、原生输出与 provenance。
 - [形状泛函探测源码](robin_shape_functional_probe.py)、[原生输出](robin_shape_functional_output.txt)、[Provenance](robin_shape_functional_provenance.json)。
 
-- [Robin score 的精确三阶谱矩归约](ROBIN_SCORE_THIRD_CUMULANT_SPECTRAL_REDUCTION.md)：将 q_X'' 化为全谱三阶组合 M_3=S_3 S_0^2−3S_1S_2S_0+2S_1^3 的严格负性问题；给出低模/高模统一区间认证方案，并明确有符号留数不能直接套用概率偏度不等式。尚未执行新的区间计算。
+- [Robin score 的精确三阶谱矩归约](ROBIN_SCORE_THIRD_CUMULANT_SPECTRAL_REDUCTION.md)：将 q_X'' 化为全谱三阶组合 M_3=S_3 S_0^2−3S_1S_2S_0+2S_1^3 的严格负性问题。短时解析证明和 2,161 个 Taylor 区间盒已证明 q_X''>0 于 (0,0.0231]。
 
 - [Robin score 三阶谱矩的短时间解析证书](ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md)：利用精确高频传递矩阵分解，将 \(q_X''\) 写成光学主项加三阶对数修正；通过三阶主路径与反射路径导数界证明 \(q_X''>2.65\times10^{10}\) 于 \(0<t\le0.0015\)。
 - [Robin score 三阶谱矩的中间时间区间证书](ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md)：50 位向外区间算术、82 个全谱根及 Sturm-Pruefer 节点计数、79 个精确留数和解析无限谱尾；2,161 个八阶 Taylor 盒证明 \(f_X^3q_X''>278.82635598\) 于 \(0.0015\le t\le0.0231\)。源码、输入、原生输出和 provenance 已归档。
 - 配套文件：robin_score_qpp_middle_interval_certificate.py、robin_score_qpp_middle_interval_certificate_input.json、robin_score_qpp_middle_interval_certificate_output.txt、robin_score_qpp_middle_interval_certificate_provenance.json。
+
+- [Robin score 导数桥与首谱对支配证书](ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md)：50/60 位向外区间算术、102 个全谱根与 Sturm-Pruefer 节点计数，证明 Q2=f_X f_X''-(f_X')^2>35.34649 于 [0.0231,0.025]；首谱对 (2,3) 的全谱绝对支配证明 q_X'>0 于 [0.025,∞)。并认证 q_X(0.0231)<0。源码、输入、原生输出与 Provenance 均已归档。
+- 配套文件：robin_score_qprime_late_interval_certificate.py、robin_score_qprime_late_interval_certificate_input.json、robin_score_qprime_late_interval_certificate_output.txt、robin_score_qprime_late_interval_certificate_provenance.json。
+- **Score-shape 阶段结论：** 结合短时解析证书、中间时间 Q3 区间证书和本次 Q2 晚时证书，固定 κ=4 基准的 score-shape 引理已关闭，得到 h_X''≥0。Brascamp--Lieb 调和曲率积分仍是路线 A 的剩余验收条件。
