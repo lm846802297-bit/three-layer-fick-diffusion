@@ -133,12 +133,12 @@ The pointwise middle-time task closes when the following all pass:
 
 The short-time theorem \(0<t\le10^{-4}\) remains independent. The interval \((10^{-4},0.0015)\) still requires a separate bridge for the full convolution inequality; this note addresses only the pointwise-curvature component of the middle-time Brascamp–Lieb route.
 
-**Status:** exact derivative identities (1.1)–(1.3) and the fixed rational-envelope calculation are established. The Taylor-box sign certificates and endpoint envelope checks must be recorded from their native interval outputs before the middle-time pointwise theorem is marked complete.
+**Status:** the exact derivative identities (1.1)–(1.3) are established. The \(Z_c\) lower envelopes have now passed their native interval run; the \(X_c\) envelopes and the final harmonic-curvature margin remain open.
 
 
-## 7. Updated status: the \(Z_c\) curvature envelopes are certified
+## 7. Executed status: the \(Z_c\) curvature envelopes are certified
 
-The unexecuted draft in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proposes to prove
+The archived source robin_gamma_interval_certificate.py was executed with its archived input. It passed the short-time reflection estimate on \((0,0.0015]\) and all 2,118 Taylor mean-value interval boxes on the remaining three segments:
 \[
 \gamma_Z(v)>0.75\quad(0<v\le0.0026),\qquad
 \gamma_Z(v)>0.62\quad(0<v\le0.00468),
@@ -146,6 +146,6 @@ The unexecuted draft in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md prop
 \[
 \gamma_Z(v)>0.55\quad(0<v\le0.0057356).
 \]
-It uses the short-time reflection estimate on \((0,0.0015]\) and 2,118 Taylor mean-value interval boxes on the remaining three segments. This is a direct enclosure of \(\gamma_Z\); no monotonicity of \(\gamma_Z\) is assumed.
+The native output, runtime, and SHA-256 hashes are recorded in robin_gamma_interval_certificate_provenance.json. This is a direct enclosure of \(\gamma_Z\); no monotonicity of \(\gamma_Z\) is assumed.
 
-The only coefficient family still needed for the pointwise harmonic-curvature bound is \(\alpha_X\). The three \(Z_c\) lower targets in Section 3 are now established.
+The only coefficient family still needed for the pointwise harmonic-curvature bound is \(\alpha_X\). The three \(Z_c\) lower envelopes in Section 3 are now established.
