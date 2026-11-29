@@ -171,28 +171,45 @@ Once the score-shape condition is certified, the lemma gives
 \[
 h_X''(t)\ge0,\qquad h_X'(t)\le0.
 \]
-The exact convolution identity established earlier is
-\[
-h_X'(t)-h_T'(t)=
-\int_0^t w_t(u)
-\left\{
-h_X''(u)+[h_T(t)-h_X(t)][-h_X'(u)]
-\right\}du.
-\]
-Since \(w_t(u)>0\) and \(h_T(t)>h_X(t)\), this yields
-\[
-\boxed{h_T'(t)<h_X'(t),\qquad t>0.}
-\]
-
-The new proof architecture is therefore:
+The exact comparison, however, is
 \[
 \boxed{
-\text{score shape of }f_X
-\Longrightarrow h_X''\ge0
-\Longrightarrow h_T'<h_X'.
+h_X'(t)-h_T'(t)
+=\int_0^t w_t(u)h_X''(u)\,du
+-\operatorname{Var}_{\pi_t}(h_X(U_t)).
 }
 \]
-Only the first implication remains to be certified for the specific Robin spectrum.
+Equivalently, the variance is the positive-kernel quadratic form
+\[
+\operatorname{Var}_{\pi_t}(h_X(U_t))
+=\iint_{[0,t]^2}K_t(u,v)A_X(u)A_X(v)\,du\,dv.
+\]
+Therefore \(h_X''\ge0\) alone does not close the renewal inequality.
+
+It does provide a useful input to the Brascamp–Lieb estimate. On a time interval where
+\[
+C_Z(s)=-(\log f_Z(s))''>0,
+\]
+the conditional density proportional to \(F_X(u)f_Z(t-u)\) has potential curvature \(A_X(u)+C_Z(t-u)\), and
+\[
+\boxed{
+h_X'(t)-h_T'(t)\ge
+\mathbb E_{\pi_t}\left[
+\frac{A_X(U_t)C_Z(t-U_t)}
+{A_X(U_t)+C_Z(t-U_t)}
+\right]-A_X(t).
+}
+\]
+The score-shape lemma supplies \(A_X\ge0\) and the curvature information needed by this route. The remaining proof is the strict middle-time harmonic-curvature comparison, not a direct consequence of \(h_X''\ge0\).
+
+The corrected proof architecture is therefore
+\[
+\text{score shape of }f_X
+\Longrightarrow h_X''\ge0
+\Longrightarrow \text{Brascamp--Lieb variance absorption}
+\Longrightarrow h_T'<h_X',
+\]
+with the middle-time inequality as a separate required step.
 
 
 ## 7. Exploratory score-shape map for the \(\kappa=4\) benchmark
