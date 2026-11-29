@@ -138,7 +138,7 @@ The short-time theorem \(0<t\le10^{-4}\) remains independent. The interval \((10
 
 ## 7. Updated status: the \(Z_c\) curvature envelopes are certified
 
-The direct interval certificate in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proves
+The unexecuted draft in ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md proposes to prove
 \[
 \gamma_Z(v)>0.75\quad(0<v\le0.0026),\qquad
 \gamma_Z(v)>0.62\quad(0<v\le0.00468),
