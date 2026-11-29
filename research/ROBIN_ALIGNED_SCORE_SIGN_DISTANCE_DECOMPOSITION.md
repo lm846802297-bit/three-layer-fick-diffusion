@@ -189,3 +189,84 @@ Not established:
 - positivity of \(\psi_T'(t_*)\).
 
 The next model-specific estimate should target (3.3), or directly certify monotonicity of \(A,B\) and the asymmetry correction using the existing Robin spectral enclosures. No numerical scan or new spectral calculation is claimed here.
+
+
+## 7. Both even radial profiles are strictly increasing
+
+For \(0<r<z_*\), both branches \(a-r\) and \(a+r\) exist because \(a>z_*\).
+
+The even base-score profile satisfies
+\[
+\boxed{
+\phi_e'(r)
+=\frac12[\psi_X'(a+r)-\psi_X'(a-r)]>0,
+}
+\tag{7.1}
+\]
+because \(a\) is the unique minimum of \(\psi_X\): the first derivative is positive to the right of \(a\) and negative to its left.
+
+For the delayed score, use
+\[
+\frac{d}{du}\ell_Z(t_*-u)=C_Z(t_*-u).
+\]
+Thus
+\[
+\boxed{
+\chi_e'(r)
+=\frac12[C_Z(z_*-r)-C_Z(z_*+r)]>0,
+\qquad 0<r<z_*,
+}
+\tag{7.2}
+\]
+because \(C_Z(z_*-r)>0\) and \(C_Z(z_*+r)<0\).
+
+Therefore, on the common two-branch radial interval \(0<r<z_*\), both even parts are strictly increasing. If \(q_{\rm com}\) denotes the radial law conditioned on \(R<z_*\), then
+\[
+\boxed{
+\operatorname{Cov}_{q_{\rm com}}(\phi_e(R),\chi_e(R))>0.
+}
+\tag{7.3}
+\]
+This is a rigorous positive baseline for the aligned-time covariance. It uses only the single-minimum sign structures, not a numerical approximation.
+
+The full radial law also has a one-branch tail \(z_*<R<a\), where only \(U=a+R\) is possible. On this tail the folded conditional sign is \(m=1\), and the radial profiles coincide with the right-branch values. The full covariance can be decomposed into the positive common-branch covariance, the one-branch tail covariance, and the between-region mean term. The latter two need separate control.
+
+## 8. Exact separation of the positive baseline and asymmetry corrections
+
+On the common-branch interval, write
+\[
+A(r)=\phi_e(r)+m(r)\phi_o(r),\qquad
+B(r)=\chi_e(r)+m(r)\chi_o(r).
+\]
+Expanding the radial covariance gives
+\[
+\begin{aligned}
+\operatorname{Cov}_q(A,B)
+={}&\operatorname{Cov}_q(\phi_e,\chi_e)
++\operatorname{Cov}_q(\phi_e,m\chi_o)\\
+&+\operatorname{Cov}_q(m\phi_o,\chi_e)
++\operatorname{Cov}_q(m\phi_o,m\chi_o).
+\end{aligned}
+\tag{8.1}
+\]
+The conditional-sign contribution is
+\[
+\mathbb E_q[(1-m^2)\phi_o\chi_o].
+\]
+Thus the first term in (8.1) is strictly positive by (7.3), while all remaining terms are explicit asymmetry corrections. The target inequality becomes
+\[
+\boxed{
+\operatorname{Cov}_q(\phi_e,\chi_e)
+>
+-\Bigl[
+\operatorname{Cov}_q(\phi_e,m\chi_o)
++\operatorname{Cov}_q(m\phi_o,\chi_e)
++\operatorname{Cov}_q(m\phi_o,m\chi_o)
++\mathbb E_q((1-m^2)\phi_o\chi_o)
+\Bigr],
+}
+\tag{8.2}
+\]
+with the additional one-branch tail and between-region terms included when using the full radial law.
+
+This is a sharper target than an unconstrained positive-association claim: the positive baseline is now rigorously identified, and only the four asymmetry terms need to be bounded.
