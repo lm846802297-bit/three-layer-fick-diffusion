@@ -10,7 +10,7 @@ The two useful shape conditions already obtained are
 \]
 and, at a zero of \(Q_{u,\theta}=R_{u,\theta}''\),
 \[
-(u+h_\theta)h_\theta''-2A_\theta^2>0.
+(u+h_\theta)h_\theta''-3A_\theta^2>0.
 \]
 
 This note rewrites both conditions in the same density-score coordinates. It does not assume either condition and does not claim their global positivity.
@@ -100,26 +100,28 @@ A_\theta=h_\theta(h_\theta-q_\theta)=h_\theta r_\theta.
 The zero-crossing numerator from the first-edge ODE is
 \[
 N_{u,\theta}
-=(u+h_\theta)h_\theta''-2A_\theta^2.
+=(u+h_\theta)h_\theta''-3A_\theta^2.
 \]
-Using \(h_\theta''=h_\theta(r_\theta^2+h_\theta r_\theta+q_\theta')\) gives
+Using \(h_\theta''=h_\theta(q_\theta'+r_\theta^2+h_\theta r_\theta)\) gives
 \[
 \boxed{
 N_{u,\theta}
-=
-h_\theta\left[
+=h_\theta\left[
 (u+h_\theta)q_\theta'
-+r_\theta\{2h_\theta u+(h_\theta-u)q_\theta\}
++(u-2h_\theta)r_\theta^2
++h_\theta(u+h_\theta)r_\theta
 \right].
 }
 \tag{3.1}
 \]
-Equivalently, because \(\psi_\theta'=h_\theta q_\theta'-A_\theta q_\theta\),
+Using \(r_\theta'=-h_\theta r_\theta-q_\theta'\), this simplifies to
 \[
 \boxed{
 N_{u,\theta}
-=(u+h_\theta)\psi_\theta'
-+2A_\theta h_\theta(u+q_\theta).
+=h_\theta\left[
+-(u+h_\theta)r_\theta'
++(u-2h_\theta)r_\theta^2
+\right].
 }
 \tag{3.2}
 \]
@@ -165,8 +167,8 @@ The negative-Schwarzian test and the first-edge test are now the following two s
 \boxed{
 \mathcal C_{u,\theta}
 :=
-(u+h_\theta)q_\theta'
-+r_\theta[2h_\theta u+(h_\theta-u)q_\theta]>0.
+-(u+h_\theta)r_\theta'
++(u-2h_\theta)r_\theta^2>0.
 }
 \tag{4.2}
 \]
@@ -213,7 +215,7 @@ The next analytic target is to prove (4.1) using the score structure of the Robi
 2. retaining the square term in (2.2), rather than bounding \(q_X'\) by its absolute value;
 3. transferring the resulting estimate to \(q_\theta\) through the conditional score identities only where the covariance term has a controlled sign.
 
-For the first-edge route, the companion target is (4.2) at \(u=\rho_2\), with the exact compensation term in (3.2) retained.
+For the first-edge route, the companion target is the corrected residual (4.2) at \(u=\rho_2\). In particular, \(h_\theta<\rho_2/2\) together with \(r_\theta'<0\) is a simple sufficient condition.
 
 No numerical scan, spectrum recomputation, or interval certificate is claimed in this note.
 
