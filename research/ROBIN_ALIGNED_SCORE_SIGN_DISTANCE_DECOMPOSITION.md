@@ -270,3 +270,90 @@ Thus the first term in (8.1) is strictly positive by (7.3), while all remaining 
 with the additional one-branch tail and between-region terms included when using the full radial law.
 
 This is a sharper target than an unconstrained positive-association claim: the positive baseline is now rigorously identified, and only the four asymmetry terms need to be bounded.
+
+
+## 9. The conditional sign bias is necessarily nonmonotone
+
+The derivative test (3.3) cannot hold on the whole common-branch interval. This follows directly from the optical endpoint.
+
+Define the log branch odds
+\[
+L(r)=\log\frac{p_*(a+r)}{p_*(a-r)}.
+\]
+The exact density ratio gives
+\[
+\boxed{
+L(r)=
+\log\frac{F_X(a+r)}{F_X(a-r)}
++\log\frac{f_Z(z_*-r)}{f_Z(z_*+r)},
+\qquad m(r)=\tanh\frac{L(r)}2.
+}
+\tag{9.1}
+\]
+Differentiation yields
+\[
+\boxed{
+L'(r)=h_X(a+r)+h_X(a-r)
+-\ell_Z(z_*-r)-\ell_Z(z_*+r),
+}
+\tag{9.2}
+\]
+and
+\[
+m'(r)=\frac12(1-m(r)^2)L'(r).
+\tag{9.3}
+\]
+
+At the origin,
+\[
+L(0)=0,\qquad
+L'(0)=2[h_X(a)-\ell_Z(z_*)]>0,
+\]
+so
+\[
+m'(0)=h_X(a)-\ell_Z(z_*)>0.
+\tag{9.4}
+\]
+
+At the other endpoint, \(a-z_*>0\), so \(F_X(a-r)\) tends to the positive number \(F_X(a-z_*)\). The Robin optical short-time asymptotic gives
+\[
+f_Z(z_*-r)\to0,\qquad
+\ell_Z(z_*-r)\to+\infty
+\quad(r\uparrow z_*),
+\]
+whereas \(f_Z(z_*+r)\to f_Z(2z_*)>0\), and all \(X\)-factors remain finite. Therefore
+\[
+\boxed{
+L(r)\to-\infty,\qquad m(r)\to-1.
+}
+\tag{9.5}
+\]
+Equation (9.2) also gives
+\[
+\boxed{L'(r)\to-\infty,\qquad m'(r)<0
+\quad\text{for all sufficiently large }r<z_*.
+}
+\tag{9.6}
+\]
+
+It follows that \(m\) initially increases from zero, is positive for sufficiently small \(r>0\), but eventually becomes negative and tends to \(-1\). In particular:
+- \(m\) has at least one interior maximum;
+- \(m\) has at least one zero in \((0,z_*)\) after its initial positive segment;
+- a global monotonicity proof for \(m\) is impossible.
+
+No uniqueness of the maximum or of the nonzero root is asserted. Establishing either would require a sign-variation bound for \(L'\), which is not supplied by the one-zero theorem for \(C_Z\) alone.
+
+## 10. Consequence for the covariance decomposition
+
+The sign change of \(m\) is directly relevant to the asymmetry terms:
+\[
+m\phi_o,\qquad m\chi_o,\qquad
+(1-m^2)\phi_o\chi_o.
+\]
+Their signs cannot be inferred from a presumed monotone left/right bias. Any proof based on \(m'\ge0\) over \(0<r<z_*\) must be discarded.
+
+The even-profile result in §7 remains valid:
+\[
+\phi_e'(r)>0,\qquad \chi_e'(r)>0,\qquad 0<r<z_*.
+\]
+Thus the positive radial baseline is intact. The next useful decomposition is to split the common-branch radius at the first zero of \(m\), and bound the asymmetry corrections separately on the \(m>0\) and \(m<0\) subintervals. A rigorous count of the zeros of \(m\) is not yet available.
