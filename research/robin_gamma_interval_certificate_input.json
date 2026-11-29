@@ -1,0 +1,56 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_half_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "reused_root_brackets": {
+    "sqrt_L1": [
+      "3.77267640109840874200470548869422075099999999999999999999999999999999997198",
+      "3.77267640109840874200470568869422075100000000000000000000000000000000001776"
+    ],
+    "sqrt_R1": [
+      "4.57785945620680872964282824434745928699999999999999999999999999999999997873",
+      "4.57785945620680872964282844434745928700000000000000000000000000000000006073"
+    ],
+    "sqrt_lambda2": [
+      "3.97506264914715939438336797080267273199999999999999999999999999999999998388",
+      "3.97506264914715939438336817080267273200000000000000000000000000000000002965"
+    ]
+  },
+  "right_spectrum": {
+    "finite_modes": [2, 50],
+    "root_bracket_radius": "1e-30",
+    "phase_cells": "(2j-1)pi < k_Rj < 2j*pi",
+    "residue_growth_constant": "265.424329828643",
+    "residue_growth_bound": "|A_j| <= 265.424329828643*j",
+    "rate_bounds": "pi^2*j^2 <= rho_j <= 4*pi^2*j^2"
+  },
+  "time_segments": [
+    {"name": "G1", "interval": ["0.0015", "0.0026"], "tail_anchor": "0.0015", "box_width": "0.000002", "target_lower": "0.75"},
+    {"name": "G2", "interval": ["0.0026", "0.00468"], "tail_anchor": "0.0026", "box_width": "0.000002", "target_lower": "0.62"},
+    {"name": "G3", "interval": ["0.00468", "0.0057356"], "tail_anchor": "0.00468", "box_width": "0.000002", "target_lower": "0.55"}
+  ],
+  "short_time_reflection_bounds": {
+    "time_end": "0.0015",
+    "dZ": "2/11",
+    "t2_log_H0_second_abs_upper": "0.189082",
+    "log_reflection_second_abs_upper": "48410.72"
+  },
+  "interval_arithmetic": {
+    "mpmath_digits": 90,
+    "interval_digits": 80
+  },
+  "acceptance": [
+    "short-time gamma_Z > 0.83 on (0,0.0015]",
+    "G1 gamma_Z > 0.75 on [0.0015,0.0026]",
+    "G2 gamma_Z > 0.62 on [0.0026,0.00468]",
+    "G3 gamma_Z > 0.55 on [0.00468,0.0057356]",
+    "no full-spectrum recomputation",
+    "no time-grid point sampling"
+  ]
+}
