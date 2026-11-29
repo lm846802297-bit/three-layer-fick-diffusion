@@ -139,3 +139,5 @@
 - U 形 score 的进一步解析：定义 score 反射映射 \(\mathcal R(s)\)（其有效域为 \(s\in(s_-,z_*)\)，其中 \(\ell_Z(s_-)=-\rho_2\)），满足 \(\ell_Z(\mathcal R(s))=\ell_Z(s)\)。得到 \(v_0(t,a)=t-\mathcal R(t-a)\)、\(\partial_t v_0=1-\mathcal R'(t-a)>1\)，以及 \(t_0'(a)\in(0,1)\)。这精确描述早尾负贡献区间从零开始的生成与扩张；尚未给出 \(L_-\) 与正贡献的最终比较。详见 ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md §9。
 
 - score 反射映射在曲率极小点附近的展开：\(\mathcal R(z_*-\delta)=z_*+\delta-\ell_Z'''(z_*)[3\ell_Z''(z_*)]^{-1}\delta^2+O(\delta^3)\)，从而 \(v_0(a+z_*-\delta,a)=a-2\delta+O(\delta^2)\)，即不利早尾区间在上端点附近以斜率 2 扩张到长度 \(a\)。导数区间及余项认证尚未执行。详见 ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md §10。
+
+- [Green score-cut 的晚时间正性与 size-bias CDF 表示](ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md)：由 \(\partial_aH_t(a)=p_t(a)[h_T(t)-\ell_Z(t-a)]\) 及 \(\ell_Z(s)<-\rho_2<0\)（\(s>z_*\)）证明 \(H_t(a)>0\) 对所有 \(t\ge a+z_*\)；并得到 \(H_t(a)=p_t(a)-h_T(t)[P_t^0(a)-P_t^-(a)]\)，即边界密度减去 size-bias CDF gap。结合早区间 \(a<t\le t_0(a)\) 的既有结果，剩余 cut 零点问题缩至 \(t_0(a)<t<a+z_*\)。
