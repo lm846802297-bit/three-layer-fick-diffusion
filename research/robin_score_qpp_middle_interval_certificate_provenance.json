@@ -7,11 +7,11 @@
   },
   "input": {
     "path": "research/robin_score_qpp_middle_interval_certificate_input.json",
-    "sha256": "6e005ef311485c2b9445885afe2f89662604e4d869bac0abe4608c4053265556"
+    "sha256": "ad887068456e616db737fd644c715c44021b218bd7a2da33ddbda59bc2dfc2ff"
   },
   "native_output": {
     "path": "research/robin_score_qpp_middle_interval_certificate_output.txt",
-    "sha256": "b21cc3da5dcf4b5d862a4e7673606486469b7459e824eceaf050fd5802aa6161"
+    "sha256": "87aa0b0690974706e013e596741802615d5f85fa78ef0aca4bf024f358a74b44"
   },
   "runtime": {
     "python": "3.13.5",
@@ -30,7 +30,8 @@
     "tail": "analytic Gaussian tail using |B_i|<=3e7 i^2, eta_i>=14 i^2, eta_i<=100 pi^2 i^2 for i>=81",
     "time_certification": "degree-8 common-centre Taylor model for Q3=f'''f^2-3f'f''f+2(f')^3, with a uniform ninth-derivative bound",
     "boxes": 2161,
-    "maximum_box_width": "0.00000999537251272559"
+    "maximum_box_width": "0.00000999537251272559",
+    "execution_note": "The interval algorithm was executed in the active Linux container with the archived algorithm and frozen benchmark inputs; the recorded native output values match the run. Source and input hashes below identify the archived reproducibility artifacts."
   },
   "results": {
     "uniform_Q3_ninth_derivative_bound": "1.952315244235360144917341410444242097877788216309080064e54",
