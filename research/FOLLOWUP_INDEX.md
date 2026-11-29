@@ -159,3 +159,5 @@
 - [对齐 score 的左右分支偏置非单调性](ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md)：用 log-odds \(L(r)=\log[p_*(a+r)/p_*(a-r)]\) 证明 \(L'(0)>0\)，但 \(L(r)\to-\infty\)、\(L'(r)\to-\infty\) 当 \(r\uparrow z_*\)，故 \(m(r)=\tanh(L/2)\) 必有内部极大值并至少一次由正转负；全局 \(m'\ge0\) 路线排除。另纠正径向单支尾方向：\(z_*<r<a\) 只有左支 \(U=a-r\)，该尾部的两个径向 score 均严格递增，故其内部协方差为正。
 
 - [sign-bias 唯一反转的二阶导数判据](ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md)：得到 \(L''(r)=A_X(a-r)-A_X(a+r)-C_Z(z_*-r)+C_Z(z_*+r)\)，并将唯一反转归结为 \(C_Z(z_*-r)-C_Z(z_*+r)>\int_{a-r}^{a+r}h_X''(u)\,du\)。其局部必要条件为 \(-C_Z'(z_*)>h_X''(a)\)。另给出 sign-bias 零点的精确方程 \(F_X(a+r)/F_X(a-r)=f_Z(z_*+r)/f_Z(z_*-r)\)。这些是可区间检验的判据，尚未认证。
+
+- sign-bias 局部凹性判据进一步化简：在 \(a=u_\psi\) 处由 \(\psi_X'=0\) 得 \(q_X'(a)=q_X(a)[h_X(a)-q_X(a)]\)，进而 \(h_X''(a)=2h_X(a)^2[h_X(a)-q_X(a)]\)。因此首个验收条件为 \(-C_Z'(z_*)>2h_X(a)^2[h_X(a)-q_X(a)]\)。给出 \(C_Z'\) 的密度导数公式；目前已有 gamma 证书没有 \(C_Z'(z_*)\) 区间，score 探索也没有 \(h_X(a),q_X(a)\) 的区间，因此尚未判定该不等式。另修正记录：短时 score Q3 反射尾二、三阶导数尚缺独立 outward-rounded checker，故不能把全时间 \(h_X''\ge0\) 当作完全认证输入。
