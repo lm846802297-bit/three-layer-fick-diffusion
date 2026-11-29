@@ -135,7 +135,7 @@ def gamma_box(a,b,S3,S4,tails):
     f=f0+fp0*H+fpp0*H**2/2+I([-hi(S3)*rad**3/6,hi(S3)*rad**3/6])
     fp=fp0+fpp0*H+fppp0*H**2/2+I([-hi(S4)*rad**3/6,hi(S4)*rad**3/6])
     fpp=fpp0+fppp0*H+I([-hi(S4)*rad**2/2,hi(S4)*rad**2/2])
-    assert f.a>0,("conditional density interval not positive",center,f)
+    assert f.a>0, ("conditional density interval not positive",center,f)
     C=(fp*fp-f*fpp)/(f*f)
     return T**3*C/(I(2)/121)
 
