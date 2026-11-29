@@ -32,17 +32,19 @@ R_{u,\theta}(t)
 the exact ODE gives, at every zero of \(Q_{u,\theta}\),
 \[
 Q_{u,\theta}'=
-\frac{u[(u+h_\theta)h_\theta''-3A_\theta^2]}
+\frac{u[(u+h_\theta)h_\theta''-2A_\theta^2]}
 {(u+h_\theta)^2+A_\theta}.
 \tag{1.3}
 \]
 Substitute (1.2) and use \(A_\theta=h_\theta(h_\theta-\ell_\theta)\):
 \[
 \begin{aligned}
-(u+h_\theta)h_\theta''-3A_\theta^2
-&=(u+h_\theta)(\psi_\theta'+2h_\theta A_\theta)-3A_\theta^2\\
+(u+h_\theta)h_\theta''-2A_\theta^2
+&=(u+h_\theta)(\psi_\theta'+2h_\theta A_\theta)-2A_\theta^2\\
+&=(u+h_\theta)\psi_\theta'
++2A_\theta[h_\theta(u+h_\theta)-A_\theta]\\
 &=\boxed{(u+h_\theta)\psi_\theta'
-+A_\theta[2h_\theta(u+h_\theta)-3A_\theta]}.
++2A_\theta h_\theta(u+\ell_\theta)}.
 \end{aligned}
 \tag{1.4}
 \]
@@ -50,7 +52,7 @@ Thus the exact upward-crossing criterion is
 \[
 \boxed{
 (u+h_\theta)\psi_\theta'
-+A_\theta[2h_\theta(u+h_\theta)-3A_\theta]>0.
++2A_\theta h_\theta(u+\ell_\theta)>0.
 }
 \tag{1.5}
 \]
@@ -102,7 +104,7 @@ Take \(u=\rho_2\). The score lower bound (2.2) remains useful for controlling th
 \[
 \boxed{
 (\rho_2+h_\theta)\psi_\theta'
-+A_\theta[2h_\theta(\rho_2+h_\theta)-3A_\theta]>0.
++2A_\theta h_\theta(\rho_2+\ell_\theta)>0.
 }
 \tag{3.1}
 \]
@@ -111,15 +113,15 @@ A more transparent equivalent form is obtained by setting \(r_\theta=h_\theta-\e
 \boxed{
 N_{\rho_2,\theta}
 =h_\theta[-(\rho_2+h_\theta)r_\theta'
-+(\rho_2-2h_\theta)r_\theta^2].
++(\rho_2-h_\theta)r_\theta^2].
 }
 \tag{3.2}
 \]
-Thus \(h_\theta<\rho_2/2\) and \(r_\theta'<0\) are sufficient for an upward crossing. When \(h_\theta>\rho_2/2\), the required compensation is
+Thus \(h_\theta<\rho_2\) and \(r_\theta'<0\) are sufficient for an upward crossing. When \(h_\theta>\rho_2\), the required compensation is
 \[
 -r_\theta'>
-\frac{2h_\theta-\rho_2}{\rho_2+h_\theta}r_\theta^2.
-\]
+\frac{h_\theta-\rho_2}{\rho_2+h_\theta}r_\theta^2.
+]
 Positivity of \(\psi_\theta'\) alone is not sufficient; the full corrected numerator must be controlled.
 
 Combining (3.1) with the established endpoint signs
@@ -212,7 +214,7 @@ or equivalently
 \[
 \boxed{
 -(\rho_2+h_\theta)r_\theta'
-+(\rho_2-2h_\theta)r_\theta^2>0.
++(\rho_2-h_\theta)r_\theta^2>0.
 }
 \tag{6.1}
 \]
