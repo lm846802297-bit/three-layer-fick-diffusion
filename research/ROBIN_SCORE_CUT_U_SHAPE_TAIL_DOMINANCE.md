@@ -416,3 +416,48 @@ whenever \(t_0(a)<t<a+z_*\).
 The optical factor is evaluated at the explicit score-reflection point \(v_0=t-\mathcal R(t-a)\). A useful next estimate is a lower bound on \(\mathcal R(s)-z_*\) as \(s\uparrow z_*\), obtained from the local quadratic expansion of \(\ell_Z\) at its strict minimum. This would quantify the rate at which \(v_0\) approaches \(a\) near the end of the first subinterval.
 
 No numerical root solve or interval certificate for \(t_0\), \(\mathcal R\), or \(v_0\) is claimed in this section.
+
+
+## 10. Local expansion of the score-reflection map near the curvature minimum
+
+The unique zero of \(C_Z\) is simple in the existing certificate, so
+\[
+\kappa_*:=\ell_Z''(z_*)>0.
+\]
+Write \(\lambda_*=\ell_Z'''(z_*)\). For \(\delta\downarrow0\), Taylor expansion on the two sides of the minimum gives
+\[
+\ell_Z(z_*-\delta)
+=\ell_Z(z_*)+\frac{\kappa_*}{2}\delta^2
+-\frac{\lambda_*}{6}\delta^3+O(\delta^4),
+\]
+whereas
+\[
+\ell_Z(z_*+\varepsilon)
+=\ell_Z(z_*)+\frac{\kappa_*}{2}\varepsilon^2
++\frac{\lambda_*}{6}\varepsilon^3+O(\varepsilon^4).
+\]
+Solving equality with \(\varepsilon=\delta+c\delta^2+O(\delta^3)\) yields
+\[
+\boxed{
+\mathcal R(z_*-\delta)
+=z_*+\delta-\frac{\lambda_*}{3\kappa_*}\delta^2
++O(\delta^3).
+}
+\tag{10.1}
+\]
+Consequently, for fixed \(a\) and \(t=a+z_*-\delta\),
+\[
+\boxed{
+v_0(t,a)
+=a-2\delta+\frac{\lambda_*}{3\kappa_*}\delta^2
++O(\delta^3).
+}
+\tag{10.2}
+\]
+In particular, the adverse interval approaches its maximal length \(a\) linearly as \(t\uparrow a+z_*\), with leading slope
+\[
+\frac{\partial v_0}{\partial t}\longrightarrow2.
+\]
+This sharpens the general inequality \(\partial_t v_0>1\) from (9.5).
+
+The expansion is local and symbolic. To turn it into a quantitative bound on \(L_-\), one would need interval enclosures for \(\kappa_*\), \(\lambda_*\), and a third/fourth-order remainder on a certified neighborhood of \(z_*\). Those derivative enclosures are not part of the current unique-zero certificate.
