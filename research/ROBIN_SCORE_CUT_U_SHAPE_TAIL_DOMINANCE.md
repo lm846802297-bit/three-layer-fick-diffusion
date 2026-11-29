@@ -461,3 +461,99 @@ In particular, the adverse interval approaches its maximal length \(a\) linearly
 This sharpens the general inequality \(\partial_t v_0>1\) from (9.5).
 
 The expansion is local and symbolic. To turn it into a quantitative bound on \(L_-\), one would need interval enclosures for \(\kappa_*\), \(\lambda_*\), and a third/fourth-order remainder on a certified neighborhood of \(z_*\). Those derivative enclosures are not part of the current unique-zero certificate.
+
+
+## 11. A second exact positivity regime: all sufficiently late cuts
+
+Recall
+\[
+H_t(a)=w(P_t(a)),\qquad
+\partial_aH_t(a)=p_t(a)[h_T(t)-\ell_Z(t-a)],
+\qquad H_t(0)=0.
+\]
+The global curvature theorem gives \(C_Z(s)<0\) for \(s>z_*\), hence \(\ell_Z'(s)>0\) there. The first-pole asymptotic gives
+\[
+\ell_Z(s)\longrightarrow-\rho_2<0.
+\]
+Since \(\ell_Z\) is strictly increasing to this negative limit,
+\[
+\boxed{\ell_Z(s)<-\rho_2<0,\qquad s>z_*.}
+\tag{11.1}
+\]
+For any \(t\ge a+z_*\) and every \(u\in[0,a]\),
+\[
+t-u\ge t-a\ge z_*,
+\]
+so
+\[
+\ell_Z(t-u)<0<h_T(t).
+\]
+Consequently
+\[
+\partial_uH_t(u)>0\quad(0<u<a),
+\]
+and \(H_t(0)=0\) yields the exact late-time cut-positivity theorem
+\[
+\boxed{
+H_t(a)=w(P_t(a))>0,\qquad t\ge a+z_*.
+}
+\tag{11.2}
+\]
+This result uses only the certified one-zero curvature structure and the first-pole score limit; it requires no numerical estimate of the early-tail contribution.
+
+### 11.1 A more general endpoint-score criterion
+
+For \(t>z_*\), the function
+\[
+u\longmapsto g_t(u)=\ell_Z(t-u)
+\]
+is U-shaped on \([0,t]\), with its unique minimum at \(b=t-z_*\). Therefore, on any interval \([0,a]\), its maximum is attained at an endpoint:
+\[
+\max_{0\le u\le a}g_t(u)
+=\max\{\ell_Z(t),\ell_Z(t-a)\}.
+\]
+It follows that the simple condition
+\[
+\boxed{
+\max\{\ell_Z(t),\ell_Z(t-a)\}<h_T(t)
+}
+\tag{11.3}
+\]
+implies
+\[
+\partial_uH_t(u)>0\quad(0<u<a)
+\]
+and hence \(H_t(a)>0\).
+
+Equation (11.3) can cover part of the intermediate interval \(t_0(a)<t<a+z_*\), if the endpoint scores can be bounded against \(h_T(t)\). It is a sufficient condition; no claim that it holds throughout that gap is made.
+
+## 12. Combined time coverage for the base-score cut
+
+For the fixed cut \(a=u_\psi\), the earlier endpoint-comparison theorem proves
+\[
+H_t(u_\psi)>0,\qquad
+u_\psi<t\le t_0(u_\psi),
+\]
+where \(t_0(a)\) is the unique root of
+\[
+\ell_Z(t_0)=\ell_Z(t_0-a).
+\]
+The new late-time theorem proves
+\[
+H_t(u_\psi)>0,\qquad
+t\ge u_\psi+z_*.
+\]
+Thus the only remaining time interval for the sign of the Green transform at the base-score turning point is
+\[
+\boxed{
+t_0(u_\psi)<t<u_\psi+z_*.
+}
+\tag{12.1}
+\]
+Its length is strictly less than \(z_*\), and its left endpoint is uniquely defined. The remaining task is to prove the early-tail/positive-side comparison (2.3) only on this finite interval, or to use the endpoint-score criterion (11.3) on a subinterval of it.
+
+This closes the first and late time regimes for the cut-location problem. It does not by itself close the full Green pairing
+\[
+\psi_\theta'(t)=\int_0^1\Psi'(x)w(x)\,dx;
+\]
+the positive-versus-negative area comparison remains separate.
