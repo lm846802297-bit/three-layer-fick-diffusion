@@ -375,3 +375,50 @@ This identity is exact for every \(t>0\), subject to the Robin endpoint decay. F
 \iint K_t(u,v)A(u)C(t-v)\,du\,dv>A(t).
 \]
 The identity absorbs the variance exactly; it does not by itself prove this final inequality. For \(t\ge z_*\), \(C\) changes sign and the paired spectral cancellation must be retained.
+
+
+## 14. Green operator and common-intermediate-spectrum interpolation
+
+The cross-curvature kernel is the Green kernel of
+\[
+\mathcal L_t=-\frac{d}{du}\left(p_t(u)^{-1}\frac{d}{du}\right)
+\]
+with Dirichlet endpoint values. This gives the exact Dirichlet-energy identity
+\[
+\langle A,\mathcal G_tA\rangle
+=\int_0^t\frac{[(\mathcal G_tA)'(u)]^2}{p_t(u)}\,du
+=\operatorname{Var}_{\pi_t}(h_X(U_t)).
+\]
+The Green solution also satisfies
+\[
+(\mathcal G_tA)'=p_t(h_X-h_T),\qquad
+(\mathcal G_tC_t)'=p_t[h_T-(\log f_Z)'(t-u)].
+\]
+
+Independently, the common intermediate Robin spectrum gives
+\[
+\widehat f_X=\prod_i\frac{1+s/\rho_i}{1+s/\eta_i},
+\quad
+\widehat f_Z=\prod_i\frac{1+s/\sigma_i}{1+s/\rho_i},
+\quad
+\eta_i\le\rho_i\le\sigma_i.
+\]
+Each factor is a zero-inflated exponential, and
+\[
+Y_{\eta_i,\rho_i}+Y_{\rho_i,\sigma_i}
+\overset d=Y_{\eta_i,\sigma_i}.
+\]
+For finite products, changing the activation probabilities coordinate by coordinate yields
+\[
+\Delta_N(t)=
+\sum_i\int_{p_i^X}^{p_i^T}
+\left[\frac{R_i(t)}{1-pR_i(t)}\right]''dp,
+\]
+where \(R_i=1-F_{W_i+E_{\eta_i}}/F_{W_i}\) and \(p_i^T\ge p_i^X\). Thus the spectral route reduces to the scalar convexity criterion
+\[
+R_i''(1-pR_i)+2p(R_i')^2>0.
+\]
+The exact derivation, the equivalent ODEs for \(R_i\), and the limit passage requirements are recorded in
+`ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md`.
+
+This is a new reduction, not yet a proof of the scalar criterion. The finite-product activation interpolation must be combined with locally uniform convergence as the number of spectral factors tends to infinity; strictness in the limit must be retained.
