@@ -126,4 +126,4 @@
 - [首谱边缘反向风险率间隙归约](ROBIN_FIRST_EDGE_REVERSE_HAZARD_GAP_REDUCTION.md)：得到 \(N_{u,\theta}=h_\theta[(u-h_\theta)r_\theta^2-(u+h_\theta)r_\theta']\)，并用 size-bias 关系精确表达插值 \(r_\theta\) 与 \(r_\theta'\)。下一步是控制 \(h_\theta\ge\rho_2\) 区域的无穿越，以及 \(h_\theta<\rho_2\) 区域的 \(r_\theta'\)。
 - 状态校正：Q3 中间时间证书已实际运行；短时 \(q_X''\) 的反射路径三阶导数推导尚缺独立向外区间 checker，故固定基准的全时间 score-shape 定理仍标记为待完成，不能据此宣称路线 A 已完全关闭。
 
-- 首谱边缘推导校正：从 \(R'=h-(u+h)R\) 直接微分，确认在 \(R''=0\) 时 \(R'''=u[(u+h)h''-3A^2]/[(u+h)^2+A]\)，此前部分笔记中的系数 2 已统一修正为 3。相应的简单充分区间由 \(h<u\) 收紧为 \(h<u/2\)。详见 ROBIN_FIRST_EDGE_REVERSE_HAZARD_GAP_REDUCTION.md 与 ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md。
+- 首谱边缘求导复核：从 \(R'=h-(u+h)R\) 直接求导，确认在 \(R''=0\) 时的分子系数确为 \(2A^2\)；此前一次临时重算将乘积项重复计数，已撤销相应改动。当前首谱边缘判据仍为 \(N=h[(u-h)r^2-(u+h)r']\)。
