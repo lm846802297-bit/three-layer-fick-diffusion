@@ -137,3 +137,5 @@
 - [U 形 score 的早尾占优判据](ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md)：将 score-cut 协方差拆成右侧正贡献、左侧恢复贡献与早 \(U\) 尾负贡献；并证明对任意固定 cut \(a\)，在 \(a<t\le t_0(a)<a+z_*\) 有 \(w(P_t(a))>0\)。其中 \(t_0(a)\) 是唯一解 \(\ell_Z(t_0)=\ell_Z(t_0-a)\)，唯一性由 \(D_0'(t)=C_Z(t-a)-C_Z(t)>0\) 得到。对 \(a=u_\psi\in(0.0144,0.0145)\) 直接适用；\(t_0\) 的数值括区和之后的早尾占优仍待处理。
 
 - U 形 score 的进一步解析：定义 score 反射映射 \(\mathcal R(s)\)（其有效域为 \(s\in(s_-,z_*)\)，其中 \(\ell_Z(s_-)=-\rho_2\)），满足 \(\ell_Z(\mathcal R(s))=\ell_Z(s)\)。得到 \(v_0(t,a)=t-\mathcal R(t-a)\)、\(\partial_t v_0=1-\mathcal R'(t-a)>1\)，以及 \(t_0'(a)\in(0,1)\)。这精确描述早尾负贡献区间从零开始的生成与扩张；尚未给出 \(L_-\) 与正贡献的最终比较。详见 ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md §9。
+
+- score 反射映射在曲率极小点附近的展开：\(\mathcal R(z_*-\delta)=z_*+\delta-\ell_Z'''(z_*)[3\ell_Z''(z_*)]^{-1}\delta^2+O(\delta^3)\)，从而 \(v_0(a+z_*-\delta,a)=a-2\delta+O(\delta^2)\)，即不利早尾区间在上端点附近以斜率 2 扩张到长度 \(a\)。导数区间及余项认证尚未执行。详见 ROBIN_SCORE_CUT_U_SHAPE_TAIL_DOMINANCE.md §10。
