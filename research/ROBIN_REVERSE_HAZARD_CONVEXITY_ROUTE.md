@@ -558,3 +558,35 @@ h_X'(t)-h_T'(t)
 \]
 The full proof and exact coefficient reduction are in
 `ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md`.
+
+
+## 18. One scalar negative-Schwarzian condition unifies the two shape tests
+
+Define
+\[
+\mathfrak S_\theta=3(A_\theta')^2-2A_\theta A_\theta'',
+\qquad A_\theta=-h_\theta'.
+\]
+Under \(A_\theta>0\), \(A_\theta'<0\), the condition \(\mathfrak S_\theta>0\) is equivalent to
+\[
+(A_\theta^{-1/2})''>0
+\quad\text{and}\quad
+S(h_\theta)<0.
+\]
+It implies the differential inequality
+\[
+\Lambda_\theta'>-\frac12\Lambda_\theta^2,
+\qquad \Lambda_\theta=-A_\theta'/A_\theta.
+\]
+The latter yields the weighted future-average inequality required for the one-crossing of \(H_{\theta,t}\).
+
+The same condition makes
+\[
+K_\theta(t)=2A_\theta(t)^2/h_\theta''(t)-h_\theta(t)
+\]
+strictly decreasing. Its optical and first-pole limits are \(+\infty\) and \(0\), respectively. At a zero of \(R_{u,\theta}''\), the derivative sign is the sign of \(u-K_\theta(t)\). The optical sign \(R_{u,\theta}''<0\) and the first-pole sign \(R_{u,\theta}''>0\) then imply exactly one zero, from negative to positive, for every \(u>0\).
+
+The complete derivation is in
+`ROBIN_NEGATIVE_SCHWARZIAN_UNIFIED_SHAPE_LEMMA.md`.
+
+This unifies the one-crossing and unique-zero subproblems, but the negative-Schwarzian inequality itself remains to be proved on the intermediate-time Robin family. Moreover, the first-spectral-edge test applies only after its unique zero; the optical interval requires the existing short-time aggregate argument, and the interval between that certificate and the edge zero remains open.
