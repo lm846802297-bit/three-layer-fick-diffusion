@@ -43,6 +43,8 @@
 - [Robin 谱更新核与反向风险率导数比较](ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md)：将曲率积分化为 h_T'，建立 Robin 更新核的加法分解、score-renewal 历史输运，并给出中间时间的单峰权重曲率竞争判据。
 - [更新核推导的 provenance](ROBIN_SPECTRAL_RENEWAL_KERNEL_PROVENANCE.json)
 - [中间时间区域的加权 Poincaré 谱算子](MIDDLE_TIME_WEIGHTED_POINCARE_OPERATOR.md)：给出加权 Sturm–Liouville、Muckenhoupt 与 Chen–Wang 上界；进一步得到精确 score-covariance 曲率恒等式，并证明其正权重严格单峰。
+- [Robin 中间时间 Brascamp–Lieb 桥](ROBIN_BRASCAMP_LIEB_MIDDLE_INTERVAL_BRIDGE.md)：把调和曲率比较化为无量纲点态界与主相位条件质量；主相位经精确变量变换得到解析尾界，Robin 修正因子和系数包络仍待区间认证。
+- [中间时间 300 模探索源码](robin_brascamp_lieb_middle_probe.py)、[输入](robin_brascamp_lieb_middle_probe_input.json)、[原生输出](robin_brascamp_lieb_middle_probe_output.txt) 与 [Provenance](robin_brascamp_lieb_middle_probe_provenance.json)：仅作高精度形状探测，不作为区间证明。
 - [Brascamp–Lieb 短时条件方差证书](ROBIN_BRASCAMP_LIEB_SHORT_TIME_CERTIFICATE.md)：对 κ=4 静态等阻力基准，在 0<t≤10^-4 证明 h_X'(t)-h_T'(t)>0.017/t^3；以精确三层传递矩阵、可微反射余项、条件分布集中和 Brascamp–Lieb 方差界得到显式裕量。
 - 配套认证文件：robin_brascamp_lieb_short_time_certificate.py、robin_brascamp_lieb_short_time_certificate_input.json、robin_brascamp_lieb_short_time_certificate_output.txt、robin_brascamp_lieb_short_time_certificate_provenance.json。
 
