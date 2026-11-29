@@ -679,3 +679,34 @@ These identities put the one-crossing and first-edge criteria in the same densit
 
 Full derivation and pointwise sufficient conditions are in
 `ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md`.
+
+
+## 21. Conditional-cumulant transport of the interpolation score
+
+For the equality-conditioned law
+\[
+\pi^0_{t,\theta}(du)=
+\frac{f_X(u)f_{Z_\theta}(t-u)}{f_\theta(t)}\,du,
+\]
+the density score of the convolution satisfies
+\[
+q_\theta=\mathbb E_{\pi^0}q_X,\qquad
+q_\theta'=\mathbb E_{\pi^0}q_X'+\operatorname{Var}_{\pi^0}(q_X),
+\]
+\[
+q_\theta''=\mathbb E_{\pi^0}q_X''
++3\operatorname{Cov}_{\pi^0}(q_X,q_X')
++\kappa_{3,\pi^0}(q_X).
+\]
+For the sublevel-conditioned law
+\[
+\pi^-_{t,\theta}(du)=
+\frac{F_X(u)f_{Z_\theta}(t-u)}{F_\theta(t)}\,du,
+\]
+the reverse hazard and its derivative satisfy
+\[
+h_\theta=\mathbb E_{\pi^-}h_X,\qquad
+A_\theta=\mathbb E_{\pi^-}A_X-\operatorname{Var}_{\pi^-}(h_X).
+\]
+These exact identities put the score-coordinate Schwarzian residual into conditional moments of the original \(X_c\) score. The variance correction in \(q_\theta'\) is positive; the covariance and third-cumulant terms in \(q_\theta''\) determine the remaining sign. Full derivation is in
+`ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md`.
