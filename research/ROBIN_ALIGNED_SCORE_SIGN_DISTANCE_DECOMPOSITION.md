@@ -75,7 +75,7 @@ This separates:
 
 It is exact and does not assume symmetry of \(p_*\) or of either score.
 
-For radii beyond one endpoint distance, only one branch exists. The same formula remains valid by setting the missing branch density to zero, so \(m=-1\) on the one-branch tail, and the conditional asymmetry term vanishes. Equivalently, (2.1) can be read on \(0<r<\min(a,t_*-a)=z_*\), plus the one-branch tail \(z_*<r<a\) (since \(a>z_*\)).
+The even/odd formulas and (2.1) apply on the common two-branch interval \(0<r<z_*\). For \(z_*<r<a\), only the left branch \(U=a-r\) remains; this one-branch tail must be added separately, as done in §11.
 
 ## 3. The Robin conditional sign bias
 
@@ -146,7 +146,7 @@ Therefore
 \]
 The leading radial profiles are both positive quadratic functions. The leading asymmetry correction in (2.1) is
 \[
-\mathbb E_q[(1-m^2)\phi_o\chi_o]
+\mathbb E_{q_{\rm com}}[(1-m^2)\phi_o\chi_o]
 =\frac{\psi_X'''(a)C_Z''(z_*)}{36}
 \mathbb E_q[r^6]+O(\mathbb E_q[r^8]).
 \]
@@ -233,7 +233,7 @@ The full radial law also has a one-branch tail \(z_*<R<a\), where only \(U=a-R\)
 
 ## 8. Exact separation of the positive baseline and asymmetry corrections
 
-On the common-branch interval, write
+On the common-branch interval, let (q_{\rm com}) denote the conditional radial law given (R<z_*\), and write
 \[
 A(r)=\phi_e(r)+m(r)\phi_o(r),\qquad
 B(r)=\chi_e(r)+m(r)\chi_o(r).
@@ -241,11 +241,11 @@ B(r)=\chi_e(r)+m(r)\chi_o(r).
 Expanding the radial covariance gives
 \[
 \begin{aligned}
-\operatorname{Cov}_q(A,B)
-={}&\operatorname{Cov}_q(\phi_e,\chi_e)
-+\operatorname{Cov}_q(\phi_e,m\chi_o)\\
-&+\operatorname{Cov}_q(m\phi_o,\chi_e)
-+\operatorname{Cov}_q(m\phi_o,m\chi_o).
+\operatorname{Cov}_{q_{\rm com}}(A,B)
+={}&\operatorname{Cov}_{q_{\rm com}}(\phi_e,\chi_e)
++\operatorname{Cov}_{q_{\rm com}}(\phi_e,m\chi_o)\\
+&+\operatorname{Cov}_{q_{\rm com}}(m\phi_o,\chi_e)
++\operatorname{Cov}_{q_{\rm com}}(m\phi_o,m\chi_o).
 \end{aligned}
 \tag{8.1}
 \]
