@@ -1,0 +1,44 @@
+{
+  "definitions": {
+    "h_theta": "f_theta/F_theta",
+    "q_theta": "(log f_theta)'",
+    "A_theta": "-h_theta'",
+    "C_theta": "-q_theta'",
+    "r_theta": "h_theta-q_theta",
+    "Gamma_theta": "r_theta*[h_theta+(rho_2-h_theta)*r_theta/(rho_2+h_theta)]"
+  },
+  "first_edge": {
+    "Q": "R_{rho_2,theta}''",
+    "Q_prime_at_zero": "rho_2*[(rho_2+h_theta)*h_theta''-2*A_theta^2]/[(rho_2+h_theta)^2+A_theta]",
+    "equivalent_numerator": "N/h_theta=(rho_2+h_theta)*(Gamma_theta-C_theta)"
+  },
+  "conditional_measure": {
+    "pi_zero": "f_X(u)*f_{Z_theta}(t-u)/f_theta(t), 0<u<t",
+    "L_theta": "ell_{Z_theta}(t-u)"
+  },
+  "curvature_expectation_identities": [
+    "C_theta=E_pi0[C_X(U)]-Var_pi0(q_X(U))",
+    "C_theta=E_pi0[C_{Z_theta}(t-U)]-Var_pi0(L_theta(U))"
+  ],
+  "sufficient_bound": "C_theta <= E_pi0[C_X^+(U)]",
+  "score_curvature_shape": {
+    "C_X=-q_X_prime",
+    "q_X_prime_strictly_increasing_until_t_c": true,
+    "q_X_prime_positive_after_0.0231": true,
+    "t_c_upper_bound": "0.0231",
+    "source": "ROBIN_SCORE_CONVEXITY_LEMMA.md section 8"
+  },
+  "ABL_obstruction": {
+    "theta": 1,
+    "C_X(u)<0": "u>t_c",
+    "C_Z(s)<0": "s>z_star",
+    "potential_curvature": "C_X(u)+C_Z(t-u)",
+    "negative_region_exists_when": "t>t_c+z_star",
+    "conclusion": "global log-concavity of pi_zero fails for all such t"
+  },
+  "arithmetic": {
+    "symbolic_engine": "SymPy",
+    "execution_environment": "ChatGPT Linux container",
+    "source_sha256": "f39995cf47ea57ae7b80fdf535f852626275854009820e5bb726516b4e8cf7a7"
+  }
+}
