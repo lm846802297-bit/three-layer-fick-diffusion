@@ -19,25 +19,12 @@ z_*\in[0.011023155430679305039555552206536320590838793108874712260888282311,
 0.011023155430679305039555852299477038255710629314744732817061282441].
 \]
 
-The full interval propagation uses 102 X global roots (wave-number half-width 1e-35; Sturm node counts verified), 150 Z right-half roots (half-width 1e-30; Prüfer phase cells verified), interval residues, and analytic Gaussian tails. Arithmetic uses 90-digit mpmath refinement and 60-digit outward interval arithmetic.
-
-The exact identities used are
-\[
-h_X''=\frac{f_X''}{F_X}-\frac{3f_Xf_X'}{F_X^2}+\frac{2f_X^3}{F_X^3},
-\qquad
-C_Z'=m_3-3m_1m_2+2m_1^3.
-\]
-At the defining roots, independent forms are
-\[
-h_X''(a)=2h_X(a)^2(h_X(a)-q_X(a)),
-\qquad C_Z'(z_*)=m_3(z_*)-m_1(z_*)^3.
-\]
-All four identities pass an independent exact SymPy check.
+The full interval propagation uses 102 X global roots (wave-number half-width \(10^{-35}\); Sturm node counts verified), 150 Z right-half roots (half-width \(10^{-30}\); Prüfer phase cells verified), interval residues, and analytic Gaussian tails. Arithmetic uses 90-digit mpmath refinement and 60-digit outward interval arithmetic.
 
 The outward enclosures are
 \[
-h_X''(a)\in[3059086.7738811111160115092854114,
-3059086.7738811111160115092858318],
+h_X''(a)\in[3059086.7738811111160115092854114017,
+3059086.7738811111160115092858317712],
 \]
 \[
 C_Z'(z_*)\in[-1639217.5312618241808930585114483,
@@ -45,15 +32,33 @@ C_Z'(z_*)\in[-1639217.5312618241808930585114483,
 \]
 Consequently,
 \[
-C_Z'(z_*)+h_X''(a)\in[1419869.2426192869351184507739631,
-1420543.6877098327375586342262064],
+C_Z'(z_*)+h_X''(a)\in
+[1419869.2426192869351184507739631,
+1420543.6877098327375586342262064]
 \]
-and
+was the earlier displayed interval. Its upper endpoint was inconsistent with the two component intervals. The full interval calculation has been rerun and the corrected sum enclosure is
 \[
-\boxed{\mathcal D'(0)\in[-2841087.3754196654751172684524,
--2838398.3169173860214509026149]<0.}
+\boxed{
+C_Z'(z_*)+h_X''(a)\in
+[1419869.2426192869351184507739631,
+1419869.2426192869351234734752088].
+}
+\]
+Therefore
+\[
+\boxed{
+\mathcal D'(0)\in[-2839738.4852385738702469469504,
+-2839738.4852385738702369015479]<0.
+}
 \]
 
-Thus, since \(\mathcal D(0)=0\), there is an \(\varepsilon>0\) for which \(\mathcal D(r)<0\) on \((0,\varepsilon]\). This closes the local origin sign. It does not alone establish the unique-positive-zero theorem.
+Thus, since \(\mathcal D(0)=0\), there is an \(\varepsilon>0\) for which \(\mathcal D(r)<0\) on \((0,\varepsilon]\). This closes the local origin sign.
 
-Reproducibility artifacts: source, frozen input, native output, symbolic checker and its output are archived alongside this report.
+The exact symbolic identities
+\[
+h_X''=\frac{f_X''}{F_X}-\frac{3f_Xf_X'}{F_X^2}+\frac{2f_X^3}{F_X^3},
+\qquad C_Z'=m_3-3m_1m_2+2m_1^3,
+\]
+and their simplifications at the defining roots pass the independent SymPy checker.
+
+Reproducibility artifacts: robin_Dprime_origin_certificate.py, the frozen input, corrected native output, symbolic checker, and provenance. The source is identified by its Git blob SHA-1 e618a757bb92f9caef2b71a8c579e51ba578c55c.
