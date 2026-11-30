@@ -17,8 +17,8 @@
   },
   "local_sha256": {
     "source": "4e105098898b195d8719c4da47f5746e3e7a501fb564d1d977608b89f7ff85d2",
-    "input": "to be computed from the frozen JSON content",
-    "native_output": "to be computed from the frozen output content"
+    "input": "b6487265ff96d921c25e990a1fe31e92baba49e338decb4b8268463080d678c5",
+    "native_output": "af80472f13aa3139521d5d8c7f8527343a68d6bd3631e9bbeadac75fa636544c"
   },
   "runtime": {
     "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
