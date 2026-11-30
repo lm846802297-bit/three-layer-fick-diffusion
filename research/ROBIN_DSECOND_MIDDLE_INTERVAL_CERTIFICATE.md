@@ -134,3 +134,42 @@ The second run's source, input, native output and provenance are:
 - robin_Dsecond_1e3_to_6e3_provenance.json
 
 The first run's exact source is preserved separately as robin_Dsecond_1e4_to_1e3_certificate.py.
+
+
+## 8. Extension through \(r=0.0094\)
+
+A third interval run extends the same Taylor-box method over
+\[
+[0.006,0.0094].
+\]
+The partition consists of 64 boxes of width \(4.921875\times10^{-5}\) on \([0.006,0.00915]\), followed by 13 boxes of width \(1.9230769\times10^{-5}\) on \([0.00915,0.0094]\). All 77 boxes have strictly positive lower bounds.
+
+The minimum is on the first box:
+\[
+[0.006,0.00604921875],\qquad
+\boxed{\inf\mathcal D''\ge3.2477597646936061762\times10^{10}.}
+\]
+The minimum lower bound on the final 13-box segment is
+\[
+7.4067158924344077824\times10^{12}.
+\]
+Hence
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad 0.006\le r\le0.0094.
+}
+\tag{8.1}
+\]
+Combining §§4, 7 and 8 gives the certified compact interval
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad 0<r\le0.0094.
+}
+\tag{8.2}
+\]
+
+The next bridge is short: the reflection certificate is available for time arguments \(s\le0.0015\). Since the lower certified root bound is \(z_*>0.0110231424\), this reflection interval begins at
+\[
+r\ge z_*-0.0015>0.0095231424.
+\]
+Thus only the small gap \([0.0094,0.0095232]\) needs another compact Taylor-box cover before the optical-endpoint estimate can be applied.
