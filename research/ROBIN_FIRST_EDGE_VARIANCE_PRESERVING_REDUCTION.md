@@ -153,3 +153,17 @@ After the theta=1 endpoint is certified, the same construction can be continued 
 ## 5. Reproducibility status
 
 The source, frozen input, and native output are archived alongside this report. The current calculation is exploratory and uses no outward interval root or residue enclosures. No all-theta first-edge crossing theorem is claimed.
+
+
+### 3.1 Finite-mode convergence diagnostic
+
+The same source was run with \(N=100,200,400,800\). The edge root and the variance margin after the preliminary endpoint envelopes move consistently:
+
+| \(N\) | \(t_{\rm edge}^{(N)}\) | variance margin |
+|---:|---:|---:|
+| 100 | 0.01754160191 | 844.65 |
+| 200 | 0.01761597932 | 1140.98 |
+| 400 | 0.01765339678 | 1288.35 |
+| 800 | 0.01767216929 | 1361.83 |
+
+The margin remains positive throughout this truncation sequence. The values are convergence diagnostics, not interval enclosures; the infinite-product residue tail is still to be bounded.
