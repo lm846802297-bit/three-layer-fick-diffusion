@@ -126,9 +126,9 @@ pbin=half*np.sum(dens*weights[None,:],axis=1)
 ixbin=half*np.sum(dens*cx*weights[None,:],axis=1)
 qlo=np.array([fxpack(x)[1] for x in edges[1:]])
 qhi=np.array([fxpack(x)[1] for x in edges[:-1]])
-tailP=np.cumsum(pbin[::-1])[::-1]; tailS1=np.cumsum((pbin*qlo)[::-1])[::-1]; tailS2=np.cumsum((pbin*qlo*qlo)[::-1])[::-1]
+tailP=np.cumsum(pbin[::-1])[::-1]; tailS1=np.cumsum((pbin*qhi)[::-1])[::-1]; tailS2=np.cumsum((pbin*qhi*qhi)[::-1])[::-1]
 Pafter=np.r_[tailP[1:],0.0]; S1after=np.r_[tailS1[1:],0.0]; S2after=np.r_[tailS2[1:],0.0]
-var_lower=np.sum(pbin*(qhi*qhi*Pafter-2*qhi*S1after+S2after))
+var_lower=np.sum(pbin*(qlo*qlo*Pafter-2*qlo*S1after+S2after))
 ix_compact=float(np.sum(ixbin))
 ix_left=quad(ix_integrand,0.0005,0.001,epsabs=1e-8,epsrel=2e-6,limit=100)[0]
 ix_right=quad(ix_integrand,tt-0.001,tt-0.0005,epsabs=1e-8,epsrel=2e-6,limit=100)[0]
