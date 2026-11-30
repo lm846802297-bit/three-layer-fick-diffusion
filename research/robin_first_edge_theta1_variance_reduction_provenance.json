@@ -48,7 +48,7 @@
     "Gamma": "16147.04278424371916618628",
     "Gamma_minus_C_theta": "1640.348422900084005930157",
     "I_X_compact": "47805.45559005806",
-    "variance_lower_from_2000_bins": "33341.860680689766",
+    "variance_lower_from_2000_bins": "32947.197351469906",
     "required_variance_from_compact_Ix_minus_Gamma": "31658.41280581434",
     "variance_margin_before_optical_tail": "1288.784545655566",
     "endpoint_strip_contributions": [
