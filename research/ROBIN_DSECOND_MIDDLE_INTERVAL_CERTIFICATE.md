@@ -173,3 +173,37 @@ The next bridge is short: the reflection certificate is available for time argum
 r\ge z_*-0.0015>0.0095231424.
 \]
 Thus only the small gap \([0.0094,0.0095232]\) needs another compact Taylor-box cover before the optical-endpoint estimate can be applied.
+
+
+## 9. Compact-middle interval now reaches the reflection threshold
+
+A fourth interval run bridges the remaining gap to the short-time reflection regime:
+\[
+[0.0094,\ z_*^- -0.0015]
+=[0.0094,\ 0.00952314243079731249215\ldots].
+\]
+The interval is covered by 13 contiguous Taylor boxes. Every lower bound is positive; the minimum is
+\[
+\boxed{
+\inf\mathcal D''\ge1.5073823989274155149\times10^{13}.
+}
+\]
+Therefore the compact-middle certificate is now
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad
+0<r\le z_*^- -0.0015.
+}
+\tag{9.1}
+\]
+Since \(z_*\ge z_*^-\), the remaining interval satisfies
+\[
+0<z_*-r\le0.0015.
+\]
+It lies entirely inside the time range of the existing short-time reflection decomposition. Thus only the differentiated reflection-path estimate through the derivative order needed for \(C_Z''\) remains to close the optical endpoint.
+
+Artifacts:
+- robin_Dsecond_94e3_to_reflection_certificate.py
+- robin_Dsecond_94e3_to_reflection_input.json
+- robin_Dsecond_94e3_to_reflection_output.txt
+- robin_Dsecond_94e3_to_reflection_provenance.json
