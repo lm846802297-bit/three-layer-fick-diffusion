@@ -211,3 +211,30 @@ Still open:
 - a uniform bracket for that zero set over \(\theta\in[0,1]\).
 
 The next calculation should target (4.1), not the global sign of \(C_X+C_{Z_\theta}\).
+
+
+## 6. Diagnostic update: retain the conditional variance
+
+The sufficient condition (2.4) discards the negative variance in the exact identity (2.1). A new theta=1 finite-mode diagnostic finds
+\[
+I_{X,\mathrm{comp}}\simeq4.7805\times10^4,
+\qquad
+\Gamma_{\rho_2,1}\simeq1.6147\times10^4,
+\]
+so the bound \(I_X<\Gamma\) is not the appropriate target.
+
+Instead retain
+\[
+C_\theta=I_X-\operatorname{Var}_{\pi^0}(q_X).
+\]
+A monotone-score partition yields the exact lower-bound structure
+\[
+\operatorname{Var}_{\pi^0}(q_X)
+\ge\sum_{i<j}p_ip_j
+[q_X(x_i)-q_X(x_{j-1})]^2.
+\]
+The theta=1 400-mode diagnostic gives a 2000-bin value \(3.2947\times10^4\), compared with the compact-integral requirement \(I_{X,\mathrm{comp}}-\Gamma\simeq3.1658\times10^4\). The diagnostic margin is approximately \(1.289\times10^3\) before the remaining optical endpoint tails.
+
+This changes the preferred proof target: certify the variance lower bound and the full \(I_X\) upper bound together. The simple expectation-only condition (2.4) is retained as an algebraic sufficient condition, but is no longer the primary route. See ROBIN_FIRST_EDGE_VARIANCE_PRESERVING_REDUCTION.md.
+
+The theta=1 computation is exploratory: its spectral roots, residues, finite-product tail, quadrature remainders, and optical endpoint tails still require outward interval certification.
