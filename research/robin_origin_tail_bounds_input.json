@@ -1,0 +1,8 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "origin_interval": {"r0": "0.0001", "a_bracket": ["0.0144", "0.0145"], "z_star_bracket": ["0.01102", "0.01103"]},
+  "Z_tail": {"start_index": 51, "residue_bound": "|A_j| <= 265.424329828643*j", "rate_bounds": ["pi^2*j^2 <= rho_j", "rho_j <= 4*pi^2*j^2"], "minimum_time_argument": "0.01102-0.0001=0.01092", "moments": "S_0 through S_5"},
+  "X_tail": {"start_index": 101, "residue_bound": "|B_i| <= 3e7*i^2", "rate_bounds": ["2.4*i^2 <= eta_i", "eta_i <= 100*pi^2*i^2"], "minimum_time_argument": "0.0144-0.0001=0.0143", "density_derivatives": "f_X through f_X^(6)"},
+  "method": "first omitted Gaussian term divided by one minus the first successive-term ratio",
+  "status": "analytic_tail_bound_only; finite root/residue interval propagation remains separate"
+}
