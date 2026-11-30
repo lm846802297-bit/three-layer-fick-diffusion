@@ -165,3 +165,5 @@
 - 关键纠错：sign-bias 局部测试必须取 \(a=u_\psi\) 满足 \(\psi_X'(a)=0\)，不能误用 \(q_X'(a)=0\)。正确 100 模探索给出 \(a=0.0144307180068362\)、\(h_X''(a)\approx3.0591\times10^6\)、\(-C_Z'(z_*)\approx1.6392\times10^6\)，故 \(\mathcal G_*=-1.41987\times10^6<0\)。因此 \(L''<0\) 的全局严格凹性路线已排除；下一条可行路线是证明 \(\mathcal D(r)=C_Z(z_*-r)-C_Z(z_*+r)-\int_{a-r}^{a+r}h_X''\) 恰有一次由负到正的穿越。数值结果仍是探索性，未做区间尾界认证。详见 ROBIN_SIGN_BIAS_LOCAL_CURVATURE_TEST.md。
 
 - [sign-bias 曲率竞争函数 \(\mathcal D\) 的凸性研究](ROBIN_SIGN_BIAS_D_CONVEXITY_EXPLORATION.md)：定义 \(\mathcal D=C_Z(z_*-r)-C_Z(z_*+r)-\int_{a-r}^{a+r}h_X''\)，推导 \(\mathcal D''=C_Z''(z_*-r)-C_Z''(z_*+r)-h_X'''(a+r)+h_X'''(a-r)\)。若全区间 \(\mathcal D''>0\)，即可由 \(\mathcal D(0)=0,\mathcal D'(0)<0,\mathcal D(z_*^-)=+\infty\) 推出唯一非零根。100 模、60 位探索在 \(0.002z_*\) 至 \(0.95z_*\) 的 475 点上均给出 \(\mathcal D''>0\)，候选根 \(r_D/z_*=0.49436648\)；仍非区间证书，光学端点层待解析处理。源码、输入、输出与 provenance 已归档。
+
+- [\(\mathcal D''\) 的四阶导数积分归约](ROBIN_D_CONVEXITY_FOURTH_DERIVATIVE_REDUCTION.md)：精确得到 \(\mathcal D''=-\int C_Z'''-\int h_X''''\)，并给出可区间认证的上下界判据；推导 \(C_Z'''\) 的 \(S_0,\ldots,S_5\) 谱矩表达式和 \(h_X''''\) 的密度导数表达式。光学端点由 \(-C_Z'''(s)\sim 60\alpha s^{-6}>0\) 控制。原点候选系数 \(E(0)=\mathcal D'''(0)>0\) 仍需用四阶导数公式独立复算并向外区间认证。
