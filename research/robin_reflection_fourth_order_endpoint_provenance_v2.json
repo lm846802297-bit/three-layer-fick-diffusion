@@ -1,0 +1,71 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_reflection_fourth_order_endpoint_certificate_v2.py",
+    "git_blob_sha1": "ce713041db6fed82b6a591ee34a2df3583511234",
+    "chars": 7633
+  },
+  "input": {
+    "path": "research/robin_reflection_fourth_order_endpoint_input_v2.json",
+    "git_blob_sha1": "8c8664eb0fb5a2ce903ce1f659775b86c8d86bcb",
+    "chars": 1118
+  },
+  "native_output": {
+    "path": "research/robin_reflection_fourth_order_endpoint_output_v2.txt",
+    "git_blob_sha1": "31a9ffbfe1e18fd05ec43f19a6e199cdbe16dc90",
+    "chars": 1395
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "mpmath_precision_digits": 90,
+    "interval_precision_digits": 70,
+    "gpu": "not used",
+    "wall_seconds": "sub-second analytic interval evaluation"
+  },
+  "method": {
+    "r_integral": "Exponential random-variable representation; Bell-polynomial bounds through fourth derivative with exact factorial moments.",
+    "ell_integral": "Positive one-dimensional integral; logarithmic derivative bounds through order four and Bell-polynomial moments.",
+    "j_integral": "Positive two-dimensional integral; logarithmic derivative bounds through order four and independent exponential moments.",
+    "reflection": "Bromwich contour with d0=1/3, A=d0^2/(2t), differentiated through order four.",
+    "Jn_lemma": "For c0=0.0985, prove Re sqrt(1+iv)-1 >= c0 v^2 for |v|<=1 and >=c0 sqrt(|v|) for |v|>=1; use Gaussian and gamma-integral tails.",
+    "interval_engine": "mpmath.iv; outward interval evaluation of all constants and final inequalities"
+  },
+  "results": {
+    "H0_derivative_upper": [
+      "45.485344",
+      "10548.76831088188614344172",
+      "2285257.201232403010585857",
+      "2325132288.298538827849736"
+    ],
+    "logH3_upper": "4239795.81031995706799318",
+    "logH4_upper": "3631397340.245891422891087",
+    "C2_C3_C4": [
+      "13.786994063382750034",
+      "27.117349145932990374",
+      "108.01883535293385931"
+    ],
+    "eta0_to_eta4": [
+      "71.92283006886054671258965",
+      "2.000414865674306394925424",
+      "0.01198568868361939334230835",
+      "0.0006556830285292268725970875",
+      "0.00007264395915629992727942376"
+    ],
+    "epsilon_derivative_upper": [
+      "0.0001714176636633065496363969",
+      "2.804648220549157268137276",
+      "31787.58373454470616637216",
+      "725018600.9008668625789773",
+      "24263823558735.8120584547"
+    ],
+    "log_reflection_fourth_upper": "24279155390910.0911180505203539",
+    "optical_main_lower": "24342005917763.493521069278645",
+    "CZ_second_lower": "59219129513.1565115958672037772",
+    "alpha": "0.0195133149678604224058769513315",
+    "A_min": "37.037037037037037037037037037"
+  },
+  "status": "PASS_FOR_CZ_SECOND_POSITIVITY_ON_OPEN_SHORT_TIME_INTERVAL"
+}
