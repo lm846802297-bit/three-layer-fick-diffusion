@@ -14,6 +14,7 @@
 - [首谱边缘的直接 X–Z 卷积认证路线](ROBIN_FIRST_EDGE_VARIANCE_PRESERVING_REDUCTION.md)：将 \(f_T,f_T',f_T'',F_T\) 及首谱边缘指数分子全部写成只依赖 \(X,Z\) 原始谱的卷积积分，避免主认证依赖 T 的无限乘积留数与高模 T 密度尾。根隔离、曲率期望和分箱方差可以共享同一套向外区间积分网格。
 - [首谱边缘直接卷积恒等式与端点条件](ROBIN_FIRST_EDGE_DIRECT_CONVOLUTION_IDENTITIES.md)：精确核对 \(f_T^{(k)}=f_X^{(k)}*f_Z\;(k=0,1,2)\) 的 Leibniz 边界项、\(K_\rho\) 的单模表达式及 \(R_\rho''\) 的 ODE。发现 \(K_\rho\) 的短时谱尾存在抵消，原点附近应使用已归档的 reflection/image 展开，不能对谱项作粗糙绝对值求和。
 - [首谱边缘线性复杂度方差下界与统一区间方案](ROBIN_FIRST_EDGE_LINEAR_TIME_VARIANCE_INTERVAL_SCHEME.md)：将 \(n\) 箱两两方差下界改写为后缀矩的一次反向扫描，得到 \(O(n)\) 计算；明确区间质量、score 间隙、端点曲率积分及最终裕量的向外舍入验收方式，并给出 \(Q'=R'''\) 的 interval-Newton 导数公式。
+- [首谱边缘 interval-Newton 导数的修正验证](robin_first_edge_interval_newton_derivative_provenance.json)：实际运行 SymPy 后修正了初版检查器中 \(R''\) 展开时重复计入 \(AR\) 的错误；重新验证得到 \(Q'=h''(1-R)+2AR'-(\rho+h)Q\)，且 \(h''=f''/F-3ff'/F^2+2f^3/F^3\)。因此根隔离只需 \(f_T,f_T',f_T'',F_T\)，无需三阶卷积导数。
 - [\(\mathcal D''\) 端点/桥接复核与 \(r_m\) 区间隔离](ROBIN_D_ENDPOINT_RECHECK_AND_RM_INTERVAL_CERTIFICATE.md)：逐盒复核 290 个光学端点盒，最小同盒裕量 \(2.8276021393\times10^{12}\)；修正 \(h_X^{(5)}\) Taylor 余项公式并用 SymPy 验证后，11 个桥接盒最小下界 \(2.3917494538\times10^{13}\)。同时得到唯一分支偏置零点的宽度 \(3.47\times10^{-22}\) 区间。
 - **下一项数学任务：** 实现共享 X–Z 区间求积器，并按线性复杂度方差方案认证 \(\theta=1\)；验收必须同时满足唯一根隔离、正箱质量、正 score 间隙、两端曲率积分上界及最终裕量严格为正。
 - **范围区分：** 上述 \(\mathcal D(r)\) 是对齐时刻的分支偏置曲率竞争函数；它不是原论文的时间变量比值 \(r(t)\)。唯一根定理本身尚不推出 \(r(t)\) 的全时间单峰性。
