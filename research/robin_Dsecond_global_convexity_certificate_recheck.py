@@ -47,6 +47,7 @@ for j in range(N):
  margin=opt-reg
  rows.append((j,sl,sh,opt,term_uppers[0],term_uppers[1],term_uppers[2],reg,margin))
 assert min(x[8] for x in rows)>0, min(rows,key=lambda x:x[8])
+# write all rows
 with open('robin_Dsecond_endpoint_boxes.csv','w') as f:
  w=csv.writer(f); w.writerow(['box','s_lo','s_hi','optical_lower','CZ_regular_abs_upper','h3_plus_abs_upper','h3_minus_abs_upper','regular_sum_upper','boxwise_margin'])
  for row in rows: w.writerow([mp.nstr(x,50) if isinstance(x,mp.mpf) else x for x in row])
@@ -57,6 +58,7 @@ print('MIN_BOXWISE_MARGIN',mp.nstr(min(x[8] for x in rows),40))
 print('WORST_BOX',min(rows,key=lambda x:x[8]))
 print('MAX_REGULAR_BOX',max(rows,key=lambda x:x[7]))
 print('MIN_OPTICAL_BOX',min(rows,key=lambda x:x[3]))
+# compact bridge
 left=mp.mpf('0.01102314243079731249215264219098275217230901540200485973')-mp.mpf('0.0015')
 right=hi(zI)-mp.mpf('0.00145'); width=mp.mpf('0.000005')
 nb=int(mp.ceil((right-left)/width)); bridge=[]
@@ -70,6 +72,7 @@ with open('robin_Dsecond_bridge_boxes.csv','w') as f:
  w=csv.writer(f); w.writerow(['box','r_lo','r_hi','Dsecond_lower'])
  for row in bridge: w.writerow([row[0],mp.nstr(row[1],50),mp.nstr(row[2],50),mp.nstr(row[3],50)])
 print('BRIDGE_BOXES',nb,'MIN_LOWER',mp.nstr(min(x[3] for x in bridge),40))
+# root bracket for D
 rl=mp.mpf('0.005'); ru=mp.mpf('0.007')
 dl=Dfun(I('0.005')); du=Dfun(I('0.007'))
 assert dl.b<0 and du.a>0
