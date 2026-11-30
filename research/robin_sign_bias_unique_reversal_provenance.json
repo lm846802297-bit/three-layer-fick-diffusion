@@ -6,14 +6,14 @@
     "global_D_report":{"path":"research/ROBIN_D_GLOBAL_CONVEXITY_CERTIFICATE.md","git_blob_sha1":"d84679b7c8b641abf916741b7fa04a04d9d436a1"},
     "endpoint_recheck_report":{"path":"research/ROBIN_D_ENDPOINT_RECHECK_AND_RM_INTERVAL_CERTIFICATE.md","git_blob_sha1":"81306c4db5607b9a1eae3984c8ca49ad36f0f72f"},
     "Z_curvature_single_zero":{"path":"research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md","git_blob_sha1":"c21272364f23781322e8ed36118d70e83dab4c8e"},
-    "X_score_unique_minimum":{"path":"research/ROBIN_PSI_X_LATE_SINGLE_CROSSING_CERTIFICATE.md","git_blob_sha1":"use existing archived certificate"}
+    "X_score_unique_minimum":{"path":"research/ROBIN_PSI_X_LATE_SINGLE_CROSSING_CERTIFICATE.md","git_blob_sha1":"0aafdfae13f959b3b89f4c38a93086171013437f"}
   },
   "new_report":{"path":"research/ROBIN_SIGN_BIAS_UNIQUE_REVERSAL_THEOREM.md","git_blob_sha1":"391ba6af76c6be477e464033299fba68af5d4bf8"},
   "numerical_isolation":{
     "source":{"path":"research/robin_sign_bias_rm_interval_certificate.py","git_blob_sha1":"666bcbb89cd8c1113aae86f46723f2a419dcfe9f"},
     "input":{"path":"research/robin_sign_bias_rm_interval_certificate_input.json","git_blob_sha1":"a6d851d23dae360599a0e7d3067d6dd00cbd07da"},
     "output":{"path":"research/robin_sign_bias_rm_interval_certificate_output.txt","git_blob_sha1":"f49d7755e2f7537f9b22ec0709acb9dc80ea5fae"},
-    "provenance":{"path":"research/robin_D_endpoint_recheck_and_rm_interval_provenance.json","git_blob_sha1":"pending-current-commit"},
+    "provenance":{"path":"research/robin_D_endpoint_recheck_and_rm_interval_provenance.json","git_blob_sha1":"5760a40efc250d9d6393ba9f7d616f0cadd974c5"},
     "r_m_interval":[
       "0.0102512769475528722366852729663833088125102221965789794921875",
       "0.01025127694755287223703221766157867023139260709285736083984375"
