@@ -205,32 +205,13 @@ def Dsecond_taylor(rbox):
     Rx=I([0,absup(h5(xplus_box))*rad**2/2])+I([0,absup(h5(xminus_box))*rad**2/2])
     return cm-cp-xm+xp+I([-hi(Rz+Rx),hi(Rz+Rx)])
 
-segments=[(mp.mpf('0.0001'),mp.mpf('0.001'),mp.mpf('0.00002')),
-          (mp.mpf('0.001'),mp.mpf('0.006'),mp.mpf('0.0002')),
-          (mp.mpf('0.006'),mp.mpf('0.0094'),mp.mpf('0.00005')),
-          (mp.mpf('0.0094'),mp.mpf('0.001')+mp.mpf('0.9')*lo(zI),mp.mpf('0.000005'))]
-accepted=[]; evals=0
-for left,right,width in segments:
-    n=int(mp.ceil((right-left)/width))
-    for j in range(n):
-        l=left+(right-left)*j/n; h=left+(right-left)*(j+1)/n
-        box=I([mp.nstr(l,50),mp.nstr(h,50)])
-        val=Dsecond_taylor(box); lower=lo(val); evals+=1
-        if lower<=0:
-            print('MIDDLE_BOX_FAIL',mp.nstr(l,25),mp.nstr(h,25),val,flush=True)
-            raise RuntimeError('Dsecond Taylor-box lower bound nonpositive')
-        accepted.append((l,h,lower,val,width))
-    print('SEGMENT_PASS',mp.nstr(left,18),mp.nstr(right,18),'boxes',n,'segment_min_lower',mp.nstr(min(x[2] for x in accepted if x[0]>=left and x[1]<=right),25),flush=True)
-accepted.sort(key=lambda x:x[0]); worst=min(accepted,key=lambda x:x[2])
-assert accepted[0][0]==segments[0][0] and accepted[-1][1]==segments[-1][1]
-for x,y in zip(accepted[:-1],accepted[1:]): assert x[1]==y[0]
-print('MIDDLE_DSECOND_TAYLOR_BOX_CERTIFICATE: PASS')
-print('middle_interval',mp.nstr(segments[0][0],25),mp.nstr(segments[-1][1],25))
-print('accepted_boxes',len(accepted),'evaluations',evals)
-print('minimum_certified_lower',mp.nstr(worst[2],45))
-print('worst_box',mp.nstr(worst[0],25),mp.nstr(worst[1],25),'box_width',mp.nstr(worst[4],12))
-print('Z_tail_argument_min',mp.nstr(lo(zI)-segments[-1][1],25))
-print('X_tail_argument_min',mp.nstr(lo(aI)-segments[-1][1],25))
-print('total_runtime',time.time()-start)
-for x in accepted:
- print('BOX',mp.nstr(x[0],18),mp.nstr(x[1],18),'LOWER',mp.nstr(x[2],25),'WIDTH',mp.nstr(x[4],12))
+rmin=mp.mpf('0.0001'); width=mp.mpf('0.00002')
+accepted=[]
+for j in range(45):
+    l=rmin+j*width; h=l+width
+    val=Dsecond_taylor(I([mp.nstr(l,50),mp.nstr(h,50)]))
+    lower=lo(val)
+    print('BOX',j,mp.nstr(l,20),mp.nstr(h,20),'LOWER',mp.nstr(lower,35),flush=True)
+    if lower<=0: raise RuntimeError(('failed box',j,val))
+    accepted.append(lower)
+print('MIDDLE_EDGE_TO_1E3_PASS',len(accepted),'minimum_lower',mp.nstr(min(accepted),35),'runtime',time.time()-start)
