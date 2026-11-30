@@ -1,0 +1,25 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifacts": {
+    "research/robin_first_edge_interval_newton_derivative_check.py": "938b779ba88f13f057f42c28afeb4cf2b6343d06",
+    "research/robin_first_edge_interval_newton_derivative_check_output.txt": "c752ca0b2706f56e7431f6e5487abc442de716fe",
+    "research/ROBIN_FIRST_EDGE_LINEAR_TIME_VARIANCE_INTERVAL_SCHEME.md": "bc65198fbd2f3686bccf745f7c8691d16d429247"
+  },
+  "local_execution": {
+    "platform": "ChatGPT Linux",
+    "python": "3.13.5",
+    "tool": "SymPy",
+    "source_sha256": "2a1701ecdab89b295cc46e9acc420d20670ad033aaba376f11afe8239859fa06",
+    "output_sha256": "13cb01e7d10d4ca956c2e281a2d100178d6eefc58e6672af22002379bb8eb762",
+    "result": "PASS"
+  },
+  "identities": {
+    "Q": "R''=[(rho+h)^2+A]R-[h(rho+h)+A]",
+    "Qprime": "R'''=h''(1-R)+2*A*R'-(rho+h)*Q",
+    "hsecond": "h''=f''/F-3*f*f'/F^2+2*f^3/F^3",
+    "derivative_budget": "Only f_T,f_T',f_T'',F_T are needed for Q and Q'; no f_T''' is required."
+  },
+  "correction": "The first draft of the symbolic checker double-counted the A*R term when expanding R''. This was caught by executing the checker locally, corrected, rerun, and the corrected source/output fingerprints are recorded here.",
+  "status": "CORRECTED_SYMBOLIC_CHECK_EXECUTED_PASS"
+}
