@@ -2,23 +2,15 @@
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifacts": {
-    "research/robin_first_edge_theta1_variance_reduction.py": {
-      "git_blob_sha1": "9ef1bdbb21dd60a7f84b253c365460614ba00573"
-    },
-    "research/robin_first_edge_theta1_variance_reduction_input.json": {
-      "git_blob_sha1": "b855d064dd155b86ce1ed4c5966c53b2c77a1849"
-    },
-    "research/robin_first_edge_theta1_variance_reduction_output.txt": {
-      "git_blob_sha1": "8ca7ee9c4cec4d429279d7c25e1cf732cb020e9b"
-    },
-    "research/ROBIN_FIRST_EDGE_VARIANCE_PRESERVING_REDUCTION.md": {
-      "git_blob_sha1": "fc2b09d4b526054c1ce3a63493c3210665f5607d"
-    }
+    "research/robin_first_edge_theta1_variance_reduction.py": "93070b82a24f6780288f201af7f2a3d2af41f136",
+    "research/robin_first_edge_theta1_variance_reduction_input.json": "b855d064dd155b86ce1ed4c5966c53b2c77a1849",
+    "research/robin_first_edge_theta1_variance_reduction_output.txt": "cc2e474dcf178ec0e0499530c467e00358b427d1",
+    "research/ROBIN_FIRST_EDGE_VARIANCE_PRESERVING_REDUCTION.md": "fc2b09d4b526054c1ce3a63493c3210665f5607d"
   },
   "local_sha256": {
-    "source": "2febb5b41963e1c717e1b7ebb493126697d7b149f44c912ad35c28a171bd8b84",
+    "source": "c231daefdc38c5d5d928918469a7eff5f01f07fa3bbb417965bede1ed3f9ce2a",
     "input": "b6487265ff96d921c25e990a1fe31e92baba49e338decb4b8268463080d678c5",
-    "native_output": "2a50f838ca12d2353cbe92a91469cced45defc5896fc01b30a864940168d2c53"
+    "native_output": "38d1d0e69a326e1c9a2145803677ec72d51aa3e23659bf98f1a347cd85fe6ea9"
   },
   "runtime": {
     "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
@@ -60,8 +52,12 @@
       "0.4311724580369003"
     ],
     "compact_probability_mass": "0.9978167050781438",
-    "Var_q_lower_from_2000_bins": "32947.197351469906"
+    "Var_q_lower_from_2000_bins": "32947.197351469906",
+    "IX_endpoint_strip_0_0005_to_0_001_sum": "0.43455301118872675",
+    "preliminary_optical_tail_envelope_below_0_0005": "0.0011754110715937814",
+    "IX_total_diagnostic_upper": "47805.8913184802",
+    "variance_margin_after_endpoint_envelopes": "1288.349134584"
   },
-  "scope": "Exploratory finite-mode diagnostic. The analytic bin lower-bound formula is valid, but the 400 roots/residues, finite-product tail, bin masses, quadrature remainders and optical endpoint tails are not yet outward interval-certified. The source now uses the correct q_X(x_i) lower bound for the earlier bin and q_X(x_{j-1}) upper bound for the later bin.",
+  "scope": "Exploratory finite-mode diagnostic. The analytical partition inequality is valid, but numerical roots/residues, finite-product tail, bin masses, quadrature remainders, and the monotonicity-based optical tail envelopes are not outward interval-certified.",
   "status": "EXPLORATORY_VARIANCE_PRESERVING_ROUTE_IDENTIFIED"
 }
