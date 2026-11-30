@@ -2,15 +2,19 @@
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifacts": {
-    "research/robin_first_edge_theta1_variance_reduction.py": "93070b82a24f6780288f201af7f2a3d2af41f136",
+    "research/robin_first_edge_theta1_variance_reduction.py": "b80c5cb18a49ddb93fa5c2f0646b71dbf73f75a6",
     "research/robin_first_edge_theta1_variance_reduction_input.json": "b855d064dd155b86ce1ed4c5966c53b2c77a1849",
     "research/robin_first_edge_theta1_variance_reduction_output.txt": "cc2e474dcf178ec0e0499530c467e00358b427d1",
-    "research/ROBIN_FIRST_EDGE_VARIANCE_PRESERVING_REDUCTION.md": "fc2b09d4b526054c1ce3a63493c3210665f5607d"
+    "research/ROBIN_FIRST_EDGE_VARIANCE_PRESERVING_REDUCTION.md": "fc2b09d4b526054c1ce3a63493c3210665f5607d",
+    "research/robin_first_edge_theta1_variance_reduction_convergence_input.json": "0e2aa931b00dc509d18bf7b39126e134b246006f",
+    "research/robin_first_edge_theta1_variance_reduction_convergence_output.txt": "d1d646faff8779b42246a8a59c20bc3adc7dbac4"
   },
   "local_sha256": {
-    "source": "c231daefdc38c5d5d928918469a7eff5f01f07fa3bbb417965bede1ed3f9ce2a",
+    "source": "88d46f4f5d47f158f26ed471b2148c2c2427725aad1216f40199f909461c5638",
     "input": "b6487265ff96d921c25e990a1fe31e92baba49e338decb4b8268463080d678c5",
-    "native_output": "38d1d0e69a326e1c9a2145803677ec72d51aa3e23659bf98f1a347cd85fe6ea9"
+    "native_output": "38d1d0e69a326e1c9a2149188677ec72d51aa3e23659bf98f1a347cd85fe6ea9",
+    "convergence_input": "30b899164dcb605d792e00f4aedebbedc551820012935660792ff0b7c9f146d0",
+    "convergence_output": "2f7055ec876a1390ca326964c6867f51051d31078a7bbe0b76650c040c578456"
   },
   "runtime": {
     "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
@@ -58,6 +62,28 @@
     "IX_total_diagnostic_upper": "47805.8913184802",
     "variance_margin_after_endpoint_envelopes": "1288.349134584"
   },
-  "scope": "Exploratory finite-mode diagnostic. The analytical partition inequality is valid, but numerical roots/residues, finite-product tail, bin masses, quadrature remainders, and the monotonicity-based optical tail envelopes are not outward interval-certified.",
-  "status": "EXPLORATORY_VARIANCE_PRESERVING_ROUTE_IDENTIFIED"
+  "scope": "Exploratory finite-mode diagnostic only. The monotone-bin variance formula is analytically valid. Root/residue intervals, finite-product tail, bin masses, quadrature remainder, and monotonicity-based endpoint envelopes still need outward interval certification.",
+  "status": "EXPLORATORY_VARIANCE_PRESERVING_ROUTE_IDENTIFIED",
+  "mode_convergence": [
+    {
+      "N": 100,
+      "t_edge": "0.017541601911969746607877882309337374",
+      "variance_margin_after_endpoint_envelopes": "844.646943552633"
+    },
+    {
+      "N": 200,
+      "t_edge": "0.017615979321639824191972734780329463",
+      "variance_margin_after_endpoint_envelopes": "1140.982253022295"
+    },
+    {
+      "N": 400,
+      "t_edge": "0.017653396781595844498789167984554763",
+      "variance_margin_after_endpoint_envelopes": "1288.348817233306"
+    },
+    {
+      "N": 800,
+      "t_edge": "0.017672169287390818710472161470838431",
+      "variance_margin_after_endpoint_envelopes": "1361.830648223890"
+    }
+  ]
 }
