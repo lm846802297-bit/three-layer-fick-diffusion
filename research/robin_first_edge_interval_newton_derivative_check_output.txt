@@ -1,0 +1,6 @@
+Q_explicit_identity PASS
+Q_prime_interval_newton_identity PASS
+h_second_requires_only_f_fprime_fsecond_PASS
+Q_prime = -A*R*rho - A*h + A*rho + A*h*R + hpp - hpp*R
+h_second = (F**2*fpp - 3*F*f*fp + 2*f**3)/F**3
+STATUS PASS
