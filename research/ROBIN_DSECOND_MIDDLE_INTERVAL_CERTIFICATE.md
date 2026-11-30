@@ -92,3 +92,45 @@ The exploratory 475-point scan supports positivity there, but it is not an inter
 - robin_Dsecond_middle_edge_provenance.json
 
 Runtime: 13.86 s on Linux x86_64, Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0; five CPUs visible, no GPU used.
+
+
+## 7. Extension to the next middle segment
+
+The same full characteristic-root/residue interval framework was reused, with the same 102 \(X\)-roots and 150 \(Z\) right-half roots. The Taylor-box width was increased to \(2\times10^{-4}\), giving 25 contiguous boxes on
+\[
+[10^{-3},6\times10^{-3}].
+\]
+Every box has a strictly positive lower bound. The smallest is on the first box:
+\[
+[10^{-3},1.2\times10^{-3}],\qquad
+\boxed{\inf\mathcal D''\ge1.6619487794224615\times10^7.}
+\]
+The final box \([5.8\times10^{-3},6.0\times10^{-3}]\) has lower bound
+\[
+2.3180013831535733\times10^{10}.
+\]
+Thus
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad
+10^{-3}\le r\le6\times10^{-3}.
+}
+\tag{7.1}
+\]
+
+Combining §§4 and 7 closes the continuous interval
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad
+0<r\le6\times10^{-3}.
+}
+\tag{7.2}
+\]
+
+The second run's source, input, native output and provenance are:
+- robin_Dsecond_middle_edge_certificate.py (updated to the 0.001--0.006 run)
+- robin_Dsecond_1e3_to_6e3_input.json
+- robin_Dsecond_1e3_to_6e3_output.txt
+- robin_Dsecond_1e3_to_6e3_provenance.json
+
+The first run's exact source is preserved separately as robin_Dsecond_1e4_to_1e3_certificate.py.
