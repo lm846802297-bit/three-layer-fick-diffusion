@@ -16,7 +16,8 @@
 - [首谱边缘线性复杂度方差下界与统一区间方案](ROBIN_FIRST_EDGE_LINEAR_TIME_VARIANCE_INTERVAL_SCHEME.md)：将 \(n\) 箱两两方差下界改写为后缀矩的一次反向扫描，得到 \(O(n)\) 计算；明确区间质量、score 间隙、端点曲率积分及最终裕量的向外舍入验收方式，并给出 \(Q'=R'''\) 的 interval-Newton 导数公式。
 - [首谱边缘 interval-Newton 导数的修正验证](robin_first_edge_interval_newton_derivative_provenance.json)：实际运行 SymPy 后修正了初版检查器中 \(R''\) 展开时重复计入 \(AR\) 的错误；重新验证得到 \(Q'=h''(1-R)+2AR'-(\rho+h)Q\)，且 \(h''=f''/F-3ff'/F^2+2f^3/F^3\)。因此根隔离只需 \(f_T,f_T',f_T'',F_T\)，无需三阶卷积导数。
 - [\(\mathcal D''\) 端点/桥接复核与 \(r_m\) 区间隔离](ROBIN_D_ENDPOINT_RECHECK_AND_RM_INTERVAL_CERTIFICATE.md)：逐盒复核 290 个光学端点盒，最小同盒裕量 \(2.8276021393\times10^{12}\)；修正 \(h_X^{(5)}\) Taylor 余项公式并用 SymPy 验证后，11 个桥接盒最小下界 \(2.3917494538\times10^{13}\)。同时得到唯一分支偏置零点的宽度 \(3.47\times10^{-22}\) 区间。
-- **下一项数学任务：** 实现共享 X–Z 区间求积器，并按线性复杂度方差方案认证 \(\theta=1\)；验收必须同时满足唯一根隔离、正箱质量、正 score 间隙、两端曲率积分上界及最终裕量严格为正。
+- **原论文主线的下一项数学任务：** Brascamp–Lieb 合并证书已经给出 \(\Delta(t)=h_X'(t)-h_T'(t)>0\) 于 \(0<t\le z_*\)，统一晚时谱展开另已证明充分晚时间正性。现在只推进剩余有限时间区间 \(t>z_*\)：优先证明插值族的 \(\mathfrak S_\theta=3(A_\theta')^2-2A_\theta A_\theta''>0\)（从而得到 \(H_{\theta,t}\) 单次正到负穿越），并控制首谱边缘 \(R_{\rho_2,\theta}''\) 的上穿；随后用谱边缘矩比较关闭完整 \(\Delta(t)>0\)。\(\theta=1\) 的 400–800 模边缘根只作探索参考，不作为证明输入。
+- **证明归档复现边界：** Brascamp–Lieb 最终合并输出与 provenance 已保存，合并算术可独立复核；但 provenance 所列 \(\alpha_X\) 和最终 merge 源码 blob 当前无法从研究分支/记录的 Git blob SHA 取回。因此这些结果的数学区间输出仍可引用，完整上游源码复跑需补回原始文件后再宣称完全可复现。
 - **范围区分：** 上述 \(\mathcal D(r)\) 是对齐时刻的分支偏置曲率竞争函数；它不是原论文的时间变量比值 \(r(t)\)。唯一根定理本身尚不推出 \(r(t)\) 的全时间单峰性。
 - Brascamp--Lieb 路线的归档合并结果给出 \(\Delta(t)>0\) 于 \(0<t\le z_*\)，其最终裕量为 \(1.0369359057\)；该复核依赖归档的 \(\alpha_X,\gamma_Z\) 上游包络输出，原始 \(\alpha_X\) 源码仍需补齐以完成独立复现。\(t>z_*\) 的全时间比较仍开放。
 
