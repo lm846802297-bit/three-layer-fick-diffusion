@@ -177,3 +177,5 @@
 - [原点直接 \(B(s)>0\) 认证方案](ROBIN_D_CONVEXITY_ORIGIN_DIRECT_B_CERTIFICATE.md)：发现不必用 \(B''\) 的 Taylor 余项。因 \(E(r)=\int_0^1B(r\theta)d\theta\)，只要直接在 \([0,r_0]\) 向外区间认证 \(B(s)>0\)，就得到 \(E(r)>0\)。该方案只需 \(C_Z'''\)（谱矩 \(S_0,\ldots,S_5\)）和 \(h_X''''\)（密度导数至 \(f_X^{(4)}\)），比此前 Taylor 余项需要的 \(C_Z^{(5)}\)、\(f_X^{(6)}\) 低两阶。moving root \(a,z_*\) 必须全程作为区间输入。
 
 - [原点局部存在定理与认证验收门槛](ROBIN_D_CONVEXITY_ORIGIN_LOCAL_EXISTENCE_AND_ACCEPTANCE.md)：若严格认证 \(B(0)=\mathcal D'''(0)>0\)，由连续性立即存在非空 \(r_0\) 使 \(B>0\)、\(E(r)>0\)，无需先估计 \(B''\)。要给出显式 \(r_0\)，首选对 \(B\) 直接做 root-aware outward-rounded interval boxes（只需 \(C_Z'''\)、\(h_X''''\)）；原点首盒若有 dependency inflation，再局部用偶函数 Taylor。当前没有执行新的向外区间计算，\(B(0)\) 仍只有有限模探索值，origin stage 仍开放。
+
+- [原点区间 Taylor 的有限谱截断测试](robin_origin_B_taylor_finite.py)：在 100 模、mpmath 60 位 + mpmath.iv 30 位下，使用 \(B(s)\ge B(0)-M(r_0)r_0^2/2\) 评估四个 \(r_0\)。有限模区间下界在 \(r_0=10^{-4}\) 时为 \(1.42465906391\times10^{11}\)，在 \(r_0=2\times10^{-4}\) 时仍为 \(7.93819043704\times10^{10}\)，均为正。直接自然区间对 \(B\) 因 dependency inflation 失败，故本地 Taylor 包络更有效。**范围限制**：根和留数作为高精度点输入，未包含根/留数区间误差及无限谱尾；这是有限模区间计算通过，不是完整 Robin 证明证书。源码、base、输入、输出、provenance 已归档；下一步应对 \(a,z_*\)、特征根/留数及带权谱尾加入严格包络。
