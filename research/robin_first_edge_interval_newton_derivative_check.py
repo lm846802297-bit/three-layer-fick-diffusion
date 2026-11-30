@@ -3,7 +3,7 @@ rho,h,A,R=s.symbols('rho h A R')
 hp=-A
 Ap=s.symbols('Ap')
 Rp=h-(rho+h)*R
-Q=s.expand(hp*(1-R)+A*R-(rho+h)*Rp)
+Q=s.expand(hp*(1-R)-(rho+h)*Rp)
 # Equivalent explicit Q from the previously archived formula.
 Q_explicit=s.expand(((rho+h)**2+A)*R-(h*(rho+h)+A))
 assert s.simplify(Q-Q_explicit)==0
