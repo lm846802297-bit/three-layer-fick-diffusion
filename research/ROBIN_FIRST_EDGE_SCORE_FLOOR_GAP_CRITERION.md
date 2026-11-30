@@ -147,6 +147,6 @@ The remaining mathematical problem is to lower-bound this difference by
 
 ## 4. Fixed next task
 
-Prove (2) on the zero set \(Q_{\rho_2,\theta}(t)=0\), uniformly in the interpolation parameter \(\theta\). The proof should retain the two distinct conditional measures \(\pi^-_{t,\theta}\) and \(\pi^0_{t,\theta}\), and exploit the positive variance term in \(C_\theta\) together with the Robin score-shape bounds. No global log-convexity or negative-Schwarzian hypothesis is required by this reduction.
+Prove (2) on the zero set \(Q_{\rho_2,\theta}(t)=0\), uniformly in the interpolation parameter \(\theta\). The proof should retain the two distinct conditional measures \(\pi^-_{t,\theta}\) and \(\pi^0_{t,\theta}\), and exploit the positive variance contribution to \(A_\theta-C_\theta\) together with the Robin score-shape bounds. No global log-convexity or negative-Schwarzian hypothesis is required by this reduction.
 
 The two algebraic factorizations above pass an independent exact SymPy check.
