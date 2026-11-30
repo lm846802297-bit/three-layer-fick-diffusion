@@ -1,0 +1,6 @@
+A_equals_h_r PASS
+crossing_numerator_factorization PASS
+Gamma_score_form PASS
+IDENTITY: N/h = (u+h)*(Gamma-C_theta)
+IDENTITY: Q_prime_at_zero = u*h*(u+h)*(Gamma-C_theta)/((u+h)^2+A)
+STATUS PASS
