@@ -104,3 +104,27 @@ The following steps are still required before claiming a full-model interval cer
 4. Produce a positive lower bound for \(B(s)\) on the chosen interval, or a Taylor lower bound with the certified tail errors added.
 
 The bounds in §§2–3 are tail estimates only; they are not substitutes for the finite-root interval propagation. The finite-mode interval Taylor output from the previous stage remains conditional on point roots and residues.
+
+
+## 6. Executed tail-bound audit
+
+The Gaussian majorants in §§2–3 were evaluated directly using the conservative root-bracket endpoints \(z_*^-=0.01102\), \(a^-=0.0144\), and \(r_0=10^{-4}\). The argument lower bounds are \(0.01092\) for \(Z\) and \(0.0143\) for \(X\).
+
+The largest required omitted tails are
+\[
+\boxed{
+\sup |S_5^{\rm tail}|<10^{-92.5548},\qquad
+\sup |(f_X^{(6)})^{\rm tail}|<10^{-98.5418}.
+}
+\]
+For the direct \(B\)-box formula, only \(S_0,\ldots,S_5\) and \(f_X,\ldots,f_X''''\) are needed, so the relevant omitted tails are even smaller.
+
+The first-term ratios are below \(1.87\times10^{-5}\) for the \(Z\) moments and below \(1.09\times10^{-3}\) for the \(X\) derivatives. The Gaussian majorant terms decrease thereafter, so the geometric comparison is valid over the entire omitted tail.
+
+This closes the *analytic size estimate* for the omitted modes, conditional on the previously certified residue/rate envelopes. It does not yet propagate the finite root/residue interval uncertainty through the rational expressions for \(C_Z'''\) and \(h_X''''\). The finite-mode Taylor lower bounds therefore remain conditional until that finite interval propagation and root refinement are executed.
+
+The run source, exact input, native output and provenance are archived as:
+- robin_origin_tail_bounds.py
+- robin_origin_tail_bounds_input.json
+- robin_origin_tail_bounds_output.txt
+- robin_origin_tail_bounds_provenance.json
