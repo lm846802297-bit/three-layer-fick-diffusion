@@ -1,0 +1,20 @@
+C_Z derivative polynomial term counts:
+C^0: terms=2 max_moment=m2
+C^1: terms=3 max_moment=m3
+C^2: terms=5 max_moment=m4
+C^3: terms=7 max_moment=m5
+C^4: terms=11 max_moment=m6
+C^5: terms=15 max_moment=m7
+h_X derivative polynomial term counts:
+h^0: terms=1 max_density_ratio=r0
+h^1: terms=2 max_density_ratio=r1
+h^2: terms=3 max_density_ratio=r2
+h^3: terms=5 max_density_ratio=r3
+h^4: terms=7 max_density_ratio=r4
+h^5: terms=11 max_density_ratio=r5
+h^6: terms=15 max_density_ratio=r6
+C_Z^5 =
+720*m1**7 - 2520*m1**5*m2 + 840*m1**4*m3 + m1**3*(2520*m2**2 - 210*m4) + m1**2*(-1260*m2*m3 + 42*m5) + m1*(-630*m2**3 + 210*m2*m4 + 140*m3**2 - 7*m6) + 210*m2**2*m3 - 21*m2*m5 - 35*m3*m4 + m7
+h_X^6 =
+720*r0**7 - 2520*r0**5*r1 + 840*r0**4*r2 + r0**3*(2520*r1**2 - 210*r3) + r0**2*(-1260*r1*r2 + 42*r4) + r0*(-630*r1**3 + 210*r1*r3 + 140*r2**2 - 7*r5) + 210*r1**2*r2 - 21*r1*r4 - 35*r2*r3 + r6
+ALL_RECURRENCES: PASS
