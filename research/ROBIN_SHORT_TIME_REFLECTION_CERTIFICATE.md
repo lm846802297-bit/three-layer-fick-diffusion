@@ -482,3 +482,205 @@ f_Z=f_0(1+\varepsilon),
 - robin_short_time_reflection_certificate_provenance.json：源码、输入、输出与本证明文档的 SHA-256。
 
 运行环境：Python 3.13.5、mpmath 1.3.0、Linux x86_64。短时证明不重新计算全谱；仅使用此前已认证的 \(L_1,R_1,c\) 根区间及其导出的粗上界。
+
+
+## 8. Fourth-order differentiated reflection bound
+
+For the endpoint comparison we need
+\[
+C_Z''(t)=-(\log f_Z)^{(4)}(t),\qquad 0<t\le t_0.
+\]
+Write
+\[
+f_Z=f_0(1+\varepsilon),\qquad
+f_0=K e^{ct}g_\delta(t)H_0(t).
+\]
+The optical contribution is explicit:
+\[
+-\bigl(\log g_\delta\bigr)^{(4)}
+=\frac{6\delta^2}{t^5}-\frac9{t^4}.
+\]
+It remains to bound \((\log H_0)^{(4)}\) and \((\log(1+\varepsilon))^{(4)}\).
+
+### 8.1 Correct fourth-order bounds for the positive convolution factors
+
+For
+\[
+r(t)=\frac{2t}{\delta}\mathbb E
+\exp\!\left[-\kappa\bigl(\sqrt{\delta^2+4tX}-\delta\bigr)\right],
+\qquad X\sim{\rm Exp}(1),
+\]
+the logarithmic derivative bounds are
+\[
+|\phi^{(j)}(t,X)|\le u_jX^j,\quad
+(u_1,u_2,u_3,u_4)
+=\left(\frac{2\kappa}{\delta},
+\frac{4\kappa}{\delta^3},
+\frac{24\kappa}{\delta^5},
+\frac{240\kappa}{\delta^7}\right).
+\]
+Using the complete Bell polynomials and \(\mathbb E X^m=m!\) gives
+\[
+|r'''|\le3.94520379\times10^5,\qquad
+|r''''|\le3.56504806878\times10^8.
+\]
+
+For the \(\ell\)-integral, the logarithmic derivative majorants are the positive polynomials
+\[
+\begin{aligned}
+P_1(y)&=(a/2+2L_1at_0)y,\\
+P_2(y)&=(a^2/2)y^2+2L_1ay,\\
+P_3(y)&=a^3y^3+6L_1a^2y^2,\\
+P_4(y)&=3a^4y^4+24L_1a^3y^3,\qquad a=4/\delta^2.
+\end{aligned}
+\]
+The Bell-polynomial moment integrals, including the derivatives of the prefactor \(4t^2/\delta^2\), give
+\[
+|\ell'''|\le8.35281465937\times10^4,\qquad
+|\ell''''|\le8.64454877140\times10^7.
+\]
+
+For the double integral \(j\), write \(G_j=\delta^2F_j\le1\). Its first four logarithmic derivatives are bounded by the bivariate positive polynomials \(U_1,\ldots,U_4\) archived in the source. Integrating their Bell polynomials against the two independent unit-exponential variables gives
+\[
+|j'''|\le2.13339462467\times10^4,\qquad
+|j''''|\le2.04857625468\times10^7.
+\]
+These estimates retain the full fourth-order difference
+\((y+z)^4-y^4\) in the logarithmic derivative of the factor
+\((1+4tz/d^2)^{-1/2}\).
+
+Consequently, with \(a_0=3.2\), \(b_0<6.73\), and the existing first/second derivative bounds,
+\[
+H_0>0.947006515192,
+\]
+\[
+|H_0'|<45.485344,\quad
+|H_0''|<10548.768311,
+\]
+\[
+|H_0'''|<2.285257202\times10^6,\quad
+|H_0''''|<2.325132289\times10^9.
+\]
+The logarithmic derivative identities then give
+\[
+|(\log H_0)'''|<4.239795811\times10^6,
+\]
+\[
+\boxed{|(\log H_0)''''|<3.631397341\times10^9.}
+\tag{8.1}
+\]
+
+### 8.2 A fourth-order Bromwich moment bound
+
+Let
+\[
+w(v)=\Re\sqrt{1+iv},\qquad c_0=0.0985.
+\]
+The algebraic inequality
+\[
+8c_0+20c_0^2+16c_0^3+4c_0^4
+=0.99771228062025<1
+\]
+implies
+\[
+w(v)-1\ge
+\begin{cases}
+c_0v^2,&|v|\le1,\\
+c_0\sqrt{|v|},&|v|\ge1.
+\end{cases}
+\]
+Therefore, for \(n=0,\ldots,4\),
+\[
+J_n(A):=\int_{\mathbb R}(1+v^2)^{n/2}e^{-A(w(v)-1)}\,dv
+\]
+satisfies
+\[
+J_n(A)\le
+2^{n/2}\sqrt{\frac{\pi}{c_0A}}
++\frac{2^{n/2+2}(2n+1)!}{(c_0A)^{2n+2}}.
+\]
+For \(A\ge37\), this gives
+\[
+J_2(A)<\frac{13.787}{\sqrt A},\quad
+J_3(A)<\frac{27.118}{\sqrt A},\quad
+J_4(A)<\frac{108.019}{\sqrt A}.
+\tag{8.2}
+\]
+The existing \(J_0,J_1<64/\sqrt A\) estimates are retained.
+
+On the Bromwich contour \(\sigma=d_0^2/(4t^2)\), \(d_0=1/3\), we have
+\[
+A=\frac{d_0^2}{2t}\ge37.037037\ldots.
+\]
+Combining (8.2) with the same reflection-factor bound \(3.001\), the factor
+\(1+c/\sigma\), and \(e^{ct}\), yields
+\[
+\frac{|f_{\rm ref}^{(n)}(t)|}{K g_\delta(t)}
+\le \eta_n t^{-2n}e^{-\alpha/t},
+\qquad 0\le n\le4,
+\]
+where outward interval evaluation gives
+\[
+(\eta_0,\eta_1,\eta_2,\eta_3,\eta_4)
+<
+(71.922831,\ 2.000415,\ 0.011985689,\
+6.556831\times10^{-4},\ 7.264396\times10^{-5}).
+\tag{8.3}
+\]
+
+### 8.3 Fourth derivative of the logarithmic reflection correction
+
+The source propagates (8.3) through
+\[
+f_{\rm ref}=\varepsilon f_0
+\]
+using the exact fourth-order Leibniz recurrence. It obtains
+\[
+\begin{aligned}
+|\varepsilon|&<1.714177\times10^{-4},\\
+|\varepsilon'|&<2.804649,\\
+|\varepsilon''|&<3.178759\times10^4,\\
+|\varepsilon'''|&<7.250187\times10^8,\\
+|\varepsilon''''|&<2.426383\times10^{13}.
+\end{aligned}
+\]
+The fourth derivative identity for \(\log(1+\varepsilon)\) gives
+\[
+\boxed{
+|(\log(1+\varepsilon))''''|
+<2.427915540\times10^{13}.
+}
+\tag{8.4}
+\]
+
+### 8.4 Short-time lower bound for \(C_Z''\)
+
+Combining (8.1) and (8.4),
+\[
+\begin{aligned}
+C_Z''(t)
+&=\frac{6\delta^2}{t^5}-\frac9{t^4}
+-(\log H_0)''''-(\log(1+\varepsilon))''''\\
+&\ge
+\frac{6\delta^2}{t_0^5}-\frac9{t_0^4}
+-3.631397341\times10^9
+-2.427915540\times10^{13}.
+\end{aligned}
+\]
+At \(t_0=0.0015\), the outward-rounded lower endpoint is
+\[
+\boxed{
+C_Z''(t)>5.9219129513\times10^{10}>0,
+\qquad 0<t\le0.0015.
+}
+\tag{8.5}
+\]
+The bound is uniform because each \(t^{-m}e^{-\alpha/t}\) factor used above is increasing on \((0,t_0]\) for \(m\le8\), and the optical main term is decreasing there.
+
+Artifacts:
+- robin_reflection_fourth_order_endpoint_certificate_v2.py
+- robin_reflection_fourth_order_endpoint_input_v2.json
+- robin_reflection_fourth_order_endpoint_output_v2.txt
+- robin_reflection_fourth_order_endpoint_provenance_v2.json
+
+The earlier v1 exploratory endpoint file is superseded; its Bell-polynomial coefficients and reported endpoint bound are not used.
