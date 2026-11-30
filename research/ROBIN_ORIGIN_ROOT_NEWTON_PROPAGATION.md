@@ -196,3 +196,48 @@ Artifacts:
 - robin_origin_root_tail_propagation_input.json
 - robin_origin_root_tail_propagation_output.txt
 - robin_origin_root_tail_propagation_provenance.json
+
+
+## 8. The omitted density tails also move the derived roots by far less than the \(10^{-30}\) brackets
+
+The Gaussian tail audit gives, on the root brackets,
+\[
+|f_X^{\rm tail}|<10^{-140},\quad
+|(f_X')^{\rm tail}|<10^{-133},\quad
+|(f_X'')^{\rm tail}|<10^{-126},
+\]
+and
+\[
+|S_0^{\rm tail}|<10^{-117},\quad
+|S_1^{\rm tail}|<10^{-112},\quad
+|S_2^{\rm tail}|<10^{-107}.
+\]
+For the \(X\)-root equation
+\[
+N_X=f_X''F_X-f_X'f_X,
+\]
+using the local finite-mode bounds \(|F_X|<1\), \(|f_X''|<1.1\times10^5\), \(|f_X'|<10^3\), \(|f_X|<30\), and the corresponding integrated tail bound \(|F_X^{\rm tail}|<10^{-150}\), gives
+\[
+|\delta N_X|<1.000004\times10^{-126}.
+\]
+With the already certified \(N_X'>1.55699\times10^7\),
+\[
+\boxed{|\delta a|<6.43\times10^{-134}.}
+\]
+
+For
+\[
+Q_Z=S_0S_2-S_1^2,
+\]
+using \(|S_0|<45\), \(|S_1|<5400\), \(|S_2|<6.5\times10^5\), gives
+\[
+|\delta Q_Z|<4.511\times10^{-106}.
+\]
+With \(Q_Z'>1.056813181\times10^9\),
+\[
+\boxed{|\delta z_*|<4.27\times10^{-115}.}
+\]
+
+Thus the omitted density spectral tails move the derived roots by more than one hundred orders of magnitude less than the \(10^{-30}\) finite-mode brackets. The \(10^{-30}\) brackets therefore also absorb the density-tail root shifts, conditional on the fixed characteristic roots and residues used in this calculation.
+
+The remaining uncertainty is specifically the finite characteristic-root and residue interval propagation. It is not the omitted high-mode density tail.
