@@ -253,13 +253,13 @@ def Dsecond_taylor(rbox):
     Rz=I([0,absup(c4(zminus_box))*rad**2/2])+I([0,absup(c4(zplus_box))*rad**2/2])
     Rx=I([0,absup(h5(xplus_box))*rad**2/2])+I([0,absup(h5(xminus_box))*rad**2/2])
     return cm-cp-xm+xp+I([-hi(Rz+Rx),hi(Rz+Rx)])
-rmin=mp.mpf('0.0001'); width=mp.mpf('0.00002')
+rmin=mp.mpf('0.001'); width=mp.mpf('0.0002')
 accepted=[]
-for j in range(45):
+for j in range(25):
     l=rmin+j*width; h=l+width
     val=Dsecond_taylor(I([mp.nstr(l,50),mp.nstr(h,50)]))
     lower=lo(val)
     print('BOX',j,mp.nstr(l,20),mp.nstr(h,20),'LOWER',mp.nstr(lower,35),flush=True)
     if lower<=0: raise RuntimeError(('failed box',j,val))
     accepted.append(lower)
-print('MIDDLE_EDGE_TO_1E3_PASS',len(accepted),'minimum_lower',mp.nstr(min(accepted),35),'runtime',time.time()-start)
+print('MIDDLE_1E3_TO_6E3_PASS',len(accepted),'minimum_lower',mp.nstr(min(accepted),35),'runtime',time.time()-start)
