@@ -1,0 +1,36 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "spectrum": {
+    "global_roots": 102,
+    "right_half_roots": 101,
+    "density_modes": 100,
+    "root_seeds": "floating scan then 80-digit mpmath refinement"
+  },
+  "derived_roots": {
+    "a_equation": "N_X=f_X''F_X-f_X'f_X",
+    "z_equation": "Q_Z=f_Zf_Z''-(f_Z')^2",
+    "finite_mode_bracket_radius": "1e-30"
+  },
+  "interval_arithmetic": {
+    "mpmath_dps": 80,
+    "mpmath_iv_dps": 50
+  },
+  "origin_interval": {
+    "r0": "1e-4",
+    "Z_argument_min": "0.01092",
+    "X_argument_min": "0.0143"
+  },
+  "tails": {
+    "Z_residue_bound": "265.424329828643*j",
+    "Z_rate_bounds": [
+      "pi^2*j^2",
+      "4*pi^2*j^2"
+    ],
+    "X_residue_bound": "3e7*i^2",
+    "X_rate_bounds": [
+      "2.4*i^2",
+      "100*pi^2*i^2"
+    ]
+  },
+  "status": "finite-mode root/residue intervals with analytic omitted tails; characteristic root/residue uncertainty not propagated"
+}
