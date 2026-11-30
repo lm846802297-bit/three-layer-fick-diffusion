@@ -1,0 +1,7 @@
+{
+  "benchmark":{"kappa":"4","w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","right_half_width":"1/2","D_right":"1"},
+  "spectral_data":{"X_global_roots":102,"X_root_wave_number_half_width":"1e-35","X_density_modes":100,"X_density_tail_start":101,"X_residue_bound":"|B_i|<=3e7*i^2","X_rate_bounds":["2.4*i^2","100*pi^2*i^2"],"Z_right_roots_R1_to_R150":150,"Z_root_wave_number_half_width":"1e-30","Z_density_modes":149,"Z_density_tail_start":151,"Z_residue_bound":"|A_j|<=265.424329828643*j","Z_rate_bounds":["pi^2*j^2","4*pi^2*j^2"],"root_indexing":"X Sturm node counts; Z Robin Prüfer phase cells"},
+  "derived_roots":{"a_definition":"unique root of f_X''*F_X-f_X'^2=0 in [0.0144,0.0145]","z_star_definition":"unique root of S0*S2-S1^2=0 in [0.01102,0.01103]","a_interval":["0.014430718006836199680120105507389843155796590278331906853061500643","0.014430718006836199680120105507473073789247981090197518637328537284"],"z_star_interval":["0.011023155430679305039555552206536320590838793108874712260888282311","0.011023155430679305039555852299477038255710629314744732817061282441"],"contractions":"two mean-value plus three centered interval-Newton steps"},
+  "target":"D_prime(0)=-2*(C_Z_prime(z_star)+h_X_second(a))<0",
+  "arithmetic":{"mpmath_digits":90,"interval_digits":60,"engine":"mpmath.iv","tail":"analytic Gaussian envelopes"}
+}
