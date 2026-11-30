@@ -1,0 +1,5 @@
+h_X_second_quotient_identity PASS
+h_X_second_score_root_identity PASS
+C_Z_prime_spectral_moment_identity PASS
+C_Z_prime_at_curvature_root_identity PASS
+STATUS: ALL_SYMBOLIC_IDENTITIES_PASS
