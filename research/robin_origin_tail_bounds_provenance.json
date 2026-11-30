@@ -1,0 +1,44 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_origin_tail_bounds.py",
+    "sha256": "9a7b54ac4c0df6d13cec65fbdef309f1135b54071487de0be985457d187c0ff6"
+  },
+  "input": {
+    "path": "research/robin_origin_tail_bounds_input.json",
+    "sha256": "41f83cc358ce8be597057fa82512561ea2b089f3275ce9a81cc02c42f4277f1a"
+  },
+  "native_output": {
+    "path": "research/robin_origin_tail_bounds_output.txt",
+    "sha256": "1041f2f4894901f2e61d42b3b8c43f492c702f0db2f3e76a170e0fabdc501c05"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "wall_seconds": 0.000109,
+    "gpu": "not used"
+  },
+  "method": {
+    "Z_start_index": 51,
+    "Z_residue_bound": "265.424329828643*j",
+    "Z_rate_bounds": [
+      "pi^2*j^2",
+      "4*pi^2*j^2"
+    ],
+    "Z_argument_lower": "0.01092",
+    "X_start_index": 101,
+    "X_residue_bound": "3e7*i^2",
+    "X_rate_bounds": [
+      "2.4*i^2",
+      "100*pi^2*i^2"
+    ],
+    "X_argument_lower": "0.0143",
+    "majorant": "first Gaussian term divided by 1 minus the first-term ratio"
+  },
+  "results": {
+    "largest_Z_tail": "<10^-92.5548 for S5",
+    "largest_X_tail": "<10^-98.5418 for f_X^(6)"
+  },
+  "status": "ANALYTIC_TAIL_BOUND_AUDIT; DOES_NOT_ENCLOSE_FINITE_ROOT_RESIDUE_INTERVALS"
+}
