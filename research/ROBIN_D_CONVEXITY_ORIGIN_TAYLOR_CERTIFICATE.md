@@ -163,3 +163,74 @@ Artifacts:
 - robin_origin_B_taylor_input.json
 - robin_origin_B_taylor_output.txt
 - robin_origin_B_taylor_provenance.json
+
+
+## 8. Full characteristic-root/residue interval propagation: origin segment accepted
+
+The full interval computation has now been executed. Unlike the earlier finite-mode point-residue runs, this calculation carries interval-valued characteristic roots and the resulting interval-valued residues throughout both spectral sums.
+
+### Spectral data enclosed
+
+- \(X\): 102 global characteristic roots, each isolated with wave-number half-width \(10^{-35}\); all 102 Sturm node counts were checked. The first 100 density residues and rates are interval-valued.
+- \(Z\): the certified \(L_1,R_1,\lambda_2\) brackets from Q30 are reused; \(R_2,\ldots,R_{50}\) are isolated with half-width \(10^{-30}\) inside their strict Prüfer phase cells. The corresponding 49 residues and rates are interval-valued.
+- The omitted \(X\) and \(Z\) density tails are added using the previously certified Gaussian coefficient/rate envelopes.
+- Arithmetic: 90-digit mpmath point refinement and 70-digit mpmath interval arithmetic.
+
+### Derived-root intervals
+
+Using the full-model midpoint residual intervals and the previously certified derivative lower bounds \(N_X'>1.55699\times10^7\) and \(Q_Z'>1.056813181\times10^9\), the mean-value contractions give
+\[
+a\in[0.01443037969050269983110426973138\ldots,
+      0.01445000000000000000000000000000\ldots],
+\]
+\[
+z_*\in[0.01102000000000000000000000000000\ldots,
+        0.01102500000000000000000000000000\ldots].
+\]
+The derivative intervals on these contracted intervals are strictly positive:
+\[
+N_X'(I_a)\subset[1.5729161\times10^7,1.5958913\times10^7],
+\]
+\[
+Q_Z'(I_z)\subset[3.2022702\times10^9,3.2575064\times10^9].
+\]
+Existence and uniqueness in the original brackets are inherited from the already executed \(X\)-score and Q30 certificates; the interval residuals contract those brackets.
+
+### Full interval Taylor result
+
+Carrying the characteristic-root and residue intervals, derived-root intervals, and omitted density tails into \(B(0)\) gives
+\[
+\boxed{
+B(0)\in[
+8.0190757690129697553\times10^{10},
+2.3006669988929485989\times10^{11}].
+}
+\]
+The interval upper bound for the Taylor remainder coefficient is
+\[
+M(10^{-4})\le2.082674276634911355\times10^{18}.
+\]
+Consequently,
+\[
+\boxed{
+B(s)\ge6.977738630695514078\times10^{10}>0,
+\qquad 0\le s\le10^{-4}.
+}
+\tag{8.1}
+\]
+This is a full characteristic-root/residue interval result with analytic omitted-density tails, not merely a fixed-root finite-mode check.
+
+### Acceptance decision
+
+\[
+\boxed{\text{ORIGIN SEGMENT }[0,10^{-4}]\text{ ACCEPTED}.}
+\]
+The origin stage is closed. No further origin checks are required unless a concrete error or new evidence appears.
+
+The reproducible source, input, native output and provenance are archived in:
+- robin_origin_full_characteristic_interval.py
+- robin_origin_full_characteristic_interval_input.json
+- robin_origin_full_characteristic_interval_output.txt
+- robin_origin_full_characteristic_interval_provenance.json
+
+Runtime was 2.49 s on Linux x86_64, Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0; five CPUs were visible and no GPU was used.
