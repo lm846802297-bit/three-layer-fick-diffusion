@@ -3,12 +3,12 @@
   "branch": "research/two-parameter-spectral-bridge-2026-11-27",
   "archived_source": {
     "path": "research/robin_origin_root_tail_propagation.py",
-    "git_blob_sha1": "8011fb5d63bbad3b11bff89945d2674661f67053",
+    "git_blob_sha1": "2cf87eefcb6a72ec478fde3b048bcfaa9f38bdb5",
     "note": "Archived reproducible source; execution source fingerprint below identifies the exact local file used in the run."
   },
   "executed_source": {
     "path": "/tmp/root_interval_check.py",
-    "sha256": "1acfe05046e1d800968f325f6e83a8d035a7445493fea59e4f2b13750fd579"
+    "sha256": "1acfe05046e1d800968f325f6e83a8d035a7445493fea59f51aa26f7bb129"
   },
   "input": {
     "path": "research/robin_origin_root_tail_propagation_input.json",
