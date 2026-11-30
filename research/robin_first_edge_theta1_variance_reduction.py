@@ -132,6 +132,12 @@ var_lower=np.sum(pbin*(qlo*qlo*Pafter-2*qlo*S1after+S2after))
 ix_compact=float(np.sum(ixbin))
 ix_left=quad(ix_integrand,0.0005,0.001,epsabs=1e-8,epsrel=2e-6,limit=100)[0]
 ix_right=quad(ix_integrand,tt-0.001,tt-0.0005,epsabs=1e-8,epsrel=2e-6,limit=100)[0]
+# Monotonicity-based diagnostic envelopes for the remaining optical endpoint tails.
+fx05,qx05,cx05=fxpack(0.0005)
+left_tail_envelope=0.0005*fx05*cx05*fzv(tt-0.0005)/ff
+u_grid=np.linspace(tt-0.0005,tt,101)
+fxcx_vals=[fxpack(float(u))[0]*fxpack(float(u))[2] for u in u_grid]
+right_tail_envelope=0.0005*max(fxcx_vals)*fzv(0.0005)/ff
 
 print('THETA1_FIRST_EDGE_VARIANCE_REDUCTION_EXPLORATION')
 print('modes',N,'finite_product_tail_not_yet_interval_bounded')
@@ -144,6 +150,9 @@ print('Var_q_lower_from_2000_bins',var_lower)
 print('required_var_from_compact_IX_minus_Gamma',ix_compact-float(Gamma))
 print('variance_margin_before_optical_tail',var_lower-(ix_compact-float(Gamma)))
 print('IX_endpoint_strip_0.0005_to0.001',ix_left,ix_right,'sum',ix_left+ix_right)
+print('optical_tail_envelope_below_0.0005',left_tail_envelope,right_tail_envelope,'sum',left_tail_envelope+right_tail_envelope)
+print('IX_total_diagnostic_upper',ix_compact+ix_left+ix_right+left_tail_envelope+right_tail_envelope)
+print('variance_margin_after_endpoint_envelopes',var_lower-(ix_compact+ix_left+ix_right+left_tail_envelope+right_tail_envelope-float(Gamma)))
 print('compact_probability_mass',float(np.sum(pbin)))
 print('bin_count',nbins,'Gauss_Legendre_order',len(nodes),'u_range',ulo,uhi)
 print('runtime_seconds',time.time()-start,'platform',platform.platform(),'python',sys.version.split()[0],'mpmath',mp.__version__,'numpy',np.__version__)
