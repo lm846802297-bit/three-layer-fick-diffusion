@@ -167,3 +167,65 @@ The same source was run with \(N=100,200,400,800\). The edge root and the varian
 | 800 | 0.01767216929 | 1361.83 |
 
 The margin remains positive throughout this truncation sequence. The values are convergence diagnostics, not interval enclosures; the infinite-product residue tail is still to be bounded.
+
+
+## 7. Direct convolution evaluation: avoid the T residue product
+
+For the first-edge certificate, the finite-product expansion of \(f_T\) is not essential. Since \(T=X+Z\) with independent components,
+\[
+f_T(t)=\int_0^t f_X(u)f_Z(t-u)\,du,
+\qquad
+F_T(t)=\int_0^t F_X(u)f_Z(t-u)\,du.
+\tag{6}
+\]
+The optical endpoint conditions \(f_X(0+)=f_X'(0+)=0\) imply
+\[
+\boxed{
+f_T^{(k)}(t)=
+\int_0^t f_X^{(k)}(u)f_Z(t-u)\,du,
+\qquad k=0,1,2.
+}
+\tag{7}
+\]
+Thus \(f_T,f_T',f_T'',F_T\) can be enclosed using only the already available \(X\)- and \(Z\)-spectral expansions and their Gaussian tails. This avoids constructing the infinite product multiplying each \(T\)-pole and avoids a separate high-mode \(T\)-residue estimate.
+
+The first-edge exponential numerator can also be evaluated without the \(T\)-residue series. Put
+\[
+K_Z(w)=\int_0^w e^{-\rho_2(w-v)}f_Z(v)\,dv.
+\]
+Then
+\[
+\boxed{
+I_{\rho_2,T}(t)
+=\int_0^t e^{-\rho_2(t-x)}f_T(x)\,dx
+=\int_0^t f_X(u)K_Z(t-u)\,du.
+}
+\tag{8}
+\]
+For the \(Z\)-spectral expansion \(f_Z(v)=\sum_j A_j e^{-\rho_jv}\),
+\[
+K_Z(w)=
+\sum_j A_j
+\frac{e^{-\rho_jw}-e^{-\rho_2w}}{\rho_2-\rho_j},
+\tag{9}
+\]
+with the \(j=2\) term interpreted as \(A_2we^{-\rho_2w}\). The first-edge quantity is therefore
+\[
+R_{\rho_2}(t)=\frac{I_{\rho_2,T}(t)}{F_T(t)}.
+\]
+After computing \(h_T=f_T/F_T\) and \(A_T=-h_T'\), the exact ODE gives
+\[
+Q_{\rho_2}(t)=
+[(\rho_2+h_T)^2+A_T]R_{\rho_2}
+-[h_T(\rho_2+h_T)+A_T].
+\tag{10}
+\]
+Equations (7)--(10) give a direct interval-quadrature route for isolating the first-edge zero, with only the \(X,Z\) spectra as inputs.
+
+The variance partition bound (3) is evaluated under
+\[
+\pi^0_t(du)=\frac{f_X(u)f_Z(t-u)}{f_T(t)}\,du,
+\]
+so its bin masses can use exactly the same interval integrand as (7). The compact expectation \(I_X\) also uses this measure. This allows the edge root, curvature expectation, and variance lower bound to share a single interval quadrature partition and a common error budget.
+
+The low-mode infinite-product bound in the companion T-residue note remains useful as an independent cross-check, but it is no longer required for the primary interval computation.
