@@ -199,6 +199,17 @@ f_X(u)C_X(u)
 =O\!\left(u^{-11/2}e^{-\beta_X/u}\right),
 \qquad u\downarrow0.
 \]
+In particular, the singular model envelope has the explicit integral
+\[
+\int_0^\varepsilon u^{-11/2}e^{-\beta_X/u}\,du
+=\beta_X^{-9/2}\Gamma\!\left(\frac92,\frac{\beta_X}{\varepsilon}\right),
+\]
+where \(\Gamma(a,x)\) is the upper incomplete gamma function. This makes the optical endpoint contribution directly certifiable. The remaining compact contribution is handled by interval quadrature on \([\varepsilon,t_c]\).
+
+At \(\theta=0\), \(Z_0=0\) and the density-conditioned law collapses to \(U=t\); the endpoint is treated directly: \(C_0(t)=C_X(t)\). In particular, \(C_0(t)<0\) for \(t>t_c\), so the first-edge zero-crossing condition is automatic there.
+=O\!\left(u^{-11/2}e^{-\beta_X/u}\right),
+\qquad u\downarrow0.
+\]
 This makes (4.1) suitable for a split interval certificate: an analytic optical bound on \((0,\varepsilon]\), followed by interval quadrature on \([\varepsilon,t_c]\).
 
 ## 5. Exact symbolic verification and current status
