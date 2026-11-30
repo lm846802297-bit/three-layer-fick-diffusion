@@ -167,3 +167,6 @@
 - [sign-bias 曲率竞争函数 \(\mathcal D\) 的凸性研究](ROBIN_SIGN_BIAS_D_CONVEXITY_EXPLORATION.md)：定义 \(\mathcal D=C_Z(z_*-r)-C_Z(z_*+r)-\int_{a-r}^{a+r}h_X''\)，推导 \(\mathcal D''=C_Z''(z_*-r)-C_Z''(z_*+r)-h_X'''(a+r)+h_X'''(a-r)\)。若全区间 \(\mathcal D''>0\)，即可由 \(\mathcal D(0)=0,\mathcal D'(0)<0,\mathcal D(z_*^-)=+\infty\) 推出唯一非零根。100 模、60 位探索在 \(0.002z_*\) 至 \(0.95z_*\) 的 475 点上均给出 \(\mathcal D''>0\)，候选根 \(r_D/z_*=0.49436648\)；仍非区间证书，光学端点层待解析处理。源码、输入、输出与 provenance 已归档。
 
 - [\(\mathcal D''\) 的四阶导数积分归约](ROBIN_D_CONVEXITY_FOURTH_DERIVATIVE_REDUCTION.md)：精确得到 \(\mathcal D''=-\int C_Z'''-\int h_X''''\)，并给出可区间认证的上下界判据；推导 \(C_Z'''\) 的 \(S_0,\ldots,S_5\) 谱矩表达式和 \(h_X''''\) 的密度导数表达式。光学端点由 \(-C_Z'''(s)\sim 60\alpha s^{-6}>0\) 控制。原点候选系数 \(E(0)=\mathcal D'''(0)>0\) 仍需用四阶导数公式独立复算并向外区间认证。
+
+- [\(\mathcal D\) 四阶导数公式的独立符号验证](verify_d_fourth_derivatives.py)：用 SymPy 1.14.0 精确验证 \(C_Z'\)、\(C_Z''\)、\(C_Z'''\) 的归一化谱矩递推公式，\(h_X''''\) 的密度导数公式，以及 \(\mathcal D''\) 的端点导数恒等式；全部符号差为零。该验证只检查代数公式，不是谱数值区间证书。
+- [光学端点的尖锐渐近](ROBIN_D_CONVEXITY_FOURTH_DERIVATIVE_REDUCTION.md §8)：从反射路径分解得到 \((z_*-r)^5\mathcal D''(r)\to24/121\)，因此存在一个端点邻域使 \(\mathcal D''>0\)；显式邻域阈值仍待常数化。
