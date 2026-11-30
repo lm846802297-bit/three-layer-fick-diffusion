@@ -13,7 +13,7 @@
     "source":{"path":"research/robin_sign_bias_rm_interval_certificate.py","git_blob_sha1":"666bcbb89cd8c1113aae86f46723f2a419dcfe9f"},
     "input":{"path":"research/robin_sign_bias_rm_interval_certificate_input.json","git_blob_sha1":"a6d851d23dae360599a0e7d3067d6dd00cbd07da"},
     "output":{"path":"research/robin_sign_bias_rm_interval_certificate_output.txt","git_blob_sha1":"f49d7755e2f7537f9b22ec0709acb9dc80ea5fae"},
-    "provenance":{"path":"research/robin_D_endpoint_recheck_and_rm_interval_provenance.json","git_blob_sha1":"5760a40efc250d9d6393ba9f7d616f0cadd974c5"},
+    "provenance":{"path":"research/robin_D_endpoint_recheck_and_rm_interval_provenance.json"},
     "r_m_interval":[
       "0.0102512769475528722366852729663833088125102221965789794921875",
       "0.01025127694755287223703221766157867023139260709285736083984375"
