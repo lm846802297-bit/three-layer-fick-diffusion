@@ -48,7 +48,7 @@ satisfies the exact identity
 
 ## 3. Unique maximum and unique nonzero zero
 
-The global strict-convexity certificate for the fixed \(\kappa=4\) benchmark establishes
+The corrected global strict-convexity certificate for the fixed \(\kappa=4\) benchmark establishes
 \[
 \mathcal D(0)=0,\quad \mathcal D'(0)<0,\quad
 \mathcal D''(r)>0\ (0<r<z_*),\quad
@@ -71,44 +71,49 @@ L'(0)=2[h_X(a)-\ell_Z(z_*)]>0,
 \]
 because \(h_X(a)>0\) and \(\ell_Z(z_*)<0\). At the optical endpoint,
 \[
-L'(r)\to-\infty\qquad(r\uparrow z_*),
+L'(r)\to-\infty\qquad(r\uparrow z_*).
 \]
-because \(\ell_Z(z_*-r)\to+\infty\), while the other three terms remain finite.
-
-Since \(L''=-\mathcal D\), the function \(L'\) is strictly increasing on \((0,r_D)\) and strictly decreasing on \((r_D,z_*)\). It is positive on the first interval and tends to \(-\infty\) on the second. Hence there is exactly one
+Since \(L''=-\mathcal D\), \(L'\) is strictly increasing on \((0,r_D)\) and strictly decreasing on \((r_D,z_*)\). It is positive on the first interval and tends to \(-\infty\) on the second. Hence there is exactly one
 \[
 \boxed{r_L\in(r_D,z_*):\quad L'(r_L)=0.}
 \]
-Thus \(L\) is strictly increasing on \((0,r_L)\) and strictly decreasing on \((r_L,z_*)\), with a unique interior maximum.
+Thus \(L\) has a unique interior maximum.
 
-Furthermore,
+Furthermore \(L(0)=0\), \(L(r)>0\) for \(0<r\le r_L\), and \(L(r)\to-\infty\) as \(r\uparrow z_*\). Therefore there is exactly one nonzero zero \(r_m\in(r_L,z_*)\).
+
+## 4. Interval isolation of the sign reversal
+
+Define
 \[
-L(0)=0,\qquad L(r)>0\ (0<r\le r_L),\qquad
-L(r)\to-\infty\ (r\uparrow z_*).
+G(r)=
+\log\frac{F_X(a+r)}{F_X(a-r)}
++\log\frac{f_Z(z_*-r)}{f_Z(z_*+r)}.
 \]
-Therefore there is exactly one nonzero zero
+Then \(G=L\) and \(m(r)=\tanh(G(r)/2)\). Outward interval bisection using the full root/residue intervals and analytic Gaussian tails gives
 \[
-\boxed{r_m\in(r_L,z_*):\quad L(r_m)=0.}
+\boxed{
+\begin{aligned}
+r_m\in(&0.0102512769475528722366852729663833088125102221965789794921875,\\
+&0.01025127694755287223703221766157867023139260709285736083984375).
+\end{aligned}
+}
 \]
-Because \(\tanh\) is strictly increasing,
+The interval width is \(3.4694469519536142\times10^{-22}\). At the lower endpoint \(G>0\); at the upper endpoint \(G<0\). The direct product difference
+\[
+F_X(a+r)f_Z(z_*-r)-F_X(a-r)f_Z(z_*+r)
+\]
+has the same strict endpoint signs.
+
+Since \(\tanh\) is strictly increasing,
 \[
 \boxed{
 m(r)>0\ (0<r<r_m),\qquad
 m(r)<0\ (r_m<r<z_*).
 }
 \]
-Also \(m\) has a unique maximum at \(r_L\). The unique sign reversal is from right-branch dominance to left-branch dominance.
+Thus the right branch dominates before \(r_m\), and the left branch dominates after \(r_m\).
 
-The zero is equivalently characterized by
-\[
-\boxed{
-\frac{F_X(a+r_m)}{F_X(a-r_m)}
-=
-\frac{f_Z(z_*+r_m)}{f_Z(z_*-r_m)}.
-}
-\]
-
-## 4. Consequence for the aligned-time covariance
+## 5. Consequence for the aligned-time covariance
 
 At \(t_{\rm al}\), fold \(U\sim p_*\) around \(a\), and write \(R=|U-a|\), \(S=\operatorname{sgn}(U-a)\). On \(0<R<z_*\), define the even/odd parts \(\phi_e,\phi_o,\chi_e,\chi_o\) of
 \[
@@ -129,12 +134,10 @@ with the one-branch tail \(z_*<R<a\) added separately. The even-profile baseline
 \[
 \chi_e'(r)=\tfrac12[C_Z(z_*-r)-C_Z(z_*+r)]>0.
 \]
-The unique root \(r_m\) now gives an exact two-piece partition of the common-branch asymmetry terms: \(m>0\) on \((0,r_m)\), and \(m<0\) on \((r_m,z_*)\). The one-branch tail has positive within-tail covariance because both radial profiles are increasing there.
+The certified \(r_m\) partitions the common-branch asymmetry terms into a right-branch-dominant interval and a left-branch-dominant interval.
 
-This is a new structural reduction. It does not by itself determine the sign of the full covariance: the odd-profile factors and the between-region mean term still require quantitative bounds.
+This structural result does not yet determine the sign of the full covariance: the odd-profile factors and the between-region mean term still require a quantitative bound.
 
-## 5. Relation to the original single-peakedness theorem
+## 6. Relation to the original single-peakedness theorem
 
-The aligned-time sign bias \(m(r)\) is an auxiliary conditional-branch quantity at the single time \(t_{\rm al}=a+z_*\). Its unique reversal is not the original time-dependent ratio \(r(t)\), whose positive interval and logarithmic curvature are separate objects. The result supplies a sharper decomposition for the aligned-time interpolation-score covariance and a possible anchor for the \(t>z_*\) Green-kernel route. The remaining global task is still to prove the required covariance/weighted-curvature inequality uniformly in time.
-
-No spectrum was recomputed for this corollary; it uses the previously certified \(\mathcal D\) theorem, the one-zero theorem for \(C_Z\), and the unique-minimum theorem for \(\psi_X\).
+The aligned-time sign bias \(m(r)\) is an auxiliary conditional-branch quantity at the single time \(t_{\rm al}=a+z_*\). It is distinct from the original time-dependent ratio \(r(t)\). The result supplies a quantitative partition for the aligned-time interpolation-score covariance; the remaining task is to prove the covariance inequality and then connect it to the full-time single-peakedness theorem.
