@@ -163,3 +163,21 @@ The theta=1 stage passes only if all of the following hold:
 5. The final interval in (4) has strictly positive lower endpoint.
 
 The finite-mode margin is a guide for box selection only. No numerical value is promoted to a certificate until these five checks pass.
+
+
+For interval Newton, the derivative is available without differentiating the quotient formula numerically. From
+\[
+R'=h-(\rho+h)R,\qquad h'=-A,
+\]
+one obtains
+\[
+\boxed{
+Q'=R'''=h''(1-R)+2A R'-(\rho+h)Q.
+}
+\]
+Here \(h''\) is enclosed from \(f_T,f_T',f_T'',f_T'''\) and \(F_T\); the third convolution derivative is
+\[
+f_T'''(t)=\int_0^t f_X'''(u)f_Z(t-u)\,du
++f_X''(0+)f_Z(t)+f_X'(0+)f_Z'(t)+f_X(0+)f_Z''(t).
+\]
+The reflection asymptotics give the vanishing boundary terms for this benchmark. This specifies the derivative data needed by the interval-Newton step.
