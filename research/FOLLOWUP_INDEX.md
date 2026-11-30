@@ -175,3 +175,5 @@
 - 端点证明状态校正：既有短时反射证书仅给反射密度修正至二阶时间导数；要将其用于 \(C_Z''\) 的定量端点界，必须把 Bromwich 反射估计扩展到至少四阶。尖锐主导系数 \(24/121\) 是由光学结构得到的候选渐近，显式余项证明仍待补齐。
 
 - [原点直接 \(B(s)>0\) 认证方案](ROBIN_D_CONVEXITY_ORIGIN_DIRECT_B_CERTIFICATE.md)：发现不必用 \(B''\) 的 Taylor 余项。因 \(E(r)=\int_0^1B(r\theta)d\theta\)，只要直接在 \([0,r_0]\) 向外区间认证 \(B(s)>0\)，就得到 \(E(r)>0\)。该方案只需 \(C_Z'''\)（谱矩 \(S_0,\ldots,S_5\)）和 \(h_X''''\)（密度导数至 \(f_X^{(4)}\)），比此前 Taylor 余项需要的 \(C_Z^{(5)}\)、\(f_X^{(6)}\) 低两阶。moving root \(a,z_*\) 必须全程作为区间输入。
+
+- [原点局部存在定理与认证验收门槛](ROBIN_D_CONVEXITY_ORIGIN_LOCAL_EXISTENCE_AND_ACCEPTANCE.md)：若严格认证 \(B(0)=\mathcal D'''(0)>0\)，由连续性立即存在非空 \(r_0\) 使 \(B>0\)、\(E(r)>0\)，无需先估计 \(B''\)。要给出显式 \(r_0\)，首选对 \(B\) 直接做 root-aware outward-rounded interval boxes（只需 \(C_Z'''\)、\(h_X''''\)）；原点首盒若有 dependency inflation，再局部用偶函数 Taylor。当前没有执行新的向外区间计算，\(B(0)\) 仍只有有限模探索值，origin stage 仍开放。
