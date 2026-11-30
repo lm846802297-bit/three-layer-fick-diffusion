@@ -1,0 +1,32 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifacts": {
+    "research/robin_first_edge_curvature_expectation_identity_check.py": "ba86f7fb9566848c0e403b36dacf56f46f67d1b2",
+    "research/robin_first_edge_curvature_expectation_identity_check_output.txt": "78a1e88c147d21d5bda4dee55e23f358bca7f269",
+    "research/robin_first_edge_curvature_expectation_input.json": "aa648778ed9a6637794529348af412002a5c5c0e",
+    "research/ROBIN_FIRST_EDGE_CURVATURE_EXPECTATION_REDUCTION.md": "3d40ec75cbae2e70e3426cb46e58e35474d0b6e1"
+  },
+  "arithmetic": {
+    "platform": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "sympy": "1.14.0",
+    "command": "python /tmp/robin_first_edge_curvature_expectation_check.py",
+    "source_sha256": "f39995cf47ea57ae7b80fdf535f852626275854009820e5bb726516b4e8cf7a7",
+    "GPU": "not used"
+  },
+  "results": {
+    "crossing_factorization": "N/h=(u+h)*(Gamma-C_theta)",
+    "zero_crossing_derivative": "Q'=u*h*(u+h)*(Gamma-C_theta)/((u+h)^2+A)",
+    "curvature_expectation_X": "C_theta=E_pi0[C_X]-Var_pi0(q_X)",
+    "curvature_expectation_Z": "C_theta=E_pi0[C_Ztheta]-Var_pi0(L_theta)",
+    "sufficient_condition": "E_pi0[C_X^+]<Gamma",
+    "ABL_obstruction": "For theta=1 and t>t_c+z_star, the conditional potential curvature C_X(u)+C_Z(t-u) is negative on (t_c,t-z_star)."
+  },
+  "dependencies": {
+    "X_score_curvature_shape": "research/ROBIN_SCORE_CONVEXITY_LEMMA.md",
+    "Z_curvature_unique_zero": "research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md"
+  },
+  "scope": "Exact analytic reduction. No interval evaluation of I_X(t,theta) and no first-edge zero-set bracket are claimed yet.",
+  "status": "EXACT_CURVATURE_EXPECTATION_REDUCTION_COMPLETE"
+}
