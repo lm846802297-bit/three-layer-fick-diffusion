@@ -1,0 +1,94 @@
+# Interval certificate for the first middle segment of \(\mathcal D''\)
+
+## 1. Target
+
+The origin segment has already been accepted:
+\[
+\mathcal D''(r)>0,\qquad 0<r\le10^{-4}.
+\]
+The next segment is certified directly from
+\[
+\mathcal D''(r)=C_Z''(z_*-r)-C_Z''(z_*+r)
+-h_X'''(a+r)+h_X'''(a-r).
+\]
+
+## 2. Spectral and root enclosures
+
+The interval run reuses the same full characteristic-root/residue framework as the origin certificate:
+- \(X\): 102 global characteristic roots, each isolated with wave-number half-width \(10^{-35}\); all Sturm node counts are verified. The first 100 density residues and rates are interval-valued.
+- \(Z\): 150 right-half roots, each isolated with half-width \(10^{-30}\) in its Prüfer phase cell. The corresponding 149 density residues and rates are interval-valued; the certified \(L_1,R_1,\lambda_2\) brackets are reused.
+- The derived roots \(a,z_*\) are contracted by two interval mean-value steps using the full interval residuals and the previously certified derivative lower bounds.
+- The omitted density tails are included through the Gaussian residue/rate envelopes, with the first omitted \(Z\) mode at 151 and the \(X\) tail beginning at 101.
+
+Arithmetic: mpmath 70 decimal digits and mpmath.iv 50 interval digits.
+
+## 3. Taylor-box enclosure
+
+For a box \(J=[r_c-d,r_c+d]\), expand the four terms in \(\mathcal D''\) to first order about their interval centers:
+\[
+C_Z''(z_*-r_c),\quad C_Z''(z_*+r_c),\quad
+h_X'''(a+r_c),\quad h_X'''(a-r_c).
+\]
+The linear terms use \(C_Z'''\) and \(h_X''''\). The remainders are bounded by
+\[
+\frac{d^2}{2}\sup|C_Z''''|
+\quad\text{and}\quad
+\frac{d^2}{2}\sup|h_X'''''|,
+\]
+respectively, on the full argument boxes. The formulas for \(C_Z''''\) and \(h_X'''''\) are evaluated from the normalized spectral moments and density/CDF ratios, with the root/residue intervals and Gaussian tails retained.
+
+The segment
+\[
+[10^{-4},10^{-3}]
+\]
+is covered by 45 contiguous boxes of width \(2\times10^{-5}\). Every interval lower endpoint is strictly positive.
+
+## 4. Certified result
+
+The smallest box lower bound is attained on the first box:
+\[
+J_0=[10^{-4},1.2\times10^{-4}],
+\]
+with
+\[
+\boxed{
+\inf_{r\in J_0}\mathcal D''(r)
+\ge1.9910951496308092763\times10^6.
+}
+\]
+The lower bounds increase across the 45 boxes; the final box has lower bound
+\[
+1.57467357888505348\times10^8.
+\]
+Therefore
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad 10^{-4}\le r\le10^{-3}.
+}
+\tag{4.1}
+\]
+
+Combining this with the accepted origin segment gives
+\[
+\boxed{
+\mathcal D''(r)>0,\qquad 0<r\le10^{-3}.
+}
+\tag{4.2}
+\]
+
+## 5. Acceptance and remaining interval
+
+The interval \([0,10^{-3}]\) is now closed. The next compact-middle target is
+\[
+10^{-3}\le r\le0.9z_*.
+\]
+The exploratory 475-point scan supports positivity there, but it is not an interval certificate. The remaining optical layer \(r>0.9z_*\) is reserved for the differentiated reflection-path estimate. No global strict-convexity or unique sign-bias reversal theorem is claimed yet.
+
+## 6. Reproducibility artifacts
+
+- robin_Dsecond_middle_edge_certificate.py
+- robin_Dsecond_middle_edge_input.json
+- robin_Dsecond_middle_edge_output.txt
+- robin_Dsecond_middle_edge_provenance.json
+
+Runtime: 13.86 s on Linux x86_64, Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0; five CPUs visible, no GPU used.
