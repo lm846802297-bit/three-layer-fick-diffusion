@@ -87,9 +87,10 @@ ell4_bound=4/delta**2*(t0**2*ellmom4+8*t0*ellmom3+12*ellmom2)
 # unit-exponential variables y,z.
 U1={(1,0):2*kappa/delta+4/delta**2,
     (0,1):2/delta**2+8*L1_upper*t0/delta**2}
-U2={(2,0):4*kappa/delta**3+16/delta**4,
+U2={(2,0):4*kappa/delta**3+24/delta**4,
     (1,1):16/delta**4,
-    (0,2):8/delta**4+8*L1_upper/delta**2}
+    (0,2):8/delta**4,
+    (0,1):8*L1_upper/delta**2}
 U3={(3,0):24*kappa/delta**5+128/delta**6,
     (2,1):192/delta**6,
     (1,1):96*L1_upper/delta**4,
@@ -124,6 +125,8 @@ Az=2/delta**2+8*L1_upper*t0/delta**2
 EA=Ay+Az
 EA2=2*Ay**2+2*Az**2+2*Ay*Az
 EB=8*kappa/delta**3+80/delta**4+8*L1_upper/delta**2
+assert abs(p2_expect(U1)-EA).b<I('1e-50')
+assert abs(p2_expect(U2)-EB).b<I('1e-50')
 j2_bound=48*t0/delta**3+48*t0**2*EA/delta**3+8*t0**3*(EA2+EB)/delta**3
 H2_bound=a0*r2_bound+b_upper*ell2_bound+a0*b_upper*j2_bound
 H3_bound=a0*r3_bound+b_upper*ell3_bound+a0*b_upper*j3_bound
