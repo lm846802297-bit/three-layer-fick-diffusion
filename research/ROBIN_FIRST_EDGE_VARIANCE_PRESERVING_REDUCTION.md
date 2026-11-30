@@ -109,7 +109,7 @@ Therefore the simple bound \(I_X<\Gamma\) is far too strong.
 
 Partitioning this compact interval into 2000 equal bins, with 8-point Gauss-Legendre evaluation of the bin masses, gives the diagnostic variance lower-bound value
 \[
-V_{\rm bin}^{(400)}\simeq33341.86068069.
+V_{\rm bin}^{(400)}\simeq32947.19735147.
 \]
 The variance required to absorb the compact expectation is
 \[
@@ -120,7 +120,7 @@ The difference is
 \boxed{
 V_{\rm bin}^{(400)}
 -(I_{X,\rm comp}-\Gamma)
-\simeq1683.44787488>0.
+\simeq1288.78454566>0.
 }
 \tag{4}
 \]
