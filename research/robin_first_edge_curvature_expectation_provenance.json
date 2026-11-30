@@ -5,7 +5,7 @@
     "research/robin_first_edge_curvature_expectation_identity_check.py": "ba86f7fb9566848c0e403b36dacf56f46f67d1b2",
     "research/robin_first_edge_curvature_expectation_identity_check_output.txt": "78a1e88c147d21d5bda4dee55e23f358bca7f269",
     "research/robin_first_edge_curvature_expectation_input.json": "aa648778ed9a6637794529348af412002a5c5c0e",
-    "research/ROBIN_FIRST_EDGE_CURVATURE_EXPECTATION_REDUCTION.md": "3d40ec75cbae2e70e3426cb46e58e35474d0b6e1"
+    "research/ROBIN_FIRST_EDGE_CURVATURE_EXPECTATION_REDUCTION.md": "cff685aceb8adbd723590bcd4899e6c5dde6cb7e"
   },
   "arithmetic": {
     "platform": "ChatGPT Linux container",
