@@ -166,3 +166,88 @@ The strict-convexity proof is accepted only if all three checks pass:
 3. **Optical endpoint:** explicit differentiated optical remainder bounds prove \(\mathcal D''>0\) on \(r_1\le r<z_*\).
 
 The current 475-point scan is exploratory evidence only. No all-interval strict-convexity theorem is claimed in this note.
+
+
+## 8. Sharp optical-endpoint asymptotic for \(\mathcal D''\)
+
+The short-time reflection decomposition gives
+\[
+f_Z(s)=K e^{cs}g_\delta(s)H_0(s)[1+\varepsilon(s)],
+\qquad
+g_\delta(s)=\frac{\delta}{2\sqrt\pi}s^{-3/2}
+e^{-\delta^2/(4s)},
+\]
+where \(\delta=2/11\), \(H_0\) has a positive analytic extension to \(s=0\), and the reflected correction is exponentially small:
+\[
+\varepsilon^{(j)}(s)=O(s^{-N_j}e^{-\alpha/s})
+\]
+for every fixed derivative order \(j\), with finite \(N_j\) and \(\alpha>0\). The latter follows by differentiating the reflected Bromwich representation a fixed finite number of times; polynomial powers of the Laplace variable only change the power \(N_j\), not the positive optical gap \(\alpha\).
+
+Since
+\[
+\log g_\delta(s)=\text{constant}-\frac32\log s-\frac{\delta^2}{4s},
+\]
+we have
+\[
+C_Z(s)=\frac{\delta^2}{2s^3}-\frac{3}{2s^2}
+-(\log H_0)''(s)-(\log(1+\varepsilon))''(s).
+\]
+Differentiating twice gives
+\[
+\boxed{
+C_Z''(s)=
+\frac{6\delta^2}{s^5}-\frac9{s^4}
+-(\log H_0)''''(s)
+-(\log(1+\varepsilon))''''(s).
+}
+\tag{8.1}
+\]
+Because \(H_0(0)>0\) and is analytic, \((\log H_0)''''\) is bounded near zero. The reflected term satisfies
+\[
+(\log(1+\varepsilon))''''(s)
+=O(s^{-N}e^{-\alpha/s})=o(1).
+\]
+The remaining terms in \(\mathcal D''\),
+\[
+C_Z''(z_*+r),\qquad h_X'''(a+r),\qquad h_X'''(a-r),
+\]
+are bounded as \(r\uparrow z_*\), because their arguments stay in compact subsets of \((0,\infty)\). Therefore
+\[
+\boxed{
+\mathcal D''(r)
+=\frac{6\delta^2}{(z_*-r)^5}
+-\frac9{(z_*-r)^4}+O(1)
++O((z_*-r)^{-N}e^{-\alpha/(z_*-r)}).
+}
+\tag{8.2}
+\]
+In particular,
+\[
+\boxed{
+\lim_{r\uparrow z_*}(z_*-r)^5\mathcal D''(r)
+=6\delta^2=\frac{24}{121}>0.
+}
+\tag{8.3}
+\]
+This proves the existence of an \(\epsilon_{\rm opt}>0\) such that
+\[
+\mathcal D''(r)>0,\qquad z_*-\epsilon_{\rm opt}<r<z_*.
+\]
+The argument is asymptotic and does not yet give a numerical value of \(\epsilon_{\rm opt}\). To obtain an explicit endpoint interval, the bounded fourth derivative of \(\log H_0\), the compact regular terms, and the differentiated reflection remainder must be enclosed with explicit constants.
+
+## 9. Revised certification architecture
+
+The endpoint is now analytically closed in the existence sense. The remaining rigorous task is the compact interval from the origin to the start of the explicit optical neighborhood.
+
+The cleanest certificate should use
+\[
+E(r)=\frac{\mathcal D''(r)}r,\qquad E(0)=\mathcal D'''(0),
+\]
+on the origin segment, and the direct spectral-moment expression for \(\mathcal D''\) on the compact middle. The fixed acceptance criteria are:
+
+1. enclose \(E(0)\) independently from \(S_0,\ldots,S_5\) and \(f_X,\ldots,f_X''''\);
+2. propagate a Taylor remainder to certify \(E(r)>0\) on \([0,r_0]\);
+3. use outward-rounded spectral-moment boxes to certify \(\mathcal D''>0\) on \([r_0,z_*-\epsilon_{\rm opt}]\);
+4. use (8.2) with explicit constants on the optical endpoint.
+
+The 475-point high-precision scan remains a guide for selecting box widths and subdivisions; it is not used as a proof of the compact-middle sign.
