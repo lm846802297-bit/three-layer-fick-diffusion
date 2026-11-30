@@ -54,12 +54,17 @@
       "152426431132.1376797819608052541343138470663262320717163"
     ],
     "M_upper": "1992104948224582147.594937215480397149311492618115218829",
-    "B_lower_r0_1e_4": "142465906391.0147690439860715613318100905633695341878799"
+    "B_lower_r0_1e_4": "142465906391.0147690439860715613318100905633695341878799",
+    "density_tail_root_shift_bounds": {
+      "a": "<6.43e-134",
+      "z_star": "<4.27e-115"
+    }
   },
   "limitations": [
     "Characteristic roots and residues are fixed high-precision point values, not interval variables.",
-    "Derived-root brackets isolate roots of the finite-mode truncated equations; omitted density spectral tails were added in B0 and Taylor remainder, but their effect on the derived-root equations was not propagated into a separate root-shift enclosure.",
-    "Therefore this is a root-aware finite-mode interval computation with analytic density-tail bounds, not a full characteristic-root/residue interval certificate."
+    "The derived-root brackets isolate finite-mode roots; analytic density-tail-induced root shifts are bounded by <6.43e-134 for a and <4.27e-115 for z_star, hence are absorbed by the 1e-30 brackets.",
+    "Characteristic-root and residue interval widths have not yet been propagated through the derived residues and B(s).",
+    "Therefore this is a root-aware finite-mode interval computation with analytic density-tail bounds, not yet the full characteristic-root/residue interval certificate."
   ],
   "status": "FINITE_MODE_ROOT_INTERVAL_AND_DENSITY_TAIL_PASS; FULL_MODEL_ORIGIN_CERTIFICATE_OPEN"
 }
