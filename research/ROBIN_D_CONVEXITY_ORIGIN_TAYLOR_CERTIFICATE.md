@@ -121,3 +121,45 @@ The origin segment is accepted only when both conditions hold:
 2. an outward-rounded upper bound \(M_{\rm up}\) makes the right side of (2.2) strictly positive for the chosen \(r_0\).
 
 No positivity of \(E(r)\) is inferred from the existing 475-point scan. No new spectrum computation is required; only higher spectral moments and differentiated tail bounds are needed.
+
+
+## 7. First finite-mode interval Taylor test
+
+A finite-mode interval implementation was executed using mpmath.iv at 30 decimal interval digits, with the underlying spectral sums evaluated at 60 decimal digits and 100 density modes on each side. It evaluates \(B(0)\) and bounds
+\[
+M(r_0)\le
+|C_Z^{(5)}(z_*-s)|+|C_Z^{(5)}(z_*+s)|
++|h_X^{(6)}(a+s)|+|h_X^{(6)}(a-s)|
+\]
+uniformly for \(s\in[0,r_0]\), then applies
+\[
+B(s)\ge B(0)-\frac12M(r_0)r_0^2.
+\]
+
+The finite-mode interval output is:
+\[
+B(0)\in[
+1.5242643113213767978196078077687\times10^{11},
+1.5242643113213767978196078211532\times10^{11}].
+\]
+The resulting lower bounds are:
+
+| \(r_0\) | finite-mode lower bound for \(B(s)\) |
+|---:|---:|
+| \(10^{-5}\) | \(1.52398450150705125429\times10^{11}\) |
+| \(5\times10^{-5}\) | \(1.50937158041431749501\times10^{11}\) |
+| \(10^{-4}\) | \(1.42465906391014769044\times10^{11}\) |
+| \(2\times10^{-4}\) | \(7.93819043704282848593\times10^{10}\) |
+
+Thus the finite-mode interval calculation passes through \(r_0=2\times10^{-4}\), with a positive lower bound. The preferred conservative candidate for the next full-model certificate is \(r_0=10^{-4}\).
+
+**Scope:** this is not yet a full Robin interval certificate. The roots and residues are fixed high-precision point inputs, and the infinite spectral tails are not enclosed. The interval arithmetic rigorously bounds the finite sums over the stated \(s\)-intervals, conditional on those point inputs. The full-model acceptance still requires root/residue enclosures and signed tail bounds for \(S_0,\ldots,S_7\) and the \(X\)-density derivatives through order six.
+
+A direct natural-interval evaluation of \(B(s)\) was also tested. With 20 boxes on \([0,0.002]\), dependency inflation produced lower bounds below zero. The centered even-function Taylor form is therefore the more effective local implementation.
+
+Artifacts:
+- robin_spectral_base.py
+- robin_origin_B_taylor_finite.py
+- robin_origin_B_taylor_input.json
+- robin_origin_B_taylor_output.txt
+- robin_origin_B_taylor_provenance.json
