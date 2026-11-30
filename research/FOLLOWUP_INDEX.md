@@ -170,3 +170,6 @@
 
 - [\(\mathcal D\) 四阶导数公式的独立符号验证](verify_d_fourth_derivatives.py)：用 SymPy 1.14.0 精确验证 \(C_Z'\)、\(C_Z''\)、\(C_Z'''\) 的归一化谱矩递推公式，\(h_X''''\) 的密度导数公式，以及 \(\mathcal D''\) 的端点导数恒等式；全部符号差为零。该验证只检查代数公式，不是谱数值区间证书。
 - [光学端点的尖锐渐近](ROBIN_D_CONVEXITY_FOURTH_DERIVATIVE_REDUCTION.md §8)：从反射路径分解得到 \((z_*-r)^5\mathcal D''(r)\to24/121\)，因此存在一个端点邻域使 \(\mathcal D''>0\)；显式邻域阈值仍待常数化。
+
+- [原点 Taylor 证书的高阶导数递推](ROBIN_D_CONVEXITY_ORIGIN_TAYLOR_CERTIFICATE.md)：令 \(B(s)\) 为 \(\mathcal D''\) 的偶被积函数，得到 \(E(r)=\int_0^1B(r\theta)d\theta\ge E(0)-M r^2/6\)，其中 \(M=\sup|B''|\)。明确指出余项需要 \(C_Z^{(5)}\) 与 \(h_X^{(6)}\)，而不是只需要 \(\mathcal D''\) 中的导数阶数。用 SymPy 1.14.0 精确生成并验证到 \(C_Z^{(5)}\)（谱矩 \(m_1,\ldots,m_7\)）和 \(h_X^{(6)}\)（密度/CDF 比值 \(r_0,\ldots,r_6\)）的递推；源码、输入、输出、provenance 已归档。局部系数 \(E(0)\) 和 \(M\) 尚未进行向外区间认证。
+- 端点证明状态校正：既有短时反射证书仅给反射密度修正至二阶时间导数；要将其用于 \(C_Z''\) 的定量端点界，必须把 Bromwich 反射估计扩展到至少四阶。尖锐主导系数 \(24/121\) 是由光学结构得到的候选渐近，显式余项证明仍待补齐。
