@@ -131,3 +131,68 @@ Not yet executed:
 - full finite root/residue propagation into the origin Taylor bound.
 
 The next computation is therefore precisely the two interval-Newton residual evaluations, followed by one propagation pass. No new spectral roots or unrelated parameter scans are required.
+
+
+## 7. Executed root-aware finite-mode interval propagation
+
+A new 80-digit / 50-digit mpmath.iv run isolated the roots of the 100-mode truncated equations in intervals of radius \(10^{-30}\). The endpoint residuals have opposite signs and the derivative intervals are strictly positive:
+\[
+a_{100}\in
+[0.01443071800683619968012010550643145847\ldots,
+ 0.01443071800683619968012010550843145847\ldots],
+\]
+\[
+z_{100}\in
+[0.01102315543067930503955570225200667942\ldots,
+ 0.01102315543067930503955570225400667942\ldots].
+\]
+The derivative intervals on these narrow brackets are
+\[
+N_X'\in[1.58869470417281407612445\ldots\times10^7,
+         1.58869470417281407612446\ldots\times10^7],
+\]
+\[
+Q_Z'\in[3.22778820261983908142134\ldots\times10^9,
+         3.22778820261983908142135\ldots\times10^9].
+\]
+
+At the original broad-bracket midpoints, the finite-mode residual intervals reproduce
+\[
+N_X(0.01445)=305.4862568420\ldots,\qquad
+Q_Z(0.011025)=5948.43854721\ldots.
+\]
+Using the already certified broad-bracket derivative lower bounds gives the diagnostic mean-value contractions
+\[
+I_{a,\rm fin}\subset[0.0144303796905026998311\ldots,0.01445],
+\]
+\[
+I_{z,\rm fin}\subset[0.0110193713433422723749\ldots,0.011025],
+\]
+with the latter intersecting the old certified bracket as \([0.01102,0.011025]\).
+
+The narrowed finite-mode root intervals were then propagated into \(B(0)\), and the previously derived Gaussian omitted-density tails were added to \(B(0)\) and the Taylor remainder. The result is
+\[
+B(0)\in[
+1.5242643113213767978196075763873\ldots\times10^{11},
+1.5242643113213767978196080525414\ldots\times10^{11}],
+\]
+and
+\[
+M(10^{-4})\le1.992104948224582147594937216\times10^{18}.
+\]
+Therefore
+\[
+\boxed{
+B(s)\ge1.4246590639101476904398607156\times10^{11}>0,
+\quad 0\le s\le10^{-4},
+}
+\]
+for the finite characteristic-root/residue model with the analytic density-tail envelopes included.
+
+**Scope:** the characteristic roots and residues themselves were held at their high-precision point values in this run. Their previously certified interval widths have not yet been propagated through the derived residues and the rational expressions for \(B\). The \(10^{-30}\) intervals isolate the finite-mode derived roots; the omitted density tails were included in \(B(0)\) and the Taylor remainder, but not yet in a separate root-shift enclosure. Thus the result is a root-aware finite-mode interval pass with analytic density-tail bounds, not yet the full characteristic-root/residue interval certificate.
+
+Artifacts:
+- robin_origin_root_tail_propagation.py
+- robin_origin_root_tail_propagation_input.json
+- robin_origin_root_tail_propagation_output.txt
+- robin_origin_root_tail_propagation_provenance.json
