@@ -5,7 +5,7 @@
     "research/robin_first_edge_curvature_expectation_identity_check.py": "ba86f7fb9566848c0e403b36dacf56f46f67d1b2",
     "research/robin_first_edge_curvature_expectation_identity_check_output.txt": "78a1e88c147d21d5bda4dee55e23f358bca7f269",
     "research/robin_first_edge_curvature_expectation_input.json": "aa648778ed9a6637794529348af412002a5c5c0e",
-    "research/ROBIN_FIRST_EDGE_CURVATURE_EXPECTATION_REDUCTION.md": "cff685aceb8adbd723590bcd4899e6c5dde6cb7e"
+    "research/ROBIN_FIRST_EDGE_CURVATURE_EXPECTATION_REDUCTION.md": "2ac8a9def7be490d3295814ad9f2c5e9bb9f6b6c"
   },
   "arithmetic": {
     "platform": "ChatGPT Linux container",
@@ -20,13 +20,13 @@
     "zero_crossing_derivative": "Q'=u*h*(u+h)*(Gamma-C_theta)/((u+h)^2+A)",
     "curvature_expectation_X": "C_theta=E_pi0[C_X]-Var_pi0(q_X)",
     "curvature_expectation_Z": "C_theta=E_pi0[C_Ztheta]-Var_pi0(L_theta)",
-    "sufficient_condition": "E_pi0[C_X^+]<Gamma",
+    "sufficient_condition": "E_pi0[C_X^+]<Gamma is a conservative sufficient condition and is superseded as the preferred target by the variance-preserving inequality Var_pi0(q_X)>E_pi0[C_X]-Gamma.",
     "ABL_obstruction": "For theta=1 and t>t_c+z_star, the conditional potential curvature C_X(u)+C_Z(t-u) is negative on (t_c,t-z_star)."
   },
   "dependencies": {
     "X_score_curvature_shape": "research/ROBIN_SCORE_CONVEXITY_LEMMA.md",
     "Z_curvature_unique_zero": "research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md"
   },
-  "scope": "Exact analytic reduction. No interval evaluation of I_X(t,theta) and no first-edge zero-set bracket are claimed yet.",
-  "status": "EXACT_CURVATURE_EXPECTATION_REDUCTION_COMPLETE"
+  "scope": "Exact curvature reduction. The theta=1 exploratory variance-preserving diagnostic is archived separately; its numerical components remain to be outward interval-certified.",
+  "status": "EXACT_CURVATURE_EXPECTATION_REDUCTION_COMPLETE_VARIANCE_ROUTE_PREFERRED"
 }
