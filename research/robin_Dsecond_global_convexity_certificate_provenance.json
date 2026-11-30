@@ -1,0 +1,13 @@
+{
+ "repository":"lm846802297-bit/three-layer-fick-diffusion",
+ "branch":"research/Dprime-origin-certificate-2026-11-30",
+ "source":{"path":"research/robin_Dsecond_global_convexity_certificate.py","git_blob_sha1":"bac4ca6227b83444cbfda0293eb16589509ef561"},
+ "input":{"path":"research/robin_Dsecond_global_convexity_certificate_input.json","git_blob_sha1":"78b7491343fab3e9375af7274342ceebc6b85498"},
+ "native_output":{"path":"research/robin_Dsecond_global_convexity_certificate_output.txt","git_blob_sha1":"d9f83566b95c68fde37c760c307acc16303586ed"},
+ "report":{"path":"research/ROBIN_D_GLOBAL_CONVEXITY_CERTIFICATE.md","git_blob_sha1":"36f1fc47b21a13c5af50ca1067ed115811864522"},
+ "reused_spectral_source":{"path":"research/robin_Dprime_origin_certificate.py","git_blob_sha1":"e618a757bb92f9caef2b71a8c579e51ba578c55c"},
+ "runtime":{"platform":"Linux-6.18.57-x86_64-with-glibc2.41","python":"3.13.5","mpmath":"1.3.0","numpy":"2.3.5","scipy":"1.17.0","interval_digits":60,"root_refinement_digits":90,"visible_cpu_cores":5,"GPU":"not used","wall_seconds":18.55},
+ "method":{"endpoint_boxes":290,"endpoint_box_width":"5e-6","bridge_boxes":11,"bridge_box_width":"5e-6","X_roots":102,"Z_right_roots":150,"interval_residues":true,"analytic_gaussian_tails":true,"root_sign_bisection":true},
+ "results":{"endpoint_minimum_margin":"2.8276021392754316986e12","bridge_minimum_Dsecond_lower":"2.3917551439765852355e13","Dprime_zero_strictly_negative":true,"unique_positive_root":true,"root_bracket":["0.00544947856263531526201977653670049939194086619","0.00544947856263531526202655280027853379465341277"]},
+ "status":"PASS_GLOBAL_D_CONVEXITY_AND_UNIQUE_NONZERO_ROOT"
+}
