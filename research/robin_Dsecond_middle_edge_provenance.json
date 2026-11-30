@@ -55,5 +55,5 @@
   },
   "status": "FULL_CHARACTERISTIC_ROOT_RESIDUE_INTERVAL_TAYLOR_BOX_CERTIFICATE_PASS_ON_1E-4_TO_1E-3",
   "source_path": "research/robin_Dsecond_1e4_to_1e3_certificate.py",
-  "source_note": "Exact source preserved under this immutable run-specific filename; the generic middle-edge source path now contains the subsequent 0.001-0.006 run."
+  "source_note": "Exact executed source archived under run-specific filename."
 }
