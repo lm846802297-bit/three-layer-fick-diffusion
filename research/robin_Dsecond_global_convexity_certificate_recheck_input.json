@@ -1,16 +1,56 @@
 {
-  "benchmark":{"kappa":"4","w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","right_width":"1/2","D_right":"1"},
-  "derived_root_intervals":{
-    "a":["0.014430718006836199680120105507389843155796590278331906853061500643","0.014430718006836199680120105507473073789247981090197518637328537284"],
-    "z_star":["0.011023155430679305039555552206536320590838793108874712260888282311","0.011023155430679305039555852299477038255710629314744732817061282441"]
+  "benchmark": {
+    "kappa": "4",
+    "w1": "25/66", "D1": "25",
+    "w2": "4/33", "D2": "1/4",
+    "right_width": "1/2", "D_right": "1"
   },
-  "spectral_input":{
-    "X_global_roots":102,"X_root_wave_number_halfwidth":"1e-35","X_root_indexing":"Sturm node counts 0 through 101","X_density_modes":100,"X_density_residue_bound":"|B_i|<=3e7*i^2","X_rate_lower_bound":"eta_i>=2.4*i^2",
-    "Z_right_roots":150,"Z_root_wave_number_halfwidth":"1e-30","Z_root_indexing":"Robin Prüfer phase cells R_1 through R_150","Z_density_modes":149,"Z_density_residue_bound":"|A_j|<=265.424329828643*j","Z_rate_lower_bound":"rho_j>=pi^2*j^2",
-    "infinite_tails":"analytic Gaussian envelopes"
+  "derived_root_intervals": {
+    "a": ["0.014430718006836199680120105507389843155796590278331906853061500643", "0.014430718006836199680120105507473073789247981090197518637328537284"],
+    "z_star": ["0.011023155430679305039555552206536320590838793108874712260888282311", "0.011023155430679305039555852299477038255710629314744732817061282441"]
   },
-  "endpoint":{"s_interval":["0","0.00145"],"boxes":290,"box_width":"5e-6","optical_lower":"6*(2/11)^2/s_hi^5 - 9/s_hi^4 - 3631397340.24589142289108734849 - 24279155390910.0911180505203539","regular_terms":["C_Z''(2*z_star-s)","h_X'''(a+z_star-s)","h_X'''(a-z_star+s)"],"acceptance":"Every box optical lower minus same-box sum of the three absolute regular upper bounds is positive"},
-  "bridge":{"r_interval":"[z_star_lower-0.0015,z_star_upper-0.00145]","boxes":11,"maximum_width":"5e-6","Taylor_remainder":"sum of absolute suprema of C_Z'''', C_Z'''', h_X''''', h_X''''' times radius squared over two"},
-  "derivative_formula_correction":{"h_X_fifth_derivative":"r5-6*r0*r4-15*r1*r3-10*r2^2+30*r0^2*r3+120*r0*r1*r2+30*r1^3-120*r0^3*r2-270*r0^2*r1^2+360*r0^4*r1-120*r0^6","verification":"Exact SymPy checks for C_Z'''', h_X'''' and h_X''''' all pass"},
-  "arithmetic":{"python":"3.13.5","mpmath":"1.3.0","numpy":"2.3.5","scipy":"1.17.0","interval_engine":"mpmath.iv","interval_digits":60,"root_refinement_digits":90,"platform":"Linux-6.18.57-x86_64-with-glibc2.41","CPU":"AMD EPYC 9V74; 5 visible cores","GPU":"not used"}
+  "spectral_input": {
+    "X_global_roots": 102,
+    "X_root_wave_number_halfwidth": "1e-35",
+    "X_root_indexing": "Sturm node counts 0 through 101",
+    "X_density_modes": 100,
+    "X_density_residue_bound": "|B_i| <= 3e7*i^2",
+    "X_rate_lower_bound": "eta_i >= 2.4*i^2",
+    "Z_right_roots": 150,
+    "Z_root_wave_number_halfwidth": "1e-30",
+    "Z_root_indexing": "Robin Prüfer phase cells R_1 through R_150",
+    "Z_density_modes": 149,
+    "Z_density_residue_bound": "|A_j| <= 265.424329828643*j",
+    "Z_rate_lower_bound": "rho_j >= pi^2*j^2",
+    "infinite_tails": "analytic Gaussian envelopes"
+  },
+  "endpoint": {
+    "s_interval": ["0", "0.00145"],
+    "boxes": 290,
+    "box_width": "5e-6",
+    "optical_lower_formula": "6*(2/11)^2/s_hi^5 - 9/s_hi^4 - logH0_fourth_abs - log_reflection_fourth_abs",
+    "logH0_fourth_abs": "3631397340.24589142289108734849",
+    "log_reflection_fourth_abs": "24279155390910.0911180505203539",
+    "regular_terms": ["C_Z''(2*z_star-s)", "h_X'''(a+z_star-s)", "h_X'''(a-z_star+s)"],
+    "acceptance": "Every box optical lower minus same-box sum of three absolute regular upper bounds is positive"
+  },
+  "bridge": {
+    "r_interval": "[z_star_lower-0.0015, z_star_upper-0.00145]",
+    "boxes": 11,
+    "maximum_box_width": "5e-6",
+    "Taylor_remainder": "(sum of absolute suprema of C_Z'''', C_Z'''', h_X''''', h_X''''')*radius^2/2",
+    "derivative_identity_check": "SymPy exact checks for C_Z'''', h_X'''' and h_X'''''"
+  },
+  "arithmetic": {
+    "Python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 60,
+    "root_refinement_digits": 90,
+    "platform": "Linux x86_64",
+    "visible_cpu_cores": 5,
+    "GPU": "not used"
+  }
 }
