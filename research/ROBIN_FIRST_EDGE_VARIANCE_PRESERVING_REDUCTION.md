@@ -1,0 +1,155 @@
+# First-edge covariance correction: variance-preserving reduction at theta=1
+
+## 1. Exact identity
+
+For
+\[
+\pi^0_{t,\theta}(du)=
+\frac{f_X(u)f_{Z_\theta}(t-u)}{f_\theta(t)}\,du,
+\quad q_X=(\log f_X)',
+\quad C_X=-q_X',
+\]
+the convolution-curvature identity is
+\[
+\boxed{
+C_\theta(t)=
+\mathbb E_{\pi^0}[C_X(U)]
+-\operatorname{Var}_{\pi^0}(q_X(U)).
+}
+\tag{1}
+\]
+At a zero of \(Q_{\rho_2,\theta}=R_{\rho_2,\theta}''\), upward crossing is equivalent to
+\[
+C_\theta(t)<\Gamma_{\rho_2,\theta}(t).
+\]
+The earlier sufficient condition
+\[
+\mathbb E_{\pi^0}[C_X^+(U)]<\Gamma_{\rho_2,\theta}
+\]
+discards the variance term. The theta=1 diagnostic below shows that this discarded term is quantitatively essential: the compact positive-curvature expectation is about \(4.78\times10^4\), while \(\Gamma\) is about \(1.615\times10^4\). The actual \(C_\theta\), after subtracting the conditional score variance, is about \(1.451\times10^4\).
+
+The correct target is
+\[
+\boxed{
+\operatorname{Var}_{\pi^0}(q_X(U))
+>
+\mathbb E_{\pi^0}[C_X(U)]-\Gamma_{\rho_2,\theta}(t).
+}
+\tag{2}
+\]
+
+## 2. Deterministic partition lower bound for the score variance
+
+Let
+\[
+0=x_0<x_1<\cdots<x_n=t,
+\qquad I_i=[x_{i-1},x_i],
+\]
+and put \(p_i=\pi^0(I_i)\). On the benchmark, the certified score-shape theorem gives \(q_X'(u)<0\) for \(0<u<t_c\), with \(t_c<0.0231\). At the theta=1 edge root, \(t<t_c\), so \(q_X\) is decreasing over the whole conditional interval.
+
+For \(i<j\), monotonicity gives
+\[
+q_X(U_i)-q_X(U_j)
+\ge q_X(x_i)-q_X(x_{j-1}),
+\qquad U_i\in I_i,\ U_j\in I_j.
+\]
+Using the independent-copy identity
+\[
+\operatorname{Var}(q_X(U))
+=\frac12\mathbb E[(q_X(U)-q_X(V))^2],
+\]
+we obtain
+\[
+\boxed{
+\operatorname{Var}_{\pi^0}(q_X(U))
+\ge
+\sum_{i<j}p_ip_j
+\big[q_X(x_i)-q_X(x_{j-1})\big]^2.
+}
+\tag{3}
+\]
+The right side only requires lower bounds on bin masses and endpoint score differences. It does not require global log-concavity of \(\pi^0\).
+
+## 3. Theta=1: 400-mode diagnostic
+
+For the fixed kappa=4 benchmark, the exploratory 400-mode calculation gives
+\[
+\rho_2=87.7085463258298894\ldots
+\]
+and a finite-product first-edge zero at
+\[
+t_{\rm edge}^{(400)}
+\simeq0.0176533967815958445.
+\]
+At this point,
+\[
+h_\theta\simeq173.2412070690,\qquad
+q_\theta\simeq52.4135655870,
+\]
+\[
+\Gamma_{\rho_2,\theta}\simeq16147.04278424,
+\]
+\[
+C_\theta\simeq14506.69436134.
+\]
+Thus the finite-mode crossing margin is positive:
+\[
+\Gamma-C_\theta\simeq1640.34842290.
+\]
+
+The compact positive-curvature expectation over
+\[
+0.001\le u\le t_{\rm edge}^{(400)}-0.001
+\]
+is
+\[
+I_{X,\rm comp}\simeq47805.45559006.
+\]
+Therefore the simple bound \(I_X<\Gamma\) is far too strong.
+
+Partitioning this compact interval into 2000 equal bins, with 8-point Gauss-Legendre evaluation of the bin masses, gives the diagnostic variance lower-bound value
+\[
+V_{\rm bin}^{(400)}\simeq33341.86068069.
+\]
+The variance required to absorb the compact expectation is
+\[
+I_{X,\rm comp}-\Gamma\simeq31658.41280581.
+\]
+The difference is
+\[
+\boxed{
+V_{\rm bin}^{(400)}
+-(I_{X,\rm comp}-\Gamma)
+\simeq1683.44787488>0.
+}
+\tag{4}
+\]
+The two endpoint strips from \(0.0005\) to \(0.001\) contribute approximately \(0.4346\) to \(I_X\); the still smaller optical tails below \(0.0005\) remain to be bounded analytically.
+
+This is a diagnostic, not yet an interval certificate: the 400 characteristic roots were bracketed in double precision, the spectral products and residues were truncated at 400 modes, and the bin quadrature and endpoint tails have not been enclosed outwardly. The close agreement of the 100-, 200-, and 400-mode edge-crossing margins motivates the interval stage.
+
+## 4. Exact next proof task
+
+The next certificate should cover the following three objects on the same time box around the first-edge zero:
+
+1. An upper bound for \(I_X(t,1)\), using interval quadrature on the compact interval and optical reflection bounds on the endpoint tails.
+2. A lower bound for the right side of (3), using interval bin masses and interval endpoint values of \(q_X\).
+3. An interval enclosure of the finite-product and infinite-product spectral tail, sufficient to isolate the true zero of \(Q_{\rho_2,1}\).
+
+The acceptance inequality is
+\[
+\boxed{
+\sum_{i<j}p_ip_j
+[q_X(x_i)-q_X(x_{j-1})]^2
+>
+I_X(t,1)-\Gamma_{\rho_2,1}(t).
+}
+\tag{5}
+\]
+This preserves the variance correction instead of discarding it.
+
+After the theta=1 endpoint is certified, the same construction can be continued over theta. The singular endpoint theta=0 is handled separately by \(C_0=C_X\), while the interior theta-range requires a uniform enclosure of the conditional density and first-edge root curve.
+
+## 5. Reproducibility status
+
+The source, frozen input, and native output are archived alongside this report. The current calculation is exploratory and uses no outward interval root or residue enclosures. No all-theta first-edge crossing theorem is claimed.
