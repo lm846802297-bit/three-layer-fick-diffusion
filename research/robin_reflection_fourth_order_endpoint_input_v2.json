@@ -1,0 +1,45 @@
+{
+  "model": "static equal-resistance three-layer Robin benchmark, kappa=4",
+  "geometry": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1"
+  },
+  "optical": {
+    "delta": "2/11",
+    "d0": "1/3",
+    "alpha": "(d0^2-delta^2)/4",
+    "time_cutoff": "0.0015"
+  },
+  "spectral_root_bounds": {
+    "sqrt_L1": "Q30 interval",
+    "sqrt_R1": "Q30 interval",
+    "sqrt_lambda2": "Q30 interval",
+    "coarse_upper_bounds": {
+      "L1": "14.24",
+      "lambda2": "15.81",
+      "R1_minus_L1": "6.73"
+    }
+  },
+  "arithmetic": {
+    "mpmath_digits": 90,
+    "interval_digits": 70,
+    "engine": "mpmath.iv"
+  },
+  "H0_bounds": {
+    "H0_lower": "0.947006515192",
+    "H0_prime": "45.485344",
+    "H0_second": "explicit formula in source from r'', ell'', j'' bounds"
+  },
+  "reflection": {
+    "J0_J1": "64/sqrt(A)",
+    "J2_J3_J4": "c0-based bound",
+    "c0": "0.0985",
+    "A_min": "d0^2/(2*t0)>37"
+  },
+  "acceptance": "C_Z''(s)=-(log f_Z)''''(s)>0 uniformly for 0<s<=0.0015",
+  "status": "corrected fourth-order differentiated reflection certificate"
+}
