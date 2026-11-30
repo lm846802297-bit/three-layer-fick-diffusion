@@ -5,7 +5,7 @@ from scipy.optimize import brentq
 from scipy.integrate import quad
 
 mp.mp.dps=60
-N=400
+N=int(sys.argv[1]) if len(sys.argv)>1 else 400
 
 def mat(k,h,D):
     z=k*h/mp.sqrt(D); c=mp.cos(z); s=mp.sin(z)
@@ -57,9 +57,9 @@ def right_pair(k):
     return y,yp
 
 start=time.time()
-kg=roots(full,fullf,2800,N+2)
-kr=roots(right,rightf,2800,N+1)
-kl=roots(left,leftf,7200,N+1)
+kg=roots(full,fullf,7*N,N+2)
+kr=roots(right,rightf,7*N,N+1)
+kl=roots(left,leftf,18*N,N+1)
 lam=[x*x for x in kg]; RR=[x*x for x in kr]; LL=[x*x for x in kl]
 c=lam[1]; eta=[lam[i]-c for i in range(2,N+2)]
 rho=[RR[i]-c for i in range(1,N+1)]; sigma=[LL[i]-c for i in range(1,N+1)]
