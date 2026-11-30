@@ -1,0 +1,17 @@
+{
+  "symbols":{"u":"first spectral edge rho_2 > 0","h":"reverse hazard h_theta > 0","q":"density score q_theta","r":"h-q","cov":"Cov_pi0(q_X,L_theta)"},
+  "definitions":{"A":"-h_theta'","C":"-q_theta'","A_X":"-h_X'","C_X":"-q_X'","L_theta":"ell_{Z_theta}(t-u)"},
+  "conditional_measures":{
+    "pi_minus":"F_X(u) f_{Z_theta}(t-u) / F_theta(t)",
+    "pi_zero":"f_X(u) f_{Z_theta}(t-u) / f_theta(t)",
+    "size_bias":"pi_zero = h_X(u) pi_minus / h_theta"
+  },
+  "identities_to_verify":[
+    "A_theta-C_theta = h_theta*(h_theta-q_theta) + Cov_pi0(q_X,L_theta)",
+    "N/h = (u+h)*(A-C)+(u-h)*r^2",
+    "N/h = (u+h)*(Cov_pi0(q_X,L_theta)+Gamma)",
+    "Gamma = r*(h+(u-h)*r/(u+h)) = r*(2*u*h+(h-u)*q)/(u+h)"
+  ],
+  "assumptions":{"theta":"strictly positive for density-based conditional law pi_zero","score_floor":"q_theta > -u","reverse_hazard_decreasing":"r_theta > 0"},
+  "literature":{"title":"Asymmetric Covariance Estimates of Brascamp-Lieb Type and Related Inequalities for Log-concave Measures","doi":"10.1214/11-AIHP462","reusable_result":"One-dimensional p=infinity asymmetric covariance bound |Cov(g,h)| <= integral |g'| dmu * sup |h'|/V'' when dmu proportional to exp(-V) and V''>0."}
+}
