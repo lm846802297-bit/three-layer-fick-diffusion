@@ -1,0 +1,55 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "result": "Strict monotonicity of f_X C_X on (0,0.0015]",
+  "source": {
+    "path": "research/robin_first_edge_left_endpoint_monotonicity.py",
+    "sha256": "737213ffbc3077153c72c755e97168d9887e90aaf815fb881c526af80f8aea64"
+  },
+  "input": {
+    "path": "research/robin_first_edge_left_endpoint_monotonicity_input.json",
+    "sha256": "92b702d6e70b8f877bcbac898ce2662bed652ae4789918fa0f4fd6b63a83c467"
+  },
+  "output": {
+    "path": "research/robin_first_edge_left_endpoint_monotonicity_output.txt",
+    "sha256": "80728cf653150b20831cb82f90d0f557e6dfe85b4b9ccd629f0783c9c3a9a4d7"
+  },
+  "reused_artifacts": [
+    {
+      "path": "research/robin_score_optical_fourth_order_constants.py",
+      "git_blob_sha1": "ceb6ffc7b93ebdd10e181d36470e4dee2f87f04e"
+    },
+    {
+      "path": "research/robin_score_optical_fourth_order_constants_output.txt",
+      "git_blob_sha1": "97b2414482ce2180fc100ac50cfd7826a4182a15"
+    },
+    {
+      "path": "research/robin_brascamp_lieb_short_time_certificate.py",
+      "git_blob_sha1": "223a48a68ca860918f808882b64f8855024392fd"
+    },
+    {
+      "path": "research/robin_brascamp_lieb_short_time_certificate_output.txt",
+      "git_blob_sha1": "4bd91d465f96cce9b9b8b74ea3db8091409aeee9"
+    },
+    {
+      "path": "research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md",
+      "git_blob_sha1": "9cb59b7815dbe37070722040594cd7decb536217"
+    }
+  ],
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 70,
+    "visible_cpu_cores": 5,
+    "gpu": "not used"
+  },
+  "result_values": {
+    "t0": "0.0015",
+    "scaled_margin_lower": "0.00077900924617653836289265064249",
+    "qX_t0_lower": "9553.22711658135536",
+    "CX_t0_lower": "13884158.4328129783"
+  },
+  "status": "PASS_OUTWARD_INTERVAL_MONOTONICITY"
+}
