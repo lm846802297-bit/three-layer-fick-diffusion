@@ -4,15 +4,18 @@
   "result": "Exact finite double-spectral evaluation of five polynomial projection moments",
   "source": {
     "path": "research/robin_first_edge_spectral_moment_exact_sum_check.py",
-    "sha256": "64dbe4b8c045359f226d418621615a9fdb3f7de7b70f3f217e15d3c446f014fa"
+    "sha256": "64dbe4b8c045359f226d418621615a9fdb3f7de7b70f3f217e15d3c446f014fa",
+    "git_blob_sha1": "df51d8d9476162f1e9e2a31636fe7fa1fcbc52fe"
   },
   "input": {
     "path": "research/robin_first_edge_spectral_moment_exact_sum_check_input.json",
-    "sha256": "1eb975c7e9d59a36b121449217f3ea3241c72ca0859139c81a828f5c2cc1ffac"
+    "sha256": "1eb975c7e9d59a36b121449217f3ea3241c72ca0859139c81a828f5c2cc1ffac",
+    "git_blob_sha1": "11f4e3436b098c97e03d098157f72ff0d8419440"
   },
   "output": {
     "path": "research/robin_first_edge_spectral_moment_exact_sum_check_output.txt",
-    "sha256": "6dad934d57f073fab81c4336b8d984d5909566c41ec4636166843a318f032ac1"
+    "sha256": "6dad934d57f073fab81c4336b8d984d5909566c41ec4636166843a318f032ac1",
+    "git_blob_sha1": "0a13e185d038937c4f75a4d7e1160817e3636ab4"
   },
   "reused_artifacts": [
     {
@@ -48,5 +51,9 @@
     "difference": "6.42481167307e-7"
   },
   "status": "PASS_FINITE_MODE_IDENTITY_CHECK_ONLY",
-  "scope": "The finite-mode moment identity is verified; infinite spectral tails and root isolation are not interval certified."
+  "scope": "The finite-mode moment identity is verified; infinite spectral tails and root isolation are not interval certified.",
+  "report": {
+    "path": "research/robin_first_edge_spectral_moment_exact_sum_check.md",
+    "git_blob_sha1": "9f872f9454af590b717a9df0dc954bb98ceb6a31"
+  }
 }
