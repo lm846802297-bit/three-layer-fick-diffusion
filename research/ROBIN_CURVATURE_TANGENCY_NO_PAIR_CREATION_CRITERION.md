@@ -351,3 +351,52 @@ The no-pair-creation problem has now been reduced to the following two scalar te
 If both hold, (9.1) excludes pair birth. If either fails, the full two-region balance (8.2) remains the appropriate criterion.
 
 No uniform-in-\(\theta\) proof of these two tests is claimed here.
+
+
+## 12. Identification of the endpoint history mass with the parameter derivative of the score
+
+The endpoint history mass is not an independent auxiliary quantity. From the exact Lévy-generator score identity,
+\[
+\partial_\theta q_\theta(t)
+=\frac1{f_\theta(t)}
+\int_0^t f_\theta(t-x)
+[q_\theta(t-x)-q_\theta(t)]\Pi_Z(x)\,dx,
+\]
+we have, at any curvature zero \(t_*\),
+\[
+\boxed{
+I(t_*)=\partial_\theta q_\theta(t_*).
+}
+\tag{12.1}
+\]
+More generally,
+\[
+I(r)=\frac1{f_\theta(t_*)}
+\int_0^r f_\theta(t_*-x)
+[q_\theta(t_*-x)-q_\theta(t_*)]\Pi_Z(x)\,dx
+\]
+is the truncated parameter response of the score at \(t_*\).
+
+Thus the simple sufficient condition (9.2) has a direct interpretation:
+\[
+\boxed{
+\partial_\theta q_\theta(t_*)\le0,\qquad
+q_\theta(t_*)\ge(\log\Pi_Z)'(t_*).
+}
+\tag{12.2}
+\]
+If the score at a candidate tangency decreases with the interpolation parameter, while remaining above the Lévy-density score, then the curvature at that tangency moves strictly downward and the local pair-birth mechanism is excluded.
+
+At the tangency itself,
+\[
+q_\theta'(t_*)=q_\theta''(t_*)=0,\qquad q_\theta'''(t_*)=-C_\theta''(t_*)>0
+\]
+for a nondegenerate local maximum of \(C_\theta\). Hence the score is increasing on both sides sufficiently close to \(t_*\), with a cubic stationary inflection. This local geometry is consistent with the one-crossing history shape in Section 8.
+
+Equation (12.1) suggests a more direct route to (9.2): study the sign of the parameter derivative of the score at a candidate tangency, rather than estimating the entire history function. The exact generator formula remains
+\[
+\partial_\theta q_\theta(t_*)
+=\frac1{f_\theta(t_*)}\int_0^{t_*}
+f_\theta(t_*-x)[q_\theta(t_*-x)-q_\theta(t_*)]\Pi_Z(x)\,dx.
+\]
+Its integrand has the same single sign change described in Section 8. A proof of nonpositivity is therefore a one-crossing weighted-mean problem, not a general oscillatory integral problem.
