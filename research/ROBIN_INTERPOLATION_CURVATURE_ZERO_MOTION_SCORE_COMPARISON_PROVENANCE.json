@@ -3,20 +3,22 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_INTERPOLATION_CURVATURE_ZERO_MOTION_SCORE_COMPARISON.md",
-    "git_blob_sha1": "bdf6357907f3a89fde5a383ebef4aca7d2c8dff1"
+    "git_blob_sha1": "62edd1c806d85f907bd6b2d4c6e36bcaa692fd1d"
   },
   "method": "Integration by parts in the exact nonlocal curvature evolution equation at a simple curvature zero, followed by the positive Laplace-mixture representation of the completely monotone Levy density Pi_Z(x)=int exp(-u x)m(u)du.",
   "results": {
     "exact_zero_motion_integral": "partial_theta C_theta(z)=int_0^z W(x) A(x) [q_theta(z)+M(x)] dx",
     "levy_slope": "M(x)=-Pi'_Z/Pi_Z=E_{nu_x}U with nu_x(du)=exp(-ux)m(u)du/Pi_Z(x); M'(x)=-Var_{nu_x}(U)<0.",
     "sufficient_one_point_condition": "q_theta(z_theta)>(log Pi_Z)'(z_theta) implies partial_theta C_theta(z_theta)>0 and z'_theta>0",
-    "small_theta_margin": "q_theta(z_theta)-(log Pi_Z)'(z_theta) = 9/(4 delta^2 theta^2)+o(theta^-2)>0, delta=2/11, conditional on differentiated stable scaling and zero expansion."
+    "small_theta_margin": "q_theta(z_theta)-(log Pi_Z)'(z_theta) = 9/(4 delta^2 theta^2)+o(theta^-2)>0, delta=2/11, conditional on differentiated stable scaling and zero expansion.",
+    "variance_correction": "Exact identity partial_theta C(z)=I(z)[q_theta(z)+M_Pi(z)]+int_0^z I(r) Var_{nu_r}(U) dr, I(r)=int_0^r W(x)A(x)dx. This is weaker than the one-point score gap."
   },
   "limitations": [
     "The one-point score comparison has not been certified for the full parameter range up to theta=1.",
     "The small-theta asymptotic requires uniform differentiated stable scaling and the local zero expansion.",
     "Tangential zero-pair creation has not been excluded.",
-    "The global one-zero theorem for C_theta and final signed-area inequality remain open."
+    "The global one-zero theorem for C_theta and final signed-area inequality remain open.",
+    "A quantitative lower bound for the positive variance-correction integral is still needed to establish z_theta'>0 over the full interpolation interval."
   ],
   "computation": "No new numerical computation, interval calculation, or spectral-root recomputation was run."
 }
