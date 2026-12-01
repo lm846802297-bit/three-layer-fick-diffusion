@@ -923,3 +923,53 @@ Analyticity rules out infinite-order flatness unless \(C_\theta\) is locally ide
 The scalar spectral test is now explicit for every finite tangency order. For the generic nondegenerate case, the strongest available test is (25.1), with the closed cutoff (27.1)–(27.2). The remaining mathematical issue is no longer the derivation of the tail estimate; it is a uniform transversality/compactness result for candidate tangencies, followed by evaluation of the low-frequency versus high-frequency balance.
 
 No candidate tangency has been located or excluded by a new computation in this step.
+
+
+## 30. Direct density-derivative formula for the transversality coefficient
+
+At a tangency,
+\[
+q_\theta'(t_*)=q_\theta''(t_*)=0.
+\]
+Writing \(q=(\log f)'\), the Bell-polynomial identities are
+\[
+\frac{f''}{f}=q'+q^2,\qquad
+\frac{f'''}f=q''+3qq'+q^3,
+\]
+\[
+\frac{f''''}f
+=q'''+4qq''+3(q')^2+6q^2q'+q^4.
+\]
+Hence at the tangency,
+\[
+\boxed{
+q_\theta'''(t_*)
+=\frac{f_\theta''''(t_*)}{f_\theta(t_*)}
+-q_\theta(t_*)^4.
+}
+\tag{30.1}
+\]
+Equivalently, with the curvature numerator
+\[
+Q_\theta(t)=f_\theta(t)f_\theta''(t)-f_\theta'(t)^2,
+\]
+one has \(Q_\theta(t_*)=Q_\theta'(t_*)=0\) and
+\[
+\boxed{
+q_\theta'''(t_*)=\frac{Q_\theta''(t_*)}{f_\theta(t_*)^2}.
+}
+\tag{30.2}
+\]
+Thus a rigorous lower bound on the transversality coefficient can be obtained directly from a fourth-derivative enclosure of the interpolation density and a positive lower bound on \(f_\theta(t_*)\). This avoids differentiating the logarithm four times in interval arithmetic.
+
+For a simple interval box \(T_*\) containing a candidate tangency, a sufficient interval acceptance condition is
+\[
+\inf_{t\in T_*}
+\left[
+\frac{f_\theta''''(t)}{f_\theta(t)}
+-\left(\frac{f_\theta'(t)}{f_\theta(t)}\right)^4
+\right]>0,
+\]
+together with the tangency equations \(Q_\theta=Q_\theta'=0\) enclosed on that box. A uniform positive lower bound over all candidate boxes would supply the missing transversality constant needed in (25.1).
+
+This formula identifies the most economical numerical/analytic input if a later interval stage is justified: \(f_\theta,f_\theta',f_\theta''''\) at the tangency, with the already existing spectral or transfer-matrix derivative machinery. It does not itself provide a lower bound before a candidate tangency box is isolated.
