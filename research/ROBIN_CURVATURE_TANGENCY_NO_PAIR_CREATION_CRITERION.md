@@ -1156,3 +1156,45 @@ while the nondegenerate local-maximum condition becomes
 This formulation preserves posterior correlations and converts the tangency problem into a parameter-dependent Sturm–Liouville Green problem. Positivity of \(K\) alone does not determine the sign of \(H\) when \(C_{Z_\theta}\) changes sign; TP2 controls the number of sign changes of \(H\), not the sign of its second parameter derivative. Hence (34.6) is an exact transversality test, not yet a sign theorem.
 
 The two orthogonality conditions above must be retained when estimating (34.6). This is the Green-operator counterpart of retaining the two posterior cumulant cancellations in Sections 31–32.
+
+
+## 35. Energy form of the Green representation
+
+Let \(L_{t,\theta}=-\frac d{du}(p_{t,\theta}^{-1}\frac d{du})\) with Dirichlet boundary conditions. Besides \(H=L^{-1}[C_{Z_\theta}(t-\cdot)]\), define
+\[
+G_{t,\theta}=L_{t,\theta}^{-1}C_X.
+\]
+Green symmetry and integration by parts give
+\[
+\boxed{
+C_\theta(t)
+=\int_0^t C_X(u)H(u)du
+=\int_0^t\frac{G'(u)H'(u)}{p_{t,\theta}(u)}du.
+}
+\tag{35.1}
+\]
+The individual Green energies are positive:
+\[
+\boxed{
+\int_0^tG(u)C_X(u)du
+=\int_0^t\frac{G'(u)^2}{p_{t,\theta}(u)}du>0,
+}
+\tag{35.2}
+\]
+\[
+\boxed{
+\int_0^tH(u)C_{Z_\theta}(t-u)du
+=\int_0^t\frac{H'(u)^2}{p_{t,\theta}(u)}du>0,
+}
+\tag{35.3}
+\]
+provided the corresponding source is not identically zero.
+
+Thus the curvature \(C_\theta(t)\) is the cross-energy of two nontrivial Green potentials. A tangency imposes
+\[
+\langle G,H\rangle_{L_{t,\theta}}=0,\qquad
+\frac d{dt}\langle G,H\rangle_{L_{t,\theta}}=0,
+\]
+and a local-maximum tangency requires the second derivative of this cross-energy to be negative.
+
+This identifies the geometric content of the two tangency equations: the two Green potentials are orthogonal in the weighted Dirichlet energy inner product, and their cross-energy is stationary as the endpoint \(t\) moves. Positivity of the two self-energies (35.2)–(35.3) does not force the cross-energy or its second derivative to have a fixed sign. The remaining task is to exploit the one-crossing shapes of the two source curvatures to constrain the angle and its variation.
