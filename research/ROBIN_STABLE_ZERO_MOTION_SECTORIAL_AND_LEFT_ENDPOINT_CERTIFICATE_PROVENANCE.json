@@ -1,0 +1,31 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_STABLE_ZERO_MOTION_SECTORIAL_AND_LEFT_ENDPOINT_CERTIFICATE.md",
+    "git_blob_sha1": "80e664512430d98112bf5e9c5c29e66017758ebb"
+  },
+  "inputs": {
+    "transfer_factorization": "ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md, Section 2",
+    "stable_scaling": "ROBIN_INTERPOLATION_CURVATURE_SMALL_THETA_STABLE_SCALING.md",
+    "levy_counting": "ROBIN_INTERPOLATION_CURVATURE_VARIANCE_LOWER_BOUND.md",
+    "stable_zero_motion": "ROBIN_STABLE_LIMIT_EXACT_ZERO_MOTION_DECOMPOSITION.md"
+  },
+  "method": "Exact scaling of the interpolated Laplace transform, sectorial high-frequency expansion of the transfer factors, Fourier inversion with uniform exp(-c sqrt(|xi|)) decay, Weyl bounds for the Levy density, and L1 cancellation at the right optical endpoint.",
+  "results": {
+    "scaled_transform": "hat g_theta(s)=Phi_Z(s/theta^2)^theta",
+    "sectorial_expansion": "log hat g_theta(s)=-delta sqrt(s)+O(theta)+O(theta^2 |s|^-1/2)+O(theta exp[-c sqrt(|s|)/theta])",
+    "fourier_bound": "|hat g_theta(-i xi)|<=C exp(-c2 sqrt(|xi|)) uniformly for small theta and large |xi|",
+    "density_convergence": "g_theta^(k)->g_delta^(k) uniformly on R for every fixed integer k",
+    "left_endpoint_majorant": "C y^(-1/2)",
+    "right_endpoint_control": "Use g_theta(q)[qbar_theta(q)-qbar_theta(zbar)]=g_theta'(q)-qbar_theta(zbar)g_theta(q), then global uniform convergence of g_theta and g_theta' to show uniform integrability.",
+    "weighted_limit": "theta^5 partial_theta C_theta(z_theta)->27/delta^4>0",
+    "small_theta_conclusion": "For sufficiently small positive theta, the local curvature zero branch is simple and z_theta'>0."
+  },
+  "assumptions_and_scope": [
+    "The sectorial transfer expansion is obtained from the exact transfer factors for sufficiently large |s| in a closed sector; its constants are existence bounds, not a new interval-arithmetic numerical certificate.",
+    "The zero branch is the local branch near z_theta/theta^2=delta^2/3.",
+    "This does not prove global uniqueness of C_theta zero for all theta or continuation to theta=1."
+  ],
+  "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
+}
