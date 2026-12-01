@@ -1,0 +1,94 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "result": "Polynomial-projection lower bound for Var_pi0(q_X) at the theta=1 first spectral edge",
+  "theorem_identity": "Var_pi0(q_X) >= (m0*m_qP-m_q*mP)^2/(m0*m_P2-mP^2)",
+  "source": {
+    "path": "research/robin_first_edge_polynomial_variance_projection.py",
+    "git_blob_sha1": "e582a36c2df3c1362930fa37d54c387b9b5e0042"
+  },
+  "input": {
+    "path": "research/robin_first_edge_polynomial_variance_projection_input.json",
+    "git_blob_sha1": "609f71d251b50ef70a9cb658c59050b0138d4564",
+    "sha256": "fd435470cb2df2bf8fea639879b0b1629e5f83e774e204e7c0fa53c9e01a7f9b"
+  },
+  "output": {
+    "path": "research/robin_first_edge_polynomial_variance_projection_output.txt",
+    "git_blob_sha1": "451967035436f5ff37e546afb20d92a9e6e58cb8"
+  },
+  "report": {
+    "path": "research/ROBIN_FIRST_EDGE_POLYNOMIAL_VARIANCE_PROJECTION.md",
+    "git_blob_sha1": "9fcb6fbf74f65d38f7e5e18812bd884f06ed4ccf"
+  },
+  "reused_artifacts": [
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction.py",
+      "git_blob_sha1": "b80c5cb18a49ddb93fa5c2f0646b71dbf73f75a6"
+    },
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction_input.json",
+      "git_blob_sha1": "b855d064dd155b86ce1ed4c5966c53b2c77a1849"
+    },
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction_output.txt",
+      "git_blob_sha1": "cc2e474dcf178ec0e0499530c467e00358b427d1"
+    },
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction_convergence_output.txt",
+      "git_blob_sha1": "d1d646faff8779b42246a8a59c20bc3adc7dbac4"
+    }
+  ],
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "kernel": "6.18.64",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "visible_cpu_cores": 5,
+    "gpu": "not used"
+  },
+  "arithmetic": {
+    "base_spectral_residue_calculation": "mpmath 60 decimal digits",
+    "point_quadrature": "NumPy double-precision Gauss-Legendre, 2000 bins x 8 nodes",
+    "independent_quadrature_checks": [
+      "500 bins x 16 nodes",
+      "1000 bins x 8 nodes",
+      "1000 bins x 12 nodes",
+      "2000 bins x 8 nodes",
+      "2000 bins x 12 nodes",
+      "4000 bins x 8 nodes"
+    ]
+  },
+  "finite_mode_results": [
+    {
+      "N": 100,
+      "variance_lower": "33215.61053674744",
+      "margin": "1020.328322395886"
+    },
+    {
+      "N": 200,
+      "variance_lower": "33154.70853125751",
+      "margin": "1316.669816580266"
+    },
+    {
+      "N": 400,
+      "variance_lower": "33122.81378126366",
+      "margin": "1463.965247027052"
+    },
+    {
+      "N": 800,
+      "variance_lower": "33106.47440952916",
+      "margin": "1537.386829958556"
+    }
+  ],
+  "independent_quadrature_result": {
+    "N": 400,
+    "variance_lower": "33122.8137812636",
+    "ix_compact": "47805.4555900576",
+    "variation_across_six_grids": "below 1e-9 in displayed values"
+  },
+  "status": "EXPLORATORY_DIAGNOSTIC_ONLY",
+  "scope": "The polynomial projection inequality is exact. Its numerical inputs, the first-edge root, finite spectral products, and endpoint estimates are not yet outward interval certified."
+}
