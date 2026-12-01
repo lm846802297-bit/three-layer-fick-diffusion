@@ -758,3 +758,51 @@ All quantities in this test have direct meanings:
 If (21.2) holds and the endpoint score gap \(q_\theta(t_*)+M_\Pi(t_*)\ge0\), Section 9 excludes the local-maximum pair-birth mechanism.
 
 This is a sufficient criterion, not a claim that (21.2) has already been verified for the benchmark. Its advantage is that the entire low-frequency positive mass is controlled by \(J(0)\Pi_Z(a)\), while the high-frequency negative mass has an explicit algebraic lower bound. No assumption of monotonicity of \(m(u)\) is used.
+
+
+## 22. Replacing the remaining Lévy value by the explicit Weyl envelope
+
+The low-frequency bound (19.3) contains \(\Pi_Z(a)\). The already derived global overlap-count envelope
+\[
+m(u)\le a_+\sqrt u+b_+,\qquad u\ge\rho_2,
+\]
+implies
+\[
+\begin{aligned}
+\Pi_Z(a)
+&=\int_{\rho_2}^\infty e^{-au}m(u)du\\
+&\le a_+\int_0^\infty e^{-au}\sqrt u\,du
++b_+\int_0^\infty e^{-au}du\\
+&=\boxed{
+a_+\Gamma(3/2)a^{-3/2}+b_+a^{-1}.
+}
+\end{aligned}
+\tag{22.1}
+\]
+Here \(a=t_*-s_0\) is the sign-change distance, while \(a_+,b_+\) are the fixed Weyl-envelope constants.
+
+Consequently a fully scalar sufficient test for \(I(t_*)<0\) is
+\[
+\boxed{
+J(0)\left[
+a_+\Gamma(3/2)a^{-3/2}+b_+a^{-1}
+\right]
+<
+\frac{a_-f_\theta(t_*)q_\theta'''(t_*)}{60}
+\left(6-\frac{16}{e}\right)U^{-5/2},
+}
+\tag{22.2}
+\]
+where \(U\) satisfies (20.1), and
+\[
+J(0)=f_\theta(t_*)-q_\theta(t_*)F_\theta(t_*),
+\quad
+P(0)=f_\theta(s_0)-q_\theta(t_*)F_\theta(s_0).
+\]
+Thus the Lévy-density evaluation is eliminated from the test. Its inputs are now only:
+- the two time points \(s_0,t_*\);
+- \(f_\theta,F_\theta,q_\theta(t_*)\) at those points;
+- the local tangency coefficient \(q_\theta'''(t_*)\);
+- the fixed upper/lower Weyl constants.
+
+The inequality remains a sufficient criterion and has not yet been numerically or interval-certified for the benchmark.
