@@ -1771,91 +1771,51 @@ Thus the local aligned-rectangle sign test can be evaluated directly from the ar
 The signed nature of the residue measure is essential: ordinary probability inequalities for cumulants cannot be invoked. A rigorous sign determination requires interval enclosures of \(M_1,\ldots,M_4\), including the infinite spectral tail, at the already certified switch intervals. Equation (50.2) is an exact reduction, not yet a sign result.
 
 
-## 51. Exact law-of-total-covariance decomposition at the aligned time
+## 51. Related aligned-score covariance: keep it distinct from the curvature Green covariance
 
-At \(t_{\rm al}=a+z_*\), disintegrate the posterior variable \(U\) by its radius
+The repository also contains a separate aligned-score problem. There, \(a_\psi\) is the minimum of the base score-like function \(\psi_X\), and \(z_*\) is the minimum of \(\ell_Z=(\log f_Z)'\). At \(t_{\rm al}=a_\psi+z_*\), one studies
 \[
-R=|U-a|.
+\psi_T'(t_{\rm al})
+=\operatorname{Cov}_{p_*}(\psi_X(U),\ell_Z(t_{\rm al}-U)).
 \]
-For \(0<r<\min(a,t-a)\), write
+This is not the same covariance as the cumulative-curvature identity
 \[
-p_\pm(r)=p_{t_{\rm al},\theta}(a\pm r),\qquad
-w(r)=p_+(r)+p_-(r),
+C_\theta(t)=\operatorname{Cov}_{p_{t,\theta}}(S_X(U),S_Z(U))
 \]
-and define the conditional side-bias
+in Sections 38–43. In particular, \(a_\psi\) is not the maximum point \(a_C\) of a primitive \(S_X\) satisfying \(S_X'=C_X\). The two alignment times must not be identified.
+
+For the aligned-score problem only, fold \(U\) around \(a_\psi\), put \(R=|U-a_\psi|\), and define the even/odd parts \(\phi_e,\phi_o,\chi_e,\chi_o\) of the centered score observables. With the conditional side bias
 \[
-m(r)=\frac{p_+(r)-p_-(r)}{p_+(r)+p_-(r)}.
+m(r)=\frac{p_*(a_\psi+r)-p_*(a_\psi-r)}
+{p_*(a_\psi+r)+p_*(a_\psi-r)},
 \]
-For the centered observables
-\[
-\phi(u)=\psi_X(u)-\psi_X(a),\qquad
-\chi(u)=\ell_Z(t_{\rm al}-u)-\ell_Z(z_*),
-\]
-define their even and odd parts
-\[
-\phi_e(r)=\frac{\phi(a+r)+\phi(a-r)}2,\quad
-\phi_o(r)=\frac{\phi(a+r)-\phi(a-r)}2,
-\]
-\[
-\chi_e(r)=\frac{\chi(a+r)+\chi(a-r)}2,\quad
-\chi_o(r)=\frac{\chi(a+r)-\chi(a-r)}2.
-\]
-Conditionally on \(R=r\), the side variable \(\varepsilon\in\{-1,+1\}\) has mean \(m(r)\). Hence
-\[
-\mathbb E[\phi\mid R=r]=\phi_e(r)+m(r)\phi_o(r),
-\]
-\[
-\mathbb E[\chi\mid R=r]=\chi_e(r)+m(r)\chi_o(r),
-\]
-and
-\[
-\operatorname{Cov}(\phi,\chi\mid R=r)
-=(1-m(r)^2)\phi_o(r)\chi_o(r).
-\]
-The law of total covariance therefore gives the exact decomposition
+the exact law of total covariance is
 \[
 \boxed{
 \begin{aligned}
-\operatorname{Cov}_p(\phi,\chi)
-={}&\operatorname{Cov}_{w(r)dr}
-\bigl(\phi_e+m\phi_o,\ \chi_e+m\chi_o\bigr)\\
-&+\int_0^{r_{\max}}w(r)(1-m(r)^2)
-\phi_o(r)\chi_o(r)\,dr.
+\psi_T'(t_{\rm al})
+={}&\operatorname{Cov}_{R}
+(\phi_e+m\phi_o,\chi_e+m\chi_o)\\
+&+\mathbb E_R[(1-m^2)\phi_o\chi_o].
 \end{aligned}
 }
 \tag{51.1}
 \]
-The first term is the radial covariance of the conditional means. The second is the within-radius odd correction.
-
-The archived full-spectrum interval certificate gives, for the benchmark \(\kappa=4\),
+The archived full-spectrum interval certificate for this distinct score-covariance problem gives
 \[
-\psi_X'''(a)<0,\qquad C_Z''(z_*)>0,
+\psi_X'''(a_\psi)<0,\qquad C_Z''(z_*)>0,
 \]
 and
 \[
 \boxed{
-\frac{\psi_X'''(a)C_Z''(z_*)}{36}
+\frac{\psi_X'''(a_\psi)C_Z''(z_*)}{36}
 \in[-3.240015088086389352408352281,\,
 -3.240015088086389352393634271]\times10^{18}<0.
 }
 \tag{51.2}
 \]
-Since \(m(r)=O(r)\) and
-\[
-\phi_o(r)=\frac{\psi_X'''(a)}6r^3+O(r^5),\qquad
-\chi_o(r)=\frac{C_Z''(z_*)}6r^3+O(r^5),
-\]
-the within-radius term has a strictly negative local density:
-\[
-(1-m(r)^2)\phi_o(r)\chi_o(r)
-=\frac{\psi_X'''(a)C_Z''(z_*)}{36}r^6+O(r^8)<0
-\]
-for all sufficiently small \(r>0\).
+Thus its within-radius odd correction is strictly negative near \(r=0\). The even radial baseline is positive on the common two-branch interval, and the one-branch tail has positive within-tail covariance; the full aligned score covariance still requires comparison with the negative odd correction and the between-region term.
 
-This is an already certified local contribution, not a sign proof for the full covariance. In particular, the radial covariance in the first line of (51.1) is positive in the archived even-profile baseline and must be compared quantitatively with the negative odd correction. The aligned-time branch-bias root and the full covariance sign remain separate issues.
+This archived result is reusable for the aligned-score derivative \(\psi_T'(t_{\rm al})\), but it does not establish the sign of the curvature covariance in Sections 38–43. The latter uses \(S_X'=C_X\), \(S_Z'=C_{Z_\theta}(t-\cdot)\), and its extrema are located at the curvature switches, not at the score minima.
 
-The useful consequence is that the aligned covariance problem is now split into two mathematically distinct quantities:
-1. a radial covariance of conditional means, retaining the even profiles and the side-bias \(m(r)\);
-2. a within-radius odd correction, whose near-origin coefficient is rigorously negative with the interval enclosure (51.2).
-
-Any proof that estimates only the first term as positive, or only the second term as negative, is incomplete. The required final inequality is the quantitative comparison of these two terms over the full radial interval.
+The two problems can be studied in parallel, but their variables, alignment points, and covariance observables must remain distinct.
