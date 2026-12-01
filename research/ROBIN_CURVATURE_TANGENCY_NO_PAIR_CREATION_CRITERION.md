@@ -400,3 +400,146 @@ Equation (12.1) suggests a more direct route to (9.2): study the sign of the par
 f_\theta(t_*-x)[q_\theta(t_*-x)-q_\theta(t_*)]\Pi_Z(x)\,dx.
 \]
 Its integrand has the same single sign change described in Section 8. A proof of nonpositivity is therefore a one-crossing weighted-mean problem, not a general oscillatory integral problem.
+
+
+## 13. Spectral transform of the parameter-score response at a tangency
+
+The identity \(I(t_*)=\partial_\theta q_\theta(t_*)\) admits a useful spectral representation. Since
+\[
+\Pi_Z(x)=\int_{\rho_2}^\infty e^{-ux}m(u)du,
+\qquad
+m(u)=\sum_{j\ge2}\mathbf1_{[\rho_j,\sigma_j)}(u),
+\]
+Tonelli/Fubini, first with finite spectral truncations, gives
+\[
+\boxed{
+\partial_\theta q_\theta(t_*)
+=\frac1{f_\theta(t_*)}
+\int_{\rho_2}^\infty m(u)J_{t_*,\theta}(u)du,
+}
+\tag{13.1}
+\]
+where
+\[
+J_{t_*,\theta}(u)
+=\int_0^{t_*}f_\theta(s)
+[q_\theta(s)-q_\theta(t_*)]e^{-u(t_*-s)}ds.
+\tag{13.2}
+\]
+Equivalently,
+\[
+\partial_\theta q_\theta(t_*)
+=\frac1{f_\theta(t_*)}
+\sum_{j\ge2}\int_{\rho_j}^{\sigma_j}J_{t_*,\theta}(u)du.
+\tag{13.3}
+\]
+The integral is absolutely convergent. At a nondegenerate tangency, the high-frequency decay derived below is \(u^{-4}\), while \(m(u)=O(\sqrt u)\).
+
+## 14. The tangency improves the spectral tail from \(u^{-2}\) to \(u^{-4}\)
+
+At a nondegenerate local-maximum tangency,
+\[
+q_\theta'(t_*)=q_\theta''(t_*)=0,\qquad
+q_\theta'''(t_*)=-C_\theta''(t_*)>0.
+\]
+Set \(x=t_*-s\) and
+\[
+h(x)=f_\theta(t_*-x)
+[q_\theta(t_*-x)-q_\theta(t_*)].
+\]
+Taylor expansion at \(x=0\) gives
+\[
+h(x)=-\frac{f_\theta(t_*)q_\theta'''(t_*)}{6}x^3+O(x^4).
+\]
+Watson's lemma for the Laplace integral (13.2) therefore yields
+\[
+\boxed{
+J_{t_*,\theta}(u)
+=-\frac{f_\theta(t_*)q_\theta'''(t_*)}{u^4}
++O(u^{-5}),\qquad u\to\infty.
+}
+\tag{14.1}
+\]
+In particular, \(J(u)<0\) for all sufficiently large \(u\). The cubic stationary-inflection geometry of the score removes the \(u^{-2}\) and \(u^{-3}\) terms that occur at a generic endpoint.
+
+At zero frequency,
+\[
+\begin{aligned}
+J(0)
+&=\int_0^{t_*}f_\theta(s)[q_\theta(s)-q_\theta(t_*)]ds\\
+&=f_\theta(t_*)-q_\theta(t_*)F_\theta(t_*),
+\end{aligned}
+\]
+where \(f_\theta(0+)=0\). Thus \(J(0)>0\) whenever
+\[
+q_\theta(t_*)<h_\theta(t_*):=\frac{f_\theta(t_*)}{F_\theta(t_*)}.
+\tag{14.2}
+\]
+In particular, the sufficient condition \(q_\theta(t_*)<0\) guarantees \(J(0)>0\).
+
+## 15. One spectral-frequency crossing at a first tangency
+
+Assume the first-extra-pair geometry of Section 8, so
+\[
+q_\theta(s)-q_\theta(t_*)
+\begin{cases}
+>0,&0<s<s_0,\\
+<0,&s_0<s<t_*,
+\end{cases}
+\]
+for a unique \(s_0\in(0,z)\), and assume (14.2). In the variable \(x=t_*-s\), the positive part of \(h(x)\) is supported in \(x>x_*=t_*-s_0\), while its negative part is supported in \(x<x_*\).
+
+Write
+\[
+J(u)=P(u)-N(u),
+\]
+where \(P,N>0\) are the Laplace transforms of the positive and absolute-negative parts, respectively. Their logarithmic derivatives satisfy
+\[
+\frac{d}{du}\log\frac{N(u)}{P(u)}
+=\mathbb E_{P,u}x-\mathbb E_{N,u}x>0,
+\]
+because the support of \(N\) lies below \(x_*\) and that of \(P\) lies above \(x_*\). Since \(J(0)>0\), we have \(N(0)/P(0)<1\); by (14.1), \(N(u)/P(u)\to\infty\). Therefore there is exactly one \(u_*>0\) such that
+\[
+\boxed{
+J(u)>0\ (u<u_*),\qquad J(u)<0\ (u>u_*).
+}
+\tag{15.1}
+\]
+
+The sign of the parameter response is consequently the competition between the Robin spectral intervals below and above \(u_*\):
+\[
+\boxed{
+I(t_*)=
+\frac1{f_\theta(t_*)}
+\left[
+\sum_{\sigma_j\le u_*}\int_{\rho_j}^{\sigma_j}J(u)du
++\sum_{\rho_j\ge u_*}\int_{\rho_j}^{\sigma_j}J(u)du
++\text{one possible straddling interval}
+\right].
+}
+\tag{15.2}
+\]
+The first sum is positive and the second is negative. The overlap count \(m(u)\) is oscillatory, so the one-crossing property of \(J\) alone does not determine the sign of \(I(t_*)\).
+
+## 16. A rigorous tail-control strategy
+
+Equation (14.1) gives a concrete route to controlling the negative high-frequency contribution. If a uniform remainder estimate establishes
+\[
+J(u)\le-\frac{c_*}{u^4},\qquad u\ge U_*,
+\]
+and the Robin Weyl lower bound gives
+\[
+m(u)\ge a_-\sqrt u,\qquad u\ge U_0,
+\]
+then
+\[
+\boxed{
+\int_{\max(U_*,U_0)}^\infty m(u)J(u)du
+\le-\frac{2a_-c_*}{5}
+\max(U_*,U_0)^{-5/2}.
+}
+\tag{16.1}
+\]
+The positive contribution below \(u_*\) is finite and can be bounded using the exact first spectral intervals and the low-frequency representation of \(J\). Comparing these two certified pieces would determine the sign of \(I(t_*)\) without assuming monotonicity of \(m(u)\).
+
+This is the remaining quantitative task. No sign for the full spectral sum is inferred from the asymptotic tail alone.
