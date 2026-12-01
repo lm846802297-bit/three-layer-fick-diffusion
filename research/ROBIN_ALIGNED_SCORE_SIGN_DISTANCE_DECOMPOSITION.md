@@ -646,3 +646,83 @@ Still open:
 - the full aligned score covariance sign.
 
 The endpoint result is analytic and reuses the existing short-time Robin asymptotics; no new spectral roots or scans are involved.
+
+
+## 17. Strict convexity of the side-bias curvature difference near the optical endpoint
+
+Recall
+\[
+\mathcal D(r)=C_Z(z_*-r)-C_Z(z_*+r)
+-\int_{a-r}^{a+r}h_X''(u)du.
+\]
+Differentiating twice gives
+\[
+\boxed{
+\mathcal D''(r)=
+C_Z''(z_*-r)-C_Z''(z_*+r)
++h_X'''(a-r)-h_X'''(a+r).
+}
+\tag{17.1}
+\]
+Put \(\varepsilon=z_*-r\). The Robin optical expansion
+\[
+C_Z(\varepsilon)
+=\frac{\delta^2}{2\varepsilon^3}
+-\frac{3}{2\varepsilon^2}
++O(\varepsilon^{-1})
+\]
+implies, after differentiating the controlled short-time expansion,
+\[
+C_Z''(\varepsilon)
+=\frac{6\delta^2}{\varepsilon^5}
+-\frac9{\varepsilon^4}
++O(\varepsilon^{-3}).
+\]
+Since \(z_*+r\to2z_*>0\), \(a-r\to a-z_*>0\), and \(a+r\to a+z_*>0\), the remaining terms in (17.1) stay bounded. Hence
+\[
+\boxed{
+\mathcal D''(r)
+=\frac{6\delta^2}{(z_*-r)^5}
++O((z_*-r)^{-4})\longrightarrow+\infty.
+}
+\tag{17.2}
+\]
+In particular, there exists \(\varepsilon_1>0\) such that
+\[
+\mathcal D''(r)>0,\qquad z_*-\varepsilon_1<r<z_*.
+\]
+Thus \(\mathcal D'\) is strictly increasing on a terminal interval. Together with
+\[
+\mathcal D'(r)\to+\infty,
+\]
+this proves that on that terminal interval \(\mathcal D'\) has at most one zero. Therefore \(\mathcal D\) has at most one local minimum there and is strictly increasing after that minimum.
+
+This is stronger than the previous endpoint statement, which only established \(\mathcal D'>0\) sufficiently close to \(z_*\). It still leaves a compact interior interval on which additional extrema of \(\mathcal D\) have not been excluded.
+
+## 18. Global uniqueness reduced to one compact interval
+
+The endpoint data now have the form
+\[
+\mathcal D(0)=0,\quad \mathcal D'(0)<0,
+\]
+\[
+\mathcal D(r)\to+\infty,\quad
+\mathcal D'(r)\to+\infty,\quad
+\mathcal D''(r)>0
+\quad(r\uparrow z_*).
+\]
+Hence \(\mathcal D\) is initially negative and eventually strictly convex and increasing. Its zero set is nonempty and bounded away from both endpoints.
+
+To prove that it has exactly one positive zero, it is sufficient to establish that \(\mathcal D\) has a unique minimum on the whole interval. A convenient sufficient condition is
+\[
+\mathcal D''(r)>0\quad(0<r<z_*),
+\]
+but the local expansion shows this is not true near the origin: \(\mathcal D'(0)<0\) alone does not determine \(\mathcal D''(0)\), and no global convexity claim is made.
+
+The remaining task is therefore localized to a compact interval
+\[
+[r_0,z_*-\varepsilon_1],
+\]
+where \(r_0>0\) is chosen so that the origin expansion fixes \(\mathcal D'<0\) on \((0,r_0]\), and \(\varepsilon_1\) is chosen so that (17.2) fixes \(\mathcal D''>0\) on the terminal interval. On the compact interval, the exact expression (16.1) can be bounded using the existing Robin residue enclosures for \(C_Z'\) and the base score enclosures for \(h_X''\). A one-crossing interval proof for \(\mathcal D'\) there would finish uniqueness of the minimum and then uniqueness of the nonzero root of \(\mathcal D\).
+
+No compact-interval sign certification is claimed in this note.
