@@ -264,3 +264,82 @@ No finite-mode sign inference or point-grid scan is accepted as the proof. No sp
 The scalar inequality governing the zero of \(D_{t,\theta}\) has been identified with strict log-concavity of the first Laguerre expression \(T_X=f_X'^2-f_Xf_X''\), and with a single signed third-order spectral determinant. Its optical and score-minimum endpoint signs are established asymptotically. The full compact-interval sign remains to be certified.
 
 Once \(P_X>0\) is established, the unique zero of \(D_{t,\theta}\) follows analytically from (4.1)--(4.3); the remaining conditional step is to locate the Green-factor zero and compare the two signed areas in the one-dimensional integral for \(q_\theta''\).
+
+
+## 9. Explicit optical proof for the leading transfer-matrix path
+
+The leading optical factor is
+\[
+g_q(t)=\frac{D-2t}{4\sqrt\pi\,t^{5/2}}e^{-D/(4t)},
+\qquad D=\frac{49}{484}.
+\]
+Its score and negative score derivative are
+\[
+q_0(t)=-\frac2{D-2t}-\frac5{2t}+\frac{D}{4t^2},
+\]
+\[
+A_0(t)=-q_0'(t)
+=\frac4{(D-2t)^2}-\frac5{2t^2}+\frac{D}{2t^3}.
+\]
+Factor
+\[
+A_0(t)=\frac{D}{2t^3}a(t),\qquad
+a(t)=1-\frac{5t}{D}+\frac{8t^3}{D(D-2t)^2}.
+\]
+For \(0<t\le t_0=0.0015\), the elementary bounds
+\[
+D>0.101,\qquad D-2t>0.098
+\]
+give, on writing \(r(t)=8t^3/[D(D-2t)^2]\),
+\[
+0<r'(t)<0.06,\qquad 0<r''(t)<80.
+\]
+Consequently
+\[
+0.925<a(t)<1,\qquad a'(t)<-48.9,\qquad 0<a''(t)<80.
+\]
+It follows that
+\[
+(\log a)''=\frac{a''}{a}-\left(\frac{a'}a\right)^2<0.
+\]
+Since \(T_0=g_q^2A_0\),
+\[
+\begin{aligned}
+(\log T_0)''
+&=2q_0'+(\log A_0)''\\
+&=-\frac{D}{t^3}+\frac8{t^2}
+-\frac8{(D-2t)^2}+(\log a)''\\
+&<-\frac{D}{t^3}+\frac8{t^2}<0,
+\end{aligned}
+\]
+where the last inequality uses \(8t<D\) on this interval. Thus the leading optical path already has strict second-level Laguerre concavity throughout \(0<t\le0.0015\), with a large explicit margin.
+
+For the full density write
+\[
+f_X(t)=K_Xe^{ct}g_q(t)[1+w(t)],
+\qquad \ell(t)=\log[1+w(t)].
+\]
+Then
+\[
+\boxed{
+(\log T_X)''
+=(\log T_0)''
++2\ell''
++\left[\log\left(1-\frac{\ell''}{A_0}\right)\right]''.
+}
+\tag{9.1}
+\]
+The factor \(e^{ct}\) disappears after two derivatives. Equation (9.1) isolates the only remaining optical estimate: bound the correction terms using \(w,w',w'',w''',w''''\), including the fourth differentiated reflected-path remainder. The existing short-time derivation already controls the first three derivatives; the fourth derivative is the precise extension required for this criterion.
+
+## 10. Refined compact-interval strategy
+
+The middle-time target can be certified directly through the Hankel determinant \(\mathcal H_3\), rather than by separately enclosing the ratios in \(P_X\). The existing certificate already supplies:
+
+- 82 global characteristic-root enclosures with Sturm--Prüfer indexing;
+- 79 exact residue intervals;
+- an analytic Gaussian tail;
+- common-centre Taylor models and derivative tail bounds through order 12.
+
+The determinant (2.2) requires density derivatives only through fourth order. A common-centre Taylor model for its five products can therefore reuse the existing root/residue dependency. The acceptance condition is a strict negative upper enclosure for \(\mathcal H_3\) on every box in \([0.0015,0.0231]\). This preserves the correlations among \(f_X,\ldots,f_X''''\) and is preferable to independent interval evaluation of \(q_X',q_X'',q_X'''\).
+
+The existing 5,000-point exploration places the smallest sampled \(P_X\) near the simple score minimum, where (3.2) predicts a robust positive endpoint value. The compact certificate should therefore retain a comfortable margin if the Taylor boxes are centred on the same interval partition as the existing \(q_X''\) certificate.
