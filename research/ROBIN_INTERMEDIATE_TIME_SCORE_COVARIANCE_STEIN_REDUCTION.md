@@ -298,7 +298,7 @@ D_{t,\theta}(u)
 \tag{5.3}
 \]
 Thus \(D_{t,\theta}\) is negative near the optical endpoint and positive at \(u_\mu\).
-The current base-score certificates do not yet prove that it has exactly one zero.
+The fourth-order optical estimate and the compact Hankel certificate now prove (P_X>0) on ((0,0.0231]). Since (q_X'<0) and (q_X''>0) on ((0,t_c)), this makes (G_{t,	heta}) strictly decreasing from (+infty) to a negative value at (u_mu). Thus (D_{t,	heta}) has exactly one negative-to-positive zero for every (0<t\le t_c) and every interpolation parameter.
 
 For \(H_{t,\theta}\), the Brownian-bridge Green kernel is TP2. Consequently, if
 \(u\mapsto C_\theta(t-u)\) has one sign change from nonpositive to nonnegative,
@@ -497,3 +497,15 @@ For a fixed \((t,\theta)\), the next scalar checks are now:
 4. Insert the resulting lower bound into the full Schwarzian functional (6.2), retaining its square term.
 
 The first item is the only new base-score shape inequality. The second item uses a one-dimensional conditional integral, and the third uses the same conditional density already needed for the Schwarzian evaluation. No additional spectral roots are required by this reduction.
+
+
+## 11. Updated status after the full Laguerre certificate
+
+The scalar base-score condition (9.7) is now proved on \((0,t_c)\), not merely proposed. Therefore the \(D_{t,\theta}\) factor in the one-dimensional Stein integral has exactly one negative-to-positive zero for every interpolation parameter and every \(0<t\le t_c\).
+
+The remaining proof target is the \(H_{t,\theta}\) factor:
+- establish its one-zero property uniformly in \(\theta\), or an equivalent direct Green-kernel bound;
+- locate its zero relative to \(u_D\);
+- certify the positive-area excess in \(\int_0^tH_{t,\theta}D_{t,\theta}\,du\).
+
+No further proof of \(D\)-zero uniqueness is required.
