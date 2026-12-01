@@ -806,3 +806,35 @@ Thus the Lévy-density evaluation is eliminated from the test. Its inputs are no
 - the fixed upper/lower Weyl constants.
 
 The inequality remains a sufficient criterion and has not yet been numerically or interval-certified for the benchmark.
+
+
+## 27. Closed form for the optimal tail cutoff
+
+The condition in (20.1) is
+\[
+P(0)e^{-aU}\le DU^{-4},
+\qquad D=\frac{c_0c_3}{2}.
+\]
+Let
+\[
+\eta=\frac a4\left(\frac{D}{P(0)}\right)^{1/4}.
+\]
+If \(\eta<e^{-1}\), the larger solution of equality is
+\[
+\boxed{
+U_{\min}=-\frac4aW_{-1}(-\eta).
+}
+\tag{27.1}
+\]
+If \(\eta\ge e^{-1}\), the inequality already holds at \(U=4/a\), so set
+\[
+U_{\min}=4/a.
+\]
+The admissible cutoff is therefore
+\[
+\boxed{
+U=\max\{U_0,\varepsilon^{-1},U_{\min}\}.
+}
+\tag{27.2}
+\]
+This removes the remaining implicit cutoff choice. The only local analytic input is \(H_4\) in (26.1), together with the tangency data.
