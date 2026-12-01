@@ -158,7 +158,7 @@ The Robin spectral representation is
 With
 \[
 \nu_t(du)=
-\frac{e^{-ut}m(u)\,du}{\Pi_Z(t)},
+\frac{e^{-ut}\widetilde m(u)\,du}{\Pi_Z(t)},
 \]
 we have
 \[
