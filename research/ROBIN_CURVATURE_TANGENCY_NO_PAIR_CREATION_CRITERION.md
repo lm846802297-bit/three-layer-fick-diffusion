@@ -1077,3 +1077,82 @@ This gives a complete Bernstein exponent/Bondesson-class subordinator, but the s
 The useful transferable idea is methodological: derive an exact positive-mixture or conditional-probability representation before attempting a derivative sign argument. In the present problem, the posterior mixed-cumulant hierarchy (31.2)–(31.5) is the corresponding exact representation. The missing ingredient remains a sign/variance inequality that uses the Robin interlacing measure rather than a GGC closure theorem.
 
 Reference: J. Eom and J. Park, “Strict unimodality of the exact time-domain diffuse-light response under a Robin boundary condition,” arXiv:2610.21431 (2026), https://app.cochat.ai/from/chatgpt/fetch/papers/10.48550/arxiv.2610.21431.
+
+
+## 34. Green-operator representation of curvature and tangency transversality
+
+Let
+\[
+p_{t,\theta}(u)=\frac{f_X(u)f_{Z_\theta}(t-u)}{f_\theta(t)},\qquad
+P_{t,\theta}(u)=\int_0^u p_{t,\theta}(s)ds,
+\]
+and
+\[
+K_{t,\theta}(u,v)=P_{t,\theta}(u\wedge v)
+[1-P_{t,\theta}(u\vee v)].
+\]
+The one-dimensional covariance Green identity is
+\[
+\operatorname{Cov}(g(U),h(U))
+=\int_0^t\!\!\int_0^t
+g'(u)K_{t,\theta}(u,v)h'(v)\,du\,dv.
+\tag{34.1}
+\]
+Taking \(g=q_X\), \(h(u)=q_{Z_\theta}(t-u)\), gives
+\[
+g'(u)=-C_X(u),\qquad h'(v)=C_{Z_\theta}(t-v).
+\]
+Since \(q_\theta'=\operatorname{Cov}(g,h)\),
+\[
+\boxed{
+C_\theta(t)=
+\int_0^t\!\!\int_0^t
+C_X(u)K_{t,\theta}(u,v)C_{Z_\theta}(t-v)\,du\,dv.
+}
+\tag{34.2}
+\]
+Define
+\[
+H_{t,\theta}(u)=\int_0^tK_{t,\theta}(u,v)C_{Z_\theta}(t-v)dv.
+\]
+Then
+\[
+C_\theta(t)=\int_0^tC_X(u)H_{t,\theta}(u)du.
+\tag{34.3}
+\]
+
+The kernel is the Dirichlet Green function of
+\[
+\boxed{
+-\frac d{du}\left(\frac1{p_{t,\theta}(u)}
+\frac{\partial}{\partial u}K_{t,\theta}(u,v)\right)
+=\delta_v(u),\qquad K(0,v)=K(t,v)=0.
+}
+\tag{34.4}
+\]
+Thus \(H=H_{t,\theta}\) solves
+\[
+\boxed{
+-\frac d{du}\left(\frac{H'(u)}{p_{t,\theta}(u)}\right)
+=C_{Z_\theta}(t-u),\qquad H(0)=H(t)=0.
+}
+\tag{34.5}
+\]
+
+At a candidate tangency,
+\[
+\int_0^{t_*}C_X(u)H_{t_*,\theta}(u)du=0,\qquad
+\int_0^{t_*}C_X(u)\partial_tH_{t,\theta}(u)|_{t_*}du=0,
+\]
+while the nondegenerate local-maximum condition becomes
+\[
+\boxed{
+-\int_0^{t_*}C_X(u)\partial_t^2H_{t,\theta}(u)|_{t_*}du
+=q_\theta'''(t_*)>0.
+}
+\tag{34.6}
+\]
+
+This formulation preserves posterior correlations and converts the tangency problem into a parameter-dependent Sturm–Liouville Green problem. Positivity of \(K\) alone does not determine the sign of \(H\) when \(C_{Z_\theta}\) changes sign; TP2 controls the number of sign changes of \(H\), not the sign of its second parameter derivative. Hence (34.6) is an exact transversality test, not yet a sign theorem.
+
+The two orthogonality conditions above must be retained when estimating (34.6). This is the Green-operator counterpart of retaining the two posterior cumulant cancellations in Sections 31–32.
