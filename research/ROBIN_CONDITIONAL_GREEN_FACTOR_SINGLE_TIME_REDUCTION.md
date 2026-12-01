@@ -193,27 +193,16 @@ Still open:
 No new numerical calculation or spectral-root computation was run.
 
 
-## 8. Exact parameter derivative of the delayed score
+## 8. Exact parameter derivative of the delayed score: endpoint-regular form
 
-The remaining supremum in (3.3) concerns the parameter dependence of \(q_{Z_\theta}(t_c)\). The subordinator generator gives an exact derivative identity.
+The subordinator generator gives an exact derivative identity, but its endpoint singularity must be kept compensated.
 
-For fixed \(t>0\), write \(f_\theta=f_{Z_\theta}\), \(q_\theta^Z=(\log f_\theta)'\), and
-\[
-\overline\Pi_Z(t)=\int_t^\infty\Pi_Z(x)\,dx.
-\]
-The density generator is
+For fixed \(t>0\), write \(f_\theta=f_{Z_\theta}\) and \(q_\theta^Z=(\log f_\theta)'\). The density generator is
 \[
 \partial_\theta f_\theta(t)
 =\int_0^\infty[f_\theta(t-x)-f_\theta(t)]\Pi_Z(x)\,dx,
 \]
-where \(f_\theta(s)=0\) for \(s\le0\). The integral converges because
-\(\int_0^1x\Pi_Z(x)\,dx<\infty\). Dividing by \(f_\theta(t)\),
-\[
-\partial_\theta\log f_\theta(t)
-=\int_0^t\left[\frac{f_\theta(t-x)}{f_\theta(t)}-1\right]\Pi_Z(x)\,dx
--\overline\Pi_Z(t).
-\]
-Differentiating in \(t\), the upper-limit term \(-\Pi_Z(t)\) cancels the derivative \(+\Pi_Z(t)\) of the tail. The endpoint term vanishes because \(f_\theta(0+)=0\). Therefore
+where \(f_\theta(s)=0\) for \(s\le0\). Dividing by \(f_\theta(t)\) and differentiating in \(t\), the upper-limit term cancels the derivative of the Lévy tail. Since \(f_\theta(0+)=0\), this yields
 \[
 \boxed{
 \partial_\theta q_\theta^Z(t)
@@ -223,46 +212,73 @@ Differentiating in \(t\), the upper-limit term \(-\Pi_Z(t)\) cancels the derivat
 }
 \tag{8.1}
 \]
+The integrand is integrable: as \(s\uparrow t\),
+\[
+q_\theta^Z(s)-q_\theta^Z(t)
+=-q_\theta^{Z\,\prime}(t)(t-s)+O((t-s)^2),
+\]
+while \(\Pi_Z(x)\sim\delta_\ell(2\sqrt\pi)^{-1}x^{-3/2}\). Their product is \(O((t-s)^{-1/2})\).
 
-Let \(S_t\) have the truncated density
+Define the finite compensated kernel
 \[
-\Pr(S_t\in ds)=\frac{f_\theta(s)}{F_\theta(t)}\,ds,\qquad 0<s<t.
+\Lambda_Z(x)=x\Pi_Z(x)
+=\sum_{i\ge2}(e^{-\rho_i x}-e^{-\sigma_i x})
+=\int_{\rho_2}^\infty e^{-ux}m(u)\,du.
 \]
-Since
-\[
-\mathbb E[q_\theta^Z(S_t)]
-=\frac1{F_\theta(t)}\int_0^t f_\theta'(s)\,ds
-=\frac{f_\theta(t)}{F_\theta(t)}
-=h_\theta^Z(t),
-\]
-equation (8.1) becomes
+Then (8.1) is equivalently
 \[
 \boxed{
 \partial_\theta q_\theta^Z(t)
-=\frac{F_\theta(t)}{f_\theta(t)}
-\left\{
-\operatorname{Cov}\!\left(q_\theta^Z(S_t),\Pi_Z(t-S_t)\right)
-+[h_\theta^Z(t)-q_\theta^Z(t)]
-\mathbb E[\Pi_Z(t-S_t)]
-\right\}.
+=\frac1{f_\theta(t)}
+\int_0^t f_\theta(s)
+\frac{q_\theta^Z(s)-q_\theta^Z(t)}{t-s}
+\Lambda_Z(t-s)\,ds.
 }
 \tag{8.2}
 \]
-This is an exact one-dimensional covariance formula for the interpolation derivative.
-
-The Robin Lévy density is strictly decreasing and completely monotone:
+All factors in (8.2) are locally integrable at \(s=t\), and the divided difference has the finite limit
 \[
-\Pi_Z(x)=\int_{\rho_2}^\infty e^{-ux}m(u)\,du,\qquad m(u)\ge0.
+\lim_{s\uparrow t}
+\frac{q_\theta^Z(s)-q_\theta^Z(t)}{t-s}
+=-q_\theta^{Z\,\prime}(t)=C_\theta(t).
 \]
-Thus \(s\mapsto\Pi_Z(t-s)\) is strictly increasing and log-convex. If \(q_\theta^Z\) is decreasing on \((0,t)\), the covariance term in (8.2) is nonpositive. If \(q_\theta^Z\) is on its increasing branch throughout \((0,t)\), it is nonnegative. When \(t\) lies beyond the score minimum, the score is U-shaped and the covariance has competing contributions.
 
-Equation (8.2) identifies the exact obstruction to proving monotonicity of \(\theta\mapsto q_{Z_\theta}(t_c)\): it is the competition between the positive mean-gap term \(h_\theta^Z-q_\theta^Z\) and the covariance with the increasing Robin Lévy kernel. No sign for this derivative is asserted here.
-
-A useful sufficient condition for monotonicity is
+For a more explicit curvature decomposition, set
 \[
-\operatorname{Cov}\!\left(q_\theta^Z(S_t),\Pi_Z(t-S_t)\right)
->-[h_\theta^Z(t)-q_\theta^Z(t)]
-\mathbb E[\Pi_Z(t-S_t)].
+\mathcal A_t(s)=
+\frac{q_\theta^Z(s)-q_\theta^Z(t)}{t-s}.
+\]
+Then
+\[
+\mathcal A_t(s)
+=-\frac1{t-s}\int_s^t C_\theta(r)\,dr.
 \tag{8.3}
 \]
-A uniform proof of (8.3) at \(t=t_c\), or a direct bound on (3.3), would close the interpolation endpoint comparison.
+Thus the sign of the parameter derivative is a weighted average of the negative mean curvature over terminal subintervals, with the positive weight \(f_\theta(s)\Lambda_Z(t-s)\).
+
+The exact remaining parameter-shape question is therefore whether
+\[
+\boxed{
+\int_0^t f_\theta(s)\Lambda_Z(t-s)
+\left[-\frac1{t-s}\int_s^t C_\theta(r)\,dr\right]ds
+}
+\tag{8.4}
+\]
+has a fixed sign at \(t=t_c\), or admits a uniform upper/lower bound sufficient to control
+\(\sup_{\theta:z_\theta<t_c}q_{Z_\theta}(t_c)\).
+
+The tempting decomposition into a covariance with \(\Pi_Z(t-S_t)\) plus a mean term is not used: \(\mathbb E[\Pi_Z(t-S_t)]\) diverges because \(\Pi_Z(x)\sim x^{-3/2}\). The compensated formula (8.2) is the correct finite representation.
+
+## 9. Status
+
+Established:
+- the single-time reduction (3.3);
+- the endpoint-regular generator identity (8.1)–(8.4);
+- the exact Lévy-kernel representation \(\Lambda_Z(x)=x\Pi_Z(x)\).
+
+Still open:
+- the uniform one-crossing property of \(C_\theta\);
+- the sign or uniform bound of (8.4) at \(t_c\);
+- the final signed-area inequality (4.1).
+
+No numerical computation or spectrum recomputation was performed.
