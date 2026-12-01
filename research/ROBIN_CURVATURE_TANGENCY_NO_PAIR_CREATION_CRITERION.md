@@ -217,3 +217,45 @@ Not established:
 The next mathematically meaningful step is to bound the signed history \(I(r)\) on the full interval by splitting it at the first curvature switch and at the unique earlier solution of \(q_\theta(s)=q_\theta(t_*)\), when that solution exists. This directly targets the only unresolved sign mechanism in (2.2).
 
 No spectral roots were recomputed and no numerical scan was performed.
+
+
+## 8. The history function has at most one sign change at a first extra-pair tangency
+
+Assume the original first switch \(z\) is already present and that a candidate nondegenerate local-maximum tangency \(t_*>z\) occurs before any other curvature zero. Then
+\[
+C_\theta(s)>0\quad(0<s<z),\qquad
+C_\theta(s)<0\quad(z<s<t_*),
+\]
+with \(C_\theta(t_*)=C_\theta'(t_*)=0\). Since \(q_\theta'=-C_\theta\), the score decreases on \((0,z)\) and increases on \((z,t_*)\). Also \(q_\theta(0+)=+\infty\). Hence there is a unique \(s_0\in(0,z)\) satisfying
+\[
+q_\theta(s_0)=q_\theta(t_*).
+\]
+It follows that
+\[
+A(x)=q_\theta(t_*-x)-q_\theta(t_*)
+\begin{cases}
+<0,&0<x<t_*-s_0,\\
+>0,&t_*-s_0<x<t_*.
+\end{cases}
+\tag{8.1}
+\]
+Because \(W(x)>0\), \(I'(x)=W(x)A(x)\) has exactly one sign change, from negative to positive. Since \(I(0)=0\), the history function \(I\) first strictly decreases and then strictly increases. In particular:
+- \(I(x)<0\) up to and including its unique minimum;
+- \(I\) has at most one zero after that minimum;
+- if \(I(t_*)\le0\), then \(I(x)<0\) for every \(0<x<t_*\).
+
+Thus the signed variance correction in (2.2) has at most one sign change in its integrand \(I(r)V_\Pi(r)\), also from negative to positive. This is a substantial reduction of the global tangency test: the positive and negative parts cannot alternate repeatedly under the stated one-switch history geometry.
+
+If \(I(t_*)>0\), denote its unique zero by \(r_I\in(t_*-s_0,t_*)\). Then the no-pair-creation condition becomes the single balance
+\[
+\boxed{
+\int_{r_I}^{t_*}I(r)V_\Pi(r)dr
+<
+-I(t_*)[q_\theta(t_*)+M_\Pi(t_*)]
++\int_0^{r_I}|I(r)|V_\Pi(r)dr.
+}
+\tag{8.2}
+\]
+The left side is the positive late-history variance contribution; the final integral is the negative early-history contribution. The inequality (8.2) is equivalent to \(\partial_\theta C_\theta(t_*)<0\).
+
+This does not yet prove (8.2), but it removes the possibility of multiple alternating history contributions and identifies the only two competing regions.
