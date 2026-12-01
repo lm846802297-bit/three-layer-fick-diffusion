@@ -26,7 +26,7 @@
     "unique_D_zero_for_t_le_tc": true,
     "full_P_X_interval": true
   },
-  "status": "P_X>0 on (0,0.0231] is proved by the fourth-order optical remainder and compact Hankel certificate. The conditional D factor has exactly one negative-to-positive zero for all theta and t<=t_c. Remaining: H-zero location and integral-area positivity.",
+  "status": "PASS: P_X>0 on (0,0.0231], and D_{t,theta} has exactly one negative-to-positive zero for all interpolation parameters and 0<t<=t_c. The remaining proof target is q_theta''=int H D>0 via Green-factor zero location and signed-area comparison.",
   "optical_leading_path_log_concavity_derived": true,
   "optical_full_path_remainder_certified": false,
   "compact_interval_hankel_certificate": {
