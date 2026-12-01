@@ -5,7 +5,7 @@
   "base_commit": "9b7d72e34a897d8d5f14efc7a75f756a8971f1a5",
   "derivation_commit": "9b7d72e34a897d8d5f14efc7a75f756a8971f1a5",
   "source_file": "research/ROBIN_SCORE_CURVATURE_LAGUERRE_SECOND_LEVEL_REDUCTION.md",
-  "source_blob_sha": "",
+  "source_blob_sha": "22872145efee48b9b2435daa9323b4a72ac2a034",
   "index_commit": "e5f4cb43b193fb30b21a0a7e12058915053a2e6f",
   "method": "Exact analytic identities, Cauchy-Binet spectral determinant expansion, endpoint asymptotics, and literature comparison. No new numerical calculation executed.",
   "reused_artifacts": {
