@@ -9,7 +9,7 @@
   "results": {
     "for_t_le_z_theta": "q_theta(t)=E[q_Ztheta(t-U)]>q_Ztheta(t) because q_Ztheta is decreasing on (0,z_theta).",
     "for_z_theta_lt_t_le_tc": "q_Ztheta(t)<=q_Ztheta(tc), while q_theta(t)>q_X(t)>=q_X(tc).",
-    "sufficient_fixed_time_condition": "q_X(tc)>sup_{0<theta<=1} q_Ztheta(tc)",
+    "sufficient_fixed_time_condition": "q_X(t_c)>sup_{theta:z_theta<t_c} q_Ztheta(t_c); parameters with z_theta>=t_c are already covered by the decreasing-score case.",
     "consequence": "H_{t,theta}(u)>0 for all 0<u<t<=tc; the q_theta'' integral reduces to one signed-area comparison at the unique D zero."
   },
   "existing_endpoint_evidence": {
