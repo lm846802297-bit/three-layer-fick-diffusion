@@ -1,0 +1,50 @@
+ROBIN_SCORE_HANKEL3_MIDDLE_INTERVAL_CERTIFICATE
+STATUS: PASS
+Benchmark: static equal-resistance three-layer Robin, kappa=4.
+Geometry: w1=25/66, D1=25; w2=4/33, D2=1/4; right half width=1/2, Dright=1.
+
+Target determinant:
+H3 = f f'' f'''' - f (f''')^2 - (f')^2 f'''' + 2 f' f'' f''' - (f'')^3.
+Identity: H3 = - f^3 P_X, where P_X=(q_X'')^2-q_X' q_X'''-2(q_X')^3.
+
+Spectral input reused from the archived middle-time certificate:
+Global characteristic roots: 82 interval-enclosed roots.
+Root isolation: 50-digit outward interval arithmetic; bracket half-width 1e-30.
+Root indexing: interval Sturm-Pruefer node counts exactly 0,...,81.
+Finite residues: B_i for i=2,...,80 (79 residues).
+Analytic tail starts at i=81.
+Tail bounds: |B_i|<=3e7 i^2; eta_i>=14 i^2; eta_i<=100*pi^2 i^2 for i>=81.
+Right first-root wave-number bracket reused unchanged from the source certificate.
+
+Interval arithmetic:
+mpmath 1.3.0; 70 decimal digits for root refinement; mpmath.iv 50-digit outward interval arithmetic.
+Taylor degree: 8.
+Taylor derivative remainder order: 9.
+Uniform bound: |H3^(9)(t)| <= 9.817402723437286394822080746857397830798412725686132191e64.
+Time interval: [0.0015,0.0231].
+Boxes: 2161 contiguous common-centre Taylor boxes.
+Maximum box width: 9.995372512725590004627487274409995372512725590004627487274409995372502e-6.
+Maximum Taylor remainder: 526204395203.8361124881608994147273013599652229201116377.
+
+Chunked execution, with no gaps or overlaps:
+[0,400): PASS; maximum H3 upper bound -51479903080144.75034480030311763106672077031872476062423.
+[400,800): PASS; maximum H3 upper bound -678204553238722890.6879695671004758235764002060667869565.
+[800,1200): PASS; maximum H3 upper bound -5202257265095891.323272843795142715663815431201888488303.
+[1200,1300): PASS; maximum H3 upper bound -3277997997067238.44258849243444611023319118727779984127.
+[1300,1400): PASS; maximum H3 upper bound -2348678144484676.80021419569481072954665247518174751024.
+[1400,1600): PASS; maximum H3 upper bound -1181335590567545.124985915980735771630544939329369014001.
+[1600,1900): PASS; maximum H3 upper bound -358900030025664.4811758554100735547561656130675136355132.
+[1900,2161): PASS; maximum H3 upper bound -119507646290485.2362607526858795436948933351327995211379.
+
+Global acceptance result:
+Every box has a strictly negative outward upper enclosure.
+The maximum upper bound over all 2161 boxes is
+H3(t) <= -51479903080144.75034480030311763106672077031872476062423 < 0.
+Therefore P_X(t)>0 throughout [0.0015,0.0231], since f_X(t)>0.
+
+This certifies the compact-interval part of the second-level Laguerre criterion. On the subinterval where q_X'<0, it proves G'=-P_X/(2q_X'^2)<0. The short-time interval (0,0.0015] remains to be certified for P_X itself; the existing short-time q_X'' estimate does not supply the required fourth-order reflection remainder.
+
+Runtime environment:
+Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0.
+Linux 6.18.64 x86_64; 5 online CPU cores; no GPU.
+Total recorded wall time across eight chunk runs: approximately 74.8 seconds.
