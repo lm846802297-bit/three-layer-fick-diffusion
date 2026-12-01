@@ -32,27 +32,27 @@ Suppose that on \((0,T_0]\),
 q_X'(u)<0,\qquad q_X''(u)>0.
 \tag{2.1}
 \]
-Then both \(q_X\) and \(q_X'\) are decreasing functions. For any probability law \(\mu\) on \((0,t)\), \(t\le T_0\), the independent-copy identity gives
+Here \(q_X\) is decreasing but \(q_X'\) is increasing. They are oppositely monotone. For any probability law \(\mu\) on \((0,t)\), \(t\le T_0\), the independent-copy identity gives
 \[
 \operatorname{Cov}_\mu(q_X(U),q_X'(U))
 =\frac12\mathbb E[
 (q_X(U)-q_X(V))(q_X'(U)-q_X'(V))]
-\ge0.
+\le0.
 \tag{2.2}
 \]
-The inequality is strict for a non-degenerate law because both functions are strictly decreasing.
+The inequality is strict for a non-degenerate law when both monotonicities are strict.
 
-Applying this to \(\pi^0_{t,\theta}\), equation (1.2) yields the exact lower reduction
+Applying this to \(\pi^0_{t,\theta}\), equation (1.2) gives the upper reduction
 \[
 \boxed{
-q_\theta''(t)\ge
+q_\theta''(t)\le
 \mathbb E_{\pi^0_{t,\theta}}q_X''(U)
 +\kappa_{3,\pi^0_{t,\theta}}(q_X(U)),
 \qquad 0<t\le T_0.
 }
 \tag{2.3}
 \]
-Thus the covariance term is already favorable throughout the interval where the base score is decreasing and convex. The only potentially adverse term in \(q_\theta''\) is the conditional third cumulant.
+Thus the covariance term is adverse for a lower bound on \(q_\theta''\). Its magnitude must be retained or bounded from below; the favorable base curvature and the conditional third cumulant must overcome this negative covariance.
 
 The sign of this third cumulant is not determined by monotonicity and convexity alone. It must be bounded quantitatively for the actual Robin conditional law.
 
@@ -105,7 +105,7 @@ The main theorem already has \(\Delta(t)>0\) for \(0<t\le z_*<0.01103\), and uni
 
 ## 5. Next proof target
 
-The next quantitative task is not to estimate all terms in (1.2) independently. It is to enclose the single conditional cumulant
+The next quantitative task is to enclose the covariance and third cumulant jointly, together with the positive mean curvature term
 \[
 \kappa_{3,\pi^0_{t,\theta}}(q_X)
 =\mathbb E[(q_X-\mathbb E q_X)^3]
@@ -117,4 +117,4 @@ together with \(\mathbb E q_X''\), retaining their common conditional measure. U
 -3\mathbb E[q_X]\mathbb E[q_X^2]
 +2(\mathbb E[q_X])^3.
 \]
-The acceptance test is (3.1) uniformly on a compact \((t,\theta)\)-rectangle. If it fails, retain the exact positive covariance term from (1.2) rather than replacing it by zero.
+The acceptance test is (3.1) uniformly on a compact \((t,\theta)\)-rectangle. The covariance is nonpositive on the decreasing-score/convex-score interval, so it must be included with its correct sign rather than discarded.
