@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CONDITIONAL_GREEN_FACTOR_SINGLE_TIME_REDUCTION.md",
-    "git_blob_sha1": "d41a6f25cfb661ad45bd209ef1453f3e7d99c5a2"
+    "git_blob_sha1": "23a41003f9de14f5a2d5129add1e7d0596a0c503"
   },
   "method": "Exact conditional-score identities and monotonicity on either side of the unique curvature switch.",
   "results": {
@@ -11,7 +11,8 @@
     "for_z_theta_lt_t_le_tc": "q_Ztheta(t)<=q_Ztheta(tc), while q_theta(t)>q_X(t)>=q_X(tc).",
     "sufficient_fixed_time_condition": "q_X(t_c)>sup_{theta:z_theta<t_c} q_Ztheta(t_c); parameters with z_theta>=t_c are already covered by the decreasing-score case.",
     "consequence": "H_{t,theta}(u)>0 for all 0<u<t<=tc; the q_theta'' integral reduces to one signed-area comparison at the unique D zero.",
-    "parameter_derivative_identity": "Endpoint-regular generator identity: partial_theta q_Ztheta(t)=f_theta(t)^(-1) int_0^t f_theta(s) [(q_Ztheta(s)-q_Ztheta(t))/(t-s)] Lambda_Z(t-s) ds, with Lambda_Z=x Pi_Z."
+    "parameter_derivative_identity": "Endpoint-regular generator identity: partial_theta q_Ztheta(t)=f_theta(t)^(-1) int_0^t f_theta(s) [(q_Ztheta(s)-q_Ztheta(t))/(t-s)] Lambda_Z(t-s) ds, with Lambda_Z=x Pi_Z.",
+    "spectral_frequency_kernel": "Under the one-minimum assumption on q_Ztheta and q_Ztheta(t)<0<q_Ztheta'(t), J_ttheta(u)=int f(s)(q(s)-q(t)) exp[-u(t-s)]ds has exactly one positive-to-negative crossing in u. Parameter derivative is the spectral interval sum sum_i int_{rho_i}^{sigma_i}J(u)du."
   },
   "existing_endpoint_evidence": {
     "qX_at_0_0231_interval": "[-45.66486751306323,-45.66486751306322]",
@@ -30,8 +31,9 @@
   ],
   "computation": "No numerical computation or spectrum recomputation performed.",
   "open_items": [
-    "Uniform one-crossing of C_theta over theta, or a direct alternative sufficient for the H positivity theorem.",
-    "Prove the covariance lower bound (8.3) at t=t_c, or directly enclose sup_{theta:z_theta<t_c} q_Ztheta(t_c).",
+    "Prove the one-minimum property of q_Ztheta uniformly in theta, or restrict this lemma to parameters where it is certified.",
+    "Bound the positive spectral-interval contributions below u_* against the negative contributions above u_* to determine sign of partial_theta q_Ztheta(t_c).",
+    "Prove the endpoint score gap and uniform curvature switch needed for H>0.",
     "Certify the final signed-area inequality at the unique D zero."
   ]
 }
