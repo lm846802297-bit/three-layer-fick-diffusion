@@ -91,11 +91,32 @@ The exact counting function has
 m(u)=\frac{\delta_\ell}{\pi}\sqrt u+O(1),
 \qquad \delta_\ell=\frac2{11}.
 \]
-For a quantitative implementation, suppose the already established Prüfer/Weyl enclosure is written as
+An explicit global envelope follows immediately from the already certified right-half Prüfer cells
 \[
-m(u)\le a\sqrt u+b,\qquad u\ge\rho_2,
+(2j-1)\pi<k_{R_j}<2j\pi.
 \]
-with explicit constants \(a,b\ge0\). Then
+If \(\rho_j=R_j-c\le u\), then \(k_{R_j}\le\sqrt{u+c}\), so
+\[
+(2j-1)\pi<\sqrt{u+c}.
+\]
+Since every active overlap interval must satisfy \(\rho_j\le u\),
+\[
+m(u)\le \#\{j\ge2:\rho_j\le u\}
+\le\frac{\sqrt{u+c}}{2\pi}+\frac12
+\le\frac{\sqrt u}{2\pi}
++\left(\frac12+\frac{\sqrt c}{2\pi}\right).
+\]
+Thus one may take the fully explicit constants
+\[
+\boxed{
+a=\frac1{2\pi},\qquad
+b=\frac12+\frac{\sqrt c}{2\pi},
+}
+\tag{3.0}
+\]
+where \(c=\lambda_2\) is already enclosed in the archived root certificate.
+
+Then
 \[
 \begin{aligned}
 \Pi_Z(r)
