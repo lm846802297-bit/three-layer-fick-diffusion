@@ -2,6 +2,7 @@
 \documentclass[UTF8,a4paper,zihao=-4,linespread=1.25,fontset=fandol]{ctexart}
 \usepackage[left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,tabularx,xcolor,fancyhdr}
+\usepackage{placeins}
 \usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal]{hyperref}
 \hypersetup{pdftitle={三层 Fick 扩散中累计捕获次序的反转},pdfsubject={零点的全时间计数与晚时穿越的精确指定}}
 \ctexset{section={name={},number=\arabic{section},format=\large\bfseries\raggedright,
@@ -52,7 +53,8 @@
 在另一组有限正参数附近，最终捕获差和前两个谱系数构成局部坐标。
 给定任意 $\tau_1<\tau_2<\tau_3$，对每个充分大的 $T$，都能使仅有的三个穿越
 恰好位于 $T+\tau_1,T+\tau_2,T+\tau_3$，同时保持区间长度和右层扩散系数固定。
-由此，三层是产生累计捕获反超的最少层数。整个三层参数族的最大反超次数仍是开放问题。
+由此，三层是产生累计捕获反超的最少层数。对一个最终捕获量相等的试样，我们还证明了
+反向风险率的导数次序、壁面导数比的单峰性及恰好一次反超。整个三层参数族的最大反超次数仍是开放问题。
 
 \smallskip
 \noindent\textbf{关键词}\quad 分层扩散，Robin 边界，累计捕获概率，Sturm--Liouville 谱，区间算术
@@ -64,7 +66,8 @@ In a two-layer medium the wall in the faster material leads at every positive ti
 We exhibit a three-layer medium with exactly three simple reversals and give certified time intervals for all three.
 At a second geometry the limiting capture difference and the first two modal amplitudes form local coordinates.
 For any three distinct offsets and every sufficiently large common translation, material and wall parameters can be chosen so that the translated times are precisely the only crossings.
-The length and the reference diffusivity stay fixed. For one rational sample the certified capture difference between consecutive crossings is of order $10^{-29}$.\par}
+The length and the reference diffusivity stay fixed. For a separate sample with equal limiting captures,
+we prove a strict reversed-hazard derivative inequality, unimodality of the wall derivative ratio, and exactly one capture reversal.\par}
 
 \section{哪一侧先捕获，哪一侧最终领先}
 
@@ -94,7 +97,8 @@ $A_L(t)+A_R(t)+\int_0^1p(x,t)\dd x=1$。本文把 $\Delta$ 的严格变号称为
 和外边界首次离开问题\cite{bressloff}。这里采用理想接触界面，研究两个壁面通量积分之差的零点。
 正的实 Laplace 变换对变号数的限制与广义 Descartes 符号法则有关\cite{tokarev}。
 我们在第~\ref{sec:fixed} 节直接证明所需的一维形式。全文用 $\Delta$ 表示实际捕获差。
-附录~\ref{sec:edge} 另用 $Q$ 研究一个与谱比较有关的辅助函数。
+附录~\ref{sec:edge} 另用 $Q$ 研究一个与谱比较有关的辅助函数。附录~\ref{sec:comparison-fixed}
+直接比较静态打平试样的两个壁面响应，给出该试样的全部穿越。
 
 \section{壁面响应与两层介质的比较}\label{sec:comparison}
 
@@ -266,5 +270,6 @@ $(8.66518,8.66522)$ & $(0.023891,0.023918)$ & $+$ & 极小值穿过零，一对�
 \input{late-results}
 \input{certificate-details}
 \input{edge-comparison}
+\input{benchmark-comparison}
 \input{references}
 \end{document}

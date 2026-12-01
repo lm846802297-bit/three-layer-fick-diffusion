@@ -30,9 +30,9 @@ def geometry(ctx):
     return v(4), layers
 
 
-def omitted_tail(order, t, shift):
+def omitted_tail(order, t, shift, count=MODE_COUNT):
     """Absolute tail for derivatives of either F or I, optionally scaled."""
-    j = MODE_COUNT
+    j = count
     lower = I("2.4")*j*j
     exponent = I(order) + I(3)/2
     assert iv.pi**2/4 > I("2.4") and lower*t > exponent

@@ -67,6 +67,36 @@ def check_edge():
         assert direction*result[0] > 0 and abs(result[1]-result[0]) < mp.mpf("1e-45")
         print("Q", endpoint, *[mp.nstr(x,24) for x in result])
 
+    b = mp.findroot(lambda k:mp.cos(k*half)+4*mp.sin(k*half)/k,(4.5,4.6))**2
+    def tilted(s, channel):
+        z = s-c
+        yl,yr,w = responses(z,left,kappa)
+        y, root = (yr,b) if channel=="X" else (yl,a)
+        return y/w*(1+z/l)*(1+z/c)/(1+z/root)
+    def wall(s, right_wall):
+        yl,yr,w = responses(s,left,kappa)
+        return (yl if right_wall else yr)/w*(1+s/l)
+    for method in ("cohen","dehoog"):
+        def inverse(fun, time):
+            return mp.invertlaplace(fun,mp.mpf(time),method=method)
+        hprime = []
+        for ch in ("X","T"):
+            vals = [inverse(lambda s:s**j*tilted(s,ch),".01") for j in (-1,0,1)]
+            F,f,fp = vals
+            hprime.append(fp/F-(f/F)**2)
+        assert 75086 < hprime[0]-hprime[1] < 75088
+        print(method,"h_X'-h_T' at 0.01",mp.nstr(hprime[0]-hprime[1],20))
+        for endpoint, sign in [(".03438558099586",1),(".03438558099587",-1)]:
+            d,n = (inverse(lambda s:wall(s,right_wall),endpoint) for right_wall in (False,True))
+            dp,np = (inverse(lambda s:s*wall(s,right_wall),endpoint) for right_wall in (False,True))
+            assert d>0 and sign*(np*d-n*dp)>0
+        for endpoint, sign in [(".06411105444155",1),(".06411105444156",-1)]:
+            def diff(s):
+                yl,yr,w = responses(s,left,kappa)
+                return kappa*(yr-yl)/(s*w)
+            assert sign*inverse(diff,endpoint)>0
+        print(method,"raw wall transfers: verified signs at both maximum and capture brackets")
+
 
 if __name__ == "__main__":
     check_capture()

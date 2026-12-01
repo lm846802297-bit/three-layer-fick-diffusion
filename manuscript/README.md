@@ -1,10 +1,10 @@
 # 三层 Fick 扩散中累计捕获次序的反转
 
-这是一篇中文数学论文，附英文题名和摘要。源点位于区间中点，界面理想，两壁采用相同的正 Robin 反应性。论文给出两层介质的全时间排序、三层介质恰好反超三次的定理，以及三个晚时零点的精确指定定理。全三层参数族的反超总数上界仍然开放。
+这是一篇中文数学论文，附英文题名和摘要。源点位于区间中点，界面理想，两壁采用相同的正 Robin 反应性。论文给出两层介质的全时间排序、三层介质恰好反超三次的定理，以及三个晚时零点的精确指定定理。对一个静态打平试样，附录 D 还给出反向风险率的全时间导数比较、壁面导数比的单峰性与唯一实际反超。全三层参数族的反超总数上界仍然开放。
 
 ## 阅读和修改
 
-`three_layer_capture.pdf` 是成稿。主文件为 `three_layer_capture.tex`，其余四个 `.tex` 文件为正文后半部、证明附录与参考文献。`figures/` 保存两幅可缩放的矢量图。稿件未指定作者和投稿期刊。
+`three_layer_capture.pdf` 是成稿。主文件为 `three_layer_capture.tex`，其余五个 `.tex` 文件为正文后半部、证明附录与参考文献。`figures/` 保存两幅可缩放的矢量图。稿件未指定作者和投稿期刊。
 
 从全新解压的源码开始，在包含主文件的 `manuscript/` 目录连续运行以下命令三遍，以稳定交叉引用。
 
@@ -33,8 +33,9 @@ python manuscript/make_figures.py
 | 三个晚根的临界点 | `late_triple.py`、`check_manuscript_brackets.py` | Krawczyk 包含、谱编号、全时间覆盖和晚时上界 |
 | 1.02、1.04、1.06 附近的显式有理试样 | `design_prescribed_example.py`、`certify_prescribed_example.py` | 前者确定 54 位十进制输入。后者独立认证全时间恰有三根，每个时间夹区半宽为 10⁻¹² |
 | 静态打平试样的辅助曲率零点 | `certify_theta_one_edge.py` | κ=4、θ=1、t≥0.01。加入解析谱尾后，曲率恰好上穿一次 |
+| 同一静态打平试样的全时间导数比较与单峰性 | `certify_benchmark_comparison.py` | κ=4，全部正时间。两端反向风险率满足严格导数次序，壁面导数比在正值区间严格对数凹，实际累计捕获量恰好反超一次 |
 | 时间反演复核 | `times.py`、`manuscript_inversion_check.py` | 对未展开的传递函数作高精度数值反演，仅作为交叉核对 |
 
 ## 来源
 
-原始基准证书见[固定主线版本](https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/00511a77257512932e38227f0adf34dff0a236a0/research)，辅助曲率的先前有限乘积诊断见[固定研究分支版本](https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/4a2aded17caae02874a31135aa946fc4640693d1/research)。本稿在这些结果上给出晚时精确插值证明、明确的晚时有理试样及其区间认证，并以特征函数直接计算 θ=1 的完整谱留数。
+原始基准证书见[固定主线版本](https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/00511a77257512932e38227f0adf34dff0a236a0/research)，辅助曲率的先前有限乘积诊断见[固定研究分支版本](https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/4a2aded17caae02874a31135aa946fc4640693d1/research)。[原研究问题](https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/3cefdbec26423fdbea61807e3ab3d7a7e602a534/research/FOLLOWUP_INDEX.md)中固定试样的中间时间缺口由附录 D 的直接壁面比较封闭，短时界也从传递函数重新导出。对整个插值族的符号猜想及整个三层族的最大反超次数仍待证明。

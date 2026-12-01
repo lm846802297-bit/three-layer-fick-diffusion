@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS = (
     "verify", "upper", "certify_folds", "certify_late_pair", "late_triple",
     "check_manuscript_brackets", "design_prescribed_example", "certify_prescribed_example",
-    "certify_theta_one_edge", "times", "manuscript_inversion_check",
+    "certify_theta_one_edge", "certify_benchmark_comparison", "times", "manuscript_inversion_check",
 )
 
 
