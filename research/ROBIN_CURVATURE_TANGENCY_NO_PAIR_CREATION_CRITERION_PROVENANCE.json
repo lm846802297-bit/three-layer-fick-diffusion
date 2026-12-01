@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "39691f5ef0873c9ae3ac23228f17bd8d49fa4e26"
+    "git_blob_sha1": "602eb61dd5f2e54aeb4e3152fb3387d7c9fb7a42"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -29,7 +29,8 @@
     "explicit_cutoff": "epsilon=min(a,epsilon0,2 f(t*) q'''(t*)/H4); Umin=-(4/a)W_{-1}[-(a/4)(D/P0)^(1/4)] if eta<e^-1, else 4/a; U=max(U0,epsilon^-1,Umin).",
     "anchored_low_frequency": "For any lambda in [rho2,u*), positive spectral mass is bounded by J(lambda)e^(a lambda) Pi_Z(a), improving the zero-frequency bound.",
     "cutoff": "epsilon=min(a,epsilon0,2 f q'''/H4); U_min=-(4/a)W_-1[-(a/4)(D/P0)^(1/4)] when eta<e^-1, else 4/a.",
-    "higher_order_contact": "If first nonzero local-maximum contact derivative is C^(2m)<0, then J(u)=-f q^(2m+1)u^(-(2m+2))+O(u^(-(2m+3))) and the Weyl-weighted negative tail scales as U^(-(2m+1/2))."
+    "higher_order_contact": "If first nonzero local-maximum contact derivative is C^(2m)<0, then J(u)=-f q^(2m+1)u^(-(2m+2))+O(u^(-(2m+3))) and the Weyl-weighted negative tail scales as U^(-(2m+1/2)).",
+    "transversality_formula": "At tangency q'=q''=0, q'''=f''''/f-q^4=Q''/f^2, where Q=f f''-(f')^2. A positive interval lower bound on this expression supplies the transversality coefficient."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -43,7 +44,8 @@
     "The scalar sufficient test has not been evaluated for the benchmark; it needs enclosures of t*, s0, f, F, q, q''' and a Weyl lower constant.",
     "The sufficient scalar test has not been evaluated or interval-certified for the benchmark.",
     "The derivative hierarchy and anchored bound are analytic; no candidate tangency has yet been enclosed, and the sufficient scalar inequality is not numerically verified.",
-    "No uniform lower bound on q''' or finite contact order has been established; the scalar criterion remains unverified at an actual candidate tangency."
+    "No uniform lower bound on q''' or finite contact order has been established; the scalar criterion remains unverified at an actual candidate tangency.",
+    "No candidate tangency box has yet been isolated; the density-derivative formula is a route to certification, not a certified lower bound."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
