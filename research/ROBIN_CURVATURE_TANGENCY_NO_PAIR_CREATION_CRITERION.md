@@ -543,3 +543,71 @@ then
 The positive contribution below \(u_*\) is finite and can be bounded using the exact first spectral intervals and the low-frequency representation of \(J\). Comparing these two certified pieces would determine the sign of \(I(t_*)\) without assuming monotonicity of \(m(u)\).
 
 This is the remaining quantitative task. No sign for the full spectral sum is inferred from the asymptotic tail alone.
+
+
+## 17. Exact mode-by-mode representation without a frequency-grid split
+
+The spectral response (13.3) can be integrated over each Robin interval before any sign estimate. Since
+\[
+J(u)=\int_0^{t_*}h(x)e^{-ux}dx,\qquad
+h(x)=f_\theta(t_*-x)[q_\theta(t_*-x)-q_\theta(t_*)],
+\]
+Tonelli's theorem on finite truncations gives
+\[
+\begin{aligned}
+\int_{\rho_j}^{\sigma_j}J(u)du
+&=\int_0^{t_*}h(x)
+\left[\int_{\rho_j}^{\sigma_j}e^{-ux}du\right]dx\\
+&=\boxed{
+\int_0^{t_*}h(x)
+\frac{e^{-\rho_jx}-e^{-\sigma_jx}}{x}\,dx.
+}
+\end{aligned}
+\tag{17.1}
+\]
+Therefore
+\[
+\boxed{
+I(t_*)=\frac1{f_\theta(t_*)}
+\sum_{j\ge2}
+\int_0^{t_*}h(x)
+\frac{e^{-\rho_jx}-e^{-\sigma_jx}}{x}\,dx.
+}
+\tag{17.2}
+\]
+This is exactly the original Lévy-generator response, now resolved into positive mode kernels. It is useful because each mode kernel
+\[
+\Pi_j(x)=\frac{e^{-\rho_jx}-e^{-\sigma_jx}}x
+\]
+is positive and completely monotone. The sign of its convolution with the one-sign-change function \(h\), however, is not fixed by positivity of the kernel alone.
+
+The representation also shows why the single crossing of \(J(u)\) is insufficient: each interval contribution is the integral of \(J\) over a different spectral band, and the Robin bands can straddle the unique frequency \(u_*\). No rearrangement of the terms is valid unless the relative band locations and the shape of \(J\) are quantitatively controlled.
+
+## 18. A necessary check on any proposed sign proof
+
+At a nondegenerate tangency with \(q_\theta(t_*)<0\), the spectral transform has
+\[
+J(0)=f_\theta(t_*)-q_\theta(t_*)F_\theta(t_*)>0,
+\]
+and
+\[
+J(u)=-f_\theta(t_*)q_\theta'''(t_*)u^{-4}+O(u^{-5})<0
+\]
+for large \(u\). Hence \(J\) changes sign at least once. The first-extra-pair geometry proves it changes exactly once.
+
+Consequently, a proof of \(I(t_*)\le0\) must show that the negative high-frequency spectral-band mass outweighs the positive low-frequency band mass:
+\[
+\boxed{
+\sum_{\sigma_j\le u_*}\int_{\rho_j}^{\sigma_j}J(u)du
++
+\sum_{\rho_j\ge u_*}\int_{\rho_j}^{\sigma_j}J(u)du
++
+\mathcal R_*(t_*)\le0,
+}
+\tag{18.1}
+\]
+where \(\mathcal R_*\) is the signed contribution of the (at most one) interval intersecting \(u_*\). This is an exact necessary-and-sufficient spectral balance, not yet an inequality.
+
+The low-frequency part cannot be bounded by \(J(0)\) alone: the spectral interval widths and the decrease of \(J\) up to \(u_*\) both matter. Likewise, the \(u^{-4}\) tail gives convergence and an eventual negative sign, but not a global negative lower bound until a uniform remainder estimate is supplied.
+
+This identifies the precise missing estimates and prevents the asymptotic tail from being mistaken for a proof of the full sign.
