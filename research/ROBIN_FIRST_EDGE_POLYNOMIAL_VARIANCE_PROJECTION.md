@@ -202,3 +202,60 @@ the true first-edge root:
 The finite-mode results show a positive margin of order \(10^3\), leaving room
 for outward-rounding and tail errors. The result remains exploratory until the
 root, residues, five moments and endpoint terms have interval enclosures.
+
+
+## 8. Updated endpoint split at epsilon=0.0015
+
+A new outward interval lemma proves
+\[
+(f_XC_X)'(u)>0,\qquad 0<u\le0.0015.
+\]
+Consequently the left optical strip can be bounded by its right endpoint:
+\[
+I_L(t)\le
+\frac{\epsilon f_X(\epsilon)C_X(\epsilon)f_Z(t-\epsilon)}
+{f_T(t)}.
+\]
+On the right optical strip, \(q_X(t-\epsilon)<0\) and \(C_X\) is decreasing, so
+\[
+I_R(t)\le
+\frac{f_X(t-\epsilon)C_X(t-\epsilon)F_Z(\epsilon)}
+{f_T(t)}.
+\]
+The monotonicity lemma and its 70-digit interval checker are archived in
+ROBIN_FIRST_EDGE_LEFT_ENDPOINT_MONOTONICITY_CERTIFICATE.md.
+
+For the 400-mode point diagnostic, the compact interval is now
+\[
+J=[0.0015,t_{\rm edge}-0.0015].
+\]
+The same frozen polynomial gives
+\[
+V_P\simeq32941.99198,\qquad I_{X,J}\simeq47792.29550.
+\]
+The two endpoint upper-bound formulas evaluate to approximately
+\[
+I_L\simeq56.96733,\qquad I_R\simeq10.14063.
+\]
+With \(\Gamma_{\rho_2,1}\simeq16147.04278\), the resulting point-diagnostic
+margin is
+\[
+\boxed{
+V_P-I_{X,J}-I_L-I_R+\Gamma_{\rho_2,1}
+\simeq1229.63130>0.
+}
+\]
+The endpoint monotonicity itself is certified; the numerical factors above
+remain point evaluations pending outward interval propagation.
+
+## 9. Exact spectral evaluation of the five moments
+
+The five compact moments now also have an exact finite double-spectral
+representation, using the exponential-moment formulas in
+ROBIN_FIRST_EDGE_EXACT_SPECTRAL_MOMENT_REDUCTION.md. A 100-mode, 60-digit
+finite-sum evaluation agrees with an independent 32-point Gauss--Legendre
+calculation to \(6.43\times10^{-7}\) in the projection lower bound.
+
+This removes spatial quadrature from the compact five-moment calculation.
+The next interval implementation can therefore focus on interval roots,
+residues, exponential moments, and the remaining spectral tails.
