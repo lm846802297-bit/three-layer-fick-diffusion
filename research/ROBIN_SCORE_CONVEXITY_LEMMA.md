@@ -155,7 +155,7 @@ f_X(t)=B_2e^{-\eta_2t}+B_3e^{-\eta_3t}+\cdots,
 \]
 Consequently \(q(t)\to-\eta_2<0\) and \(q'(t)>0\) for sufficiently large \(t\). In that region (1.1) gives \(h''>0\) directly.
 
-The remaining model-specific task is therefore finite: prove the score-shape condition across the intermediate transition, using the exact characteristic-function residues and a uniform spectral-tail bound. It is not yet certified by the endpoint asymptotics alone.
+The fixed \\(\\kappa=4\\) three-layer benchmark now satisfies this score-shape condition: the fourth-order optical estimate proves the short-time interval, the 2161-box Hankel certificate proves the compact middle interval, and the first-pair dominance certificate proves the late-time sign. The complete benchmark conclusion is recorded in Section 8.
 
 ## 5. Relation to existing first-passage theory
 
