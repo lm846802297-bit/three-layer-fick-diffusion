@@ -1635,3 +1635,83 @@ Not established:
 - negativity of the aligned covariance or exclusion of tangency.
 
 The next useful input is a certified comparison of the one-sided curvature profiles, not another estimate of the Green kernel. In particular, one should compare the logarithmic derivatives of \(X_-/X_+\) and \(Z_-/Z_+\), then integrate that comparison to test (45.1). No claim of tangency exclusion follows until this finite-interval ordering is proved.
+
+
+## 47. Cubic asymmetry controls the aligned symmetric crossing rectangle
+
+At the aligned extrema \(t=a_X+z_\theta\), \(c=a_X\), define
+\[
+A_X=-C_X'(c)>0,\qquad A_Z=-C_{Z_\theta}'(z_\theta)>0.
+\]
+For small \(s>0\),
+\[
+X_-(s)=A_Xs+\frac12C_X''(c)s^2+O(s^3),\quad
+X_+(s)=A_Xs-\frac12C_X''(c)s^2+O(s^3),
+\]
+\[
+Z_-(s)=A_Zs-\frac12C_{Z_\theta}''(z_\theta)s^2+O(s^3),\quad
+Z_+(s)=A_Zs+\frac12C_{Z_\theta}''(z_\theta)s^2+O(s^3).
+\]
+Integrating gives
+\[
+\boxed{\mathcal R_X(s,s)=1+\frac{2C_X''(c)}{3A_X}s+O(s^2),}
+\tag{47.1}
+\]
+\[
+\boxed{\mathcal R_Z(s,s)=1-\frac{2C_{Z_\theta}''(z_\theta)}{3A_Z}s+O(s^2).}
+\tag{47.2}
+\]
+Therefore
+\[
+\boxed{
+[\mathcal R_X(s,s)-1][\mathcal R_Z(s,s)-1]
+=-\frac49\frac{C_X''(c)C_{Z_\theta}''(z_\theta)}{A_XA_Z}s^2+O(s^3).
+}
+\tag{47.3}
+\]
+If \(C_X''(a_X)C_{Z_\theta}''(z_\theta)>0\), every sufficiently small symmetric interval crossing the common extremum contributes strictly negatively to the independent-copy covariance. If the product is negative, the local contribution is positive. If either second derivative vanishes, higher-order terms must be retained. This is local only and does not prove the finite-interval ordering (45.1).
+
+## 48. Combined pointwise asymmetry function
+
+Define
+\[
+D_\theta(s)=\log\frac{X_-(s)}{X_+(s)}
++\log\frac{Z_-(s)}{Z_+(s)}.
+\]
+Near zero,
+\[
+\boxed{
+D_\theta(s)=
+\left[
+\frac{C_X''(a_X)}{-C_X'(a_X)}
++\frac{C_{Z_\theta}''(z_\theta)}
+{-C_{Z_\theta}'(z_\theta)}
+\right]s+O(s^2).
+}
+\tag{48.1}
+\]
+Its derivative is
+\[
+\begin{aligned}
+D_\theta'(s)
+={}&-\frac{C_X'(a_X-s)}{C_X(a_X-s)}
+-\frac{C_X'(a_X+s)}{C_X(a_X+s)}\\
+&-\frac{C_{Z_\theta}'(z_\theta+s)}{C_{Z_\theta}(z_\theta+s)}
+-\frac{C_{Z_\theta}'(z_\theta-s)}{C_{Z_\theta}(z_\theta-s)}.
+\end{aligned}
+\tag{48.2}
+\]
+A global estimate on this expression, together with a compatible weighted single-crossing comparison, is a possible route to (45.1). Monotonicity of \(D_\theta\) alone is not claimed to imply the cumulative-ratio ordering.
+
+## 49. Status and next input
+
+Established: the local expansions (47.1)–(47.2), sign criterion (47.3), and asymmetry derivative (48.2).
+
+Open: signs of \(C_X''(a_X)\) and \(C_{Z_\theta}''(z_\theta)\); global weighted single-crossing order; aligned covariance sign and tangency exclusion.
+
+The next economical test is to determine
+\[
+\alpha_X=\frac{C_X''(a_X)}{-C_X'(a_X)},\qquad
+\alpha_Z(\theta)=\frac{C_{Z_\theta}''(z_\theta)}{-C_{Z_\theta}'(z_\theta)}.
+\]
+Their sum is the initial slope of \(D_\theta\). These signs must come from the archived spectral/transfer representations with remainder controls.
