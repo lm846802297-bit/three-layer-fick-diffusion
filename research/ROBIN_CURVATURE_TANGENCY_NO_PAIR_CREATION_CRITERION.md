@@ -1198,3 +1198,107 @@ Thus the curvature \(C_\theta(t)\) is the cross-energy of two nontrivial Green p
 and a local-maximum tangency requires the second derivative of this cross-energy to be negative.
 
 This identifies the geometric content of the two tangency equations: the two Green potentials are orthogonal in the weighted Dirichlet energy inner product, and their cross-energy is stationary as the endpoint \(t\) moves. Positivity of the two self-energies (35.2)–(35.3) does not force the cross-energy or its second derivative to have a fixed sign. The remaining task is to exploit the one-crossing shapes of the two source curvatures to constrain the angle and its variation.
+
+
+## 36. Explicit derivative formula for the Green potential
+
+The boundary-value equation (34.5) can be integrated once without differentiating the Green kernel. Put
+\[
+c_t(u)=C_{Z_\theta}(t-u),\qquad
+S_t(u)=\int_0^u c_t(v)dv.
+\]
+Then
+\[
+-\left(\frac{H'(u)}{p_{t,\theta}(u)}\right)'=c_t(u)
+\]
+implies
+\[
+\frac{H'(u)}{p_{t,\theta}(u)}=\kappa_t-S_t(u).
+\]
+The Dirichlet condition \(H(t)-H(0)=0\) fixes the constant:
+\[
+0=\int_0^tH'(u)du
+=\int_0^tp_{t,\theta}(u)[\kappa_t-S_t(u)]du.
+\]
+Since \(p_{t,\theta}\) is normalized,
+\[
+\boxed{
+\kappa_t=\int_0^tp_{t,\theta}(u)S_t(u)du.
+}
+\]
+Therefore the Green-potential derivative has the exact form
+\[
+\boxed{
+H_{t,\theta}'(u)
+=p_{t,\theta}(u)
+\left[
+\mathbb E_{p_{t,\theta}}S_t(U)-S_t(u)
+\right].
+}
+\tag{36.1}
+\]
+This is a centered cumulative-curvature formula. It is the one-dimensional weighted Poincaré/Stein solution for the source \(c_t\).
+
+### 36.1 Before the component curvature switch
+
+If \(t\le z_\theta\), then \(t-u\le z_\theta\) for all \(u\in(0,t)\), so
+\[
+c_t(u)=C_{Z_\theta}(t-u)>0.
+\]
+Thus \(S_t\) is strictly increasing. Since \(\kappa_t\) is its strict \(p\)-average, there is exactly one \(u_H\in(0,t)\) with
+\[
+S_t(u_H)=\kappa_t.
+\]
+Equation (36.1) gives
+\[
+\boxed{
+H'(u)>0\ (u<u_H),\qquad
+H'(u)<0\ (u>u_H).
+}
+\]
+Together with \(H(0)=H(t)=0\), this proves
+\[
+\boxed{H_{t,\theta}(u)>0\quad(0<u<t),\qquad t\le z_\theta.}
+\tag{36.2}
+\]
+This recovers positivity of the Green potential directly from its ODE, with no appeal to a pointwise sign argument for the kernel.
+
+### 36.2 After the component curvature switch
+
+Assume \(t>z_\theta\) and that \(C_{Z_\theta}\) has its established single sign change:
+\[
+C_{Z_\theta}(s)>0\quad(s<z_\theta),\qquad
+C_{Z_\theta}(s)<0\quad(s>z_\theta).
+\]
+Then
+\[
+c_t(u)<0\quad(0<u<t-z_\theta),\qquad
+c_t(u)>0\quad(t-z_\theta<u<t).
+\]
+Consequently \(S_t\) strictly decreases and then strictly increases: it has one strict minimum. The sublevel set
+\[
+\{u:S_t(u)<\kappa_t\}
+\]
+is an interval (possibly touching one endpoint). Hence (36.1) proves that \(H'\) has at most two sign changes, with orientation
+\[
+-\ \longrightarrow\ +\ \longrightarrow\ -,
+\]
+after omission of any empty end segment. In particular, the Green potential cannot have an arbitrary oscillatory derivative.
+
+This sharpens the abstract TP2 conclusion: for the Robin one-switch source, the derivative of the Green potential has at most two zeros, and its positive set is a single interval.
+
+### 36.3 Consequence for the curvature cross-energy
+
+The curvature remains
+\[
+C_\theta(t)=\int_0^t C_X(u)H_{t,\theta}(u)du
+=\int_0^t\frac{G_{t,\theta}'(u)H_{t,\theta}'(u)}
+{p_{t,\theta}(u)}du.
+\]
+Thus the sign geometry of \(H'\) is now explicit. If \(C_X\) has one sign change, its Green derivative \(G'\) has the same centered-cumulative representation with
+\[
+S_X(u)=\int_0^u C_X(v)dv.
+\]
+When \(C_X\) changes from positive to negative, \(S_X\) has one maximum, and \(G'\) has at most two sign changes with the opposite orientation. The tangency problem is consequently reduced to the relative placement of two intervals on which \(G'\) and \(H'\) are positive.
+
+No ordering of those intervals is asserted here. Their relative placement, together with the two orthogonality conditions at tangency, is the next quantitative target.
