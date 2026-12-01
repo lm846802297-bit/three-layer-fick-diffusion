@@ -1330,3 +1330,91 @@ For \(t\le z_\theta\), the stronger positivity (36.2) holds.
 This is the ODE-level variation-diminishing property for the Green potential. It complements the TP2 proof and additionally gives the derivative's at-most-two-zero structure. The result is conditional only on the established one-sign-change curvature profile of the component density \(f_{Z_\theta}\).
 
 If the base source \(C_X\) has one sign change from positive to negative, the same argument applied to \(G=L^{-1}C_X\) gives that \(G\) has at most one sign change from negative to positive, while \(G'\) has at most two sign changes with orientation \(+\to-\to+\). This last statement is conditional on that one-crossing property of \(C_X\).
+
+
+## 38. The cross-energy is exactly a covariance of cumulative curvatures
+
+For a source \(c\), let \(Y=L_{t,\theta}^{-1}c\) solve
+\[
+-\left(\frac{Y'}p\right)'=c,\qquad Y(0)=Y(t)=0,
+\]
+and choose any antiderivative \(S_c'=c\). Integrating once and using \(\int_0^tY'=0\) gives
+\[
+\boxed{
+Y'(u)=p(u)\,[\mathbb E_pS_c(U)-S_c(u)].
+}
+\tag{38.1}
+\]
+The additive constant in \(S_c\) cancels.
+
+Apply this to
+\[
+G=L^{-1}C_X,\qquad H=L^{-1}C_{Z_\theta}(t-\cdot),
+\]
+with antiderivatives \(S_X'=C_X\) and \(S_Z'=C_{Z_\theta}(t-\cdot)\). The cross-energy becomes
+\[
+\begin{aligned}
+C_\theta(t)
+&=\int_0^t\frac{G'(u)H'(u)}{p(u)}du\\
+&=\int_0^tp(u)
+[\mathbb E S_X-S_X(u)]
+[\mathbb E S_Z-S_Z(u)]du\\
+&=\boxed{
+\operatorname{Cov}_{p_{t,\theta}}
+(S_X(U),S_Z(U)).
+}
+\end{aligned}
+\tag{38.2}
+\]
+Thus the two tangency conditions are precisely
+\[
+\boxed{
+\operatorname{Cov}_p(S_X,S_Z)=0,\qquad
+\partial_t\operatorname{Cov}_p(S_X,S_Z)=0.
+}
+\tag{38.3}
+\]
+This is the cumulative-curvature counterpart of the posterior score-cumulant hierarchy. It is a useful reduction because the Green derivatives and their cross-energy are now represented by two scalar functions under one probability measure.
+
+## 39. Correct sign geometry of the two Green derivatives
+
+The source \(C_{Z_\theta}(t-u)\) is negative then positive when \(t>z_\theta\). Hence \(S_Z\) is U-shaped, with \(S_Z(0)=0\) under the natural normalization and \(S_Z(u)\to+\infty\) as \(u\uparrow t\) from the optical singularity. A horizontal level can therefore intersect it in at most two points. By (38.1), \(H'\) has one of the patterns
+\[
++\,-\quad\text{or}\quad-\,+\,-,
+\]
+with degenerate endpoint cases obtained by limits. The pattern \(-,+\) without a final negative segment is excluded by \(S_Z(u)\to+\infty\).
+
+For the base source, \(C_X(u)\) is positive then negative. Choose \(S_X'=C_X\). Then \(S_X\) is single-peaked. Its horizontal mean level can intersect it in at most two points, so \(G'\) has one of the patterns
+\[
+-\,+\quad\text{or}\quad+\,-\,+.
+\]
+Using \(G(0)=G(t)=0\), it follows that \(G\) has at most one sign change, oriented positive to negative.
+
+Consequently, \(G\) and \(H\) have opposite one-crossing orientations:
+\[
+G:\ +\to-,\qquad H:\ -\to+,
+\]
+when each has an interior zero. This is stronger than merely knowing that both Green potentials have at most one zero.
+
+## 40. What the opposing crossing orientations do and do not imply
+
+If \(G\) and \(H\) each have one zero, say \(g_0\) and \(h_0\), then
+\[
+G(u)H(u)<0
+\quad\text{for }u<\min(g_0,h_0)
+\text{ and }u>\max(g_0,h_0),
+\]
+while
+\[
+G(u)H(u)>0\quad\text{for }\min(g_0,h_0)<u<\max(g_0,h_0).
+\]
+The curvature itself is the weighted source cross-energy, equivalently \(\int C_XH\), not \(\int GH\). Therefore the opposite crossing orientations do not by themselves fix the sign of \(C_\theta\). They do, however, localize the region where the two Green potentials have the same sign.
+
+At a tangency, the exact covariance constraints (38.3) impose two cancellations on the cumulative-curvature functions. The next viable estimate is a covariance identity using independent posterior copies:
+\[
+\operatorname{Cov}_p(S_X,S_Z)
+=\frac12\mathbb E[(S_X(U)-S_X(V))(S_Z(U)-S_Z(V))].
+\]
+If the relative locations of the maximum of \(S_X\) and minimum of \(S_Z\) are ordered, the integrand has a controlled sign on the corresponding rectangles in \((U,V)\)-space. A quantitative lower bound on the dominant rectangles, with the two zero-covariance constraints retained, is the remaining route to a tangency exclusion inequality.
+
+No global sign for \(\partial_t^2 C_\theta(t_*)\) follows from the one-crossing geometry alone.
