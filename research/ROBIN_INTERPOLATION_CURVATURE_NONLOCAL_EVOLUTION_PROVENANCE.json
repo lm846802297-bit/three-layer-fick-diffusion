@@ -1,0 +1,25 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_CURVATURE_NONLOCAL_EVOLUTION.md",
+    "git_blob_sha1": "28197487d682f600685248192db62240d52e51a1"
+  },
+  "method": "Symbolic differentiation of the endpoint-compensated Lévy-generator score identity; exact boundary-order check using the Robin optical suppression and Pi_Z(x)=O(x^-3/2).",
+  "results": {
+    "exact_curvature_evolution": "partial_theta C_theta(t)=int_0^t [f_theta(t-x)/f_theta(t)] Pi_Z(x) [C_theta(t-x)-C_theta(t)-(q_theta(t-x)-q_theta(t))^2] dx",
+    "zero_motion": "At a simple zero z_theta, partial_theta C_theta(z_theta) is the weighted history-minus-square integral (3.1), and z_theta'=-partial_theta C/partial_t C.",
+    "small_theta_limit": "Conditional on differentiated C^2_loc one-large-jump expansion f_theta/theta -> Pi_Z, C_theta(t)->-Var_{nu_t}(U)<0 for fixed t>0."
+  },
+  "limitations": [
+    "The sign of the weighted history-minus-square integral at a zero is unresolved.",
+    "Tangential zero-pair creation has not been excluded.",
+    "The differentiated one-large-jump expansion is an explicit assumption in the small-theta limit statement.",
+    "No uniform one-zero theorem for C_theta has been proved."
+  ],
+  "computation": "No numerical computation, interval calculation, or spectral-root recomputation was run.",
+  "literature_checked": [
+    "Bondesson (1990), Generalized Gamma convolutions and complete monotonicity, DOI 10.1007/BF01277981.",
+    "Hansen (1988), On Log-Concave and Log-Convex Infinitely Divisible Sequences and Densities, DOI 10.1214/aop/1176991600."
+  ]
+}
