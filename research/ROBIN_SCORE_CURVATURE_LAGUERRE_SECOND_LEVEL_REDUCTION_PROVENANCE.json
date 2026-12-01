@@ -5,7 +5,7 @@
   "base_commit": "9b7d72e34a897d8d5f14efc7a75f756a8971f1a5",
   "derivation_commit": "9b7d72e34a897d8d5f14efc7a75f756a8971f1a5",
   "source_file": "research/ROBIN_SCORE_CURVATURE_LAGUERRE_SECOND_LEVEL_REDUCTION.md",
-  "source_blob_sha": "fe4047e054032ae939cd70ebccc7f176d8d6977d",
+  "source_blob_sha": "880414eef8aa4ba015d1770ac6ad59deb02df868",
   "index_commit": "e5f4cb43b193fb30b21a0a7e12058915053a2e6f",
   "method": "Exact analytic identities, Cauchy-Binet spectral determinant expansion, endpoint asymptotics, and literature comparison. No new numerical calculation executed.",
   "reused_artifacts": {
@@ -22,9 +22,10 @@
     "optical_endpoint_asymptotic_positive": true,
     "score_minimum_endpoint_positive": true,
     "full_compact_interval_P_positive_certified": true,
-    "optical_interval_P_positive_certified": false
+    "optical_interval_P_positive_certified": false,
+    "unique_D_zero_for_t_le_tc": true
   },
-  "status": "P_X>0 is now interval-certified on [0.0015,0.0231]. The optical interval (0,0.0015] and the conditional Green-area positivity remain open.",
+  "status": "P_X>0 is established on the full interval (0,0.0231]: fourth-order analytic optical remainder on (0,0.0015] and outward-rounded Hankel determinant certificate on [0.0015,0.0231]. This proves the unique conditional D zero for all t<=t_c. The Green-factor zero comparison and conditional area positivity remain open.",
   "optical_leading_path_log_concavity_derived": true,
   "optical_full_path_remainder_certified": false,
   "compact_interval_hankel_certificate": {
@@ -32,5 +33,7 @@
     "maximum_H3_upper_bound": "-51479903080144.75034480030311763106672077031872476062423",
     "boxes": 2161,
     "status": "PASS"
-  }
+  },
+  "optical_interval_P_positive_certified": true,
+  "optical_fourth_order_provenance": "research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC_PROVENANCE.json"
 }
