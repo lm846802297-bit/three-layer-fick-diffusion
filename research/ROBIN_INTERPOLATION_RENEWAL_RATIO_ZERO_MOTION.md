@@ -232,3 +232,23 @@ The variance identity (5.3) constrains the same conditional law, but does not by
 
 
 
+
+
+## 7. Lévy class and references
+
+The spectral representation
+\[
+\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}m(u)\,du,\qquad m(u)\ge0,
+\]
+shows that the Lévy density is completely monotone. Hence \(\phi_Z\) is a complete Bernstein function and the subordinator belongs to the Bondesson class. In this model
+\[
+\phi_Z'(s)=\widehat{\Lambda_Z}(s)
+=\int_{\rho_2}^{\infty}\frac{m(u)}{(s+u)^2}\,du.
+\]
+This is the derivative dictated by the Robin interval-counting representation; no Thorin–Bernstein/GGC classification is needed.
+
+Relevant references:
+- A. Kuznetsov, “On Free Regular and Bondesson Convolution Semigroups,” *Journal of Theoretical Probability* (2019), DOI [10.1007/s10959-019-00909-w](https://doi.org/10.1007/s10959-019-00909-w).
+- L. Bondesson, “Classes of infinitely divisible distributions and densities,” *Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete* 57 (1981), DOI [10.1007/BF00533713](https://doi.org/10.1007/BF00533713).
+
+The renewal identity and the conditional moment relations above are specific to the present Robin spectral family. They do not rely on a GGC assumption.
