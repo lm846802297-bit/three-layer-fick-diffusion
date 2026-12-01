@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CONDITIONAL_GREEN_FACTOR_SINGLE_TIME_REDUCTION.md",
-    "git_blob_sha1": "579b819edef50d3d38ebeb4088a4756a31597199"
+    "git_blob_sha1": "d41a6f25cfb661ad45bd209ef1453f3e7d99c5a2"
   },
   "method": "Exact conditional-score identities and monotonicity on either side of the unique curvature switch.",
   "results": {
@@ -11,7 +11,7 @@
     "for_z_theta_lt_t_le_tc": "q_Ztheta(t)<=q_Ztheta(tc), while q_theta(t)>q_X(t)>=q_X(tc).",
     "sufficient_fixed_time_condition": "q_X(t_c)>sup_{theta:z_theta<t_c} q_Ztheta(t_c); parameters with z_theta>=t_c are already covered by the decreasing-score case.",
     "consequence": "H_{t,theta}(u)>0 for all 0<u<t<=tc; the q_theta'' integral reduces to one signed-area comparison at the unique D zero.",
-    "parameter_derivative_identity": "Exact generator identity: partial_theta q_Ztheta(t) = F/f {Cov(q_Ztheta(S_t), Pi_Z(t-S_t)) + (h_Ztheta(t)-q_Ztheta(t)) E Pi_Z(t-S_t)}."
+    "parameter_derivative_identity": "Endpoint-regular generator identity: partial_theta q_Ztheta(t)=f_theta(t)^(-1) int_0^t f_theta(s) [(q_Ztheta(s)-q_Ztheta(t))/(t-s)] Lambda_Z(t-s) ds, with Lambda_Z=x Pi_Z."
   },
   "existing_endpoint_evidence": {
     "qX_at_0_0231_interval": "[-45.66486751306323,-45.66486751306322]",
@@ -25,7 +25,8 @@
     "The small-theta limit uses a fixed-t one-large-jump density limit and is not a uniform theta bound.",
     "No interpolation monotonicity/convexity theorem for q_Ztheta(tc) has been proved.",
     "The one-zero property of C_theta has not been established uniformly in theta.",
-    "The final signed-area inequality remains open."
+    "The final signed-area inequality remains open.",
+    "The uncompensated split into a covariance and a separate E[Pi_Z(t-S)] term is divergent at S=t and is explicitly excluded; use the compensated formula (8.2)."
   ],
   "computation": "No numerical computation or spectrum recomputation performed.",
   "open_items": [
