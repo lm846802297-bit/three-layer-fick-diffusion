@@ -1715,3 +1715,57 @@ The next economical test is to determine
 \alpha_Z(\theta)=\frac{C_{Z_\theta}''(z_\theta)}{-C_{Z_\theta}'(z_\theta)}.
 \]
 Their sum is the initial slope of \(D_\theta\). These signs must come from the archived spectral/transfer representations with remainder controls.
+
+
+## 50. Spectral-cumulant formula for the local asymmetry coefficients
+
+For either spectral density with a convergent exponential expansion
+\[
+f(t)=\sum_j A_j e^{-\lambda_jt},
+\]
+define the normalized signed spectral moments at time \(t\):
+\[
+M_n(t)=\frac{\sum_j A_j\lambda_j^n e^{-\lambda_jt}}{f(t)}.
+\]
+They are moments of a signed unit-mass measure; no positivity is assumed. Define its algebraic cumulants by
+\[
+\kappa_2=M_2-M_1^2,
+\]
+\[
+\kappa_3=M_3-3M_2M_1+2M_1^3,
+\]
+\[
+\kappa_4=M_4-4M_3M_1-3M_2^2
++12M_2M_1^2-6M_1^4.
+\]
+Differentiating the logarithm of the exponential sum gives
+\[
+q=(\log f)'=-M_1,\quad
+q'=\kappa_2,\quad
+q''=-\kappa_3,\quad
+q'''=\kappa_4.
+\]
+Since \(C=-(\log f)''=-\kappa_2\),
+\[
+C'=\kappa_3,\qquad C''=-\kappa_4.
+\]
+At a downward curvature switch, \(C=0\) and \(C'<0\), so \(\kappa_2=0\), \(\kappa_3<0\). The normalized local asymmetry coefficient becomes
+\[
+\boxed{
+\alpha_f:=\frac{C''}{-C'}=\frac{\kappa_4}{\kappa_3}.
+}
+\tag{50.1}
+\]
+In particular,
+\[
+\boxed{
+\alpha_X+\alpha_Z(\theta)
+=\frac{\kappa_{4,X}(a_X)}{\kappa_{3,X}(a_X)}
++\frac{\kappa_{4,Z_\theta}(z_\theta)}
+{\kappa_{3,Z_\theta}(z_\theta)}.
+}
+\tag{50.2}
+\]
+Thus the local aligned-rectangle sign test can be evaluated directly from the archived spectral residues and rates through fourth signed moment. This avoids numerical differentiation of the curvature profile and reuses the same spectral data already used for the zero locations.
+
+The signed nature of the residue measure is essential: ordinary probability inequalities for cumulants cannot be invoked. A rigorous sign determination requires interval enclosures of \(M_1,\ldots,M_4\), including the infinite spectral tail, at the already certified switch intervals. Equation (50.2) is an exact reduction, not yet a sign result.
