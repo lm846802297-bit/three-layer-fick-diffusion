@@ -22,7 +22,7 @@
     "unique_D_zero_condition_derived": true,
     "unique_D_zero_condition_certified": false
   },
-  "status": "Exact covariance and scalar zero-location reductions established; the base-score inequality and conditional area positivity remain open.",
+  "status": "Exact Stein-Green identity established; D_{t,theta} unique negative-to-positive zero proved for all theta and t<=t_c. Remaining: H zero/one-crossing and positive-area comparison.",
   "zero_location_addendum_commit": "7116c4c10a3e177c5e84f7a17d86530c4cfe0e14",
-  "source_file_blob_sha": "affafa0202858ca741b5690688eeaadd233de0d1"
+  "source_file_blob_sha": "9b516f5645a3d2acb98b8a2db506061e6a8d4a21"
 }
