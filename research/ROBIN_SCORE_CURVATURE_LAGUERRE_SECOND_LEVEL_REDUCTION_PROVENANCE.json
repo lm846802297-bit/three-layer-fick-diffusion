@@ -23,9 +23,10 @@
     "score_minimum_endpoint_positive": true,
     "full_compact_interval_P_positive_certified": true,
     "optical_interval_P_positive_certified": false,
-    "unique_D_zero_for_t_le_tc": true
+    "unique_D_zero_for_t_le_tc": true,
+    "full_P_X_interval": true
   },
-  "status": "P_X>0 is proved on the full interval (0,0.0231]: fourth-order analytic optical remainder on (0,0.0015] and outward-rounded Hankel determinant certificate on [0.0015,0.0231]. This proves the unique conditional D zero for all t<=t_c. The Green-factor zero comparison and conditional area positivity remain open.",
+  "status": "P_X>0 on (0,0.0231] is proved by the fourth-order optical remainder and compact Hankel certificate. The conditional D factor has exactly one negative-to-positive zero for all theta and t<=t_c. Remaining: H-zero location and integral-area positivity.",
   "optical_leading_path_log_concavity_derived": true,
   "optical_full_path_remainder_certified": false,
   "compact_interval_hankel_certificate": {
