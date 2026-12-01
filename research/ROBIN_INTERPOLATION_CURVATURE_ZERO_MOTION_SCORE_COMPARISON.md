@@ -83,7 +83,7 @@ Consequently the Lévy density itself has the Laplace-mixture representation
 \]
 Define
 \[
-\nu_x(du)=\frac{e^{-ux}\widetilde m(u)}{\Pi_Z(x)}du.
+\nu_x(du)=\frac{e^{-ux}m(u)}{\Pi_Z(x)}du.
 \]
 Then
 \[
