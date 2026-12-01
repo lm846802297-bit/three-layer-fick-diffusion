@@ -1819,3 +1819,14 @@ Thus its within-radius odd correction is strictly negative near \(r=0\). The eve
 This archived result is reusable for the aligned-score derivative \(\psi_T'(t_{\rm al})\), but it does not establish the sign of the curvature covariance in Sections 38–43. The latter uses \(S_X'=C_X\), \(S_Z'=C_{Z_\theta}(t-\cdot)\), and its extrema are located at the curvature switches, not at the score minima.
 
 The two problems can be studied in parallel, but their variables, alignment points, and covariance observables must remain distinct.
+
+
+## 52. Scope check for the local asymmetry coefficients
+
+The interval values in ROBIN_ALIGNED_ODD_COVARIANCE_LOCAL_SIGN.md are for the aligned-score observables \(\psi_X\) and \(\ell_Z\), centered at \(a_\psi\) and \(z_*\). They do not enclose \(C_X''(a_C)\) for the primitive-curvature observable \(S_X'=C_X\) used in (47.3), unless a separate exact identity between \(\psi_X\) and \(-S_X\) is established. No such identity is assumed here.
+
+Accordingly, the sign condition
+\[
+C_X''(a_C)C_{Z_\theta}''(z_\theta)>0
+\]
+in (47.3) remains an analytic local criterion without a benchmark interval evaluation. The previously certified negative odd correction belongs to the distinct score covariance \(\operatorname{Cov}(\psi_X,\ell_Z)\). This scope separation is necessary to keep the curvature tangency proof logically independent of the aligned-score sign problem.
