@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "f2eb85c68bd3b68c0d4a0409fed3414ccb14066c"
+    "git_blob_sha1": "c18a7552b8373f08ff783107966b3858db40184d"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -43,7 +43,9 @@
     "extrema_alignment": "For t>z_theta, argmax S_X=a_X and argmin S_Z=t-z_theta, so their exact displacement is t-z_theta-a_X and alignment occurs at t=a_X+z_theta.",
     "covariance_pair_signs": "In the independent-copy covariance, pair intervals wholly left or right of both extrema contribute nonpositively; intervals wholly between separated extrema contribute positively; intervals crossing extrema are not sign-determined.",
     "aligned_local_slope_ratio": "At t=a_X+z_theta, the extrema align at c=a_X. The local quadratic increment ratio is (-C_X'(a_X))/(-C_Ztheta'(z_theta)); this is local only and does not imply a global finite-interval comparison.",
-    "crossing_interval_identity": "For U<c<V, Delta S_X=int_0^L X_- - int_0^R X_+, Delta S_Z=-int_0^L Z_- + int_0^R Z_+. Their product is nonpositive iff (R_X(L,R)-1)(R_Z(L,R)-1)<=0."
+    "crossing_interval_identity": "For U<c<V, Delta S_X=int_0^L X_- - int_0^R X_+, Delta S_Z=-int_0^L Z_- + int_0^R Z_+. Their product is nonpositive iff (R_X(L,R)-1)(R_Z(L,R)-1)<=0.",
+    "local_asymmetry": "At aligned extrema, R_X(s,s)-1=(2/3)[C_X''(a_X)/(-C_X'(a_X))]s+O(s^2), R_Z(s,s)-1=-(2/3)[C_Z''(z_theta)/(-C_Z'(z_theta))]s+O(s^2). Their product is negative locally if C_X''(a_X) C_Z''(z_theta)>0.",
+    "pointwise_asymmetry": "D_theta(s)=log(X_-/X_+)+log(Z_-/Z_+), with D'_theta(0+) = C_X''/(-C_X')+C_Z''/(-C_Z'). A global D monotonicity alone is not sufficient for cumulative ratio ordering."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -65,7 +67,8 @@
     "The relative placement of the sign-change intervals of the two Green potentials G and H, needed to determine the cross-energy curvature and its second time derivative, remains unresolved.",
     "The relative locations of the maximum of S_X and minimum of S_Z, and the sign of the second time derivative of their covariance at a tangency, remain unresolved.",
     "The aggregate contribution from pair intervals crossing either extremum is unresolved; extremum alignment alone does not determine covariance sign.",
-    "No global one-sided profile or cumulative-ratio ordering has been proved; aligned covariance sign and tangency exclusion remain open."
+    "No global one-sided profile or cumulative-ratio ordering has been proved; aligned covariance sign and tangency exclusion remain open.",
+    "The signs of the two curvature second derivatives at their switches and the global cumulative-ratio ordering remain unproved."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
