@@ -385,3 +385,115 @@ research/Dprime-origin-certificate-2026-11-30, based at commit
 The exact covariance reduction is established. Positivity of the resulting
 one-dimensional integral, uniformly on the required (t, theta)-rectangle,
 remains the next theorem to prove.
+
+
+## 9. Endpoint-free formula for the Green factor and a scalar zero test for D
+
+The conditional score relation is
+\[
+\frac{p_{t,\theta}'(u)}{p_{t,\theta}(u)}
+=q_X(u)-q_{Z_\theta}(t-u)=Q(u)-R(u).
+\]
+Thus
+\[
+p_{t,\theta}(u)R(u)=p_{t,\theta}(u)Q(u)-p_{t,\theta}'(u).
+\]
+Using the optical endpoint suppression \(p_{t,\theta}(t-)=0\), the cut-covariance formula (4.3) becomes
+\[
+\boxed{
+H_{t,\theta}(u)
+=p_{t,\theta}(u)
++\int_u^t p_{t,\theta}(v)[Q(v)-\mu]\,dv.
+}
+\tag{9.1}
+\]
+Since \(\mathbb E_{\pi^0}Q=\mu\), the equivalent lower-tail formula is
+\[
+\boxed{
+H_{t,\theta}(u)
+=p_{t,\theta}(u)
+-\int_0^u p_{t,\theta}(v)[Q(v)-\mu]\,dv.
+}
+\tag{9.2}
+\]
+In particular, if \(u_\mu\) is the unique solution of \(Q(u_\mu)=\mu\) on a strictly decreasing-score interval, then
+\[
+\boxed{
+H_{t,\theta}(u_\mu)
+=p_{t,\theta}(u_\mu)
+-\int_0^{u_\mu}p_{t,\theta}(v)[Q(v)-\mu]\,dv.
+}
+\tag{9.3}
+\]
+This gives the location of the unique Green-transform sign change relative to \(u_\mu\), whenever the one-sign-change hypothesis for \(C_\theta(t-u)\) is available:
+- \(H(u_\mu)>0\) places the negative-to-positive zero of \(H\) to the left of \(u_\mu\);
+- \(H(u_\mu)<0\) places it to the right;
+- equality places it at \(u_\mu\), if the zero is unique.
+
+The expression for \(D\) can be reduced to a scalar comparison. On an interval where \(Q'<0\), define
+\[
+B_X(u)=\frac{Q''(u)}{-2Q'(u)}>0,\qquad
+G_{t,\theta}(u)=Q(u)-\mu-B_X(u).
+\]
+Then
+\[
+\boxed{
+D_{t,\theta}(u)=2[-Q'(u)]\,[-G_{t,\theta}(u)].
+}
+\tag{9.4}
+\]
+Hence the zero of \(D\) is exactly the solution of
+\[
+\boxed{
+Q(u)-\mu=\frac{Q''(u)}{-2Q'(u)}.
+}
+\tag{9.5}
+\]
+The right side is a local score-curvature length scale. The left side is the score excess over its conditional mean.
+
+At the optical endpoint,
+\[
+Q(u)\sim\frac{\beta_X}{u^2},\qquad
+B_X(u)\sim\frac{3}{2u},
+\]
+so \(G_{t,\theta}(u)\to+\infty\) and \(D(u)<0\). At \(u=u_\mu\), \(G=-B_X<0\), so \(D(u_\mu)>0\).
+
+Differentiating the scalar comparison gives
+\[
+G_{t,\theta}'(u)=Q'(u)-B_X'(u),
+\]
+with
+\[
+\boxed{
+B_X'(u)=
+\frac{Q''(u)^2-Q'''(u)Q'(u)}
+{2Q'(u)^2}.
+}
+\tag{9.6}
+\]
+Therefore a sufficient condition for exactly one zero of \(D\) on \((0,u_\mu)\) is
+\[
+\boxed{
+B_X'(u)>Q'(u)
+\quad (0<u<u_\mu).
+}
+\tag{9.7}
+\]
+This is a base-process-only inequality: it is independent of \(\theta\), \(t\), and the conditional law. It is more economical than estimating \(D'\) separately for every interpolation point. It is not yet certified on the full interval.
+
+On \(u\ge u_\mu\), as long as \(Q'<0\) and \(Q''>0\), one has \(Q-\mu\le0\) and hence
+\[
+D(u)=Q''(u)+2[Q(u)-\mu]Q'(u)>0.
+\]
+Thus all possible additional zeros of \(D\) lie strictly to the left of \(u_\mu\).
+
+## 10. Refined acceptance route
+
+For a fixed \((t,\theta)\), the next scalar checks are now:
+
+1. Certify (9.7) on the base interval to obtain a unique zero \(u_D\in(0,u_\mu)\).
+2. If \(C_\theta\) has one sign change, use TP2 to obtain at most one sign change of \(H\), then evaluate (9.3) to locate its zero \(u_H\) relative to \(u_\mu\).
+3. Compare \(u_H\) and \(u_D\) and enclose the signed area in (6.1).
+4. Insert the resulting lower bound into the full Schwarzian functional (6.2), retaining its square term.
+
+The first item is the only new base-score shape inequality. The second item uses a one-dimensional conditional integral, and the third uses the same conditional density already needed for the Schwarzian evaluation. No additional spectral roots are required by this reduction.
