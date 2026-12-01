@@ -259,3 +259,95 @@ If \(I(t_*)>0\), denote its unique zero by \(r_I\in(t_*-s_0,t_*)\). Then the no-
 The left side is the positive late-history variance contribution; the final integral is the negative early-history contribution. The inequality (8.2) is equivalent to \(\partial_\theta C_\theta(t_*)<0\).
 
 This does not yet prove (8.2), but it removes the possibility of multiple alternating history contributions and identifies the only two competing regions.
+
+
+## 9. A short sufficient criterion from the endpoint history mass
+
+At a first extra-pair tangency, Section 8 shows that \(I(r)\) first decreases and then increases, with at most one zero. In particular,
+\[
+I(t_*)\le0\quad\Longrightarrow\quad I(r)<0
+\quad(0<r<t_*).
+\]
+The Lévy logarithmic slope is decreasing:
+\[
+M_\Pi'(r)=-V_\Pi(r)<0,
+\]
+so
+\[
+q_\theta(t_*)+M_\Pi(r)
+\ge q_\theta(t_*)+M_\Pi(t_*).
+\]
+If
+\[
+q_\theta(t_*)+M_\Pi(t_*)\ge0,
+\]
+then the endpoint-plus-variance identity gives
+\[
+\boxed{
+\partial_\theta C_\theta(t_*)
+=I(t_*)[q_\theta(t_*)+M_\Pi(t_*)]
++\int_0^{t_*}I(r)V_\Pi(r)dr<0.
+}
+\tag{9.1}
+\]
+The strict sign follows because \(I\) is strictly negative on a nonempty interval and \(V_\Pi>0\).
+
+Thus the two scalar inequalities
+\[
+\boxed{
+I(t_*)\le0,\qquad
+q_\theta(t_*)\ge(\log\Pi_Z)'(t_*)
+}
+\tag{9.2}
+\]
+are sufficient to rule out a nondegenerate local-maximum pair birth at \(t_*\) as \(\theta\) increases.
+
+The second inequality also makes \(q_\theta(t_*)+M_\Pi(r)\ge0\) for every \(r\le t_*\), because \(M_\Pi\) is decreasing.
+
+## 10. A renewal-law expression for the endpoint history mass
+
+The endpoint mass has the exact representation
+\[
+I(t_*)=\frac{t_*}{\theta}
+\mathbb E_{\mathsf P_{t_*,\theta}}
+\left[
+\frac{q_\theta(S)-q_\theta(t_*)}{t_*-S}
+\right],
+\tag{10.1}
+\]
+where
+\[
+\mathsf P_{t_*,\theta}(ds)
+=\frac{f_\theta(s)\Lambda_Z(t_*-s)}
+{(\Lambda_Z*f_\theta)(t_*)}\,ds.
+\]
+At a first extra-pair tangency, the divided difference in (10.1) is negative for \(s>s_0\) and positive for \(s<s_0\), where \(s_0\) is the unique solution of \(q_\theta(s_0)=q_\theta(t_*)\). Therefore
+\[
+I(t_*)\le0
+\]
+is exactly a lower-tail versus upper-tail balance under a single explicit probability measure:
+\[
+\boxed{
+\mathbb E_{\mathsf P_{t_*,\theta}}
+\left[
+\frac{q_\theta(S)-q_\theta(t_*)}{t_*-S}
+\right]\le0.
+}
+\tag{10.2}
+\]
+This is preferable to estimating the singular integral \(W A\) directly. The renewal density is normalized by the exact identity
+\[
+(\Lambda_Z*f_\theta)(t_*)=\frac{t_*f_\theta(t_*)}{\theta}.
+\]
+
+The shape information alone does not fix the sign of (10.2): the positive part is concentrated at earlier \(S\), while the negative part is concentrated near \(t_*\). A proof needs a quantitative comparison of their renewal probabilities and divided-difference magnitudes.
+
+## 11. Status and reduced tangency target
+
+The no-pair-creation problem has now been reduced to the following two scalar tests at a candidate first tangency:
+1. the endpoint score gap \(q_\theta(t_*)+M_\Pi(t_*)\ge0\);
+2. the renewal divided-difference mean in (10.2) is nonpositive.
+
+If both hold, (9.1) excludes pair birth. If either fails, the full two-region balance (8.2) remains the appropriate criterion.
+
+No uniform-in-\(\theta\) proof of these two tests is claimed here.
