@@ -18,7 +18,11 @@
     "exact_conditional_covariance_identity": true,
     "independent_integration_by_parts_derivation": true,
     "hoeffding_green_kernel_reduction": true,
-    "uniform_positivity_on_required_t_theta_rectangle": false
+    "uniform_positivity_on_required_t_theta_rectangle": false,
+    "unique_D_zero_condition_derived": true,
+    "unique_D_zero_condition_certified": false
   },
-  "status": "Exact reduction established; positivity theorem remains open."
+  "status": "Exact covariance and scalar zero-location reductions established; the base-score inequality and conditional area positivity remain open.",
+  "zero_location_addendum_commit": "7116c4c10a3e177c5e84f7a17d86530c4cfe0e14",
+  "source_file_blob_sha": "affafa0202858ca741b5690688eeaadd233de0d1"
 }
