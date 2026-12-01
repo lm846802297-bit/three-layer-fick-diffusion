@@ -46,5 +46,5 @@
     "relative_P_error_below_one_percent": true,
     "optical_P_X_positive": true
   },
-  "status": "PASS: P_X>0 and q_X'<0, q_X''>0 on (0,0.0015]."
+  "status": "PASS: fourth-order optical reflected-path estimate and 2161-box Hankel certificate establish P_X>0 on (0,0.0231]."
 }
