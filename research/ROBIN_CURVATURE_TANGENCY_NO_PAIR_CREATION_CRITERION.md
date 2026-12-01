@@ -1056,3 +1056,24 @@ The posterior identity (31.4) and the density formula (30.1) are two exact repre
 \tag{32.1}
 \]
 The left side is suited to posterior covariance and partition inequalities; the right side is suited to direct interval evaluation of convolution derivatives. The two tangency equations must be retained in any estimate: bounding the terms of (31.5) independently loses the cancellations defining the tangency.
+
+
+## 33. Literature boundary: exact Robin bell-shape results do not transfer to this spectral family
+
+Eom and Park (2026), *Strict unimodality of the exact time-domain diffuse-light response under a Robin boundary condition*, arXiv:2610.21431, prove bell-shape for a different exact Robin half-space response. Their mechanism is an explicit Stieltjes representation of the Robin boundary factor, hyperbolic complete monotonicity, and closure of the generalized gamma convolution (GGC) class. Their theorem concerns a convolution of two half-space Green-function factors.
+
+The present Robin delay law has a different spectral structure:
+\[
+\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}m(u)du,
+\qquad
+m(u)=\sum_{j\ge2}\mathbf1_{[\rho_j,\sigma_j)}(u).
+\]
+Its exponent derivative is
+\[
+\phi_Z'(s)=\int_{\rho_2}^{\infty}\frac{m(u)}{(s+u)^2}du.
+\]
+This gives a complete Bernstein exponent/Bondesson-class subordinator, but the step-overlap measure \(m(u)du\) is not the positive Thorin measure needed to infer a GGC representation. In particular, the Eom–Park bell-shape theorem cannot be imported to prove a one-zero theorem for \(C_\theta=-(\log f_{Z_\theta})''\).
+
+The useful transferable idea is methodological: derive an exact positive-mixture or conditional-probability representation before attempting a derivative sign argument. In the present problem, the posterior mixed-cumulant hierarchy (31.2)–(31.5) is the corresponding exact representation. The missing ingredient remains a sign/variance inequality that uses the Robin interlacing measure rather than a GGC closure theorem.
+
+Reference: J. Eom and J. Park, “Strict unimodality of the exact time-domain diffuse-light response under a Robin boundary condition,” arXiv:2610.21431 (2026), https://app.cochat.ai/from/chatgpt/fetch/papers/10.48550/arxiv.2610.21431.
