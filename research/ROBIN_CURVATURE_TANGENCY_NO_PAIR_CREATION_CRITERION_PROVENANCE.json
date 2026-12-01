@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "2461708f291f9cde4b66360ed8d435bdef66294b"
+    "git_blob_sha1": "bb32fe7fc5333a978dc7cf9a8525c3c15ccb0610"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -13,13 +13,15 @@
     "local_variance_sign": "I(r)V_Pi(r)=delta*C''(t*)/(20 sqrt(pi))*r^(1/2)+O(r); it is negative for a nondegenerate local maximum C''<0.",
     "pair_birth_orientation": "For a local maximum tangency, positive partial_theta C creates a pair as theta increases; negative partial_theta C excludes that local pair-birth mechanism.",
     "first_extra_pair_history_shape": "Under C>0 on (0,z) and C<0 on (z,t*) before the candidate tangency, q has one minimum and q(s0)=q(t*) has a unique solution s0<z. Then A(x) changes sign exactly once from negative to positive; I decreases then increases and has at most one zero.",
-    "no_pair_creation_test": "If I(t*)>0, the exact no-pair-creation condition reduces to the two-region balance (8.2), comparing positive late-history variance against negative early-history variance."
+    "no_pair_creation_test": "If I(t*)>0, the exact no-pair-creation condition reduces to the two-region balance (8.2), comparing positive late-history variance against negative early-history variance.",
+    "endpoint_history_identity": "I(t*)=partial_theta q_theta(t*) exactly, by the Lévy-generator score identity. Thus I(t*)<=0 is a parameter-score monotonicity condition at the candidate tangency."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
     "Higher-order tangencies with C''(t*)=0 are not covered by the nondegenerate expansion.",
     "No global zero-pair exclusion or full interpolation-family one-zero theorem is proved.",
-    "The two-region balance (8.2) has not been proved for the full Robin family."
+    "The two-region balance (8.2) has not been proved for the full Robin family.",
+    "The sign of partial_theta q_theta(t*) at candidate tangencies is not yet proved uniformly."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
