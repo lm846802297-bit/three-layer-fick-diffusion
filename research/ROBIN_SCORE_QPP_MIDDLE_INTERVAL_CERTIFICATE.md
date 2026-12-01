@@ -114,3 +114,12 @@ S_3S_0^2-3S_1S_2S_0+2S_1^3<0,
 \]
 
 The remaining score-shape task is now on the late side: establish that \(q_X'\) stays nonnegative after its first zero, and combine that with \(q_X<0\) there. The present certificate does not claim that late-time statement.
+
+
+## 6. Notation correction
+
+The native output previously printed `Q3 = f_X^3 (log f_X)''`. The correct identity is
+\[
+Q_3=f_X^3(\log f_X)'''=f_X^3q_X''.
+\]
+The interval target and all reported numerical bounds are unchanged; only the derivative-order label was corrected. The corrected native output is archived with the same result values.
