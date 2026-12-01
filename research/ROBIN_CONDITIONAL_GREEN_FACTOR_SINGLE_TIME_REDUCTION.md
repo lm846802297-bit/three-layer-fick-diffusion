@@ -191,3 +191,78 @@ Still open:
 - the final signed-area inequality (4.1).
 
 No new numerical calculation or spectral-root computation was run.
+
+
+## 8. Exact parameter derivative of the delayed score
+
+The remaining supremum in (3.3) concerns the parameter dependence of \(q_{Z_\theta}(t_c)\). The subordinator generator gives an exact derivative identity.
+
+For fixed \(t>0\), write \(f_\theta=f_{Z_\theta}\), \(q_\theta^Z=(\log f_\theta)'\), and
+\[
+\overline\Pi_Z(t)=\int_t^\infty\Pi_Z(x)\,dx.
+\]
+The density generator is
+\[
+\partial_\theta f_\theta(t)
+=\int_0^\infty[f_\theta(t-x)-f_\theta(t)]\Pi_Z(x)\,dx,
+\]
+where \(f_\theta(s)=0\) for \(s\le0\). The integral converges because
+\(\int_0^1x\Pi_Z(x)\,dx<\infty\). Dividing by \(f_\theta(t)\),
+\[
+\partial_\theta\log f_\theta(t)
+=\int_0^t\left[\frac{f_\theta(t-x)}{f_\theta(t)}-1\right]\Pi_Z(x)\,dx
+-\overline\Pi_Z(t).
+\]
+Differentiating in \(t\), the upper-limit term \(-\Pi_Z(t)\) cancels the derivative \(+\Pi_Z(t)\) of the tail. The endpoint term vanishes because \(f_\theta(0+)=0\). Therefore
+\[
+\boxed{
+\partial_\theta q_\theta^Z(t)
+=\frac1{f_\theta(t)}
+\int_0^t f_\theta(s)
+[q_\theta^Z(s)-q_\theta^Z(t)]\Pi_Z(t-s)\,ds.
+}
+\tag{8.1}
+\]
+
+Let \(S_t\) have the truncated density
+\[
+\Pr(S_t\in ds)=\frac{f_\theta(s)}{F_\theta(t)}\,ds,\qquad 0<s<t.
+\]
+Since
+\[
+\mathbb E[q_\theta^Z(S_t)]
+=\frac1{F_\theta(t)}\int_0^t f_\theta'(s)\,ds
+=\frac{f_\theta(t)}{F_\theta(t)}
+=h_\theta^Z(t),
+\]
+equation (8.1) becomes
+\[
+\boxed{
+\partial_\theta q_\theta^Z(t)
+=\frac{F_\theta(t)}{f_\theta(t)}
+\left\{
+\operatorname{Cov}\!\left(q_\theta^Z(S_t),\Pi_Z(t-S_t)\right)
++[h_\theta^Z(t)-q_\theta^Z(t)]
+\mathbb E[\Pi_Z(t-S_t)]
+\right\}.
+}
+\tag{8.2}
+\]
+This is an exact one-dimensional covariance formula for the interpolation derivative.
+
+The Robin Lévy density is strictly decreasing and completely monotone:
+\[
+\Pi_Z(x)=\int_{\rho_2}^\infty e^{-ux}m(u)\,du,\qquad m(u)\ge0.
+\]
+Thus \(s\mapsto\Pi_Z(t-s)\) is strictly increasing and log-convex. If \(q_\theta^Z\) is decreasing on \((0,t)\), the covariance term in (8.2) is nonpositive. If \(q_\theta^Z\) is on its increasing branch throughout \((0,t)\), it is nonnegative. When \(t\) lies beyond the score minimum, the score is U-shaped and the covariance has competing contributions.
+
+Equation (8.2) identifies the exact obstruction to proving monotonicity of \(\theta\mapsto q_{Z_\theta}(t_c)\): it is the competition between the positive mean-gap term \(h_\theta^Z-q_\theta^Z\) and the covariance with the increasing Robin Lévy kernel. No sign for this derivative is asserted here.
+
+A useful sufficient condition for monotonicity is
+\[
+\operatorname{Cov}\!\left(q_\theta^Z(S_t),\Pi_Z(t-S_t)\right)
+>-[h_\theta^Z(t)-q_\theta^Z(t)]
+\mathbb E[\Pi_Z(t-S_t)].
+\tag{8.3}
+\]
+A uniform proof of (8.3) at \(t=t_c\), or a direct bound on (3.3), would close the interpolation endpoint comparison.
