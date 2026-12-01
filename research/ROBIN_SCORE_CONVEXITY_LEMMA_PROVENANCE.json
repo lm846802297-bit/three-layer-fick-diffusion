@@ -18,7 +18,8 @@
     "A global sufficient condition is that q decreases convexly to a negative minimum and then increases while remaining negative",
     "For the Robin short-time asymptotic, q'<0 and q''>0 for sufficiently small t",
     "For the two-pole late-time asymptotic with positive first two residues, q<0 and q'>0 for sufficiently large t",
-    "For the fixed kappa=4 benchmark, the score-shape condition is now certified on the full time axis by the fourth-order optical estimate, compact Hankel interval certificate, and late first-pair dominance."
+    "For the fixed kappa=4 benchmark, the score-shape condition is now certified on the full time axis by the fourth-order optical estimate, compact Hankel interval certificate, and late first-pair dominance.",
+    "The fixed kappa=4 benchmark score-shape condition is certified on the full time axis by the fourth-order optical estimate, compact Hankel interval certificate, and late first-pair dominance."
   ],
   "literature": [
     "Jedidi and Simon (2015), Diffusion Hitting Times and the Bell-Shape, arXiv:1503.08549",
