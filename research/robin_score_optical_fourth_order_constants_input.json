@@ -1,0 +1,6 @@
+{
+  "benchmark":{"kappa":"4","geometry":"w1=25/66,D1=25; w2=4/33,D2=1/4; right half width=1/2,Dright=1","d":"7/22","D":"49/484","d_r":"31/66","time_interval":"(0,0.0015]"},
+  "analytic_envelopes":{"D_minus_2t_lower":"0.098","d_upper":"0.319","D_upper":"0.102","beta_upper":"20","P_z_upper":"10 z^2+5.1 z","R1_upper":"21","C0_reflection_upper":"2.4","c_over_sigma_upper":"0.001","sqrt_pi_upper":"1.773","gamma":"65/2178"},
+  "reflection_derivative_constants":{"D0":"340","D1":"20","D2":"1.2","D3":"0.08","D4_derived_upper":"0.0043"},
+  "acceptance":{"r_alpha_fourth_upper":"6.1e7","j_J_fourth_upper":"1.11e7","r_q_fourth_upper":"2.0e6","delta_fourth_upper":"6.3e7","reflected_r2_upper":"1300","reflected_r3_upper":"5.3e7","reflected_r4_upper":"2.2e12","ell2_upper":"3200","ell3_upper":"5.6e7","ell4_upper":"2.24e12","relative_P_error_upper":"0.01"}
+}
