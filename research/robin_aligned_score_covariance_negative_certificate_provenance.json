@@ -1,0 +1,65 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "theorem": "Strict negative sign of aligned-time interpolation-score covariance",
+  "source": {
+    "path": "research/robin_aligned_score_covariance_negative_certificate.py",
+    "sha256": "873c70f61ff33ac9e3d3a70d3ed8f3abc347e678dccea8f17af00c47819c8072"
+  },
+  "input": {
+    "path": "research/robin_aligned_score_covariance_negative_certificate_input.json",
+    "sha256": ""
+  },
+  "output": {
+    "path": "research/robin_aligned_score_covariance_negative_certificate_output.txt",
+    "sha256": ""
+  },
+  "report": {
+    "path": "research/ROBIN_ALIGNED_SCORE_COVARIANCE_NEGATIVE_CERTIFICATE.md"
+  },
+  "arithmetic": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 60,
+    "point_precision_digits": 90,
+    "platform": "Linux x86_64",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "visible_cpus": 5,
+    "gpu": "not used"
+  },
+  "spectral_data": {
+    "X_global_roots": 152,
+    "X_density_modes": 150,
+    "X_root_halfwidth": "1e-35",
+    "Z_right_roots": 150,
+    "Z_density_modes": 149,
+    "Z_root_halfwidth": "1e-30",
+    "interval_residues": true,
+    "analytic_gaussian_tails": true
+  },
+  "integration": {
+    "method": "composite midpoint with outward interval second-derivative remainder",
+    "boxes": 300,
+    "left_cut": "0.0015",
+    "right_cut": "0.0005"
+  },
+  "results": {
+    "determinant_upper": "-18463.91601292023800706564894560813444511",
+    "normalizer_lower": "0.27853645898615817860376148072304226",
+    "covariance_upper": "-237990.5516728021441551634439702625952679",
+    "status": "PASS_NEGATIVE_COVARIANCE"
+  },
+  "independent_point_validation": {
+    "quadrature_orders": [
+      12,
+      16,
+      20,
+      28,
+      36
+    ],
+    "covariance_at_36": "-245050.573149594264159663290957"
+  },
+  "scope": "Fixed aligned-time benchmark only. The full-time single-peakedness theorem remains open."
+}
