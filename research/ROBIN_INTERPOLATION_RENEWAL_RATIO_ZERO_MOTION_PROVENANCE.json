@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_INTERPOLATION_RENEWAL_RATIO_ZERO_MOTION.md",
-    "git_blob_sha1": "bdfb554d259a74b951aec7184b23a0b13991375b"
+    "git_blob_sha1": "14fbab34eb925fa5d580995986498935fb181a42"
   },
   "method": "Laplace-transform differentiation and uniqueness; convolution differentiation using f_theta(0+)=f_theta'(0+)=0; exponential-tilt variance identity for the completely monotone Levy density Pi_Z.",
   "results": {
@@ -16,8 +16,9 @@
   },
   "spectral_convention": {
     "Pi_Z(x)": "int_{rho2}^infty exp(-u x) m(u) du, m(u)=sum_i 1_[rho_i,sigma_i)(u)",
-    "Lambda_Z(x)": "x Pi_Z(x); it is not asserted to be a positive Laplace mixture",
-    "Laplace_transform_Lambda": "phi'_Z(s)=int_{rho2}^infty m(u)/(s+u)^2 du"
+    "Lambda_Z(x)": "x Pi_Z(x), positive compensated kernel; not asserted completely monotone",
+    "Laplace_transform_Lambda": "phi'_Z(s)=int_{rho2}^infty m(u)/(s+u)^2 du",
+    "Levy_class": "complete Bernstein exponent / Bondesson class; no Thorin-Bernstein or GGC claim"
   },
   "limitations": [
     "The sign of (log(f_theta/Pi_Z))'(z_theta) is still unresolved for the full parameter interval.",
