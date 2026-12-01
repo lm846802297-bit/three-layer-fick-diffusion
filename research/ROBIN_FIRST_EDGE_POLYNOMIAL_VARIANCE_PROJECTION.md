@@ -248,6 +248,17 @@ V_P-I_{X,J}-I_L-I_R+\Gamma_{\rho_2,1}
 The endpoint monotonicity itself is certified; the numerical factors above
 remain point evaluations pending outward interval propagation.
 
+The same frozen polynomial and cut were also evaluated with 800 X/Z modes:
+\[
+V_P\simeq32926.21655,\quad I_{X,J}\simeq47702.60484,\quad
+I_L\simeq56.84903,\quad I_R\simeq9.46463,
+\]
+\[
+\Gamma_{\rho_2,1}\simeq16147.03666,\qquad
+\mathfrak M_{\rm point}\simeq1304.33469>0.
+\]
+The 400- and 800-mode point margins are both positive and of order \(10^3\).
+
 ## 9. Exact spectral evaluation of the five moments
 
 The five compact moments now also have an exact finite double-spectral
