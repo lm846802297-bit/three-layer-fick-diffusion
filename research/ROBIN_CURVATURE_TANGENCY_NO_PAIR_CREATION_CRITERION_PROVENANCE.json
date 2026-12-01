@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "c3381f66637d13eb9159f28438a2e6aa12ea2a13"
+    "git_blob_sha1": "f2eb85c68bd3b68c0d4a0409fed3414ccb14066c"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -41,7 +41,9 @@
     "cumulative_curvature_covariance": "C_theta(t)=Cov_p(S_X(U),S_Z(U)), where S_X'=C_X and S_Z'=C_Ztheta(t-.), with constants arbitrary.",
     "green_derivative_sign_patterns": "For t>z_theta, S_Z is U-shaped from S_Z(0)=0 to +infinity; H' patterns are +- or -+-. S_X is single-peaked and tends to -infinity at u=0; G' patterns are +- or +-+; G is positive or has one + to - crossing.",
     "extrema_alignment": "For t>z_theta, argmax S_X=a_X and argmin S_Z=t-z_theta, so their exact displacement is t-z_theta-a_X and alignment occurs at t=a_X+z_theta.",
-    "covariance_pair_signs": "In the independent-copy covariance, pair intervals wholly left or right of both extrema contribute nonpositively; intervals wholly between separated extrema contribute positively; intervals crossing extrema are not sign-determined."
+    "covariance_pair_signs": "In the independent-copy covariance, pair intervals wholly left or right of both extrema contribute nonpositively; intervals wholly between separated extrema contribute positively; intervals crossing extrema are not sign-determined.",
+    "aligned_local_slope_ratio": "At t=a_X+z_theta, the extrema align at c=a_X. The local quadratic increment ratio is (-C_X'(a_X))/(-C_Ztheta'(z_theta)); this is local only and does not imply a global finite-interval comparison.",
+    "crossing_interval_identity": "For U<c<V, Delta S_X=int_0^L X_- - int_0^R X_+, Delta S_Z=-int_0^L Z_- + int_0^R Z_+. Their product is nonpositive iff (R_X(L,R)-1)(R_Z(L,R)-1)<=0."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -62,7 +64,8 @@
     "The Green cross-energy and its second t derivative have no established sign at tangency; one-crossing source geometry still needs quantitative comparison.",
     "The relative placement of the sign-change intervals of the two Green potentials G and H, needed to determine the cross-energy curvature and its second time derivative, remains unresolved.",
     "The relative locations of the maximum of S_X and minimum of S_Z, and the sign of the second time derivative of their covariance at a tangency, remain unresolved.",
-    "The aggregate contribution from pair intervals crossing either extremum is unresolved; extremum alignment alone does not determine covariance sign."
+    "The aggregate contribution from pair intervals crossing either extremum is unresolved; extremum alignment alone does not determine covariance sign.",
+    "No global one-sided profile or cumulative-ratio ordering has been proved; aligned covariance sign and tangency exclusion remain open."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
