@@ -282,3 +282,79 @@ Still open:
 - the final signed-area inequality (4.1).
 
 No numerical computation or spectrum recomputation was performed.
+
+
+## 10. Unique spectral-frequency crossing of the parameter derivative
+
+Fix \(t>z_\theta\) and assume the delayed score \(q=q_{Z_\theta}\) has a unique strict minimum on \((0,\infty)\), with \(q(t)<0\) and \(q'(t)>0\). Define
+\[
+g_t(s)=f_{Z_\theta}(s)[q(s)-q(t)].
+\]
+The U-shape of \(q\), together with \(q(0+)=+\infty\), implies that \(g_t\) is positive on \((0,s_*)\) and negative on \((s_*,t)\), for a unique \(s_*\in(0,z_\theta)\).
+
+The endpoint-regular parameter derivative (8.1) and the spectral representation of \(\Pi_Z\) give
+\[
+\partial_\theta q_{Z_\theta}(t)
+=\frac1{f_{Z_\theta}(t)}
+\int_{\rho_2}^\infty m(u)J_{t,\theta}(u)\,du,
+\tag{10.1}
+\]
+where
+\[
+J_{t,\theta}(u)
+=\int_0^t g_t(s)e^{-u(t-s)}\,ds.
+\tag{10.2}
+\]
+The integral is absolutely convergent after the endpoint cancellation; equivalently, it is the limit of the spectral truncations \(m(u)\mathbf1_{u\le M}\).
+
+Put \(x=t-s\), \(x_*=t-s_*\), and split
+\[
+N(u)=\int_0^{x_*}|g_t(t-x)|e^{-ux}\,dx,\qquad
+P(u)=\int_{x_*}^t g_t(t-x)e^{-ux}\,dx.
+\]
+Then \(J=P-N\). Their logarithmic derivatives satisfy
+\[
+\frac{d}{du}\log\frac{N(u)}{P(u)}
+=\mathbb E_{P,u}[x]-\mathbb E_{N,u}[x]>0,
+\tag{10.3}
+\]
+because the support of \(N\) lies below \(x_*\), whereas the support of \(P\) lies above \(x_*\). Thus \(N/P\) is strictly increasing.
+
+At \(u=0\),
+\[
+J(0)=\int_0^t[f'(s)-q(t)f(s)]\,ds
+=f(t)-q(t)F(t)>0,
+\tag{10.4}
+\]
+where \(f(0+)=0\) and \(q(t)<0\). At high frequency, endpoint Laplace expansion gives
+\[
+J(u)=-\frac{f(t)q'(t)}{u^2}+O(u^{-3})<0.
+\tag{10.5}
+\]
+Therefore there is exactly one spectral-frequency crossing \(u_*(t,\theta)\):
+\[
+\boxed{
+J_{t,\theta}(u)>0\ (u<u_*),\qquad
+J_{t,\theta}(u)<0\ (u>u_*).
+}
+\tag{10.6}
+\]
+
+Using \(m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)\), (10.1) becomes the exact interval sum
+\[
+\boxed{
+\partial_\theta q_{Z_\theta}(t)
+=\frac1{f_{Z_\theta}(t)}
+\sum_{i\ge2}\int_{\rho_i}^{\sigma_i}J_{t,\theta}(u)\,du.
+}
+\tag{10.7}
+\]
+Thus every spectral interval lying below \(u_*\) contributes positively, and every interval lying above \(u_*\) contributes negatively; an interval straddling \(u_*\) contributes its signed residual.
+
+This is a sharper description than a generic covariance estimate: the remaining parameter monotonicity question is exactly the balance of the Robin spectral intervals across the unique frequency \(u_*\).
+
+### What this does and does not prove
+
+It proves the one-crossing property of the *integrand* \(J_{t,\theta}(u)\), under the stated one-minimum and endpoint-sign assumptions on \(q_{Z_\theta}\). It does not by itself determine the sign of the sum (10.7), because the overlap count \(m(u)\) is not monotone; the archived level-12 obstruction explicitly exhibits its oscillations.
+
+A rigorous next step is to compare the positive interval mass below \(u_*\) with the negative interval mass above \(u_*\), using the exact spectral endpoints and Weyl tail bounds. This can be done without assuming \(m(u)\) is monotone.
