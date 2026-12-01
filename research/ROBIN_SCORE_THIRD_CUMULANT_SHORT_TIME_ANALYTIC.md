@@ -625,7 +625,7 @@ The elementary derivative bounds are
 
 Set
 \[
-e_2=3200,\qquad e_3=5.5\times10^7,\qquad
+e_2=3200,\qquad e_3=5.6\times10^7,\qquad
 e_4=2.24\times10^{12}.
 \]
 Expanding \(P_X-P_0\) using (7.1) yields
@@ -642,7 +642,7 @@ Dividing by the lower bound in (7.11), every term is increasing with \(t\) on \(
 \[
 \boxed{
 \frac{|P_X(t)-P_0(t)|}{P_0(t)}
-<0.00893<0.01,
+<0.00894<0.01,
 \qquad 0<t\le0.0015.
 }
 \tag{7.14}
@@ -665,3 +665,6 @@ P_X(t)>0,\qquad 0<t\le0.0231.
 \tag{7.16}
 \]
 The same bounds also give \(q_X'<0\) and \(q_X''>0\) on the optical interval. No additional spectral roots or numerical time-grid scan are used.
+
+
+The exact polynomial-moment and quotient-derivative checks are reproduced by `robin_score_optical_fourth_order_constants.py`; its frozen input, native output, and provenance are archived alongside this note.
