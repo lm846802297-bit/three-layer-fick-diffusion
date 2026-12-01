@@ -26,8 +26,7 @@
     "Keilson (1971), Log-concavity and log-convexity in passage time densities of diffusion and birth-death processes, J. Appl. Probab. 8, 391-398, DOI 10.2307/3211909"
   ],
   "open_items": [
-    "Verify rigorously whether X_c is exactly a conditional hitting-time law covered by the generalized-diffusion Yamazato factorization, rather than merely sharing its spectral-product structure.",
-    "Once the score-shape condition is certified, apply the existing convolution identity to conclude h_T'<h_X'."
+    "Verify rigorously whether X_c is exactly a conditional hitting-time law covered by the generalized-diffusion Yamazato factorization, rather than merely sharing its spectral-product structure."
   ],
   "computation": "Analytic score-convexity lemma plus exact-rational fourth-order optical moment bounds and outward-rounded 2161-box Hankel determinant certificate; no new spectral roots.",
   "completed_dependencies": [
@@ -36,5 +35,6 @@
     "research/robin_score_hankel3_certificate.py",
     "research/robin_score_qpp_middle_interval_certificate.py",
     "research/robin_score_qprime_late_interval_certificate_output.txt"
-  ]
+  ],
+  "status": "Score-shape condition completed for the fixed benchmark; remaining downstream renewal comparison is the Brascamp-Lieb harmonic-curvature step."
 }
