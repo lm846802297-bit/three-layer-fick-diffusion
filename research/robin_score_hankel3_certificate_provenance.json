@@ -1,0 +1,68 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/robin_score_hankel3_certificate.py",
+    "git_blob_sha1": "fb6df372ddca72d7c9a3397ca4e484415b5f9c40",
+    "sha256": "1d4071fc6d47f7b39deeda696d3e69379f5fe4820acf81a4adb75d869fedf324"
+  },
+  "input": {
+    "path": "research/robin_score_hankel3_certificate_input.json",
+    "git_blob_sha1": "a679afb6a0f2725fb5cde93cf9c85a48b9e4dfb4",
+    "sha256": "f03175447f43d19009d1085912878ac7134a5f7046b3abc2775efdf8e4f860fb"
+  },
+  "native_output": {
+    "path": "research/robin_score_hankel3_certificate_output.txt",
+    "git_blob_sha1": "7459be7ff39f01d8c79fa32c08f36883395b335a",
+    "sha256": "41558dfc9a9064356e897c575f4db78278c37de80ace8427582357cca5e5962a"
+  },
+  "reused_dependencies": {
+    "research/robin_score_qpp_middle_interval_certificate.py": {
+      "git_blob_sha1": "75f938163facfebdf60d5afc9262f20ad979faf6",
+      "role": "same characteristic-root, interval Sturm-Pruefer, exact-residue, and Gaussian spectral-tail infrastructure"
+    },
+    "research/robin_score_qpp_middle_interval_certificate_input.json": {
+      "git_blob_sha1": "5587aa105d0873429c05f90d0b4af7955f3a6f75",
+      "role": "frozen kappa=4 geometry and spectral tail assumptions"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux 6.18.64 x86_64",
+    "online_cpu_cores": 5,
+    "gpu": "not used",
+    "execution": "eight contiguous chunks covering box indices [0,2161)",
+    "total_wall_time_seconds_approx": 74.8
+  },
+  "method": {
+    "root_seed_scan": "floating scan on k in [0,500] with step 0.05; each seed refined at 70 decimal digits",
+    "root_certification": "82 outward interval root brackets of half-width 1e-30; interval Sturm-Pruefer node counts 0,...,81",
+    "finite_residues": "79 outward interval residues B_i for i=2,...,80",
+    "infinite_tail": "analytic Gaussian tail from i=81 using |B_i|<=3e7 i^2, eta_i>=14 i^2, eta_i<=100 pi^2 i^2",
+    "target": "third Hankel determinant H3=f f'' f''''-f(f''')^2-(f')^2 f''''+2f'f''f'''-(f'')^3",
+    "identity": "H3=-f_X^3*P_X, P_X=(q_X'')^2-q_X'q_X'''-2(q_X')^3",
+    "taylor_model": "degree 8 common-centre Taylor model, uniform ninth-derivative bound, 2161 boxes, maximum width <1e-5"
+  },
+  "results": {
+    "uniform_H3_ninth_derivative_bound": "9.817402723437286394822080746857397830798412725686132191e64",
+    "maximum_taylor_remainder": "526204395203.8361124881608994147273013599652229201116377",
+    "maximum_H3_upper_bound_over_all_boxes": "-51479903080144.75034480030311763106672077031872476062423",
+    "conclusion": "H3<0 and P_X>0 on [0.0015,0.0231]"
+  },
+  "acceptance": {
+    "all_2161_boxes_strictly_negative": true,
+    "continuous_interval_covered_without_gaps": true,
+    "infinite_spectral_tail_included": true,
+    "compact_interval_second_level_laguerre_criterion": true,
+    "optical_interval_0_to_0_0015_certified_for_P_X": false
+  },
+  "limitations": [
+    "The result is for the fixed kappa=4 benchmark.",
+    "The compact interval is [0.0015,0.0231].",
+    "The short-time P_X interval (0,0.0015] still requires a fourth-order differentiated reflection remainder certificate.",
+    "The proof of q_theta'' positivity still requires the separate conditional Green-area comparison; this Hankel certificate only establishes the base-score shape inequality on the stated compact interval."
+  ]
+}
