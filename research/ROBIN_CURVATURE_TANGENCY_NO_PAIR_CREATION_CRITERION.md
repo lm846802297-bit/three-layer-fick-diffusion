@@ -1302,3 +1302,31 @@ S_X(u)=\int_0^u C_X(v)dv.
 When \(C_X\) changes from positive to negative, \(S_X\) has one maximum, and \(G'\) has at most two sign changes with the opposite orientation. The tangency problem is consequently reduced to the relative placement of two intervals on which \(G'\) and \(H'\) are positive.
 
 No ordering of those intervals is asserted here. Their relative placement, together with the two orthogonality conditions at tangency, is the next quantitative target.
+
+
+## 37. Sign variation of the Green potential itself
+
+The derivative formula also determines the sign variation of \(H\), not just of \(H'\).
+
+For \(t>z_\theta\), \(S_t\) is U-shaped and \(\kappa_t\) lies strictly between its minimum and maximum. Hence the sign of \(H'\) has one of the patterns
+\[
++\,-,\qquad -\,+,\qquad -\,+\,-,
+\]
+with each displayed interval nonempty. The boundary conditions \(H(0)=H(t)=0\) then imply:
+- in the \(+\,-\) case, \(H>0\) throughout \((0,t)\);
+- in the \(-\,+\) case, \(H<0\) throughout \((0,t)\);
+- in the \(-\,+\,-\) case, \(H\) has exactly one interior zero, changing from negative to positive.
+
+Therefore
+\[
+\boxed{
+H_{t,\theta}\text{ has at most one sign change, always oriented }
+-\ \longrightarrow\ +.
+}
+\tag{37.1}
+\]
+For \(t\le z_\theta\), the stronger positivity (36.2) holds.
+
+This is the ODE-level variation-diminishing property for the Green potential. It complements the TP2 proof and additionally gives the derivative's at-most-two-zero structure. The result is conditional only on the established one-sign-change curvature profile of the component density \(f_{Z_\theta}\).
+
+If the base source \(C_X\) has one sign change from positive to negative, the same argument applied to \(G=L^{-1}C_X\) gives that \(G\) has at most one sign change from negative to positive, while \(G'\) has at most two sign changes with orientation \(+\to-\to+\). This last statement is conditional on that one-crossing property of \(C_X\).
