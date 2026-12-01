@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "c74fcda56d6a3f5951ebedc141e5e1981ad433dd"
+    "git_blob_sha1": "c3269c065db991086584a2299807726388253a2b"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -37,7 +37,9 @@
     "green_operator": "C_theta(t)=int C_X(u) H_ttheta(u)du, H solves -(H'/p)'=C_Ztheta(t-u) with Dirichlet endpoints; equivalently a double Brownian-bridge Green-kernel covariance integral.",
     "energy_form": "Let G=L^-1 C_X and H=L^-1 C_Ztheta(t-.), L=-(d/du)(p^-1 d/du). Then C_theta=<G,H>_L=int G'H'/p. Self-energies int G C_X=int G'^2/p>0 and int H C_Z=int H'^2/p>0.",
     "green_potential_derivative": "H'(u)=p(u)[E_p S(U)-S(u)], S(u)=int_0^u C_Ztheta(t-v)dv. For t<=z_theta, S strictly increasing and H is strictly positive in (0,t). For t>z_theta with one-switch C_Z, S is U-shaped, H' has at most two sign changes, and H has at most one sign change oriented negative-to-positive.",
-    "green_potential_sign_variation": "At t>z_theta, H' sign patterns are +-, -+, or -+-. Correspondingly H is positive, negative, or has exactly one negative-to-positive zero."
+    "green_potential_sign_variation": "At t>z_theta, H' sign patterns are +-, -+, or -+-. Correspondingly H is positive, negative, or has exactly one negative-to-positive zero.",
+    "cumulative_curvature_covariance": "C_theta(t)=Cov_p(S_X(U),S_Z(U)), where S_X'=C_X and S_Z'=C_Ztheta(t-.), with constants arbitrary.",
+    "green_derivative_sign_patterns": "For t>z_theta, S_Z is U-shaped from S_Z(0)=0 to +infinity; H' patterns are +- or -+-. S_X is single-peaked and tends to -infinity at u=0; G' patterns are +- or +-+; G is positive or has one + to - crossing."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -56,7 +58,8 @@
     "The mixed cumulant terms have no individual fixed sign from the known one-zero curvature shape; no positive lower bound is established.",
     "The posterior cumulant expression has no established sign; the literature review found no theorem that supplies the required sign for this Robin interlacing family.",
     "The Green cross-energy and its second t derivative have no established sign at tangency; one-crossing source geometry still needs quantitative comparison.",
-    "The relative placement of the sign-change intervals of the two Green potentials G and H, needed to determine the cross-energy curvature and its second time derivative, remains unresolved."
+    "The relative placement of the sign-change intervals of the two Green potentials G and H, needed to determine the cross-energy curvature and its second time derivative, remains unresolved.",
+    "The relative locations of the maximum of S_X and minimum of S_Z, and the sign of the second time derivative of their covariance at a tangency, remain unresolved."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
