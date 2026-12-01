@@ -18,7 +18,7 @@
   },
   "report": {
     "path": "research/ROBIN_FIRST_EDGE_POLYNOMIAL_VARIANCE_PROJECTION.md",
-    "git_blob_sha1": "d78f16e12d452e123aa7902e9ac0a2f8e7c87b08"
+    "git_blob_sha1": "5763fa984a84f63dadf5f123bfcebd190655015b"
   },
   "reused_artifacts": [
     {
@@ -99,6 +99,28 @@
     {
       "path": "research/ROBIN_FIRST_EDGE_EXACT_SPECTRAL_MOMENT_REDUCTION.md",
       "git_blob_sha1": "9f872f9454af590b717a9df0dc954bb98ceb6a31"
+    }
+  ],
+  "finite_mode_results_updated": [
+    {
+      "N": 400,
+      "cut": "0.0015",
+      "variance_lower": "32941.99197996696",
+      "IX_compact": "47792.29550371223",
+      "left_endpoint": "56.96733",
+      "right_endpoint": "10.14063",
+      "Gamma": "16147.04278165409",
+      "margin": "1229.63130"
+    },
+    {
+      "N": 800,
+      "cut": "0.0015",
+      "variance_lower": "32926.21654714564",
+      "IX_compact": "47702.604844776855",
+      "left_endpoint": "56.84903288870639",
+      "right_endpoint": "9.464634181638145",
+      "Gamma": "16147.036655348701",
+      "margin": "1304.33469064714"
     }
   ]
 }
