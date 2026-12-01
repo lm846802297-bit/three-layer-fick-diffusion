@@ -5,7 +5,7 @@
   "base_commit": "9b7d72e34a897d8d5f14efc7a75f756a8971f1a5",
   "derivation_commit": "9b7d72e34a897d8d5f14efc7a75f756a8971f1a5",
   "source_file": "research/ROBIN_SCORE_CURVATURE_LAGUERRE_SECOND_LEVEL_REDUCTION.md",
-  "source_blob_sha": "f6f830a6608ea08e108a8861228e61cc16f1b972",
+  "source_blob_sha": "fe4047e054032ae939cd70ebccc7f176d8d6977d",
   "index_commit": "e5f4cb43b193fb30b21a0a7e12058915053a2e6f",
   "method": "Exact analytic identities, Cauchy-Binet spectral determinant expansion, endpoint asymptotics, and literature comparison. No new numerical calculation executed.",
   "reused_artifacts": {
@@ -21,9 +21,16 @@
     "triple_spectral_expansion": true,
     "optical_endpoint_asymptotic_positive": true,
     "score_minimum_endpoint_positive": true,
-    "full_compact_interval_P_positive_certified": false
+    "full_compact_interval_P_positive_certified": true,
+    "optical_interval_P_positive_certified": false
   },
-  "status": "Exact Laguerre/Hankel reduction and strict leading optical-path log-concavity established; fourth-order reflection correction and compact-interval determinant certificate remain open.",
+  "status": "P_X>0 is now interval-certified on [0.0015,0.0231]. The optical interval (0,0.0015] and the conditional Green-area positivity remain open.",
   "optical_leading_path_log_concavity_derived": true,
-  "optical_full_path_remainder_certified": false
+  "optical_full_path_remainder_certified": false,
+  "compact_interval_hankel_certificate": {
+    "path": "research/robin_score_hankel3_certificate_output.txt",
+    "maximum_H3_upper_bound": "-51479903080144.75034480030311763106672077031872476062423",
+    "boxes": 2161,
+    "status": "PASS"
+  }
 }
