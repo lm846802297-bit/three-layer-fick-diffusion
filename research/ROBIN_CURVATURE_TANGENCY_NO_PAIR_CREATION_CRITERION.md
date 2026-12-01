@@ -973,3 +973,86 @@ For a simple interval box \(T_*\) containing a candidate tangency, a sufficient 
 together with the tangency equations \(Q_\theta=Q_\theta'=0\) enclosed on that box. A uniform positive lower bound over all candidate boxes would supply the missing transversality constant needed in (25.1).
 
 This formula identifies the most economical numerical/analytic input if a later interval stage is justified: \(f_\theta,f_\theta',f_\theta''''\) at the tangency, with the already existing spectral or transfer-matrix derivative machinery. It does not itself provide a lower bound before a candidate tangency box is isolated.
+
+
+## 31. Conditional mixed-cumulant hierarchy for the tangency coefficient
+
+Let
+\[
+\pi_{t,\theta}(du)
+=\frac{f_X(u)f_{Z_\theta}(t-u)}{f_\theta(t)}\,du,
+\qquad 0<u<t,
+\]
+and define
+\[
+A=q_X(U),\qquad B=q_{Z_\theta}(t-U).
+\]
+The conditional score identity gives \(q_\theta(t)=\mathbb EA=\mathbb EB\). For a differentiable posterior observable \(G_t(U)\),
+\[
+\frac d{dt}\mathbb E G_t
+=\mathbb E[\partial_tG_t]+\operatorname{Cov}(G_t,B).
+\tag{31.1}
+\]
+Writing \(B_t=q_{Z_\theta}'(t-U)\) and \(B_{tt}=q_{Z_\theta}''(t-U)\), successive differentiation yields
+\[
+\boxed{q_\theta'=\operatorname{Cov}(A,B),}
+\tag{31.2}
+\]
+\[
+\boxed{q_\theta''=\operatorname{Cov}(A,B_t)+\kappa(A,B,B),}
+\tag{31.3}
+\]
+\[
+\boxed{
+q_\theta'''=\operatorname{Cov}(A,B_{tt})
++3\kappa(A,B,B_t)+\kappa(A,B,B,B).
+}
+\tag{31.4}
+\]
+All cumulants are under the same posterior \(\pi_{t,\theta}\). In particular,
+\[
+\kappa(A,B,B)=\mathbb E[(A-\mathbb EA)(B-\mathbb EB)^2],
+\]
+\[
+\kappa(A,B,B_t)=\mathbb E[(A-\mathbb EA)(B-\mathbb EB)(B_t-\mathbb EB_t)],
+\]
+and
+\[
+\kappa(A,B,B,B)
+=\mathbb E[(A-\mathbb EA)(B-\mathbb EB)^3]
+-3\operatorname{Cov}(A,B)\operatorname{Var}(B).
+\]
+
+At a candidate nondegenerate local-maximum tangency,
+\[
+C_\theta(t_*)=C_\theta'(t_*)=0,\qquad C_\theta''(t_*)<0,
+\]
+the conditions become
+\[
+\operatorname{Cov}(A,B)=0,\qquad
+\operatorname{Cov}(A,B_t)+\kappa(A,B,B)=0,
+\]
+and
+\[
+\boxed{
+\operatorname{Cov}(A,B_{tt})
++3\kappa(A,B,B_t)+\kappa(A,B,B,B)>0.
+}
+\tag{31.5}
+\]
+Since \(B_t=-C_{Z_\theta}(t-U)\) and \(B_{tt}=-C_{Z_\theta}'(t-U)\), this decomposes the transversality coefficient into a covariance with the component-curvature slope and two mixed score-curvature cumulants.
+
+No individual term in (31.5) has a fixed sign from the one-zero shape of \(C_{Z_\theta}\) alone. This is an exact structural reduction, not yet a positive lower bound.
+
+## 32. Equivalence with the density-derivative formula
+
+The posterior identity (31.4) and the density formula (30.1) are two exact representations of the same quantity:
+\[
+\boxed{
+\operatorname{Cov}(A,B_{tt})
++3\kappa(A,B,B_t)+\kappa(A,B,B,B)
+=\frac{f_\theta''''(t_*)}{f_\theta(t_*)}-q_\theta(t_*)^4.
+}
+\tag{32.1}
+\]
+The left side is suited to posterior covariance and partition inequalities; the right side is suited to direct interval evaluation of convolution derivatives. The two tangency equations must be retained in any estimate: bounding the terms of (31.5) independently loses the cancellations defining the tangency.
