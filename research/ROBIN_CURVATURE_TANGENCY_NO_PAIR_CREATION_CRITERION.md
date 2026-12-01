@@ -838,3 +838,88 @@ U=\max\{U_0,\varepsilon^{-1},U_{\min}\}.
 \tag{27.2}
 \]
 This removes the remaining implicit cutoff choice. The only local analytic input is \(H_4\) in (26.1), together with the tangency data.
+
+
+## 28. Higher-order tangencies and the hierarchy of spectral tail powers
+
+The previous sections treat a nondegenerate local-maximum tangency, for which \(C''(t_*)<0\). The same argument extends to a flat contact.
+
+Assume \(C_\theta\) is analytic and that the first nonzero time derivative at a local-maximum tangency is of order \(2m\):
+\[
+C_\theta(t_*)=C_\theta'(t_*)=\cdots
+=C_\theta^{(2m-1)}(t_*)=0,
+\qquad
+C_\theta^{(2m)}(t_*)<0,
+\]
+for some integer \(m\ge1\). Since \(q_\theta'=-C_\theta\),
+\[
+q_\theta^{(1)}(t_*)=\cdots=q_\theta^{(2m)}(t_*)=0,
+\qquad
+q_\theta^{(2m+1)}(t_*)=-C_\theta^{(2m)}(t_*)>0.
+\]
+Consequently,
+\[
+\boxed{
+h(x)=
+-\frac{f_\theta(t_*)q_\theta^{(2m+1)}(t_*)}{(2m+1)!}
+x^{2m+1}
++O(x^{2m+2}).
+}
+\tag{28.1}
+\]
+Watson's lemma gives
+\[
+\boxed{
+J(u)=
+-\frac{f_\theta(t_*)q_\theta^{(2m+1)}(t_*)}{u^{2m+2}}
++O(u^{-2m-3}).
+}
+\tag{28.2}
+\]
+Thus the spectral response remains eventually negative, but its tail weakens with the contact order. With \(m(u)\ge a_-\sqrt u\), the corresponding integrated negative tail is of order
+\[
+U^{-(2m+1/2)}.
+\]
+The nondegenerate case \(m=1\) gives the strongest algebraic tail among finite-order local-maximum contacts.
+
+For a quantitative bound, if
+\[
+h(x)\le-c_mx^{2m+1}\quad(0<x\le\varepsilon),
+\qquad
+c_m=\frac{f_\theta(t_*)q_\theta^{(2m+1)}(t_*)}
+{2(2m+1)!},
+\]
+then, for \(u\ge1/\varepsilon\),
+\[
+N(u)\ge c_m c_{2m+1}u^{-(2m+2)},
+\qquad
+c_{2m+1}=\int_0^1y^{2m+1}e^{-y}dy.
+\]
+Together with \(P(u)\le P(0)e^{-au}\), one obtains an eventual negative bound by choosing \(U\) so that
+\[
+P(0)e^{-aU}
+\le\frac12c_mc_{2m+1}U^{-(2m+2)},
+\qquad U\ge\max\{U_0,\varepsilon^{-1},(2m+2)/a\}.
+\]
+Integration against the Weyl lower envelope then gives
+\[
+\boxed{
+\int_U^\infty m(u)J(u)du
+\le
+-\frac{a_-c_mc_{2m+1}}{2m+1/2}
+U^{-(2m+1/2)}.
+}
+\tag{28.3}
+\]
+
+This shows that higher-order contacts are not automatically easier to exclude: their negative spectral tail is weaker. A complete zero-pair exclusion proof therefore needs either:
+- a transversality theorem ensuring \(m=1\) and a uniform lower bound on \(q_\theta'''(t_*)\); or
+- a separate uniform argument covering every possible finite contact order.
+
+Analyticity rules out infinite-order flatness unless \(C_\theta\) is locally identically zero, which is incompatible with the known optical and tail asymptotics. It does not provide a uniform bound on the finite contact order or on the first nonzero derivative.
+
+## 29. Final status of the scalar tangency route
+
+The scalar spectral test is now explicit for every finite tangency order. For the generic nondegenerate case, the strongest available test is (25.1), with the closed cutoff (27.1)–(27.2). The remaining mathematical issue is no longer the derivation of the tail estimate; it is a uniform transversality/compactness result for candidate tangencies, followed by evaluation of the low-frequency versus high-frequency balance.
+
+No candidate tangency has been located or excluded by a new computation in this step.
