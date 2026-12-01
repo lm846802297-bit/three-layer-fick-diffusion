@@ -1,0 +1,24 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin diffusion",
+  "kappa": 4.0,
+  "layers_left_to_source": [
+    {"width": "25/66", "diffusion": 25.0},
+    {"width": "4/33", "diffusion": 0.25}
+  ],
+  "layer_right_of_source": {"width": 0.5, "diffusion": 1.0},
+  "global_root_count": 102,
+  "right_half_root_count": 101,
+  "finite_residue_count": 100,
+  "root_scan": {"k_max": 700.0, "step": 0.05},
+  "score_shape_grid": {"lower": 0.0015, "upper": 0.0230992, "points": 5000},
+  "conditional_times": [0.0115, 0.012, 0.014, 0.016, 0.018, 0.020, 0.022, 0.023],
+  "conditional_quadrature": {
+    "lower_cutoff": 0.0015,
+    "upper_cutoff": "t-0.0015",
+    "epsabs": 1e-12,
+    "epsrel": 2e-10,
+    "limit": 300
+  },
+  "arithmetic": "IEEE-754 double precision; no interval arithmetic",
+  "status": "exploratory diagnostic only; 100-mode finite sums and omitted optical endpoint pieces are not a proof"
+}
