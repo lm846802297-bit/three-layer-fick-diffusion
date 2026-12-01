@@ -261,9 +261,13 @@ No finite-mode sign inference or point-grid scan is accepted as the proof. No sp
 
 ## 8. Current conclusion
 
-The scalar inequality governing the zero of \(D_{t,\theta}\) has been identified with strict log-concavity of the first Laguerre expression \(T_X=f_X'^2-f_Xf_X''\), and with a single signed third-order spectral determinant. Its optical and score-minimum endpoint signs are established asymptotically. The compact interval [0.0015,0.0231] has now been certified by the outward-rounded third-Hankel determinant computation in Section 11. The remaining interval for this criterion is the optical segment (0,0.0015], where the fourth-order reflected-path remainder is still open.
+The second-level Laguerre condition is now proved on the complete interval needed for the decreasing-score branch:
+\[
+\boxed{P_X(t)>0,\qquad 0<t\le0.0231.}
+\]
+The optical interval follows from the fourth-order reflected-path estimate in Section 12; the compact interval follows from the 2161-box Hankel certificate in Section 11. The existing \(q_X''\) and late \(q_X'\) certificates then isolate a unique score minimum \(t_c\in(0.0015,0.0231)\).
 
-Once \(P_X>0\) is established, the unique zero of \(D_{t,\theta}\) follows analytically from (4.1)--(4.3); the remaining conditional step is to locate the Green-factor zero and compare the two signed areas in the one-dimensional integral for \(q_\theta''\).
+Consequently, for every interpolation parameter and every \(0<t\le t_c\), the conditional factor \(D_{t,\theta}\) has exactly one zero, changing from negative to positive. This completes the \(D\)-factor shape theorem. The remaining conditional step is to locate the Green-factor zero and compare the two signed areas in the one-dimensional integral for \(q_\theta''\).
 
 
 ## 9. Explicit optical proof for the leading transfer-matrix path
