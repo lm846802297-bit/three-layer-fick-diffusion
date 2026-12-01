@@ -145,7 +145,7 @@ q_{Z_\theta}(t)\longrightarrow q_{\Pi_Z}(t)
 \]
 provided the standard one-large-jump density limit and its first derivative hold at the fixed \(t>0\). The exact Robin representation
 \[
-\Pi_Z(t)=\int_{\rho_2}^\infty e^{-ut}m(u)\,du,
+\Pi_Z(t)=\int_{\rho_2}^\infty e^{-ut}\widetilde m(u)\,du,
 \qquad m(u)\ge0,
 \]
 implies
