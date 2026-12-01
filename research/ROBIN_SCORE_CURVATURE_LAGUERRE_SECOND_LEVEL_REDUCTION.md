@@ -335,7 +335,7 @@ Then
 \]
 The factor \(e^{ct}\) disappears after two derivatives. Equation (9.1) isolates the only remaining optical estimate: bound the correction terms using \(w,w',w'',w''',w''''\), including the fourth differentiated reflected-path remainder. The existing short-time derivation already controls the first three derivatives; the fourth derivative is the precise extension required for this criterion.
 
-## 10. Refined compact-interval strategy
+## 10. Compact-interval proof architecture
 
 The middle-time target can be certified directly through the Hankel determinant \(\mathcal H_3\), rather than by separately enclosing the ratios in \(P_X\). The existing certificate already supplies:
 
