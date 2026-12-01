@@ -1,0 +1,222 @@
+\section{用慢模指定晚时零点}\label{sec:slow}
+
+能否把表~\ref{tab:three} 那样的三次换手全部移到观测截止之后，同时保持时间单位不变？
+晚时信号主要来自静态差和少数慢模。下面的定理说明哪些系数必须消失，以及何时可以精确指定穿越时刻。
+
+\begin{theorem}[晚零点的必要条件与精确指定]\label{th:late}
+设 $x$ 为有限维开集中的参数，$\lambda_0(x)=0$，且
+\[
+ F_x(t)=\sum_{n\ge0} a_n(x)\ee^{-\lambda_n(x)t},\qquad
+ 0<\lambda_1(x)<\lambda_2(x)<\cdots .
+\]
+在 $x_*$ 的邻域内，设各 $a_n,\lambda_n$ 连续，$\lambda_n\ge b n^\gamma$（$n\ge1$），
+$|a_n|\le C(1+\lambda_n)^p$，其中 $b,\gamma,C>0$，$p\ge0$ 与参数无关。固定 $m\ge1$。
+
+\textup{(i)} 若有 $x_k\to x_*$，且 $F_{x_k}$ 在 $[T_k,\infty)$ 各有至少 $m$ 个不同零点，
+$T_k\to\infty$，则 $a_0(x_*)=\cdots=a_{m-1}(x_*)=0$。
+
+\textup{(ii)} 若上述 $m$ 个系数在 $x_*$ 消失，$a_m(x_*)\ne0$，
+$(a_0,\ldots,a_{m-1})$ 是在 $x_*$ 满秩的 $C^1$ 映射，且前 $m$ 个本征值局部 Lipschitz，
+则存在共同门槛 $t_0$。给定 $\tau_1<\cdots<\tau_m$，对每个充分大的 $T$，
+存在 $x_T\to x_*$，使 $[t_0,\infty)$ 上的零点恰为
+$T+\tau_1,\ldots,T+\tau_m$，全部简单。
+\end{theorem}
+
+\begin{proof}
+若 $a_j(x_*)$ 是首个非零系数，定义
+$P_j=\prod_{i=0}^{j-1}(\partial_t+\lambda_i(x))$，并令 $P_0$ 为恒等算子。
+对 $P_jF_x$ 乘 $\ee^{\lambda_j(x)t}$ 后，第 $j$ 项成为
+$a_j(x)\prod_{i<j}(\lambda_i(x)-\lambda_j(x))$，在小邻域中其绝对值有正下界。
+其余项一致趋于零。事实上，有限前缀由连续的谱隙控制，在尾部可用指数衰减的一半吸收任意固定次多项式，
+另一半由 $\lambda_n\ge b n^\gamma$ 求和。由此也可对任意固定阶导数逐项求和。
+因此在某个共同的 $t_0$ 之后，$P_jF_x$ 无零点。利用
+\[
+ (\partial_t+\lambda)g=\ee^{-\lambda t}(\ee^{\lambda t}g)'
+\]
+反复应用 Rolle 定理，得 $F_x$ 在此至多有 $j$ 个零点，按重数计。
+若 $j<m$ 即与 \textup{(i)} 的假设矛盾。取 $j=m$ 又给出 \textup{(ii)} 所需的统一上界。
+
+下面证明零点时间可以精确给定。记 $\lambda_i^*=\lambda_i(x_*)$，
+选取满秩映射在 $0$ 附近的一个 $C^1$ 局部右逆 $S$，$S(0)=x_*$。
+对有界的 $v=(v_0,\ldots,v_{m-1})$ 置
+\[
+ x_T(v)=S\!\left((v_j\ee^{-(\lambda_m^*-\lambda_j^*)T})_{0\le j<m}\right).
+\]
+参数偏移一致地指数小，故 $T|\lambda_j(x_T(v))-\lambda_j^*|\to0$，$1\le j\le m$。
+在任意有界的 $\tau$ 窗内，归一化曲线一致趋向
+\begin{equation}
+ \ee^{\lambda_m^*T} F_{x_T(v)}(T+\tau)
+ \ \longrightarrow\ \sum_{j<m}v_j\ee^{-\lambda_j^*\tau}
+                   +a_m(x_*)\ee^{-\lambda_m^*\tau}.
+ \label{eq:profile}
+\end{equation}
+对 $\tau$ 的一阶导数也一致收敛。对于 $n>m$，先在邻域内固定
+$\lambda_{m+1}-\lambda_m^*$ 的正下界，再以上述可求和尾界控制剩余项。
+
+置 $V_{ij}=\ee^{-\lambda_j^*\tau_i}$（$1\le i\le m,\ 0\le j<m$），
+$w_i=a_m(x_*)\ee^{-\lambda_m^*\tau_i}$。不同实指数的 $r$ 项非平凡线性组合至多有
+$r-1$ 个零点，按重数计。这可由除去首个指数再求导，归纳应用 Rolle 定理得到。
+因此 $V$ 可逆，$v_*=-V^{-1}w$ 唯一。令 $H_T(v)$ 为式~\eqref{eq:profile} 左侧
+在所有 $\tau_i$ 处的取值向量，则 $H_T(v)=Vv+w+o(1)$，误差对 $v_*$ 周围任一固定闭球一致。
+故连续映射 $v\mapsto v-V^{-1}H_T(v)$ 对充分大 $T$ 将该闭球映入自身。
+Brouwer 不动点定理给一个 $v_T$，满足 $H_T(v_T)=0$，且 $v_T\to v_*$。
+取 $x_T=x_T(v_T)$ 即得指定的 $m$ 个零点。前段的计重数上界排除了额外零点及任何重根。
+\end{proof}
+
+对式~\eqref{eq:spectrum}，取 $a_0=d,\ a_n=-c_n$。有限正系数、正层厚和正反应性的紧邻域中，
+本征值下界来自 Neumann 二次型比较。本征函数迹界见附录~\ref{sec:numeric}。
+有限阶谱数据的光滑性由传递矩阵和简单本征根的隐函数定理得到。
+
+\section{三个穿越全在任意给定的截止之后}\label{sec:critical}
+
+\begin{theorem}[三层中的推迟与指定]\label{th:application}
+取层宽 $(h,1/2-h,1/2)$、扩散系数 $(4,B,1)$。在一组有限正参数
+$(h_*,B_*,\kappa_*)$ 附近存在开邻域，其内 $0<t\le0.3$ 恒由左壁领先，
+$t\ge0.3$ 至多发生三次穿越。对任意三个不同的给定偏移
+$\tau_1<\tau_2<\tau_3$，当 $T$ 充分大时，该邻域内有一组参数，
+使全部正时间零点恰为这三个 $T+\tau_i$。结合推论~\ref{th:two}，
+产生一次反超、以及产生任意晚的三次反超，所需的最少层数均为三。
+\end{theorem}
+
+\subsection{两个消失的模态}
+在 $d=0$ 的截面上，式~\eqref{eq:static} 给
+$B=(1/2-h)/(1/2-h/4)$。对 $\lambda>0$，以实际向内通量为状态第二分量。
+宽 $w$、阻力 $r=w/D$ 的层矩阵为
+\begin{equation}
+ \begin{pmatrix}\cos X&r\,\sin X/X\\-\lambda w\,\sin X/X&\cos X\end{pmatrix},
+ \qquad X=\sqrt{\lambda wr}.
+ \label{eq:osc}
+\end{equation}
+从两壁各以 $(1,\kappa)$ 出发，抵达中点时的状态记作 $(a,b)$ 和 $(v,e)$。
+全区本征条件为 $\mathcal W=ae+bv=0$。考虑四元方程
+\begin{equation}
+ \mathcal W(\lambda_1)=0,\qquad (a-v)(\lambda_1)=0,\qquad
+ a(\lambda_2)=0,\qquad v(\lambda_2)=0 .
+ \label{eq:crit}
+\end{equation}
+以 $(h,\kappa,\lambda_1,\lambda_2)$ 为未知量，区间 Krawczyk 法\cite{krawczyk}给出有唯一解的盒，
+其雅可比可逆。下表为向外放宽后的夹区，其中 $B_*$ 由静态等式计算。
+\begin{center}\small
+\begin{tabular}{cl@{\qquad}cl}\toprule
+量 & 开夹区 & 量 & 开夹区\\\midrule
+$h_*$ & $(0.20448868701146,\,0.20448868701147)$
+ & $\lambda_1^*$ & $(7.18405163448,\,7.18405163449)$\\
+$B_*$ & $(0.65833350277626,\,0.65833350277627)$
+ & $\lambda_2^*$ & $(26.03766133788,\,26.03766133789)$\\
+$\kappa_*$ & $(7.61713458350127,\,7.61713458350128)$
+ & $\lambda_3^*$ & $(56.13800736365,\,56.13800736367)$\\\bottomrule
+\end{tabular}
+\end{center}
+具体地，取数值根附近半径 $10^{-58}$ 的四维盒 $X$，用中点雅可比的数值逆
+$Y$ 作预条件矩阵。若 $E$ 为式~\eqref{eq:crit} 的残差，则区间运算给
+$\|1-YE'(X)\|_\infty<10^{-3}$（此处 $1$ 表示单位矩阵），并将
+$x_c-YE(x_c)+(1-YE'(X))(X-x_c)$ 夹在同心半径 $10^{-58}/2$ 的盒内。
+故 $x\mapsto x-YE(x)$ 是将 $X$ 映入自身的压缩映射。第一根的本征函数无节点，两壁同值。
+第二根的两半解在中点共用一个零点。墙边快层上的解保持正号，其后的慢层和右半层
+各自的相位增量均小于 $\pi$，所以中点是唯一内节点。由 Sturm 振荡定理，
+这正是第一、第二模，并分别给出 $c_1=c_2=0$。第三区间本征值所对应的系数满足
+$-0.012391<c_3<-0.012390$。
+
+\subsection{系数为何是独立坐标}
+由式~\eqref{eq:static}，$\partial_B d>0$。在 $d=0$ 面上先消去两个简单根
+$\mathcal W(\lambda_1)=0$ 和 $v(\lambda_R)=0$，其中 $\lambda_R$ 是右半区第一
+Robin--Dirichlet 本征值。式~\eqref{eq:crit} 的雅可比非退化，故剩下的两个残差
+$(a-v)(\lambda_1)$ 和 $a(\lambda_R)$ 对 $(h,\kappa)$ 的微分独立。
+在第一模处，右壁振幅与左壁振幅比为 $a/v$，两者均非零，所以第一个残差的微分与
+$\mathrm dc_1$ 成非零比例。第二模处 $a=v=0$，沿全区本征根直接微分
+$\mathcal W=ae+bv=0$ 得
+\[
+ \mathrm d a_{\rm eig}
+ =\frac{b v_\lambda}{\mathcal W_\lambda}\,\mathrm d[a(\lambda_R)] .
+\]
+节点通量 $b$ 非零，两类本征根都简单，且第二模在两个墙壁异号。由
+式~\eqref{eq:spectrum}，$\mathrm dc_2$ 与 $\mathrm d a_{\rm eig}$ 也成非零比例。
+因此 $(d,-c_1,-c_2)$ 是所需的三个局部坐标。
+
+\begin{proof}[定理~\ref{th:application} 的证明]
+临界点的短时界及 $140$ 个编号模态的区间计算给
+$\Delta(t)>0$ 于 $0<t\le0.3$。紧时间段由 $70$ 个 Taylor 区间覆盖。
+晚时取 $w(\lambda)=\lambda(\lambda-\lambda_1)(\lambda-\lambda_2)$，在 $t=0.3$ 认证
+\begin{equation}
+ \sum_{n\ge4}|c_n|w(\lambda_n)\ee^{-(\lambda_n-\lambda_3)0.3}
+ <0.009443,\qquad |c_3|w(\lambda_3)>1024.93 .
+ \label{eq:rollebound}
+\end{equation}
+左侧随时间递减。于是 $P_3\Delta$ 在 $[0.3,\infty)$ 无零点，
+其中 $P_3=\partial_t(\partial_t+\lambda_1)(\partial_t+\lambda_2)$。
+短时解析界、紧时间正性和式~\eqref{eq:rollebound} 的严格裕量在某个参数邻域内同时保持，
+因为有限谱连续，高谱尾有统一可求和界。三次加权 Rolle 计数限制了该邻域的全部晚根。
+在该点应用定理~\ref{th:late}(ii) 得三个指定的简单零点，早时正性排除了更早的反超。
+\end{proof}
+
+\subsection{一组可以直接复算的有理参数}
+以下各小数均取为精确有理数。保持 $(D_1,D_3)=(4,1)$、$x_0=1/2$，取
+\begin{equation}
+\begin{aligned}
+ h      &= 0.204488687011454127695985253268497678559239030406325647,\\
+ B      &= 0.658333502776278037978256794695592150524311624581929402,\\
+ \kappa &= 7.61713458350115710843992577130890797429982646910255443 .
+\end{aligned}\label{eq:explicit}
+\end{equation}
+这组参数由式~\eqref{eq:profile} 在 $T=1$ 的三个偏移处插值而得。以三个慢模计算残差，
+对其系数施行两次线性校正，再将材料参数舍入到 $54$ 位有效数字。
+对舍入后的试样直接作全时间验算。短时界为 $A_R/A_L<0.035$，
+随后 $\Delta$ 在 $[0.000999,0.300001]$ 上严格正。
+该试样在式~\eqref{eq:rollebound} 中的两个量也分别小于 $0.009443$、大于 $1024.93$。
+
+\begin{table}[htbp]\centering\small
+\caption{式~\eqref{eq:explicit} 试样的验号。数值列为 $10^{39}\Delta$ 的向外放宽包络。}
+\label{tab:witness}
+\begin{tabular}{ccc}\toprule
+中心 $s_i$ & $s_i-10^{-12}$ & $s_i+10^{-12}$\\\midrule
+1.02 & $(9.89,9.90)$ & $(-9.90,-9.89)$\\
+1.04 & $(-3.12,-3.10)$ & $(3.10,3.12)$\\
+1.06 & $(4.06,4.07)$ & $(-4.07,-4.06)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.78\linewidth]{figures/late-capture.pdf}
+\caption{固定有理试样在晚时的领先方换手。横轴为无量纲时间，纵轴为 $10^{29}\Delta$。
+蓝线为谱解，空心圆给出三个认证窗口的中心，其半宽在图上小于线宽。
+方点取在第一次与第二次穿越之间，$\Delta(1.03)$ 落在
+$(-2.929,-2.927)\times10^{-29}$ 内，此时右壁领先。}\label{fig:late}
+\end{figure}
+
+表~\ref{tab:witness} 在各中心 $s_i$ 的左右各取 $10^{-12}$ 验号。
+完整谱的区间包络给出三对异号端点。晚时计重数上界表明每个窗口恰有一个简单零点，
+其外没有正时间零点。
+
+这一小幅度也是一般构造的性质。在式~\eqref{eq:profile} 的极限曲线非零的固定偏移 $\tau$ 上，
+$|\Delta(T+\tau)|$ 与 $\ee^{-\lambda_3^*T}$ 同阶。存活概率的第一模系数
+$\phi_1(x_0)\int_0^1\phi_1(x)\dd x$ 为正，在临界点附近有正下界。
+即使以尚存质量归一化，领先幅度仍以 $\ee^{-(\lambda_3^*-\lambda_1^*)T}$ 衰减。
+任意延后要求随 $T$ 选择参数，并伴随可分辨概率差的指数缩小。
+
+\subsection{一次早期穿越与一对晚期穿越}
+同一模型还有另一种三次反超的时间分布。固定
+$(D_1,D_2,D_3)=(625,100/121,1)$，令中间层宽为 $z$，左壁层宽为 $1/2-z$。
+在静态打平线 $z=z_0=(1-0.04^2)/(2(1.1^2-0.04^2))$ 上，
+存在 $\kappa_*\in(5.69731053,5.69731055)$ 使 $c_1=0$、$c_2>0.01207$。
+该点 $t\le0.5$ 恰有一个简单零点，在 $(0.01266184,0.01266185)$ 内。
+这一早期计数在邻域内保持。置 $g_n=\lambda_n-\lambda_1$，
+谱证书在该点给
+\[
+ \sum_{n\ge3}|c_n|g_n^2\ee^{-(\lambda_n-\lambda_2)0.5}
+ <1.590\times10^{-5}<3.9664<c_2g_2^2 .
+\]
+此式在小邻域继续成立。令 $G=\ee^{\lambda_1t}\Delta$。
+当 $d\le0$ 时，$G''<0$ 于 $t\ge0.5$，故晚时至多两根。
+当 $d\ge0$ 时，由 $g_n>g_2$ 除去一级权重可得 $G'>0$，故晚时至多一根。
+在打平线上 $c_1$ 换号而 $c_2>0$：先固定任意大的 $T$ 使临界曲线在 $T$ 为负，
+再沿打平线微调至 $c_1<0$，保留此负号而在更晚取得正值。
+最后向 $d<0$ 侧微调，保留前两个符号并使最终差为负。这就给出恰好一次早期反超
+与截止后的两次反超。三个慢系数参与的定理~\ref{th:application} 则允许三个时刻同时移走。
+
+\section{结论}
+一个理想界面和等反应性边界足以给出全时间的两层排序，证明依赖半区间谱逐项有序。
+加入第三层后，该谱序可以失效。此时即使短时领先方与最终领先方均已确定，
+两者之间仍能发生三次严格换手。晚时精确指定定理把这一现象归结到可独立调节的慢模。
+式~\eqref{eq:explicit} 还量化了这种调节在有限时间产生的概率差。
+本文的全时间上界分别适用于所给试样及所证邻域。其他层序、其他谱逆序和远离这些邻域的参数
+仍需研究。整个三层族能否出现第四次严格反超，有待判定。

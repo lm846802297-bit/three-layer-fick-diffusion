@@ -1,0 +1,109 @@
+\appendix
+\ctexset{section={name={附录~,},number=\Alph{section}}}
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{短时通量的显式比较}\label{sec:early}
+
+设 $Z_i=\sqrt{D_i}$，$\delta_i=w_i/Z_i$，$\ell_L=\delta_1+\delta_2$，
+$\ell_R=\delta_3$。本文各基准 $Z_3=1$。将式~\eqref{eq:transfer} 写为
+\[
+ M_i=\sum_{\sigma=\pm1}\ee^{\sigma\delta_iq}P_i^\sigma,\qquad
+ P_i^\sigma=\tfrac12(1,\sigma Z_i)^{\mathsf T}(1,\sigma/Z_i).
+\]
+从左向右完整传播给出
+\[
+ W/q=(\kappa/q,1) M_3M_2M_1(1,\kappa/q)^{\mathsf T}.
+\]
+全正号项的系数为
+$\Gamma(1+\kappa/(Z_1q))(1+\kappa/q)$，其中
+$\Gamma=(1+Z_1/Z_2)(1+Z_2/Z_3)/8$。将任一界面因子或端点因子与全正号项的
+相应因子相比，其模不超过 $1$，端点处用到 $\Re q>0$。
+令 $z=\Re q$，定义
+\[
+ E_W=\prod_{j=1}^3(1+\ee^{-2\delta_jz})-1,\qquad E_R=\ee^{-2\ell_Rz}.
+\]
+若 $E_W<1$，分子 $Y_R$ 和分母 $W$ 的相对误差分别受 $E_R,E_W$ 控制，因而
+\begin{equation}
+ \widehat A_L(q^2)=\frac{C\ee^{-\ell_Lq}}{q^3(1+c/q)}(1+\eta(q)),\qquad
+ C=\frac{\kappa}{2\Gamma},\quad c=\frac{\kappa}{Z_1},\quad
+ |\eta|\le\frac{E_R+E_W}{1-E_W}.
+ \label{eq:opt}
+\end{equation}
+
+取 $z=\ell_L/(2t)$。在 Bromwich 积分中从 $\Re s=z^2$ 将轮廓移至
+$s=(z+\mathrm iy)^2$，$y\in\RR$。在两轮廓之间 $\Re\sqrt s\ge z$，
+分母无零点。固定 $\Im s$ 的两条截断连线贡献趋于零，因为变换的模为
+$O(|s|^{-3/2})$，$\int_{-\infty}^{z^2}\ee^{t\Re s}\dd\Re s$ 有限。
+利用 $\dd s=2q\dd q$，提取 $\ee^{-\ell_L^2/(4t)}$ 后余下权重 $\ee^{-ty^2}$。
+将 $z^2/[q(q+c)]$ 与 $1$ 比较，模差至多为 $2|y|/z+c/z$。
+据此，$A_L$ 相对于 $C\ee^{-\ell_L^2/(4t)}/(z^2\sqrt{\pi t})$ 的相对误差至多为
+\begin{equation}
+ \varepsilon(t)=\frac{E_R+E_W}{1-E_W}+\frac{2}{z\sqrt{\pi t}}+\frac{c}{z}.
+ \label{eq:eps}
+\end{equation}
+对右壁，用捕获时刻的指数 Markov 不等式，以及 $W\ge Y_LP_R$、
+$P_R\ge q_R\sinh(q_R\ell_R)$，其中 $q_R=\ell_R/(2t)$。在
+$\ee^{-2q_R\ell_R}<1/3$ 时，
+$A_R(t)\le (3\kappa/q_R)\ee^{-\ell_R^2/(4t)}$。
+若 $\varepsilon<1/2$，两界相除给
+\begin{equation}
+ \frac{A_R(t)}{A_L(t)}
+ <\frac{3\kappa\ell_L^2\sqrt\pi}{C\ell_R\sqrt t}
+   \exp\!\left[-\frac{\ell_R^2-\ell_L^2}{4t}\right].
+ \label{eq:opt-ratio}
+\end{equation}
+在各基准中 $(\ell_R^2-\ell_L^2)/4>0.001/2$，所以式~\eqref{eq:opt-ratio} 的
+右端在 $0<t\le0.001$ 递增，式~\eqref{eq:eps} 的各项也递增。只需在上端认证常数。
+定理~\ref{th:three} 中以有理 Taylor 界得 $\varepsilon<1/2$，右左比小于 $0.06$。
+在 $d=c_1=c_2=0$ 的临界点该比严格小于 $1$，在有理试样~\eqref{eq:explicit} 则小于 $0.035$。
+
+\section{谱编号、无穷尾与区间覆盖}\label{sec:numeric}
+
+于 $s=-k^2$ 从左壁以 $(y,Dy'/k)=(1,\kappa/k)$ 传播，在右壁求
+$Dy'/k+\kappa y/k=0$。在宽 $w$ 的常数层内，若
+$y=a\cos(ku x)+b\sin(ku x)$、$X=kuw$，则
+\[
+ \int_0^w y^2\dd x=\tfrac w2(a^2+b^2)+
+ \frac{(a^2-b^2)\sin(2X)}{4ku}+\frac{ab\sin^2 X}{ku}.
+\]
+在每个候选 $k$ 夹区的两端以有向区间验证残差异号。在整个夹区上用
+$\arg(a+\mathrm i b)$ 计出每层中 $ku x-\arg(a+\mathrm i b)=\pi/2\bmod\pi$
+的解数。有 $n-1$ 个内节点的本征函数对应第 $n$ 模\cite[第~5~章]{teschl}。
+通量 $Dy'$ 连续保证展开的相位可跨界面衔接。临界第二模在界面上的节点单独计一次。
+结合简单谱，每个相邻编号只出现一次，浮点搜索只用来建议夹区。
+
+归一化本征函数的一点满足 $|\phi_n|^2\le1$。由该点对 $(\phi_n^2)'$ 积分并用能量界得
+\begin{equation}
+ \|\phi_n\|_\infty^2\le1+2\sqrt{\lambda_n/D_{\min}},\qquad
+ \lambda_n\ge D_{\min}\pi^2(n-1)^2\quad(n\ge2).
+ \label{eq:tail-basic}
+\end{equation}
+后一式由与 Neumann 二次型的比较给出。在定理~\ref{th:three} 中，令 $j=n-1\ge120$，
+$t\ge0.000999$，则 $\lambda_n>8j^2$。$x^{1/2}\ee^{-xt}$ 在遗漏范围内递减，
+所以 $|c_n|\ee^{-\lambda_nt}$ 和 $|c_n|\lambda_n\ee^{-\lambda_nt}$ 均不超过
+$100j\ee^{-8j^2t}$。相邻上界的比小于 $1/2$，两种尾和均至多为
+$200\cdot120\,\ee^{-8\cdot120^2t}$。
+在定理~\ref{th:application} 的临界点及式~\eqref{eq:explicit} 中，
+$D_{\min}>0.65,\ \kappa<8$。取 $N=140$，同理得到
+\begin{align}
+ \sum_{n>N}|c_n|\ee^{-\lambda_nt}
+ &\le300N\,\ee^{-6N^2t} &&(t\ge0.000999),\nonumber\\
+ \sum_{n>N}|c_n|w(\lambda_n)\ee^{-(\lambda_n-\lambda_3)t}
+ &\le8000N^5\ee^{-(6N^2-\lambda_3)t} &&(t\ge0.3).
+ \label{eq:tail-late}
+\end{align}
+第二行以 $w(\lambda)<\lambda^3$ 和式~\eqref{eq:tail-basic} 控制单项，
+由 $x^{5/2}\ee^{-xt}$ 的单调性得到 $4000j^5\ee^{-6j^2t}$ 的逐项上界，
+然后对几何比求和。
+
+在时间小区间 $[a,b]$ 取中点 $t_m$、半宽 $\rho$。对有限和中的
+$b_n\ee^{-\lambda_nt}$（含导数情形的权重）先在 $t_m$ 处按阶合并前 $12$ 个 Taylor
+系数，再将各阶区间值乘以 $[-\rho,\rho]^j$ 包络。其余误差至多为
+\[
+ \sum_{n\le N}|b_n|\ee^{-\lambda_n a}(\lambda_n\rho)^{12}/12!
+ \quad+\quad\text{对应的无穷谱尾界}.
+\]
+若区间跨过零，就将时间区间平分。式~\eqref{eq:fixedslabs} 七段的子区间数
+依次为 52、1、7、1、4、1、1。
+临界点及式~\eqref{eq:explicit} 另有跨过 $0.3$ 的重叠验算。不同时间段共用端点或相互重叠，
+故网格间遗漏一对穿越的可能性由上述区间界排除。

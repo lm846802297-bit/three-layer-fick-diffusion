@@ -1,0 +1,50 @@
+\section{计算资料与复现}\label{sec:reproduction}
+
+固定基准、相切与临界点的原始研究分别见仓库主线及其研究分支\cite{archive,draft}。
+随文源码包包含正文使用的脚本、两幅矢量图以及本次复算的原始输出。
+在解压根目录运行 \scriptname{python manuscript/reproduce.py} 可依次重做各项认证，
+另行生成数值图可运行 \scriptname{python manuscript/make_figures.py}。
+表~\ref{tab:repro} 中最后两项分别验证一个物理试样和一个辅助函数。
+本地复算使用 CPython 3.14.7、mpmath 1.3.0、NumPy 2.5.4、SciPy 1.18.1。
+所有严格符号均来自解析不等式、有理运算或采用外向取整的区间包络。
+另以 de Hoog 与 Cohen 两种算法直接反演未作模态展开的传递函数，
+复核式~\eqref{eq:explicit} 的晚时概率差及命题~\ref{th:edge} 的根盒端点符号。
+
+\begin{table}[htbp]\centering\small
+\caption{主要证明与可执行文件。程序中的断言必须启用。}\label{tab:repro}
+\begin{tabularx}{.96\linewidth}{@{}lX@{}}\toprule
+程序 & 核验内容\\\midrule
+\scriptname{verify.py}，\scriptname{upper.py} & 四个有理变换符号、固定试样的全时间计数\\
+\scriptname{certify_folds.py} & 两个有限时间相切矩形及打平面上的慢模变号\\
+\scriptname{certify_late_pair.py} & 一个早根与至多两个晚根的邻域\\
+\scriptname{late_triple.py} & 四元临界方程、紧时间正性和三重加权导数\\
+\scriptname{check_manuscript_brackets.py} & 十进制端点、临界谱编号和时间段交叠\\
+\scriptname{certify_prescribed_example.py} & 式~\eqref{eq:explicit} 的三个窄窗及全时间上界\\
+\scriptname{certify_theta_one_edge.py} & 式~\eqref{eq:edge-q} 的全谱留数和曲率零点\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}\small
+\bibitem{carr} E. J. Carr and N. G. March.
+Semi-analytical solution of multilayer diffusion problems with time-varying boundary conditions and general interface conditions.
+\emph{Applied Mathematics and Computation} \textbf{333} (2018), 286--303.
+\href{https://doi.org/10.1016/j.amc.2018.03.095}{doi:10.1016/j.amc.2018.03.095}.
+\bibitem{bressloff} P. C. Bressloff.
+Renewal equations for single-particle diffusion in multilayered media.
+\emph{SIAM Journal on Applied Mathematics} \textbf{83} (2023), 1518--1545.
+\href{https://doi.org/10.1137/23M1545835}{doi:10.1137/23M1545835}.
+\bibitem{tokarev} D. V. Tokarev. A generalisation of Descartes' rule of signs.
+\emph{Journal of the Australian Mathematical Society} \textbf{91} (2011), 415--420.
+\href{https://doi.org/10.1017/S144678871100156X}{doi:10.1017/S144678871100156X}.
+\bibitem{teschl} G. Teschl. \emph{Ordinary Differential Equations and Dynamical Systems}.
+Graduate Studies in Mathematics, vol.~140, American Mathematical Society, 2012, chap.~5.
+\href{https://doi.org/10.1090/gsm/140}{doi:10.1090/gsm/140}.
+\bibitem{krawczyk} R. Krawczyk. Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken.
+\emph{Computing} \textbf{4} (1969), 187--201.
+\href{https://doi.org/10.1007/BF02234767}{doi:10.1007/BF02234767}.
+\bibitem{archive} \emph{Three-Layer Fick Diffusion}. 研究记录与可执行证书，主线快照
+\href{\repo/tree/00511a77257512932e38227f0adf34dff0a236a0/research}{\texttt{00511a7}}。
+\bibitem{draft} \emph{Three-Layer Fick Diffusion}. 首谱逆序研究分支，固定快照
+\href{\repo/tree/4a2aded17caae02874a31135aa946fc4640693d1/research}{\texttt{4a2aded}}，
+含 $\theta=1$ 的有限乘积诊断及谱尾推导。
+\end{thebibliography}
