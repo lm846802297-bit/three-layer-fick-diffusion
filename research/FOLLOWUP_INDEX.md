@@ -1,3 +1,4 @@
+- [Robin 插值族条件协方差与 Stein 核归约](ROBIN_INTERMEDIATE_TIME_SCORE_COVARIANCE_STEIN_REDUCTION.md)：将原先的三个条件统计量精确合并为 \(q_\theta''=\operatorname{Cov}_{\pi^0}(q_{Z_\theta}(t-U),q_X'(U)+(q_X(U)-q_\theta)^2)\)，再经 Hoeffding–Green 核化为单积分 \(q_\theta''=\int_0^t H_{t,\theta}(u)D_{t,\theta}(u)\,du\)。已给出广义 Stein 因子、独立分部积分复核及端点符号；中间区间积分正性尚待证明。
 - [Robin 插值族中间时间的条件累积量归约](ROBIN_INTERMEDIATE_TIME_CONDITIONAL_CUMULANT_REDUCTION.md)：在基准 score 满足 \(q_X'<0,q_X''>0\) 的区间，独立副本恒等式给出 \(\operatorname{Cov}_{\pi^0}(q_X,q_X')\le0\)，因此该项对 \(q_\theta''\) 的下界是不利的。剩余任务是联合控制负协方差、条件三阶累积量与 \(\mathbb E q_X''\)，而不是忽略协方差。
 # 三层 Fick 扩散：后续研究归档
 
