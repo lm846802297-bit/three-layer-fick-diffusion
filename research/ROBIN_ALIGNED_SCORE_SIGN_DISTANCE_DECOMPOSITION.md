@@ -543,3 +543,106 @@ The existing gamma certificate encloses \(C_Z\) itself on short and middle inter
 ### Certification status correction
 
 The archived score-convexity note contains a summary sentence claiming the full \(h_X''\ge0\) result, while its companion short-time derivation explicitly says that the differentiated reflection-tail estimates of orders two and three have not been independently checked by an outward-rounded checker. The Q3 middle certificate and Q2 late certificate are executed interval certificates; the short-time Q3 argument remains analytic with this separate verification outstanding. Accordingly, any use of \(h_X''\ge0\) in (12.2) must be labelled conditional until that short-time checker is completed. This does not affect the algebraic identities (12.1), (14.1)--(14.4), or the endpoint asymptotics.
+
+
+## 15. Endpoint structure of the curvature-difference function
+
+Recall
+\[
+\mathcal D(r)=C_Z(z_*-r)-C_Z(z_*+r)
+-\int_{a-r}^{a+r}h_X''(u)du,
+\qquad L''(r)=-\mathcal D(r).
+\]
+At the origin,
+\[
+\mathcal D(0)=0,\qquad
+\boxed{
+\mathcal D'(0)=-2[C_Z'(z_*)+h_X''(a)].
+}
+\tag{15.1}
+\]
+The archived benchmark evaluations give
+\[
+-C_Z'(z_*)\simeq1.6392\times10^6,\qquad
+h_X''(a)\simeq3.0591\times10^6,
+\]
+so the coefficient in brackets is positive and the local prediction is
+\[
+\mathcal D'(0)<0,\qquad
+\mathcal D(r)<0\quad\text{for sufficiently small }r>0.
+\]
+This is the opposite of the global concavity condition (12.2).
+
+At the optical endpoint, put \(\varepsilon=z_*-r\). The stable short-time asymptotics are
+\[
+C_Z(\varepsilon)=\frac{\delta^2}{2\varepsilon^3}
+-\frac{3}{2\varepsilon^2}+O(\varepsilon^{-1}),
+\]
+\[
+C_Z'(\varepsilon)=-\frac{3\delta^2}{2\varepsilon^4}
++\frac{3}{\varepsilon^3}+O(\varepsilon^{-2}).
+\]
+Since \(z_*+r\to2z_*>0\) and \(a-r\to a-z_*>0\), all the other terms in \(\mathcal D\) and their derivatives remain finite. Hence
+\[
+\boxed{
+\mathcal D(r)=\frac{\delta^2}{2(z_*-r)^3}
++O((z_*-r)^{-2})\to+\infty,
+}
+\tag{15.2}
+\]
+and
+\[
+\boxed{
+\mathcal D'(r)=\frac{3\delta^2}{2(z_*-r)^4}
++O((z_*-r)^{-3})\to+\infty.
+}
+\tag{15.3}
+\]
+Therefore \(\mathcal D\) is negative immediately to the right of zero and positive near \(z_*\). It has at least one zero in \((0,z_*)\).
+
+This proves existence of at least one turning point of \(L'\), but not uniqueness: \(\mathcal D\) could in principle have additional sign changes in the interior. The remaining task is a one-crossing proof for \(\mathcal D\), or a direct interval isolation of all its zeros with a global exclusion bound.
+
+## 16. Exact derivative and a useful decomposition
+
+Differentiating gives
+\[
+\boxed{
+\mathcal D'(r)=
+-C_Z'(z_*-r)-C_Z'(z_*+r)
+-h_X''(a-r)-h_X''(a+r).
+}
+\tag{16.1}
+\]
+Write
+\[
+\mathcal D'(r)=
+\underbrace{-C_Z'(z_*-r)}_{\text{optical positive term}}
+-\underbrace{C_Z'(z_*+r)}_{\text{delayed-side term}}
+-\underbrace{h_X''(a-r)-h_X''(a+r)}_{\text{base curvature penalty}}.
+\]
+The first term diverges positively as \(r\uparrow z_*\), while the last two remain bounded. Thus \(\mathcal D'\) is strictly positive on some terminal interval \((z_*-\varepsilon_0,z_*)\).
+
+Near \(r=0\), (15.1) gives \(\mathcal D'<0\) for the benchmark. Consequently \(\mathcal D'\) has at least one zero. If one can show that the positive optical term \(-C_Z'(z_*-r)\) overtakes the bounded remainder exactly once, then \(\mathcal D\) has a unique minimum and, because of (15.2), exactly one positive zero. The exact remainder to control is
+\[
+R(r)=C_Z'(z_*+r)+h_X''(a-r)+h_X''(a+r).
+\]
+A sufficient condition would be that
+\[
+\frac{-C_Z'(z_*-r)}{R(r)}
+\]
+crosses the level one only once on the region \(R(r)>0\). This is a precise comparison target; no monotonicity of this ratio is assumed.
+
+## 17. Status
+
+Newly established analytically:
+- \(\mathcal D'(0)<0\) for the benchmark, using the archived approximate values (the sign has a large margin);
+- \(\mathcal D(r)\to+\infty\) and \(\mathcal D'(r)\to+\infty\) at the optical endpoint;
+- at least one interior zero of \(\mathcal D\);
+- strict increase of \(\mathcal D\) sufficiently close to the optical endpoint.
+
+Still open:
+- uniqueness of the zero of \(\mathcal D\);
+- uniqueness of the nonzero sign-bias root \(r_m\);
+- the full aligned score covariance sign.
+
+The endpoint result is analytic and reuses the existing short-time Robin asymptotics; no new spectral roots or scans are involved.
