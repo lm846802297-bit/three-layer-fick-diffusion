@@ -1384,11 +1384,11 @@ The source \(C_{Z_\theta}(t-u)\) is negative then positive when \(t>z_\theta\). 
 \]
 with degenerate endpoint cases obtained by limits. The pattern \(-,+\) without a final negative segment is excluded by \(S_Z(u)\to+\infty\).
 
-For the base source, \(C_X(u)\) is positive then negative. Choose \(S_X'=C_X\). Then \(S_X\) is single-peaked. Its horizontal mean level can intersect it in at most two points, so \(G'\) has one of the patterns
+For the base source, \(C_X(u)\) is positive then negative. Choose \(S_X'=C_X\), normalized at any fixed interior reference point. Since \(C_X(u)\sim c/u^3>0\) at the optical endpoint, \(S_X(u)\to-\infty\) as \(u\downarrow0\). Thus \(S_X\) is single-peaked, starts below its posterior mean, and its horizontal mean level can intersect it in at most two points. Accordingly \(G'\) has one of the patterns
 \[
--\,+\quad\text{or}\quad+\,-\,+.
++\,-\quad\text{or}\quad+\,-\,+.
 \]
-Using \(G(0)=G(t)=0\), it follows that \(G\) has at most one sign change, oriented positive to negative.
+Using \(G(0)=G(t)=0\), it follows that \(G\) is positive throughout or has at most one sign change, oriented positive to negative.
 
 Consequently, \(G\) and \(H\) have opposite one-crossing orientations:
 \[
