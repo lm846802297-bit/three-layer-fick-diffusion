@@ -358,3 +358,149 @@ This is a sharper description than a generic covariance estimate: the remaining 
 It proves the one-crossing property of the *integrand* \(J_{t,\theta}(u)\), under the stated one-minimum and endpoint-sign assumptions on \(q_{Z_\theta}\). It does not by itself determine the sign of the sum (10.7), because the overlap count \(m(u)\) is not monotone; the archived level-12 obstruction explicitly exhibits its oscillations.
 
 A rigorous next step is to compare the positive interval mass below \(u_*\) with the negative interval mass above \(u_*\), using the exact spectral endpoints and Weyl tail bounds. This can be done without assuming \(m(u)\) is monotone.
+
+
+## 11. The endpoint score gap follows from the tail rate, conditional on one curvature switch
+
+The fixed-time supremum in (3.3) can be settled without proving monotonicity in \(\theta\).
+
+### 11.1 A certified lower bound for the base minimum score
+
+The base score has its unique minimum at \(t_c\in(0.0015,0.0231)\), and \(q_X''>0\) on \((0,0.0231]\). Hence \(q_X'\) is increasing and
+\[
+0\le q_X'(u)\le q_X'(0.0231),\qquad t_c\le u\le0.0231.
+\]
+The archived bridge certificate gives
+\[
+f_X(0.0231)>20.57,\qquad
+Q_2(0.0231)=f_Xf_X''-(f_X')^2<86,
+\]
+so
+\[
+q_X'(0.0231)=\frac{Q_2(0.0231)}{f_X(0.0231)^2}
+<\frac{86}{20.57^2}<0.21.
+\]
+Also
+\[
+q_X(0.0231)>-45.665.
+\]
+Therefore
+\[
+\begin{aligned}
+q_X(t_c)
+&=q_X(0.0231)-\int_{t_c}^{0.0231}q_X'(u)\,du\\
+&>-45.665-0.21(0.0231)\\
+&>-46.
+\end{aligned}
+\]
+Since
+\[
+\rho_2=87.7085463258299,
+\]
+we have the strict numerical separation
+\[
+\boxed{q_X(t_c)>-46>-\rho_2.}
+\tag{11.1}
+\]
+
+### 11.2 Tail score of the interpolated Robin subordinator
+
+The interpolation Laplace transform is
+\[
+\widehat f_{Z_\theta}(s)
+=\prod_{i\ge2}
+\left(\frac{1+s/\sigma_i}{1+s/\rho_i}\right)^\theta,
+\qquad 0<\theta\le1.
+\]
+Its rightmost singularity is at \(s=-\rho_2\). Factor locally
+\[
+\widehat f_{Z_\theta}(s)
+=(s+\rho_2)^{-\theta}H_\theta(s),
+\]
+where \(H_\theta\) is analytic and positive at \(-\rho_2\). For \(0<\theta<1\), Watson's lemma for the inverse Laplace transform gives
+\[
+f_{Z_\theta}(t)
+=K_\theta t^{\theta-1}e^{-\rho_2t}
+\left[1+O(t^{-1})\right],
+\qquad K_\theta>0.
+\]
+Differentiation of the asymptotic expansion yields
+\[
+\boxed{
+q_{Z_\theta}(t)
+=-\rho_2+\frac{\theta-1}{t}+O(t^{-2})
+<-\rho_2
+\quad\text{for all sufficiently large }t,\quad 0<\theta<1.
+}
+\tag{11.2}
+\]
+For \(\theta=1\), the simple-pole expansion is
+\[
+f_{Z_1}(t)
+=A_2e^{-\rho_2t}+A_3e^{-\rho_3t}
++o(e^{-\rho_3t}),
+\]
+with the already certified \(A_2,A_3>0\). Thus
+\[
+\boxed{
+q_{Z_1}(t)
+=-\rho_2
+-(\rho_3-\rho_2)\frac{A_3}{A_2}
+e^{-(\rho_3-\rho_2)t}
++o(e^{-(\rho_3-\rho_2)t})
+<-\rho_2
+}
+\tag{11.3}
+\]
+for all sufficiently large \(t\).
+
+### 11.3 Endpoint score ordering
+
+Assume now that, for a fixed \(0<\theta\le1\), \(C_\theta=-(\log f_{Z_\theta})''\) has exactly one zero \(z_\theta\), with
+\[
+C_\theta(s)>0\quad(0<s<z_\theta),\qquad
+C_\theta(s)<0\quad(s>z_\theta).
+\]
+Then \(q_{Z_\theta}\) is strictly increasing on \((z_\theta,\infty)\). Equations (11.2)–(11.3) show that its limit is \(-\rho_2\), approached from below. Strict increase therefore implies
+\[
+\boxed{
+q_{Z_\theta}(t)<-\rho_2,\qquad t>z_\theta.
+}
+\tag{11.4}
+\]
+Combining (11.1) and (11.4), for every parameter with \(z_\theta<t_c\),
+\[
+q_{Z_\theta}(t_c)<-\rho_2<q_X(t_c).
+\]
+Thus the fixed-time endpoint condition (3.3), restricted to the relevant parameter set, follows from the one-curvature-switch theorem:
+\[
+\boxed{
+q_X(t_c)>
+\sup_{\theta:z_\theta<t_c}q_{Z_\theta}(t_c).
+}
+\tag{11.5}
+\]
+For \(t\le z_\theta\), Section 2 already proves the endpoint gap directly. Hence, **conditional only on the uniform one-zero property of \(C_\theta\)**, the Green factor is strictly positive for all \(0<t\le t_c\) and all \(0<\theta\le1\):
+\[
+\boxed{H_{t,\theta}(u)>0,\qquad 0<u<t.}
+\tag{11.6}
+\]
+
+This eliminates the need to prove monotonicity of \(\theta\mapsto q_{Z_\theta}(t_c)\). The remaining Green/Stein task is now the one signed-area inequality at the unique zero of \(D\).
+
+## 12. Updated proof status
+
+Completed:
+- the base minimum score bound \(q_X(t_c)>-46\);
+- the tail-score asymptotics \(q_{Z_\theta}(t)\to-\rho_2\), with approach from below for every fixed \(\theta\in(0,1]\);
+- the endpoint score ordering (11.5), conditional on the one-zero property of \(C_\theta\);
+- the implication \(C_\theta\) one-zero \(\Rightarrow H_{t,\theta}>0\).
+
+Still open:
+1. Prove that \(C_\theta\) has exactly one zero uniformly for \(0<\theta\le1\), or prove the same endpoint score ordering by a direct method.
+2. Prove the signed-area inequality at the unique \(D\)-zero:
+\[
+\int_{u_D}^tHD\,du>\int_0^{u_D}H|D|\,du.
+\]
+
+The spectral-frequency derivative route in Section 10 remains an alternative diagnostic; it is no longer needed for the endpoint score comparison if the one-zero theorem for \(C_\theta\) can be established.
