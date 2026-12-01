@@ -5,18 +5,22 @@
   "theorem": "Strict negative sign of aligned-time interpolation-score covariance",
   "source": {
     "path": "research/robin_aligned_score_covariance_negative_certificate.py",
-    "sha256": "873c70f61ff33ac9e3d3a70d3ed8f3abc347e678dccea8f17af00c47819c8072"
+    "sha256": "873c70f61ff33ac9e3d3a70d3ed8f3abc347e678dccea8f17af00c47819c8072",
+    "git_blob_sha1": "5210f694d0be82f6eee38654c88373848f776846"
   },
   "input": {
     "path": "research/robin_aligned_score_covariance_negative_certificate_input.json",
-    "sha256": ""
+    "sha256": "",
+    "git_blob_sha1": "75a61cdde1a3cff569f1a1f7fb9622c28bb5c955"
   },
   "output": {
     "path": "research/robin_aligned_score_covariance_negative_certificate_output.txt",
-    "sha256": ""
+    "sha256": "",
+    "git_blob_sha1": "805d51ab86dec6a8ffad0362fff1e0134e54dd95"
   },
   "report": {
-    "path": "research/ROBIN_ALIGNED_SCORE_COVARIANCE_NEGATIVE_CERTIFICATE.md"
+    "path": "research/ROBIN_ALIGNED_SCORE_COVARIANCE_NEGATIVE_CERTIFICATE.md",
+    "git_blob_sha1": "03d81fc2eb9472c3148ac8c3bd8e535714dfd045"
   },
   "arithmetic": {
     "python": "3.13.5",
