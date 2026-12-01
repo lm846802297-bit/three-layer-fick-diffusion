@@ -401,3 +401,82 @@ Reproducibility artifacts:
 - Provenance: [robin_score_hankel3_certificate_provenance.json](robin_score_hankel3_certificate_provenance.json)
 
 The short-time interval \(0<t\le0.0015\) remains open for \(P_X\): it requires a fourth-order differentiated reflected-path remainder. The already derived leading optical path has strict second-level Laguerre concavity there, but the complete reflected correction has not yet been certified.
+
+
+## 12. Full optical interval and unique zero of the conditional \(D\)-kernel
+
+The fourth-order transfer-matrix extension in
+[ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md](ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md)
+proves
+\[
+P_X(t)>0,\qquad 0<t\le0.0015.
+\]
+Together with the 2161-box Hankel certificate in Section 11, this gives
+\[
+\boxed{P_X(t)>0,\qquad 0<t\le0.0231.}
+\tag{12.1}
+\]
+
+The same optical bounds give \(q_X'<0\) and \(q_X''>0\) on
+\((0,0.0015]\). The middle-time certificate gives \(q_X''>0\) on
+\([0.0015,0.0231]\). The existing late-time \(q_X'\) bridge gives
+\(q_X'(0.0231)>0\). Hence \(q_X'\) is strictly increasing on
+\((0,0.0231]\), starts negative, and has exactly one zero \(t_c\) in
+\((0.0015,0.0231)\). In particular,
+\[
+q_X'<0,\qquad q_X''>0,\qquad P_X>0
+\quad\text{on }(0,t_c).
+\tag{12.2}
+\]
+
+Now fix any \(t\le t_c\), and put \(\mu=q_\theta(t)\). The conditional score identity gives
+\[
+\mu=\mathbb E_{\pi^0_{t,\theta}}q_X(U).
+\]
+Because \(q_X\) is strictly decreasing on \((0,t)\), there is a unique
+\(u_\mu\in(0,t)\) satisfying \(q_X(u_\mu)=\mu\).
+
+Recall
+\[
+B_X(u)=\frac{q_X''(u)}{-2q_X'(u)},\qquad
+G_{t,\theta}(u)=q_X(u)-\mu-B_X(u).
+\]
+The exact identity from Section 4 is
+\[
+G_{t,\theta}'(u)
+=-\frac{P_X(u)}{2q_X'(u)^2}<0.
+\]
+At the optical endpoint,
+\[
+G_{t,\theta}(u)\sim
+\frac{\beta_X}{u^2}-\frac{3}{2u}\longrightarrow+\infty,
+\]
+while at \(u_\mu\),
+\[
+G_{t,\theta}(u_\mu)
+=-B_X(u_\mu)<0.
+\]
+Therefore \(G_{t,\theta}\) has exactly one zero in \((0,u_\mu)\).
+Since
+\[
+D_{t,\theta}(u)=2q_X'(u)G_{t,\theta}(u),
+\]
+we obtain the uniform-in-\(\theta\) result
+\[
+\boxed{
+D_{t,\theta}\text{ has exactly one zero, changing from negative to positive,}
+\quad 0<t\le t_c.
+}
+\tag{12.3}
+\]
+
+This completes the unique-zero theorem for the \(D\)-factor in the conditional
+Stein integral. The remaining positivity problem is now concentrated in the
+Green factor \(H_{t,\theta}\) and the signed-area comparison
+\[
+q_\theta''(t)=\int_0^tH_{t,\theta}(u)D_{t,\theta}(u)\,du>0.
+\]
+In particular, the next task is to locate the zero of \(H_{t,\theta}\) relative
+to the now uniquely determined zero of \(D_{t,\theta}\), then certify the
+positive-area margin. No further work on the \(D\)-zero uniqueness is needed
+unless a new error or counterexample is found.
