@@ -4,8 +4,7 @@
 
 For the fixed static equal-resistance three-layer Robin benchmark at \(\kappa=4\), let
 \[
-a=u_\psi,\qquad
-t_*=a+z_*,
+a=u_\psi,\qquad t_*=a+z_*,
 \]
 where \(a\) is the unique minimizer of \(\psi_X=f_X'/F_X\), and \(z_*\) is the unique minimizer of \(\ell_Z=(\log f_Z)'\).
 
@@ -17,9 +16,9 @@ The exact interpolation-score identity is
 p_*(u)=\frac{F_X(u)f_Z(t_*-u)}{F_T(t_*)}.
 \]
 
-The full covariance has now been certified to be strictly negative:
+The full covariance has been certified to be strictly negative:
 \[
-\boxed{\psi_T'(t_*)<-2.3774\times10^5<0.}
+\boxed{\psi_T'(t_*)<-2.3799\times10^5<0.}
 \]
 
 The bound is for the fixed \(\kappa=4\) benchmark and uses the certified root intervals
@@ -83,7 +82,7 @@ u=\epsilon_L+x(t_*-\epsilon_L-\epsilon_R),\qquad 0\le x\le1
 was divided into 300 equal boxes. On each box, the midpoint rule was enclosed using
 \[
 \left|\int_{x_i}^{x_{i+1}}g(x)\,dx
--\frac1{N}g(x_i+\tfrac1{2N})\right|
+-\frac1N g(x_i+\tfrac1{2N})\right|
 \le \frac{1}{24N^3}\sup_{[x_i,x_{i+1}]}|g''(x)|.
 \]
 The second derivatives of all four moment integrands were evaluated with outward interval arithmetic. The resulting interior moment enclosures are:
@@ -159,9 +158,9 @@ The omitted \(I_\phi\) and \(I_\chi\) endpoint contributions are nonnegative. Dr
 \boxed{-18463.9160129202380071}<0.
 \end{aligned}
 \]
-The full normalizer satisfies \(I_0<0.278681330289083163\), giving
+The full normalizer has the lower bound \(I_0>0.2785364589861581786\), giving
 \[
-\boxed{\psi_T'(t_*)<-237743.1792<0.}
+\boxed{\psi_T'(t_*)<-237990.5516<0.}
 \]
 
 ## 5. Independent point-quadrature check
