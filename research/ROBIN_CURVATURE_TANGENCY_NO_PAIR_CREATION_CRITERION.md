@@ -1769,3 +1769,93 @@ In particular,
 Thus the local aligned-rectangle sign test can be evaluated directly from the archived spectral residues and rates through fourth signed moment. This avoids numerical differentiation of the curvature profile and reuses the same spectral data already used for the zero locations.
 
 The signed nature of the residue measure is essential: ordinary probability inequalities for cumulants cannot be invoked. A rigorous sign determination requires interval enclosures of \(M_1,\ldots,M_4\), including the infinite spectral tail, at the already certified switch intervals. Equation (50.2) is an exact reduction, not yet a sign result.
+
+
+## 51. Exact law-of-total-covariance decomposition at the aligned time
+
+At \(t_{\rm al}=a+z_*\), disintegrate the posterior variable \(U\) by its radius
+\[
+R=|U-a|.
+\]
+For \(0<r<\min(a,t-a)\), write
+\[
+p_\pm(r)=p_{t_{\rm al},\theta}(a\pm r),\qquad
+w(r)=p_+(r)+p_-(r),
+\]
+and define the conditional side-bias
+\[
+m(r)=\frac{p_+(r)-p_-(r)}{p_+(r)+p_-(r)}.
+\]
+For the centered observables
+\[
+\phi(u)=\psi_X(u)-\psi_X(a),\qquad
+\chi(u)=\ell_Z(t_{\rm al}-u)-\ell_Z(z_*),
+\]
+define their even and odd parts
+\[
+\phi_e(r)=\frac{\phi(a+r)+\phi(a-r)}2,\quad
+\phi_o(r)=\frac{\phi(a+r)-\phi(a-r)}2,
+\]
+\[
+\chi_e(r)=\frac{\chi(a+r)+\chi(a-r)}2,\quad
+\chi_o(r)=\frac{\chi(a+r)-\chi(a-r)}2.
+\]
+Conditionally on \(R=r\), the side variable \(\varepsilon\in\{-1,+1\}\) has mean \(m(r)\). Hence
+\[
+\mathbb E[\phi\mid R=r]=\phi_e(r)+m(r)\phi_o(r),
+\]
+\[
+\mathbb E[\chi\mid R=r]=\chi_e(r)+m(r)\chi_o(r),
+\]
+and
+\[
+\operatorname{Cov}(\phi,\chi\mid R=r)
+=(1-m(r)^2)\phi_o(r)\chi_o(r).
+\]
+The law of total covariance therefore gives the exact decomposition
+\[
+\boxed{
+\begin{aligned}
+\operatorname{Cov}_p(\phi,\chi)
+={}&\operatorname{Cov}_{w(r)dr}
+\bigl(\phi_e+m\phi_o,\ \chi_e+m\chi_o\bigr)\\
+&+\int_0^{r_{\max}}w(r)(1-m(r)^2)
+\phi_o(r)\chi_o(r)\,dr.
+\end{aligned}
+}
+\tag{51.1}
+\]
+The first term is the radial covariance of the conditional means. The second is the within-radius odd correction.
+
+The archived full-spectrum interval certificate gives, for the benchmark \(\kappa=4\),
+\[
+\psi_X'''(a)<0,\qquad C_Z''(z_*)>0,
+\]
+and
+\[
+\boxed{
+\frac{\psi_X'''(a)C_Z''(z_*)}{36}
+\in[-3.240015088086389352408352281,\,
+-3.240015088086389352393634271]\times10^{18}<0.
+}
+\tag{51.2}
+\]
+Since \(m(r)=O(r)\) and
+\[
+\phi_o(r)=\frac{\psi_X'''(a)}6r^3+O(r^5),\qquad
+\chi_o(r)=\frac{C_Z''(z_*)}6r^3+O(r^5),
+\]
+the within-radius term has a strictly negative local density:
+\[
+(1-m(r)^2)\phi_o(r)\chi_o(r)
+=\frac{\psi_X'''(a)C_Z''(z_*)}{36}r^6+O(r^8)<0
+\]
+for all sufficiently small \(r>0\).
+
+This is an already certified local contribution, not a sign proof for the full covariance. In particular, the radial covariance in the first line of (51.1) is positive in the archived even-profile baseline and must be compared quantitatively with the negative odd correction. The aligned-time branch-bias root and the full covariance sign remain separate issues.
+
+The useful consequence is that the aligned covariance problem is now split into two mathematically distinct quantities:
+1. a radial covariance of conditional means, retaining the even profiles and the side-bias \(m(r)\);
+2. a within-radius odd correction, whose near-origin coefficient is rigorously negative with the interval enclosure (51.2).
+
+Any proof that estimates only the first term as positive, or only the second term as negative, is incomplete. The required final inequality is the quantitative comparison of these two terms over the full radial interval.
