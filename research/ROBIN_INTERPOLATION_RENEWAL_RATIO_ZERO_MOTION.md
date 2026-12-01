@@ -252,3 +252,79 @@ Relevant references:
 - L. Bondesson, “Classes of infinitely divisible distributions and densities,” *Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete* 57 (1981), DOI [10.1007/BF00533713](https://doi.org/10.1007/BF00533713).
 
 The renewal identity and the conditional moment relations above are specific to the present Robin spectral family. They do not rely on a GGC assumption.
+
+
+## 8. The zero-history weight is an exact conditional divided-difference moment
+
+At \(t=z_\theta\), let \(K_\theta=\Lambda_Z*f_\theta\) and use the conditional probability law
+\[
+\mathsf P_{z,\theta}(ds)
+=\frac{f_\theta(s)\Lambda_Z(z-s)}{K_\theta(z)}\,ds.
+\]
+The renewal identity gives \(K_\theta(z)=z f_\theta(z)/\theta\). Since
+\(\Pi_Z(x)=\Lambda_Z(x)/x\), the history weight can be rewritten exactly:
+\[
+\begin{aligned}
+I(r)
+&=\frac1{f_\theta(z)}
+\int_{z-r}^{z}
+f_\theta(s)\Pi_Z(z-s)
+[q_\theta(s)-q_\theta(z)]\,ds\\
+&=\frac{K_\theta(z)}{f_\theta(z)}
+\mathbb E_{\mathsf P_{z,\theta}}\!\left[
+\frac{q_\theta(S)-q_\theta(z)}{z-S}
+\mathbf1_{\{S\ge z-r\}}
+\right].
+\end{aligned}
+\]
+Thus
+\[
+\boxed{
+I(r)=\frac z\theta
+\mathbb E_{\mathsf P_{z,\theta}}\!\left[
+\mathcal D_z(S)\mathbf1_{\{S\ge z-r\}}
+\right],
+\qquad
+\mathcal D_z(s)=\frac{q_\theta(s)-q_\theta(z)}{z-s}.
+}
+\tag{8.1}
+\]
+At \(s=z\), define the continuous endpoint value
+\[
+\mathcal D_z(z)=-q_\theta'(z)=C_\theta(z)=0.
+\]
+For \(s<z\), \(\mathcal D_z(s)>0\) because \(q_\theta\) is strictly decreasing before its minimum.
+
+In particular,
+\[
+\boxed{
+I(z)=\frac z\theta
+\mathbb E_{\mathsf P_{z,\theta}}\mathcal D_z(S).
+}
+\tag{8.2}
+\]
+This converts both the finite-time history weight and its full endpoint value into conditional expectations under the same renewal law that already satisfies the score and variance identities (2.3), (5.2), and (5.3).
+
+The divided difference is the averaged curvature:
+\[
+\mathcal D_z(s)
+=\frac1{z-s}\int_s^zC_\theta(v)\,dv.
+\tag{8.3}
+\]
+Therefore, if an additional shape estimate establishes that \(C_\theta\) is decreasing on \((0,z)\), then
+\[
+0<\mathcal D_z(s)\le C_\theta(s),
+\]
+and (8.2) gives
+\[
+I(z)\le\frac z\theta
+\mathbb E_{\mathsf P_{z,\theta}}C_\theta(S)
+=\frac z\theta\left[
+\operatorname{Var}_{\mathsf P_{z,\theta}}(q_\theta(S))
++\frac1{z^2}
+\right].
+\tag{8.4}
+\]
+The monotonicity of \(C_\theta\) on the full pre-switch interval is not assumed in the general theorem; (8.4) is conditional on that extra property.
+
+For partial \(r\), equation (8.1) is a tail expectation of the positive variable \(\mathcal D_z(S)\). It gives a natural route to certified lower bounds for \(I(r)\) using conditional bin masses, while (8.2) gives an upper-bound route for \(I(z)\). Both use the same quadrature partition and avoid separately resolving the singular Lévy factor \(\Pi_Z(z-s)\).
