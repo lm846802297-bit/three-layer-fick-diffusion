@@ -269,20 +269,20 @@ z_\theta'=\frac{2\delta^2}{3}\theta+o(\theta).
 This is a genuine small-\(\theta\) result for the full Robin interpolation family, conditional only on the sectorial transfer estimate (1.3) derived from the exact transfer factors. It does not assert the one-zero property for all \(0<\theta\le1\), nor does it close the remaining finite-\(\theta\) continuation and Green–Stein area comparison.
 
 
-## 7. Status
+## 8. Status
 
-Established from the transfer representation and the Robin Weyl counting law:
-- the exact scaled Laplace transform (1.1);
-- the sectorial high-frequency expansion (1.3);
-- uniform Fourier decay (1.4);
-- local \(C^k\) convergence of the scaled densities for every fixed \(k\);
-- the scaled Lévy bounds (3.4);
-- a uniform integrable majorant \(Cy^{-1/2}\) at the left endpoint;
-- uniform convergence on compact interior subintervals.
+Established:
+- exact scaled Laplace transform (1.1);
+- sectorial expansion (1.3) from the exact transfer factors;
+- uniform Fourier decay and global \(C^k\) convergence of the scaled densities;
+- scaled Lévy-kernel bounds (3.4);
+- an integrable \(Cy^{-1/2}\) majorant at the left endpoint;
+- right-endpoint uniform integrability through the cancellation (6.1);
+- full weighted convergence and the small-\(\theta\) zero-motion result (7.1)–(7.3), conditional on the sectorial transfer expansion.
 
 Still open:
-- the uniform two-sided optical saddle estimate at \(\tau\downarrow0\);
-- dominated convergence over the full moving interval in (4.1);
-- the finite-\(\theta\) Robin positivity theorem beyond the small-\(\theta\) result that will follow once the right endpoint is closed.
+- global uniqueness of the curvature zero for all \(0<\theta\le1\);
+- continuation of the zero branch from small \(\theta\) to \(\theta=1\);
+- the finite-\(\theta\) Green–Stein signed-area inequality.
 
 No spectral roots were recomputed and no numerical scan was performed.
