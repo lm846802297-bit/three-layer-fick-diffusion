@@ -586,7 +586,7 @@ The logarithmic derivative identities then imply
 \[
 \boxed{
 |\ell''|<3200,\qquad
-|\ell'''|<5.5\times10^7,\qquad
+|\ell'''|<5.6\times10^7,\qquad
 |\ell''''|<2.24\times10^{12}.
 }
 \tag{7.10}
