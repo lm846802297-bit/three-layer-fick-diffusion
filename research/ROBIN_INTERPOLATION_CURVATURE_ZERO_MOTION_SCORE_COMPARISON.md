@@ -194,3 +194,65 @@ equivalently, the ratio \(f_{Z_\theta}/\Pi_Z\) is increasing at its score-minimu
 A direct proof of this inequality for the Robin spectral family is now the next target. The weighted formula (2.1) remains available if the pointwise sufficient condition is too strong.
 
 No new numerical computation or spectrum recomputation was performed.
+
+
+## 7. Exact positive variance correction to the endpoint criterion
+
+The one-point condition (4.1) is sufficient but stronger than necessary. Since
+\[
+M'(x)=-V_\Pi(x),\qquad
+V_\Pi(x)=\operatorname{Var}_{\nu_x}(U)>0,
+\]
+we have
+\[
+M(x)=M(z)+\int_x^zV_\Pi(r)\,dr,\qquad 0<x<z.
+\]
+Define the positive weight and its cumulative mass
+\[
+W(x)=\frac{f_\theta(z-x)}{f_\theta(z)}\Pi_Z(x),
+\qquad
+A(x)=q_\theta(z-x)-q_\theta(z)>0,
+\]
+\[
+I(r)=\int_0^rW(x)A(x)\,dx,\qquad I(z)>0.
+\]
+Substituting the integral representation of \(M(x)\) into the exact zero-motion identity (2.1), and applying Fubini, gives
+\[
+\begin{aligned}
+\partial_\theta C_\theta(z)
+&=\int_0^zW(x)A(x)[q_\theta(z)+M(z)]dx\\
+&\quad+\int_0^zW(x)A(x)\int_x^zV_\Pi(r)\,dr\,dx\\
+&=\boxed{
+I(z)[q_\theta(z)+M(z)]
++\int_0^z I(r)V_\Pi(r)\,dr.
+}
+\end{aligned}
+\tag{7.1}
+\]
+The second term is strictly positive. Hence the exact condition for the zero to move right is
+\[
+\boxed{
+I(z)[q_\theta(z)+M(z)]
++\int_0^z I(r)V_\Pi(r)\,dr>0.
+}
+\tag{7.2}
+\]
+This is weaker than \(q_\theta(z)+M(z)>0\). Even when the endpoint score gap is negative, the variation of the Lévy spectral mean over \(0<x<z\) can make the zero move right.
+
+The variance has an explicit spectral form:
+\[
+V_\Pi(r)
+=
+\frac{\int u^2e^{-ur}m(u)du}{\int e^{-ur}m(u)du}
+-\left(
+\frac{\int ue^{-ur}m(u)du}{\int e^{-ur}m(u)du}
+\right)^2.
+\tag{7.3}
+\]
+Thus the correction in (7.1) is entirely determined by the same Robin interval-counting function \(m(u)\) and the positive zero-history weight \(W A\).
+
+A quantitative proof can now target a lower bound for
+\[
+\int_0^z I(r)V_\Pi(r)\,dr
+\]
+rather than the stronger pointwise inequality (4.1). This is the preferred continuation route if the endpoint score gap is small or changes sign.
