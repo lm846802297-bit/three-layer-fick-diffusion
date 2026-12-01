@@ -20,16 +20,16 @@
     }
   ],
   "established": [
-    "For any probability law, two decreasing functions have nonnegative covariance by the independent-copy identity.",
-    "If q_X'<0 and q_X''>0 on the support, Cov(q_X,q_X')>=0.",
-    "The only potentially negative term in q_theta'' under this condition is the conditional third cumulant kappa_3(q_X).",
-    "Equation (3.1) is a sufficient conditional-cumulant test for the Schwarzian functional."
+    "For any probability law, oppositely monotone functions have nonpositive covariance by the independent-copy identity.",
+    "If q_X'<0 and q_X''>0 on the support, q_X is decreasing and q_X' is increasing, hence Cov(q_X,q_X')<=0.",
+    "The covariance term is adverse for a lower bound on q_theta'' and cannot be discarded.",
+    "Equation (3.1) is a sufficient conditional-cumulant test for the Schwarzian functional when all terms are enclosed with their correct signs."
   ],
   "not_established": [
-    "The sign or a uniform lower bound for kappa_3 under pi^0_{t,theta}.",
+    "A quantitative lower bound for 3 Cov_pi0(q_X,q_X') + kappa_3,pi0(q_X).",
     "Uniform positivity of the Schwarzian functional over the full remaining (t,theta) region.",
     "Full short-time outward interval verification of q_X'' below 0.0015."
   ],
   "scope": "Exact analytic reduction only; no numerical interval certificate or new spectrum computation.",
-  "status": "CONDITIONAL_COVARIANCE_SIGN_REDUCED_THIRD_CUMULANT_REMAINS"
+  "status": "CORRECTED_COVARIANCE_SIGN_NEGATIVE_JOINT_COVARIANCE_CUMULANT_BOUND_REMAINS"
 }
