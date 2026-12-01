@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "7456c376335314d3654538281ea92ff595d70a30"
+    "git_blob_sha1": "10117fd39ef2ea9d62212def9075f83e9da66286"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -48,7 +48,8 @@
     "pointwise_asymmetry": "D_theta(s)=log(X_-/X_+)+log(Z_-/Z_+), with D'_theta(0+) = C_X''/(-C_X')+C_Z''/(-C_Z'). A global D monotonicity alone is not sufficient for cumulative ratio ordering.",
     "spectral_cumulant_formula": "For f=sum A_j exp(-lambda_j t), normalized signed spectral cumulants satisfy q=-M1, q'=kappa2, q''=-kappa3, q'''=kappa4; hence C'=kappa3, C''=-kappa4 and alpha=C''/(-C')=kappa4/kappa3 at a downward curvature switch.",
     "aligned_radial_decomposition": "Exact law of total covariance: Cov(phi,chi)=Cov_R(phi_e+m phi_o,chi_e+m chi_o)+E_R[(1-m^2)phi_o chi_o], with R=|U-a| and m the conditional side bias.",
-    "certified_odd_correction": "Existing full-spectrum interval certificate gives psi_X'''(a)<0, C_Z''(z*)>0 and their product/36 in [-3.240015088086389352408352281,-3.240015088086389352393634271]e18; hence the within-radius odd correction is locally negative."
+    "certified_odd_correction": "Existing full-spectrum interval certificate gives psi_X'''(a)<0, C_Z''(z*)>0 and their product/36 in [-3.240015088086389352408352281,-3.240015088086389352393634271]e18; hence the within-radius odd correction is locally negative.",
+    "aligned_score_covariance_distinction": "The archived odd-correction interval certificate applies to psi_T'(t_al)=Cov(psi_X(U),ell_Z(t_al-U)), with a_psi the minimum of psi_X. It is distinct from the curvature Green covariance C_theta(t)=Cov(S_X,S_Z), whose extrema are curvature-switch locations. No transfer of the local odd-correction sign to the curvature covariance is made."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -73,7 +74,8 @@
     "No global one-sided profile or cumulative-ratio ordering has been proved; aligned covariance sign and tangency exclusion remain open.",
     "The signs of the two curvature second derivatives at their switches and the global cumulative-ratio ordering remain unproved.",
     "The signed cumulant ratios for X and Z have not yet been interval-enclosed; ordinary probability cumulant inequalities do not apply because residues have mixed signs.",
-    "The radial covariance of conditional means is positive in the archived even-profile baseline; its full-interval magnitude has not yet been compared with the negative odd correction."
+    "The radial covariance of conditional means is positive in the archived even-profile baseline; its full-interval magnitude has not yet been compared with the negative odd correction.",
+    "The aligned-score odd-correction certificate does not determine the curvature Green covariance or exclude curvature tangencies."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
