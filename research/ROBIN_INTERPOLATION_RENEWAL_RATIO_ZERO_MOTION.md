@@ -146,7 +146,7 @@ At \(t=z_\theta\), \(q_\theta'(z_\theta)=0\), so
 \]
 The kernel \(\Lambda_Z\) is a non-degenerate Laplace mixture:
 \[
-\Lambda_Z(t)=\int_{\rho_2}^\infty e^{-ut}\,u\,m(u)\,du,
+\Lambda_Z(t)=\int_{\rho_2}^\infty e^{-ut}m(u)\,du,
 \]
 hence
 \[
@@ -154,7 +154,7 @@ hence
 =\operatorname{Var}_{\widetilde\nu_t}(U)>0,
 \qquad
 \widetilde\nu_t(du)=
-\frac{u m(u)e^{-ut}}{\Lambda_Z(t)}du.
+\frac{m(u)e^{-ut}}{\Lambda_Z(t)}du.
 \]
 Therefore
 \[
