@@ -22,11 +22,11 @@
     "optical_endpoint_asymptotic_positive": true,
     "score_minimum_endpoint_positive": true,
     "full_compact_interval_P_positive_certified": true,
-    "optical_interval_P_positive_certified": false,
+    "optical_interval_P_positive_certified": true,
     "unique_D_zero_for_t_le_tc": true,
     "full_P_X_interval": true
   },
-  "status": "PASS: P_X>0 on (0,0.0231], and D_{t,theta} has exactly one negative-to-positive zero for all interpolation parameters and 0<t<=t_c. The remaining proof target is q_theta''=int H D>0 via Green-factor zero location and signed-area comparison.",
+  "status": "P_X>0 on (0,0.0231] and the conditional D factor has exactly one negative-to-positive zero for every theta and 0<t<=t_c. Remaining: H zero location and signed-area positivity.",
   "optical_leading_path_log_concavity_derived": true,
   "optical_full_path_remainder_certified": false,
   "compact_interval_hankel_certificate": {
