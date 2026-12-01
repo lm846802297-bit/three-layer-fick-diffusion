@@ -333,7 +333,7 @@ Then
 }
 \tag{9.1}
 \]
-The factor \(e^{ct}\) disappears after two derivatives. Equation (9.1) isolates the only remaining optical estimate: bound the correction terms using \(w,w',w'',w''',w''''\), including the fourth differentiated reflected-path remainder. The existing short-time derivation already controls the first three derivatives; the fourth derivative is the precise extension required for this criterion.
+The factor \(e^{ct}\) disappears after two derivatives. The fourth-order reflected-path estimate in Section 12 bounds all correction terms in (9.1) and proves strict log-concavity of the complete \(T_X\) on the optical interval.
 
 ## 10. Compact-interval proof architecture
 
@@ -344,9 +344,9 @@ The middle-time target can be certified directly through the Hankel determinant 
 - an analytic Gaussian tail;
 - common-centre Taylor models and derivative tail bounds through order 12.
 
-The determinant (2.2) requires density derivatives only through fourth order. A common-centre Taylor model for its five products can therefore reuse the existing root/residue dependency. The acceptance condition is a strict negative upper enclosure for \(\mathcal H_3\) on every box in \([0.0015,0.0231]\). This preserves the correlations among \(f_X,\ldots,f_X''''\) and is preferable to independent interval evaluation of \(q_X',q_X'',q_X'''\).
+The determinant (2.2) requires density derivatives only through fourth order. A common-centre Taylor model for its five products can therefore reuse the existing root/residue dependency. The strict negative upper enclosure for \(\mathcal H_3\) on every box in \([0.0015,0.0231]\) is completed in Section 11. It preserves the correlations among \(f_X,\ldots,f_X''''\).
 
-The existing 5,000-point exploration places the smallest sampled \(P_X\) near the simple score minimum, where (3.2) predicts a robust positive endpoint value. The compact certificate should therefore retain a comfortable margin if the Taylor boxes are centred on the same interval partition as the existing \(q_X''\) certificate.
+The earlier 5,000-point exploration served only to select the proof target. The rigorous compact-interval result is the outward-rounded certificate in Section 11.
 
 
 ## 11. Compact-interval Hankel determinant certificate: PASS
@@ -404,7 +404,7 @@ Reproducibility artifacts:
 - Native output: [robin_score_hankel3_certificate_output.txt](robin_score_hankel3_certificate_output.txt)
 - Provenance: [robin_score_hankel3_certificate_provenance.json](robin_score_hankel3_certificate_provenance.json)
 
-The short-time interval \(0<t\le0.0015\) remains open for \(P_X\): it requires a fourth-order differentiated reflected-path remainder. The already derived leading optical path has strict second-level Laguerre concavity there, but the complete reflected correction has not yet been certified.
+The optical interval is completed by Section 12. Together, Sections 11 and 12 prove \(P_X>0\) on \(0<t\le0.0231\).
 
 
 ## 12. Full optical interval and unique zero of the conditional \(D\)-kernel
