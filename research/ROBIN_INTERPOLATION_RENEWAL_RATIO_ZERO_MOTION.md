@@ -126,111 +126,30 @@ This is the renewal-ratio formulation of the one-point zero-motion criterion.
 
 The representation (3.2) does not by itself fix the sign: it compares a conditional average of the score with the logarithmic slope of the completely monotone kernel \(\Lambda_Z\). It does, however, replace the singular Lévy-density comparison by a finite convolution probability.
 
-## 4. Curvature of the renewal ratio at the switch
+## 4. Curvature of the density ratio at the switch
 
-There is a further exact local identity. Let
+The Lévy density has the positive spectral representation
 \[
-K_\theta(t)=(\Lambda_Z*f_\theta)(t)
-=\frac{t f_\theta(t)}{\theta}.
-\]
-Then
-\[
-(\log K_\theta)'=q_\theta+\frac1t,
+\Pi_Z(t)=\int_{\rho_2}^\infty e^{-ut}m(u)\,du,
 \qquad
-(\log K_\theta)''
-=q_\theta'-\frac1{t^2}.
+m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)\ge0.
 \]
-At \(t=z_\theta\), \(q_\theta'(z_\theta)=0\), so
+It follows that
 \[
-(\log K_\theta)''(z_\theta)=-\frac1{z_\theta^2}.
-\]
-The kernel \(\Lambda_Z\) is a non-degenerate Laplace mixture:
-\[
-\Lambda_Z(t)=\int_{\rho_2}^\infty e^{-ut}m(u)\,du,
-\]
-hence
-\[
-(\log\Lambda_Z)''(t)
-=\operatorname{Var}_{\widetilde\nu_t}(U)>0,
+(\log\Pi_Z)''(t)=\operatorname{Var}_{\nu_t}(U)>0,
 \qquad
-\widetilde\nu_t(du)=
-\frac{m(u)e^{-ut}}{\Lambda_Z(t)}du.
+\nu_t(du)=\frac{m(u)e^{-ut}}{\Pi_Z(t)}du.
 \]
-Therefore
+At a curvature switch \(z_\theta\), where \(q_\theta'(z_\theta)=0\),
 \[
 \boxed{
 \left(\log\frac{f_\theta}{\Pi_Z}\right)''(z_\theta)
-=
--\frac1{z_\theta^2}
--\operatorname{Var}_{\widetilde\nu_{z_\theta}}(U)
-<0.
+=q_\theta'(z_\theta)-(\log\Pi_Z)''(z_\theta)
+=-\operatorname{Var}_{\nu_{z_\theta}}(U)<0.
 }
 \tag{4.1}
 \]
-So the log density ratio is strictly concave at every simple curvature switch. The unresolved zero-motion question is the sign of its first derivative there, while its second derivative is already known exactly and is strictly negative.
-
-## 5. Literature and reusable structure
-
-The identity (1.1) is the density-level form of the standard Thorin/GGC relation
-\[
-\phi_Z'(s)=\widehat{\Lambda_Z}(s).
-\]
-The following sources provide the relevant framework:
-- L. Bondesson, “Densities of Generalized Gamma Convolutions,” *Lecture Notes in Statistics* (1992), DOI [10.1007/978-1-4612-2948-3_4](https://doi.org/10.1007/978-1-4612-2948-3_4).
-- A. Kuznetsov, “On Free Regular and Bondesson Convolution Semigroups,” *Journal of Theoretical Probability* (2019), DOI [10.1007/s10959-019-00909-w](https://doi.org/10.1007/s10959-019-00909-w).
-- L. Bondesson, “Generalized Gamma Convolutions and Complete Monotonicity,” *Probability Theory and Related Fields* 78 (1990), 379–393, DOI [10.1007/BF01277981](https://doi.org/10.1007/BF01277981).
-
-These references explain the GGC/Thorin structure and convolution semigroups. The renewal identity (1.1), its conditional-score form (2.1)–(2.4), and the curvature-switch identity (4.1) are the specific reductions for the present Robin interpolation.
-
-## 6. Next proof target
-
-The remaining one-point inequality is now
-\[
-\boxed{
-\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
->
-\frac{\Lambda_Z'(z_\theta)}{\Lambda_Z(z_\theta)}.
-}
-\tag{6.1}
-\]
-A useful equivalent form is
-\[
-\boxed{
-\int_0^{z_\theta}
-f_\theta(s)\Lambda_Z(z_\theta-s)
-\left[
-q_\theta(s)-\frac{\Lambda_Z'(z_\theta)}{\Lambda_Z(z_\theta)}
-\right]ds>0.
-}
-\tag{6.2}
-\]
-The probability measure in (2.2) is normalized by
-\[
-(\Lambda_Z*f_\theta)(z_\theta)
-=\frac{z_\theta f_\theta(z_\theta)}{\theta}.
-\]
-The score factor is strictly decreasing in \(s\) on this interval; the remaining issue is to compare its weighted mean with the spectral-tilt mean
-\[
--\frac{\Lambda_Z'(z_\theta)}{\Lambda_Z(z_\theta)}
-=\mathbb E_{\widetilde\nu_{z_\theta}}U.
-\]
-
-This is a finite, nonsingular conditional-mean inequality. It is the preferred next target for proving that the curvature zero moves to larger time.
-
-## 7. Status
-
-Established:
-- exact renewal-convolution identity (1.1);
-- conditional-score representation (2.1)–(2.4);
-- exact zero-switch reduction (3.2);
-- strict local concavity of the log density ratio at the switch, (4.1).
-
-Open:
-- the conditional-mean inequality (6.1);
-- zero-pair exclusion and the full one-zero theorem for \(C_\theta\);
-- the final signed-area inequality for the Green–Stein integral.
-
-No numerical calculation, spectrum recomputation, or interval certificate was performed in this step.
+Thus the log density ratio is strictly concave at every simple curvature switch. The unresolved zero-motion question is the sign of its first derivative there.
 
 
 ## 5. A second-moment identity at the curvature switch
@@ -276,37 +195,40 @@ This is a quantitative lower bound on the average positive curvature over the pr
 
 ## 6. Reformulated zero-motion target
 
-Write
+Define the logarithmic slope of the Lévy density
 \[
-M_\Lambda(t)=-\frac{\Lambda_Z'(t)}{\Lambda_Z(t)}
-=\mathbb E_{\widetilde\nu_t}U
-\ge\rho_2,
+M_\Pi(t)=-\frac{\Pi_Z'(t)}{\Pi_Z(t)}
+=\mathbb E_{\nu_t}U\ge\rho_2,
 \qquad
-\widetilde\nu_t(du)=\frac{m(u)e^{-ut}}{\Lambda_Z(t)}du.
+\nu_t(du)=\frac{m(u)e^{-ut}}{\Pi_Z(t)}du.
 \]
-The zero-motion score difference (3.2) is
+The zero-motion score difference is
 \[
 \boxed{
 q_\theta(z_\theta)-(\log\Pi_Z)'(z_\theta)
-=
-\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
-+M_\Lambda(z_\theta).
+=q_\theta(z_\theta)+M_\Pi(z_\theta)
+=\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
+-\frac1{z_\theta}+M_\Pi(z_\theta).
 }
 \tag{6.1}
 \]
-Thus the sufficient condition \(z_\theta'>0\) is
+Hence the one-point sufficient condition for \(z_\theta'>0\) is
 \[
 \boxed{
 \mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
->-M_\Lambda(z_\theta).
+>\frac1{z_\theta}-M_\Pi(z_\theta).
 }
 \tag{6.2}
 \]
-A simpler, stronger sufficient condition is
+The support bound \(M_\Pi\ge\rho_2\) gives the weaker sufficient condition
 \[
-\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)>-\rho_2.
+\boxed{
+\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
+>\frac1{z_\theta}-\rho_2.
+}
 \tag{6.3}
 \]
-Equation (5.3) supplies a second-moment constraint on the same conditional law. A possible route is to combine that curvature lower bound with a one-sided bound on the score profile \(q_\theta(s)\), thereby controlling the conditional mean in (6.2).
+The variance identity (5.3) constrains the same conditional law, but does not by itself settle the mean inequality (6.2).
 
-The variance identity alone does not determine the sign of the mean in (6.2); a separate score-envelope estimate is still required.
+
+
