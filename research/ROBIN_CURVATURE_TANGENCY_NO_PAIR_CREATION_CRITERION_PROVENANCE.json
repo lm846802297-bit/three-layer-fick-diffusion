@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "4a594ced6ebc7ef3c93d6a104d0f305e8253d469"
+    "git_blob_sha1": "9a4155c942678a608daab8a8935983fa59e69e43"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -33,7 +33,9 @@
     "transversality_formula": "At tangency q'=q''=0, q'''=f''''/f-q^4=Q''/f^2, where Q=f f''-(f')^2. A positive interval lower bound on this expression supplies the transversality coefficient.",
     "posterior_cumulant_hierarchy": "Under pi proportional to f_X(u)f_Ztheta(t-u), A=q_X(U), B=q_Ztheta(t-U): q'=Cov(A,B); q''=Cov(A,B_t)+kappa(A,B,B); q'''=Cov(A,B_tt)+3kappa(A,B,B_t)+kappa(A,B,B,B). At a tangency q'=q''=0.",
     "equivalence": "The posterior mixed-cumulant expression equals f_theta''''/f_theta-q_theta^4 at a tangency.",
-    "literature_boundary": "Eom and Park (2026), arXiv:2610.21431, prove bell-shape for a different half-space Robin response via HCM/GGC closure. Their theorem does not transfer: the present interlacing step measure m(u)du is not established as a positive Thorin measure; the present exponent is in the Bondesson/complete-Bernstein framework."
+    "literature_boundary": "Eom and Park (2026), arXiv:2610.21431, prove bell-shape for a different half-space Robin response via HCM/GGC closure. Their theorem does not transfer: the present interlacing step measure m(u)du is not established as a positive Thorin measure; the present exponent is in the Bondesson/complete-Bernstein framework.",
+    "green_operator": "C_theta(t)=int C_X(u) H_ttheta(u)du, H solves -(H'/p)'=C_Ztheta(t-u) with Dirichlet endpoints; equivalently a double Brownian-bridge Green-kernel covariance integral.",
+    "energy_form": "Let G=L^-1 C_X and H=L^-1 C_Ztheta(t-.), L=-(d/du)(p^-1 d/du). Then C_theta=<G,H>_L=int G'H'/p. Self-energies int G C_X=int G'^2/p>0 and int H C_Z=int H'^2/p>0."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -50,7 +52,8 @@
     "No uniform lower bound on q''' or finite contact order has been established; the scalar criterion remains unverified at an actual candidate tangency.",
     "No candidate tangency box has yet been isolated; the density-derivative formula is a route to certification, not a certified lower bound.",
     "The mixed cumulant terms have no individual fixed sign from the known one-zero curvature shape; no positive lower bound is established.",
-    "The posterior cumulant expression has no established sign; the literature review found no theorem that supplies the required sign for this Robin interlacing family."
+    "The posterior cumulant expression has no established sign; the literature review found no theorem that supplies the required sign for this Robin interlacing family.",
+    "The Green cross-energy and its second t derivative have no established sign at tangency; one-crossing source geometry still needs quantitative comparison."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
