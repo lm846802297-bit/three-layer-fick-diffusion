@@ -1,0 +1,25 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_RENEWAL_RATIO_ZERO_MOTION.md",
+    "git_blob_sha1": "b543ea46e406bcf9c912b0a28c44e1b0b5fd299a"
+  },
+  "method": "Laplace-transform differentiation and uniqueness; convolution differentiation using f_theta(0+)=0; exponential-tilt variance identity for the completely monotone compensated kernel.",
+  "results": {
+    "renewal_identity": "t f_theta(t)=theta (Lambda_Z*f_theta)(t), Lambda_Z=x Pi_Z",
+    "conditional_score": "q_theta(t)+1/t=E[q_theta(S)] under density proportional to f_theta(s)Lambda_Z(t-s)",
+    "ratio_derivative": "(log(f_theta/Pi_Z))'=E[q_theta(S)]-Lambda_Z'/Lambda_Z",
+    "curvature_at_switch": "(log(f_theta/Pi_Z))''(z_theta)=-1/z_theta^2-Var_{m(u)e^{-u z}/Lambda(z)}(U)<0"
+  },
+  "spectral_convention": {
+    "Lambda_Z(x)": "int_{rho2}^infty exp(-u x) m(u) du, m(u)=sum_i 1_[rho_i,sigma_i)(u)",
+    "Pi_Z(x)": "int_{rho2}^infty exp(-u x) m_tilde(u) du, m_tilde(u)=int_{rho2}^u m(v)dv"
+  },
+  "limitations": [
+    "The sign of (log(f_theta/Pi_Z))'(z_theta) is still unresolved for the full parameter interval.",
+    "The exact renewal identity does not by itself prove the one-zero property of C_theta.",
+    "The final signed-area inequality in the conditional Green-Stein integral remains open."
+  ],
+  "computation": "No numerical computation, spectrum recomputation, or interval certification performed."
+}
