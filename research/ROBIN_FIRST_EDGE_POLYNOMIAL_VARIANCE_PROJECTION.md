@@ -145,7 +145,44 @@ functions. The present finite-dimensional projection is the direct
 Cauchy--Schwarz inequality applied to a chosen test function \(P\), together
 with restriction of the independent-copy variance identity to \(J\times J\).
 
-## 6. Next certification task
+
+
+## 6. Exact link to the crossing numerator
+
+At a zero of \(Q_{\rho_2,\theta}=R_{\rho_2,\theta}''\), the previously
+verified reverse-hazard factorization is
+\[
+\boxed{
+N_{\rho_2,\theta}
+=h_\theta(\rho_2+h_\theta)
+\bigl[\Gamma_{\rho_2,\theta}-C_\theta\bigr].
+}
+\]
+The variance-preserving identity is
+\[
+C_\theta
+=I_X-\operatorname{Var}_{\pi^0}(q_X),
+\qquad
+I_X=\mathbb E_{\pi^0}[C_X(U)].
+\]
+Consequently, (1) supplies the sufficient lower bound
+\[
+\boxed{
+\Gamma_{\rho_2,\theta}-C_\theta
+\ge
+V_P-I_X+\Gamma_{\rho_2,\theta}.
+}
+\]
+Thus the finite-dimensional projection is aimed directly at the sign of the
+first-edge crossing numerator, rather than merely estimating an auxiliary
+variance.
+
+For the present \(\theta=1\) point calculation, the right-hand side has
+exploratory margin \(1463.9652\) at \(N=400\), after adding the two endpoint
+strips and the optical tail envelopes.
+
+
+## 7. Next certification task
 
 The next interval certificate should enclose, on a common time box containing
 the true first-edge root:
