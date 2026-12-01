@@ -231,3 +231,82 @@ Open:
 - the final signed-area inequality for the Green–Stein integral.
 
 No numerical calculation, spectrum recomputation, or interval certificate was performed in this step.
+
+
+## 5. A second-moment identity at the curvature switch
+
+The same convolution identity gives more than the first score average. Since the optical endpoint also gives \(f_\theta'(0+)=0\), differentiating twice yields
+\[
+K_\theta''(t)=(\Lambda_Z*f_\theta'')(t),
+\qquad K_\theta=\Lambda_Z*f_\theta.
+\]
+Consequently, under the probability law \(\mathsf P_{t,\theta}\) in (2.2),
+\[
+\boxed{
+\mathbb E_{\mathsf P_{t,\theta}}
+\left[q_\theta'(S)+q_\theta(S)^2\right]
+=
+q_\theta'(t)+q_\theta(t)^2+\frac{2q_\theta(t)}t.
+}
+\tag{5.1}
+\]
+Combining this with (2.3) gives the exact variance formula
+\[
+\boxed{
+\operatorname{Var}_{\mathsf P_{t,\theta}}(q_\theta(S))
+=
+q_\theta'(t)-\mathbb E_{\mathsf P_{t,\theta}}q_\theta'(S)
+-\frac1{t^2}.
+}
+\tag{5.2}
+\]
+At the curvature switch \(t=z_\theta\), \(q_\theta'(z_\theta)=0\) and \(C_\theta=-q_\theta'\), so
+\[
+\boxed{
+\mathbb E_{\mathsf P_{z_\theta,\theta}}C_\theta(S)
+=
+\operatorname{Var}_{\mathsf P_{z_\theta,\theta}}(q_\theta(S))
++\frac1{z_\theta^2}
+>
+\frac1{z_\theta^2}.
+}
+\tag{5.3}
+\]
+This is a quantitative lower bound on the average positive curvature over the pre-switch interval, under the renewal conditional law. It is a consequence of the exact convolution identity, not an independent estimate.
+
+## 6. Reformulated zero-motion target
+
+Write
+\[
+M_\Lambda(t)=-\frac{\Lambda_Z'(t)}{\Lambda_Z(t)}
+=\mathbb E_{\widetilde\nu_t}U
+\ge\rho_2,
+\qquad
+\widetilde\nu_t(du)=\frac{m(u)e^{-ut}}{\Lambda_Z(t)}du.
+\]
+The zero-motion score difference (3.2) is
+\[
+\boxed{
+q_\theta(z_\theta)-(\log\Pi_Z)'(z_\theta)
+=
+\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
++M_\Lambda(z_\theta).
+}
+\tag{6.1}
+\]
+Thus the sufficient condition \(z_\theta'>0\) is
+\[
+\boxed{
+\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)
+>-M_\Lambda(z_\theta).
+}
+\tag{6.2}
+\]
+A simpler, stronger sufficient condition is
+\[
+\mathbb E_{\mathsf P_{z_\theta,\theta}}q_\theta(S)>-\rho_2.
+\tag{6.3}
+\]
+Equation (5.3) supplies a second-moment constraint on the same conditional law. A possible route is to combine that curvature lower bound with a one-sided bound on the score profile \(q_\theta(s)\), thereby controlling the conditional mean in (6.2).
+
+The variance identity alone does not determine the sign of the mean in (6.2); a separate score-envelope estimate is still required.
