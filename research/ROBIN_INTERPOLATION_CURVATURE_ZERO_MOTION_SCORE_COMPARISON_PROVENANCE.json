@@ -3,12 +3,12 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_INTERPOLATION_CURVATURE_ZERO_MOTION_SCORE_COMPARISON.md",
-    "git_blob_sha1": "352586a174fedc87b9c591239eb70e1407c2ff9f"
+    "git_blob_sha1": "bdf6357907f3a89fde5a383ebef4aca7d2c8dff1"
   },
-  "method": "Integration by parts in the exact nonlocal curvature evolution equation at a simple curvature zero, followed by the spectral exponential-tilt identity for the logarithmic slope of the Lévy density.",
+  "method": "Integration by parts in the exact nonlocal curvature evolution equation at a simple curvature zero, followed by the positive Laplace-mixture representation of the completely monotone Levy density Pi_Z(x)=int exp(-u x)m(u)du.",
   "results": {
     "exact_zero_motion_integral": "partial_theta C_theta(z)=int_0^z W(x) A(x) [q_theta(z)+M(x)] dx",
-    "levy_slope": "M(x)=-Pi'_Z/Pi_Z=E_{nu_x} U; M'(x)=-Var_{nu_x}(U)<0",
+    "levy_slope": "M(x)=-Pi'_Z/Pi_Z=E_{nu_x}U with nu_x(du)=exp(-ux)m(u)du/Pi_Z(x); M'(x)=-Var_{nu_x}(U)<0.",
     "sufficient_one_point_condition": "q_theta(z_theta)>(log Pi_Z)'(z_theta) implies partial_theta C_theta(z_theta)>0 and z'_theta>0",
     "small_theta_margin": "q_theta(z_theta)-(log Pi_Z)'(z_theta) = 9/(4 delta^2 theta^2)+o(theta^-2)>0, delta=2/11, conditional on differentiated stable scaling and zero expansion."
   },
