@@ -1,0 +1,22 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_STABLE_ZERO_MOTION_WEIGHTED_CONVERGENCE.md",
+    "git_blob_sha1": "2ba45ab2b3c0c1c55ba2c7d7a6e8ebad3b15d236"
+  },
+  "method": "Exact theta-rescaling of the curvature-zero evolution integral and dominated-convergence endpoint analysis.",
+  "results": {
+    "exact_scaled_identity": "theta^5 partial_theta C_theta(z_theta)=int_0^{zbar} [g_theta(zbar-y)/g_theta(zbar)] Pi_bar_theta(y) [qbar_theta(zbar-y)-qbar_theta(zbar)] [qbar_theta(zbar)+Mbar_theta(y)]dy.",
+    "stable_limit": "If uniform endpoint envelopes hold, the integral converges to 27/delta^4.",
+    "left_endpoint_majorant": "C y^(-1/2), using Pi_bar<=C y^(-3/2), Mbar<=C/y and the score difference O(y^2).",
+    "right_endpoint_majorant": "C tau^(-3/2)(1+tau^(-2))^2 exp(-c/tau), using optical suppression."
+  },
+  "limitations": [
+    "Uniform lower Weyl envelope for m(u) needed to bound the scaled Levy logarithmic slope.",
+    "Uniform differentiated optical transfer estimate needed near the right optical endpoint.",
+    "Uniform second derivative bound for scaled score near tau_* needed for the quadratic score cancellation.",
+    "The full Robin positive zero-motion theorem remains conditional on these endpoint envelopes."
+  ],
+  "computation": "No numerical computation, spectrum recomputation, or interval scan."
+}
