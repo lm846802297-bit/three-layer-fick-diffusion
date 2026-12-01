@@ -18,7 +18,7 @@
   },
   "report": {
     "path": "research/ROBIN_FIRST_EDGE_POLYNOMIAL_VARIANCE_PROJECTION.md",
-    "git_blob_sha1": "325a7152ce9ae55ecfb3e166c1b1512a00701191"
+    "git_blob_sha1": "d78f16e12d452e123aa7902e9ac0a2f8e7c87b08"
   },
   "reused_artifacts": [
     {
@@ -90,5 +90,15 @@
     "variation_across_six_grids": "below 1e-9 in displayed values"
   },
   "status": "EXPLORATORY_DIAGNOSTIC_ONLY",
-  "scope": "The polynomial projection inequality is exact. Its numerical inputs, the first-edge root, finite spectral products, and endpoint estimates are not yet outward interval certified."
+  "scope": "The polynomial projection inequality is exact. Its numerical inputs, the first-edge root, finite spectral products, and endpoint estimates are not yet outward interval certified.",
+  "additional_artifacts": [
+    {
+      "path": "research/ROBIN_FIRST_EDGE_LEFT_ENDPOINT_MONOTONICITY_CERTIFICATE.md",
+      "git_blob_sha1": "3a7eaab883d702985ab005b3e76602885e0153b2"
+    },
+    {
+      "path": "research/ROBIN_FIRST_EDGE_EXACT_SPECTRAL_MOMENT_REDUCTION.md",
+      "git_blob_sha1": "9f872f9454af590b717a9df0dc954bb98ceb6a31"
+    }
+  ]
 }
