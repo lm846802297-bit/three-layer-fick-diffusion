@@ -1418,3 +1418,92 @@ At a tangency, the exact covariance constraints (38.3) impose two cancellations 
 If the relative locations of the maximum of \(S_X\) and minimum of \(S_Z\) are ordered, the integrand has a controlled sign on the corresponding rectangles in \((U,V)\)-space. A quantitative lower bound on the dominant rectangles, with the two zero-covariance constraints retained, is the remaining route to a tangency exclusion inequality.
 
 No global sign for \(\partial_t^2 C_\theta(t_*)\) follows from the one-crossing geometry alone.
+
+
+## 41. Exact relative location of the two cumulative-curvature extrema
+
+Assume the base curvature has its established unique switch \(a_X\):
+\[
+C_X(u)>0\quad(0<u<a_X),\qquad
+C_X(u)<0\quad(u>a_X).
+\]
+Since \(S_X'=C_X\), the cumulative base curvature has its unique maximum at
+\[
+\boxed{u_X=a_X}
+\]
+whenever \(t>a_X\).
+
+For \(t>z_\theta\), the component curvature has
+\[
+C_{Z_\theta}(s)>0\quad(0<s<z_\theta),\qquad
+C_{Z_\theta}(s)<0\quad(s>z_\theta).
+\]
+Thus
+\[
+S_Z'(u)=C_{Z_\theta}(t-u)
+\begin{cases}
+<0,&0<u<t-z_\theta,\\
+>0,&t-z_\theta<u<t.
+\end{cases}
+\]
+Consequently \(S_Z\) has its unique minimum at
+\[
+\boxed{u_Z=t-z_\theta.}
+\]
+
+The relative displacement is therefore exactly
+\[
+\boxed{\Delta_{\rm ext}(t,\theta)=u_Z-u_X=t-z_\theta-a_X.}
+\tag{41.1}
+\]
+The extrema coincide at the single time
+\[
+\boxed{t_{\rm align}(\theta)=a_X+z_\theta.}
+\tag{41.2}
+\]
+For \(t<t_{\rm align}\), the maximum of \(S_X\) lies to the left of the minimum of \(S_Z\); for \(t>t_{\rm align}\), their order is reversed.
+
+This is an exact geometric result conditional only on the two established one-switch curvature profiles. It does not require an additional spectral-root calculation.
+
+## 42. Consequence for the independent-copy covariance integrand
+
+For independent \(U,V\sim p_{t,\theta}\), orient the pair so \(U<V\). The covariance has the representation
+\[
+\operatorname{Cov}(S_X,S_Z)
+=\mathbb E\left[
+(S_X(V)-S_X(U))(S_Z(V)-S_Z(U))
+\mathbf1_{\{U<V\}}
+\right].
+\tag{42.1}
+\]
+The signs of the two increments are determined by whether \([U,V]\) lies to the left or right of the respective extrema:
+- \(S_X(V)-S_X(U)>0\) on intervals wholly left of \(a_X\), and is negative on intervals wholly right of \(a_X\);
+- \(S_Z(V)-S_Z(U)<0\) on intervals wholly left of \(t-z_\theta\), and is positive on intervals wholly right of \(t-z_\theta\).
+
+Hence intervals lying wholly to the left of both extrema or wholly to the right of both extrema contribute negatively to (42.1). Intervals lying between the two extrema contribute positively when the extrema are separated. Intervals spanning either extremum require the actual increment magnitudes and cannot be assigned a sign from the extrema locations alone.
+
+At the alignment time \(t=t_{\rm align}\), both extrema coincide. For every interval \([U,V]\) not crossing the common extremum, the two increments have opposite signs, so its contribution is nonpositive. Intervals crossing the common extremum remain undetermined.
+
+Thus the alignment time is a natural distinguished point for the covariance balance, but the extremum ordering alone does not determine the covariance sign or exclude a tangency.
+
+## 43. Reduction of the candidate tangency location
+
+A candidate tangency with \(t_*>z_\theta\) falls into exactly one of three geometric regimes:
+\[
+t_*<a_X+z_\theta,\qquad
+t_*=a_X+z_\theta,\qquad
+t_*>a_X+z_\theta.
+\]
+The covariance-zero condition
+\[
+\operatorname{Cov}_{p_{t_*,\theta}}(S_X,S_Z)=0
+\]
+can now be studied separately in these three regimes.
+
+The most economical next target is the aligned case. At \(t=a_X+z_\theta\), the two cumulative-curvature extrema coincide, and every pair interval that does not cross the common extremum contributes nonpositively to the independent-copy covariance. A proof that the crossing intervals also have nonpositive aggregate contribution would imply
+\[
+C_\theta(a_X+z_\theta)<0,
+\]
+excluding tangency at the alignment time. Away from alignment, a quantitative bound on the positive between-extrema region is required.
+
+No sign of the full covariance is asserted from the extremum ordering alone.
