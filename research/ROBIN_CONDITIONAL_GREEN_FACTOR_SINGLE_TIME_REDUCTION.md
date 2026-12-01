@@ -152,8 +152,8 @@ implies
 \[
 \boxed{
 q_{\Pi_Z}(t)
-=-\frac{\int u e^{-ut}m(u)\,du}
-        {\int e^{-ut}m(u)\,du}
+=-\frac{\int u e^{-ut}\widetilde m(u)\,du}
+        {\int e^{-ut}\widetilde m(u)\,du}
 \le-\rho_2.
 }
 \tag{5.1}
@@ -296,7 +296,7 @@ The endpoint-regular parameter derivative (8.1) and the spectral representation 
 \[
 \partial_\theta q_{Z_\theta}(t)
 =\frac1{f_{Z_\theta}(t)}
-\int_{\rho_2}^\infty m(u)J_{t,\theta}(u)\,du,
+\int_{\rho_2}^\infty \widetilde m(u)J_{t,\theta}(u)\,du,
 \tag{10.1}
 \]
 where
@@ -345,7 +345,7 @@ Using \(m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)\), (10.1) becomes the e
 \boxed{
 \partial_\theta q_{Z_\theta}(t)
 =\frac1{f_{Z_\theta}(t)}
-\sum_{i\ge2}\int_{\rho_i}^{\sigma_i}J_{t,\theta}(u)\,du.
+\sum_{i\ge2}\int_{\rho_i}^{\sigma_i}\left[\int_{v}^{\infty}J_{t,\theta}(u)\,du\right]dv.
 }
 \tag{10.7}
 \]
