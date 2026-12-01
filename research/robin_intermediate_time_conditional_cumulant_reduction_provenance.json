@@ -1,0 +1,35 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERMEDIATE_TIME_CONDITIONAL_CUMULANT_REDUCTION.md",
+    "git_blob_sha1": "2ace0d6a5e0eafbe6b0c96d6685ccccf1251b834"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md",
+      "role": "exact conditional score cumulant transport"
+    },
+    {
+      "path": "research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md",
+      "role": "base q_X'' positive on [0.0015,0.0231]"
+    },
+    {
+      "path": "research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md",
+      "role": "late q_X' positive and score value"
+    }
+  ],
+  "established": [
+    "For any probability law, oppositely monotone functions have nonpositive covariance by the independent-copy identity.",
+    "If q_X'<0 and q_X''>0 on the support, q_X is decreasing and q_X' is increasing, hence Cov(q_X,q_X')<=0.",
+    "The covariance term is adverse for a lower bound on q_theta'' and cannot be discarded.",
+    "Equation (3.1) is a sufficient conditional-cumulant test for the Schwarzian functional when all terms are enclosed with their correct signs."
+  ],
+  "not_established": [
+    "A quantitative lower bound for 3 Cov_pi0(q_X,q_X') + kappa_3,pi0(q_X).",
+    "Uniform positivity of the Schwarzian functional over the full remaining (t,theta) region.",
+    "Full short-time outward interval verification of q_X'' below 0.0015."
+  ],
+  "scope": "Exact analytic reduction only; no numerical interval certificate or new spectrum computation.",
+  "status": "CORRECTED_COVARIANCE_SIGN_NEGATIVE_JOINT_COVARIANCE_CUMULANT_BOUND_REMAINS"
+}

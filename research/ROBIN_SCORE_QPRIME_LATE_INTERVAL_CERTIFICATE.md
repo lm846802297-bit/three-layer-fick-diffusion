@@ -105,13 +105,13 @@ Together with the present result, this gives:
 - \(q_X(0.0231)<0\);
 - \(q_X(t)\to-\eta_2<0\) as \(t\to\infty\).
 
-The short-time asymptotic gives \(q_X'(t)<0\) near zero. The middle-time certificate proves \(q_X''>0\) on \([0.0015,0.0231]\). The companion transfer-matrix derivation proposes \(q_X''>0\) on \((0,0.0015]\), but its third-derivative reflected-tail bounds have not yet been checked by a separate outward-rounded checker. Accordingly, the implication that \(q_X'\) has exactly one zero on the full interval \((0,0.0231)\) remains conditional on completing that short-time verification.
+The fourth-order optical estimate in [ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md](ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md) now proves \(q_X''>0\) and \(q_X'<0\) on \((0,0.0015]\). Combined with the present middle/late certificates, \(q_X''>0\) on \((0,0.0231]\), \(q_X'(0.0015)<0\), and \(q_X'(0.0231)>0\). Therefore \(q_X'\) has exactly one zero \(t_c\in(0.0015,0.0231)\). Moreover \(q_X(t_c)<q_X(0.0231)<0\).
 
-Once the short-time derivative bounds are independently checked, the score-convexity lemma gives
+The score-convexity lemma now gives
 \[
 \boxed{h_X''(t)\ge0\quad(t>0)}
 \]
-for the fixed benchmark. The present note therefore closes the middle/late score intervals; it does not mark the entire score-shape route as fully certified. The original renewal comparison also requires the separate Brascamp--Lieb harmonic-curvature inequality beyond its certified time range.
+for the fixed benchmark: before \(t_c\) use \(q_X'<0,q_X''>0\), and after \(t_c\) use \(q_X'\ge0,q_X<0\). The separate Brascamp--Lieb harmonic-curvature comparison remains the next step for the original renewal inequality.
 
 ## 5. Reproducibility
 

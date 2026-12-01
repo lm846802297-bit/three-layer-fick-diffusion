@@ -11,7 +11,7 @@
   },
   "native_output": {
     "path": "research/robin_score_qpp_middle_interval_certificate_output.txt",
-    "sha256": "87aa0b0690974706e013e596741802615d5f85fa78ef0aca4bf024f358a74b44"
+    "sha256": "cdbfe29fafbec190ed6eb99eb889b3b2917ce35c39ea9618b069d6b1731500fb"
   },
   "runtime": {
     "python": "3.13.5",
@@ -28,7 +28,7 @@
     "root_certification": "50-digit outward interval brackets of half-width 1e-30; interval determinant sign change; interval Sturm-Pruefer node counts exactly 0,...,81",
     "residues": "79 exact characteristic-residue intervals B_i for i=2,...,80",
     "tail": "analytic Gaussian tail using |B_i|<=3e7 i^2, eta_i>=14 i^2, eta_i<=100 pi^2 i^2 for i>=81",
-    "time_certification": "degree-8 common-centre Taylor model for Q3=f'''f^2-3f'f''f+2(f')^3, with a uniform ninth-derivative bound",
+    "time_certification": "degree-8 common-centre Taylor model for Q3=f'''f^2-3f'f''f+2(f')^3=f^3 (log f)'''=f^3 q_X'', with a uniform ninth-derivative bound; the output derivative-order label was corrected without changing numeric results.",
     "boxes": 2161,
     "maximum_box_width": "0.00000999537251272559",
     "execution_note": "The interval algorithm was executed in the active Linux container with the archived algorithm and frozen benchmark inputs; the recorded native output values match the run. Source and input hashes below identify the archived reproducibility artifacts."

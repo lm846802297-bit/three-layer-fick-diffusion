@@ -1,0 +1,28 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_RENEWAL_RATIO_ZERO_MOTION.md",
+    "git_blob_sha1": "bdfb554d259a74b951aec7184b23a0b13991375b"
+  },
+  "method": "Laplace-transform differentiation and uniqueness; convolution differentiation using f_theta(0+)=f_theta'(0+)=0; exponential-tilt variance identity for the completely monotone Levy density Pi_Z.",
+  "results": {
+    "renewal_identity": "t f_theta(t)=theta (Lambda_Z*f_theta)(t), Lambda_Z=x Pi_Z",
+    "conditional_score": "q_theta(t)+1/t=E[q_theta(S)] under density proportional to f_theta(s)Lambda_Z(t-s)",
+    "ratio_derivative": "(log(f_theta/Pi_Z))'=E[q_theta(S)]-Lambda_Z'/Lambda_Z",
+    "curvature_at_switch": "(log(f_theta/Pi_Z))''(z_theta)=-Var_{nu_z}(U)<0, with nu_z(du)=m(u)e^{-u z}du/Pi_Z(z).",
+    "second_moment_identity": "E[q'_theta(S)+q_theta(S)^2]=q'_theta(t)+q_theta(t)^2+2q_theta(t)/t; at curvature zero E[C_theta(S)]=Var(q_theta(S))+1/z_theta^2>1/z_theta^2.",
+    "zero_motion_target": "E_{P_{z,theta}} q_theta(S)-1/z+M_Pi(z)>0, where M_Pi=-Pi'_Z/Pi_Z=E_{nu_z}U>=rho2."
+  },
+  "spectral_convention": {
+    "Pi_Z(x)": "int_{rho2}^infty exp(-u x) m(u) du, m(u)=sum_i 1_[rho_i,sigma_i)(u)",
+    "Lambda_Z(x)": "x Pi_Z(x); it is not asserted to be a positive Laplace mixture",
+    "Laplace_transform_Lambda": "phi'_Z(s)=int_{rho2}^infty m(u)/(s+u)^2 du"
+  },
+  "limitations": [
+    "The sign of (log(f_theta/Pi_Z))'(z_theta) is still unresolved for the full parameter interval.",
+    "The exact renewal identity does not by itself prove the one-zero property of C_theta.",
+    "The final signed-area inequality in the conditional Green-Stein integral remains open."
+  ],
+  "computation": "No numerical computation, spectrum recomputation, or interval certification performed."
+}

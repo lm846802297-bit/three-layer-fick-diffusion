@@ -13,7 +13,7 @@ Taylor model: degree 8; 2161 boxes on [0.0015,0.0231]; maximum width < 1e-5.
 Uniform derivative remainder: |Q3^(9)| < 1.9523152442353602e54.
 Certified global lower bound: Q3(t) > 278.82635598287996 on every box.
 Maximum Taylor remainder: 10.464242847933321.
-Here Q3=f''' f^2 - 3 f' f'' f + 2 (f')^3 = f^3 (log f)''.
+Here Q3=f''' f^2 - 3 f' f'' f + 2 (f')^3 = f^3 (log f)'''.
 Thus the spectral third-cumulant numerator S3 S0^2 - 3 S1 S2 S0 + 2 S1^3 is strictly negative throughout the interval.
 Runtime: 33.40384578704834 seconds.
 Environment: Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0; Linux 6.18.57 x86_64; 5 visible CPU cores; no GPU.

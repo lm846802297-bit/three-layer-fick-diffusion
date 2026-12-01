@@ -1,0 +1,50 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md",
+    "git_blob_sha1": "9cb59b7815dbe37070722040594cd7decb536217"
+  },
+  "checker": {
+    "source": "research/robin_score_optical_fourth_order_constants.py",
+    "source_git_blob_sha1": "a43b2cfd3cafb38288d3b2b8c200caa8bd16d484",
+    "source_sha256": "ef053c2536567d6207b07b5bf088ff39e385aafe32a8e8fef27fe5ede28a8401",
+    "input": "research/robin_score_optical_fourth_order_constants_input.json",
+    "input_git_blob_sha1": "cc79a1c34cffc97c97915c2d43ae34512b0d994b",
+    "input_sha256": "3d72ac59440ceda28e9eda58c65312315e1e8f11c6ffd1a67b32dc23f3a2605c",
+    "output": "research/robin_score_optical_fourth_order_constants_output.txt",
+    "output_git_blob_sha1": "97b2414482ce2180fc100ac50cfd7826a4182a15",
+    "output_sha256": "c81a2009f928799221d1efe4432cdac7a4e1df901be3f66d96403eb3a4097c15"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "sympy": "1.14.0",
+    "platform": "Linux 6.18.64 x86_64",
+    "online_cpu_cores": 5,
+    "gpu": "not used",
+    "wall_time_seconds": 3.1
+  },
+  "method": "Exact rational polynomial-moment integration for r_alpha and j,J through fourth derivative; exact symbolic verification of the quotient derivative formula for r''''; analytic extension of the existing Bromwich J4 contour envelope to n=4; coarse monotone endpoint bounds on (0,0.0015].",
+  "results": {
+    "C4_upper": "2.22971652564e-5",
+    "D4_upper": "0.00312390383932",
+    "r_alpha_fourth_upper": "6.0852642927e7",
+    "j_J_fourth_upper": "1.08693993846e7",
+    "delta_fourth_upper": "5.54446473037e7",
+    "reflected_r2_upper": "1259.24475924",
+    "reflected_r3_upper": "5.23643508623e7",
+    "reflected_r4_upper": "2.06382366953e12",
+    "ell2_upper": "3104.01999796",
+    "ell3_upper": "5.56348746623e7",
+    "ell4_upper": "2.23426146233e12",
+    "leading_P0_lower_at_t0": "5.08200665021e21",
+    "relative_P_error_upper": "0.00893808110477"
+  },
+  "acceptance": {
+    "fourth_reflection_derivative_bounded": true,
+    "quotient_r4_identity_symbolically_verified": true,
+    "relative_P_error_below_one_percent": true,
+    "optical_P_X_positive": true
+  },
+  "status": "PASS: fourth-order optical reflected-path estimate and 2161-box Hankel certificate establish P_X>0 on (0,0.0231]."
+}

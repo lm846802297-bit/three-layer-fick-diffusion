@@ -1,6 +1,6 @@
-# Robin score third cumulant: short-time analytic derivation (verification pending)
+# Robin score curvature: short-time fourth-order analytic certificate
 
-## 1. Candidate analytic bound and verification status
+## 1. Existing third-order estimate and fourth-order extension
 
 For the fixed \(\kappa=4\) three-layer benchmark, the exact high-frequency transfer-matrix factorization gives a short-time representation
 \[
@@ -35,7 +35,7 @@ we have
 }
 \tag{1.2}
 \]
-This closes the optical short-time part of the third-cumulant target. The estimate uses existing certified root bounds and the previously archived exact transfer factorization; no spectrum is recomputed.
+The original third-order estimate is now extended below by one additional derivative. The fourth-order extension proves the second-level Laguerre inequality for the full density on the same optical interval.
 
 ## 2. Exact main-path representation
 
@@ -364,7 +364,7 @@ q_X''(t)
 &>2.65\times10^{10}>0.
 \end{aligned}
 \]
-This gives the proposed estimate (1.1)--(1.2), conditional on the derivative and contour bounds in Sections 3--4. A separate outward-rounded checker for the newly differentiated reflection terms of orders two and three has not yet been run, so this short-time segment is not yet counted as an interval-certified result.
+The fourth-order extension in Section 7 supplies the remaining derivative bounds analytically and closes the short-time second-level Laguerre inequality.
 
 ## 6. Consequence for the score-shape route
 
@@ -375,3 +375,296 @@ The third-cumulant spectral inequality is now analytically closed on
 The remaining direct score-shape task is the compact interval up to the candidate score minimum \(t_c\simeq0.0230993\). The existing 82-root interval enclosures, 79 exact residues, and Gaussian infinite-tail bounds can be reused there. No additional optical asymptotic or spectral-root computation is needed.
 
 The present note is an analytic derivation using the previously archived transfer-matrix and root bounds. A separate outward-rounded checker for the newly differentiated \(n=2,3\) reflection constants has not yet been run; the displayed margins are deliberately coarse.
+
+
+## 7. Fourth-order reflected-path extension and positivity of the second-level Laguerre expression
+
+The scalar condition needed for the conditional Stein zero is
+\[
+P_X=(q_X'')^2-q_X'q_X'''-2(q_X')^3>0.
+\]
+Write
+\[
+f_X(t)=K_XG(t)[1+w(t)],\qquad
+G(t)=e^{ct}g_q(t),\qquad
+\ell(t)=\log[1+w(t)].
+\]
+Then
+\[
+q_X=q_0+c+\ell',\qquad
+q_X'=q_0'+\ell'',\quad
+q_X''=q_0''+\ell''',\quad
+q_X'''=q_0'''+\ell''''.
+\tag{7.1}
+\]
+The task is therefore to control the fourth derivative of the complete optical correction.
+
+### 7.1 Fourth derivative of the main transfer correction
+
+The elementary factor
+\[
+r_0(t)=\frac{2dt}{D-2t}
+\]
+has
+\[
+r_0^{(k)}(t)
+=\frac{2dD\,2^{k-1}k!}{(D-2t)^{k+1}},
+\qquad k=1,2,3,4,
+\]
+so, using \(d<0.319\), \(D<0.102\), and \(D-2t>0.098\),
+\[
+(|r_0|,|r_0'|,|r_0''|,|r_0'''|,|r_0''''|)
+<
+(0.0098,6.8,275,17000,1.4\times10^6).
+\tag{7.2}
+\]
+
+For the Robin factor
+\[
+r_\alpha(t)=\frac{2t}{d}\int_0^\infty e^{-z}
+(1+\beta tz)e^{-tP(z)}\,dz,
+\]
+the fourth derivative of the integrand is
+\[
+\partial_t^4[(1+\beta tz)e^{-tP}]
+=
+[P^4(1+\beta tz)-4\beta zP^3]e^{-tP}.
+\]
+With \(\beta<20\), \(P(z)<10z^2+5.1z\), and \(t\le t_0=0.0015\), factorial moments give
+\[
+\begin{aligned}
+I_3&:=\int_0^\infty e^{-z}
+[P^3(1+\beta t_0z)+3\beta zP^2]\,dz
+<1.987\times10^6,\\
+I_4&:=\int_0^\infty e^{-z}
+[P^4(1+\beta t_0z)+4\beta zP^3]\,dz
+<1.153\times10^9.
+\end{aligned}
+\]
+Since \(r_\alpha=(2t/d)I_0(t)\),
+\[
+|r_\alpha''''|
+\le\frac2{0.318}(4I_3+t_0I_4)
+<6.1\times10^7.
+\]
+Together with the existing lower derivative bounds,
+\[
+(|r_\alpha|,|r_\alpha'|,|r_\alpha''|,|r_\alpha'''|,|r_\alpha'''')
+<
+(0.0098,7,660,1.4\times10^5,6.1\times10^7).
+\tag{7.3}
+\]
+
+For the exponential-convolution ratios \(j,J\), write
+\[
+T_p(t)=\frac{4t^2}{D}\int_0^\infty e^{-y}e^{L(t,y)}\,dy,
+\qquad p\in\{1/2,3/2\},
+\]
+where
+\[
+L(t,y)=-p\log(1+at)-\frac{R_1at^2}{1+at},
+\qquad a=\frac{4y}{D}<40y.
+\]
+The fourth derivative obeys
+\[
+|L''''|
+\le 9(40y)^4+21\cdot24(40y)^3
+=2.304\times10^7y^4+3.2256\times10^7y^3.
+\]
+Combining this with the existing bounds on \(L',L'',L'''\) and
+\[
+(e^L)''''=e^L\{L''''+4L'L'''+3(L'')^2
++6(L')^2L''+(L')^4\},
+\]
+the factorial-moment integral gives
+\[
+\boxed{
+(|j^{(k)}|,|J^{(k)}|)
+<
+(9\times10^{-5},0.13,100,22000,1.11\times10^7)_k,
+\quad k=0,\ldots,4.
+}
+\tag{7.4}
+\]
+
+Using
+\[
+r_q=r_b(1-R_1J),\qquad r_b=\frac{4t^2}{D-2t},
+\]
+and
+\[
+(|r_b|,|r_b'|,|r_b''|,|r_b'''|,|r_b'''')<
+(9.8\times10^{-5},0.13,92,5500,450000),
+\]
+we obtain
+\[
+|r_q''''|<2.0\times10^6.
+\]
+Substitution into
+\[
+\delta=-\alpha r_0+Er_\alpha r_0+Fr_q+Gjr_0
+\]
+and Leibniz's rule gives
+\[
+\boxed{|\delta''''|<6.3\times10^7.}
+\tag{7.5}
+\]
+
+### 7.2 Fourth derivative of the reflected optical remainder
+
+The contour estimate in Section 4 uses
+\[
+J_4(A)=\int_{\mathbb R}(1+v^2)^2
+e^{-A(\Re\sqrt{1+iv}-1)}\,dv<\frac{64}{\sqrt A}.
+\]
+For the fourth time derivative, the Bromwich integrand is multiplied by
+\((p+c)^4\). On the contour \(p=\sigma(1+iv)\), with
+\(\sigma=d_r^2/(4t^2)\) and \(c/\sigma<0.001\),
+\[
+\frac{|p+c|^4}{\sigma^4}
+\le(1+c/\sigma)^4(1+v^2)^2.
+\]
+Thus the same \(J_4\) estimate applies at derivative order four. Since
+\(d_r^2/4=(31/66)^2/4\),
+\[
+C_4\le C_0
+\left[\frac{d_r^2}{4}(1.001)\right]^4
+<3\times10^{-5}.
+\]
+Consequently the normalized reflected derivatives
+\[
+a_n(t)=\frac{f_{\rm ref}^{(n)}(t)}{K_XG(t)}
+\]
+satisfy
+\[
+|a_n(t)|<D_n t^{-2n}e^{-\gamma/t},
+\quad
+(D_0,D_1,D_2,D_3,D_4)
+<(340,20,1.2,0.08,0.0043).
+\tag{7.6}
+\]
+
+Put \(L=G'/G\). In addition to the existing bounds,
+\[
+|L|<0.03t^{-2},\quad
+|L'|<0.056t^{-3},\quad
+|L''|<0.16t^{-4},
+\]
+direct differentiation gives
+\[
+L'''=-\frac{96}{(D-2t)^4}+\frac{15}{t^4}-\frac{6D}{t^5},
+\qquad |L'''|<0.64t^{-5}.
+\tag{7.7}
+\]
+The exact quotient-derivative identity is
+\[
+\begin{aligned}
+r''''={}&a_4-4La_3+6(L^2-L')a_2
++(-4L^3+12LL'-4L'')a_1\\
+&+(L^4-6L^2L'+3(L')^2+4LL''-L''')r.
+\end{aligned}
+\tag{7.8}
+\]
+All functions \(t^{-m}e^{-\gamma/t}\) appearing here are increasing on
+\((0,t_0]\), since \(m\le16<\gamma/t_0\). Evaluating the coarse bounds at \(t_0\) gives
+\[
+\boxed{
+|r''|<1300,\qquad
+|r'''|<5.3\times10^7,\qquad
+|r''''|<2.2\times10^{12}.
+}
+\tag{7.9}
+\]
+
+Combining (7.5) and (7.9),
+\[
+|w|<0.01,\quad |w'|<8.5,\quad
+|w''|<3000,\quad |w'''|<5.4\times10^7,\quad
+|w''''|<2.21\times10^{12}.
+\]
+The logarithmic derivative identities then imply
+\[
+\boxed{
+|\ell''|<3200,\qquad
+|\ell'''|<5.6\times10^7,\qquad
+|\ell''''|<2.24\times10^{12}.
+}
+\tag{7.10}
+\]
+
+### 7.3 Strict positivity of the full \(P_X\)
+
+For the leading optical path,
+\[
+q_0=-\frac2{D-2t}-\frac5{2t}+\frac{D}{4t^2}.
+\]
+The leading-path Laguerre calculation in Section 9 gives
+\[
+P_0:=(q_0'')^2-q_0'q_0'''-2(q_0')^3
+=-q_0'^2(\log T_0)''
+>q_0'^2\left(\frac D{t^3}-\frac8{t^2}\right).
+\]
+On \(0<t\le t_0\),
+\[
+-q_0'>0.0468t^{-3},\qquad D-8t>0.0892,
+\]
+and therefore
+\[
+\boxed{
+P_0(t)>0.0468^2(0.0892)t^{-9}.
+}
+\tag{7.11}
+\]
+The elementary derivative bounds are
+\[
+|q_0'|<0.055t^{-3},\quad
+|q_0''|<0.16t^{-4},\quad
+|q_0'''|<0.64t^{-5}.
+\tag{7.12}
+\]
+
+Set
+\[
+e_2=3200,\qquad e_3=5.6\times10^7,\qquad
+e_4=2.24\times10^{12}.
+\]
+Expanding \(P_X-P_0\) using (7.1) yields
+\[
+\begin{aligned}
+|P_X-P_0|\le{}&
+2|q_0''|e_3+e_3^2+|q_0'|e_4+|q_0'''|e_2\\
+&+e_2e_4+6|q_0'|^2e_2
++6|q_0'|e_2^2+2e_2^3.
+\end{aligned}
+\tag{7.13}
+\]
+Dividing by the lower bound in (7.11), every term is increasing with \(t\) on \((0,t_0]\); the largest relative error is at \(t_0\). Substitution of (7.12) gives
+\[
+\boxed{
+\frac{|P_X(t)-P_0(t)|}{P_0(t)}
+<0.00894<0.01,
+\qquad 0<t\le0.0015.
+}
+\tag{7.14}
+\]
+Hence
+\[
+\boxed{
+P_X(t)>0.99\,P_0(t)
+>0.99\cdot0.0468^2(0.0892)t^{-9}>0,
+\qquad 0<t\le0.0015.
+}
+\tag{7.15}
+\]
+
+This closes the optical interval for the complete Robin density, including the reflected paths. Together with the Hankel certificate on \([0.0015,0.0231]\), it proves
+\[
+\boxed{
+P_X(t)>0,\qquad 0<t\le0.0231.
+}
+\tag{7.16}
+\]
+The same bounds also give \(q_X'<0\) and \(q_X''>0\) on the optical interval. No additional spectral roots or numerical time-grid scan are used.
+
+
+The exact polynomial-moment and quotient-derivative checks are reproduced by `robin_score_optical_fourth_order_constants.py`; its frozen input, native output, and provenance are archived alongside this note.

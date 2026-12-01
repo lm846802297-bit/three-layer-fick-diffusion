@@ -1,0 +1,22 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_CURVATURE_ZERO_MOTION_SCORE_COMPARISON.md",
+    "git_blob_sha1": "352586a174fedc87b9c591239eb70e1407c2ff9f"
+  },
+  "method": "Integration by parts in the exact nonlocal curvature evolution equation at a simple curvature zero, followed by the spectral exponential-tilt identity for the logarithmic slope of the Lévy density.",
+  "results": {
+    "exact_zero_motion_integral": "partial_theta C_theta(z)=int_0^z W(x) A(x) [q_theta(z)+M(x)] dx",
+    "levy_slope": "M(x)=-Pi'_Z/Pi_Z=E_{nu_x} U; M'(x)=-Var_{nu_x}(U)<0",
+    "sufficient_one_point_condition": "q_theta(z_theta)>(log Pi_Z)'(z_theta) implies partial_theta C_theta(z_theta)>0 and z'_theta>0",
+    "small_theta_margin": "q_theta(z_theta)-(log Pi_Z)'(z_theta) = 9/(4 delta^2 theta^2)+o(theta^-2)>0, delta=2/11, conditional on differentiated stable scaling and zero expansion."
+  },
+  "limitations": [
+    "The one-point score comparison has not been certified for the full parameter range up to theta=1.",
+    "The small-theta asymptotic requires uniform differentiated stable scaling and the local zero expansion.",
+    "Tangential zero-pair creation has not been excluded.",
+    "The global one-zero theorem for C_theta and final signed-area inequality remain open."
+  ],
+  "computation": "No new numerical computation, interval calculation, or spectral-root recomputation was run."
+}

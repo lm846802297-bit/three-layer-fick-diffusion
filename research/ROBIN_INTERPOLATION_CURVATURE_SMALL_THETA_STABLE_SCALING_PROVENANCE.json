@@ -1,0 +1,41 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_CURVATURE_SMALL_THETA_STABLE_SCALING.md",
+    "git_blob_sha1": "e52a5da89c92433db0d46064a665c27d5e9762a0"
+  },
+  "method": "Regular variation of the Robin Laplace exponent at infinity, stable-subordinator scaling, Fourier inversion for derivative convergence, and explicit curvature calculation.",
+  "exact_inputs": {
+    "optical_length_left": "7/22",
+    "optical_length_right": "1/2",
+    "optical_gap": "2/11",
+    "laplace_exponent_asymptotic": "phi_Z(s)=(2/11)*sqrt(s)+O(log s)"
+  },
+  "derived_results": {
+    "scaled_random_variable": "Z_theta/theta^2 converges in law to the positive 1/2-stable law with Laplace transform exp[-(2/11)*sqrt(s)]",
+    "limiting_density": "g_delta(tau)=delta/(2 sqrt(pi))*tau^(-3/2)*exp[-delta^2/(4 tau)]",
+    "limiting_curvature": "theta^4 C_theta(theta^2 tau) -> (delta^2-3 tau)/(2 tau^3)",
+    "local_switch": "z_theta^loc=(4/363)*theta^2+o(theta^2)",
+    "fixed_time_curvature": "C_theta(t)->-Var_{nu_t}(U)<0 for each fixed t>0, subject to differentiated one-large-jump convergence"
+  },
+  "acceptance": {
+    "distributional_stable_limit_derived": true,
+    "limiting_curvature_zero_simple": true,
+    "local_unique_zero_branch_conditional_on_C3_density_convergence": true,
+    "global_unique_zero_for_each_theta": false,
+    "mesoscopic_overlap_bound": false
+  },
+  "assumptions_to_close": {
+    "sectorial_high_frequency_transfer_estimate": "Need an explicit uniform bound on Re phi_Z(-i xi/theta^2) to justify C^3_loc Fourier inversion.",
+    "differentiated_one_large_jump_limit": "Need uniform first/second derivative convergence on compact positive time intervals."
+  },
+  "computation": "No numerical calculation and no spectral-root recomputation. Exact optical lengths and existing Laplace exponent asymptotics were reused.",
+  "literature": [
+    {
+      "citation": "T. Grzywny, L. Lezaj and B. Trojan, Transition densities of subordinators of positive order, JIMJ 22 (2023), 1119-1179.",
+      "doi": "10.1017/S1474748021000360",
+      "role": "Reusable density asymptotic framework for subordinators with regularly varying Laplace exponent."
+    }
+  ]
+}
