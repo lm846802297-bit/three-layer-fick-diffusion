@@ -1,0 +1,22 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
+    "git_blob_sha1": "7265b675a2f0a5edbb3f2a3b36f65cf5e5b1b68d"
+  },
+  "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
+  "results": {
+    "arbitrary_zero_identity": "partial_theta C(t*)=int_0^{t*} W(x) A(x)[q_theta(t*)+M_Pi(x)]dx",
+    "variance_decomposition": "partial_theta C(t*)=I(t*)[q_theta(t*)+M_Pi(t*)]+int_0^{t*}I(r)V_Pi(r)dr",
+    "tangency_history": "At C(t*)=C'(t*)=0, I(r)=delta*C''(t*)/(30 sqrt(pi))*r^(5/2)+O(r^3).",
+    "local_variance_sign": "I(r)V_Pi(r)=delta*C''(t*)/(20 sqrt(pi))*r^(1/2)+O(r); it is negative for a nondegenerate local maximum C''<0.",
+    "pair_birth_orientation": "For a local maximum tangency, positive partial_theta C creates a pair as theta increases; negative partial_theta C excludes that local pair-birth mechanism."
+  },
+  "limitations": [
+    "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
+    "Higher-order tangencies with C''(t*)=0 are not covered by the nondegenerate expansion.",
+    "No global zero-pair exclusion or full interpolation-family one-zero theorem is proved."
+  ],
+  "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
+}
