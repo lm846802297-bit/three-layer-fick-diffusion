@@ -72,14 +72,11 @@ This identity exactly combines the positive history term and the nonlinear squar
 
 ## 3. Monotonicity of the Lévy logarithmic slope
 
-The compensated Lévy kernel has the positive spectral representation
+The Robin Lévy density has the positive spectral representation
 \[
-\Lambda_Z(x)=x\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}m(u)du,\qquad m(u)\ge0.
-\]
-Consequently the Lévy density itself has the Laplace-mixture representation
-\[
-\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}\widetilde m(u)du,
-\qquad \widetilde m(u)=\int_{\rho_2}^{u}m(v)dv\ge0.
+\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}m(u)\,du,
+\qquad
+m(u)=\sum_{i\ge2}\mathbf1_{[\rho_i,\sigma_i)}(u)\ge0.
 \]
 Define
 \[
@@ -87,14 +84,18 @@ Define
 \]
 Then
 \[
-M(x)=\mathbb E_{\nu_x}U,\qquad
+M(x)=-\frac{\Pi_Z'(x)}{\Pi_Z(x)}
+=\mathbb E_{\nu_x}U,
+\qquad
 M'(x)=-\operatorname{Var}_{\nu_x}(U)<0.
 \tag{3.1}
 \]
-Thus \(M\) is strictly decreasing. In particular, for \(0<x\le z_\theta\),
+Thus \(M\) is strictly decreasing and, for \(0<x\le z_\theta\),
 \[
 M(x)\ge M(z_\theta).
 \]
+The compensated kernel is \(\Lambda_Z(x)=x\Pi_Z(x)\); it is used in the renewal convolution identity, but the exponential-tilt probability measure for \(M\) is formed from \(\Pi_Z\), not from \(\Lambda_Z\).
+
 
 ## 4. A one-point sufficient criterion for the zero direction
 
