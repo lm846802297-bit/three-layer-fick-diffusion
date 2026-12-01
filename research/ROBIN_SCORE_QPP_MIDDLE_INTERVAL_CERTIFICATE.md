@@ -15,7 +15,7 @@ for every
 \]
 Since
 \[
-Q_3=f_X^3(\log f_X)''
+Q_3=f_X^3(\log f_X)'''
 =f_X^3q_X'',
 \]
 this gives \(q_X''>0\) throughout the complete middle interval.
