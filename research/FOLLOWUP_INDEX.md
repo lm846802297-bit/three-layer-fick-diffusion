@@ -1,4 +1,4 @@
-- [Robin 插值族中间时间的条件累积量归约](ROBIN_INTERMEDIATE_TIME_CONDITIONAL_CUMULANT_REDUCTION.md)：在基准 score 满足 \(q_X'<0,q_X''>0\) 的区间，独立副本恒等式严格给出 \(\operatorname{Cov}_{\pi^0}(q_X,q_X')\ge0\)。因此 \(q_\theta''\) 的潜在负贡献收缩为条件三阶累积量 \(\kappa_3(q_X)\)，并将 Schwarzian 检验写成式 (3.1) 的单一矩条件；该三阶累积量尚未认证。
+- [Robin 插值族中间时间的条件累积量归约](ROBIN_INTERMEDIATE_TIME_CONDITIONAL_CUMULANT_REDUCTION.md)：在基准 score 满足 \(q_X'<0,q_X''>0\) 的区间，独立副本恒等式给出 \(\operatorname{Cov}_{\pi^0}(q_X,q_X')\le0\)，因此该项对 \(q_\theta''\) 的下界是不利的。剩余任务是联合控制负协方差、条件三阶累积量与 \(\mathbb E q_X''\)，而不是忽略协方差。
 # 三层 Fick 扩散：后续研究归档
 
 
