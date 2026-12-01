@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "138abb5094bba03a99aa6f07284c42dc693063f9"
+    "git_blob_sha1": "36bcd6ac89e85bef5e8d822317c6876a5adcd00e"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -17,7 +17,8 @@
     "endpoint_history_identity": "I(t*)=partial_theta q_theta(t*) exactly, by the Lévy-generator score identity. Thus I(t*)<=0 is a parameter-score monotonicity condition at the candidate tangency.",
     "spectral_score_response": "I(t*)=partial_theta q_theta(t*)=f_theta(t*)^-1 int m(u)J_ttheta(u)du = f^-1 sum_j int_[rho_j,sigma_j] J(u)du.",
     "tangency_tail": "At nondegenerate local-maximum tangency q'=q''=0 and q'''>0, so J(u)=-f_theta(t*) q_theta'''(t*) u^-4+O(u^-5).",
-    "frequency_crossing": "Under first-extra-pair score geometry and J(0)=f(t*)-q(t*)F(t*)>0, J has exactly one positive-to-negative frequency crossing."
+    "frequency_crossing": "Under first-extra-pair score geometry and J(0)=f(t*)-q(t*)F(t*)>0, J has exactly one positive-to-negative frequency crossing.",
+    "modewise_response": "I(t*)=f_theta(t*)^-1 sum_{j>=2} int_0^{t*} h(x)[exp(-rho_j x)-exp(-sigma_j x)]/x dx, h(x)=f_theta(t*-x)[q_theta(t*-x)-q_theta(t*)]."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -26,7 +27,8 @@
     "The two-region balance (8.2) has not been proved for the full Robin family.",
     "The sign of partial_theta q_theta(t*) at candidate tangencies is not yet proved uniformly.",
     "The spectral interval sum sign remains undetermined; the oscillatory overlap count cannot be replaced by a monotone weight.",
-    "A uniform remainder constant for the u^-4 tail and a quantitative low-frequency interval bound are still required to prove I(t*)<=0."
+    "A uniform remainder constant for the u^-4 tail and a quantitative low-frequency interval bound are still required to prove I(t*)<=0.",
+    "Modewise positive kernels do not fix the sign of their convolution with the one-sign-change history h; low/high band balance remains unproved."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
