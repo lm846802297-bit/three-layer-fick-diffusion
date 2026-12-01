@@ -1507,3 +1507,131 @@ C_\theta(a_X+z_\theta)<0,
 excluding tangency at the alignment time. Away from alignment, a quantitative bound on the positive between-extrema region is required.
 
 No sign of the full covariance is asserted from the extremum ordering alone.
+
+
+## 44. Local slope ratio and the exact aligned-interval decomposition
+
+At the alignment time \(t=a_X+z_\theta\), put \(c=a_X\). The two source curvatures are centered at the same point:
+\[
+C_X(c)=0,\qquad C_{Z_\theta}(z_\theta)=0.
+\]
+Their cumulative functions satisfy
+\[
+S_X'(c+r)=C_X(c+r),\qquad
+S_Z'(c+r)=C_{Z_\theta}(z_\theta-r).
+\]
+For small \(r\),
+\[
+S_X(c+r)-S_X(c)
+=\frac12 C_X'(c)r^2+O(r^3),
+\]
+\[
+S_Z(c+r)-S_Z(c)
+=-\frac12 C_{Z_\theta}'(z_\theta)r^2+O(r^3).
+\]
+Since both curvature crossings are downward,
+\[
+C_X'(c)<0,\qquad C_{Z_\theta}'(z_\theta)<0,
+\]
+the two local quadratic coefficients have opposite signs. Their magnitude ratio is
+\[
+\boxed{
+\mathfrak r_{\rm loc}(\theta)
+=\frac{-C_X'(a_X)}{-C_{Z_\theta}'(z_\theta)}.
+}
+\tag{44.1}
+\]
+This is the local slope ratio proposed in the preceding step. It controls only infinitesimal increments; it does not by itself compare increments over intervals crossing the common extremum.
+
+For an arbitrary crossing interval \(U<c<V\), write
+\[
+L=c-U,\qquad R=V-c,
+\]
+and define the four positive one-sided curvature profiles
+\[
+X_-(s)=C_X(c-s),\quad X_+(s)=-C_X(c+s),
+\]
+\[
+Z_-(s)=-C_{Z_\theta}(z_\theta+s),\quad
+Z_+(s)=C_{Z_\theta}(z_\theta-s).
+\]
+Then the two increments are exactly
+\[
+\boxed{
+S_X(V)-S_X(U)
+=\int_0^L X_-(s)ds-\int_0^R X_+(s)ds,
+}
+\tag{44.2}
+\]
+\[
+\boxed{
+S_Z(V)-S_Z(U)
+=-\int_0^L Z_-(s)ds+\int_0^R Z_+(s)ds.
+}
+\tag{44.3}
+\]
+Thus the crossing-rectangle contribution is governed by the relative cumulative ratios
+\[
+\mathcal R_X(L,R)=
+\frac{\int_0^L X_-(s)ds}{\int_0^R X_+(s)ds},
+\qquad
+\mathcal R_Z(L,R)=
+\frac{\int_0^L Z_-(s)ds}{\int_0^R Z_+(s)ds}.
+\]
+The product in the independent-copy covariance is nonpositive precisely when
+\[
+\boxed{
+[\mathcal R_X(L,R)-1]
+[\mathcal R_Z(L,R)-1]\le0.
+}
+\tag{44.4}
+\]
+This is the exact finite-interval comparison needed at alignment. A pointwise comparison of the local slopes in (44.1) would be sufficient only if it extended to the corresponding cumulative ratios for every \(L,R\).
+
+## 45. A sufficient cumulative-ratio ordering
+
+A strong sufficient condition for all crossing intervals to contribute nonpositively is
+\[
+\boxed{
+\mathcal R_X(L,R)\ge1
+\quad\Longrightarrow\quad
+\mathcal R_Z(L,R)\le1,
+}
+\tag{45.1}
+\]
+and conversely with \(X,Z\) interchanged. Equivalently, the two ratios must lie on opposite sides of one simultaneously:
+\[
+[\mathcal R_X(L,R)-1][\mathcal R_Z(L,R)-1]\le0
+\quad\text{for every }L,R>0.
+\]
+One way to establish this would be a single-crossing order between the normalized one-sided curvature profiles
+\[
+\frac{X_-(s)}{X_+(s)}
+\quad\text{and}\quad
+\frac{Z_-(s)}{Z_+(s)}.
+\]
+However, the local slope ratio (44.1) supplies only the limit as \(L,R\downarrow0\), not this global order. No global cumulative-ratio ordering is presently established.
+
+The aligned covariance can now be written without ambiguity as
+\[
+\operatorname{Cov}_p(S_X,S_Z)
+=\mathcal A_{\rm same}
++\int_0^c\int_c^t p(u)p(v)
+\Delta_X(u,v)\Delta_Z(u,v)\,dv\,du,
+\]
+where \(\mathcal A_{\rm same}\le0\) is the contribution from intervals wholly on one side of \(c\), and the crossing integrand is determined by (44.4). Thus (45.1) would imply strict negativity of the covariance, but remains a sufficient condition rather than an established Robin inequality.
+
+## 46. Status and next quantitative input
+
+Established:
+- the exact alignment time \(t=a_X+z_\theta\);
+- the local quadratic expansions and slope ratio (44.1);
+- the exact finite-interval decomposition (44.2)–(44.4);
+- a sufficient cumulative-ratio ordering (45.1) for nonpositive crossing contributions.
+
+Not established:
+- a global comparison of the one-sided curvature profiles \(X_\pm,Z_\pm\);
+- the cumulative-ratio ordering for all \(L,R\);
+- negativity of the aligned covariance or exclusion of tangency.
+
+The next useful input is a certified comparison of the one-sided curvature profiles, not another estimate of the Green kernel. In particular, one should compare the logarithmic derivatives of \(X_-/X_+\) and \(Z_-/Z_+\), then integrate that comparison to test (45.1). No claim of tangency exclusion follows until this finite-interval ordering is proved.
