@@ -72,13 +72,18 @@ This identity exactly combines the positive history term and the nonlinear squar
 
 ## 3. Monotonicity of the Lévy logarithmic slope
 
-The Robin Lévy density has the positive spectral representation
+The compensated Lévy kernel has the positive spectral representation
 \[
-\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}m(u)du,\qquad m(u)\ge0.
+\Lambda_Z(x)=x\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}m(u)du,\qquad m(u)\ge0.
+\]
+Consequently the Lévy density itself has the Laplace-mixture representation
+\[
+\Pi_Z(x)=\int_{\rho_2}^{\infty}e^{-ux}\widetilde m(u)du,
+\qquad \widetilde m(u)=\int_{\rho_2}^{u}m(v)dv\ge0.
 \]
 Define
 \[
-\nu_x(du)=\frac{e^{-ux}m(u)}{\Pi_Z(x)}du.
+\nu_x(du)=\frac{e^{-ux}\widetilde m(u)}{\Pi_Z(x)}du.
 \]
 Then
 \[
