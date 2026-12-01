@@ -56,7 +56,7 @@
   },
   "status": "PASS_OUTWARD_INTERVAL_MONOTONICITY",
   "report": {
-    "path": "research/robin_first_edge_left_endpoint_monotonicity.md",
+    "path": "research/ROBIN_FIRST_EDGE_LEFT_ENDPOINT_MONOTONICITY_CERTIFICATE.md",
     "git_blob_sha1": "3a7eaab883d702985ab005b3e76602885e0153b2"
   }
 }
