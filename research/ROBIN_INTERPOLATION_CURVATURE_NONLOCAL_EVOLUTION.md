@@ -158,7 +158,7 @@ The Robin spectral representation is
 With
 \[
 \nu_t(du)=
-\frac{e^{-ut}\widetilde m(u)\,du}{\Pi_Z(t)},
+\frac{e^{-ut}m(u)\,du}{\Pi_Z(t)},
 \]
 we have
 \[
@@ -192,14 +192,16 @@ The exact evolution equation does not automatically preserve a one-zero pattern:
 
 ## 6. Literature boundary
 
-The Lévy exponent has Stieltjes derivative
+The Lévy density is completely monotone because
 \[
-\phi_Z'(s)=\int_{\rho_2}^\infty\frac{m(u)}{s+u}\,du,
+\Pi_Z(x)=\int_{\rho_2}^\infty e^{-ux}m(u)\,du,
+\qquad m(u)\ge0.
 \]
-so it is a Thorin–Bernstein exponent and \(Z_\theta\) belongs to the generalized gamma convolution class. Bondesson's work on generalized gamma convolutions and complete monotonicity, and Hansen's criteria for log-concavity/log-convexity of infinitely divisible densities, are relevant background. They do not give the one-zero property of \(-(\log f_\theta)''\) required here. The endpoint \(\theta=1\) also fails the stronger bell-shaped property by the archived level-12 obstruction, so a proof based on global bell-shape is unavailable.
+Thus \(\phi_Z\) is a complete Bernstein function and the interpolation belongs to the Bondesson class. In general, \(\phi_Z'(s)=\int m(u)/(s+u)^2\,du\), which is not the Stieltjes representation required for a Thorin–Bernstein/GGC exponent. Bondesson's work on Bondesson convolution semigroups and Hansen's criteria for log-concavity/log-convexity of infinitely divisible densities are the relevant background. They do not give the one-zero property of \(-(\log f_\theta)''\) required here. The endpoint \(\theta=1\) also fails the stronger bell-shaped property by the archived level-12 obstruction, so a proof based on global bell-shape is unavailable.
 
 References:
-- L. Bondesson, “Generalized gamma convolutions and complete monotonicity,” *Probability Theory and Related Fields* 78 (1990), 379–393, DOI [10.1007/BF01277981](https://doi.org/10.1007/BF01277981).
+- A. Kuznetsov, “On Free Regular and Bondesson Convolution Semigroups,” *Journal of Theoretical Probability* (2019), DOI [10.1007/s10959-019-00909-w](https://doi.org/10.1007/s10959-019-00909-w).
+- L. Bondesson, “Classes of infinitely divisible distributions and densities,” *Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete* 57 (1981), DOI [10.1007/BF00533713](https://doi.org/10.1007/BF00533713).
 - B. G. Hansen, “On Log-Concave and Log-Convex Infinitely Divisible Sequences and Densities,” *Annals of Probability* 16 (1988), 1832–1839, DOI [10.1214/aop/1176991600](https://doi.org/10.1214/aop/1176991600).
 
 ## 7. Status
