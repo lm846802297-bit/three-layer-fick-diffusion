@@ -363,7 +363,7 @@ the Robin convolution conditional law:
    [https://doi.org/10.3150/22-BEJ1518](https://doi.org/10.3150/22-BEJ1518).
    This develops Stein-type integration and Chen–Wang variational bounds for
    one-dimensional weighted Poincaré constants.
-3. A. Mijoule, M. Raič, T. Reinert and Y. Swan, “Stein's density method for
+3. G. Mijoule, M. Raič, G. Reinert and Y. Swan, “Stein's density method for
    multivariate continuous distributions,” *Electronic Journal of Probability* 28
    (2023).
    [https://doi.org/10.1214/22-EJP883](https://doi.org/10.1214/22-EJP883).
