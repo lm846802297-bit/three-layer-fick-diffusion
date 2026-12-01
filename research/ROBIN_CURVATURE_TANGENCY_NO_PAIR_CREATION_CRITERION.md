@@ -611,3 +611,150 @@ where \(\mathcal R_*\) is the signed contribution of the (at most one) interval 
 The low-frequency part cannot be bounded by \(J(0)\) alone: the spectral interval widths and the decrease of \(J\) up to \(u_*\) both matter. Likewise, the \(u^{-4}\) tail gives convergence and an eventual negative sign, but not a global negative lower bound until a uniform remainder estimate is supplied.
 
 This identifies the precise missing estimates and prevents the asymptotic tail from being mistaken for a proof of the full sign.
+
+
+## 19. Quantitative low-frequency upper bound from the single-crossing geometry
+
+Assume the first-extra-pair tangency geometry of Section 8 and let
+\[
+a=t_*-s_0>0,
+\]
+where \(q_\theta(s_0)=q_\theta(t_*)\). In the variable \(x=t_*-s\), write
+\[
+h(x)=f_\theta(t_*-x)[q_\theta(t_*-x)-q_\theta(t_*)].
+\]
+Then \(h(x)<0\) for \(0<x<a\) and \(h(x)>0\) for \(a<x<t_*\). Define
+\[
+N(u)=\int_0^a|h(x)|e^{-ux}dx,\qquad
+P(u)=\int_a^{t_*}h(x)e^{-ux}dx,
+\]
+so \(J(u)=P(u)-N(u)\).
+
+Let \(\mu_P(u)\) and \(\mu_N(u)\) be the corresponding normalized means of \(x\). Their supports imply
+\[
+\mu_P(u)>a>\mu_N(u).
+\]
+Hence
+\[
+\begin{aligned}
+J'(u)
+&=-P(u)\mu_P(u)+N(u)\mu_N(u)\\
+&<-aP(u)+aN(u)\\
+&=-aJ(u).
+\end{aligned}
+\]
+Whenever \(J(u)\ge0\), this proves
+\[
+\boxed{
+J(u)\le J(0)e^{-au}.
+}
+\tag{19.1}
+\]
+The initial value and the positive-side mass are explicit:
+\[
+\boxed{
+J(0)=f_\theta(t_*)-q_\theta(t_*)F_\theta(t_*),
+\qquad
+P(0)=f_\theta(s_0)-q_\theta(t_*)F_\theta(s_0).
+}
+\tag{19.2}
+\]
+The identities follow by integrating \(f_\theta(q_\theta-q_\theta(t_*))=f_\theta'-q_\theta(t_*)f_\theta\).
+
+Since \(J\) has exactly one positive-to-negative crossing \(u_*\), the entire positive spectral contribution obeys
+\[
+\begin{aligned}
+\int_{\rho_2}^{u_*}m(u)J(u)du
+&\le J(0)\int_{\rho_2}^{u_*}m(u)e^{-au}du\\
+&\le\boxed{J(0)\Pi_Z(a).}
+\end{aligned}
+\tag{19.3}
+\]
+This is a finite explicit upper bound on all low-frequency positive bands, including any band that straddles the lower endpoint \(\rho_2\).
+
+## 20. Quantitative high-frequency negative tail
+
+At a nondegenerate local-maximum tangency,
+\[
+h(x)=-\frac{f_\theta(t_*)q_\theta'''(t_*)}{6}x^3+O(x^4),
+\qquad q_\theta'''(t_*)>0.
+\]
+Choose \(\varepsilon\in(0,a)\) sufficiently small that
+\[
+h(x)\le-c_0x^3,\qquad
+0<x\le\varepsilon,\qquad
+c_0=\frac{f_\theta(t_*)q_\theta'''(t_*)}{12}.
+\]
+For every \(u\ge1/\varepsilon\),
+\[
+N(u)\ge c_0\int_0^{1/u}x^3e^{-ux}dx
+=c_0c_3u^{-4},
+\qquad
+c_3=\int_0^1y^3e^{-y}dy=6-\frac{16}{e}>0.
+\]
+On the positive support \(x\ge a\),
+\[
+P(u)\le P(0)e^{-au}.
+\]
+Choose \(U\) so that
+\[
+U\ge\max\{U_0,1/\varepsilon,4/a\},
+\qquad
+P(0)e^{-aU}\le\frac{c_0c_3}{2U^4}.
+\tag{20.1}
+\]
+Because \(u^4e^{-au}\) decreases for \(u\ge4/a\), the same inequality holds for all \(u\ge U\). Thus
+\[
+\boxed{
+J(u)\le-\frac{c_0c_3}{2u^4},
+\qquad u\ge U.
+}
+\tag{20.2}
+\]
+Using the lower Weyl envelope \(m(u)\ge a_-\sqrt u\) for \(u\ge U_0\),
+\[
+\boxed{
+\int_U^\infty m(u)J(u)du
+\le-\frac{a_-c_0c_3}{\,5\,}U^{-5/2}.
+}
+\tag{20.3}
+\]
+
+## 21. A fully explicit sufficient test for \(I(t_*)\le0\)
+
+The intermediate spectral contribution \(u_*\le u\le U\) is nonpositive and may be discarded in an upper bound. Combining (19.3) and (20.3),
+\[
+\boxed{
+\int_{\rho_2}^\infty m(u)J(u)du
+\le
+J(0)\Pi_Z(a)
+-\frac{a_-f_\theta(t_*)q_\theta'''(t_*)}{60}
+\left(6-\frac{16}{e}\right)U^{-5/2}.
+}
+\tag{21.1}
+\]
+Therefore the explicit scalar inequality
+\[
+\boxed{
+J(0)\Pi_Z(a)
+<
+\frac{a_-f_\theta(t_*)q_\theta'''(t_*)}{60}
+\left(6-\frac{16}{e}\right)U^{-5/2},
+}
+\tag{21.2}
+\]
+with \(U\) satisfying (20.1), is sufficient to prove
+\[
+I(t_*)=\partial_\theta q_\theta(t_*)<0.
+\]
+
+All quantities in this test have direct meanings:
+- \(a=t_*-s_0\) is the separation between the tangency and the earlier score crossing;
+- \(J(0)=f_\theta(t_*)-q_\theta(t_*)F_\theta(t_*)\);
+- \(P(0)=f_\theta(s_0)-q_\theta(t_*)F_\theta(s_0)\), which determines the admissible cutoff \(U\);
+- \(q_\theta'''(t_*)=-C_\theta''(t_*)>0\);
+- \(a_-\) is a lower Weyl constant for the Robin overlap count.
+
+If (21.2) holds and the endpoint score gap \(q_\theta(t_*)+M_\Pi(t_*)\ge0\), Section 9 excludes the local-maximum pair-birth mechanism.
+
+This is a sufficient criterion, not a claim that (21.2) has already been verified for the benchmark. Its advantage is that the entire low-frequency positive mass is controlled by \(J(0)\Pi_Z(a)\), while the high-frequency negative mass has an explicit algebraic lower bound. No assumption of monotonicity of \(m(u)\) is used.
