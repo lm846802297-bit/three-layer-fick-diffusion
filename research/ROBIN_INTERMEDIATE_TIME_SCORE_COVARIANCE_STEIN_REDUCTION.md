@@ -509,3 +509,57 @@ The remaining proof target is the \(H_{t,\theta}\) factor:
 - certify the positive-area excess in \(\int_0^tH_{t,\theta}D_{t,\theta}\,du\).
 
 No further proof of \(D\)-zero uniqueness is required.
+
+
+## 12. Exact zero-ordering test at the now-unique D zero
+
+Let \(u_D\) be the unique zero of \(D_{t,\theta}\), whose existence and uniqueness for
+\(t\le t_c\) is established by the full second-level Laguerre certificate. The two
+equivalent Green-factor formulas give
+\[
+\boxed{
+\begin{aligned}
+H_{t,\theta}(u_D)
+&=p_{t,\theta}(u_D)
+-\int_0^{u_D}p_{t,\theta}(v)[q_X(v)-\mu]\,dv\\
+&=-\int_0^{u_D}p_{t,\theta}(v)[R(v)-\mu]\,dv.
+\end{aligned}
+}
+\tag{12.1}
+\]
+Thus
+\[
+\boxed{
+H_{t,\theta}(u_D)
+=-P(U\le u_D)
+\left(\mathbb E[R(U)\mid U\le u_D]-\mu\right).
+}
+\tag{12.2}
+\]
+This gives an exact scalar test for the ordering of the two sign changes. If \(H\)
+has its known negative-to-positive one-crossing orientation, then:
+- \(H(u_D)<0\) implies \(u_H>u_D\);
+- \(H(u_D)>0\) implies \(u_H<u_D\);
+- \(H(u_D)=0\) aligns the two zeros.
+
+Equivalently, the ordering test requires only the truncated conditional mean of the
+delayed score \(R\), or the single lower-tail integral involving \(q_X-\mu\) in
+(12.1). It uses the same conditional density already present in the Stein formula.
+
+If \(C_\theta(t-u)\) has one sign change from negative to positive, TP2 gives the
+required one-crossing orientation for \(H\). For \(\theta=1\) this curvature
+one-crossing property is established. Its uniform extension to all interpolation
+parameters remains a separate proof task.
+
+Once the zero order is known, the final positivity test is the explicit signed-area
+comparison
+\[
+\int_{(0,a)\cup(b,t)}H(u)D(u)\,du
+>
+\int_a^b|H(u)D(u)|\,du,
+\qquad
+a=\min(u_H,u_D),\quad b=\max(u_H,u_D).
+\tag{12.3}
+\]
+The \(D\)-zero side of this comparison is now fully certified. The remaining work is
+restricted to the \(H\)-zero location and the mismatch-area bound.
