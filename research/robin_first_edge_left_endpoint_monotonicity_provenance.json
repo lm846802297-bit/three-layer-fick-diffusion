@@ -4,15 +4,18 @@
   "result": "Strict monotonicity of f_X C_X on (0,0.0015]",
   "source": {
     "path": "research/robin_first_edge_left_endpoint_monotonicity.py",
-    "sha256": "737213ffbc3077153c72c755e97168d9887e90aaf815fb881c526af80f8aea64"
+    "sha256": "737213ffbc3077153c72c755e97168d9887e90aaf815fb881c526af80f8aea64",
+    "git_blob_sha1": "5f5f99ecfa65343788b200009be0e52cfd63b73a"
   },
   "input": {
     "path": "research/robin_first_edge_left_endpoint_monotonicity_input.json",
-    "sha256": "92b702d6e70b8f877bcbac898ce2662bed652ae4789918fa0f4fd6b63a83c467"
+    "sha256": "92b702d6e70b8f877bcbac898ce2662bed652ae4789918fa0f4fd6b63a83c467",
+    "git_blob_sha1": "b3b30864afaedbb25c0a3a681f867f4ec92dd8c3"
   },
   "output": {
     "path": "research/robin_first_edge_left_endpoint_monotonicity_output.txt",
-    "sha256": "80728cf653150b20831cb82f90d0f557e6dfe85b4b9ccd629f0783c9c3a9a4d7"
+    "sha256": "80728cf653150b20831cb82f90d0f557e6dfe85b4b9ccd629f0783c9c3a9a4d7",
+    "git_blob_sha1": "7556be1f06d45b4472f33f1d491229b638ff1260"
   },
   "reused_artifacts": [
     {
@@ -51,5 +54,9 @@
     "qX_t0_lower": "9553.22711658135536",
     "CX_t0_lower": "13884158.4328129783"
   },
-  "status": "PASS_OUTWARD_INTERVAL_MONOTONICITY"
+  "status": "PASS_OUTWARD_INTERVAL_MONOTONICITY",
+  "report": {
+    "path": "research/robin_first_edge_left_endpoint_monotonicity.md",
+    "git_blob_sha1": "3a7eaab883d702985ab005b3e76602885e0153b2"
+  }
 }
