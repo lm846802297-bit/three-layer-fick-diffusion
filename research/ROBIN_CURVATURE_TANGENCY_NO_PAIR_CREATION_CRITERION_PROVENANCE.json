@@ -3,7 +3,7 @@
   "branch": "research/Dprime-origin-certificate-2026-11-30",
   "artifact": {
     "path": "research/ROBIN_CURVATURE_TANGENCY_NO_PAIR_CREATION_CRITERION.md",
-    "git_blob_sha1": "36bcd6ac89e85bef5e8d822317c6876a5adcd00e"
+    "git_blob_sha1": "9a7fa779dfe7433168d2329d43552c5e4154398b"
   },
   "method": "Exact curvature evolution at an arbitrary zero, integration by parts, exponential-tilt variance decomposition, and Taylor expansion at a nondegenerate tangency.",
   "results": {
@@ -18,7 +18,10 @@
     "spectral_score_response": "I(t*)=partial_theta q_theta(t*)=f_theta(t*)^-1 int m(u)J_ttheta(u)du = f^-1 sum_j int_[rho_j,sigma_j] J(u)du.",
     "tangency_tail": "At nondegenerate local-maximum tangency q'=q''=0 and q'''>0, so J(u)=-f_theta(t*) q_theta'''(t*) u^-4+O(u^-5).",
     "frequency_crossing": "Under first-extra-pair score geometry and J(0)=f(t*)-q(t*)F(t*)>0, J has exactly one positive-to-negative frequency crossing.",
-    "modewise_response": "I(t*)=f_theta(t*)^-1 sum_{j>=2} int_0^{t*} h(x)[exp(-rho_j x)-exp(-sigma_j x)]/x dx, h(x)=f_theta(t*-x)[q_theta(t*-x)-q_theta(t*)]."
+    "modewise_response": "I(t*)=f_theta(t*)^-1 sum_{j>=2} int_0^{t*} h(x)[exp(-rho_j x)-exp(-sigma_j x)]/x dx, h(x)=f_theta(t*-x)[q_theta(t*-x)-q_theta(t*)].",
+    "low_frequency_upper_bound": "For J=P-N with positive support x>=a and negative support x<=a, J'(u)<-aJ(u) whenever J>=0; hence J(u)<=J(0)e^{-au}. Therefore positive spectral contribution <=J(0)Pi_Z(a).",
+    "high_frequency_negative_bound": "At tangency h(x)<=-c0 x^3 on (0,epsilon), c0=f(t*)q'''(t*)/12; P(u)<=P(0)e^{-au}; for U satisfying U>=max(U0,1/epsilon,4/a) and P(0)e^{-aU}<=c0 c3/(2U^4), J(u)<=-c0 c3/(2u^4) for u>=U, c3=6-16/e.",
+    "sufficient_negative_response": "Integral mJ <= J(0)Pi_Z(a) - a_- f(t*)q'''(t*) (6-16/e) U^{-5/2}/60. If RHS<0 then I(t*)<0."
   },
   "limitations": [
     "The global sign of the endpoint-plus-variance expression at a tangency is unresolved because the earlier curvature history can change sign.",
@@ -28,7 +31,8 @@
     "The sign of partial_theta q_theta(t*) at candidate tangencies is not yet proved uniformly.",
     "The spectral interval sum sign remains undetermined; the oscillatory overlap count cannot be replaced by a monotone weight.",
     "A uniform remainder constant for the u^-4 tail and a quantitative low-frequency interval bound are still required to prove I(t*)<=0.",
-    "Modewise positive kernels do not fix the sign of their convolution with the one-sign-change history h; low/high band balance remains unproved."
+    "Modewise positive kernels do not fix the sign of their convolution with the one-sign-change history h; low/high band balance remains unproved.",
+    "The scalar sufficient test has not been evaluated for the benchmark; it needs enclosures of t*, s0, f, F, q, q''' and a Weyl lower constant."
   ],
   "computation": "Analytic derivation only; no spectral roots recomputed and no numerical scan."
 }
