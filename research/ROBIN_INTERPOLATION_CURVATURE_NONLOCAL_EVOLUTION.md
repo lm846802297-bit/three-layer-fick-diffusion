@@ -138,11 +138,11 @@ This is a new scalar criterion for the direction of motion of the zero.
 
 ## 4. Small-\(\theta\) boundary condition
 
-For each fixed \(t>0\), the one-large-jump expansion of the subordinator gives
+For each fixed \(t>0\), the one-large-jump expansion of the subordinator gives, in the (C^2_{mathrm{loc}}((0,\infty))) sense,
 \[
 f_\theta(t)=\theta\Pi_Z(t)+o(\theta),
 \]
-with the corresponding first two \(t\)-derivatives on compact subsets of \(t>0\). Therefore
+provided the differentiated one-large-jump remainder is uniform on compact subsets. Therefore
 \[
 q_\theta(t)\longrightarrow(\log\Pi_Z(t))',
 \]
@@ -199,7 +199,7 @@ The Lévy exponent has Stieltjes derivative
 so it is a Thorin–Bernstein exponent and \(Z_\theta\) belongs to the generalized gamma convolution class. Bondesson's work on generalized gamma convolutions and complete monotonicity, and Hansen's criteria for log-concavity/log-convexity of infinitely divisible densities, are relevant background. They do not give the one-zero property of \(-(\log f_\theta)''\) required here. The endpoint \(\theta=1\) also fails the stronger bell-shaped property by the archived level-12 obstruction, so a proof based on global bell-shape is unavailable.
 
 References:
-- L. Bondesson, “Generalized gamma convolutions and complete monotonicity,” *Probability Theory and Related Fields* 78 (1990), 379–393, DOI [10.1007/BF00534150](https://doi.org/10.1007/BF00534150).
+- L. Bondesson, “Generalized gamma convolutions and complete monotonicity,” *Probability Theory and Related Fields* 78 (1990), 379–393, DOI [10.1007/BF01277981](https://doi.org/10.1007/BF01277981).
 - B. G. Hansen, “On Log-Concave and Log-Convex Infinitely Divisible Sequences and Densities,” *Annals of Probability* 16 (1988), 1832–1839, DOI [10.1214/aop/1176991600](https://doi.org/10.1214/aop/1176991600).
 
 ## 7. Status
