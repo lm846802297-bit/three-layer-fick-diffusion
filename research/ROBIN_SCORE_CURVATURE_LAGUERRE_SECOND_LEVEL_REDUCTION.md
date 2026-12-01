@@ -261,7 +261,7 @@ No finite-mode sign inference or point-grid scan is accepted as the proof. No sp
 
 ## 8. Current conclusion
 
-The scalar inequality governing the zero of \(D_{t,\theta}\) has been identified with strict log-concavity of the first Laguerre expression \(T_X=f_X'^2-f_Xf_X''\), and with a single signed third-order spectral determinant. Its optical and score-minimum endpoint signs are established asymptotically. The full compact-interval sign remains to be certified.
+The scalar inequality governing the zero of \(D_{t,\theta}\) has been identified with strict log-concavity of the first Laguerre expression \(T_X=f_X'^2-f_Xf_X''\), and with a single signed third-order spectral determinant. Its optical and score-minimum endpoint signs are established asymptotically. The compact interval [0.0015,0.0231] has now been certified by the outward-rounded third-Hankel determinant computation in Section 11. The remaining interval for this criterion is the optical segment (0,0.0015], where the fourth-order reflected-path remainder is still open.
 
 Once \(P_X>0\) is established, the unique zero of \(D_{t,\theta}\) follows analytically from (4.1)--(4.3); the remaining conditional step is to locate the Green-factor zero and compare the two signed areas in the one-dimensional integral for \(q_\theta''\).
 
@@ -343,3 +343,61 @@ The middle-time target can be certified directly through the Hankel determinant 
 The determinant (2.2) requires density derivatives only through fourth order. A common-centre Taylor model for its five products can therefore reuse the existing root/residue dependency. The acceptance condition is a strict negative upper enclosure for \(\mathcal H_3\) on every box in \([0.0015,0.0231]\). This preserves the correlations among \(f_X,\ldots,f_X''''\) and is preferable to independent interval evaluation of \(q_X',q_X'',q_X'''\).
 
 The existing 5,000-point exploration places the smallest sampled \(P_X\) near the simple score minimum, where (3.2) predicts a robust positive endpoint value. The compact certificate should therefore retain a comfortable margin if the Taylor boxes are centred on the same interval partition as the existing \(q_X''\) certificate.
+
+
+## 11. Compact-interval Hankel determinant certificate: PASS
+
+The third Hankel determinant was certified directly, using the same 82 interval-enclosed characteristic roots, 79 residue intervals, and analytic Gaussian spectral tail as the existing \(q_X''\) certificate. No new spectrum was computed.
+
+The target is
+\[
+\mathcal H_3
+=f_Xf_X''f_X''''-f_X(f_X''')^2-(f_X')^2f_X''''
++2f_X'f_X''f_X'''-(f_X'')^3.
+\]
+The exact identity
+\[
+\boxed{\mathcal H_3=-f_X^3P_X,\qquad
+P_X=(q_X'')^2-q_X'q_X'''-2(q_X')^3}
+\]
+reduces the second-level Laguerre condition to \(\mathcal H_3<0\).
+
+The interval computation used a degree-8 common-centre Taylor model over 2161 contiguous boxes on \([0.0015,0.0231]\), with maximum box width below \(10^{-5}\). The uniform ninth-derivative bound was
+\[
+|\mathcal H_3^{(9)}(t)|
+\le 9.8174027234372864\times10^{64},
+\]
+and the maximum Taylor remainder was
+\[
+5.2620439520383612\times10^{11}.
+\]
+
+All 2161 boxes passed. The largest upper endpoint among every outward enclosure was
+\[
+\boxed{
+\sup_{\text{all boxes}}\overline{\mathcal H_3}
+\le-5.147990308014475\times10^{13}<0.
+}
+\]
+Consequently,
+\[
+\boxed{
+P_X(t)>0,\qquad 0.0015\le t\le0.0231.
+}
+\]
+
+This closes the compact-interval part of the scalar condition \(B_X'>q_X'\). In particular, on the portion where \(q_X'<0\),
+\[
+G_{t,\theta}'(u)
+=-\frac{P_X(u)}{2q_X'(u)^2}<0.
+\]
+The resulting monotonicity is independent of \(\theta\), because \(P_X\) depends only on the base density \(f_X\).
+
+Reproducibility artifacts:
+
+- Source: [robin_score_hankel3_certificate.py](robin_score_hankel3_certificate.py)
+- Frozen inputs: [robin_score_hankel3_certificate_input.json](robin_score_hankel3_certificate_input.json)
+- Native output: [robin_score_hankel3_certificate_output.txt](robin_score_hankel3_certificate_output.txt)
+- Provenance: [robin_score_hankel3_certificate_provenance.json](robin_score_hankel3_certificate_provenance.json)
+
+The short-time interval \(0<t\le0.0015\) remains open for \(P_X\): it requires a fourth-order differentiated reflected-path remainder. The already derived leading optical path has strict second-level Laguerre concavity there, but the complete reflected correction has not yet been certified.
