@@ -182,17 +182,92 @@ The stable limiting integral over the full interval was evaluated exactly in the
 \int_0^{\tau_*}\mathcal K_\delta(y)dy=\frac{27}{\delta^4}>0.
 \]
 
-## 6. Remaining endpoint
+## 6. The right optical endpoint: an \(L^1\) cancellation closes it
 
-The only endpoint not controlled here is \(y\uparrow\bar z_\theta\), equivalently \(\tau=\bar z_\theta-y\downarrow0\). A sufficient estimate is a uniform optical saddle bound
+A pointwise bound on the logarithmic score \(\bar q_\theta(\tau)=g_\theta'(\tau)/g_\theta(\tau)\) is unnecessary. The potentially singular product in (4.1) has the exact cancellation
 \[
-g_\theta(\tau)\le C\tau^{-A}e^{-c/\tau},
-\qquad
-|\bar q_\theta(\tau)|\le C(1+\tau^{-B}),
+\boxed{
+g_\theta(\tau)
+[\bar q_\theta(\tau)-\bar q_\theta(\bar z_\theta)]
+=g_\theta'(\tau)-\bar q_\theta(\bar z_\theta)g_\theta(\tau).
+}
+\tag{6.1}
 \]
-for fixed \(A,B,c>0\), uniformly for \(0<\tau\le\varepsilon\) and \(0<\theta\le\theta_0\). The exponential then dominates all polynomial factors in (4.1).
+Here \(\tau=\bar z_\theta-y\).
 
-The fixed-\(\theta=1\) fourth-order reflection certificate does not by itself establish this uniform scaled estimate. The interpolation power changes the transfer factor to \(\Phi_Z^\theta\), and the contour must be controlled uniformly after \(s\mapsto s/\theta^2\).
+Choose \(\varepsilon<\tau_*/3\). For \(0<\tau<\varepsilon\), the variable \(y=\bar z_\theta-\tau\) remains in a compact subset of \((0,\infty)\). By (3.5), both \(\bar\Pi_\theta(y)\) and \(\bar M_\theta(y)\) are uniformly bounded there. Also \(\bar q_\theta(\bar z_\theta)\) and \(1/g_\theta(\bar z_\theta)\) are uniformly bounded by the local \(C^3\) convergence.
+
+It follows from (6.1) that the absolute contribution of the right endpoint is bounded by
+\[
+C\int_0^\varepsilon
+\bigl(|g_\theta'(\tau)|+g_\theta(\tau)\bigr)d\tau.
+\tag{6.2}
+\]
+The global uniform Fourier inversion convergence (2.1), for \(k=0,1\), gives
+\[
+\begin{aligned}
+\int_0^\varepsilon(|g_\theta'|+g_\theta)d\tau
+\le{}&
+\int_0^\varepsilon(|g_\delta'|+g_\delta)d\tau\\
+&+2\varepsilon\left(
+\|g_\theta'-g_\delta'\|_\infty+
+\|g_\theta-g_\delta\|_\infty
+\right).
+\end{aligned}
+\tag{6.3}
+\]
+For fixed \(\varepsilon\), the second line tends to zero as \(\theta\downarrow0\). The first line tends to zero as \(\varepsilon\downarrow0\), because the stable density and its derivative vanish exponentially at the optical endpoint:
+\[
+g_\delta(\tau)+|g_\delta'(\tau)|
+\le C\tau^{-7/2}e^{-\delta^2/(4\tau)}.
+\]
+Thus the right-endpoint contribution is uniformly negligible in the sequential limit
+\[
+\lim_{\varepsilon\downarrow0}\limsup_{\theta\downarrow0}
+\left|\int_{\bar z_\theta-\varepsilon}^{\bar z_\theta}
+\mathcal K_\theta(y)dy\right|=0.
+\tag{6.4}
+\]
+This avoids any lower bound on \(g_\theta(\tau)\) and any separate estimate on the logarithmic score near \(\tau=0\).
+
+## 7. Full weighted convergence theorem
+
+The left endpoint is controlled by the integrable majorant \(Cy^{-1/2}\) in (4.3). The right endpoint is controlled by (6.4). On compact interior subintervals, the integrand converges uniformly by Sections 2 and 3. Therefore the full moving-interval integral converges:
+\[
+\boxed{
+\lim_{\theta\downarrow0}
+\theta^5\partial_\theta C_\theta(z_\theta)
+=\int_0^{\tau_*}\mathcal K_\delta(y)dy
+=\frac{27}{\delta^4}>0.
+}
+\tag{7.1}
+\]
+Consequently, for some \(\theta_0>0\),
+\[
+\partial_\theta C_\theta(z_\theta)>0,
+\qquad 0<\theta<\theta_0.
+\]
+Since the scaled curvature derivative at its local zero converges to the strictly negative stable value,
+\[
+C_\theta'(z_\theta)<0
+\]
+on this branch for sufficiently small \(\theta\). The implicit-function formula gives
+\[
+\boxed{
+z_\theta'>0,\qquad 0<\theta<\theta_0.
+}
+\tag{7.2}
+\]
+Moreover, the stable zero law and the derivative limit reproduce
+\[
+z_\theta=\frac{\delta^2}{3}\theta^2+o(\theta^2),
+\qquad
+z_\theta'=\frac{2\delta^2}{3}\theta+o(\theta).
+\tag{7.3}
+\]
+
+This is a genuine small-\(\theta\) result for the full Robin interpolation family, conditional only on the sectorial transfer estimate (1.3) derived from the exact transfer factors. It does not assert the one-zero property for all \(0<\theta\le1\), nor does it close the remaining finite-\(\theta\) continuation and Green–Stein area comparison.
+
 
 ## 7. Status
 
