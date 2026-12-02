@@ -9,4 +9,4 @@ alias_bound_decimal: 1.300237528245259395780677114574520740603825476963935383879
 tail_bound_decimal: 2.4182752561404030727894362032471261546230232664074169495480876966374239790491776E-10
 total_bound_decimal: 1.5420650538592997030596207348992333560661278036046770788342803108332514941068697E-9
 acceptance: total fourth-moment quadrature majorant < 1.6e-9
-scope: symbolic Gaussian moments and proposed quadrature budget only; no Arb run and no K_theta sign certificate
+scope: symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate
