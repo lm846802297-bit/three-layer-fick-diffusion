@@ -117,10 +117,10 @@ Thus monotonicity of \(e_\theta\) is not the right sufficient condition. The two
 
 Using the CDF power-zero contour, 60-digit mpmath.iv for the elasticity-ratio grid and 50-digit mpmath.iv for the direct bracket grid, with the archived outward radius \(1.3\times10^{-10}\) for each raw moment:
 
-- 40 point-parameter interval checks on \(t\in[0.005,0.025]\), together with the \(u=4\) seam, gave \(2.9435319116\le e\le3.0954563328\).
+- 40 compact/seam point-parameter interval checks plus 18 optical-tail points on \(t\in[0.005,0.025]\), together with the \(u=4\) seam, gave \(2.9435319116\le e\le3.0954563328\).
 - 42 point-parameter interval checks of \(B_{\theta,t}(x)\), with \(\theta\in\{0,0.5,1\}\), \(t\in\{0.0231,0.025\}\), and points spanning the early, middle, and near-diagonal portions of \(x\in(0,t)\), all gave \(B<0\). The largest upper endpoint was approximately \(-9.3939\times10^2\), attained at \(\theta=0,t=0.025,x=0.024999\).
 
-These are pointwise interval diagnostics, not a continuous parameter cover.
+All 58 ratio intervals lie inside the candidate bounds. These are pointwise interval diagnostics, not a continuous parameter cover.
 
 ## 6. Compact Arb certificate and optical seam
 
