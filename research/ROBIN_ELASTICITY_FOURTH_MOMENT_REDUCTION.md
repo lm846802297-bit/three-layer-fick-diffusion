@@ -108,8 +108,8 @@ E_{\rm tail}
 \]
 Direct evaluation gives
 \[
-E_{\rm alias}<1.31\times10^{-9},\qquad
-E_{\rm tail}<2.42\times10^{-10},
+E_{\rm alias}<1.394\times10^{-9},\qquad
+E_{\rm tail}<2.419\times10^{-10},
 \]
 so
 \[
