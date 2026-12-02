@@ -169,3 +169,77 @@ No fourth-order Arb run was performed in this environment: python-flint 0.9.0 is
 ## 8. Reuse boundary with the existing base-score optical certificate
 
 The repository also contains robin_score_optical_fourth_order_constants.py and its output. That calculation bounds fourth-order optical remainders for the base-score Hankel/Laguerre quantity \(P_X\) in the separate \(X\)-only shape certificate. It is not a certificate for the interpolation-family elasticity numerator \(\mathcal K_\theta\). Its transfer estimates may be consulted when deriving the \(u>4\) endpoint, but its numerical constants cannot be copied into the present \(\theta\)-dependent \(\mathcal K_\theta\) proof without a fresh derivation. This avoids treating two distinct fourth-order quantities as interchangeable.
+
+
+## 4.4 Uniform leading-path margin on the optical tail
+
+For the frozen interpolation geometry,
+\[
+d_\theta=\frac7{22}+\frac{2\theta}{11}\in\left[\frac7{22},\frac12\right],
+\qquad
+\beta_\theta=\frac{d_\theta^2}{4}
+\in\left[\frac{49}{1936},\frac1{16}\right].
+\]
+Since \(t=\beta_\theta/u^2\), the optical tail \(u\ge4\) satisfies
+\[
+\frac{t}{\beta_\theta}\le\frac1{16},
+\qquad
+t\le\frac1{256}.
+\]
+The leading elasticity derivative can be written
+\[
+e_{\theta,0}'(t)
+=\frac{4}{\beta_\theta(4-u^{-2})^2}.
+\]
+It follows that
+\[
+\boxed{e_{\theta,0}'(t)\ge4\qquad(u\ge4,\ 0\le\theta\le1).}
+\tag{4.9}
+\]
+Likewise,
+\[
+\mathcal K_{\theta,0}(t)=\frac{u^{12}}{\beta_\theta^5}
+\ge4^{12}16^5
+=\boxed{2^{44}=17592186044416}.
+\tag{4.10}
+\]
+Thus the optical leading path has a large uniform positive margin throughout the entire \(u\ge4\) tail.
+
+A convenient relative perturbation estimate follows directly from (4.7). Put
+\[
+a=\ell_\theta'',\qquad b=\ell_\theta''',\qquad c=\ell_\theta''''.
+\]
+On \(u\ge4\), the leading derivatives obey
+\[
+|h_{\theta,0}'|\le\frac{2\beta_\theta}{t^3},\quad
+0<h_{\theta,0}''\le\frac{6\beta_\theta}{t^4},\quad
+|h_{\theta,0}'''|\le\frac{24\beta_\theta}{t^5}.
+\]
+Consequently,
+\[
+\boxed{
+\frac{|\mathcal K_\theta-\mathcal K_{\theta,0}|}
+{\mathcal K_{\theta,0}}
+\le
+30t^2|a|+14t^3|b|+2t^4|c|
++\frac{t^6}{\beta_\theta}|ab|
++\frac{t^7}{\beta_\theta}(b^2+|ac|).
+}
+\tag{4.11}
+\]
+Define dimensionless correction jets
+\[
+q_2=t^2|a|,\qquad q_3=t^3|b|,\qquad q_4=t^4|c|.
+\]
+Since \(t/\beta_\theta\le1/16\), (4.11) simplifies to
+\[
+\boxed{
+\frac{|\mathcal K_\theta-\mathcal K_{\theta,0}|}
+{\mathcal K_{\theta,0}}
+\le
+30q_2+14q_3+2q_4
++\frac1{16}(q_2q_3+q_3^2+q_2q_4).
+}
+\tag{4.12}
+\]
+Therefore the optical-tail proof has a concrete acceptance target: establish the right-hand side of (4.12) below one, uniformly in \(\theta\) and \(u\ge4\). This uses the exact large leading margin and requires only dimensionless bounds on the second through fourth derivatives of the logarithmic transfer correction. The base-score optical constants in the separate \(X\)-only certificate are not substituted for these interpolation-family bounds.
