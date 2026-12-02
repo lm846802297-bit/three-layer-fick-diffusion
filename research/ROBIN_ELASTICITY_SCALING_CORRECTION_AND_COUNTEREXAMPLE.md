@@ -90,3 +90,15 @@ t&\underline{\Delta(t)}\\ \hline
 All four sampled boxes are strictly positive. In particular, the \(+,-,+\) sign pattern of the auxiliary primitive at \(t=0.14\) coexists with a positive endpoint curvature difference. The positive and negative lobes are therefore being reweighted by the spectral kernel in a way that cannot be inferred from the number of zeros of \(H_{\theta,t}\).
 
 These are four interval spot checks, not a uniform-in-time proof. They support returning to the exact weighted spectral integral as the next target.
+
+
+## 6. Scope correction for the original theorem
+
+The current main-theorem gap recorded in the research PR is \(0.0231\le t\le0.025\). The sufficient condition \(e_\theta'(x)\ge0\) for a target time \(t\) is only needed on \(0<x\le t\). Therefore the relevant compact domain for the bridge is
+\[
+0<t\le0.025,\qquad
+u\ge\frac{d_\theta}{2\sqrt{0.025}},\qquad u\le4,
+\]
+with the optical \(u>4\) tail handled separately.
+
+The negative-\(D\) box has \(t\simeq0.097656\), and the \(H\) sign witness uses \(t=0.14\). Both lie outside the theorem-relevant time window. They invalidate the unrestricted global auxiliary claims, but do not refute the sufficient condition on the required bridge. The fourth-moment Arb driver and its input have now been narrowed to this theorem wedge. The actual Arb cover remains unrun in the current Linux environment.
