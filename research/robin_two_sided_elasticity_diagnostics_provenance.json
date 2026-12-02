@@ -12,7 +12,7 @@
   "shared_helper": {
     "path": "research/robin_iv_cdf_moments.py",
     "git_blob_sha1": "f50416b2f441db291a929ae44f483aaf59aea67a",
-    "sha256": "c240cbabdc35737599efd77e9c3aa1323b31019e9be14b20cfe59b9c505b3d6f"
+    "sha256": "d9a603cf34de03308b2e55a3fd99790bfdeeb9103995b37b1d204576457f221b"
   },
   "ratio_spotcheck": {
     "source": {
@@ -22,8 +22,8 @@
     },
     "output": {
       "path": "research/robin_theorem_wedge_ratio_spotcheck_output.txt",
-      "git_blob_sha1": "041172252c5474a630f8679fbcc18194f25ddc85",
-      "sha256": "975f89833ca61d132f5f51e18d22cfb6e815f187680e1ed781970ac995d60e83"
+      "git_blob_sha1": "a89bd98f301d6078895e956c8d3e9738aba3b785",
+      "sha256": "30ee83d7172eed52bbbb581393499db592d419f6718fb1e1cf387a5936d7533e"
     },
     "interval_digits": 60,
     "point_interval_count": 58,
@@ -75,9 +75,9 @@
     "not_certified": "continuous theta-t-x cover; full optical transfer derivative bounds; weighted spectral integral; final unimodality theorem"
   },
   "reproduction": {
-    "execution_status": "Re-executed in the ChatGPT Linux container from the exact GitHub helper and spotcheck source; both Git blob SHA-1 fingerprints matched the repository.",
+    "execution_status": "Re-executed from the exact GitHub helper and spotcheck source; local Git blob SHA-1 fingerprints match both repository files.",
     "command": "python robin_theorem_wedge_ratio_spotcheck.py",
-    "runtime_seconds": "15.718459606170654",
+    "runtime_seconds": "16.189703464508057",
     "accepted_checks": 58,
     "result": "All 58 point-parameter interval checks satisfy 2.9<e<3.2; this is a point grid, not a continuous cover."
   }
