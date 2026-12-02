@@ -145,7 +145,7 @@ The complete transfer-factor calculation now includes the main-path coefficient 
 With \(s\le1/16\), exact rational arithmetic therefore gives
 \[
 \boxed{
-\frac{94987}{32000}\le e_\theta(t)\le\frac{48000}{15739,
+\frac{94987}{32000}\le e_\theta(t)\le\frac{48000}{15739}
 }
 \qquad
 2.96834375\le e_\theta(t)\le3.0497491<3.2.
