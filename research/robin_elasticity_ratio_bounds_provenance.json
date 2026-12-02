@@ -22,7 +22,7 @@
     "current_environment": "ChatGPT Linux x86_64",
     "python": "3.13.5",
     "python_flint": "not installed",
-    "execution_status": "source syntax-checked only; Arb cover not run",
+    "execution_status": "Compact continuous wedge certified with an independent Boost.Interval long-double interval engine; the prepared python-flint Arb driver was not run.",
     "cpu": "not used for Arb execution",
     "gpu": "not used"
   },
@@ -57,9 +57,8 @@
     }
   },
   "limitations": [
-    "The compact continuous Arb cover has not been run.",
-    "The weighted Robin spectral integral and the original unimodality theorem remain open.",
-    "The compact continuous Arb cover has not been run; the optical tail is now closed."
+    "The weighted Robin spectral integral remains to be proved.",
+    "The original capture-rate unimodality theorem remains to be completed."
   ],
   "execution_fallback": {
     "control_repository": "lm846802297-bit/research-compute-control",
@@ -74,7 +73,21 @@
       "X64",
       "research-gpu"
     ],
-    "status": "queued; no matching self-hosted runner has claimed the job yet",
-    "note": "The workflow targets the user's self-hosted Windows runner; no GitHub-hosted compute is used. Native Arb output has not been produced."
+    "status": "queued; optional independent python-flint Arb cross-check; the compact wedge already has a completed Boost.Interval continuous cover",
+    "note": "The main continuous certification was executed in the ChatGPT Linux environment with Boost.Interval. The self-hosted Arb workflow is retained only as an optional independent cross-check."
+  },
+  "compact_interval_cover": {
+    "source": "research/robin_elasticity_compact_interval_cover.cpp",
+    "input": "research/robin_elasticity_compact_cover_input.json",
+    "output": "research/robin_elasticity_compact_cover_output.txt",
+    "provenance": "research/robin_elasticity_compact_cover_provenance.json",
+    "engine": "Boost.Interval outward-rounded long double, 64-bit mantissa",
+    "quadrature_step": "1/26",
+    "moment_error_radius": "1.2e-6",
+    "accepted_terminal_boxes": 5158,
+    "skipped_boxes_outside_wedge": 1043,
+    "unresolved_boxes_intersecting_wedge": 0,
+    "minimum_ratio_margin": "1.00642953978940511e-4",
+    "status": "PASS"
   }
 }
