@@ -363,3 +363,22 @@ The exact formulas (4.1)–(4.5) isolate two subproblems:
 2. Use the explicit Robin spectral intervals \([\rho_i,\sigma_i)\), or the Weyl-plus-staircase decomposition of \(m(u)\), to prove the weighted terminal-lobe dominance in (7.1).
 
 No pointwise sign of the earlier \(R_{u,\theta}''\) integrand is assumed. No numerical threshold or time-grid scan is used. The strict inequality \(\Delta(t)>0\) is not claimed here.
+
+
+## 8. Correction: unrestricted one-crossing of the primitive is false
+
+The primitive \(H_{\theta,t}\) in (4.1) has a direct interval sign witness at \(\theta=1,t=0.14\). Using the CDF power-zero transfer factor and the archived \(1.3\times10^{-10}\) fourth-moment radius, 60-digit mpmath.iv boxes give
+\[
+\begin{aligned}
+x=0.02:\quad &(h(x)-h(t))^2+A(t)-A(x)>3273.6816,\\
+x=0.04:\quad &(h(x)-h(t))^2+A(t)-A(x)<-869.0364,\\
+x=0.12:\quad &(h(x)-h(t))^2+A(t)-A(x)>5.5387.
+\end{aligned}
+\]
+Since \(F_\theta(x)/F_\theta(t)>0\), the sign sequence of \(H_{1,0.14}(x)\) is \(+,-,+\). The common \(e^{ct}\) factor in the shifted Laplace variable changes \(h\) by an additive constant and leaves these bracket signs unchanged.
+
+Therefore the unrestricted global one-crossing property is false for this auxiliary primitive. The exact identity (4.2) remains valid. The main theorem should be pursued through the weighted integral
+\[
+\int_0^t\Pi_Z(t-x)H_{\theta,t}(x)\,dx
+\]
+and its \(\theta\)-average, with quantitative control of all positive and negative lobes. This counterexample does not determine the sign of that weighted integral or the original \(\Delta(t)\).
