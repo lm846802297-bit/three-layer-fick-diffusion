@@ -16,11 +16,11 @@ Therefore a direct CDF-based certificate needs \(F_\theta\) through its fourth t
 
 ## 2. Exact conversion from raw CDF moments
 
-Let \(J_k\) denote the common-scaled contour moment representing \(F_\theta^{(k)}(t)\), \(k=0,\ldots,4\), and put
+Let \(J_k\) denote the common-scaled contour moment with centered multiplier \((st-u^2)^k\), \(k=0,\ldots,4\), and put
 \[
 m_k=\frac{J_k}{J_0}.
 \]
-The common positive contour scale cancels in these ratios. The logarithmic derivatives are the first four cumulant polynomials:
+The common positive contour scale cancels in these ratios. The cumulants are the first four cumulant polynomials:
 \[
 \begin{aligned}
 \kappa_1&=m_1,\\
@@ -30,7 +30,7 @@ The common positive contour scale cancels in these ratios. The logarithmic deriv
           +12m_1^2m_2-6m_1^4.
 \end{aligned}
 \]
-For \(h_\theta=(\log F_\theta)'\), these are the scaled derivatives
+The actual Laplace multiplier is \(st=u^2+(st-u^2)\). Adding \(u^2\) shifts only the first cumulant, so cumulants of orders two through four are unchanged. For \(h_\theta=(\log F_\theta)'\), these are the scaled derivatives
 \[
 \kappa_2=t^2h_\theta',\qquad
 \kappa_3=t^3h_\theta'',\qquad
