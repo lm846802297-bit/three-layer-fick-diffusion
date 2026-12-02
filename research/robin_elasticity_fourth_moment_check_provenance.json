@@ -3,17 +3,15 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_fourth_moment_check.py",
-    "git_blob_sha1": "456379a089c8370c8bebf27701b896bca98f1d36",
-    "sha256": "7196679306c8468d92050838a86a86e197d6bf47f8682ec9f91c66635f7f094a"
+    "git_blob_sha1": "8e29f63b81fadb0da05c7b778cf673ffd2af6291"
   },
   "native_output": {
     "path": "research/robin_elasticity_fourth_moment_check_output.txt",
-    "git_blob_sha1": "c462925c1cbf46d5d18fa7a599a4d593ad8f13a1",
-    "sha256": "1cefd64d73a37ead70bf51b08fbed72e4669c3e6816b57eedff973c0d5abf9a6"
+    "git_blob_sha1": "e3eaaee8cf29dce86d1d095ac360847b8146dcd3"
   },
   "derivation_note": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "494a9dcdfe1210ec606a99825bd2055d7af43e50"
+    "git_blob_sha1": "b27d6923dd824772dad2b29906a59bf489879648"
   },
   "runtime": {
     "python": "3.13.5",
@@ -34,7 +32,8 @@
       "STEP=28",
       "cutoff=8",
       "majorant coefficient=1e4",
-      "majorant polynomial shift=12"
+      "majorant polynomial shift=12",
+      "fourth-order alias maximum=121/576"
     ]
   },
   "checks": {
@@ -50,14 +49,16 @@
   },
   "results": {
     "fourth_gaussian_polynomial": "12 u^4 - 195 u^2 + 4305/16 - 945/(32 u^2)",
-    "alias_bound": "1.3002375282452593957806771145745207406038254769639353838794715411695090962019519e-9",
+    "alias_bound": "1.3937408710096033059485063204666365460535040870236479911538243333259175687224100e-9",
     "tail_bound": "2.4182752561404030727894362032471261546230232664074169495480876966374239790491776e-10",
-    "total": "1.5420650538592997030596207348992333560661278036046770788342803108332514941068697e-9",
-    "scope": "symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate"
+    "total": "1.6355683966236436132274499407913491615158064136643896861086331029896599666273278e-9",
+    "scope": "symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate",
+    "accepted_radius": "1.7e-9"
   },
   "limitations": [
     "No Arb interval calculation of J0,...,J4 or K_theta was run.",
     "No global increasing-elasticity theorem is claimed.",
-    "The fourth-moment Arb compact-region driver and its interval boxes have not been run; no K_theta positivity conclusion is claimed."
+    "The fourth-moment Arb compact-region driver and its interval boxes have not been run; no K_theta positivity conclusion is claimed.",
+    "The corrected budget validates the compact-band majorant only; the Arb moment integration and sign boxes remain unrun."
   ]
 }
