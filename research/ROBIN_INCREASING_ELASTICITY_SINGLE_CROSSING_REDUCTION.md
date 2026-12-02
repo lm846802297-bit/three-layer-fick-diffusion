@@ -179,6 +179,25 @@ For comparison, the negative-Schwarzian functional satisfies
 \]
 The increasing-elasticity criterion is a scale-adapted sufficient condition that directly proves (1.1) through the power envelope (2.3).
 
+### 4.1 Direct density/CDF formula for the interval certificate
+
+The scalar \(\mathcal K_\theta\) can be evaluated without differentiating \(A_\theta\) numerically. Write \(f=f_\theta\), \(F=F_\theta\), and \(h=f/F\). Then
+\[
+h'=\frac{f'}F-\frac{f^2}{F^2},
+\]
+\[
+h''=\frac{f''}F-\frac{3ff'}{F^2}+\frac{2f^3}{F^3},
+\]
+\[
+h'''=\frac{f'''}F-\frac{4ff''+3(f')^2}{F^2}
++\frac{12f^2f'}{F^3}-\frac{6f^4}{F^4}.
+\]
+Consequently,
+\[
+\boxed{\mathcal K_\theta=t(h'')^2-t h'h'''-h'h''.}
+\]
+The existing transfer-matrix density jets provide \(f,f',f'',f'''\); the existing CDF contour moments provide \(F\). Thus a direct outward-Arb implementation can reuse the archived spectra, transfer factors, and endpoint expansions. It requires no new spectral-root isolation.
+
 ## 5. Consequence for the spectral proof
 
 Once (4.3) is established, \(H_{\theta,t}\) has one positive-to-negative crossing. The existing first-edge theorem gives
