@@ -15,7 +15,7 @@
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "97595cead547af5c541ae0bf45bd32528c1eb17f"
+    "git_blob_sha1": "83394a7b075d90988ac7fea12c9f9d6de8232b9b"
   },
   "runtime": {
     "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from base module",
