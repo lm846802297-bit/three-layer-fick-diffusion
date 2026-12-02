@@ -323,7 +323,7 @@ Thus a sufficient optical certificate is
 \]
 on the chosen short-time interval, uniformly in \(\theta\).
 
-The existing certify_interpolation.py already evaluates the complete transfer factor on the optical saddle and supplies outward enclosures for the normalized CDF transform. It currently forms CDF moments through order three. A rigorous implementation of (4.8) requires extending those correlated moment jets through order four (equivalently, bounding \(\ell_\theta''''\)) and propagating the same Gaussian quadrature and reflection remainders. The present archive contains the exact leading term and perturbation identity, but does not yet contain that fourth-order outward certificate. Therefore full Robin positivity of \(\mathcal K_\theta\) on the optical interval remains open.
+The existing certify_interpolation.py supplies the shared transfer factors and the CDF normalization is fixed explicitly by cdf_factor in certify_first_edge_continuation.py. A separate certify_elasticity_fourth_moment.py now implements the five CDF moments \(J_0,\ldots,J_4\) with power-zero Gaussian weight on the compact saddle band \(0.65\le u\le4\). Its exact Gaussian terms and \(1.3\times10^{-10}\) quadrature budget have passed independent Fraction/Decimal checks; the Arb parameter-box calculation has not yet been run. The optical tail \(u>4\) still needs its own differentiated reflection/transfer remainder bound. Therefore full Robin positivity of \(\mathcal K_\theta\) remains open.
 
 ## 5. Consequence for the spectral proof
 
