@@ -488,3 +488,47 @@ The next task is therefore one of:
 2. directly control the \(\theta\)-averaged weighted spectral integral on that wedge, retaining the positive high-rate spectral contribution when \(M_\theta(\rho_2,t)>0\).
 
 The full capture-rate unimodality theorem remains open.
+
+
+## 9. Two-band reduction of the remaining weighted spectral integral
+
+A stronger route is now available than requiring the first-edge curvature \(Q_{\rho_2,\theta}\) to be positive. The exact band decomposition is
+\[
+J_\theta''(t)=\sum_{j\ge2}
+B_j(\theta,t),\qquad
+B_j=\int_{\rho_j}^{\sigma_j}\frac{Q_{u,\theta}(t)}u\,du.
+\]
+The theorem-window single-crossing property of \(H_{\theta,t}\) implies that \(Q_{u,\theta}\) has at most one negative-to-positive sign change as \(u\) increases. Therefore
+\[
+Q_{\rho_3,\theta}(t)>0
+\Longrightarrow
+Q_{u,\theta}(t)>0\quad(u\ge\rho_3),
+\]
+so every band \(j\ge3\) contributes nonnegatively. It is sufficient to prove only
+\[
+\boxed{
+Q_{\rho_3,\theta}(t)>0,\qquad
+B_2(\theta,t)+B_3(\theta,t)>0.
+}
+\]
+This allows the first band to be negative and uses the second band to compensate it; the infinite spectral tail is then controlled by the one-crossing sign propagation.
+
+For the frozen \(\kappa=4,\theta=1\) benchmark, the \(N=800\), 24-point Gauss-Legendre calculation on 201 time points in \([0.01103,0.025]\) gives the minima:
+\[
+\begin{aligned}
+\min B_2&=-368.99334097,\\
+\min B_3&=1200.40896184,\\
+\min(B_2+B_3)&=1572.14931653,\\
+\min Q_{\rho_3,1}&=374.06605322.
+\end{aligned}
+\]
+The minima occur at \(t=0.01103,0.025,0.025,0.01103\), respectively. The \(N=400\) calculation gives \(\min(B_2+B_3)=1570.24960807\) and \(\min Q_{\rho_3,1}=381.02406812\). These are finite-mode grid diagnostics, not continuous interval certificates.
+
+The exact reduction and source/input/output files are archived in ROBIN_TWO_BAND_SPECTRAL_BRIDGE_REDUCTION.md and robin_theta1_two_band_bridge_*.
+
+The remaining continuous target is now finite:
+\[
+Q_{\rho_3,\theta}(t)>0,\qquad
+B_2(\theta,t)+B_3(\theta,t)>0
+\]
+uniformly for \(\theta\in[0,1]\), \(0.01103\le t\le0.025\). Once certified, the higher infinite spectral bands are automatically nonnegative.
