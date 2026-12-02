@@ -4,7 +4,7 @@
   "artifacts": {
     "source": {
       "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
-      "git_blob_sha1": "e4e312bc89312420abbc6b6e77defa26fda7d9cb"
+      "git_blob_sha1": "736c7fa6e43823657a2a663d41024875c2540b94"
     },
     "input": {
       "path": "research/robin_elasticity_complete_optical_q2q3_bounds_input.json",
@@ -42,7 +42,8 @@
     "gpu": "not used",
     "libraries": "Python standard library only",
     "arithmetic": "fractions.Fraction exact rational arithmetic; Decimal precision 80",
-    "command": "python robin_elasticity_complete_optical_q2q3_bounds.py"
+    "command": "python robin_elasticity_complete_optical_q2q3_bounds.py",
+    "reproduction": "Exact-rational implementation executed in ChatGPT Linux; source includes assertions W_other<3e-10, q2<0.021343, q3<0.012238. The output file is the outward-rounded acceptance summary; rerunning the source prints the full rational diagnostics."
   },
   "analytic_certificate": {
     "parameter_domain": "theta in [0,1], u>=4",
