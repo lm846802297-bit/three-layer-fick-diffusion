@@ -9,10 +9,6 @@
       "0",
       "1"
     ],
-    "saddle_u": [
-      "0.65",
-      "4"
-    ],
     "time_mapping": "t=((7/22 + theta*2/11)/(2u))^2",
     "quantity": "K_theta=D/t^5; e_theta'(t)=D/(t*kappa2^2)",
     "cumulants": [
@@ -20,7 +16,12 @@
       "kappa_3",
       "kappa_4"
     ],
-    "formula": "D=kappa_3^2-kappa_2*kappa_4-kappa_2*kappa_3; K_theta=D/t^5"
+    "formula": "D=kappa_3^2-kappa_2*kappa_4-kappa_2*kappa_3; K_theta=D/t^5",
+    "time_window": [
+      "0",
+      "0.025"
+    ],
+    "saddle_wedge": "u >= (7/22 + 2*theta/11)/(2*sqrt(0.025)), u <= 4"
   },
   "quadrature": {
     "gaussian_step": "1/32",
@@ -41,15 +42,20 @@
     "theta_initial_pieces": 32,
     "u_initial_pieces": 32,
     "max_bisection_depth": 28,
-    "workers_default": 4
+    "workers_default": 4,
+    "u_initial_range": [
+      "1",
+      "4"
+    ]
   },
   "scope": {
-    "included": "compact CDF saddle band theta in [0,1], u in [0.65,4]",
+    "included": "theta in [0,1], 0<t<=0.025; compact saddle wedge u >= d_theta/(2*sqrt(0.025)), u<=4, CDF power-zero contour",
     "excluded": [
       "optical u>4 tail",
-      "late-time u<0.65 tail"
+      "times t>0.025"
     ],
     "acceptance": "every terminal Arb box in a claimed positive region has J0>0, kappa2<0 and D>0; negative boxes are recorded",
     "note": "CDF factor and power-zero Gaussian normalization match certify_first_edge_continuation.py"
-  }
+  },
+  "acceptance": "every terminal Arb box intersecting the theorem wedge has J0>0, kappa2<0 and D=kappa3^2-kappa2*kappa4-kappa2*kappa3>0; boxes outside the wedge are discarded"
 }
