@@ -28,18 +28,42 @@
   },
   "acceptance": {
     "target": "2.9 <= kappa3/(-kappa2) <= 3.2 on theta in [0,1], 0<t<=0.025, u<=4",
-    "box_conditions": ["J0>0","kappa2<0","kappa3>0","2.9<kappa3/(-kappa2)<3.2"],
+    "box_conditions": [
+      "J0>0",
+      "kappa2<0",
+      "kappa3>0",
+      "2.9<kappa3/(-kappa2)<3.2"
+    ],
     "max_depth": 28
   },
   "optical_tail": {
     "target_q2": "q2<0.022",
     "target_q3": "q3<0.013",
-    "resulting_e_enclosure_if_certified": ["2.968","3.050"],
+    "resulting_e_enclosure_if_certified": [
+      "2.968",
+      "3.050"
+    ],
     "current_status": "main path plus first reflection checked; remaining transmission reflections and differentiated denominators not yet fully certified"
   },
   "limitations": [
     "The compact continuous Arb cover has not been run.",
     "The optical tail still needs complete-transfer q2 and q3 bounds.",
     "The weighted Robin spectral integral and the original unimodality theorem remain open."
-  ]
+  ],
+  "execution_fallback": {
+    "control_repository": "lm846802297-bit/research-compute-control",
+    "control_branch": "research/robin-elasticity-arb-run",
+    "control_pull_request": 5,
+    "workflow_run_id": 46909592287,
+    "workflow_url": "https://github.com/lm846802297-bit/research-compute-control/actions/runs/46909592287",
+    "pinned_project_commit": "2ca74c05b509ad5c0afb296cac0f45744fb6b776",
+    "runner_labels": [
+      "self-hosted",
+      "Windows",
+      "X64",
+      "research-gpu"
+    ],
+    "status": "queued; no matching self-hosted runner has claimed the job yet",
+    "note": "The workflow targets the user's self-hosted Windows runner; no GitHub-hosted compute is used. Native Arb output has not been produced."
+  }
 }
