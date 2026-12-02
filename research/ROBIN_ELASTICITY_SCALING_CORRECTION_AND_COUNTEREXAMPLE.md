@@ -69,3 +69,24 @@ Do not continue the global \(\mathcal K_\theta>0\) proof or an unrestricted \(H_
 The next task is a quantitative comparison of the positive and negative lobes after multiplication by the exact Robin spectral kernel. Reuse the existing spectral-root intervals, residue bounds, and Weyl-plus-staircase decomposition. No spectral roots need to be recomputed.
 
 The numerical result here is an mpmath.iv interval diagnostic, not an Arb run. It certifies the displayed small-box signs using the archived quadrature radius; it does not certify the full weighted integral or the final theorem.
+
+
+## 5. Endpoint checks of the original curvature difference
+
+To distinguish the auxiliary \(H_{\theta,t}\) sign pattern from the actual theorem target, I also evaluated
+\[
+\Delta(t)=h_X'(t)-h_T'(t)=A_T(t)-A_X(t)
+\]
+directly at the two interpolation endpoints \(\theta=0,1\), using the same 60-digit interval CDF moment engine. The resulting lower bounds are
+\[
+\begin{array}{c|c}
+t&\underline{\Delta(t)}\\ \hline
+0.02&8876.3322920\\
+0.05&454.9453602\\
+0.10&26.12498787\\
+0.14&35.24234026
+\end{array}
+\]
+All four sampled boxes are strictly positive. In particular, the \(+,-,+\) sign pattern of the auxiliary primitive at \(t=0.14\) coexists with a positive endpoint curvature difference. The positive and negative lobes are therefore being reweighted by the spectral kernel in a way that cannot be inferred from the number of zeros of \(H_{\theta,t}\).
+
+These are four interval spot checks, not a uniform-in-time proof. They support returning to the exact weighted spectral integral as the next target.
