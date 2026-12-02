@@ -390,3 +390,34 @@ on \(\theta\in[0.999999,1]\), \(u\in[0.799999,0.800001]\). Thus the sufficient c
 The same interval implementation gives a conditional-age bracket sign sequence \(+,-,+\) at \(\theta=1,t=0.14\), evaluated at \(x=0.02,0.04,0.12\). Hence an unrestricted one-crossing theorem for \(H_{\theta,t}\) is also unavailable.
 
 The lemma in Section 2 remains a valid sufficient theorem. Its hypotheses are not properties of the full interpolation family on the unrestricted time domain. The original unimodality problem remains open and should now be attacked through the weighted spectral integral, not by imposing global monotonicity of \(e_\theta\).
+
+
+## 9. Replacement sufficient condition: two-sided elasticity bounds
+
+The global monotonicity condition \(e_\theta'(t)\ge0\) fails on part of the theorem time window. The corrected fourth-moment interval calculation gives negative \(D_\theta\) boxes already for \(0.0231\le t\le0.025\). The one-crossing route can instead use a two-sided bound on \(e_\theta\), without requiring \(e_\theta\) to be monotone.
+
+For \(A_\theta>0\), let \(\Lambda_\theta=-A_\theta'/A_\theta\) and \(e_\theta=t\Lambda_\theta\). If, for every \(0<s\le t\),
+\[
+\frac{29}{10}\le e_\theta(s)\le\frac{16}{5},
+\]
+then the exact estimate
+\[
+-\frac{B_{\theta,t}(x)}{A_\theta(x)^2}
+\ge
+\left(2-\frac{(16/5)}{(29/10)-1}\right)
+\left[1-\left(\frac xt\right)^{19/10}\right]
+=
+\frac6{19}\left[1-\left(\frac xt\right)^{19/10}\right]>0
+\]
+holds for every \(0<x<t\). Hence \(\Xi_{\theta,t}'(x)<0\), and the optical endpoint limits imply exactly one positive-to-negative crossing of \(H_{\theta,t}\).
+
+The model-specific task is now the uniform ratio enclosure
+\[
+\boxed{2.9\le\frac{\kappa_3(\theta,u)}{-\kappa_2(\theta,u)}\le3.2,}
+\qquad
+\kappa_2=t^2(\log F_\theta)'',\quad
+\kappa_3=t^3(\log F_\theta)'''.
+\]
+This requires only \(J_0,\ldots,J_3\). A new Arb driver, certify_elasticity_ratio_bounds.py, covers the compact wedge \(u\ge d_\theta/(2\sqrt{0.025})\), \(u\le4\). The optical tail \(u\ge4\) is reduced to the transfer-jet bounds \(q_2<0.022\), \(q_3<0.013\), which imply \(2.968<e_\theta<3.050\).
+
+The current 40-point ratio interval grid lies inside \([2.9435319,3.0954564]\), and 42 direct \(B_{\theta,t}(x)\) point intervals are negative. These are diagnostics only; the continuous Arb cover and complete optical-tail transfer bounds remain pending.
