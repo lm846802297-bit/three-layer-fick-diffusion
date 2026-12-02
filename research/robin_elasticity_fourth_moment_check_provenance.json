@@ -13,7 +13,7 @@
   },
   "derivation_note": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "83394a7b075d90988ac7fea12c9f9d6de8232b9b"
+    "git_blob_sha1": "c60adbfd3a634c09f92af959030a6ef810652036"
   },
   "runtime": {
     "python": "3.13.5",
