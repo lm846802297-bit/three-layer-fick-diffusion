@@ -11,16 +11,19 @@
   },
   "shared_helper": {
     "path": "research/robin_iv_cdf_moments.py",
-    "git_blob_sha1": "f50416b2f441db291a929ae44f483aaf59aea67a"
+    "git_blob_sha1": "f50416b2f441db291a929ae44f483aaf59aea67a",
+    "sha256": "c240cbabdc35737599efd77e9c3aa1323b31019e9be14b20cfe59b9c505b3d6f"
   },
   "ratio_spotcheck": {
     "source": {
       "path": "research/robin_theorem_wedge_ratio_spotcheck.py",
-      "git_blob_sha1": "86bc1c3e819dbfc469d3cb520cc54b369d070269"
+      "git_blob_sha1": "86bc1c3e819dbfc469d3cb520cc54b369d070269",
+      "sha256": "1bcc4d32dc197dce39f4a1b78e37235d29bf1414504f8e0223c1ce4146cdfafe"
     },
     "output": {
       "path": "research/robin_theorem_wedge_ratio_spotcheck_output.txt",
-      "git_blob_sha1": "5a7bbb30e750d17fa7f773c4149701f388de5dfa"
+      "git_blob_sha1": "041172252c5474a630f8679fbcc18194f25ddc85",
+      "sha256": "975f89833ca61d132f5f51e18d22cfb6e815f187680e1ed781970ac995d60e83"
     },
     "interval_digits": 60,
     "point_interval_count": 58,
@@ -70,5 +73,12 @@
   "scope": {
     "certified": "point-parameter interval signs using the archived raw-moment error radius",
     "not_certified": "continuous theta-t-x cover; full optical transfer derivative bounds; weighted spectral integral; final unimodality theorem"
+  },
+  "reproduction": {
+    "execution_status": "Re-executed in the ChatGPT Linux container from the exact GitHub helper and spotcheck source; both Git blob SHA-1 fingerprints matched the repository.",
+    "command": "python robin_theorem_wedge_ratio_spotcheck.py",
+    "runtime_seconds": "15.718459606170654",
+    "accepted_checks": 58,
+    "result": "All 58 point-parameter interval checks satisfy 2.9<e<3.2; this is a point grid, not a continuous cover."
   }
 }
