@@ -44,7 +44,7 @@ def fourth_error_bound():
         2
         * 10**4
         * 12**11
-        * base.arb(-64 + base.rat(22, 3)).exp()
+        * (-64 + base.rat(22, 3)).exp()
         / (16 - base.rat(11, 12))
     )
     total = alias + tail
