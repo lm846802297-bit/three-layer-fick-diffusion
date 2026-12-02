@@ -364,3 +364,29 @@ The next stage closes only when:
 3. The finite intermediate \((\theta,t)\)-region is covered by an analytic estimate or outward Arb interval boxes proving \(\mathcal K_\theta(t)>0\).
 
 No numerical scan is accepted as a proof. Existing root intervals, transfer matrices, and spectral tails are to be reused.
+
+
+## 8. Correction: the global increasing-elasticity condition fails
+
+The CDF power-zero contour moments use the centered multiplier \(st-u^2\). Their cumulants of orders two through four are scaled:
+\[
+\widehat\kappa_2=t^2(\log F_\theta)'',\quad
+\widehat\kappa_3=t^3(\log F_\theta)''',\quad
+\widehat\kappa_4=t^4(\log F_\theta)''''.
+\]
+The correct sign numerator is
+\[
+D_\theta=\widehat\kappa_3^2-\widehat\kappa_2\widehat\kappa_4
+-\widehat\kappa_2\widehat\kappa_3,
+\qquad
+e_\theta'(t)=\frac{D_\theta}{t\widehat\kappa_2^2}.
+\]
+A 60-digit mpmath.iv interval evaluation with the archived \(1.3\times10^{-10}\) moment radius gives
+\[
+D_\theta\in[-2.109426,-0.982518]<0
+\]
+on \(\theta\in[0.999999,1]\), \(u\in[0.799999,0.800001]\). Thus the sufficient condition \(e_\theta'\ge0\) does not hold globally for this Robin family.
+
+The same interval implementation gives a conditional-age bracket sign sequence \(+,-,+\) at \(\theta=1,t=0.14\), evaluated at \(x=0.02,0.04,0.12\). Hence an unrestricted one-crossing theorem for \(H_{\theta,t}\) is also unavailable.
+
+The lemma in Section 2 remains a valid sufficient theorem. Its hypotheses are not properties of the full interpolation family on the unrestricted time domain. The original unimodality problem remains open and should now be attacked through the weighted spectral integral, not by imposing global monotonicity of \(e_\theta\).
