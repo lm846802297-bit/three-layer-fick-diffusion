@@ -15,7 +15,7 @@
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "5f3b8ad156a0d5bd2383d8d9eb2519a6449db92e"
+    "git_blob_sha1": "97595cead547af5c541ae0bf45bd32528c1eb17f"
   },
   "runtime": {
     "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from base module",
@@ -28,7 +28,7 @@
   "checks": {
     "formula_derivation": "exact cumulant identity",
     "gaussian_polynomial": "independently checked with exact Fraction arithmetic",
-    "proposed_quadrature_budget": "80-digit Decimal recheck with fourth-order alias maximum 121/576; total 1.6355683966236436e-9, accepted radius 1.7e-9",
+    "proposed_quadrature_budget": "80-digit Decimal check with fourth-order alias maximum 121/576; total 1.6355683966236436e-9, accepted radius 1.7e-9",
     "compact_arb_cover": "not run",
     "optical_tail": "not included",
     "late_time_tail": "not included",
