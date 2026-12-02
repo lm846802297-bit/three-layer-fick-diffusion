@@ -3,7 +3,8 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_fourth_moment_check.py",
-    "git_blob_sha1": "29c4e058ca691ab01550964c8261f330b7472f90"
+    "git_blob_sha1": "29c4e058ca691ab01550964c8261f330b7472f90",
+    "sha256": "c36ceb96c7fe67f07f0a11e5391194eec05f468a89bae940b7838b82d216558f"
   },
   "native_output": {
     "path": "research/robin_elasticity_fourth_moment_check_output.txt",
@@ -22,7 +23,8 @@
     "gpu": "not used",
     "libraries": "Python standard library only (decimal, fractions)",
     "python_flint": "not installed; pip package index unreachable",
-    "cpu": "5 online CPUs; 1 process used"
+    "cpu": "5 online CPUs; 1 process used",
+    "execution_status": "Exact archived check script executed locally in ChatGPT Linux; symbolic Fraction and 80-digit Decimal checks passed. The separate Arb compact-region driver was not run because python-flint is unavailable."
   },
   "inputs": {
     "embedded_constants": [
@@ -41,7 +43,9 @@
     "decimal_alias_tail_budget_below_1_6e_9": true,
     "arb_interval_integration": false,
     "full_K_theta_sign_certificate": false,
-    "symbolic_gaussian_moments_orders_0_to_4": true
+    "symbolic_gaussian_moments_orders_0_to_4": true,
+    "eighty_digit_decimal_error_budget": true,
+    "compact_arb_cover": false
   },
   "results": {
     "fourth_gaussian_polynomial": "12 u^4 - 195 u^2 + 4305/16 - 945/(32 u^2)",
