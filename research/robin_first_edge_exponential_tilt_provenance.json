@@ -19,13 +19,13 @@
     },
     "root_refinement_source": {
       "path": "research/robin_first_edge_exponential_tilt_root_refinement.py",
-      "git_blob_sha1": "d7451e4c722d662e88709f8f46ad39d2ae460187",
-      "sha256": "b016e7124f7e89e14b966cf206ae935907eb0c966241b405d7df762c104dadb3"
+      "git_blob_sha1": "220607d7542d04d26c488f64b36b309aadb1b7e7",
+      "sha256": "0a93524d5d33db2228cb57c4b7abb53d0134096319aeb9b0e455e6613d09e593"
     },
     "root_refinement_output": {
       "path": "research/robin_first_edge_exponential_tilt_root_refinement_output.txt",
-      "git_blob_sha1": "b30432bb53b470c3dd145473d36f3cfff2b04b8c",
-      "sha256": "8954a14ec53bddbb253589f4ddc0b8b374c10b3a2a3f0954609f7fcaaf622e0c"
+      "git_blob_sha1": "25c8a6345cc8104d7b5cf80e4fd4e6effb075a98",
+      "sha256": "c090c14ab4455950f65345b1f773467aa50ee218d0dc8cb6089e0b528a715f64"
     }
   },
   "runtime": {
@@ -78,7 +78,7 @@
     "exact_identity": "M_theta(rho2,t)=-exp(rho2*t)*R_{rho2,theta}''(t)/rho2",
     "scalar_ratio_sign": "sign(Qratio-1)=sign(R_{rho2,theta}'')",
     "finite_mode_evaluation": "residue expansion f_T=sum BT_i exp(-eta_i t), F_T=1-sum BT_i/eta_i exp(-eta_i t), exponential convolution evaluated termwise",
-    "root_refinement": "bisection of the cached N=800 finite-mode Q on [0.01765,0.01770]; spectral roots/residues loaded from cached CSV, not recomputed"
+    "root_refinement": "finite-mode point bisection of the cached N=800 finite-mode Q; spectral roots/residues are loaded from cached CSV; the collapsed bisection bracket is not an outward interval enclosure"
   },
   "results": {
     "theta1_root_N400": "0.0176533967815958445",
@@ -111,7 +111,8 @@
       "continuous theta-time enclosure of Qratio",
       "monotonicity of the first-edge root as a function of theta",
       "the weighted spectral integral averaged over theta on the remaining bridge",
-      "the original capture-rate unimodality theorem"
+      "the original capture-rate unimodality theorem",
+      "a rigorous interval enclosure of the finite-mode root and its infinite-product limit"
     ],
     "interpretation": "The sufficient first-edge test does not close the full interval beginning at 0.01103; it fails at theta=1 below approximately 0.01767217. The theta=0.5 and 0.75 de Hoog values are exploratory finite-transfer-product samples only."
   }
