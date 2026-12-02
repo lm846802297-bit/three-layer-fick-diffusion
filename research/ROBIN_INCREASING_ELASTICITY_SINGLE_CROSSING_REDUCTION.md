@@ -245,6 +245,86 @@ for sufficiently large \(t\).
 
 Therefore the only unresolved part of (4.3) is a finite intermediate-time region. The exact endpoints and their leading positive margins are already determined analytically; the finite region can reuse the existing transfer-matrix and spectral-tail data.
 
+### 4.3 Exact leading-optical calculation and perturbation identity
+
+The leading optical CDF profile is
+\[
+F_{\theta,0}(t)=C_\theta t^{-1/2}e^{-\beta_\theta/t},
+\qquad
+\beta_\theta=\frac{(d_X+\theta\delta_\ell)^2}{4}.
+\]
+Its reverse hazard is
+\[
+h_{\theta,0}(t)=(\log F_{\theta,0})'
+=\frac{\beta_\theta}{t^2}-\frac1{2t}.
+\]
+Writing \(A_{\theta,0}=-h_{\theta,0}'\), direct exact algebra gives
+\[
+A_{\theta,0}(t)=\frac{4\beta_\theta-t}{2t^3},
+\]
+\[
+e_{\theta,0}(t)
+=-t\frac{A_{\theta,0}'(t)}{A_{\theta,0}(t)}
+=\frac{2(6\beta_\theta-t)}{4\beta_\theta-t},
+\]
+and
+\[
+\boxed{
+e_{\theta,0}'(t)=\frac{4\beta_\theta}{(4\beta_\theta-t)^2}>0,
+\qquad
+\mathcal K_{\theta,0}(t)
+=A_{\theta,0}(t)^2e_{\theta,0}'(t)
+=\frac{\beta_\theta}{t^6}>0.
+}
+\tag{4.6}
+\]
+In particular \(e_{\theta,0}(0+)=3\) and its first correction is
+\[
+e_{\theta,0}(t)=3+\frac{t}{4\beta_\theta}+O(t^2).
+\]
+This is an exact calculation for the leading optical profile, uniform in the interpolation parameter through the explicit \(\beta_\theta\).
+
+For the full CDF write
+\[
+F_\theta(t)=F_{\theta,0}(t)e^{\ell_\theta(t)}.
+\]
+Then
+\[
+h_\theta=h_{\theta,0}+\ell_\theta',
+\quad
+h_\theta'=h_{\theta,0}'+\ell_\theta'',
+\quad
+h_\theta''=h_{\theta,0}''+\ell_\theta''',
+\quad
+h_\theta'''=h_{\theta,0}'''+\ell_\theta''''.
+\]
+Consequently the exact perturbation identity is
+\[
+\boxed{\begin{aligned}
+\mathcal K_\theta-\mathcal K_{\theta,0}
+={}&2t h_{\theta,0}''\ell_\theta'''
++t(\ell_\theta''')^2
+-t h_{\theta,0}'\ell_\theta''''
+-t\ell_\theta''h_{\theta,0}'''\\
+&-t\ell_\theta''\ell_\theta''''
+-h_{\theta,0}'\ell_\theta'''
+-\ell_\theta''h_{\theta,0}''
+-\ell_\theta''\ell_\theta'''.
+\end{aligned}}
+\tag{4.7}
+\]
+Thus a sufficient optical certificate is
+\[
+\boxed{
+|\mathcal K_\theta-\beta_\theta t^{-6}|
+<\beta_\theta t^{-6}
+}
+\tag{4.8}
+\]
+on the chosen short-time interval, uniformly in \(\theta\).
+
+The existing certify_interpolation.py already evaluates the complete transfer factor on the optical saddle and supplies outward enclosures for the normalized CDF transform. It currently forms CDF moments through order three. A rigorous implementation of (4.8) requires extending those correlated moment jets through order four (equivalently, bounding \(\ell_\theta''''\)) and propagating the same Gaussian quadrature and reflection remainders. The present archive contains the exact leading term and perturbation identity, but does not yet contain that fourth-order outward certificate. Therefore full Robin positivity of \(\mathcal K_\theta\) on the optical interval remains open.
+
 ## 5. Consequence for the spectral proof
 
 Once (4.3) is established, \(H_{\theta,t}\) has one positive-to-negative crossing. The existing first-edge theorem gives
