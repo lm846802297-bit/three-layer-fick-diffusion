@@ -14,28 +14,51 @@
     "git_blob_sha1": "f50416b2f441db291a929ae44f483aaf59aea67a"
   },
   "ratio_spotcheck": {
-    "source": {"path":"research/robin_theorem_wedge_ratio_spotcheck.py","git_blob_sha1":"5e86791f023494024d79095910c9c3fa284149ad"},
-    "output": {"path":"research/robin_theorem_wedge_ratio_spotcheck_output.txt","git_blob_sha1":"fcb356de1213078ddb43962dbce1a992f649a4f5"},
+    "source": {
+      "path": "research/robin_theorem_wedge_ratio_spotcheck.py",
+      "git_blob_sha1": "86bc1c3e819dbfc469d3cb520cc54b369d070269"
+    },
+    "output": {
+      "path": "research/robin_theorem_wedge_ratio_spotcheck_output.txt",
+      "git_blob_sha1": "5a7bbb30e750d17fa7f773c4149701f388de5dfa"
+    },
     "interval_digits": 60,
-    "point_interval_count": 40,
+    "point_interval_count": 58,
     "minimum_e_lower": "2.9435319116104293863994833041187400842954410672410826559020465616",
-    "maximum_e_upper": "3.0954563327827024394523038832613567371668415823474211093211863586"
+    "maximum_e_upper": "3.0954563327827024394523038832613567371668415823474211093211863586",
+    "compact_and_optical": "40 compact/seam points plus 18 optical-tail points at theta={0,0.5,1}, u={4,5,6,8,10,16}"
   },
   "scaled_cumulant_sign": {
-    "source": {"path":"research/robin_theorem_wedge_elasticity_sign_summary.py","git_blob_sha1":"28e8f646d416230e488b9b789bdd3f152d5263e9"},
-    "output": {"path":"research/robin_theorem_wedge_elasticity_sign_summary_output.txt","git_blob_sha1":"dc869c45acc4992dff7cca0635cec03cc7659fb6"},
+    "source": {
+      "path": "research/robin_theorem_wedge_elasticity_sign_summary.py",
+      "git_blob_sha1": "28e8f646d416230e488b9b789bdd3f152d5263e9"
+    },
+    "output": {
+      "path": "research/robin_theorem_wedge_elasticity_sign_summary_output.txt",
+      "git_blob_sha1": "dc869c45acc4992dff7cca0635cec03cc7659fb6"
+    },
     "interval_digits": 60,
     "negative_boxes": 12,
     "positive_boxes": 3,
     "interpretation": "e_theta' monotonicity fails on part of the theorem time window"
   },
   "Xi_prime_bracket": {
-    "source": {"path":"research/robin_theorem_wedge_H_bracket_summary.py","git_blob_sha1":"eccf2db32d913feab4db21bdcf8f803ddc841a50"},
-    "output": {"path":"research/robin_theorem_wedge_H_bracket_summary_output.txt","git_blob_sha1":"54608ce1319658a63a680902da06b58c05ab78fe"},
+    "source": {
+      "path": "research/robin_theorem_wedge_H_bracket_summary.py",
+      "git_blob_sha1": "eccf2db32d913feab4db21bdcf8f803ddc841a50"
+    },
+    "output": {
+      "path": "research/robin_theorem_wedge_H_bracket_summary_output.txt",
+      "git_blob_sha1": "54608ce1319658a63a680902da06b58c05ab78fe"
+    },
     "interval_digits": 50,
     "point_interval_count": 42,
     "largest_B_upper": "-939.39471600369376852361450991558030956784927827205581",
-    "location": {"theta":"0","t":"0.025","x":"0.024999"}
+    "location": {
+      "theta": "0",
+      "t": "0.025",
+      "x": "0.024999"
+    }
   },
   "method": {
     "cdf_contour": "power-zero CDF contour",
