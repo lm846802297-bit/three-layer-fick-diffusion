@@ -1,0 +1,5 @@
+TWO_SIDED_ELASTICITY_RATIONAL_CHECK: PASS
+p 29/10 q 16/5 margin 6/19
+optical_e_lower 94987/32000 2.96834375
+optical_e_upper 48000/15739 3.049749031069318
+strict_bounds True True
