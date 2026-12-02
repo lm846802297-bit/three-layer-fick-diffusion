@@ -1,0 +1,45 @@
+ROBIN_THETA1_TWO_BAND_SPECTRAL_REDUCTION_DIAGNOSTIC
+
+Exact analytic reduction:
+J_theta''(t)=sum_{j>=2} B_j(theta,t),
+B_j(theta,t)=integral_{rho_j}^{sigma_j} Q_{u,theta}(t)/u du,
+Q_{u,theta}=R_{u,theta}''.
+If H_{theta,t} has one positive-to-negative crossing, then M_theta(u,t)=integral exp(ux)H(x)dx has at most one positive-to-negative sign change. Since Q_u=-u exp(-ut)M_theta(u,t), Q_u has at most one negative-to-positive sign change.
+Consequently, Q_{rho3,theta}(t)>0 implies Q_{u,theta}(t)>0 for every u>=rho3. All spectral bands j>=3 then contribute nonnegatively, and
+J_theta''(t) >= B_2(theta,t)+B_3(theta,t).
+Thus the finite two-band acceptance conditions Q_{rho3}>0 and B_2+B_3>0 are sufficient for the full infinite spectral integral.
+
+THETA=1, N=400, 12-point Gauss-Legendre per band, 201 time points:
+minimum B2 = -366.7198538930 at t=0.01103
+minimum B3 = 1198.3602834579 at t=0.025
+minimum B2+B3 = 1570.2496080697 at t=0.025
+minimum Q_rho2 = -693.0076117214 at t=0.01103
+minimum Q_rho3 = 381.0240681175 at t=0.01103
+
+THETA=1, N=800, 24-point Gauss-Legendre per band, 201 time points:
+minimum B2 = -368.9933409719 at t=0.01103
+minimum B3 = 1200.4089618405 at t=0.025
+minimum B2+B3 = 1572.1493165278 at t=0.025
+minimum Q_rho2 = -695.6283903802 at t=0.01103
+minimum Q_rho3 = 374.0660532155 at t=0.01103
+
+Selected N=800, 24-point band results:
+t       Q_rho2       Q_rho3       B2          B3          B2+B3
+0.01103 -695.6284     374.0661     -368.9933   2134.3326   1765.3393
+0.014   -329.3632    1163.3685      -63.5490   2472.1725   2408.6235
+0.016   -134.3457    1411.7143       86.0142   2351.6053   2437.6195
+0.017    -51.0351    1474.2870      146.0652   2241.5487   2387.6139
+0.01765   -1.6217    1497.4939      180.3407   2160.0852   2340.4258
+0.018     23.5015    1505.0188      197.3347   2114.0350   2311.3696
+0.020    148.4088    1494.1755      276.5951   1837.3194   2113.9145
+0.0231   287.0422    1359.7443      349.6833   1422.5976   1772.2809
+0.025    344.7841    1243.0546      371.7404   1200.4090   1572.1493
+
+The N=800 order-12 and order-24 band integrals agree to the displayed precision. N=400 and N=800 two-band minima also agree at the 0.2% level.
+
+Interpretation:
+- The first spectral band can be negative even though the full weighted spectral integral is positive.
+- The second spectral band dominates the first-band negative contribution throughout the sampled theta=1 bridge.
+- Q_rho3 remains strictly positive on the 201-point grid, so the single-crossing theorem would make the entire spectral tail u>=rho3 nonnegative once this endpoint sign is continuously certified.
+
+STATUS: FINITE-MODE GRID DIAGNOSTIC ONLY. The analytic two-band reduction is exact; the theta=1 numerical inequalities are not yet continuous interval certificates. The uniform theta in [0,1] case remains uncomputed.
