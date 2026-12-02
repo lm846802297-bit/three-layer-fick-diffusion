@@ -1,0 +1,71 @@
+# Robin elasticity scaling correction and compact-band counterexamples
+
+## 1. Correct scaled-cumulant identity
+
+The CDF power-zero contour uses the centered multiplier
+\[
+st-u^2=-y^2+2iuy.
+\]
+If \(m_k=J_k/J_0\), the cumulants \(\kappa_2,\kappa_3,\kappa_4\) obtained from \(m_0,\ldots,m_4\) are
+\[
+\kappa_2=t^2(\log F_\theta)'',\qquad
+\kappa_3=t^3(\log F_\theta)''',\qquad
+\kappa_4=t^4(\log F_\theta)''''.
+\]
+The exact sign numerator is therefore
+\[
+D_\theta=\kappa_3^2-\kappa_2\kappa_4-\kappa_2\kappa_3,
+\qquad
+\mathcal K_\theta(t)=D_\theta/t^5.
+\]
+The increasing-elasticity derivative is
+\[
+e_\theta'(t)=D_\theta/(t\kappa_2^2)
+\]
+when \(\kappa_2<0\).
+
+The former fourth-moment driver omitted the scaling conversion and used an incorrect formula. The source has been patched; a negative interval box now raises a counterexample rather than being accepted.
+
+## 2. Interval counterexample to global elasticity positivity
+
+Using the existing CDF power-zero transfer factor, frozen intervals for GROUND, B, and L, 60-digit mpmath.iv, Gaussian step \(1/32\), cutoff \(8\), and the archived outward radius \(1.3\times10^{-10}\) for each raw moment gives, on
+\[
+\theta\in[0.999999,1],\qquad u\in[0.799999,0.800001],
+\]
+\[
+J_0>0,\qquad \kappa_2<0,\qquad
+D_\theta\in[-2.109426,-0.982518]<0.
+\]
+Hence \(\mathcal K_\theta<0\) on this box. The old formula is positive on the same box, so the previous driver could falsely accept it.
+
+A neighboring box, \(\theta\in[0.999999,1]\), \(u\in[0.839999,0.840001]\), gives \(D_\theta>0\). The corrected numerator changes sign within the compact band.
+
+## 3. Interval sign witness for the conditional-age primitive
+
+At \(\theta=1\), \(t=0.14\), the bracket
+\[
+B_t(x)=[h_\theta(x)-h_\theta(t)]^2+A_\theta(t)-A_\theta(x)
+\]
+has the following outward intervals:
+\[
+\begin{array}{c|c}
+x & B_t(x)\\ \hline
+0.02 &[3273.6816700,3273.6817037]\\
+0.04 &[-869.0364948,-869.0364855]\\
+0.12 &[5.53877517,5.53878042]
+\end{array}
+\]
+Since \(F_\theta(x)/F_\theta(t)>0\), \(H_{\theta,t}\) has sign sequence \(+,-,+\). The common \(e^{ct}\) factor omitted from the reduced contour expression adds a constant to \(h\), which cancels from \(h(x)-h(t)\); it also contributes only a positive factor to \(F(x)/F(t)\).
+
+Thus the unrestricted global one-crossing statement for this auxiliary primitive is false. This does not determine the weighted spectral integral or the original unimodality theorem.
+
+## 4. Research consequence
+
+Do not continue the global \(\mathcal K_\theta>0\) proof or an unrestricted \(H_{\theta,t}\) one-crossing proof. The original target is the sign of
+\[
+\Delta(t)=-\int_0^1\int_0^t
+\Pi_Z(t-x)H_{\theta,t}(x)\,dx\,d\theta.
+\]
+The next task is a quantitative comparison of the positive and negative lobes after multiplication by the exact Robin spectral kernel. Reuse the existing spectral-root intervals, residue bounds, and Weyl-plus-staircase decomposition. No spectral roots need to be recomputed.
+
+The numerical result here is an mpmath.iv interval diagnostic, not an Arb run. It certifies the displayed small-box signs using the archived quadrature radius; it does not certify the full weighted integral or the final theorem.
