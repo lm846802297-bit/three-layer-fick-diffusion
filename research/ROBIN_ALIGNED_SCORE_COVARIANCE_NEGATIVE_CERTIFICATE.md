@@ -18,7 +18,7 @@ p_*(u)=\frac{F_X(u)f_Z(t_*-u)}{F_T(t_*)}.
 
 The full covariance has been certified to be strictly negative:
 \[
-\boxed{\psi_T'(t_*)<-2.3799\times10^5<0.}
+\boxed{\psi_T'(t_*)<-237743.17<0.}
 \]
 
 The bound is for the fixed \(\kappa=4\) benchmark and uses the certified root intervals
@@ -155,12 +155,15 @@ The omitted \(I_\phi\) and \(I_\chi\) endpoint contributions are nonnegative. Dr
 (I_{\phi\chi}^{\rm hi}+\delta I_{\phi\chi})
 -I_\phi^{\rm lo}I_\chi^{\rm lo}\\
 &<
-\boxed{-18463.9160129202380071}<0.
+\boxed{-18463.9160129202380}<0.
 \end{aligned}
 \]
-The full normalizer has the lower bound \(I_0>0.2785364589861581786\), giving
+The compact upper bound plus the omitted mass gives \(0<I_0<0.278681331\).
+For the negative determinant upper bound, \(\mathcal N/I_0^2\) is bounded above
+by dividing by the square of this upper normalizer bound. Using the unrounded
+enclosures in the executable certificate gives
 \[
-\boxed{\psi_T'(t_*)<-237990.5516<0.}
+\boxed{\psi_T'(t_*)<-237743.17<0.}
 \]
 
 ## 5. Independent point-quadrature check
@@ -191,7 +194,7 @@ All four point values lie inside the outward interval enclosures in Section 3.
 
 The complete aligned-score covariance is now settled for the fixed benchmark, with a strict negative sign. The positive covariance of the even radial profiles remains valid, as does the positive within-tail covariance. Their sum is outweighed by the full left/right asymmetry contribution.
 
-This closes the aligned-time covariance-sign task in the negative direction. It does not establish the full-time single-peakedness theorem. The next proof route should use the negative aligned-time result as a constraint and continue with the first-spectral-edge crossing numerator, rather than require positivity of \(\psi_T'(t_*)\).
+The corrected bound concerns the single aligned time \(t_*=a+z_*\) and certifies a strict negative covariance for this benchmark. It does not establish the full-time single-peakedness theorem or the first-spectral-edge continuation result.
 
 ## 7. Reproducibility
 

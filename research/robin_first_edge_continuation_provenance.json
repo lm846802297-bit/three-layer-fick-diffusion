@@ -1,0 +1,155 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "upstream_commit": "3423f66d4072e8bdabd91e2e0791e51d5d591f13",
+  "benchmark": {
+    "geometry": "static equal-resistance three-layer Robin",
+    "kappa": "4",
+    "layer_widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "diffusivities": [
+      "25",
+      "1/4",
+      "1"
+    ]
+  },
+  "claim": {
+    "quantity": "Q_theta(t)=d^2/dt^2 [(exp(-rho_2 .) * f_theta)(t) / F_theta(t)]",
+    "parameter_interval": [
+      "0",
+      "1"
+    ],
+    "time_interval": "all t>0",
+    "result": "exactly one simple upward zero for each theta; derivative in time positive and derivative in theta negative on the zero set",
+    "endpoint_brackets": {
+      "theta_0": [
+        "0.010687",
+        "0.010689"
+      ],
+      "theta_1": [
+        "0.017690",
+        "0.017692"
+      ]
+    }
+  },
+  "spectral_intervals": {
+    "k_2": [
+      "10.17397018820454088",
+      "10.17397018820454089"
+    ],
+    "shift_c": [
+      "15.80112306464483282",
+      "15.80112306464483284"
+    ],
+    "first_uncancelled_rate_eta_2": [
+      "37.4274499520",
+      "37.4274499522"
+    ]
+  },
+  "interval_method": {
+    "engine": "python-flint Arb/Acb",
+    "python": "3.14.7",
+    "python_flint": "0.9.0",
+    "precision_bits": 100,
+    "gaussian_grid_step": "1/24",
+    "gaussian_cutoff": "8",
+    "main_quadrature_error_radius_upper": "1e-6",
+    "middle_taylor_total_error_radius_upper": "1e-8",
+    "short_time_relative_error_upper": "0.062193559041940",
+    "short_time_scaled_margin_lower": "0.8805159372451",
+    "late_zero_derivative_margin_over_hazard_lower": "42515.16960"
+  },
+  "coverage_cells": {
+    "crossing": "129020",
+    "after": "14321",
+    "early": "12402",
+    "middle": "5367"
+  },
+  "commands": [
+    "python certify_first_edge_continuation.py",
+    "python certify_first_edge_endpoints.py",
+    "python certify_edge_projection.py",
+    "python certify_interpolation.py",
+    "python certify_interpolation_tail.py",
+    "python certify_levy_variance.py"
+  ],
+  "limitations": [
+    "This certifies the first spectral-edge auxiliary quantity only.",
+    "The sign of the full continuous-spectrum integral and the final Green-Stein positivity remain open."
+  ],
+  "artifacts": [
+    {
+      "path": "research/ROBIN_FIRST_EDGE_CONTINUATION_CERTIFICATE.md",
+      "sha256": "960e4a6d5c262b4f84308fb903b8680ab97592f8808088e572b2ad68ce3ed24b",
+      "git_blob_sha1": "8ab29aea7fa6d41fcd3d152b041a48c6c3332b25"
+    },
+    {
+      "path": "research/certify_first_edge_continuation.py",
+      "sha256": "dc84fb612afdf21a6a5b8279c3357c0410d5d1953a6ab16d585f1b6fea1e3747",
+      "git_blob_sha1": "0f7e670f08d4b40a221121a64f8ffc12ffaa39f9"
+    },
+    {
+      "path": "research/certify_first_edge_endpoints.py",
+      "sha256": "8294d682116ea0e9d744f54d0af27ccab7d7310de7966e0af383b4bb497d2721",
+      "git_blob_sha1": "8c08e2e6bf10cc8d1b50e2befd6c155140fcc0f6"
+    },
+    {
+      "path": "research/certify_edge_projection.py",
+      "sha256": "59a978c59c540b4ba95162dbd78b7844ef5366c8f2362298066b02bcf4703363",
+      "git_blob_sha1": "3dd67e2fe3a1f57e9dd4012168c3000b17679848"
+    },
+    {
+      "path": "research/certify_interpolation.py",
+      "sha256": "849c27f10d80263637653dd7a8217d7539611c18e172a9c1d0b67a85ea19d39c",
+      "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+    },
+    {
+      "path": "research/certify_interpolation_tail.py",
+      "sha256": "22c1d86f96c7989c707fd6cd2e9d7c5bc78bbb77e4b9ee2aea44d6f61fb87177",
+      "git_blob_sha1": "95088e68a902249ecf57db2be7e94b475b7d37c6"
+    },
+    {
+      "path": "research/certify_levy_variance.py",
+      "sha256": "b0833c1d54999a7d07f659c3657dfec1abdb6a6fcdf63726e5b5459384a5280a",
+      "git_blob_sha1": "e7e94dd7b1a909068b9448b3e849ec668146badf"
+    },
+    {
+      "path": "research/robin_first_edge_polynomial_variance_projection_input.json",
+      "sha256": "daf422b98a17c98b93b1b91f92f30fba58180316e5e7ae6dab26b8b19f0a5b34",
+      "git_blob_sha1": "609f71d251b50ef70a9cb658c59050b0138d4564"
+    },
+    {
+      "path": "research/certify_first_edge_continuation_output.txt",
+      "sha256": "004d93f842deb0c7827315ef272004ecaede39bc927d692c37a3d208b4778df8",
+      "git_blob_sha1": "1cd71e5415620d32dc6e6eafb9db81f5aea56d67"
+    },
+    {
+      "path": "research/certify_first_edge_endpoints_output.txt",
+      "sha256": "1690b0c11c96467623502e7d6265d8621446089f287ca86a3f3834e531444216",
+      "git_blob_sha1": "c67d71bc3a8d7b48f5574f61c7961eafb9965e0a"
+    },
+    {
+      "path": "research/certify_edge_projection_output.txt",
+      "sha256": "09322f8b64f1a46100386f4d3f735b5cb9a28ef59e746bc4dd6958a6d8cff094",
+      "git_blob_sha1": "e96937e010829c09457113f558b56346e94f2673"
+    },
+    {
+      "path": "research/certify_interpolation_output.txt",
+      "sha256": "d0f5609f23248c53172eac0af511c95a021b953a96a2a137f1a0aabe5ae10d92",
+      "git_blob_sha1": "816468afaa6d273134836be6da4a179ded21eca0"
+    },
+    {
+      "path": "research/certify_interpolation_tail_output.txt",
+      "sha256": "9a711459dfd2034fafbcce0f2ccecb9c93f7ebc13f2122320d7aee4ff214786d",
+      "git_blob_sha1": "9891920e37d7d5b018a1198f8c3ff44112015dba"
+    },
+    {
+      "path": "research/certify_levy_variance_output.txt",
+      "sha256": "3af604c5fc182bd47c9cf7af9d35314f491b9fd711adb5b27cce5de8e3d500bb",
+      "git_blob_sha1": "c153bdf8750c8d575d5c071fdd39c1e643fdd68c"
+    }
+  ]
+}

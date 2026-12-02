@@ -160,11 +160,12 @@ print('ell(epsR) lower',mp.nstr(R.lo(ellR),30))
 print('d0total',mp.nstr(d0upper,30),'dpc_total',mp.nstr(dpcupper,30))
 
 # Omitted Iphi and Ichi tails are nonnegative, so dropping them raises the determinant.
-Nupper=(R.hi(I0)+d0upper)*(R.hi(Ipc)+dpcupper)-R.lo(Iphi)*R.lo(Ichi)
-I0upper=R.hi(I0)+d0upper
-covupper=Nupper/(I0upper**2)
+I0upper=R.hi(I(R.hi(I0))+I(d0upper))
+Nupper=R.hi(I(I0upper)*(I(R.hi(Ipc))+I(dpcupper))-I(R.lo(Iphi))*I(R.lo(Ichi)))
+# For a negative numerator, an upper bound on the denominator gives the upper quotient.
+covupper=R.hi(I(Nupper)/I(I0upper)**2)
 assert R.hi(psi_a)<0 and R.hi(ell_z)<0 and R.lo(ellR)>0
-assert Nupper<0
+assert R.lo(I0)>0 and Nupper<0 and covupper<mp.mpf('-237743.17')
 print('DETERMINANT UPPER',mp.nstr(Nupper,40))
 print('FULL_NORMALIZER UPPER',mp.nstr(I0upper,40))
 print('COVARIANCE UPPER',mp.nstr(covupper,40))

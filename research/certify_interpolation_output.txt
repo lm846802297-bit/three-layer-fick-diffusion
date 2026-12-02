@@ -1,0 +1,6 @@
+PASS u>=4: logarithmic optical error bound [0.444402598340 +/- 4.49e-13]
+PASS after .65 .77 accepted cells 15657
+PASS switch .77 .92 accepted cells 20925
+PASS early .92 4 accepted cells 998
+PASS green 1.04 4 accepted cells 60466
+PASS later 0 0.0231 accepted cells 92922
