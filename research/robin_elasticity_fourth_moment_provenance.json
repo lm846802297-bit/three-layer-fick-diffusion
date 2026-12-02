@@ -21,21 +21,19 @@
     "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from base module",
     "current_environment": "ChatGPT Linux x86_64",
     "python_flint": "not installed",
-    "execution_status": "CDF-normalized fourth-moment driver written and frozen; not executed because python-flint is unavailable. Exact Fraction/80-digit Decimal CDF Gaussian and error-budget checker was executed locally and passed.",
+    "execution_status": "CDF-normalized fourth-moment Arb driver written, syntax-checked and frozen; not executed because python-flint is unavailable. Exact Fraction/80-digit Decimal CDF Gaussian and error-budget checker was executed locally and passed.",
     "cpu": "not used for numerical execution",
     "gpu": "not used"
   },
   "checks": {
-    "formula_derivation": "exact cumulant identity",
+    "formula_derivation": "exact CDF cumulant identity",
     "gaussian_polynomial": "power-zero CDF contour, P_0,4=12u^4-45u^2+105/16; exact Fraction check passed",
-    "proposed_quadrature_budget": "80-digit Decimal check with fourth-order alias maximum 121/576; total 1.6355683966236436e-9, accepted radius 1.7e-9",
+    "quadrature_budget": "80-digit Decimal; STEP=1/32; total 1.1951013814109914e-10 < 1.3e-10",
+    "cdf_factor_reuse": "matches cdf_factor in certify_first_edge_continuation.py",
+    "fourth_strip_majorant": "CDF third-moment majorant 2e4*20^8 multiplied by |p^2-u^2| <= (20+|Re y|)^2 for u<=4",
     "compact_arb_cover": "not run",
-    "optical_tail": "not included",
-    "late_time_tail": "not included",
-    "fourth_strip_majorant": "proved on u<=4 by multiplying the archived order-three bound by |p^2-u^2|<=(12+|Re y|)^2",
-    "quadrature_budget": "80-digit Decimal; 1/32 grid; total 1.1951013814109914e-10 < 1.3e-10",
-    "arb_compact_cover": "not run",
-    "cdf_factor_reuse": "matches cdf_factor in certify_first_edge_continuation.py"
+    "optical_tail": "main-path analytic bound archived separately; reflected contribution remains open",
+    "late_time_tail": "not included"
   },
   "acceptance": {
     "target": "K_theta(t)>0 on compact saddle region",
@@ -47,9 +45,9 @@
     "max_depth": 28
   },
   "limitations": [
-    "No Arb interval result or native output is claimed.",
-    "This driver covers only u in [0.65,4]; optical and late-time tails require separate certificates.",
-    "The optical tail u>4 and late-time tail u<0.65 are outside this compact-region driver."
+    "The compact CDF Arb driver has not been run because python-flint is unavailable in the current ChatGPT Linux environment.",
+    "The optical main-path derivative bound is archived separately; reflected factors e1,e2,e3 remain to be certified.",
+    "The late-time u<0.65 region remains a separate certificate."
   ],
   "cdf_normalization_source": {
     "path": "research/certify_first_edge_continuation.py",
