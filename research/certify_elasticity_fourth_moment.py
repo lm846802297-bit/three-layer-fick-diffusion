@@ -1,12 +1,11 @@
-"""Outward-Arb compact-region certificate for Robin increasing elasticity.
+"""Fourth-CDF-moment Arb certificate for Robin increasing elasticity.
 
 Run from research/ with python-flint 0.9.0:
     python certify_elasticity_fourth_moment.py --workers 4
 
-This reuses certify_interpolation.py for the frozen transfer factors and
-spectral intervals, but uses a separate 1/28 Gaussian grid and a fourth-moment
-error radius. It certifies only the compact saddle band 0.65 <= u <= 4.
-Optical and late-time tails remain separate obligations.
+This follows the CDF contour normalization in certify_first_edge_continuation.py:
+power-zero Gaussian weight and its cdf_factor. It covers the compact saddle
+band theta in [0,1], u in [0.65,4]. Optical and late-time tails are separate.
 """
 from fractions import Fraction
 from concurrent.futures import ProcessPoolExecutor
@@ -15,78 +14,62 @@ import os
 
 import certify_interpolation as base
 
-STEP = 28
+STEP = 32
 CUTOFF = 8
-ERROR_BOUND = base.dec("0.0000000017")
+ERROR_BOUND = base.dec("0.00000000013")
 ERROR = base.arb(0, ERROR_BOUND)
 
-# Extend only the local polynomial table. The archived base module is not
-# modified, preserving every previously recorded certificate.
-base.POLYS[(2, 4, 0)] = base.gaussian_poly(2, 4, 0)
-
+POLY_CDF = {k: base.gaussian_poly(0, k, 0) for k in range(5)}
 NODES4 = [
-    (
-        base.rat(j, STEP),
-        (-(base.rat(j, STEP) ** 2)).exp()
-        * (1 if j == 0 else 2)
-        / (base.arb.pi().sqrt() * STEP),
-    )
+    (base.rat(j, STEP),
+     (-(base.rat(j, STEP) ** 2)).exp() * (1 if j == 0 else 2)
+     / (base.arb.pi().sqrt() * STEP))
     for j in range(STEP * CUTOFF + 1)
 ]
 
 
+def cdf_factor(theta, p, beta, decay):
+    lz, inv_q, inv_q2, n1, v2, ve3 = base.levy_log(p, beta, decay)
+    n_full = n1 * (1 + v2 / 3) * (
+        1 - (base.rat(1, 3) + v2) / (1 + v2 / 3) * ve3
+    )
+    x_factor = (
+        (1 + base.GROUND * inv_q2) * (1 + ve3)
+        / ((1 + base.rat(4, 5) * inv_q) * (1 + base.B * inv_q2) * n_full)
+    )
+    return (theta * lz).exp() * x_factor
+
+
 def fourth_error_bound():
-    a = base.rat(1, 3)
-    pi = base.arb.pi()
-    strip_norm = 10**4 * 12**11 * 2 * (a * a + base.rat(121, 576)).exp()
+    a, pi = base.rat(1, 3), base.arb.pi()
+    strip_norm = 2 * 10**4 * 20**10 * (a * a + base.rat(1, 16)).exp()
     alias = 2 * strip_norm / ((2 * pi * a * STEP).exp() - 1)
     tail = (
-        2
-        * 10**4
-        * 12**11
-        * (-64 + base.rat(22, 3)).exp()
-        / (16 - base.rat(11, 12))
+        2 * 10**4 * 20**10 * (-64 + base.rat(4)).exp()
+        / (16 - base.rat(1, 2))
     )
     total = alias + tail
     assert total < ERROR_BOUND, total
     return total
 
 
-def as_arb(q):
-    return base.rat(q.numerator, q.denominator)
+def polynomial_cdf(k, u):
+    return sum((coefficient * u**power for power, coefficient in POLY_CDF[k]), base.ZERO)
 
 
 def fourth_moments(theta, u):
-    """Return J_0,...,J_4 for the combined X+Z_theta CDF transform."""
-    d = base.DX + theta * base.DELTA
-    speed = d / (2 * u)
-    decay = (u.lower() / speed.upper()).lower()
-    J = [base.polynomial(2, k, 0, u) for k in range(5)]
-
+    dtheta = base.DX + theta * base.DELTA
+    beta = dtheta / (2 * u)
+    decay = (u.lower() / beta.upper()).lower()
+    J = [polynomial_cdf(k, u) for k in range(5)]
     for y, weight in NODES4:
         p = base.acb(u, y)
-        lz, h, h2, n1, v2, ve3 = base.levy_log(p, speed, decay)
-        change = (theta * lz).expm1()
-
-        ng = n1 * (1 + v2 / 3) * (
-            1 - (base.rat(1, 3) + v2) / (1 + v2 / 3) * ve3
-        )
-        xlaw = (
-            (1 + base.GROUND * h2)
-            * (1 + base.C * h2)
-            * (1 + ve3)
-            / ((1 + base.rat(4, 5) * h) * (1 + base.B * h2) * ng)
-        )
-        change = (1 + change) * xlaw - 1
-
-        gauss = weight * (p / u) ** 2
-        jc = gauss * change
+        factor = cdf_factor(theta, p, beta, decay)
+        jc = weight * (factor - 1)
         centered = base.acb(-y * y, 2 * u * y)
-
         for k in range(5):
             J[k] += jc.real
             jc *= centered
-
     return [v + ERROR for v in J]
 
 
@@ -94,22 +77,21 @@ def elasticity_box(theta, u):
     J = fourth_moments(theta, u)
     if not J[0] > 0:
         return None
-
     m = [v / J[0] for v in J]
     k2 = m[2] - m[1] ** 2
     k3 = m[3] - 3 * m[1] * m[2] + 2 * m[1] ** 3
     k4 = m[4] - 4 * m[1] * m[3] - 3 * m[2] ** 2 + 12 * m[1] ** 2 * m[2] - 6 * m[1] ** 4
-
     if not k2 < 0:
         return None
-
     t = ((base.DX + theta * base.DELTA) / (2 * u)) ** 2
-    # K_theta = A_theta^2 e_theta', and A_theta=-kappa_2.
     eprime = t * (k3 * k3 - k2 * k4) / (k2 * k2) - k3 / k2
-    Kscaled = eprime
-    if Kscaled > 0:
+    if eprime > 0:
         return t, k2, eprime
     return None
+
+
+def as_arb(q):
+    return base.rat(q.numerator, q.denominator)
 
 
 def visit(theta_a, theta_b, u_a, u_b, depth=0, max_depth=28):
@@ -118,13 +100,11 @@ def visit(theta_a, theta_b, u_a, u_b, depth=0, max_depth=28):
     result = elasticity_box(theta, u)
     if result is not None:
         return 1, result[2].lower()
-
     if depth >= max_depth:
         raise RuntimeError(
-            "unresolved Arb box: "
-            f"theta=[{theta_a},{theta_b}], u=[{u_a},{u_b}], depth={depth}"
+            f"unresolved Arb box: theta=[{theta_a},{theta_b}], "
+            f"u=[{u_a},{u_b}], depth={depth}"
         )
-
     theta_width = float(theta_b - theta_a)
     u_relative_width = float((u_b - u_a) / ((u_a + u_b) / 2))
     if theta_width >= u_relative_width:
@@ -139,8 +119,7 @@ def visit(theta_a, theta_b, u_a, u_b, depth=0, max_depth=28):
 
 
 def worker(args):
-    theta_a, theta_b, u_a, u_b, max_depth = args
-    return visit(theta_a, theta_b, u_a, u_b, 0, max_depth)
+    return visit(*args[:4], depth=0, max_depth=args[4])
 
 
 def main():
@@ -150,28 +129,21 @@ def main():
     parser.add_argument("--u-pieces", type=int, default=32)
     parser.add_argument("--max-depth", type=int, default=28)
     args = parser.parse_args()
-
     total_error = fourth_error_bound()
-    print("FOURTH_MOMENT_ERROR_BOUND", total_error)
+    print("FOURTH_CDF_MOMENT_ERROR_BOUND", total_error)
     print("COMPACT_REGION", "theta=[0,1]", "u=[0.65,4]")
-
     tasks = []
     for i in range(args.theta_pieces):
-        ta = Fraction(i, args.theta_pieces)
-        tb = Fraction(i + 1, args.theta_pieces)
+        ta, tb = Fraction(i, args.theta_pieces), Fraction(i + 1, args.theta_pieces)
         for j in range(args.u_pieces):
             ua = Fraction(65, 100) + Fraction(335, 100) * Fraction(j, args.u_pieces)
             ub = Fraction(65, 100) + Fraction(335, 100) * Fraction(j + 1, args.u_pieces)
             tasks.append((ta, tb, ua, ub, args.max_depth))
-
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(worker, tasks))
-
-    cells = sum(v[0] for v in results)
-    margin = min(v[1] for v in results)
-    print("PASS_COMPACT_ELASTICITY_BOXES", cells)
-    print("MINIMUM_CERTIFIED_EPRIME_LOWER", margin)
-    print("SCOPE: compact saddle region only; optical and late-time tails are not certified here")
+    print("PASS_COMPACT_CDF_ELASTICITY_BOXES", sum(v[0] for v in results))
+    print("MINIMUM_CERTIFIED_EPRIME_LOWER", min(v[1] for v in results))
+    print("SCOPE: compact CDF saddle region only; optical and late-time tails not certified")
 
 
 if __name__ == "__main__":
