@@ -3,11 +3,11 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/certify_elasticity_fourth_moment.py",
-    "git_blob_sha1": "200f7597e339bcb6c23745dbb40abb3442ca8d3f"
+    "git_blob_sha1": "fe02a324eb3bb136b90ac8cdfa8198048cf570d1"
   },
   "input": {
     "path": "research/robin_elasticity_fourth_moment_input.json",
-    "git_blob_sha1": "93a1b796126173c20bf1e5fa6595db48d92960cc"
+    "git_blob_sha1": "72dfa18d7620a095561e08447cb4b04a5f35007d"
   },
   "reused_source": {
     "path": "research/certify_interpolation.py",
@@ -15,24 +15,27 @@
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "c60adbfd3a634c09f92af959030a6ef810652036"
+    "git_blob_sha1": "dff46cd96c6292fa6d1cecbc1937199873bf29f7"
   },
   "runtime": {
     "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from base module",
     "current_environment": "ChatGPT Linux x86_64",
     "python_flint": "not installed",
-    "execution_status": "not run; package index unavailable and raw GitHub host inaccessible from container",
+    "execution_status": "CDF-normalized fourth-moment driver written and frozen; not executed because python-flint is unavailable. Exact Fraction/80-digit Decimal CDF Gaussian and error-budget checker was executed locally and passed.",
     "cpu": "not used for numerical execution",
     "gpu": "not used"
   },
   "checks": {
     "formula_derivation": "exact cumulant identity",
-    "gaussian_polynomial": "independently checked with exact Fraction arithmetic",
+    "gaussian_polynomial": "power-zero CDF contour, P_0,4=12u^4-45u^2+105/16; exact Fraction check passed",
     "proposed_quadrature_budget": "80-digit Decimal check with fourth-order alias maximum 121/576; total 1.6355683966236436e-9, accepted radius 1.7e-9",
     "compact_arb_cover": "not run",
     "optical_tail": "not included",
     "late_time_tail": "not included",
-    "fourth_strip_majorant": "proved on u<=4 by multiplying the archived order-three bound by |p^2-u^2|<=(12+|Re y|)^2"
+    "fourth_strip_majorant": "proved on u<=4 by multiplying the archived order-three bound by |p^2-u^2|<=(12+|Re y|)^2",
+    "quadrature_budget": "80-digit Decimal; 1/32 grid; total 1.1951013814109914e-10 < 1.3e-10",
+    "arb_compact_cover": "not run",
+    "cdf_factor_reuse": "matches cdf_factor in certify_first_edge_continuation.py"
   },
   "acceptance": {
     "target": "K_theta(t)>0 on compact saddle region",
@@ -47,5 +50,31 @@
     "No Arb interval result or native output is claimed.",
     "This driver covers only u in [0.65,4]; optical and late-time tails require separate certificates.",
     "The optical tail u>4 and late-time tail u<0.65 are outside this compact-region driver."
-  ]
+  ],
+  "cdf_normalization_source": {
+    "path": "research/certify_first_edge_continuation.py",
+    "git_blob_sha1": "0f7e670f08d4b40a221121a64f8ffc12ffaa39f9"
+  },
+  "quadrature": {
+    "step": "1/32",
+    "cutoff": 8,
+    "strip_half_width": "1/3",
+    "majorant": "2e4*(20+|Re y|)^10",
+    "alias_bound": "3.8112088378573725523722202350789393489382315205511515956030955572370879418630403e-12",
+    "tail_bound": "1.1569892930324176550467693403815362608302552337218736928776873024583880871451585e-10",
+    "total_bound": "1.1951013814109913805704915427323256543196375489273852088337182580307589665637889e-10",
+    "applied_radius": "1.3e-10"
+  },
+  "scope": {
+    "included": "theta in [0,1], u in [0.65,4], CDF power-zero contour",
+    "excluded": [
+      "optical u>4",
+      "late-time u<0.65"
+    ],
+    "acceptance": [
+      "J0>0",
+      "kappa2<0",
+      "e_theta'>0"
+    ]
+  }
 }
