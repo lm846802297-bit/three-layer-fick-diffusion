@@ -3,13 +3,13 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_fourth_moment_check.py",
-    "git_blob_sha1": "29c4e058ca691ab01550964c8261f330b7472f90",
-    "sha256": "c36ceb96c7fe67f07f0a11e5391194eec05f468a89bae940b7838b82d216558f"
+    "git_blob_sha1": "456379a089c8370c8bebf27701b896bca98f1d36",
+    "sha256": "7196679306c8468d92050838a86a86e197d6bf47f8682ec9f91c66635f7f094a"
   },
   "native_output": {
     "path": "research/robin_elasticity_fourth_moment_check_output.txt",
-    "git_blob_sha1": "129af6344ebe82cf86e3a2467e4a85b4d7877335",
-    "sha256": "d8667824da81c608233e52a2a4b8eabd8abe3234c8ae85587f0dc16488275f7f"
+    "git_blob_sha1": "c462925c1cbf46d5d18fa7a599a4d593ad8f13a1",
+    "sha256": "1cefd64d73a37ead70bf51b08fbed72e4669c3e6816b57eedff973c0d5abf9a6"
   },
   "derivation_note": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
@@ -45,16 +45,17 @@
     "full_K_theta_sign_certificate": false,
     "symbolic_gaussian_moments_orders_0_to_4": true,
     "eighty_digit_decimal_error_budget": true,
-    "compact_arb_cover": false
+    "compact_arb_cover": false,
+    "compact_strip_majorant": true
   },
   "results": {
     "fourth_gaussian_polynomial": "12 u^4 - 195 u^2 + 4305/16 - 945/(32 u^2)",
     "alias_bound": "1.3002375282452593957806771145745207406038254769639353838794715411695090962019519e-9",
     "tail_bound": "2.4182752561404030727894362032471261546230232664074169495480876966374239790491776e-10",
-    "total": "1.5420650538592997030596207348992333560661278036046770788342803108332514941068697e-9"
+    "total": "1.5420650538592997030596207348992333560661278036046770788342803108332514941068697e-9",
+    "scope": "symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate"
   },
   "limitations": [
-    "This check validates the exact Gaussian polynomial and high-precision evaluation of the proposed quadrature budget only.",
     "No Arb interval calculation of J0,...,J4 or K_theta was run.",
     "No global increasing-elasticity theorem is claimed.",
     "The fourth-moment Arb compact-region driver and its interval boxes have not been run; no K_theta positivity conclusion is claimed."
