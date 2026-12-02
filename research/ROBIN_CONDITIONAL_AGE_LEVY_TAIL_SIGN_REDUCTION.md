@@ -410,3 +410,49 @@ The new compact ratio Arb driver checks
 It uses only four CDF moments \(J_0,\ldots,J_3\). The optical seam requires \(q_2<0.022\), \(q_3<0.013\), which would give \(2.968<e<3.050\).
 
 The current interval diagnostics show 40 ratio point boxes inside \([2.9435319,3.0954564]\) and 42 direct \(B\)-bracket point boxes strictly negative, with the closest upper endpoint below \(-939.39\). The continuous Arb cover and complete-transfer optical tail are still pending. After they pass, the remaining task is the sign of the weighted integral (4.2); the one-crossing property alone does not settle its sign.
+
+
+## 14. Weighted spectral integral reduced to two Robin bands
+
+Using the certified theorem-window single crossing, define
+\[
+M_\theta(u,t)=\int_0^t e^{ux}H_{\theta,t}(x)\,dx,\qquad
+Q_{u,\theta}(t)=-u e^{-ut}M_\theta(u,t).
+\]
+The one-crossing sign pattern implies that \(Q_{u,\theta}\) has at most one negative-to-positive sign change as \(u\) increases. Thus
+\[
+Q_{\rho_3,\theta}(t)>0
+\Longrightarrow
+Q_{u,\theta}(t)>0\quad(u\ge\rho_3).
+\]
+Since
+\[
+J_\theta''(t)=\sum_{j\ge2}
+\int_{\rho_j}^{\sigma_j}\frac{Q_{u,\theta}(t)}u\,du,
+\]
+all spectral bands \(j\ge3\) are then nonnegative. It is sufficient to establish
+\[
+Q_{\rho_3,\theta}(t)>0,\qquad
+\int_{\rho_2}^{\sigma_2}\frac{Q_{u,\theta}(t)}u\,du+
+\int_{\rho_3}^{\sigma_3}\frac{Q_{u,\theta}(t)}u\,du>0.
+\]
+The first band is allowed to be negative; the second band compensates it.
+
+A sharper scalar lobe bound follows by setting \(x_0\) to the unique zero of \(H_{\theta,t}\), \(\delta=t-x_0\), and \(G(u)=e^{-ux_0}M_\theta(u,t)\). Then \(G'(u)<0\), and for any \(u_0\in[\rho_3,\sigma_3]\),
+\[
+\begin{aligned}
+J_\theta''(t)\ge{}&
+\frac{Q_{u_0,\theta}(t)}{u_0\delta}
+\left(1-e^{-(\sigma_3-u_0)\delta}\right)\\
+&-\frac{[-Q_{\rho_2,\theta}(t)]_+}{\rho_2\delta}
+\left(1-e^{-(\sigma_2-\rho_2)\delta}\right).
+\end{aligned}
+\]
+If a fixed \(\epsilon\) satisfies \(H_{\theta,t}(\epsilon)<0\), then \(x_0<\epsilon\) and the moving \(\delta\) can be eliminated by using \(t-\epsilon<\delta<t\). This gives a scalar continuous-certification target involving only \(H(\epsilon)\), \(Q_{\rho_2}\), \(Q_{\rho_3}\), and \(Q_{u_0}\).
+
+For \(\theta=1\), the archived \(N=800\) finite-mode 201-point diagnostic gives
+\[
+\min Q_{\rho_3,1}=374.0661,\qquad
+\min(B_2+B_3)=1572.1493
+\]
+on \(0.01103\le t\le0.025\). The \(N=400\) diagnostic is consistent. These are finite-mode point-grid results; the uniform \(\theta,t\) interval certification remains the next task.
