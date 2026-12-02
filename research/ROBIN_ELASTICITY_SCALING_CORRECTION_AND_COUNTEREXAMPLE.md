@@ -102,3 +102,23 @@ u\ge\frac{d_\theta}{2\sqrt{0.025}},\qquad u\le4,
 with the optical \(u>4\) tail handled separately.
 
 The negative-\(D\) box has \(t\simeq0.097656\), and the \(H\) sign witness uses \(t=0.14\). Both lie outside the theorem-relevant time window. They invalidate the unrestricted global auxiliary claims, but do not refute the sufficient condition on the required bridge. The fourth-moment Arb driver and its input have now been narrowed to this theorem wedge. The actual Arb cover remains unrun in the current Linux environment.
+
+
+## 7. New theorem-window route: two-sided elasticity rather than monotonicity
+
+The negative-\(D_\theta\) boxes now extend into the original finite-time bridge. In the \(5\times3\) point grid \(\theta\in\{0,0.25,0.5,0.75,1\}\), \(t\in\{0.0231,0.024,0.025\}\), 12 boxes are negative and 3 positive. This definitively rules out \(e_\theta'\ge0\) as the uniform bridge condition.
+
+A sharper sufficient condition is available. If
+\[
+2.9\le e_\theta(s)\le3.2\qquad(0<s\le t),
+\]
+then
+\[
+-\frac{B_{\theta,t}(x)}{A_\theta(x)^2}
+\ge\frac6{19}\left[1-\left(\frac xt\right)^{19/10}\right]>0.
+\]
+Therefore \(\Xi_{\theta,t}\) decreases strictly and \(H_{\theta,t}\) has exactly one positive-to-negative crossing.
+
+The current point-parameter interval diagnostics give \(2.9435319\le e\le3.0954564\) on 40 points including the \(u=4\) seam. A separate 42-point interval grid gives \(B<0\) throughout its sampled early, middle and near-diagonal points; the largest upper endpoint is below \(-939.39\). These diagnostics support the two-sided criterion. The continuous compact Arb cover and complete optical-tail transfer bounds remain to be executed.
+
+The next calculation is now the four-moment Arb ratio cover, not another fourth-moment scan. The weighted spectral integral and original unimodality theorem remain the final targets.
