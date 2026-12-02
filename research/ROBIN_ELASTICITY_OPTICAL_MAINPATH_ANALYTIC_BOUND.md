@@ -227,3 +227,60 @@ gives
 \le0.989786837831<1.
 \]
 Thus the remaining reflected-path proof has a concrete uniform target: each of its second-, third-, and fourth-order dimensionless logarithmic derivative bounds must be at most \(4\times10^{-3}\). This target is for the full \(e_1,e_2,e_3\) combination, including the \(\theta\)-dependent cancellations in \(n_1\) and \(v_2\).
+
+
+## 7. Corrected reflection bound with the main-path coefficient convolution
+
+A re-audit of the earlier standalone first-reflection calculation found that the inverse-Laplace correction must include the product of the main-path factor \(R_\theta(h)\) with the reflected factor. The earlier \(w(h)\)-only estimate is retained as a local factor diagnostic and is not used as the full CDF reflection certificate.
+
+The corrected exact-rational calculation expands
+\[
+R_\theta(h)\,n_1^{\theta-1}
+=R_\theta(h)\sum_{m\ge0}
+\frac{(1-\theta)_m}{m!}
+\left(\frac9{11}w(h)e^{-L_1q}\right)^m,
+\qquad L_1=\frac5{33}.
+\]
+For \(m=1\), coefficients \(c_0,\ldots,c_{16}\) of \(R_\theta\) are bounded by the Bernstein enclosure already used in the main-path certificate, and are convolved with the exact absolute coefficient bounds of \(w(h)\). The remaining coefficient tail uses
+\[
+|R_\theta(h)|<9,\qquad
+\left|\frac9{11}w(h)\right|\le1
+\quad (|h|=1/8),
+\]
+so its Cauchy coefficient bound is \(9\,8^n\).
+
+For every \(m\ge2\), the same Cauchy bound applies directly to
+\(R_\theta(h)(9w(h)/11)^m\). The shifted exponential parameter obeys
+\[
+z_m=u^2\left[\left(1+\frac{mL_1}{d_\theta}\right)^2-1\right]
+\ge16\left[\left(1+\frac{10m}{33}\right)^2-1\right].
+\]
+The \(m\ge2\) series is summed with an exact rational geometric majorant. The resulting outward bounds for the dimensionless CDF derivatives \(W^{(k)}\), \(k=0,1,2,3\), after adding the main path and all \(n_1^{\theta-1}\) powers, are
+\[
+\begin{aligned}
+W_0&<0.06629547720853,\\
+W_1&<0.07253575116944,\\
+W_2&<0.01429212679087,\\
+W_3&<0.00721936275373.
+\end{aligned}
+\]
+Applying the logarithmic derivative identities directly to
+\(F/F_0=1+W\), rather than adding separate logarithmic corrections, gives
+\[
+\boxed{
+q_2^{(\mathrm{main}+n_1)}<0.02134201692431,\qquad
+q_3^{(\mathrm{main}+n_1)}<0.01223703946311.
+}
+\]
+The remaining budgets for the \(v_2/e_2\), \(v e_3\), and associated transmission-denominator contributions are therefore
+\[
+\boxed{
+\delta q_2<6.579831\times10^{-4},\qquad
+\delta q_3<7.629606\times10^{-4}.
+}
+\]
+
+The calculation uses only exact Fraction arithmetic and 80-digit Decimal output. Its source, input, native output and provenance are archived as
+robin_elasticity_first_reflection_full_mainpath_bounds.*.
+
+**Scope:** this closes the main-path convolution with every power in \(n_1^{\theta-1}\). The \(v_2/e_2\) and \(v e_3\) paths and the remaining transmission-matrix denominator terms are still required for the complete optical-tail certificate.
