@@ -81,7 +81,13 @@ The existing trapezoidal/strip argument bounds the order-three normalized non-Ga
 \[
 10^4(12+|y|)^9
 \]
-on the analytic strip \(|\Im y|\le1/3\). The fourth centered multiplier adds at most two polynomial degrees; the corresponding target bound is
+on the analytic strip \(|\Im y|\le1/3\). On the finite saddle bands \(u\le4\),
+\[
+|p^2-u^2|=|-y^2+2iuy|
+\le |y|^2+8|y|
+\le (12+|\Re y|)^2
+\]
+(the strip width is included in the slack). Thus the fourth centered multiplier adds at most two polynomial degrees; the corresponding target bound is
 \[
 10^4(12+|y|)^{11}.
 \]
@@ -110,7 +116,7 @@ so
 \boxed{E_4<1.6\times10^{-9}.}
 \tag{4.1}
 \]
-This is a proposed outward-error budget conditional on extending the existing holomorphic strip majorant to the fourth multiplier. The old \(10^{-6}\) error radius and \(1/24\) grid are not reused for \(J_4\).
+This is a proposed outward-error budget for the finite saddle bands \(u\le4\), conditional on verifying the same holomorphic strip majorant for the full fourth-order normalized transfer integrand. It does not cover the optical tail \(u>4\), which needs a separately differentiated endpoint estimate. The old \(10^{-6}\) error radius and \(1/24\) grid are not reused for \(J_4\).
 
 The fourth-moment implementation should use its own nodes and error radius; changing the shared interpolation constants would invalidate the already archived output and require all dependent certificates to be rerun.
 
