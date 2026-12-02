@@ -113,6 +113,8 @@ def main():
  print("complete_total_Wjet_k0_to_k3",*[dec(v) for v in W])
  print("complete_q2_q3",dec(q2),dec(q3))
  print("margins_to_targets",dec(F("0.022")-q2),dec(F("0.013")-q3))
+ assert W_other<F("0.0000000003")
+ assert q2<F("0.021343") and q3<F("0.012238")
  assert q2<F("0.022") and q3<F("0.013")
 
 if __name__=='__main__':main()
