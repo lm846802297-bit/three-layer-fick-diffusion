@@ -80,5 +80,10 @@
       "compact/intermediate Arb box coverage"
     ],
     "interpretation": "This is a rigorous first-reflection component bound. It does not certify the complete optical tail or the full K_theta positivity statement."
+  },
+  "status": "LEGACY_COMPONENT_DIAGNOSTIC_ONLY",
+  "superseded_by": {
+    "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_provenance.json",
+    "reason": "The earlier standalone first-reflection estimate bounded w(h) without explicitly convolving the main-path factor R_theta(h). It is retained as a local factor diagnostic; use the full-mainpath-convolved certificate for CDF-level q2,q3 budgeting."
   }
 }
