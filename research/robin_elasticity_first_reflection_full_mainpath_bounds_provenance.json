@@ -3,12 +3,13 @@
   "branch": "research/robin-continuation-2026-12-02",
   "source": {
     "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds.py",
-    "sha256": "064f7b20052e927f2f7222fc3dac1f292bee24ec01d8a9a606441715b11f120d",
-    "git_blob_sha1": "e8814b70f836a938c04e94f887fb83cac607e91d"
+    "sha256": "18ad74cbde08ddf31b61d829480c3ba107fc2bfef00ee3b211921fe88b30f4ea",
+    "git_blob_sha1": "14cbbde0c868b65be51c939073b5b044b29dcf5a"
   },
   "input": {
     "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_input.json",
-    "sha256": "TO_BE_FILLED"
+    "sha256": "e6d4dbf8efe4f389e37e4448b5e68ed8ed31d86df6f2c0180afc16a73d2b0281",
+    "git_blob_sha1": "c7e567c028c3ec5738e1e53e9f01e9b2b4882739"
   },
   "output": {
     "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_output.txt",
@@ -16,10 +17,22 @@
     "git_blob_sha1": "85ba561fb53401c531d6aab0def55c1891e755d8"
   },
   "reused_sources": {
-    "mainpath_source": {"path":"research/robin_elasticity_optical_mainpath_bounds.py","git_blob_sha1":"70ee0d7fff47dea142d9e89a08d2153bab29c8c3"},
-    "mainpath_output": {"path":"research/robin_elasticity_optical_mainpath_bounds_output.txt","git_blob_sha1":"160499792dbe3c1125aa993564149d223065a715"},
-    "mainpath_derivation": {"path":"research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md","git_blob_sha1":"b80e2a5581f23267ad01eb73613c9cfeea854aaa"},
-    "legacy_first_reflection_source_not_used_for_full_bound": {"path":"research/robin_elasticity_first_reflection_bounds.py","git_blob_sha1":"ab82c3dbbe972467ef12a2373afcc11e12d66b7f"}
+    "mainpath_source": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds.py",
+      "git_blob_sha1": "70ee0d7fff47dea142d9e89a08d2153bab29c8c3"
+    },
+    "mainpath_output": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
+      "git_blob_sha1": "160499792dbe3c1125aa993564149d223065a715"
+    },
+    "mainpath_derivation": {
+      "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
+      "git_blob_sha1": "b80e2a5581f23267ad01eb73613c9cfeea854aaa"
+    },
+    "legacy_first_reflection_source_not_used_for_full_bound": {
+      "path": "research/robin_elasticity_first_reflection_bounds.py",
+      "git_blob_sha1": "ab82c3dbbe972467ef12a2373afcc11e12d66b7f"
+    }
   },
   "runtime": {
     "python": "3.13.5",
@@ -29,7 +42,8 @@
     "gpu": "not used",
     "libraries": "Python standard library only",
     "arithmetic": "fractions.Fraction exact rational bounds; Decimal precision 80",
-    "command": "python robin_elasticity_first_reflection_full_mainpath_bounds.py"
+    "command": "python robin_elasticity_first_reflection_full_mainpath_bounds.py",
+    "reproduction": "The exact archived source was rerun locally; its Git blob SHA-1 matches the archived file."
   },
   "results": {
     "theta_subdivision": 10000,
@@ -40,7 +54,12 @@
   },
   "scope": {
     "included": "main-path rational CDF transfer factor convolved with every m>=1 power in n1^(theta-1)",
-    "excluded": ["v2/e2 reflected factor","v*e3 reflected factor","final transmission-matrix denominator corrections"],
+    "excluded": [
+      "v2/e2 reflected factor",
+      "v*e3 reflected factor",
+      "final transmission-matrix denominator corrections"
+    ],
     "status": "partial optical-tail certificate; not the full q2,q3 bound"
-  }
+  },
+  "legacy_note": "The earlier first-reflection-only script did not include the main-path coefficient convolution. This full-mainpath-convolved certificate supersedes that estimate for the n1 reflection family."
 }
