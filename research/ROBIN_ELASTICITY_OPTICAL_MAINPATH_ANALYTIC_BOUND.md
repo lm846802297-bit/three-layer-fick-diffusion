@@ -284,3 +284,52 @@ The calculation uses only exact Fraction arithmetic and 80-digit Decimal output.
 robin_elasticity_first_reflection_full_mainpath_bounds.*.
 
 **Scope:** this closes the main-path convolution with every power in \(n_1^{\theta-1}\). The \(v_2/e_2\) and \(v e_3\) paths and the remaining transmission-matrix denominator terms are still required for the complete optical-tail certificate.
+
+
+## 8. Complete optical-tail closure
+
+The remaining \(v_2/e_2\), \(v e_3\), and final transmission-denominator contributions are now included. Write the exact residual factor as
+\[
+G_\theta(y,z)=
+(1+y)^\theta(1-z)^{-\theta}
+\frac{1+z}{(1+y/3)\left[1-\frac{1/3+y}{1+y/3}z\right]},
+\qquad y=v_2,\quad z=v e_3.
+\]
+On the Cauchy polydisk \(|y|,|z|\le1/2\),
+\[
+|G_\theta(y,z)|\le\frac{54}{5}<11,
+\]
+so its Taylor coefficients satisfy
+\[
+|g_{ab}(\theta)|\le11\,2^{a+b}.
+\]
+The remaining rational prefactors obey
+\[
+|R_2(h,e_1)|<\frac{21}{20},\qquad |v(h)|\le3
+\quad (|h|=1/8,\ |e_1|\le1/10).
+\]
+After expanding \(R_2^a\) in \(e_1\), every residual path has length
+\[
+L=aL_2+bL_3+(m+k)L_1,\qquad a+b\ge1,
+\]
+and its coefficient is bounded by
+\[
+99\left(\frac{21}{10}\right)^a6^b10^k.
+\]
+The path sum is controlled by the four exact geometric ratios \(r_1,r_2,r_3,r_{L_3}\), yielding \(M_{\rm path}<1000\). The shifted inverse-Laplace derivative envelope then gives
+\[
+t^k|W_{\rm other}^{(k)}|<3\times10^{-10},
+\qquad k=0,1,2,3.
+\]
+Combining these residual jets with the main-path-plus-\(n_1\) CDF jets and propagating through \(\log(1+W)\) gives the complete bounds
+\[
+\boxed{
+q_2<0.021343,\qquad q_3<0.012238.
+}
+\]
+Thus the full optical tail \(u\ge4\) satisfies the two-sided elasticity condition
+\[
+\boxed{2.96834375\le e_\theta(t)\le3.0497491.}
+\]
+The exact-rational source, input, outward summary and provenance are archived in
+robin_elasticity_complete_optical_q2q3_bounds.*. The optical-tail part of the two-sided elasticity proof is closed; only the compact continuous Arb cover remains.
