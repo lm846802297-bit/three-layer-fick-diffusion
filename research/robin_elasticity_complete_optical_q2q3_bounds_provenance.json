@@ -1,0 +1,78 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifacts": {
+    "source": {
+      "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
+      "git_blob_sha1": "e4e312bc89312420abbc6b6e77defa26fda7d9cb"
+    },
+    "input": {
+      "path": "research/robin_elasticity_complete_optical_q2q3_bounds_input.json",
+      "git_blob_sha1": "1b2a07fae0ff850a4c9c8bd861ae46f71d193fed"
+    },
+    "output": {
+      "path": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
+      "git_blob_sha1": "59ab4c4fc5e77fffba18e6da85f9cae624558261",
+      "kind": "outward-rounded acceptance summary; the exact-rational script prints the full diagnostic details"
+    }
+  },
+  "reused_sources": {
+    "mainpath_convolved_n1_certificate": {
+      "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_provenance.json",
+      "git_blob_sha1": "d926d05b9d255982ba7b5ecc1ed3c012eeb368ed"
+    },
+    "mainpath_source": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds.py",
+      "git_blob_sha1": "70ee0d7fff47dea142d9e89a08d2153bab29c8c3"
+    },
+    "mainpath_output": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
+      "git_blob_sha1": "160499792dbe3c1125aa993564149d223065a715"
+    },
+    "mainpath_derivation": {
+      "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
+      "git_blob_sha1": "792e6fffa48453d20767f2c851fa27eaddc9e4a1"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "libraries": "Python standard library only",
+    "arithmetic": "fractions.Fraction exact rational arithmetic; Decimal precision 80",
+    "command": "python robin_elasticity_complete_optical_q2q3_bounds.py"
+  },
+  "analytic_certificate": {
+    "parameter_domain": "theta in [0,1], u>=4",
+    "exact_factorization": "R_theta(h)*n1^(theta-1)*G_theta(v2,v*e3)",
+    "included": "all n1 powers, v2/e2 reflected path, v*e3 path, and all transmission-matrix denominator factors",
+    "path_coefficient_sum_bound": "M_path<1000",
+    "other_reflection_dimensionless_Wjet_bound": "W_other,k<3e-10 for k=0,1,2,3",
+    "final_dimensionless_CDF_Wjet_bounds": [
+      "0.066295478",
+      "0.072535752",
+      "0.014292128",
+      "0.007219364"
+    ],
+    "q2_upper": "0.021343",
+    "q3_upper": "0.012238",
+    "q2_target": "0.022",
+    "q3_target": "0.013",
+    "q2_margin_lower": "0.000657",
+    "q3_margin_lower": "0.000762"
+  },
+  "checks": {
+    "exact_rational_path_majorants": true,
+    "cauchy_disks_and_denominators": true,
+    "all_reflection_path_families_included": true,
+    "log_derivative_propagation_from_total_CDF_W": true,
+    "q2_below_target": true,
+    "q3_below_target": true
+  },
+  "scope": {
+    "certified": "complete optical-tail q2 and q3 bounds for the full transfer factor on theta in [0,1], u>=4",
+    "not_certified": "compact theta-u continuous Arb ratio cover; final global one-crossing theorem and weighted Robin spectral integral"
+  }
+}
