@@ -48,7 +48,13 @@
     "status": "complete transfer-factor optical tail certified, including all n1 powers, v2/e2, v*e3 and transmission denominators",
     "certificate_source": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
     "certificate_output": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
-    "certificate_provenance": "research/robin_elasticity_complete_optical_q2q3_bounds_provenance.json"
+    "certificate_provenance": "research/robin_elasticity_complete_optical_q2q3_bounds_provenance.json",
+    "certificate_blobs": {
+      "source": "736c7fa6e43823657a2a663d41024875c2540b94",
+      "input": "1b2a07fae0ff850a4c9c8bd861ae46f71d193fed",
+      "output": "59ab4c4fc5e77fffba18e6da85f9cae624558261",
+      "provenance": "565e559815851a29842186b2216666ac2a21142e"
+    }
   },
   "limitations": [
     "The compact continuous Arb cover has not been run.",
