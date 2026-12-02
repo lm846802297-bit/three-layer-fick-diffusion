@@ -45,80 +45,77 @@ Hence the exact interval target is
 \]
 This form avoids differentiating the quotient \(f_\theta/F_\theta\) repeatedly and preserves a common normalization of all five moments.
 
-## 3. Fourth Gaussian moment removed analytically
+## 3. Fourth Gaussian moment in the CDF normalization
 
-The current transfer-matrix quadrature uses \(p=u+iy\), with
+The target moments are CDF derivative moments, with the same contour normalization as `certify_first_edge_continuation.py`. In particular, the Gaussian factor has **power zero**; the centered multiplier is
 \[
-p^2-u^2=-y^2+2iuy.
+p^2-u^2=-y^2+2iuy,\qquad p=u+iy.
 \]
-The analytic Gaussian contribution to the fourth moment is obtained by averaging
+Thus
 \[
-\left(\frac pu\right)^2(p^2-u^2)^4
+P_{0,k}(u)=\mathbb E\left[(-y^2+2iuy)^k\right],
+\qquad y\sim\pi^{-1/2}e^{-y^2}dy.
 \]
-against \(e^{-y^2}/\sqrt\pi\). Direct expansion gives
-\[
-\boxed{
-P_{2,4}(u)
-=12u^4-195u^2+\frac{4305}{16}
--\frac{945}{32u^2}.
-}
-\tag{3.1}
-\]
-For reference, the preceding polynomials are
+The exact polynomials through fourth order are
 \[
 \begin{aligned}
-P_{2,0}(u)&=1-\frac1{2u^2},\\
-P_{2,1}(u)&=-\frac52+\frac3{4u^2},\\
-P_{2,2}(u)&=-2u^2+\frac{39}{4}-\frac{15}{8u^2},\\
-P_{2,3}(u)&=21u^2-\frac{375}{8}+\frac{105}{16u^2}.
+P_{0,0}(u)&=1,\\
+P_{0,1}(u)&=-\frac12,\\
+P_{0,2}(u)&=\frac34-2u^2,\\
+P_{0,3}(u)&=9u^2-\frac{15}{8},\\
+\boxed{P_{0,4}(u)}&\boxed{=12u^4-45u^2+\frac{105}{16}.}
 \end{aligned}
+\tag{3.1}
 \]
-Thus the existing Gaussian polynomial generator can produce the new \(k=4\) term without any new special-function machinery. The moment accumulator must be extended from \(J_0,\ldots,J_3\) to \(J_0,\ldots,J_4\), and its centered-multiplier loop from four to five iterations.
+These are the Gaussian terms that must be removed analytically before quadrature. The earlier power-two polynomial \(P_{2,4}\) belongs to a different contour normalization and is not used for the CDF certificate.
 
-## 4. Quadrature-error budget for the fourth moment
+## 4. Corrected CDF quadrature-error budget
 
-The existing trapezoidal/strip argument bounds the order-three normalized non-Gaussian integrand by
+The existing CDF interpolation/first-edge certificate uses the third-centered-moment strip majorant
 \[
-10^4(12+|\Re y|)^9
+2\cdot10^4\,20^8
+\exp\left(\frac19+\frac1{25}\right)
 \]
-on the analytic strip \(|\Im y|\le1/3\). On the finite saddle bands \(u\le4\),
+on the strip \(|\Im y|\le1/3\). For the compact saddle band \(u\le4\),
 \[
 |p^2-u^2|=|-y^2+2iuy|
 \le |y|^2+8|y|
-\le (12+|\Re y|)^2
+\le (20+|\Re y|)^2.
 \]
-(the strip width is included in the slack). Thus the fourth centered multiplier adds at most two polynomial degrees; the corresponding target bound is
+Therefore the fourth centered CDF integrand is bounded by the same base majorant with two additional polynomial degrees:
 \[
-10^4(12+|\Re y|)^{11}.
+2\cdot10^4(20+|\Re y|)^{10}.
 \]
-Using a separate fourth-moment grid with step \(1/28\), cutoff \(8\), and the same strip width, the alias majorant must use the fourth-order maximum \(121/576\) (rather than the third-order value \(9/64\)). The alias and omitted-tail majorants are
+For the \(1/32\) trapezoidal grid and cutoff \(8\), the degree-ten alias exponent is
+\[
+\max_{x\ge0}\left(-x^2+\frac{10}{20}x\right)=\frac1{16}.
+\]
+The resulting alias and omitted-tail bounds are
 \[
 E_{\rm alias}
 =
-\frac{4\cdot10^4\,12^{11}
-\exp(1/9+121/576)}
-{\exp(2\pi\cdot28/3)-1},
+\frac{4\cdot10^4\,20^{10}
+\exp(1/9+1/16)}
+{\exp(2\pi\cdot32/3)-1},
 \]
 \[
 E_{\rm tail}
 =
-\frac{2\cdot10^4\,12^{11}
-\exp(-64+22/3)}
-{16-11/12}.
+\frac{2\cdot10^4\,20^{10}
+\exp(-64+4)}
+{16-1/2}.
 \]
-Direct evaluation gives
+An 80-digit Decimal evaluation gives
 \[
-E_{\rm alias}<1.394\times10^{-9},\qquad
-E_{\rm tail}<2.419\times10^{-10},
+E_{\rm alias}<3.812\times10^{-12},\qquad
+E_{\rm tail}<1.157\times10^{-10},
 \]
-so
+and hence
 \[
-\boxed{E_4<1.7\times10^{-9}.}
+\boxed{E_4<1.3\times10^{-10}.}
 \tag{4.1}
 \]
-This is an outward-error budget for the finite saddle bands \(u\le4\), derived by multiplying the existing order-three strip majorant by the explicit bound above. It does not cover the optical tail \(u>4\), which needs a separately differentiated endpoint estimate. The old \(10^{-6}\) error radius and \(1/24\) grid are not reused for \(J_4\). The fourth-order driver applies the outward radius \(1.7\times10^{-9}\) to each moment.
-
-The fourth-moment implementation should use its own nodes and error radius; changing the shared interpolation constants would invalidate the already archived output and require all dependent certificates to be rerun.
+The corrected CDF Arb driver applies the outward radius \(1.3\times10^{-10}\) to each of \(J_0,\ldots,J_4\). This bound is for the compact region \(u\le4\); it does not cover the optical tail \(u>4\) or late-time region \(u<0.65\).
 
 ## 5. Exact leading-optical check
 
