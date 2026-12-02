@@ -79,7 +79,7 @@ Thus the existing Gaussian polynomial generator can produce the new \(k=4\) term
 
 The existing trapezoidal/strip argument bounds the order-three normalized non-Gaussian integrand by
 \[
-10^4(12+|y|)^9
+10^4(12+|\Re y|)^9
 \]
 on the analytic strip \(|\Im y|\le1/3\). On the finite saddle bands \(u\le4\),
 \[
@@ -89,7 +89,7 @@ on the analytic strip \(|\Im y|\le1/3\). On the finite saddle bands \(u\le4\),
 \]
 (the strip width is included in the slack). Thus the fourth centered multiplier adds at most two polynomial degrees; the corresponding target bound is
 \[
-10^4(12+|y|)^{11}.
+10^4(12+|\Re y|)^{11}.
 \]
 Using a separate fourth-moment grid with step \(1/28\), cutoff \(8\), and the same strip width, the alias majorant must use the fourth-order maximum \(121/576\) (rather than the third-order value \(9/64\)). The alias and omitted-tail majorants are
 \[
