@@ -126,3 +126,70 @@ The sufficient condition is \(\mathcal Q_\theta(t)>1\).
 The first calculation should be an outward-rounded interval evaluation on the already certified finite-time bridge, using the frozen \(\rho_2\), exact transfer factor and the same raw CDF error control. If the lower endpoint is positive uniformly after subtracting one, the weighted spectral integral is closed on that bridge. If not, the interval output will identify the parameter box where a sharper analytic estimate is needed.
 
 No numerical value for \(\mathcal Q_\theta(t)\) is asserted in this note. The reduction is exact; the scalar inequality (3.1) remains to be certified.
+
+
+## 6. Equivalence to the existing first-spectral-edge test
+
+The scalar inequality (3.1) is exactly the first-edge curvature condition already isolated in ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md; it is not a separate sufficient mechanism.
+
+Indeed, set
+\[
+I_{\rho_2,\theta}(t)=\int_0^t e^{-\rho_2(t-x)}f_\theta(x)\,dx,
+\qquad R_{\rho_2,\theta}=I_{\rho_2,\theta}/F_\theta.
+\]
+The exact ODE gives
+\[
+R_{\rho_2,\theta}''
+=[(\rho_2+h_\theta)^2+A_\theta]R_{\rho_2,\theta}
+-[h_\theta(\rho_2+h_\theta)+A_\theta].
+\]
+Writing \(D=(\rho_2+h_\theta)^2+A_\theta\), the dimensionless ratio in (3.1) satisfies
+\[
+\boxed{
+R_{\rho_2,\theta}''(t)
+=h_\theta(t)D
+\left[
+\frac{\int_0^t e^{\rho_2(x-t)}f_\theta(x)\,dx}{f_\theta(t)}
+-\frac{\rho_2+h_\theta+A_\theta/h_\theta}{D}
+\right].
+}
+\]
+Thus
+\[
+\boxed{
+\mathcal Q_\theta(t)>1
+\iff R_{\rho_2,\theta}''(t)>0
+\iff M_\theta(\rho_2,t)<0.
+}
+\]
+The single-crossing argument then transfers this one-edge sign to all \(u\ge\rho_2\).
+
+## 7. Finite-mode diagnostic and the remaining bridge
+
+For the frozen \(\kappa=4\), \(\theta=1\) benchmark, the 400- and 800-mode residue calculations give first-edge zeros
+\[
+t_{\rm edge}^{(400)}=0.0176533967815958445,
+\]
+\[
+t_{\rm edge}^{(800)}=0.01767216928739081871047\ldots.
+\]
+The 800-mode root was refined by bisection using the cached spectral arrays. At \(N=800\),
+\[
+\begin{array}{c|c}
+t&\mathcal Q_1(t)\\\hline
+0.01103&0.9980048983\\
+0.014&0.9977790103\\
+0.016&0.9985555773\\
+0.017&0.9993240212\\
+0.01765&0.9999755851\\
+0.018&1.0003782208\\
+0.020&1.0034030122\\
+0.0231&1.0105680390\\
+0.025&1.0163727986
+\end{array}
+\]
+These are finite-mode point diagnostics. They show that the sufficient first-edge criterion fails for \(\theta=1\) on the lower part of the remaining bridge and turns on only after approximately \(0.01767217\). In particular, this criterion alone does not close \(0.01103\le t\le0.01767217\).
+
+Exploratory finite-transfer-product inversions at \(\theta=1/2\) place the first-edge sign change between \(0.0140\) and \(0.0142\); at \(\theta=3/4\), it lies between \(0.0150\) and \(0.0160\). These samples suggest that the first-edge threshold increases with \(\theta\), but they do not establish that monotonicity.
+
+The exact scalar reduction is therefore useful for the upper part of the finite-time bridge, while the lower part still requires a quantitative theta-average or a stronger spectral-lobe estimate. Source, input, outputs and runtime provenance are archived in robin_first_edge_exponential_tilt_*.
