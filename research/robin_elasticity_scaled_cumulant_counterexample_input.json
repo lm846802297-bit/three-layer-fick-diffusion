@@ -30,9 +30,18 @@
     "base_git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
   },
   "frozen_transfer_intervals": {
-    "GROUND": ["5.85153416378", "5.85153416390"],
-    "sqrt_B": ["4.57785945620680872", "4.57785945620680874"],
-    "L": ["14.2330872273", "14.2330872276"]
+    "GROUND": [
+      "5.85153416378",
+      "5.85153416390"
+    ],
+    "sqrt_B": [
+      "4.57785945620680872",
+      "4.57785945620680874"
+    ],
+    "L": [
+      "14.2330872273",
+      "14.2330872276"
+    ]
   },
   "quadrature": {
     "gaussian_step": "1/32",
@@ -45,19 +54,47 @@
   "arithmetic": {
     "engine": "mpmath.iv interval arithmetic",
     "mpmath_version": "1.3.0",
-    "interval_digits": "60",
+    "interval_digits": 60,
     "python_version": "3.13.5",
     "gpu": "not used"
+  },
+  "acceptance": {
+    "negative_box": "J0>0, kappa2<0, D<0, legacy formula >0",
+    "positive_box": "J0>0, kappa2<0, D>0",
+    "purpose": "falsify the proposed global K_theta>0 criterion and expose the scaled-cumulant formula error",
+    "conditional_age_H_witness": "positive, negative, positive bracket signs at x=0.02,0.04,0.12 for theta=1,t=0.14"
   },
   "conditional_age_H_witness": {
     "theta": "1",
     "t": "0.14",
-    "x_signs": {
-      "0.02": "positive",
-      "0.04": "negative",
-      "0.12": "positive"
-    },
-    "interpretation": "F_theta(x)/F_theta(t)>0; the H sign equals the bracket sign"
+    "definition": "H_theta,t(x)=F_theta(x)/F_theta(t)*[(h_theta(x)-h_theta(t))^2+A_theta(t)-A_theta(x)]",
+    "sign_witnesses": [
+      {
+        "x": "0.02",
+        "H_bracket_sign": "positive",
+        "bracket_interval": [
+          "3273.6816700288096609663471278310114403821304085446899008024593525",
+          "3273.6817036217736962272029199696955485390203528022406008462994783"
+        ]
+      },
+      {
+        "x": "0.04",
+        "H_bracket_sign": "negative",
+        "bracket_interval": [
+          "-869.03649479274992689091169227704471832338702834266573176379316771",
+          "-869.03648551686410380651760815869654731292625515976710656282606336"
+        ]
+      },
+      {
+        "x": "0.12",
+        "H_bracket_sign": "positive",
+        "bracket_interval": [
+          "5.538775174635484013707048891673569282606661082822426249923549186",
+          "5.5387804185214931390200520064923674102297630348059226607372300968"
+        ]
+      }
+    ],
+    "interpretation": "Since F_theta(x)/F_theta(t)>0, H has the same signs as the bracket. The additive exp(c*t) shift omitted from h_reduced cancels in h(x)-h(t)."
   },
-  "purpose": "Expose the scaled-cumulant formula error and test unrestricted global K and H single-crossing claims"
+  "purpose": "Expose the scaled-cumulant formula error and test the unrestricted global K and H single-crossing claims"
 }
