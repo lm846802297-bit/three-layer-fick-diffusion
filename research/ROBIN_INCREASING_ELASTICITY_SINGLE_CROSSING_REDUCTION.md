@@ -198,6 +198,53 @@ Consequently,
 \]
 The existing transfer-matrix density jets provide \(f,f',f'',f'''\); the existing CDF contour moments provide \(F\). Thus a direct outward-Arb implementation can reuse the archived spectra, transfer factors, and endpoint expansions. It requires no new spectral-root isolation.
 
+### 4.2 Endpoint signs for the elasticity derivative
+
+The optical expansion can be differentiated to the order needed here. If
+\[
+F_\theta(t)=C_\theta t^{-1/2}e^{-\beta_\theta/t}
+\left(1+c_\theta t+O(t^2)\right),
+\]
+with the corresponding differentiated remainder bounds, then
+\[
+h_\theta(t)=\frac{\beta_\theta}{t^2}-\frac1{2t}+c_\theta+O(t),
+\]
+and
+\[
+A_\theta(t)=\frac{2\beta_\theta}{t^3}-\frac1{2t^2}+O(1).
+\]
+It follows that
+\[
+\log A_\theta(t)
+=\log(2\beta_\theta)-3\log t-\frac{t}{4\beta_\theta}+O(t^2),
+\]
+so
+\[
+\boxed{
+e_\theta(t)=3+\frac{t}{4\beta_\theta}+O(t^2),
+\qquad
+e_\theta'(t)=\frac1{4\beta_\theta}+O(t).
+}
+\tag{4.4}
+\]
+Thus the optical endpoint has a strictly positive elasticity derivative, uniformly in \(\theta\) once the reflection remainder is enclosed.
+
+At the first-pole endpoint,
+\[
+A_\theta(t)=\eta_2B_\theta e^{-\eta_2t}
+\left(1+O(e^{-\delta t})\right),
+\]
+with differentiated uniform remainders, and hence
+\[
+e_\theta(t)=\eta_2t+O(te^{-\delta t}),
+\qquad
+\boxed{e_\theta'(t)=\eta_2+O(te^{-\delta t})>0}
+\tag{4.5}
+\]
+for sufficiently large \(t\).
+
+Therefore the only unresolved part of (4.3) is a finite intermediate-time region. The exact endpoints and their leading positive margins are already determined analytically; the finite region can reuse the existing transfer-matrix and spectral-tail data.
+
 ## 5. Consequence for the spectral proof
 
 Once (4.3) is established, \(H_{\theta,t}\) has one positive-to-negative crossing. The existing first-edge theorem gives
