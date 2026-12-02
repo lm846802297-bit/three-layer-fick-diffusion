@@ -1,0 +1,63 @@
+{
+  "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
+  "parameter_boxes": [
+    {
+      "name": "negative_K_box",
+      "theta": ["0.999999", "1"],
+      "u": ["0.799999", "0.800001"],
+      "expected_sign_of_D": "negative"
+    },
+    {
+      "name": "positive_K_box",
+      "theta": ["0.999999", "1"],
+      "u": ["0.839999", "0.840001"],
+      "expected_sign_of_D": "positive"
+    }
+  ],
+  "time_mapping": "t=((7/22 + 2*theta/11)/(2*u))^2",
+  "scaled_cumulants": {
+    "kappa2": "t^2*(log F)''",
+    "kappa3": "t^3*(log F)'''",
+    "kappa4": "t^4*(log F)''''",
+    "D": "kappa3^2 - kappa2*kappa4 - kappa2*kappa3",
+    "K": "D/t^5",
+    "elasticity_derivative": "D/(t*kappa2^2)"
+  },
+  "transfer_factor_source": {
+    "driver": "research/certify_elasticity_fourth_moment.py",
+    "driver_git_blob_sha1": "fe02a324eb3bb136b90ac8cdfa8198048cf570d1",
+    "base": "research/certify_interpolation.py",
+    "base_git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+  },
+  "frozen_transfer_intervals": {
+    "GROUND": ["5.85153416378", "5.85153416390"],
+    "sqrt_B": ["4.57785945620680872", "4.57785945620680874"],
+    "L": ["14.2330872273", "14.2330872276"]
+  },
+  "quadrature": {
+    "gaussian_step": "1/32",
+    "cutoff": "8",
+    "strip_half_width": "1/3",
+    "applied_outward_radius_per_moment": "1.3e-10",
+    "archived_total_error_bound": "1.1951013814109913805704915427323256543196375489273852088337182580307589665637889e-10",
+    "source_output": "research/robin_elasticity_fourth_moment_check_output.txt"
+  },
+  "arithmetic": {
+    "engine": "mpmath.iv interval arithmetic",
+    "mpmath_version": "1.3.0",
+    "interval_digits": "60",
+    "python_version": "3.13.5",
+    "gpu": "not used"
+  },
+  "conditional_age_H_witness": {
+    "theta": "1",
+    "t": "0.14",
+    "x_signs": {
+      "0.02": "positive",
+      "0.04": "negative",
+      "0.12": "positive"
+    },
+    "interpretation": "F_theta(x)/F_theta(t)>0; the H sign equals the bracket sign"
+  },
+  "purpose": "Expose the scaled-cumulant formula error and test unrestricted global K and H single-crossing claims"
+}
