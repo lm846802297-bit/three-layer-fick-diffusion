@@ -2,10 +2,105 @@
   "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
   "cdf_normalization": "power-zero CDF contour; centered multiplier st-u^2=-y^2+2iuy",
   "raw_moment_error_radius": "1.3e-10 per J_k",
-  "ratio_grid": {"theta":["0","0.25","0.5","0.75","1"],"time":["0.005","0.01","0.015","0.02","0.0231","0.024","0.025"],"additional_seam":"u=4 for each theta","interval_digits":60,"result_count":40},
-  "scaled_cumulant_sign_grid": {"theta":["0","0.25","0.5","0.75","1"],"time":["0.0231","0.024","0.025"],"interval_digits":60,"negative_boxes":12,"positive_boxes":3,"theta_sign_change_brackets":{"0.0231":["0.8322315216064453125","0.832233428955078125"],"0.024":["0.863475799560546875","0.86347675323486328125"],"0.025":["0.89785671234130859375","0.897857666015625"]}},
-  "Xi_prime_bracket_grid": {"theta":["0","0.5","1"],"time":["0.0231","0.025"],"x_fixed":["0.005","0.010","0.015","0.020","0.022"],"x_near_diagonal_at_t_0.025":["0.024","0.0249","0.02499","0.024999"],"interval_digits":50,"result_count":42,"quantity":"B=(h(x)-h(t))*h''(x)-2*A(x)*(A(x)-A(t))","all_negative":true,"largest_B_upper":"-939.39471600369376852361450991558030956784927827205581"},
-  "candidate_two_sided_elasticity_bound":["2.9","3.2"],
-  "two_sided_lemma_margin":"6/19",
-  "continuous_arb_cover":"not run"
+  "ratio_grid": {
+    "theta": [
+      "0",
+      "0.25",
+      "0.5",
+      "0.75",
+      "1"
+    ],
+    "time": [
+      "0.005",
+      "0.01",
+      "0.015",
+      "0.02",
+      "0.0231",
+      "0.024",
+      "0.025"
+    ],
+    "additional_seam": "u=4 for each theta",
+    "interval_digits": 60,
+    "result_count": 58,
+    "optical_theta": [
+      "0",
+      "0.5",
+      "1"
+    ],
+    "optical_u": [
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "16"
+    ],
+    "result": "40 compact/seam point intervals plus 18 optical-tail point intervals; all within [2.9,3.2]"
+  },
+  "scaled_cumulant_sign_grid": {
+    "theta": [
+      "0",
+      "0.25",
+      "0.5",
+      "0.75",
+      "1"
+    ],
+    "time": [
+      "0.0231",
+      "0.024",
+      "0.025"
+    ],
+    "interval_digits": 60,
+    "negative_boxes": 12,
+    "positive_boxes": 3,
+    "theta_sign_change_brackets": {
+      "0.0231": [
+        "0.8322315216064453125",
+        "0.832233428955078125"
+      ],
+      "0.024": [
+        "0.863475799560546875",
+        "0.86347675323486328125"
+      ],
+      "0.025": [
+        "0.89785671234130859375",
+        "0.897857666015625"
+      ]
+    }
+  },
+  "Xi_prime_bracket_grid": {
+    "theta": [
+      "0",
+      "0.5",
+      "1"
+    ],
+    "time": [
+      "0.0231",
+      "0.025"
+    ],
+    "x_fixed": [
+      "0.005",
+      "0.010",
+      "0.015",
+      "0.020",
+      "0.022"
+    ],
+    "x_near_diagonal_at_t_0.025": [
+      "0.024",
+      "0.0249",
+      "0.02499",
+      "0.024999"
+    ],
+    "interval_digits": 50,
+    "result_count": 42,
+    "quantity": "B=(h(x)-h(t))*h''(x)-2*A(x)*(A(x)-A(t))",
+    "all_negative": true,
+    "largest_B_upper": "-939.39471600369376852361450991558030956784927827205581"
+  },
+  "candidate_two_sided_elasticity_bound": [
+    "2.9",
+    "3.2"
+  ],
+  "two_sided_lemma_margin": "6/19",
+  "continuous_arb_cover": "not run"
 }
