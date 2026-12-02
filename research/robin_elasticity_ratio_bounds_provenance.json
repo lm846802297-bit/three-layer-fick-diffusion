@@ -39,16 +39,21 @@
   "optical_tail": {
     "target_q2": "q2<0.022",
     "target_q3": "q3<0.013",
-    "resulting_e_enclosure_if_certified": [
-      "2.968",
-      "3.050"
+    "certified_q2_upper": "0.021343",
+    "certified_q3_upper": "0.012238",
+    "resulting_e_enclosure": [
+      "94987/32000",
+      "48000/15739"
     ],
-    "current_status": "main path plus first reflection checked; remaining transmission reflections and differentiated denominators not yet fully certified"
+    "status": "complete transfer-factor optical tail certified, including all n1 powers, v2/e2, v*e3 and transmission denominators",
+    "certificate_source": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
+    "certificate_output": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
+    "certificate_provenance": "research/robin_elasticity_complete_optical_q2q3_bounds_provenance.json"
   },
   "limitations": [
     "The compact continuous Arb cover has not been run.",
-    "The optical tail still needs complete-transfer q2 and q3 bounds.",
-    "The weighted Robin spectral integral and the original unimodality theorem remain open."
+    "The weighted Robin spectral integral and the original unimodality theorem remain open.",
+    "The compact continuous Arb cover has not been run; the optical tail is now closed."
   ],
   "execution_fallback": {
     "control_repository": "lm846802297-bit/research-compute-control",
