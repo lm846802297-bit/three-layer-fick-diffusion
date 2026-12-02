@@ -150,3 +150,84 @@ B_2(\theta,t)+B_3(\theta,t)>0,
 Once (5.1) is certified, equations (2.2)–(3.2) prove \(J_\theta''(t)>0\) for every \(\theta\), and hence \(\Delta(t)>0\) on the full bridge.
 
 The current numerical diagnostics are only for \(\theta=1\), with finite spectral truncations and pointwise time sampling. They do not yet establish (5.1). The next implementation should evaluate \(Q_{u,\theta}\) from the full interpolation transfer factor, use interval enclosures for the first three spectral edges, and certify only the two finite bands plus the \(\rho_3\) endpoint. The infinite spectral tail is handled analytically by (2.2).
+
+
+## 6. A scalar lobe bound requiring no band quadrature
+
+Let \(x_0=x_0(\theta,t)\) be the unique zero of \(H_{\theta,t}\), and put
+\[
+\delta=t-x_0,\qquad G(u)=e^{-ux_0}M_\theta(u,t).
+\]
+Differentiation gives
+\[
+G'(u)=\int_0^t(x-x_0)e^{u(x-x_0)}H_{\theta,t}(x)\,dx<0,
+\]
+because both lobes contribute negatively. Hence \(G\) is strictly decreasing.
+
+Since
+\[
+\frac{Q_{u,\theta}(t)}u=-e^{-u\delta}G(u),
+\]
+the negative part of the first band is bounded by its left endpoint:
+\[
+\boxed{
+B_2(\theta,t)\ge
+-\frac{[-Q_{\rho_2,\theta}(t)]_+}{\rho_2\delta}
+\left[1-e^{-(\sigma_2-\rho_2)\delta}\right].
+}
+\tag{6.1}
+\]
+If \(Q_{\rho_3,\theta}(t)>0\), then \(G(\rho_3)<0\). For any fixed \(u_0\in[\rho_3,\sigma_3]\), monotonicity gives \(-G(u)\ge-G(u_0)\) for \(u\ge u_0\). Therefore
+\[
+\boxed{
+B_3(\theta,t)\ge
+\frac{Q_{u_0,\theta}(t)}{u_0\delta}
+\left[1-e^{-(\sigma_3-u_0)\delta}\right].
+}
+\tag{6.2}
+\]
+All bands \(j\ge3\) are nonnegative by the same sign propagation. Combining (6.1)–(6.2),
+\[
+\boxed{
+J_\theta''(t)\ge
+\frac{Q_{u_0,\theta}(t)}{u_0\delta}
+\left[1-e^{-(\sigma_3-u_0)\delta}\right]
+-
+\frac{[-Q_{\rho_2,\theta}(t)]_+}{\rho_2\delta}
+\left[1-e^{-(\sigma_2-\rho_2)\delta}\right].
+}
+\tag{6.3}
+\]
+This replaces the two band integrals by three pointwise curvature values and the single crossing location.
+
+### 6.1 Eliminating the crossing location with a fixed cutoff
+
+If a uniform \(\epsilon>0\) can be certified such that
+\[
+H_{\theta,t}(\epsilon)<0,
+\]
+then the one-crossing theorem gives \(x_0<\epsilon\), hence
+\[
+t-\epsilon<\delta<t.
+\]
+Both functions \(\delta\mapsto(1-e^{-a\delta})/\delta\) are decreasing for \(a>0\). Thus (6.3) implies the explicit sufficient condition
+\[
+\boxed{
+\begin{aligned}
+\mathcal L_\epsilon(\theta,t):={}&
+\frac{Q_{u_0,\theta}(t)}{u_0t}
+\left[1-e^{-(\sigma_3-u_0)t}\right]\\
+&-
+\frac{[-Q_{\rho_2,\theta}(t)]_+}{\rho_2(t-\epsilon)}
+\left[1-e^{-(\sigma_2-\rho_2)(t-\epsilon)}\right]>0.
+\end{aligned}
+}
+\tag{6.4}
+\]
+The continuous certification target can therefore be reduced to:
+\[
+H_{\theta,t}(\epsilon)<0,\quad
+Q_{\rho_3,\theta}(t)>0,\quad
+\mathcal L_\epsilon(\theta,t)>0.
+\]
+This avoids interval Newton localization of the moving zero \(x_0(\theta,t)\). The optimal fixed \(\epsilon\) is to be selected from a preliminary parameter enclosure, then frozen before the final interval run.
