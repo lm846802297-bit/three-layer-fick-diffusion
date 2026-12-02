@@ -420,4 +420,4 @@ The model-specific task is now the uniform ratio enclosure
 \]
 This requires only \(J_0,\ldots,J_3\). A new Arb driver, certify_elasticity_ratio_bounds.py, covers the compact wedge \(u\ge d_\theta/(2\sqrt{0.025})\), \(u\le4\). The optical tail \(u\ge4\) is reduced to the transfer-jet bounds \(q_2<0.022\), \(q_3<0.013\), which imply \(2.968<e_\theta<3.050\).
 
-The current 40-point ratio interval grid lies inside \([2.9435319,3.0954564]\), and 42 direct \(B_{\theta,t}(x)\) point intervals are negative. These are diagnostics only; the continuous Arb cover and complete optical-tail transfer bounds remain pending.
+The current 58-point compact-plus-optical ratio interval grid lies inside \([2.9435319,3.0954564]\), and 42 direct \(B_{\theta,t}(x)\) point intervals are negative. These are diagnostics only; the continuous Arb cover and complete optical-tail transfer bounds remain pending.
