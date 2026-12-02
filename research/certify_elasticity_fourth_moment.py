@@ -17,7 +17,7 @@ import certify_interpolation as base
 
 STEP = 28
 CUTOFF = 8
-ERROR_BOUND = base.dec("0.0000000016")
+ERROR_BOUND = base.dec("0.0000000017")
 ERROR = base.arb(0, ERROR_BOUND)
 
 # Extend only the local polynomial table. The archived base module is not
@@ -38,7 +38,7 @@ NODES4 = [
 def fourth_error_bound():
     a = base.rat(1, 3)
     pi = base.arb.pi()
-    strip_norm = 10**4 * 12**11 * 2 * (a * a + base.rat(9, 64)).exp()
+    strip_norm = 10**4 * 12**11 * 2 * (a * a + base.rat(121, 576)).exp()
     alias = 2 * strip_norm / ((2 * pi * a * STEP).exp() - 1)
     tail = (
         2
