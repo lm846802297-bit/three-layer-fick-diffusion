@@ -1,0 +1,46 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "source": {
+    "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds.py",
+    "sha256": "064f7b20052e927f2f7222fc3dac1f292bee24ec01d8a9a606441715b11f120d",
+    "git_blob_sha1": "e8814b70f836a938c04e94f887fb83cac607e91d"
+  },
+  "input": {
+    "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_input.json",
+    "sha256": "TO_BE_FILLED"
+  },
+  "output": {
+    "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_output.txt",
+    "sha256": "71dbc0985dda079bdd27149017ea683f988ad400bb8d23e651de591e9f11dbe1",
+    "git_blob_sha1": "85ba561fb53401c531d6aab0def55c1891e755d8"
+  },
+  "reused_sources": {
+    "mainpath_source": {"path":"research/robin_elasticity_optical_mainpath_bounds.py","git_blob_sha1":"70ee0d7fff47dea142d9e89a08d2153bab29c8c3"},
+    "mainpath_output": {"path":"research/robin_elasticity_optical_mainpath_bounds_output.txt","git_blob_sha1":"160499792dbe3c1125aa993564149d223065a715"},
+    "mainpath_derivation": {"path":"research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md","git_blob_sha1":"b80e2a5581f23267ad01eb73613c9cfeea854aaa"},
+    "legacy_first_reflection_source_not_used_for_full_bound": {"path":"research/robin_elasticity_first_reflection_bounds.py","git_blob_sha1":"ab82c3dbbe972467ef12a2373afcc11e12d66b7f"}
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "libraries": "Python standard library only",
+    "arithmetic": "fractions.Fraction exact rational bounds; Decimal precision 80",
+    "command": "python robin_elasticity_first_reflection_full_mainpath_bounds.py"
+  },
+  "results": {
+    "theta_subdivision": 10000,
+    "q2_total_main_plus_all_n1_powers": "0.021342016924302716518607822270697087253786579016177155088495310164071483663262128",
+    "q3_total_main_plus_all_n1_powers": "0.012237039463106715182785358120508700124981325108931854019561801413386198854848633",
+    "remaining_q2_budget": "0.00065798307569728348139217772930291274621342098382284491150468983592851633673787246",
+    "remaining_q3_budget": "0.00076296053689328481721464187949129987501867489106814598043819858661380114515136729"
+  },
+  "scope": {
+    "included": "main-path rational CDF transfer factor convolved with every m>=1 power in n1^(theta-1)",
+    "excluded": ["v2/e2 reflected factor","v*e3 reflected factor","final transmission-matrix denominator corrections"],
+    "status": "partial optical-tail certificate; not the full q2,q3 bound"
+  }
+}
