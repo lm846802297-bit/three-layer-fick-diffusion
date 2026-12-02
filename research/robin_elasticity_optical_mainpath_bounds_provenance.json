@@ -3,11 +3,13 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_optical_mainpath_bounds.py",
-    "git_blob_sha1": "70ee0d7fff47dea142d9e89a08d2153bab29c8c3"
+    "git_blob_sha1": "70ee0d7fff47dea142d9e89a08d2153bab29c8c3",
+    "sha256": "246e73c8bb31924e15a610a66433485f4ba204b7183f060f4c5b25851e7e57b4"
   },
   "output": {
     "path": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
-    "git_blob_sha1": "160499792dbe3c1125aa993564149d223065a715"
+    "git_blob_sha1": "160499792dbe3c1125aa993564149d223065a715",
+    "sha256": "48aca282c35b234ac898ae74a48d229912e0734db4f99bedceea82871cd7ce20"
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
@@ -41,9 +43,11 @@
     "machine": "x86_64",
     "cpu_count": 5,
     "gpu": "not used",
-    "libraries": "Python standard library only (fractions, decimal)",
+    "libraries": "Python standard library only",
     "precision": "80-digit Decimal; exact Fraction interval arithmetic",
-    "arb": "not used"
+    "arb": "not used",
+    "execution_status": "Exact archived main-path coefficient-bound script executed locally in ChatGPT Linux; exact Fraction interval arithmetic and 80-digit Decimal sums passed. Reflected terms were not included.",
+    "cpu": "5 online CPUs; 1 process used"
   },
   "checks": {
     "interval_transfer_coefficient_enclosures": true,
