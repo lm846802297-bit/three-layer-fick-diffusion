@@ -3,16 +3,17 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_fourth_moment_check.py",
-    "git_blob_sha1": "8e29f63b81fadb0da05c7b778cf673ffd2af6291"
+    "git_blob_sha1": "6295a6e6335c46555e75d0a5f42d417351d43be8",
+    "sha256": "a63b48229b723607148da21fc151827b36b7d3274826372d038462bba6fd2819"
   },
   "native_output": {
     "path": "research/robin_elasticity_fourth_moment_check_output.txt",
-    "git_blob_sha1": "e3eaaee8cf29dce86d1d095ac360847b8146dcd3",
-    "sha256": "c3e1bcd1d9e5611ccf93d8b6dd5c0f43764e283da4485d93e6b12ac6a44cf53c"
+    "git_blob_sha1": "77e7f6057f03c74bf9df7faef9831bbd611bebcb",
+    "sha256": "71483e264aba38224f94b93022e237202ecea23d1836e2c5a39f1e1a617f079e"
   },
   "derivation_note": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "c60adbfd3a634c09f92af959030a6ef810652036"
+    "git_blob_sha1": "dff46cd96c6292fa6d1cecbc1937199873bf29f7"
   },
   "runtime": {
     "python": "3.13.5",
@@ -23,7 +24,7 @@
     "libraries": "Python standard library only (decimal, fractions)",
     "python_flint": "not installed; pip package index unreachable",
     "cpu": "5 online CPUs; 1 process used",
-    "execution_status": "The exact Fraction/80-digit Decimal algorithm was rerun in ChatGPT Linux using Python 3.13.5; output matches the archived corrected result. The separate Arb compact-region driver remains unrun because python-flint is unavailable."
+    "execution_status": "Exact archived CDF check script executed locally in ChatGPT Linux; power-zero Gaussian polynomials and 80-digit Decimal quadrature budget passed. The separate Arb compact-region driver was not run because python-flint is unavailable."
   },
   "inputs": {
     "embedded_constants": [
@@ -48,20 +49,21 @@
     "compact_strip_majorant": true,
     "corrected_alias_exponent_121_over_576": true,
     "exact_archived_script_execution": true,
-    "decimal_alias_tail_budget_below_1_7e_9": true
+    "decimal_alias_tail_budget_below_1_7e_9": true,
+    "cdf_power_zero_normalization": true,
+    "corrected_quadrature_budget_below_1_3e_10": true
   },
   "results": {
-    "fourth_gaussian_polynomial": "12 u^4 - 195 u^2 + 4305/16 - 945/(32 u^2)",
-    "alias_bound": "1.3937408710096033059485063204666365460535040870236479911538243333259175687224100e-9",
-    "tail_bound": "2.4182752561404030727894362032471261546230232664074169495480876966374239790491776e-10",
-    "total": "1.6355683966236436132274499407913491615158064136643896861086331029896599666273278e-9",
-    "scope": "symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate",
-    "accepted_radius": "1.7e-9"
+    "fourth_gaussian_polynomial": "12 u^4 - 45 u^2 + 105/16",
+    "alias_bound": "3.8112088378573725523722202350789393489382315205511515956030955572370879418630403e-12",
+    "tail_bound": "1.1569892930324176550467693403815362608302552337218736928776873024583880871451585e-10",
+    "total": "1.1951013814109913805704915427323256543196375489273852088337182580307589665637889e-10",
+    "scope": "CDF Gaussian moments and compact-band quadrature budget only; no Arb run and no K_theta sign certificate",
+    "accepted_radius": "1.3e-10"
   },
   "limitations": [
+    "The exact CDF moment algebra and compact-band quadrature budget are verified.",
     "No Arb interval calculation of J0,...,J4 or K_theta was run.",
-    "No global increasing-elasticity theorem is claimed.",
-    "The fourth-moment Arb compact-region driver and its interval boxes have not been run; no K_theta positivity conclusion is claimed.",
-    "The corrected budget validates the compact-band majorant only; the Arb moment integration and sign boxes remain unrun."
+    "Optical u>4 and late-time u<0.65 remain separate certificates."
   ]
 }
