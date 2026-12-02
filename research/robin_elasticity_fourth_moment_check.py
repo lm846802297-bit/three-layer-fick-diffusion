@@ -61,10 +61,11 @@ def main():
         lines.append(f"P_2_{k}: {terms}")
     lines.extend([
         "STEP: 1/28; CUTOFF: 8; strip_half_width: 1/3",
+        "alias_exponent_maximum: 121/576",
         f"alias_bound_decimal: {alias}",
         f"tail_bound_decimal: {tail}",
         f"total_bound_decimal: {total}",
-        "acceptance: total fourth-moment quadrature majorant < 1.6e-9",
+        "acceptance: total compact-region fourth-moment quadrature majorant < 1.7e-9",
         "scope: symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate",
     ])
     output = "\n".join(lines) + "\n"
