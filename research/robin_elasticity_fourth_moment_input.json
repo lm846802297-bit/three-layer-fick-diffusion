@@ -1,0 +1,49 @@
+{
+  "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
+  "inherited_base": {
+    "path": "research/certify_interpolation.py",
+    "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+  },
+  "target": {
+    "parameter_theta": [
+      "0",
+      "1"
+    ],
+    "saddle_u": [
+      "0.65",
+      "4"
+    ],
+    "time_mapping": "t=((7/22 + theta*2/11)/(2u))^2",
+    "quantity": "e_theta'(t)=K_theta/A_theta^2",
+    "cumulants": [
+      "kappa_2",
+      "kappa_3",
+      "kappa_4"
+    ],
+    "formula": "t*(kappa_3^2-kappa_2*kappa_4)/kappa_2^2-kappa_3/kappa_2"
+  },
+  "quadrature": {
+    "gaussian_step": "1/28",
+    "cutoff": "8",
+    "strip_half_width": "1/3",
+    "integrand_majorant": "1e4*(12+abs(Re(y)))^11",
+    "alias_bound": "1.3002375282452594e-9",
+    "tail_bound": "2.4182752561404031e-10",
+    "total_bound": "1.5420650538592997e-9",
+    "applied_outward_radius": "1.6e-9"
+  },
+  "subdivision": {
+    "theta_initial_pieces": 32,
+    "u_initial_pieces": 32,
+    "max_bisection_depth": 28,
+    "workers_default": 4
+  },
+  "scope": {
+    "included": "compact saddle band theta in [0,1], u in [0.65,4]",
+    "excluded": [
+      "optical u>4 tail",
+      "late-time u<0.65 tail"
+    ],
+    "acceptance": "every terminal Arb box has J0>0, kappa2<0 and e_theta'(t)>0"
+  }
+}
