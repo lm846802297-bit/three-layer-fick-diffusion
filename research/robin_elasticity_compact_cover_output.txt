@@ -1,0 +1,39 @@
+ROBIN_COMPACT_ELASTICITY_CONTINUOUS_INTERVAL_COVER: PASS
+Domain: theta in [0,1], d_theta/(2*sqrt(0.025)) <= u <= 4, d_theta=7/22+2*theta/11.
+Target: J0>0, kappa2<0, kappa3>0, 2.9 < kappa3/(-kappa2) < 3.2 on every terminal box intersecting the wedge.
+Interval engine: Boost.Interval, long double, 64-bit mantissa; g++ 14.2.0; Boost 1.83; 5 CPU workers.
+Quadrature: symmetric Gaussian trapezoid, step 1/26, cutoff 8, 209 nonnegative nodes including zero.
+Uniform raw CDF moment error radius: 1.2e-6.
+Analytic quadrature error bound: alias 1.09286913889361439e-6 + tail 1.15698929303241766e-10 = 1.09298483782291764e-6 < 1.2e-6.
+Parameter enclosure: first-order mean-value form for the finite quadrature sum using interval automatic derivatives in theta and u; affine interval propagation through normalized moments, kappa2, kappa3 and their ratio.
+
+Terminal rectangle results (all unresolved counts are zero):
+ID  theta range       u range       grid       accepted  skipped-outside-wedge  leaves  min-ratio-margin
+A   [0,0.25]           [1,1.125]     16x32x1       268          296               268     2.18530908041303807e-4
+B   [0,0.125]          [1.125,1.5]   16x32x1       538            0               538     1.28823190545132972e-4
+C   [0,0.125]          [1.5,1.75]     8x16x1       128            0               128     6.73608690668986883e-2
+D   [0.125,0.25]       [1.125,1.25]  16x32x1       500           12               500     6.25544956558213357e-2
+E   [0.125,0.25]       [1.25,1.5]     8x16x1       152            0               152     3.96624237001458324e-4
+F   [0.125,0.25]       [1.5,1.75]     8x16x1       128            0               128     6.92545755615238052e-2
+G   [0.25,0.5]         [1.125,1.25]  16x32x1       162          350               162     4.37171646250714679e-2
+H   [0.25,0.5]         [1.25,1.5]    16x32x1       503            9               503     3.37362943588733917e-2
+I   [0.25,0.5]         [1.5,1.75]     8x16x1       152            0               152     1.00642953978940511e-4
+J   [0.5,1]            [1.25,1.5]    16x32x1       293          355               293     5.09407499826663047e-4
+K   [0.5,1]            [1.5,1.75]    16x32x1       600           21               600     3.65946289175853642e-4
+L   [0,1]              [1.75,2]      16x32x1       681            0               681     5.08755179301939022e-4
+M   [0,1]              [2,2.5]       16x32x1       539            0               539     1.29217915717366543e-3
+N   [0,1]              [2.5,4]       16x32x1       514            0               514     2.92603150813255117e-4
+
+Totals:
+Accepted terminal boxes: 5158
+Skipped boxes proven disjoint from the wedge: 1043
+Unresolved terminal boxes intersecting the wedge: 0
+Minimum certified distance of any ratio interval from the [2.9,3.2] limits: 1.00642953978940511e-4
+
+Coverage decomposition:
+- theta [0,1/8]: u [1,9/8], [9/8,3/2], [3/2,7/4], then [7/4,4].
+- theta [1/8,1/4]: u [1,9/8], [9/8,5/4], [5/4,3/2], [3/2,7/4], then [7/4,4].
+- theta [1/4,1/2]: u [9/8,5/4], [5/4,3/2], [3/2,7/4], then [7/4,4]; lower u boxes are outside the wedge.
+- theta [1/2,1]: u [5/4,3/2], [3/2,7/4], then [7/4,4]; lower u boxes are outside the wedge.
+
+STATUS: PASS - the entire compact theorem wedge is covered continuously.
