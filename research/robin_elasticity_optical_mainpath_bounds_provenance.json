@@ -1,0 +1,72 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifact": {
+    "path": "research/robin_elasticity_optical_mainpath_bounds.py",
+    "git_blob_sha1": "70ee0d7fff47dea142d9e89a08d2153bab29c8c3"
+  },
+  "output": {
+    "path": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
+    "git_blob_sha1": "160499792dbe3c1125aa993564149d223065a715"
+  },
+  "derivation": {
+    "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
+    "git_blob_sha1": "6a306db8188af141dad697dea5179a2ee2c8ef60"
+  },
+  "inputs": {
+    "source_intervals": {
+      "GROUND": [
+        "5.85153416378",
+        "5.85153416390"
+      ],
+      "sqrt_B": [
+        "4.57785945620680872",
+        "4.57785945620680874"
+      ],
+      "L": [
+        "14.2330872273",
+        "14.2330872276"
+      ]
+    },
+    "expansion_order": 16,
+    "cauchy_radius": "1/8",
+    "cauchy_supremum": "9",
+    "t_over_beta_max": "1/16",
+    "t_over_sqrt_beta_max": "1/64",
+    "n_tail_start": 32
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "machine": "x86_64",
+    "cpu_count": 5,
+    "gpu": "not used",
+    "libraries": "Python standard library only (fractions, decimal)",
+    "precision": "80-digit Decimal; exact Fraction interval arithmetic",
+    "arb": "not used"
+  },
+  "checks": {
+    "interval_transfer_coefficient_enclosures": true,
+    "bernstein_theta_enclosures": true,
+    "cauchy_tail_ratio_less_than_0_2": true,
+    "inverse_laplace_ratio_derivative_envelope": true,
+    "mainpath_perturbation_ratio_less_than_one": true,
+    "reflected_paths_included": false
+  },
+  "results": {
+    "W0": "0.066248699714906123020915276091357278059372711810098845182121393129551411446693305",
+    "W1": "0.072476376765994368826287649810830325692533297214751611836612722828675071396020653",
+    "W2": "0.014105007320815090217406575684116427208632760075486038648627929750472320218551965",
+    "W3": "0.0060031031832121643222338341043695709173745872509901184530276136488767754007680910",
+    "W4": "0.0053652616740967821289817639091615934433156229605339829259947861672690926211700907",
+    "q2": "0.021130374949410075084996342120999380226525052389424493787648791232250209198736284",
+    "q3": "0.010881718445851714595975611473503745560776373584145400283794124805217690101969759",
+    "q4": "0.0097363702765956324706252128151690306334706022739778837440024970016768095539562668",
+    "relative_K_perturbation": "0.80576267726127879091328652882043131020265507539404796002794631577338097371624851"
+  },
+  "limitations": [
+    "This certifies the non-reflected rational CDF main path only.",
+    "The reflected optical factors e1,e2,e3 remain to be bounded and combined with the main-path jets.",
+    "No Arb interval calculation of the reflected contribution or full K_theta optical-tail sign was performed."
+  ]
+}
