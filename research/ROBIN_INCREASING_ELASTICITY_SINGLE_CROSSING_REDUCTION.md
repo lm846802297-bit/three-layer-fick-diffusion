@@ -204,8 +204,8 @@ The interval \(z_*<t<0.017692\) remains a separate finite-time task for the fina
 Related shape theory includes:
 
 - Á. Baricz, “Geometrically concave univariate distributions,” *Journal of Mathematical Analysis and Applications* (2009), DOI [10.1016/j.jmaa.2009.08.029](https://doi.org/10.1016/j.jmaa.2009.08.029).
-- Á. Baricz, “Mills' ratio: Reciprocal concavity and functional inequalities” (2010).
-- Á. Baricz, “Mills' ratio: Reciprocal concavity and functional inequalities” and the related inverse-Mills inequalities provide useful comparison methods for distributional ratios.
+- Á. Baricz, “Mills' ratio: Reciprocal convexity and functional inequalities” (2010), arXiv:1010.3267. It gives sufficient conditions for reciprocal convexity/concavity of Mills ratios for continuous distributions on the positive half-line.
+- Á. Baricz, “Mills' ratio: Monotonicity patterns and functional inequalities,” *Journal of Mathematical Analysis and Applications* (2008), DOI [10.1016/j.jmaa.2007.09.063](https://doi.org/10.1016/j.jmaa.2007.09.063).
 
 These works motivate geometric-concavity and reciprocal-ratio techniques. They do not establish the model-specific inequality (4.3) for the Robin reverse hazard. The new task is precisely to prove this inequality from the Robin transfer/spectral structure.
 
