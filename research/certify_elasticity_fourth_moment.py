@@ -96,22 +96,31 @@ def as_arb(q):
     return base.rat(q.numerator, q.denominator)
 
 
+T_MAX = base.dec("0.025")
+
+
 def visit(theta_a, theta_b, u_a, u_b, depth=0, max_depth=28):
     theta = base.box(as_arb(theta_a), as_arb(theta_b))
     u = base.box(as_arb(u_a), as_arb(u_b))
+    dtheta = base.DX + theta * base.DELTA
+    u_required = dtheta / (2 * T_MAX.sqrt())
+    # The theorem only needs e_theta'(x)>0 for 0<x<=0.025.
+    # In saddle coordinates this is the wedge u>=d_theta/(2*sqrt(T_MAX)).
+    if u.upper() < u_required.lower():
+        return 0, None
     result = elasticity_box(theta, u)
     if result is not None:
         if result[2] > 0:
             return 1, result[2].lower()
-        if result[2] < 0:
+        if result[2] < 0 and u.lower() >= u_required.upper():
             raise RuntimeError(
-                f"certified negative K box: theta=[{theta_a},{theta_b}], "
-                f"u=[{u_a},{u_b}], D={result[2]}"
+                f"certified negative K box inside theorem window: "
+                f"theta=[{theta_a},{theta_b}], u=[{u_a},{u_b}], D={result[2]}"
             )
     if depth >= max_depth:
         raise RuntimeError(
             f"unresolved Arb box: theta=[{theta_a},{theta_b}], "
-            f"u=[{u_a},{u_b}], depth={depth}"
+            f"u=[{u_a},{u_b}], required_u={u_required}, depth={depth}"
         )
     theta_width = float(theta_b - theta_a)
     u_relative_width = float((u_b - u_a) / ((u_a + u_b) / 2))
@@ -123,7 +132,8 @@ def visit(theta_a, theta_b, u_a, u_b, depth=0, max_depth=28):
         mid = (u_a + u_b) / 2
         left = visit(theta_a, theta_b, u_a, mid, depth + 1, max_depth)
         right = visit(theta_a, theta_b, mid, u_b, depth + 1, max_depth)
-    return left[0] + right[0], min(left[1], right[1])
+    accepted = [v for v in (left[1], right[1]) if v is not None]
+    return left[0] + right[0], min(accepted) if accepted else None
 
 
 def worker(args):
@@ -139,18 +149,19 @@ def main():
     args = parser.parse_args()
     total_error = fourth_error_bound()
     print("FOURTH_CDF_MOMENT_ERROR_BOUND", total_error)
-    print("COMPACT_REGION", "theta=[0,1]", "u=[0.65,4]")
+    print("THEOREM_WEDGE", "theta=[0,1]", "0<t<=0.025", "u>=d_theta/(2*sqrt(0.025))", "u<=4")
     tasks = []
     for i in range(args.theta_pieces):
         ta, tb = Fraction(i, args.theta_pieces), Fraction(i + 1, args.theta_pieces)
         for j in range(args.u_pieces):
-            ua = Fraction(65, 100) + Fraction(335, 100) * Fraction(j, args.u_pieces)
-            ub = Fraction(65, 100) + Fraction(335, 100) * Fraction(j + 1, args.u_pieces)
+            ua = Fraction(1, 1) + Fraction(3, 1) * Fraction(j, args.u_pieces)
+            ub = Fraction(1, 1) + Fraction(3, 1) * Fraction(j + 1, args.u_pieces)
             tasks.append((ta, tb, ua, ub, args.max_depth))
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(worker, tasks))
     print("PASS_COMPACT_CDF_ELASTICITY_BOXES", sum(v[0] for v in results))
-    print("MINIMUM_CERTIFIED_SCALED_K_NUMERATOR_LOWER", min(v[1] for v in results))
+    minima = [v[1] for v in results if v[1] is not None]
+    print("MINIMUM_CERTIFIED_SCALED_K_NUMERATOR_LOWER", min(minima))
     print("SCOPE: compact CDF saddle region only; optical and late-time tails not certified")
 
 
