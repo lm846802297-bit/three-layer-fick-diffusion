@@ -164,3 +164,8 @@ The fourth-moment stage passes only if:
 5. The optical and late-time tails are closed analytically, with no uncovered seams.
 
 No fourth-order Arb run was performed in this environment: python-flint 0.9.0 is unavailable and package installation cannot reach the package index. The formulas and error budget above are a derivation/specification, not a completed interval certificate. Existing spectral roots and residues are unchanged and are not to be recomputed.
+
+
+## 8. Reuse boundary with the existing base-score optical certificate
+
+The repository also contains robin_score_optical_fourth_order_constants.py and its output. That calculation bounds fourth-order optical remainders for the base-score Hankel/Laguerre quantity \(P_X\) in the separate \(X\)-only shape certificate. It is not a certificate for the interpolation-family elasticity numerator \(\mathcal K_\theta\). Its transfer estimates may be consulted when deriving the \(u>4\) endpoint, but its numerical constants cannot be copied into the present \(\theta\)-dependent \(\mathcal K_\theta\) proof without a fresh derivation. This avoids treating two distinct fourth-order quantities as interchangeable.
