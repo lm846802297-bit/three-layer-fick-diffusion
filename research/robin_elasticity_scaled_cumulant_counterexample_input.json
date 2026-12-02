@@ -1,100 +1,45 @@
 {
   "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
-  "parameter_boxes": [
-    {
-      "name": "negative_K_box",
-      "theta": ["0.999999", "1"],
-      "u": ["0.799999", "0.800001"],
-      "expected_sign_of_D": "negative"
-    },
-    {
-      "name": "positive_K_box",
-      "theta": ["0.999999", "1"],
-      "u": ["0.839999", "0.840001"],
-      "expected_sign_of_D": "positive"
-    }
-  ],
+  "negative_box": {
+    "theta": ["0.999999", "1"],
+    "u": ["0.799999", "0.800001"]
+  },
+  "positive_box": {
+    "theta": ["0.999999", "1"],
+    "u": ["0.839999", "0.840001"]
+  },
   "time_mapping": "t=((7/22 + 2*theta/11)/(2*u))^2",
-  "scaled_cumulants": {
+  "scaled_cumulant_definitions": {
     "kappa2": "t^2*(log F)''",
     "kappa3": "t^3*(log F)'''",
     "kappa4": "t^4*(log F)''''",
     "D": "kappa3^2 - kappa2*kappa4 - kappa2*kappa3",
     "K": "D/t^5",
-    "elasticity_derivative": "D/(t*kappa2^2)"
+    "eprime": "D/(t*kappa2^2)"
   },
-  "transfer_factor_source": {
-    "driver": "research/certify_elasticity_fourth_moment.py",
-    "driver_git_blob_sha1": "fe02a324eb3bb136b90ac8cdfa8198048cf570d1",
-    "base": "research/certify_interpolation.py",
-    "base_git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
-  },
-  "frozen_transfer_intervals": {
-    "GROUND": [
-      "5.85153416378",
-      "5.85153416390"
-    ],
-    "sqrt_B": [
-      "4.57785945620680872",
-      "4.57785945620680874"
-    ],
-    "L": [
-      "14.2330872273",
-      "14.2330872276"
-    ]
+  "transfer_intervals": {
+    "GROUND": ["5.85153416378", "5.85153416390"],
+    "sqrt_B": ["4.57785945620680872", "4.57785945620680874"],
+    "L": ["14.2330872273", "14.2330872276"]
   },
   "quadrature": {
     "gaussian_step": "1/32",
     "cutoff": "8",
-    "strip_half_width": "1/3",
-    "applied_outward_radius_per_moment": "1.3e-10",
-    "archived_total_error_bound": "1.1951013814109913805704915427323256543196375489273852088337182580307589665637889e-10",
-    "source_output": "research/robin_elasticity_fourth_moment_check_output.txt"
+    "applied_outward_radius_per_raw_moment": "1.3e-10",
+    "archived_total_error_bound": "1.1951013814109913805704915427323256543196375489273852088337182580307589665637889e-10"
   },
   "arithmetic": {
-    "engine": "mpmath.iv interval arithmetic",
-    "mpmath_version": "1.3.0",
+    "engine": "mpmath.iv",
+    "version": "1.3.0",
     "interval_digits": 60,
-    "python_version": "3.13.5",
+    "python": "3.13.5",
     "gpu": "not used"
   },
-  "acceptance": {
-    "negative_box": "J0>0, kappa2<0, D<0, legacy formula >0",
-    "positive_box": "J0>0, kappa2<0, D>0",
-    "purpose": "falsify the proposed global K_theta>0 criterion and expose the scaled-cumulant formula error",
-    "conditional_age_H_witness": "positive, negative, positive bracket signs at x=0.02,0.04,0.12 for theta=1,t=0.14"
-  },
-  "conditional_age_H_witness": {
+  "H_witness": {
     "theta": "1",
     "t": "0.14",
-    "definition": "H_theta,t(x)=F_theta(x)/F_theta(t)*[(h_theta(x)-h_theta(t))^2+A_theta(t)-A_theta(x)]",
-    "sign_witnesses": [
-      {
-        "x": "0.02",
-        "H_bracket_sign": "positive",
-        "bracket_interval": [
-          "3273.6816700288096609663471278310114403821304085446899008024593525",
-          "3273.6817036217736962272029199696955485390203528022406008462994783"
-        ]
-      },
-      {
-        "x": "0.04",
-        "H_bracket_sign": "negative",
-        "bracket_interval": [
-          "-869.03649479274992689091169227704471832338702834266573176379316771",
-          "-869.03648551686410380651760815869654731292625515976710656282606336"
-        ]
-      },
-      {
-        "x": "0.12",
-        "H_bracket_sign": "positive",
-        "bracket_interval": [
-          "5.538775174635484013707048891673569282606661082822426249923549186",
-          "5.5387804185214931390200520064923674102297630348059226607372300968"
-        ]
-      }
-    ],
-    "interpretation": "Since F_theta(x)/F_theta(t)>0, H has the same signs as the bracket. The additive exp(c*t) shift omitted from h_reduced cancels in h(x)-h(t)."
+    "x": ["0.02", "0.04", "0.12"],
+    "expected_bracket_signs": ["positive", "negative", "positive"]
   },
-  "purpose": "Expose the scaled-cumulant formula error and test the unrestricted global K and H single-crossing claims"
+  "purpose": "Correct the scaled-cumulant sign formula and falsify unrestricted global K positivity and H single-crossing claims"
 }
