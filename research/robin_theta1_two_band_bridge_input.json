@@ -1,0 +1,19 @@
+{
+  "benchmark":{"kappa":"4","geometry":{"w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","wR":"1/2","DR":"1"}},
+  "parameter":{"theta":"1","time_interval":["0.01103","0.025"]},
+  "spectral_data":{"N_values":[400,800],"rho2":"87.7085463258298894037361896932","bands":["[rho2,sigma2)","[rho3,sigma3)"],"source":"cached finite-mode root/residue arrays produced by robin_first_edge_exponential_tilt_diagnostic.py"},
+  "quantities":{
+    "Q_u_t":"R_{u,theta}''(t)",
+    "B_j":"integral_{rho_j}^{sigma_j} Q_u_t/u du",
+    "Jpp":"sum_j B_j",
+    "single_crossing_implication":"Q_{rho3}>0 implies Q_u>0 for every u>=rho3"
+  },
+  "quadrature":{"method":"Gauss-Legendre on each spectral band","orders":[12,24],"time_grid_points":201},
+  "acceptance_for_exact_two_band_reduction":{
+    "Qrho3_lower":"positive on full time interval",
+    "B2_plus_B3_lower":"positive on full time interval",
+    "consequence":"J_theta''(t)>0 because all spectral bands j>=3 contribute nonnegatively"
+  },
+  "runtime":{"python":"3.13.5","numpy":"2.3.5","platform":"Linux x86_64","cpu":"AMD EPYC 9V74; 5 visible vCPUs","gpu":"not used"},
+  "scope":"theta=1 finite-mode numerical diagnostic only; no interval enclosure of roots, residues, t or theta"
+}
