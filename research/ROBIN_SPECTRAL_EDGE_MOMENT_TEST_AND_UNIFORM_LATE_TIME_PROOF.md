@@ -532,3 +532,36 @@ Q_{\rho_3,\theta}(t)>0,\qquad
 B_2(\theta,t)+B_3(\theta,t)>0
 \]
 uniformly for \(\theta\in[0,1]\), \(0.01103\le t\le0.025\). Once certified, the higher infinite spectral bands are automatically nonnegative.
+
+
+## 10. Scalar lobe comparison for the two-band bridge
+
+The two-band criterion can be reduced further without integrating \(Q_{u,\theta}\) over either band. Let \(x_0\) be the unique zero of \(H_{\theta,t}\), \(\delta=t-x_0\), and
+\[
+G(u)=e^{-ux_0}M_\theta(u,t).
+\]
+The one-crossing sign pattern gives \(G'(u)<0\) for every \(u\). Therefore
+\[
+B_2\ge
+-\frac{[-Q_{\rho_2,\theta}(t)]_+}{\rho_2\delta}
+\left(1-e^{-(\sigma_2-\rho_2)\delta}\right),
+\]
+while, for any \(u_0\in[\rho_3,\sigma_3]\) and \(Q_{\rho_3,\theta}>0\),
+\[
+B_3\ge
+\frac{Q_{u_0,\theta}(t)}{u_0\delta}
+\left(1-e^{-(\sigma_3-u_0)\delta}\right).
+\]
+Thus a scalar lower bound for \(J_\theta''\) is obtained from \(Q_{\rho_2}\), \(Q_{u_0}\), and the crossing location \(x_0\).
+
+A fixed cutoff \(\epsilon\) can remove the moving root: if \(H_{\theta,t}(\epsilon)<0\), then \(x_0<\epsilon\) and \(t-\epsilon<\delta<t\). Since \((1-e^{-a\delta})/\delta\) decreases in \(\delta\), it is sufficient to prove
+\[
+\begin{aligned}
+&\frac{Q_{u_0,\theta}(t)}{u_0t}
+\left(1-e^{-(\sigma_3-u_0)t}\right)\\
+&\quad-
+\frac{[-Q_{\rho_2,\theta}(t)]_+}{\rho_2(t-\epsilon)}
+\left(1-e^{-(\sigma_2-\rho_2)(t-\epsilon)}\right)>0.
+\end{aligned}
+\]
+The fixed cutoff and this scalar margin are the next preferred continuous-certification targets. They avoid direct quadrature over the two spectral bands and avoid interval Newton tracking of the moving crossing point.
