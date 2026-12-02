@@ -72,7 +72,7 @@
     "acceptance": [
       "J0>0",
       "kappa2<0",
-      "e_theta'>0"
+      "D>0 in boxes claimed positive"
     ]
   }
 }
