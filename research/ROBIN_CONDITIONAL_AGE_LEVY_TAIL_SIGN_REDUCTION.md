@@ -382,3 +382,31 @@ Therefore the unrestricted global one-crossing property is false for this auxili
 \int_0^t\Pi_Z(t-x)H_{\theta,t}(x)\,dx
 \]
 and its \(\theta\)-average, with quantitative control of all positive and negative lobes. This counterexample does not determine the sign of that weighted integral or the original \(\Delta(t)\).
+
+
+## 9. Theorem-window direct \(\Xi'\) route
+
+The \(+,-,+\) sign witness at \(t=0.14\) rules out an unrestricted one-crossing theorem for \(H_{\theta,t}\). The original main-theorem bridge is \(0.0231\le t\le0.025\), and in this window a weaker two-sided elasticity condition is sufficient.
+
+Set \(\Lambda=-A'/A\), \(e=t\Lambda\). If \(2.9\le e(s)\le3.2\) for every \(0<s\le t\), then
+\[
+-\frac{B_{\theta,t}(x)}{A_\theta(x)^2}
+\ge\frac6{19}\left[1-\left(\frac xt\right)^{19/10}\right]>0,
+\]
+where
+\[
+B_{\theta,t}(x)
+=[h_\theta(x)-h_\theta(t)]h_\theta''(x)
+-2A_\theta(x)[A_\theta(x)-A_\theta(t)].
+\]
+This gives \(\Xi_{\theta,t}'(x)<0\) and a unique positive-to-negative crossing of \(H_{\theta,t}\) on the theorem time window.
+
+The new compact ratio Arb driver checks
+\[
+2.9<\frac{\kappa_3}{-\kappa_2}<3.2,\qquad
+\kappa_2=t^2(\log F_\theta)'',\quad
+\kappa_3=t^3(\log F_\theta)'''.
+\]
+It uses only four CDF moments \(J_0,\ldots,J_3\). The optical seam requires \(q_2<0.022\), \(q_3<0.013\), which would give \(2.968<e<3.050\).
+
+The current interval diagnostics show 40 ratio point boxes inside \([2.9435319,3.0954564]\) and 42 direct \(B\)-bracket point boxes strictly negative, with the closest upper endpoint below \(-939.39\). The continuous Arb cover and complete-transfer optical tail are still pending. After they pass, the remaining task is the sign of the weighted integral (4.2); the one-crossing property alone does not settle its sign.
