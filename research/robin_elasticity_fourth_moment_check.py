@@ -44,7 +44,7 @@ def main():
     a = D(1) / D(3)
     step = D(28)
     cutoff = D(8)
-    strip_norm = D(10) ** 4 * D(12) ** 11 * D(2) * (a * a + D(9) / D(64)).exp()
+    strip_norm = D(10) ** 4 * D(12) ** 11 * D(2) * (a * a + D(121) / D(576)).exp()
     # math.pi is a downward-rounded lower bound, so the alias denominator is
     # underestimated and the resulting alias bound is conservative.
     pi_lower = D("3.141592653589793")
@@ -53,7 +53,7 @@ def main():
             * (-cutoff * cutoff + D(11) * cutoff / D(12)).exp()
             / (D(2) * cutoff - D(11) / D(12)))
     total = alias + tail
-    assert total < D("1.6e-9")
+    assert total < D("1.7e-9")
 
     lines = ["ROBIN_ELASTICITY_FOURTH_MOMENT_CHECK: PASS"]
     for k in range(5):
