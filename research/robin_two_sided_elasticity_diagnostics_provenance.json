@@ -71,8 +71,18 @@
     "spectral_roots_recomputed": false
   },
   "scope": {
-    "certified": "point-parameter interval signs using the archived raw-moment error radius",
-    "not_certified": "continuous theta-t-x cover; full optical transfer derivative bounds; weighted spectral integral; final unimodality theorem"
+    "certified": [
+      "point-parameter ratio interval diagnostics",
+      "point-parameter direct B bracket diagnostics",
+      "complete optical-tail q2 and q3 bounds",
+      "continuous compact theta-u interval cover",
+      "two-sided elasticity condition on theta in [0,1], 0<t<=0.025",
+      "unique positive-to-negative crossing of H_theta,t on theta in [0,1], 0<t<=0.025"
+    ],
+    "not_certified": [
+      "weighted Robin spectral integral",
+      "final global capture-rate unimodality theorem"
+    ]
   },
   "reproduction": {
     "execution_status": "Re-executed from the exact GitHub helper and spotcheck source; local Git blob SHA-1 fingerprints match both repository files.",
@@ -80,5 +90,19 @@
     "runtime_seconds": "16.189703464508057",
     "accepted_checks": 58,
     "result": "All 58 point-parameter interval checks satisfy 2.9<e<3.2; this is a point grid, not a continuous cover."
+  },
+  "compact_continuous_cover": {
+    "source": "research/robin_elasticity_compact_interval_cover.cpp",
+    "input": "research/robin_elasticity_compact_cover_input.json",
+    "output": "research/robin_elasticity_compact_cover_output.txt",
+    "provenance": "research/robin_elasticity_compact_cover_provenance.json",
+    "engine": "Boost.Interval long double; 64-bit mantissa; outward interval operations",
+    "quadrature_step": "1/26",
+    "raw_moment_error_radius": "1.2e-6",
+    "accepted_terminal_boxes": 5158,
+    "skipped_outside_wedge": 1043,
+    "unresolved_intersecting_boxes": 0,
+    "minimum_ratio_margin": "1.00642953978940511e-4",
+    "status": "PASS - full compact wedge covered continuously"
   }
 }
