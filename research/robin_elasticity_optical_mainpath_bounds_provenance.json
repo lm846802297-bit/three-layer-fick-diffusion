@@ -11,7 +11,7 @@
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
-    "git_blob_sha1": "6a306db8188af141dad697dea5179a2ee2c8ef60"
+    "git_blob_sha1": "b80e2a5581f23267ad01eb73613c9cfeea854aaa"
   },
   "inputs": {
     "source_intervals": {
@@ -62,11 +62,13 @@
     "q2": "0.021130374949410075084996342120999380226525052389424493787648791232250209198736284",
     "q3": "0.010881718445851714595975611473503745560776373584145400283794124805217690101969759",
     "q4": "0.0097363702765956324706252128151690306334706022739778837440024970016768095539562668",
-    "relative_K_perturbation": "0.80576267726127879091328652882043131020265507539404796002794631577338097371624851"
+    "relative_K_perturbation": "0.80576267726127879091328652882043131020265507539404796002794631577338097371624851",
+    "reflection_acceptance_target": "delta_q2,delta_q3,delta_q4 <= 0.004 implies total perturbation bound <= 0.989786837831"
   },
   "limitations": [
     "This certifies the non-reflected rational CDF main path only.",
     "The reflected optical factors e1,e2,e3 remain to be bounded and combined with the main-path jets.",
-    "No Arb interval calculation of the reflected contribution or full K_theta optical-tail sign was performed."
+    "No Arb interval calculation of the reflected contribution or full K_theta optical-tail sign was performed.",
+    "The reflected-path derivative jets e1,e2,e3 have not yet been bounded."
   ]
 }
