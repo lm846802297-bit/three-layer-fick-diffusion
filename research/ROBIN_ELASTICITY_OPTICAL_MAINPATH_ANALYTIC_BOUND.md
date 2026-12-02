@@ -207,3 +207,23 @@ This is not yet the full optical-tail certificate: the reflected factors \(e_1,e
 - 80-digit Decimal: derivative envelopes and the main-path perturbation ratio.
 - No spectral roots were recomputed.
 - No Arb interval calculation of the reflected contribution was performed.
+
+
+## 4.1 Explicit remaining reflection budget
+
+The main-path bounds leave the following exact acceptance test for the reflected correction. If
+\[
+\delta q_k=t^k|\ell_{\theta,\mathrm{ref}}^{(k)}|,
+\qquad k=2,3,4,
+\]
+then the total logarithmic correction satisfies \(q_k^{\rm total}\le q_k^{\rm main}+\delta q_k\). Substituting the main-path upper bounds (3.4), the sufficient condition
+\[
+\boxed{\delta q_2,\delta q_3,\delta q_4\le0.004}
+\tag{4.2}
+\]
+gives
+\[
+\mathcal R_{\rm total}
+\le0.989786837831<1.
+\]
+Thus the remaining reflected-path proof has a concrete uniform target: each of its second-, third-, and fourth-order dimensionless logarithmic derivative bounds must be at most \(4\times10^{-3}\). This target is for the full \(e_1,e_2,e_3\) combination, including the \(\theta\)-dependent cancellations in \(n_1\) and \(v_2\).
