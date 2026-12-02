@@ -1,0 +1,70 @@
+{
+  "benchmark": "frozen three-layer Robin CDF optical tail, theta in [0,1], u>=4",
+  "target": {
+    "quantity": ["q2=t^2*abs(ell_theta''(t))", "q3=t^3*abs(ell_theta'''(t))"],
+    "acceptance": ["q2<0.022", "q3<0.013"],
+    "ell": "log(F_theta/F_theta,0)"
+  },
+  "exact_reflection_factorization": {
+    "F_laplace_transfer": "R_theta(h)*n1^(theta-1)*G_theta(y,z)",
+    "n1": "1-(9/11)*w(h)*e1",
+    "w": "(1-4*h/5)/(1+4*h/5)",
+    "y": "v2=e2*(w*e1-9/11)/n1",
+    "z": "v*e3, v=(1-4*h)/(1+4*h)",
+    "G_theta": "(1+y)^theta*(1-z)^(-theta)*(1+z)/((1+y/3)*(1-((1/3+y)/(1+y/3))*z))"
+  },
+  "path_lengths": {
+    "L1": "5/33",
+    "L2": "16/33",
+    "L3": "1",
+    "d_theta": "7/22+2*theta/11 in [7/22,1/2]",
+    "u": "u>=4",
+    "z_of_path_length": "z(L)=u^2*((1+L/d_theta)^2-1)",
+    "uniform_lower": "z(L)>=16*((1+2*L)^2-1)"
+  },
+  "analytic_cauchy_bounds": {
+    "h_radius": "1/8",
+    "abs_w": "<=11/9",
+    "abs_9w_over_11": "<=1",
+    "abs_v": "<=3",
+    "abs_R_theta": "<9",
+    "e1_abs": "<1/10",
+    "R2_abs_on_e1_disk": "<21/20",
+    "e2_abs": "exp(-1024/33)",
+    "e3_abs": "exp(-64)",
+    "G_polydisk": "|y|,|z|<=1/2",
+    "G_abs": "<=54/5<11",
+    "G_coefficient_bound": "|g_ab(theta)|<=11*2^(a+b)"
+  },
+  "path_coefficient_sum": {
+    "indices": "a,b,m,k>=0 with a+b>=1; path length a*L2+b*L3+(m+k)*L1",
+    "coefficient_majorant": "99*(21/10)^a*6^b*10^k",
+    "ratio_r1": "10*(1+delta1/(z0+1))^3*exp(-delta1)",
+    "ratio_r2": "(21/10)*(1+delta2/(z0+1))^3*exp(-delta2)",
+    "ratio_r3": "6*(1+delta3/(z0+1))^3*exp(-delta3)",
+    "ratio_rL3": "6*(1+deltaL3/(z0+1))^3*exp(-deltaL3)",
+    "uniform_path_sum_bound": "M_path<1000"
+  },
+  "inverse_laplace_derivatives": {
+    "t_over_sqrt_beta_path": "<=1/64",
+    "Cnk_tail_ratio": "ratio_c/8<1/5",
+    "S_j": "delta_(j,0)+sum_{n>=1} Cnk(n,j)/8^n",
+    "P_k_bound": "|P_k(z)|<=13*(z+1)^3 for k<=3",
+    "product_derivative_factor": "104*max(S_0,...,S_3)"
+  },
+  "inherited_cdf_W_jets_main_plus_all_n1_powers": [
+    "0.066295477208529554356459523819509145100738682525856385386937231807896015348631089",
+    "0.072535751169431610258189432167521369042335143538093134203186015736788060769984394",
+    "0.014292126790866281426465864824628844064806337376684460826103419784750980482750430",
+    "0.0072193627537207889978679441494059672699184952106456315141053273393953521921976771"
+  ],
+  "arithmetic": {
+    "engine": "fractions.Fraction exact rational arithmetic; Decimal 80-digit output",
+    "external_libraries": "none"
+  },
+  "scope": {
+    "included": "all reflected transfer factors y=v2 and z=v*e3, all n1 powers, all final transmission-matrix denominators, convolved with R_theta",
+    "excluded": [],
+    "status": "complete optical-tail q2,q3 certificate for u>=4"
+  }
+}
