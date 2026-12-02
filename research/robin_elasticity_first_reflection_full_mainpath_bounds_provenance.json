@@ -27,7 +27,7 @@
     },
     "mainpath_derivation": {
       "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
-      "git_blob_sha1": "b80e2a5581f23267ad01eb73613c9cfeea854aaa"
+      "git_blob_sha1": "792e6fffa48453d20767f2c851fa27eaddc9e4a1"
     },
     "legacy_first_reflection_source_not_used_for_full_bound": {
       "path": "research/robin_elasticity_first_reflection_bounds.py",
