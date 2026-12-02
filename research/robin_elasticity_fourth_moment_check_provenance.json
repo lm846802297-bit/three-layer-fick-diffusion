@@ -3,11 +3,13 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_fourth_moment_check.py",
-    "git_blob_sha1": "8e29f63b81fadb0da05c7b778cf673ffd2af6291"
+    "git_blob_sha1": "8e29f63b81fadb0da05c7b778cf673ffd2af6291",
+    "sha256": "7709c4bcfd20610ad783a99278a2f785527c42073d6e4193cfa5f8b9fc4df93c"
   },
   "native_output": {
     "path": "research/robin_elasticity_fourth_moment_check_output.txt",
-    "git_blob_sha1": "e3eaaee8cf29dce86d1d095ac360847b8146dcd3"
+    "git_blob_sha1": "e3eaaee8cf29dce86d1d095ac360847b8146dcd3",
+    "sha256": "c3e1bcd1d9e5611ccf93d8b6dd5c0f43764e283da4485d93e6b12ac6a44cf53c"
   },
   "derivation_note": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
@@ -22,7 +24,7 @@
     "libraries": "Python standard library only (decimal, fractions)",
     "python_flint": "not installed; pip package index unreachable",
     "cpu": "5 online CPUs; 1 process used",
-    "execution_status": "Exact archived check script executed locally in ChatGPT Linux; symbolic Fraction and 80-digit Decimal checks passed. The separate Arb compact-region driver was not run because python-flint is unavailable."
+    "execution_status": "Exact archived check script executed locally in ChatGPT Linux; exact Fraction expansion and 80-digit Decimal error-budget check passed. The separate Arb compact-region driver was not run because python-flint is unavailable."
   },
   "inputs": {
     "embedded_constants": [
@@ -45,7 +47,9 @@
     "symbolic_gaussian_moments_orders_0_to_4": true,
     "eighty_digit_decimal_error_budget": true,
     "compact_arb_cover": false,
-    "compact_strip_majorant": true
+    "compact_strip_majorant": true,
+    "corrected_alias_exponent_121_over_576": true,
+    "exact_archived_script_execution": true
   },
   "results": {
     "fourth_gaussian_polynomial": "12 u^4 - 195 u^2 + 4305/16 - 945/(32 u^2)",
