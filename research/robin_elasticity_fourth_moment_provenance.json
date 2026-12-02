@@ -3,11 +3,11 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/certify_elasticity_fourth_moment.py",
-    "git_blob_sha1": "f3d8b4d3a0474b58cd912c11ecd3595ef09b62b4"
+    "git_blob_sha1": "200f7597e339bcb6c23745dbb40abb3442ca8d3f"
   },
   "input": {
     "path": "research/robin_elasticity_fourth_moment_input.json",
-    "git_blob_sha1": "1223148013345baeccab3bfdc37ec95af7241db6"
+    "git_blob_sha1": "93a1b796126173c20bf1e5fa6595db48d92960cc"
   },
   "reused_source": {
     "path": "research/certify_interpolation.py",
@@ -15,7 +15,7 @@
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "494a9dcdfe1210ec606a99825bd2055d7af43e50"
+    "git_blob_sha1": "b27d6923dd824772dad2b29906a59bf489879648"
   },
   "runtime": {
     "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from base module",
@@ -28,7 +28,7 @@
   "checks": {
     "formula_derivation": "exact cumulant identity",
     "gaussian_polynomial": "independently checked with exact Fraction arithmetic",
-    "proposed_quadrature_budget": "checked with 80-digit Decimal arithmetic; total 1.5420650538592997e-9",
+    "proposed_quadrature_budget": "80-digit Decimal recheck with fourth-order alias maximum 121/576; total 1.6355683966236436e-9, accepted radius 1.7e-9",
     "compact_arb_cover": "not run",
     "optical_tail": "not included",
     "late_time_tail": "not included",
