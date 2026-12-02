@@ -1,0 +1,84 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "base_commit": "2bcdf0d29e6b70a8c8dbf26e3684a3c4ce542887",
+  "execution_time_utc": "2026-12-02T12:37:47Z",
+  "artifact": {
+    "path": "research/robin_elasticity_first_reflection_bounds.py",
+    "git_blob_sha1": "ab82c3dbbe972467ef12a2373afcc11e12d66b7f",
+    "sha256": "5aee5c706bda7d05a930d779c2e3be875ac0f3fbb369e86b384862d9b9d75f43"
+  },
+  "input": {
+    "path": "research/robin_elasticity_first_reflection_bounds_input.json",
+    "sha256": "285007effe796fa2d9efe8df2fa1cf44f9fe8a2a99ab44941169716ffe5e9d0b"
+  },
+  "output": {
+    "path": "research/robin_elasticity_first_reflection_bounds_output.txt",
+    "sha256": "5b4c85c57997a5fd59f1894e59a058197d3f60837d7d3249b3482d0daa0390db"
+  },
+  "reused_inputs": {
+    "main_path_source": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds.py",
+      "git_blob_sha1": "70ee0d7fff47dea142d9e89a08d2153bab29c8c3"
+    },
+    "main_path_output": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
+      "sha256": "48aca282c35b234ac898ae74a48d229912e0734db4f99bedceea82871cd7ce20"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor; 5 visible vCPUs",
+    "gpu": "not used",
+    "libraries": "Python standard library only",
+    "arithmetic": "exact Fraction arithmetic; 80-digit Decimal output",
+    "command": "python robin_elasticity_first_reflection_bounds.py"
+  },
+  "calculation": {
+    "theta_boxes": 10000,
+    "series_cutoff_n": 32,
+    "exponential_lower_series_order": 40,
+    "worst_saddle_endpoint": "u=4",
+    "coefficient_tail_ratio_upper": "0.018127658449370285560344827586206896551724137931034482758620689655172413793103448"
+  },
+  "results": {
+    "first_reflection_W_derivative_bounds": [
+      "8.7618223809826328871959516668286513007551642343540360167711514951582365986179955e-7",
+      "0.000010649060002102836463623982512689386204001801270324450294968882853587822230023758",
+      "0.00010914854125080684773878447314376754858741306915367778025632236447740661327276074",
+      "0.00089516346452715423217040157749231439174229906174328777222381906165709850980006635",
+      "0.0053251367706100200351229656454070759963633989997071979431904093041770860268273109"
+    ],
+    "first_reflection_log_jets": {
+      "delta_q2": "0.00010914875028758145005167348943994922027273896065462086137657957159198933141947209",
+      "delta_q3": "0.00089516773585078977233390376427498702806542125166359761183152270906408337178308563",
+      "delta_q4": "0.0053252153074922970733259876693630077196286310008864206412128361353372206137484521"
+    },
+    "main_plus_first_reflection": {
+      "q2_upper": "0.021240148750287581450051673489439949220272738960654620861376579571591989331419472",
+      "q3_upper": "0.011777167735850789772333903764274987028065421251663597611831522709064083371783086",
+      "q4_upper": "0.015062215307492297073325987669363007719628631000886420641212836135337220613748452",
+      "relative_K_perturbation_upper": "0.83225353981102840184765919539837764008551970032228514429023922238128235372790320"
+    }
+  },
+  "checks": {
+    "source_blob_matches_repository": true,
+    "theta_interval_cover": true,
+    "exact_fraction_enclosures": true,
+    "coefficient_tail_ratio_below_0_2": true,
+    "main_plus_first_reflection_perturbation_below_one": true
+  },
+  "scope": {
+    "included": "non-reflected rational CDF main path plus the m=1 first reflected path from n1^(theta-1), theta in [0,1], u>=4",
+    "excluded": [
+      "m>=2 powers in n1^(theta-1)",
+      "v2 and e2 reflected paths",
+      "e3 reflected path and remaining transmission-matrix denominators",
+      "full optical-tail q2,q3,q4 certificate",
+      "compact/intermediate Arb box coverage"
+    ],
+    "interpretation": "This is a rigorous first-reflection component bound. It does not certify the complete optical tail or the full K_theta positivity statement."
+  }
+}
