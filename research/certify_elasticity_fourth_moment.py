@@ -1,11 +1,13 @@
-"""Fourth-CDF-moment Arb certificate for Robin increasing elasticity.
+"""Fourth-CDF-moment Arb sign driver for Robin elasticity.
 
-Run from research/ with python-flint 0.9.0:
-    python certify_elasticity_fourth_moment.py --workers 4
+The normalized contour cumulants are scaled:
+kappa_j = t**j * (log F)^(j), j=2,3,4. The correct sign numerator is
+D = kappa_3**2 - kappa_2*kappa_4 - kappa_2*kappa_3, and
+K_theta = D/t**5. A negative certified box is reported immediately.
 
-This follows the CDF contour normalization in certify_first_edge_continuation.py:
-power-zero Gaussian weight and its cdf_factor. It covers the compact saddle
-band theta in [0,1], u in [0.65,4]. Optical and late-time tails are separate.
+The previous implementation used an unscaled-cumulant formula and could
+falsely accept boxes. It is superseded by the corrected formula below.
+The CDF power-zero normalization and compact saddle domain are unchanged.
 """
 from fractions import Fraction
 from concurrent.futures import ProcessPoolExecutor
@@ -84,9 +86,9 @@ def elasticity_box(theta, u):
     if not k2 < 0:
         return None
     t = ((base.DX + theta * base.DELTA) / (2 * u)) ** 2
-    eprime = t * (k3 * k3 - k2 * k4) / (k2 * k2) - k3 / k2
-    if eprime > 0:
-        return t, k2, eprime
+    D = k3 * k3 - k2 * k4 - k2 * k3
+    if D > 0 or D < 0:
+        return t, k2, D
     return None
 
 
@@ -99,7 +101,13 @@ def visit(theta_a, theta_b, u_a, u_b, depth=0, max_depth=28):
     u = base.box(as_arb(u_a), as_arb(u_b))
     result = elasticity_box(theta, u)
     if result is not None:
-        return 1, result[2].lower()
+        if result[2] > 0:
+            return 1, result[2].lower()
+        if result[2] < 0:
+            raise RuntimeError(
+                f"certified negative K box: theta=[{theta_a},{theta_b}], "
+                f"u=[{u_a},{u_b}], D={result[2]}"
+            )
     if depth >= max_depth:
         raise RuntimeError(
             f"unresolved Arb box: theta=[{theta_a},{theta_b}], "
@@ -142,7 +150,7 @@ def main():
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(worker, tasks))
     print("PASS_COMPACT_CDF_ELASTICITY_BOXES", sum(v[0] for v in results))
-    print("MINIMUM_CERTIFIED_EPRIME_LOWER", min(v[1] for v in results))
+    print("MINIMUM_CERTIFIED_SCALED_K_NUMERATOR_LOWER", min(v[1] for v in results))
     print("SCOPE: compact CDF saddle region only; optical and late-time tails not certified")
 
 
