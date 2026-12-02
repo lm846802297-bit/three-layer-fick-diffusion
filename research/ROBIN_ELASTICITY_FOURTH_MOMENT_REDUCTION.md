@@ -295,3 +295,16 @@ The original unimodality theorem is not decided by these counterexamples. The ex
 \int_0^t\Pi_Z(t-x)H_{\theta,t}(x)\,dx,
 \]
 and its \(\theta\)-average. The sign-changing primitive must be treated by quantitative lobe weights; global monotonicity of \(e_\theta\) and a global one-crossing theorem for \(H_{\theta,t}\) are no longer valid proof targets.
+
+
+## 10. Theorem-window correction: the fourth-moment positivity route is superseded
+
+The corrected scaled-cumulant numerator \(D_\theta\) changes sign inside the theorem-relevant wedge. On the point grid \(\theta\in\{0,0.25,0.5,0.75,1\}\), \(t\in\{0.0231,0.024,0.025\}\), 12 of 15 interval boxes have \(D_\theta<0\). Thus the condition \(e_\theta'>0\) cannot be used as the uniform sufficient condition for the finite-time bridge.
+
+A new two-sided elasticity lemma replaces it. If \(p\le e_\theta(s)\le q\) on \(0<s\le t\) and \(q<2(p-1)\), then the exact \(\Xi'\) bracket is negative. The fixed choice \(p=2.9,q=3.2\) gives margin \(6/19\). This requires only \(J_0,\ldots,J_3\), so the compact Arb target is now
+\[
+2.9<\kappa_3/(-\kappa_2)<3.2
+\]
+on \(\theta\in[0,1]\), \(0<t\le0.025\), \(u\le4\).
+
+The new source is certify_elasticity_ratio_bounds.py; its input and provenance are archived separately. The continuous Arb cover has not yet been run. The optical tail requires complete-transfer bounds \(q_2<0.022\), \(q_3<0.013\). The fourth-moment driver remains useful for sign diagnostics, but its global-positive acceptance target is no longer the selected proof route.
