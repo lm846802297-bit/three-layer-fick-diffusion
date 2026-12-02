@@ -447,3 +447,44 @@ and the first-edge crossing still requires a uniform sign for the compensated ex
 +2A_\theta h_\theta(\rho_2+\ell_\theta).
 \]
 The short-time Brascamp--Lieb route already proves \(\Delta>0\) through \(z_*<0.01103\). The spectral-edge route should now focus on the remaining \(t>z_*\) interval and connect to the uniform late-time positivity result in Section 5.
+
+
+## 7. New exponential-moment diagnostic for the first edge
+
+The conditional-age exponential moment
+\[
+M_\theta(u,t)=\int_0^t e^{ux}H_{\theta,t}(x)\,dx
+\]
+satisfies
+\[
+M_\theta(u,t)=-\frac{e^{ut}}uR_{u,\theta}''(t).
+\]
+Therefore the exponential-tilt scalar inequality at \(u=\rho_2\) is exactly the first-edge condition \(R_{\rho_2,\theta}''(t)>0\), already used in Sections 2–4.
+
+For the frozen \(\kappa=4\), \(\theta=1\) benchmark, finite residue calculations give:
+\[
+t_{\rm edge}^{(400)}=0.0176533967815958445,
+\]
+\[
+t_{\rm edge}^{(800)}=0.01767216928739081871047\ldots.
+\]
+At \(N=800\), the normalized scalar ratio \(Q_1(t)\) is below one at \(t=0.01103,0.014,0.016,0.017,0.01765\), and above one at \(t=0.018,0.020,0.0231,0.025\). In particular,
+\[
+Q_1(0.0231)\simeq1.01056804,\qquad
+Q_1(0.025)\simeq1.01637280.
+\]
+The criterion is effective on the upper part of the theorem window but fails for \(\theta=1\) below the finite-mode edge near \(0.01767217\).
+
+Exploratory finite-transfer-product inversions place the corresponding first-edge crossing for \(\theta=1/2\) between \(0.0140\) and \(0.0142\), and for \(\theta=3/4\) between \(0.0150\) and \(0.0160\). This suggests an increasing edge-time curve in \(\theta\); no monotonicity theorem is claimed.
+
+The exact source, inputs, finite-mode outputs and provenance are archived in the robin_first_edge_exponential_tilt_* files. The roots and residues used here are finite-mode exploratory data, not outward interval enclosures.
+
+## 8. Updated remaining target
+
+The first-edge condition can certify \(J_\theta''(t)\ge0\) once \(R_{\rho_2,\theta}''(t)\ge0\), using the theorem-window single-crossing property of \(H_{\theta,t}\). It does not by itself close the whole bridge beginning at \(t=0.01103\), because the \(\theta=1\) first-edge curvature remains negative up to approximately \(0.01767217\) in the 800-mode diagnostic.
+
+The next task is therefore one of:
+1. prove a uniform monotonicity or comparison theorem for the first-edge zero curve \(t_{\rm edge}(\theta)\), then isolate the residual high-\(\theta\) wedge; or
+2. directly control the \(\theta\)-averaged weighted spectral integral on that wedge, retaining the positive high-rate spectral contribution when \(M_\theta(\rho_2,t)>0\).
+
+The full capture-rate unimodality theorem remains open.
