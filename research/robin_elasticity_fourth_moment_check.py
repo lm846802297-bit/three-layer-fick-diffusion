@@ -65,7 +65,7 @@ def main():
         f"tail_bound_decimal: {tail}",
         f"total_bound_decimal: {total}",
         "acceptance: total fourth-moment quadrature majorant < 1.6e-9",
-        "scope: symbolic Gaussian moments and proposed quadrature budget only; no Arb run and no K_theta sign certificate",
+        "scope: symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate",
     ])
     output = "\n".join(lines) + "\n"
     Path("robin_elasticity_fourth_moment_check_output.txt").write_text(output)
