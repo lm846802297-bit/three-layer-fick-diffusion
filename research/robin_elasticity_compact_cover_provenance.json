@@ -1,0 +1,71 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifacts": {
+    "robin_elasticity_compact_interval_cover.cpp": {
+      "path": "research/robin_elasticity_compact_interval_cover.cpp",
+      "git_blob_sha1": "127cf26fdc8f3857b36e21cb2ba6fefc8f485680",
+      "bytes": 10911,
+      "sha256": "e2aa98bde74e86b2d6ad1b0a24d4004e6ffdaa209d9f2d91d0f92bc957955b14"
+    },
+    "robin_elasticity_compact_cover_input.json": {
+      "path": "research/robin_elasticity_compact_cover_input.json",
+      "git_blob_sha1": "d9acdb108086122b9977744965f562648790dddb",
+      "bytes": 2200,
+      "sha256": "a0aaaf5d51257c3bd14fdc0a38d26498a3ae014b43135553bf3eb58638c978bb"
+    },
+    "robin_elasticity_compact_cover_output.txt": {
+      "path": "research/robin_elasticity_compact_cover_output.txt",
+      "git_blob_sha1": "955ef3836cafb594cde353583226ccfaaaec14c2",
+      "bytes": 3273,
+      "sha256": "60c8482a9d6875c29a93149756a461123a3ccd1354616f08ae37d082b788290d"
+    }
+  },
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "compiler": "g++ 14.2.0",
+    "boost": "1.83",
+    "compile_command": "g++ -O3 -std=c++17 -pthread robin_elasticity_cover.cpp -o robin_elasticity_cover",
+    "interval_type": "Boost.Interval<long double> with save_state<rounded_transc_std<...>>",
+    "long_double_bytes": 16,
+    "long_double_mantissa_bits": 64,
+    "workers": 5
+  },
+  "quadrature": {
+    "step": "1/26",
+    "cutoff": 8,
+    "nonnegative_nodes": 209,
+    "moment_orders": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw_moment_error_radius": "1.2e-6",
+    "alias_tail_bound": "1.09298483782291764e-6",
+    "strict_margin": "1.0701516217708236e-7"
+  },
+  "method": {
+    "parameter_enclosure": "first-order mean-value form of finite quadrature sum; interval automatic derivatives over each theta-u box",
+    "cumulant_enclosure": "affine interval arithmetic through normalized moments and kappa2/kappa3 ratio",
+    "acceptance": "J0>0; kappa2<0; kappa3>0; 2.9<kappa3/(-kappa2)<3.2",
+    "skipped_boxes": "only boxes proved disjoint from the target wedge"
+  },
+  "result": {
+    "rectangles": 14,
+    "accepted_terminal_boxes": 5158,
+    "skipped_boxes_outside_wedge": 1043,
+    "unresolved_boxes_intersecting_wedge": 0,
+    "minimum_ratio_margin": "1.00642953978940511e-4",
+    "status": "PASS - continuous cover of the full compact wedge"
+  },
+  "scope": {
+    "certified": "2.9<kappa3/(-kappa2)<3.2 for every theta in [0,1] and d_theta/(2*sqrt(0.025))<=u<=4",
+    "combined_with_optical_tail": "full transfer-factor q2<0.021343 and q3<0.012238 for u>=4",
+    "consequence": "two-sided elasticity condition holds on all theta in [0,1], 0<t<=0.025; H_theta,t has exactly one positive-to-negative crossing",
+    "remaining": "weighted Robin spectral integral and original capture-rate unimodality theorem"
+  }
+}
