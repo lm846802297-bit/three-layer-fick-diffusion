@@ -138,10 +138,15 @@ e_\theta(t)=
 \frac{6-s+t^4\ell'''/\beta_\theta}
 {2-s/2-t^3\ell''/\beta_\theta}.
 \]
-A sufficient tail budget is \(q_2<0.022\), \(q_3<0.013\), which gives
+A sufficient tail budget is \(q_2<0.022\), \(q_3<0.013\). With \(s\le1/16\), exact rational arithmetic gives
 \[
-\boxed{2.968<e_\theta(t)<3.050.}
+\boxed{
+\frac{94987}{32000}\le e_\theta(t)\le\frac{48000}{15739},
+}
+\qquad
+2.96834375\le e_\theta(t)\le3.0497491<3.2.
 \]
+The rational constants and inequalities are checked in verify_two_sided_elasticity_constants.py.
 The main path plus first reflection already satisfies tighter component bounds; the remaining transmission reflections and their differentiated denominator contributions still need to be included in the complete-transfer tail certificate.
 
 ## 7. What remains
