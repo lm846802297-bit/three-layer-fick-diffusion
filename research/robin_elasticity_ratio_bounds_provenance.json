@@ -1,0 +1,45 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifact": {
+    "path": "research/certify_elasticity_ratio_bounds.py",
+    "git_blob_sha1": "ad088cb19f1fb33189948e2a3c26f79f48e17a90"
+  },
+  "input": {
+    "path": "research/robin_elasticity_ratio_bounds_input.json",
+    "git_blob_sha1": "fd0ef2db0712423dc9b776c7eb9eb141b910bbd4"
+  },
+  "derivation": {
+    "path": "research/ROBIN_TWO_SIDED_ELASTICITY_ONE_CROSSING_LEMMA.md",
+    "git_blob_sha1": "c99232c6a07691034d77c0f099a40ba8c961e8c9"
+  },
+  "reused_source": {
+    "path": "research/certify_interpolation.py",
+    "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+  },
+  "runtime": {
+    "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from certify_interpolation.py",
+    "current_environment": "ChatGPT Linux x86_64",
+    "python": "3.13.5",
+    "python_flint": "not installed",
+    "execution_status": "source syntax-checked only; Arb cover not run",
+    "cpu": "not used for Arb execution",
+    "gpu": "not used"
+  },
+  "acceptance": {
+    "target": "2.9 <= kappa3/(-kappa2) <= 3.2 on theta in [0,1], 0<t<=0.025, u<=4",
+    "box_conditions": ["J0>0","kappa2<0","kappa3>0","2.9<kappa3/(-kappa2)<3.2"],
+    "max_depth": 28
+  },
+  "optical_tail": {
+    "target_q2": "q2<0.022",
+    "target_q3": "q3<0.013",
+    "resulting_e_enclosure_if_certified": ["2.968","3.050"],
+    "current_status": "main path plus first reflection checked; remaining transmission reflections and differentiated denominators not yet fully certified"
+  },
+  "limitations": [
+    "The compact continuous Arb cover has not been run.",
+    "The optical tail still needs complete-transfer q2 and q3 bounds.",
+    "The weighted Robin spectral integral and the original unimodality theorem remain open."
+  ]
+}
