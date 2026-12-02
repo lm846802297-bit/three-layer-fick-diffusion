@@ -122,7 +122,7 @@ Using the CDF power-zero contour, 60-digit mpmath.iv for the elasticity-ratio gr
 
 All 58 ratio intervals lie inside the candidate bounds. These are pointwise interval diagnostics, not a continuous parameter cover.
 
-## 6. Compact Arb certificate and optical seam
+## 6. Compact interval certification target and optical seam
 
 For \(0<t\le0.025\), the compact saddle domain is
 \[
@@ -130,7 +130,7 @@ For \(0<t\le0.025\), the compact saddle domain is
 \frac{d_\theta}{2\sqrt{0.025}}\le u\le4,
 \qquad d_\theta=\frac7{22}+\frac{2\theta}{11}.
 \]
-The new driver certify_elasticity_ratio_bounds.py checks \(J_0>0\), \(\kappa_2<0\), \(\kappa_3>0\), and \(2.9<\kappa_3/(-\kappa_2)<3.2\) on every terminal Arb box intersecting this wedge. It reuses the frozen transfer matrix and spectral data; no spectral roots are recomputed.
+The prepared driver certify_elasticity_ratio_bounds.py expresses the same four-moment Arb acceptance test. The completed continuous cover was executed with an independent Boost.Interval long-double implementation; its mean-value enclosure and terminal-box results are recorded in Section 8. It reuses the frozen transfer matrix and spectral data; no spectral roots are recomputed.
 
 For the optical tail \(u\ge4\), write \(F=F_0e^\ell\), \(q_2=t^2|\ell''|\), \(q_3=t^3|\ell'''|\), and \(s=t/\beta_\theta\le1/16\). Then
 \[
