@@ -1,0 +1,220 @@
+# Increasing elasticity criterion for the Robin conditional-age one-crossing problem
+
+## 1. Setup and exact target
+
+For the Lévy interpolation \(F_\theta(t)=\Pr(X_c+Z_\theta\le t)\), set
+\[
+h_\theta(t)=\frac{f_\theta(t)}{F_\theta(t)},\qquad
+A_\theta(t)=-h_\theta'(t),\qquad
+\Lambda_\theta(t)=-\frac{A_\theta'(t)}{A_\theta(t)}.
+\]
+The conditional-age primitive is
+\[
+H_{\theta,t}(x)=\frac{F_\theta(x)}{F_\theta(t)}
+\left\{[h_\theta(x)-h_\theta(t)]^2+A_\theta(t)-A_\theta(x)\right\}.
+\]
+When \(A_\theta\) is strictly decreasing, its sign is the sign of
+\[
+\Xi_{\theta,t}(x)-1,\qquad
+\Xi_{\theta,t}(x)=
+\frac{[h_\theta(x)-h_\theta(t)]^2}{A_\theta(x)-A_\theta(t)}.
+\]
+The exact derivative identity is
+\[
+\Xi_{\theta,t}'(x)
+=
+\frac{h_\theta(x)-h_\theta(t)}
+{[A_\theta(x)-A_\theta(t)]^2}
+\left\{
+[h_\theta(x)-h_\theta(t)]h_\theta''(x)
+-2A_\theta(x)[A_\theta(x)-A_\theta(t)]
+\right\}.
+\]
+Thus \(\Xi'<0\) follows from
+\[
+2\int_x^t\Lambda_\theta(s)A_\theta(s)\,ds
+>
+\Lambda_\theta(x)\int_x^tA_\theta(s)\,ds.
+\tag{1.1}
+\]
+This is the exact one-crossing target.
+
+## 2. A scale-adapted sufficient condition
+
+Define the logarithmic decay elasticity
+\[
+\boxed{
+e_\theta(t)=t\Lambda_\theta(t)
+=-t\frac{A_\theta'(t)}{A_\theta(t)}.
+}
+\tag{2.1}
+\]
+It is the local power-law exponent of \(A_\theta\) under a change of time scale.
+
+**Lemma (increasing-elasticity criterion).** Suppose \(A_\theta>0\) and
+\[
+e_\theta'(t)\ge0,\qquad e_\theta(0+)\ge2.
+\tag{2.2}
+\]
+Then (1.1) holds strictly for every \(0<x<t\).
+
+### Proof
+
+Fix \(x<t\), and put \(p=e_\theta(x)\ge2\), \(y=x/t\in(0,1)\). Since \(e_\theta\) is nondecreasing,
+\[
+\Lambda_\theta(s)=\frac{e_\theta(s)}s\ge\frac ps,
+\qquad s\ge x.
+\]
+Integrating \(-(\log A_\theta)'=\Lambda_\theta\) gives
+\[
+\boxed{
+A_\theta(s)\le A_\theta(x)\left(\frac xs\right)^p,
+\qquad x\le s\le t.
+}
+\tag{2.3}
+\]
+Consequently,
+\[
+\frac{A_\theta(t)}{A_\theta(x)}\le y^p,
+\qquad
+\frac1{A_\theta(x)}\int_x^t A_\theta(s)\,ds
+\le\frac{x}{p-1}(1-y^{p-1}).
+\]
+Since \(\Lambda_\theta(x)=p/x\), the normalized margin in (1.1) is bounded below by
+\[
+\begin{aligned}
+&2\left(1-\frac{A_\theta(t)}{A_\theta(x)}\right)
+-\frac{\Lambda_\theta(x)}{A_\theta(x)}
+ \int_x^t A_\theta(s)\,ds\\
+&\quad\ge
+2(1-y^p)-\frac{p}{p-1}(1-y^{p-1})\\
+&\quad=
+\frac{p-2+py^{p-1}-2(p-1)y^p}{p-1}.
+\end{aligned}
+\tag{2.4}
+\]
+Let
+\[
+g_p(y)=p-2+py^{p-1}-2(p-1)y^p.
+\]
+Then
+\[
+g_p'(y)=p(p-1)y^{p-2}(1-2y).
+\]
+Thus \(g_p\) increases on \((0,1/2)\), decreases on \((1/2,1)\), and satisfies \(g_p(0)=p-2\ge0\), \(g_p(1)=0\). It is strictly positive for \(0<y<1\), including the case \(p=2\), where \(g_2(y)=2y(1-y)\). Hence (1.1) is strict. \(\square\)
+
+## 3. Application to the Robin optical and spectral endpoints
+
+The established optical asymptotics give
+\[
+h_\theta(t)\sim\frac{\beta_\theta}{t^2},
+\qquad
+A_\theta(t)\sim\frac{2\beta_\theta}{t^3},
+\qquad \beta_\theta>0.
+\]
+Therefore
+\[
+\boxed{e_\theta(0+)=3.}
+\tag{3.1}
+\]
+The first-pole asymptotics give
+\[
+A_\theta(t)\sim\eta_2B_\theta e^{-\eta_2t},
+\]
+and hence
+\[
+\boxed{e_\theta(t)\sim\eta_2t\longrightarrow\infty.}
+\tag{3.2}
+\]
+Both endpoints are consistent with the increasing-elasticity criterion. In particular, if
+\[
+\boxed{e_\theta'(t)\ge0
+\quad\text{for all }\theta\in[0,1],\ t>0,}
+\tag{3.3}
+\]
+then \(e_\theta(t)\ge3\), \(A_\theta'(t)<0\), and the conditional-age primitive \(H_{\theta,t}\) has exactly one positive-to-negative crossing.
+
+This is a sufficient criterion, not yet a proved property of the full Robin interpolation family.
+
+## 4. Exact scalar form of the remaining model-specific inequality
+
+Differentiating (2.1),
+\[
+e_\theta'(t)
+=
+\frac{t(A_\theta')^2-tA_\theta A_\theta''-A_\theta A_\theta'}
+{A_\theta^2}.
+\]
+Thus the entire remaining shape problem is reduced to the sign of
+\[
+\boxed{
+\mathcal K_\theta(t)
+=t(A_\theta')^2-tA_\theta A_\theta''-A_\theta A_\theta'.
+}
+\tag{4.1}
+\]
+Equivalently, because \(A_\theta=-h_\theta'\),
+\[
+\boxed{
+\mathcal K_\theta(t)
+=t(h_\theta'')^2
+-t h_\theta'h_\theta'''
+-h_\theta'h_\theta''.
+}
+\tag{4.2}
+\]
+The exact acceptance target is
+\[
+\mathcal K_\theta(t)>0
+\quad\text{for all }\theta\in[0,1],\ t>0.
+\tag{4.3}
+\]
+Only \(h_\theta\) through its third time derivative is required. This can be evaluated from the existing Robin transfer representation and its derivatives; no new spectral-root calculation is needed.
+
+For comparison, the negative-Schwarzian functional satisfies
+\[
+\mathfrak S_\theta
+=3(A_\theta')^2-2A_\theta A_\theta''
+=A_\theta^2(\Lambda_\theta^2+2\Lambda_\theta').
+\]
+The increasing-elasticity criterion is a scale-adapted sufficient condition that directly proves (1.1) through the power envelope (2.3).
+
+## 5. Consequence for the spectral proof
+
+Once (4.3) is established, \(H_{\theta,t}\) has one positive-to-negative crossing. The existing first-edge theorem gives
+\[
+R_{\rho_2,\theta}''(t)\ge0
+\quad\text{for }t\ge t_{\rm e}(\theta),
+\]
+with
+\[
+t_{\rm e}(1)\in(0.017690,0.017692).
+\]
+The one-crossing moment comparison then yields
+\[
+J_\theta''(t)\ge0
+\quad\text{for }t\ge t_{\rm e}(\theta),
+\]
+controlling the complete continuous Robin spectral integral, not only its first edge.
+
+The interval \(z_*<t<0.017692\) remains a separate finite-time task for the final \(\Delta(t)>0\) theorem.
+
+## 6. Literature boundary
+
+Related shape theory includes:
+
+- Á. Baricz, “Geometrically concave univariate distributions,” *Journal of Mathematical Analysis and Applications* (2009), DOI [10.1016/j.jmaa.2009.08.029](https://doi.org/10.1016/j.jmaa.2009.08.029).
+- Á. Baricz, “Mills' ratio: Reciprocal concavity and functional inequalities” (2010).
+- Á. Baricz, “Mills' ratio: Reciprocal concavity and functional inequalities” and the related inverse-Mills inequalities provide useful comparison methods for distributional ratios.
+
+These works motivate geometric-concavity and reciprocal-ratio techniques. They do not establish the model-specific inequality (4.3) for the Robin reverse hazard. The new task is precisely to prove this inequality from the Robin transfer/spectral structure.
+
+## 7. Fixed next-stage acceptance
+
+The next stage closes only when:
+
+1. The optical endpoint expansion gives a rigorous positive lower bound or a sign proof for \(\mathcal K_\theta\) near \(t=0\), uniformly in \(\theta\).
+2. The existing spectral-tail expansion gives a rigorous positive sign for \(\mathcal K_\theta\) for sufficiently large \(t\), uniformly in \(\theta\).
+3. The finite intermediate \((\theta,t)\)-region is covered by an analytic estimate or outward Arb interval boxes proving \(\mathcal K_\theta(t)>0\).
+
+No numerical scan is accepted as a proof. Existing root intervals, transfer matrices, and spectral tails are to be reused.
