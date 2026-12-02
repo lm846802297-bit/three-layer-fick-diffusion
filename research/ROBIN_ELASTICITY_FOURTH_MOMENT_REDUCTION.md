@@ -91,12 +91,12 @@ on the analytic strip \(|\Im y|\le1/3\). On the finite saddle bands \(u\le4\),
 \[
 10^4(12+|y|)^{11}.
 \]
-Using a separate fourth-moment grid with step \(1/28\), cutoff \(8\), and the same strip width, the alias and omitted-tail majorants are
+Using a separate fourth-moment grid with step \(1/28\), cutoff \(8\), and the same strip width, the alias majorant must use the fourth-order maximum \(121/576\) (rather than the third-order value \(9/64\)). The alias and omitted-tail majorants are
 \[
 E_{\rm alias}
 =
 \frac{4\cdot10^4\,12^{11}
-\exp(1/9+9/64)}
+\exp(1/9+121/576)}
 {\exp(2\pi\cdot28/3)-1},
 \]
 \[
@@ -116,7 +116,7 @@ so
 \boxed{E_4<1.6\times10^{-9}.}
 \tag{4.1}
 \]
-This is an outward-error budget for the finite saddle bands \(u\le4\), derived by multiplying the existing order-three strip majorant by the explicit bound above. It does not cover the optical tail \(u>4\), which needs a separately differentiated endpoint estimate. The old \(10^{-6}\) error radius and \(1/24\) grid are not reused for \(J_4\).
+This is an outward-error budget for the finite saddle bands \(u\le4\), derived by multiplying the existing order-three strip majorant by the explicit bound above. It does not cover the optical tail \(u>4\), which needs a separately differentiated endpoint estimate. The old \(10^{-6}\) error radius and \(1/24\) grid are not reused for \(J_4\). The fourth-order driver applies the outward radius \(1.7\times10^{-9}\) to each moment.
 
 The fourth-moment implementation should use its own nodes and error radius; changing the shared interpolation constants would invalidate the already archived output and require all dependent certificates to be rerun.
 
