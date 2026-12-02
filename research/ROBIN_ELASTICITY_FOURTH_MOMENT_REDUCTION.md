@@ -113,7 +113,7 @@ E_{\rm tail}<2.42\times10^{-10},
 \]
 so
 \[
-\boxed{E_4<1.6\times10^{-9}.}
+\boxed{E_4<1.7\times10^{-9}.}
 \tag{4.1}
 \]
 This is an outward-error budget for the finite saddle bands \(u\le4\), derived by multiplying the existing order-three strip majorant by the explicit bound above. It does not cover the optical tail \(u>4\), which needs a separately differentiated endpoint estimate. The old \(10^{-6}\) error radius and \(1/24\) grid are not reused for \(J_4\). The fourth-order driver applies the outward radius \(1.7\times10^{-9}\) to each moment.
