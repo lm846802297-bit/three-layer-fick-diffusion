@@ -28,10 +28,10 @@ for _ in range(180):
 root=(lo+hi)/2
 print('CACHED_MODE_FIRST_EDGE_ROOT_REFINEMENT')
 print('N',N,'rho2',mp.nstr(rho2,30))
-print('root_interval',mp.nstr(lo,45),mp.nstr(hi,45))
-print('Q_left',mp.nstr(qlo,25),'Q_right',mp.nstr(qhi,25))
+print('root_bisection_bracket_finite_mode_only',mp.nstr(lo,45),mp.nstr(hi,45))
+print('Q_initial_bracket_left',mp.nstr(qlo,25),'Q_initial_bracket_right',mp.nstr(qhi,25))
 for ts in ['0.01765','0.01767','0.017672','0.0176721692873908187','0.017675','0.01768','0.01770','0.018']:
  Q,ratio,h,A=q_edge(mp.mpf(ts))
  print(ts,'Q',mp.nstr(Q,22),'Qratio',mp.nstr(ratio,22),'h',mp.nstr(h,18),'A',mp.nstr(A,18))
 print('root_Q',mp.nstr(q_edge(root)[0],15),'root_Qratio',mp.nstr(q_edge(root)[1],30))
-print('STATUS: FINITE_N_MODE ROOT REFINEMENT; ROOTS/RESIDUES INHERITED FROM CACHED CSV, NOT RECOMPUTED')
+print('STATUS: FINITE_N_MODE POINT ROOT REFINEMENT ONLY; NOT AN OUTWARD INTERVAL ENCLOSURE; ROOTS/RESIDUES INHERITED FROM CACHED CSV')
