@@ -43,7 +43,19 @@
     "libraries": "Python standard library only",
     "arithmetic": "fractions.Fraction exact rational arithmetic; Decimal precision 80",
     "command": "python robin_elasticity_complete_optical_q2q3_bounds.py",
-    "reproduction": "Exact-rational implementation executed in ChatGPT Linux; source includes assertions W_other<3e-10, q2<0.021343, q3<0.012238. The output file is the outward-rounded acceptance summary; rerunning the source prints the full rational diagnostics."
+    "reproduction": "Exact-rational implementation executed in ChatGPT Linux; source includes assertions W_other<3e-10, q2<0.021343, q3<0.012238. The output file is the outward-rounded acceptance summary; rerunning the source prints the full rational diagnostics.",
+    "local_rerun": {
+      "python": "3.13.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+      "gpu": "not used",
+      "arithmetic": "fractions.Fraction exact rational arithmetic; Decimal precision 80",
+      "result_q2": "0.021342016956220568317074650727519...",
+      "result_q3": "0.012237039499692987...",
+      "assertions": "q2<0.021343, q3<0.012238, q2<0.022, q3<0.013 all passed",
+      "note": "Local re-execution of the archived exact-rational formulas; the archived source and acceptance summary remain the canonical artifacts."
+    }
   },
   "analytic_certificate": {
     "parameter_domain": "theta in [0,1], u>=4",
