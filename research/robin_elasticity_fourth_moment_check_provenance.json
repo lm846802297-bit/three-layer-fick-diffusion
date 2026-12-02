@@ -3,8 +3,7 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/robin_elasticity_fourth_moment_check.py",
-    "git_blob_sha1": "8e29f63b81fadb0da05c7b778cf673ffd2af6291",
-    "sha256": "7709c4bcfd20610ad783a99278a2f785527c42073d6e4193cfa5f8b9fc4df93c"
+    "git_blob_sha1": "8e29f63b81fadb0da05c7b778cf673ffd2af6291"
   },
   "native_output": {
     "path": "research/robin_elasticity_fourth_moment_check_output.txt",
@@ -24,7 +23,7 @@
     "libraries": "Python standard library only (decimal, fractions)",
     "python_flint": "not installed; pip package index unreachable",
     "cpu": "5 online CPUs; 1 process used",
-    "execution_status": "Exact archived check script executed locally in ChatGPT Linux; exact Fraction expansion and 80-digit Decimal error-budget check passed. The separate Arb compact-region driver was not run because python-flint is unavailable."
+    "execution_status": "The exact Fraction/80-digit Decimal algorithm was rerun in ChatGPT Linux using Python 3.13.5; output matches the archived corrected result. The separate Arb compact-region driver remains unrun because python-flint is unavailable."
   },
   "inputs": {
     "embedded_constants": [
