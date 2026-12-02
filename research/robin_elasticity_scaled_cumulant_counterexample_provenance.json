@@ -5,19 +5,22 @@
   "artifacts": {
     "source": {
       "path": "research/robin_elasticity_scaled_cumulant_counterexample.py",
-      "sha256": "c2685a5b3778117a613e6507264397e819f8c00274132b40eae63171553bf1a9"
+      "sha256": "c2685a5b3778117a613e6507264397e819f8c00274132b40eae63171553bf1a9",
+      "git_blob_sha1": "d9cebaec18d9554237a4002ed427f9ea823942e2"
     },
     "input": {
       "path": "research/robin_elasticity_scaled_cumulant_counterexample_input.json",
-      "sha256": "60ba1cf91d6a82d447a6a27e0743d0754f8d74d25eb466489fa9e1dfd8455ad4"
+      "sha256": "edd2f1d0df659403e6f7317ba83493b6e65ecef0938c71cc3c703ef5cf57ab7f",
+      "git_blob_sha1": "95eede6d5eb231e38b2474577384fe1cca52e7bf"
     },
     "output": {
       "path": "research/robin_elasticity_scaled_cumulant_counterexample_output.txt",
-      "sha256": "f9749e0c631382064cda7435d78e32ad61c43151a7291b5c66634942ba41d09e"
+      "sha256": "ce56794bd2bffc930274ca63138964db50ce24ff4eb19f175ce297cdda0c7eaa",
+      "git_blob_sha1": "b0f49f8ac7f74afcabc18b3bf5ffd488de0e9de8"
     }
   },
   "reused_sources": {
-    "fourth_moment_driver": {
+    "fourth_moment_driver_before_formula_patch": {
       "path": "research/certify_elasticity_fourth_moment.py",
       "git_blob_sha1": "fe02a324eb3bb136b90ac8cdfa8198048cf570d1"
     },
@@ -45,37 +48,21 @@
     "gaussian_step": "1/32",
     "gaussian_cutoff": "8",
     "outward_radius_per_raw_moment": "1.3e-10",
-    "quadrature_error_source": "archived 80-digit Decimal/Fraction CDF fourth-moment check",
     "spectral_roots_recomputed": false,
-    "transfer_factor": "same CDF power-zero cdf_factor as certify_elasticity_fourth_moment.py"
+    "transfer_factor": "same CDF power-zero cdf_factor as the archived fourth-moment driver"
   },
   "results": {
-    "negative_K_box": {
-      "theta": ["0.999999", "1"],
-      "u": ["0.799999", "0.800001"],
-      "D_upper": "-0.98251839328279052436052824471892522035607083290867454094115444031",
-      "legacy_eprime_lower": "3.135314755426849164837504363447466981675226386132848440261909602",
-      "correct_eprime_upper": "-21.122149116159255749005844608419770317046015614106944102373712347"
-    },
-    "positive_K_box": {
-      "theta": ["0.999999", "1"],
-      "u": ["0.839999", "0.840001"],
-      "D_lower": "0.28950774655764034942320624707709367787658158478256252966346428441"
-    },
-    "H_sign_witness": {
-      "theta": "1",
-      "t": "0.14",
-      "x_signs": {"0.02": "positive", "0.04": "negative", "0.12": "positive"}
-    }
-  },
-  "conclusion": {
-    "global_K_positive": "false on unrestricted theta in [0,1], u in [0.65,4]",
-    "global_H_single_crossing": "false on unrestricted t>0 for the supplied H definition; at theta=1,t=0.14 the sign sequence is +,-,+",
-    "original_unimodality_theorem": "not decided by this counterexample; the weighted spectral integral may still have the required sign"
+    "negative_K_box_D_upper": "-0.98251839328279052436052824471892522035607083290867454094115444031",
+    "positive_K_box_D_lower": "0.28950774655764034942320624707709367787658158478256252966346428441",
+    "H_sign_sequence_at_theta1_t014": [
+      "positive",
+      "negative",
+      "positive"
+    ]
   },
   "scope": {
     "interval_status": "mpmath.iv interval diagnostic, not an Arb run",
     "certified_here": "small-box signs of D and H bracket using the archived moment error radius",
-    "not_certified": "full H zero curves, weighted integral sign, global Delta positivity, original unimodality theorem"
+    "not_certified": "full H zero curves, weighted spectral integral sign, global Delta positivity, original unimodality theorem"
   }
 }
