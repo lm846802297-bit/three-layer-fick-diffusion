@@ -5,8 +5,9 @@ P_2_2: u^-2:-15/8, u^0:39/4, u^2:-2
 P_2_3: u^-2:105/16, u^0:-375/8, u^2:21
 P_2_4: u^-2:-945/32, u^0:4305/16, u^2:-195, u^4:12
 STEP: 1/28; CUTOFF: 8; strip_half_width: 1/3
-alias_bound_decimal: 1.3002375282452593957806771145745207406038254769639353838794715411695090962019519E-9
+alias_exponent_maximum: 121/576
+alias_bound_decimal: 1.3937408710096033059485063204666365460535040870236479911538243333259175687224100E-9
 tail_bound_decimal: 2.4182752561404030727894362032471261546230232664074169495480876966374239790491776E-10
-total_bound_decimal: 1.5420650538592997030596207348992333560661278036046770788342803108332514941068697E-9
-acceptance: total fourth-moment quadrature majorant < 1.6e-9
-scope: symbolic Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate
+total_bound_decimal: 1.6355683966236436132274499407913491615158064136643896861086331029896599666273278E-9
+acceptance: total compact-region fourth-moment quadrature majorant < 1.7e-9
+scope: exact Gaussian moments and compact-region quadrature budget only; no Arb run and no K_theta sign certificate
