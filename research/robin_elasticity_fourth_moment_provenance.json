@@ -3,11 +3,11 @@
   "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/certify_elasticity_fourth_moment.py",
-    "git_blob_sha1": "66be1bcf558f5b404cdfc0cd327d169925e66e41"
+    "git_blob_sha1": "eb99348daf5929590f15b73b46b0ee1f157898ae"
   },
   "input": {
     "path": "research/robin_elasticity_fourth_moment_input.json",
-    "git_blob_sha1": "d6c1bd4bda4819a20738cd345cc4733d55936c8a"
+    "git_blob_sha1": "558d0c3be19bf38d58efab89eb7dc2b22b5bad2a"
   },
   "reused_source": {
     "path": "research/certify_interpolation.py",
@@ -15,13 +15,13 @@
   },
   "derivation": {
     "path": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
-    "git_blob_sha1": "6d1a63d1ee6e403e110007b105cc2f6f78f94272"
+    "git_blob_sha1": "e234ba55148b3e09516e8c5a560184d815bd678e"
   },
   "runtime": {
     "intended": "Python with python-flint 0.9.0 / Arb, 100-bit precision inherited from base module",
     "current_environment": "ChatGPT Linux x86_64",
     "python_flint": "not installed",
-    "execution_status": "CDF-normalized fourth-moment Arb driver written, syntax-checked and frozen; not executed because python-flint is unavailable. Exact Fraction/80-digit Decimal CDF Gaussian and error-budget checker was executed locally and passed.",
+    "execution_status": "Corrected scaled-cumulant driver and theorem-wedge subdivision archived; Arb run not executed because python-flint is unavailable in the current ChatGPT Linux environment. A separate mpmath.iv counterexample at u≈0.8 lies outside the theorem wedge.",
     "cpu": "not used for numerical execution",
     "gpu": "not used"
   },
@@ -36,18 +36,19 @@
     "late_time_tail": "not included"
   },
   "acceptance": {
-    "target": "sign classification of K_theta on compact saddle region; global positivity is false",
+    "target": "sign classification on the theorem-relevant wedge theta in [0,1], 0<t<=0.025",
     "box_conditions": [
       "J0>0",
       "kappa2<0",
-      "D>0 in boxes claimed positive"
+      "D=kappa3^2-kappa2*kappa4-kappa2*kappa3>0 on boxes intersecting the theorem wedge"
     ],
     "max_depth": 28
   },
   "limitations": [
-    "The compact CDF Arb driver has not been run because python-flint is unavailable in the current ChatGPT Linux environment. An independent 60-digit mpmath.iv interval calculation found D<0 for theta=[0.999999,1], u=[0.799999,0.800001].",
-    "The optical main-path derivative bound is archived separately; reflected factors e1,e2,e3 remain to be certified.",
-    "The late-time u<0.65 region remains a separate certificate. The unrestricted H_theta,t one-crossing condition also has a +,-,+ sign witness at theta=1,t=0.14; the weighted spectral integral remains the relevant target."
+    "The theorem-wedge Arb cover has not been run because python-flint is unavailable in the current ChatGPT Linux environment.",
+    "The unrestricted global K_theta>0 condition is false; the known negative box near theta=1,u=0.8 lies outside the theorem-relevant wedge for 0<t<=0.025.",
+    "The optical u>4 tail remains a separate certificate.",
+    "The weighted spectral integral and original unimodality theorem remain open."
   ],
   "cdf_normalization_source": {
     "path": "research/certify_first_edge_continuation.py",
@@ -64,10 +65,10 @@
     "applied_radius": "1.3e-10"
   },
   "scope": {
-    "included": "theta in [0,1], u in [0.65,4], CDF power-zero contour",
+    "included": "theta in [0,1], 0<t<=0.025; compact saddle wedge u>=d_theta/(2*sqrt(0.025)), u<=4",
     "excluded": [
-      "optical u>4",
-      "late-time u<0.65"
+      "optical u>4 tail",
+      "times t>0.025"
     ],
     "acceptance": [
       "J0>0",
