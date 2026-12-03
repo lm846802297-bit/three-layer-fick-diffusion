@@ -231,3 +231,32 @@ Q_{\rho_3,\theta}(t)>0,\quad
 \mathcal L_\epsilon(\theta,t)>0.
 \]
 This avoids interval Newton localization of the moving zero \(x_0(\theta,t)\). The optimal fixed \(\epsilon\) is to be selected from a preliminary parameter enclosure, then frozen before the final interval run.
+
+
+## 7. Independent 41-point reproduction
+
+A separate local implementation now reproduces the two-band reduction using the archived theta=1 spectral builder, with \(N=400,800\), a 41-point time grid on \([0.01103,0.025]\), and 16-point Gauss-Legendre quadrature on each of the first two bands.
+
+The results are:
+\[
+\begin{array}{c|cc}
+N & \min Q_{\rho_3,1}(t) & \min(B_2+B_3)\\ \hline
+400 & 381.0240665591 & 1570.2496080654\\
+800 & 374.0660505155 & 1572.1493165208
+\end{array}
+\]
+The first minimum occurs at the left grid endpoint \(t=0.01103\), and the second at the right grid endpoint \(t=0.025\). At \(t=0.01103\), the first band is negative:
+\[
+B_2=-368.9933449311\quad(N=800),
+\]
+while the second band contributes
+\[
+B_3=2134.3326069421,
+\]
+leaving \(B_2+B_3=1765.339262011>0\).
+
+This independently reproduces the 201-point/24-node diagnostics in Section 4 to the displayed precision. The source, input, output and provenance are archived as robin_theta1_two_band_edge_diagnostic.py and robin_theta1_two_band_edge_*.
+
+The high-frequency cutoff \(u_0=5000\) explored in an earlier diagnostic is unnecessary here: the exact sign propagation can start at the sharper edge \(u_0=\rho_3\), reducing the finite part to just the first two bands.
+
+**Scope:** this is still a finite-mode point-grid check at \(\theta=1\). The continuous \((\theta,t)\) certification in (5.1), including root/residue intervals and finite-product tails, remains the next proof task.
