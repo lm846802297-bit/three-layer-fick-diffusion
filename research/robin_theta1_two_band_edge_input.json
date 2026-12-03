@@ -1,0 +1,21 @@
+{
+  "benchmark": "three-layer Robin diffusion, kappa=4, theta=1",
+  "time_domain": {"left":"0.01103","right":"0.025","uniform_points":41},
+  "spectral_intervals": {
+    "first_band":"[rho_2,sigma_2)",
+    "second_band":"[rho_3,sigma_3)",
+    "high_band_support":"rho_i>=rho_3 for all i>=3"
+  },
+  "computed_quantities": {
+    "edge_curvature":"Q_{rho_3,1}(t)=R_{rho_3,1}''(t)",
+    "two_band_sum":"int_[rho_2,sigma_2) Q_{u,1}(t)/u du + int_[rho_3,sigma_3) Q_{u,1}(t)/u du"
+  },
+  "numerics": {
+    "mode_truncations":[400,800],
+    "root_refinement":"double bracketing plus 60-digit mpmath findroot",
+    "residues":"finite spectral products from the archived theta=1 builder",
+    "band_quadrature":"16-point Gauss-Legendre",
+    "high_band_implication":"For a one-positive-to-negative crossing of H, M(u2)<=exp((u2-u1)x0)M(u1). Since M(u)=-exp(u t)Q_u(t)/u, Q_{rho_3}(t)>0 implies Q_u(t)>0 for all u>=rho_3. Thus every band i>=3 is positive; only the first two bands need to be summed."
+  },
+  "scope":"finite-mode point diagnostic only; not a continuous interval certificate or all-theta result"
+}
