@@ -193,3 +193,37 @@ These are finite-mode point diagnostics. They show that the sufficient first-edg
 Exploratory finite-transfer-product inversions at \(\theta=1/2\) place the first-edge sign change between \(0.0140\) and \(0.0142\); at \(\theta=3/4\), it lies between \(0.0150\) and \(0.0160\). These samples suggest that the first-edge threshold increases with \(\theta\), but they do not establish that monotonicity.
 
 The exact scalar reduction is therefore useful for the upper part of the finite-time bridge, while the lower part still requires a quantitative theta-average or a stronger spectral-lobe estimate. Source, input, outputs and runtime provenance are archived in robin_first_edge_exponential_tilt_*.
+
+
+## 6. Necessary time-region split: the spectral-edge test does not cover the optical endpoint
+
+The sign relation
+\[
+M_\theta(\rho_2,t)
+=-\frac{e^{\rho_2t}}{\rho_2}R_{\rho_2,\theta}''(t)
+\]
+shows that the sufficient edge condition is \(R_{\rho_2,\theta}''(t)>0\).
+
+For fixed \(u>0\), the optical endpoint asymptotic is
+\[
+R_{u,\theta}(t)=1-\frac{u}{\beta_\theta}t^2+O(t^3),
+\qquad
+R_{u,\theta}''(t)=-\frac{2u}{\beta_\theta}+O(t)<0.
+\]
+Consequently \(M_\theta(\rho_2,t)>0\) for sufficiently small \(t\). The first-edge criterion therefore cannot prove the weighted-kernel sign at the optical endpoint. This is consistent with the Weyl-scale calculation: for small \(t\), the decisive contribution comes from \(u\asymp t^{-2}\), not from fixed \(u=\rho_2\).
+
+The correct division of labour is:
+
+1. **Short-time region:** retain the high-frequency Weyl contribution and use the existing short-time Brascamp--Lieb / optical estimate. The archived proof currently reaches \(z_*<0.01103\).
+2. **Intermediate region:** \(z_*<t<t_{\rm edge}(\theta)\). Here the first-edge moment is not negative, so the edge monotonicity lemma is unavailable. The aggregate spectral integral or the variance-preserving Green identity must be controlled directly.
+3. **After the first-edge zero:** if \(R_{\rho_2,\theta}''(t)>0\), the single-crossing property of \(H_{\theta,t}\) implies \(M_\theta(u,t)<0\) for every \(u\ge\rho_2\), hence \(I_\theta(t)<0\).
+
+At \(\theta=1\), the existing 400-mode diagnostic locates the finite-product first-edge zero at
+\[
+t_{\rm edge}^{(400)}=0.01765339678159584449878916798455\ldots,
+\qquad
+\rho_2^{(400)}=87.70854632582988940373619\ldots.
+\]
+These are finite-mode exploratory values: the first-edge root, root/residue intervals, and infinite-product tail have not yet been certified. They are useful for locating the remaining interval, not for claiming its sign.
+
+Thus the immediate computational task is to determine the first-edge zero curve \(t_{\rm edge}(\theta)\) with interval enclosures and test whether it lies beyond the already established short-time endpoint uniformly in \(\theta\). The unresolved strip is then handled by a direct aggregate/variance estimate, rather than forcing the edge criterion into a region where its hypothesis has the wrong sign.
