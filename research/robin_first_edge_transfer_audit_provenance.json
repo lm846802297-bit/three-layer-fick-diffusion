@@ -1,0 +1,75 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/first-edge-transfer-audit-2026-12-04",
+  "benchmark": {
+    "geometry": "static equal-resistance three-layer Robin",
+    "kappa": "4",
+    "theta": "1",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusivities": ["25", "1/4", "1"]
+  },
+  "artifacts": {
+    "source": {
+      "path": "research/robin_first_edge_transfer_audit.py",
+      "sha256": "031d68012e83d71b0ecdff4ef205f14db3ff903bdbc5e877faf1b0678fc25e1b"
+    },
+    "input": {
+      "path": "research/robin_first_edge_transfer_audit_input.json",
+      "sha256": "0f4fba7247d734680b05a84b7343bbee456476c382fe2185ede86a6c2334ed80"
+    },
+    "native_output": {
+      "path": "research/robin_first_edge_transfer_audit_output.txt",
+      "sha256": "e588fdf314af69382cb00318267ff1d0d5eed73f31acdd9e58e586dfcbfe39bf"
+    },
+    "spectral_builder_dependency": {
+      "path": "research/robin_theta1_lowband_spectral_diagnostic.py",
+      "git_blob_sha1": "989b6105be3477e22d799f414d2cfe2a2069163e",
+      "sha256": "88b6d9bbb339a65fc6cfd90bfa13072ff29492d5066a43a8b757c5d9d94e82d6"
+    },
+    "archived_N2000_crosscheck": {
+      "path": "research/robin_theta1_two_band_weighted_spectral_integral_output.txt",
+      "git_blob_sha1": "af3b0096a16829160e08761b2dbbb3b8be53014f"
+    }
+  },
+  "runtime": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "architecture": "x86_64",
+    "visible_cpus": 5,
+    "gpu": "not used"
+  },
+  "method": {
+    "mode_counts": [800, 1200, 1600],
+    "root_search_interval": ["0.0175", "0.0180"],
+    "root_bisection_iterations": 48,
+    "edge_parameter": "rho_2=R_2-c",
+    "quantity": "Q_{rho_2,theta=1}(t)=R_{rho_2,theta=1}''(t)",
+    "evaluation": "direct finite spectral convolution; exact ODE for R''; NumPy float64 arithmetic after 60-digit mpmath root/residue construction"
+  },
+  "results": {
+    "root_N800": ["0.01767216928957215", "0.01767216928957215"],
+    "root_N1200": ["0.01767843669108051", "0.01767843669108051"],
+    "root_N1600": ["0.0176815722872663", "0.01768157228726631"],
+    "Q_N800_at_0.01769": "1.3013273898378",
+    "Q_N1200_at_0.01769": "0.844222342888545",
+    "Q_N1600_at_0.01769": "0.615407625706521",
+    "Q_N2000_at_0.01769_archived": "0.4780344437"
+  },
+  "scope": {
+    "established": "finite-mode direct-convolution diagnostics and a reproducible contradiction with the old endpoint sign claimed by the Arb bracket",
+    "not_established": [
+      "outward interval enclosure of the corrected root",
+      "continuous theta coverage",
+      "corrected all-time first-edge unique-crossing theorem",
+      "final Green-Stein positivity"
+    ]
+  },
+  "arb_status": {
+    "python_flint": "0.9.0 not installed in current ChatGPT Linux environment",
+    "network_install": "unavailable",
+    "corrected_interval_run": "pending"
+  }
+}
