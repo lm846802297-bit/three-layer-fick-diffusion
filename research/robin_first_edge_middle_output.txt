@@ -1,3 +1,0 @@
-Endpoint root bracket: 0 .010687 .010689
-Endpoint root bracket: 1.0000000000000000000000000000 .017690 .017692
-PASS middle u<=1.35, t<=0.14, accepted cells 79791
