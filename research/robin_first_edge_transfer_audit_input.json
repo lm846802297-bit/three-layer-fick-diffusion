@@ -1,0 +1,13 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin diffusion, kappa=4, theta=1",
+  "time_root_search_interval": ["0.0175", "0.0180"],
+  "test_times": ["0.01103", "0.01765", "0.01769", "0.017691", "0.017692", "0.018", "0.025"],
+  "spectral_truncations": [800, 1200, 1600],
+  "edge_parameter": "rho_2=R_2-c",
+  "method": "direct finite spectral convolution for I_u(t), followed by the exact ODE expression for R_u''; bisection in t",
+  "acceptance_checks": [
+    "compute Q_{rho_2}(t) directly from the truncated spectral density",
+    "refine the sign-changing root on [0.0175,0.0180]",
+    "compare the sign at t=0.01769 with the archived Arb bracket (0.017690,0.017692)"
+  ]
+}
