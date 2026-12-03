@@ -1,4 +1,4 @@
-# First-edge transfer-factor correction (2026-12-04)
+# First-edge transfer-factor and quotient-sign correction (2026-12-04)
 
 ## 1. Exact transform identity
 
@@ -19,67 +19,72 @@ Thus the exact multiplier mapping the CDF transform to the exponential-kernel nu
 M_\rho(s)=\frac{s}{s+\rho}.
 \]
 
-The spectral interpolation is shifted by the lowest full eigenvalue \(c=\lambda_2\). With the first right-half edge \(R_2\), the relative edge is
+With the shifted spectral variable \(c=\lambda_2\) and \(R_2=c+\rho_2\), the saddle representation \(s=(p^2+ct)/t\) gives
 \[
-\rho_2=R_2-c.
-\]
-Under the saddle scaling \(s=(p^2+ct)/t\), the multiplier is
-\[
-\boxed{
 M_{\rho_2}(p,t)=\frac{p^2+ct}{p^2+R_2t}.
-}
 \]
-Therefore
+Hence
 \[
 \boxed{
-M_{\rho_2}(p,t)-1
-=-\frac{(R_2-c)t}{p^2+R_2t}
-=-\frac{\rho_2t}{p^2+R_2t}.
+1-M_{\rho_2}(p,t)
+=\frac{(R_2-c)t}{p^2+R_2t}
+=\frac{\rho_2t}{p^2+R_2t}.
 }
 \]
 
-## 2. Implementation inconsistency
+## 2. One common sign convention for both interval paths
 
-In certify_first_edge_continuation.py, the taylor_quotient path already uses the shifted numerator \(p^2+ct\):
+The moments routine stores the moments of \(F_\theta-I_{\rho_2}\), divided by a positive scale. Its normalized quotient is therefore
 \[
-\texttt{edge=(p*p+C*t)/(p*p+EDGE\_WAVENUMBER**2*t)}.
+S_{\rho_2,\theta}(t)
+=\left(\frac{F_\theta-I_{\rho_2}}{F_\theta}\right)''
+=-R_{\rho_2,\theta}''(t).
 \]
-The moments path instead used
+Consequently the correct multiplier defect in moments is \(1-M_{\rho_2}\), namely
 \[
--\frac{\texttt{centered}+R_2t}{p^2+R_2t},
-\qquad
-\texttt{centered}=p^2-u_{\rm saddle}^2,
+\boxed{\texttt{one\_minus\_multiplier = EDGE\_RATE*t/denominator}.}
 \]
-which is
+
+The taylor_quotient path has now been changed to use the same numerator \(F-I\), with
 \[
-\frac{u_{\rm saddle}^2}{p^2+R_2t}-1.
+\boxed{\texttt{one\_minus\_edge = EDGE\_RATE*t0/(p*p+R2*t0)}.}
 \]
-That is not the exact convolution multiplier minus one. It also fails to agree with the already-correct taylor_quotient factor.
+Its accepted sign is correspondingly \(S=-R''<0\) in the late-time region.
 
-The corrected expression is
+This common convention agrees with the original continuation logic:
 \[
-\boxed{
-\texttt{m\_minus\_one = -EDGE\_RATE*t/denominator}
-}
+S>0 \text{ before the unique zero},\qquad
+S<0 \text{ after the unique zero}.
 \]
-with EDGE_RATE = R_2-c.
+At the zero, the continuation conditions are
+\[
+\partial_t S<0,\qquad \partial_\theta S>0,
+\]
+equivalent to
+\[
+\partial_t R''>0,\qquad \partial_\theta R''<0.
+\]
 
-## 3. Consequences for the proof record
+## 3. Source changes
 
-The exact ODE for \(R_\rho=I_\rho/F_\theta\), the direct convolution identities, and the taylor_quotient transfer factor remain algebraically valid.
+In certify_first_edge_continuation.py:
 
-The numerical first-edge continuation enclosures produced through the old moments path must be rerun with the corrected multiplier. In particular, the old PASS outputs, endpoint brackets, and parameter-derivative enclosures are not carried forward as certified results until that rerun passes. The separate \(Z_c\) curvature theorem and the Brascamp--Lieb result through \(t_0=0.01103\) are independent of this implementation and remain unchanged.
+1. moments uses \(1-M_{\rho_2}\), matching its stored \(F-I\) numerator.
+2. taylor_quotient also uses \(1-M_{\rho_2}\), rather than \(M_{\rho_2}\).
+3. middle_cover accepts the negative sign of \(S=-R''\), consistent with its late-time scope.
 
-## 4. Fixed acceptance tests for the rerun
+The earlier intermediate patch used \(M-1\) in moments and left \(M\) in taylor_quotient; that patch did not yet unify the stored quotient convention. This note supersedes that intermediate description.
 
-1. Check symbolically that
-   \[
-   \frac{p^2+ct}{p^2+R_2t}-1
-   =-\frac{(R_2-c)t}{p^2+R_2t}.
-   \]
-2. Check that moments and taylor_quotient use the same multiplier.
-3. Rerun the endpoint sign brackets at \(\theta=0,1\).
-4. Rerun the early, crossing, after-crossing, and middle interval covers.
-5. Record the exact source/input/output hashes and runtime. Only the new native outputs determine whether the first-edge continuation theorem remains certified.
+## 4. Verification boundary
 
-No spectrum roots or residues are recomputed by this correction.
+The exact transform identity and the common quotient convention are algebraic. The endpoint and continuous Arb enclosures must be rerun against this final source. Previous continuation PASS outputs are not carried forward until that run succeeds.
+
+The short-time Brascamp--Lieb result through \(t_0=0.01103\), the independent \(Z_c\) curvature theorem, and the original Robin spectra are unchanged. No roots or residues are recomputed by this correction.
+
+## 5. Fixed acceptance tests
+
+1. Verify \(M=s/(s+\rho_2)\) and \(1-M=(R_2-c)t/(p^2+R_2t)\).
+2. Verify that moments and taylor_quotient both encode \(F-I\).
+3. Reproduce the endpoint brackets at \(\theta=0,1\).
+4. Rerun early, crossing, after-crossing, and middle interval covers.
+5. Record source/input/output hashes, runtime, hardware, and native output.
