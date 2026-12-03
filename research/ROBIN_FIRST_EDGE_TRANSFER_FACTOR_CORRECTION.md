@@ -83,7 +83,7 @@ The short-time Brascamp--Lieb result through \(t_0=0.01103\), the independent \(
 
 ## 5. Quadrature enclosure refinement
 
-The continuation driver now uses a 1/32 Gaussian trapezoid spacing with cutoff 8. The existing strip-norm and Gaussian-tail majorants give an alias-plus-tail error below (2\times10^{-13}); the code asserts this bound and adds the symmetric radius to each moment enclosure. This is a sharper enclosure of the same integral, not a change to the spectral model.
+The full Arb continuation driver uses a 1/24 Gaussian trapezoid spacing with cutoff 8 and a symmetric moment error radius of \\(2\\times10^{-7}\\). The strip-norm and Gaussian-tail majorants give an alias-plus-tail error below this radius. The independent mpmath.iv point-check uses a finer 1/32 spacing and a \\(2\\times10^{-13}\\) radius. These are two separate enclosures of the same integral.
 
 ## 6. Fixed acceptance tests
 
