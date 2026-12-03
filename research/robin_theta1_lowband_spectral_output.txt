@@ -1,0 +1,39 @@
+ROBIN_THETA1_LOW_BAND_SPECTRAL_STAIRCASE_DIAGNOSTIC
+Domain tested: theta=1, t in [0.01103,0.025], 41 equally spaced t points.
+High-frequency threshold: u0=5000.
+First spectral intervals: [rho_i,sigma_i), i=2,...,11 (ten intervals).
+
+Fixed low spectral edges:
+rho_2 = 87.7085463258298894...
+sigma_2 = 159.953512347053...
+rho_10 = 4352.6603118806115
+rho_11 = 5221.191144653704
+sigma_10 = 10732.838058958976
+Thus rho_11>u0.
+
+Finite-mode results over the 41-point time grid:
+N=400:
+  min Q_{u0,1}(t) = 172.7910524870815 at t=0.025
+  min sum_{i=2}^{11} int_[rho_i,sigma_i) Q_{u,1}(t)/u du
+      = 4412.938745863185 at t=0.025
+N=800:
+  min Q_{u0,1}(t) = 173.30968444268095 at t=0.025
+  min sum_{i=2}^{11} int_[rho_i,sigma_i) Q_{u,1}(t)/u du
+      = 4422.580065477048 at t=0.025
+
+At the first grid point t=0.01103:
+N=400: low-ten-band sum 36453.829102133444; first band -366.719855855034; first two bands 1772.852948687578; Q_5000 3762.857642320924.
+N=800: low-ten-band sum 36589.799888423330; first band -368.993344931136; first two bands 1765.339262010998; Q_5000 3784.793984132822.
+
+At the last grid point t=0.025:
+N=400: low-ten-band sum 4412.938745863185; first band 371.889324608584; first two bands 1570.249608065352; Q_5000 172.791052487082.
+N=800: low-ten-band sum 4422.580065477048; first band 371.740354681492; first two bands 1572.149316520781; Q_5000 173.309684442681.
+
+Structural implication:
+For a single positive-to-negative crossing of H, M(u)=int_0^t exp(u x)H(x)dx obeys
+M(u2)<=exp((u2-u1)x0)M(u1) for u2>u1.
+Since M(u)=-exp(u t)Q_{u,1}(t)/u, Q_{u0,1}(t)>0 implies Q_{u,1}(t)>0 for every u>=u0.
+If this is certified continuously in t, all bands i>=11 contribute nonnegatively because rho_11>u0. The finite first-ten-band sum is positive at every sampled t.
+
+STATUS: EXPLORATORY FINITE-MODE DIAGNOSTIC ONLY.
+The 41 time points are not a continuous cover. Root/residue intervals, finite-product tails, continuous-time lower bounds for Q_5000 and the low-band integrals remain to be certified. No all-theta result is claimed.
