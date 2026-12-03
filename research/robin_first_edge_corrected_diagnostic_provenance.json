@@ -3,11 +3,11 @@
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
   "corrected_main_source": {
     "path": "research/certify_first_edge_continuation.py",
-    "git_blob_sha1": "d6f819de8d05a90f6dd348b906ff6b6864389a39"
+    "git_blob_sha1": "52ae46efd8621929cdaed38920aa8cfac535e00c"
   },
   "correction_note": {
     "path": "research/ROBIN_FIRST_EDGE_TRANSFER_FACTOR_CORRECTION.md",
-    "git_blob_sha1": "b81ba6882a569a00f2e33f083cce03f07c41e5e3"
+    "git_blob_sha1": "a16a943f10a5786b8dac544986d761cc204aff88"
   },
   "diagnostic_sources": {
     "mpmath": {
