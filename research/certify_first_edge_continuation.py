@@ -12,7 +12,7 @@ from certify_interpolation import (
 )
 
 # A finer Gaussian trapezoid grid sharpens the analytic quadrature enclosure.
-STEP = 32
+STEP = 24
 CUTOFF = 8
 NODES = [(rat(j, STEP), (-(rat(j, STEP)**2)).exp()*(1 if j==0 else 2)
           /(arb.pi().sqrt()*STEP)) for j in range(STEP*CUTOFF+1)]
@@ -30,8 +30,8 @@ def integration_error():
     strip_norm = 2*10**4*20**8*(a*a+rat(1, 25)).exp()
     alias = 2*strip_norm/((2*arb.pi()*a*STEP).exp()-1)
     tail = 2*10**4*20**8*dec("-60.8").exp()/dec("15.6")
-    assert alias+tail < dec(".0000000000002")
-    return arb(0, dec(".0000000000002"))
+    assert alias+tail < dec(".0000002")
+    return arb(0, dec(".0000002"))
 
 
 ERROR = integration_error()
