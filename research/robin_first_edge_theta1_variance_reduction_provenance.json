@@ -1,6 +1,6 @@
 {
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
-  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "branch": "research/robin-continuation-2026-12-02",
   "artifacts": {
     "research/robin_first_edge_theta1_variance_reduction.py": "b80c5cb18a49ddb93fa5c2f0646b71dbf73f75a6",
     "research/robin_first_edge_theta1_variance_reduction_input.json": "b855d064dd155b86ce1ed4c5966c53b2c77a1849",
@@ -85,5 +85,49 @@
       "t_edge": "0.017672169287390818710472161470838431",
       "variance_margin_after_endpoint_envelopes": "1361.830648223890"
     }
-  ]
+  ],
+  "extended_local_reproduction": {
+    "archived_reference_source": {
+      "path": "research/robin_first_edge_theta1_variance_reduction.py",
+      "git_blob_sha1": "b80c5cb18a49ddb93fa5c2f0646b71dbf73f75a6"
+    },
+    "executed_local_source": {
+      "path": "/mnt/data/robin_first_edge_theta1_variance_reduction.py",
+      "sha256": "d05babd3bce24b0f38b9d9b3c7e20bc2b7f28f7eb1f8fa916de13dc061dd4c7c",
+      "bytes": 7222,
+      "note": "Local reconstituted copy of the archived diagnostic logic; its SHA does not match the archived source blob, so these runs are recorded as independent finite-mode diagnostics, not exact-source reproductions."
+    },
+    "output": {
+      "path": "research/robin_first_edge_theta1_variance_reduction_extended_convergence_output.txt",
+      "sha256": "747ad7f22e72512cd31fd1adc7d9bc77c4d419a98076e1763f78f1d7851fc457",
+      "git_blob_sha1": "TO_BE_FILLED"
+    },
+    "runtime": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.13.5",
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "cpu": "AMD EPYC 9V74; 5 visible CPUs",
+      "gpu": "not used",
+      "precision": "mpmath 60 decimal digits for spectral sums",
+      "quadrature": "2000 bins x 8-point Gauss-Legendre; endpoint strips by scipy.integrate.quad"
+    },
+    "results": [
+      {
+        "N": 1600,
+        "t_edge": "0.017681572284261409662348759837812187",
+        "variance_margin_after_endpoint_envelopes": "1398.52076518779",
+        "variance_lower": "32922.683613314824"
+      },
+      {
+        "N": 2000,
+        "t_edge": "0.017683454256755879956397986948926387",
+        "variance_margin_after_endpoint_envelopes": "1405.8547210206816",
+        "variance_lower": "32921.02896101179"
+      }
+    ],
+    "numerical_warning": "At N=2000 scipy.integrate.quad reported roundoff limitation for the left endpoint strip; its requested tolerance may be underestimated.",
+    "scope": "Finite-mode convergence diagnostics only; roots/residues and product tails are not outward interval certified. The separate full-transfer Arb projection certificate at theta=1 remains the rigorous result."
+  }
 }
