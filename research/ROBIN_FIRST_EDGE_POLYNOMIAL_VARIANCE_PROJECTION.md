@@ -1,3 +1,5 @@
+> **Audit status (2026-12-04): RECOMPUTATION REQUIRED.** This projection uses the old first-edge endpoint bracket and inherits the superseded transfer-factor calculation. Do not use its margin as a current certificate until the corrected first-edge interval run supplies a new edge bracket. See [ROBIN_FIRST_EDGE_TRANSFER_FACTOR_AUDIT.md](ROBIN_FIRST_EDGE_TRANSFER_FACTOR_AUDIT.md).
+
 # Polynomial-projection lower bound for the first-edge conditional score variance
 
 ## 1. Purpose
