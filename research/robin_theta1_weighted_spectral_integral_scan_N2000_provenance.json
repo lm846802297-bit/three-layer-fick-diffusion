@@ -54,5 +54,14 @@
     "local_constants_sha256": "16c0f03c6db2c4c4651d49176ec650100ced56aa2c763352e84cf215552190e3",
     "generated_by": "robin_first_edge_theta1_weighted_base.py",
     "note": "The 2000-mode spectral cache is retained in the current computation environment; its SHA256 fingerprints are recorded here. The generating root/residue script and parameters are already archived in the repository."
+  },
+  "quadrature_order_crosscheck": {
+    "source": "research/robin_theta1_weighted_spectral_integral_chunked.py",
+    "source_git_blob_sha1": "82ed82b7838989ad3eb497377035eea3e6489fc0",
+    "output": "research/robin_theta1_weighted_spectral_integral_N2000_order8_output.txt",
+    "output_git_blob_sha1": "ca50a826439b61986595dcf53bb8dfb72c80a0f5",
+    "provenance": "research/robin_theta1_weighted_spectral_integral_N2000_order8_provenance.json",
+    "order6_vs_order8": "nine sparse times agree to displayed precision",
+    "status": "PASS finite-mode quadrature cross-check"
   }
 }
