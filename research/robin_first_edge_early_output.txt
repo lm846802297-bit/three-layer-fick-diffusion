@@ -1,0 +1,3 @@
+Endpoint root bracket: 0 .010687 .010689
+Endpoint root bracket: 1.0000000000000000000000000000 .017690 .017692
+PASS early 1.96 9 accepted cells 113545
