@@ -227,3 +227,73 @@ t_{\rm edge}^{(400)}=0.01765339678159584449878916798455\ldots,
 These are finite-mode exploratory values: the first-edge root, root/residue intervals, and infinite-product tail have not yet been certified. They are useful for locating the remaining interval, not for claiming its sign.
 
 Thus the immediate computational task is to determine the first-edge zero curve \(t_{\rm edge}(\theta)\) with interval enclosures and test whether it lies beyond the already established short-time endpoint uniformly in \(\theta\). The unresolved strip is then handled by a direct aggregate/variance estimate, rather than forcing the edge criterion into a region where its hypothesis has the wrong sign.
+
+
+## 6. Two-band reduction using the second spectral edge
+
+The first-edge test \(Q_{\rho_2,\theta}(t)>0\) is sufficient but stronger than necessary. The single-crossing tilt lemma gives a sharper reduction.
+
+If
+\[
+M_\theta(\rho_3,t)<0,
+\]
+then
+\[
+M_\theta(u,t)<0\qquad(u\ge\rho_3),
+\]
+and hence
+\[
+Q_{u,\theta}(t)>0\qquad(u\ge\rho_3).
+\]
+The Robin spectral measure is supported on the interlacing bands
+\[
+[\rho_2,\sigma_2],\ [\rho_3,\sigma_3],\ [\rho_4,\sigma_4],\ldots.
+\]
+Thus \(Q_{u,\theta}/u\) is positive on every band from the second band onward. Define
+\[
+B_j(\theta,t)=\int_{\rho_j}^{\sigma_j}\frac{Q_{u,\theta}(t)}u\,du.
+\]
+Then
+\[
+\boxed{
+J_\theta(t)=\sum_{j\ge2}B_j(\theta,t)>0
+}
+\]
+follows from the two finite inequalities
+\[
+\boxed{
+Q_{\rho_3,\theta}(t)>0,\qquad
+B_2(\theta,t)+B_3(\theta,t)>0.
+}
+\]
+Indeed, the first inequality makes every \(B_j\), \(j\ge3\), positive; the second absorbs the only possibly negative contribution, \(B_2\). This is the selected finite-band route for the remaining bridge.
+
+## 7. New \(\theta=1\), 2000-mode diagnostic
+
+A chunked band quadrature was executed with \(N=2000\) X/Z modes, 6-point Gauss-Legendre quadrature per band, and 31 equally spaced time points on
+\[
+0.01103\le t\le0.01769.
+\]
+The results are:
+\[
+\begin{aligned}
+\min Q_{\rho_3,1}(t)&=369.8703648295,\\
+\min B_3(1,t)&=2131.159387294,\\
+\min [B_2(1,t)+B_3(1,t)]&=1760.797301099,\\
+\min J_{2000,1}(t)&=16486.4656881.
+\end{aligned}
+\]
+All four minima occur at the left endpoint of the sampled grid, \(t=0.01103\). The first band alone ranges from \(-370.3620862\) to \(181.7726218\), changing sign near \(t=0.0148\). The second band remains positive throughout the sampled grid and dominates the negative first-band contribution by a factor exceeding \(5.7\) at the worst sampled point.
+
+At the left endpoint:
+\[
+Q_{\rho_2,1}=-697.2056<0,\qquad
+Q_{\rho_3,1}=369.8704>0,
+\]
+while
+\[
+B_2+B_3=1760.7973>0.
+\]
+Thus the full weighted spectral sum is already positive while the first-edge sufficient test at \(\rho_2\) still fails substantially. This confirms that the first-edge-only criterion was unnecessarily restrictive for the bridge.
+
+These are finite-mode point diagnostics, not a continuous interval certificate. The next acceptance task is to certify \(Q_{\rho_3,1}>0\) and \(B_2(1,t)+B_3(1,t)>0\) continuously on the bridge, including root/residue intervals and the finite-band quadrature remainder. After the \(\theta=1\) proof, the same reduction should be extended uniformly in \(\theta\).
