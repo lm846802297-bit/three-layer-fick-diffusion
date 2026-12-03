@@ -1,0 +1,23 @@
+{
+  "benchmark":"static equal-resistance three-layer Robin; kappa=4",
+  "driver":"certify_first_edge_endpoints.py",
+  "parameters":{
+    "late_time_cutoff":"0.14",
+    "contour_line":"83",
+    "contour_threshold":"20",
+    "panels_per_unit":128,
+    "first_edge_wavenumber_interval":["10.17397018820454088","10.17397018820454089"],
+    "shift_c_interval":["15.80112306464483282","15.80112306464483284"]
+  },
+  "dependencies":{
+    "continuation_source_git_blob":"52ae46efd8621929cdaed38920aa8cfac535e00c",
+    "interpolation_source_git_blob":"38deb106527b9c1717c29407d8f8ef9c8e8ccedb",
+    "endpoint_source_git_blob":"8c08e2e6bf10cc8d1b50e2befd6c155140fcc0f6"
+  },
+  "acceptance":[
+    "short-time optical bound for u>=9",
+    "first-residue and contour bounds",
+    "positive late derivative margin for t>=0.14"
+  ],
+  "spectral_recalculation":false
+}
