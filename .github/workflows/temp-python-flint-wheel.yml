@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: fix/first-edge-transfer-factor-2026-12-04
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
