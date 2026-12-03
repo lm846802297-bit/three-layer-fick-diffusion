@@ -20,7 +20,7 @@ Thus \(S\) is positive before the first-edge zero and negative after it. Its log
 
 ## 2. Environment and quadrature
 
-The current Linux environment is Python 3.13.5, mpmath 1.3.0, SciPy 1.17.0, x86_64, AMD EPYC 9V74, five visible CPU cores and 5.8 GiB RAM. The full Arb driver imports python-flint, which is not installed in this runtime and cannot be installed from package indexes because outbound DNS is unavailable. I therefore ran an independent mpmath.iv interval point-check, in addition to a 70-digit mpmath diagnostic.
+The current Linux environment is Python 3.13.5, mpmath 1.3.0, SciPy 1.17.0, python-flint 0.9.0, x86_64, AMD EPYC 9V74, five visible CPU cores and 5.8 GiB RAM. The mpmath.iv point-check was completed before the Arb wheel was installed. The wheel was subsequently obtained as an environment bootstrap artifact and installed locally; the corrected Arb endpoint driver has now passed its short-time and late-time endpoint tests. The full continuous adaptive cover is being run separately.
 
 The interval point-check uses 45 decimal digits, a Gaussian trapezoid spacing \(1/32\), cutoff 8, and a symmetric quadrature error radius \(2\times10^{-13}\). The source strip-norm and Gaussian-tail majorants give an alias-plus-tail estimate below \(1.385\times10^{-13}\), within the asserted radius.
 
@@ -54,4 +54,4 @@ The independent moments and shifted Taylor-contour implementations agree at thre
 
 ## 5. Status
 
-This closes the exact multiplier/sign-convention correction and gives independent interval checks at the endpoint brackets and eleven parameter points. It is not the full continuous \((\theta,t)\) Arb cover. The next acceptance step remains the full early/crossing/after/middle adaptive cover using the corrected source, followed by its native output and provenance. The previous first-edge PASS output is not reused.
+This closes the exact multiplier/sign-convention correction and gives independent interval checks at the endpoint brackets and eleven parameter points. It is not the full continuous \((\theta,t)\) Arb cover. The next acceptance step remains the full early/crossing/after/middle adaptive cover using the corrected source, followed by its native output and provenance. The early-region Arb cover has been launched; its final result is pending. The previous first-edge PASS output is not reused.
