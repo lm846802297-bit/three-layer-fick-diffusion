@@ -12,7 +12,7 @@
   "diagnostic_sources": {
     "mpmath": {
       "path": "research/robin_first_edge_corrected_mp_diagnostic.py",
-      "git_blob_sha1": "f6b10b818b89805a516a783dfd30b939af380bcb"
+      "git_blob_sha1": "bd2d7ef4089877b2aec7bb1009ab2cd78c972ca0"
     },
     "interval_endpoint": {
       "path": "research/robin_first_edge_corrected_iv_endpoint.py",
