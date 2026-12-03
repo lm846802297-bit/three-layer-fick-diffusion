@@ -1,4 +1,4 @@
-name: Temporary python-flint wheel bootstrap
+name: Temporary python-flint wheel and source bootstrap
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - tmp/python-flint-wheel-2026-12-04
 
 jobs:
-  wheel:
+  bootstrap:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,8 +16,24 @@ jobs:
       - name: Download wheel only
         run: |
           python -m pip download --only-binary=:all: --no-deps python-flint==0.9.0 -d wheelhouse
+      - name: Bundle exact research sources
+        run: |
+          mkdir -p source-bundle/research
+          cp research/certify_interpolation.py source-bundle/research/
+          cp research/certify_first_edge_continuation.py source-bundle/research/
+          cp research/certify_first_edge_endpoints.py source-bundle/research/
+          cp research/ROBIN_FIRST_EDGE_TRANSFER_FACTOR_CORRECTION.md source-bundle/research/
+          cp research/robin_first_edge_corrected_diagnostic_input.json source-bundle/research/
+          cp research/robin_first_edge_corrected_diagnostic_provenance.json source-bundle/research/
+          (cd source-bundle && sha256sum research/* > SHA256SUMS.txt)
+          zip -qr first-edge-source-bundle.zip source-bundle
       - uses: actions/upload-artifact@v4
         with:
           name: python-flint-wheel
           path: wheelhouse/*.whl
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-edge-source-bundle
+          path: first-edge-source-bundle.zip
           retention-days: 1
