@@ -1,0 +1,59 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "parent_commit": "6e42f64a695378d2b08f6776340da7571d9d091f",
+  "artifact": "Robin Brascamp-Lieb endpoint defect comparison",
+  "source": {
+    "path": "research/robin_brascamp_lieb_endpoint_defect_comparison.py",
+    "sha256": "698a5fac7b6495c988555a9bc32439ada9debdfa55d26d77fb12c8c15f3175e8",
+    "git_blob_sha1": "1cd58002713832b5f89881330f4aadc8f31b4ccc"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_endpoint_defect_comparison_input.json",
+    "sha256": "c6c6718cc143ba7347613c65118e685f1e28da16ba3841bd1b32f7500555a19a",
+    "git_blob_sha1": "b7d14b94bd9cc36f0ef70fc300b810a7a10525fa"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_endpoint_defect_comparison_output.txt",
+    "sha256": "2bbf95ae6bb11ebf80c044610da1170a22ab152dbe0a250131317962cd47d8bb",
+    "git_blob_sha1": "0a8cd19fd0529f2ec3aca1ca160378b1b5caa4cf"
+  },
+  "method": "Python standard-library Decimal arithmetic at 90 digits plus exact Fraction inequalities. The checker validates only the final scalar comparison from frozen upstream interval endpoints. It does not recompute roots, residues, spectral sums, or time scans.",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "kernel": "Linux 6.18.64 x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "memory_visible": "5.8 GiB",
+    "gpu": "not used / not exposed"
+  },
+  "parameters": {
+    "decimal_precision": 90,
+    "rational_arithmetic": "fractions.Fraction",
+    "spectral_recalculation": false,
+    "time_scan": false
+  },
+  "dependencies": {
+    "q30_source_blob_sha1": "e9f552aec3b00e26406bd59cb1dcb0da450a8f24",
+    "q30_input_blob_sha1": "254abd30d755dee53615d2717d23e7fab8043f3a",
+    "q30_output_blob_sha1": "b881c8b8a1616092e563e1a12b8ae037c7e7fce6",
+    "late_x_source_blob_sha1": "af9877c395be99c59d51c0aaf88a0dc4fab4bfd2",
+    "late_x_input_blob_sha1": "404f6eebbdca49c0dc098d76e244ea3e9de043e1",
+    "late_x_output_blob_sha1": "6fb537b653be75ca402c5d8331a2633f3b1d9faf",
+    "normalization_source_blob_sha1": "108bd6316abd503805f2a925d196bc3575348dee",
+    "normalization_input_blob_sha1": "1d9142707185cd36fa250e833853071f45a0aa0b",
+    "normalization_output_blob_sha1": "6f2a6f999394fb2ff4e127c1a17151dd09579096",
+    "score_shape_blob_sha1": "ff6a1a813e14ec3300e1d5d3e02c9526c5ddbb82"
+  },
+  "certified_results": {
+    "Q_Z_t0_upper": "<22019",
+    "f_Z_t0_lower": ">15",
+    "minus_C_Z_t0_upper": "<98",
+    "A_X_t0_lower": ">1063",
+    "endpoint_margin_lower": ">965",
+    "uniform_V_second_lower": ">965",
+    "uniform_relative_curvature_lower": "965/1063 = 0.907808090310..."
+  },
+  "status": "PASS"
+}

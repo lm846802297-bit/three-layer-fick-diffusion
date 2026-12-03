@@ -1,0 +1,62 @@
+{
+  "benchmark": {
+    "kappa": "4",
+    "d_X": "7/22",
+    "d_Z": "2/11",
+    "t0": "0.01103",
+    "t1": "0.02"
+  },
+  "q30": {
+    "source_path": "research/robin_q30_interval_certificate.py",
+    "source_git_blob_sha1": "e9f552aec3b00e26406bd59cb1dcb0da450a8f24",
+    "input_path": "research/robin_q30_interval_certificate_input.json",
+    "input_git_blob_sha1": "254abd30d755dee53615d2717d23e7fab8043f3a",
+    "output_path": "research/robin_q30_interval_certificate_output.txt",
+    "output_git_blob_sha1": "b881c8b8a1616092e563e1a12b8ae037c7e7fce6",
+    "q30_t0_upper": "22018.0072217217081737845506097616180052443751131553985405021381446675705451",
+    "sup_abs_tail": "1.65314137233973752402805027985821609234499581891983952685670915723250325719e-25"
+  },
+  "late_x": {
+    "source_path": "research/robin_psi_x_late_single_crossing_certificate.py",
+    "source_git_blob_sha1": "af9877c395be99c59d51c0aaf88a0dc4fab4bfd2",
+    "input_path": "research/robin_psi_x_late_single_crossing_certificate_input.json",
+    "input_git_blob_sha1": "404f6eebbdca49c0dc098d76e244ea3e9de043e1",
+    "output_path": "research/robin_psi_x_late_single_crossing_certificate_output.txt",
+    "output_git_blob_sha1": "6fb537b653be75ca402c5d8331a2633f3b1d9faf",
+    "first_pair_fprime_upper": "-1356.2070172520368",
+    "rest_fprime_abs_upper": "293"
+  },
+  "normalization": {
+    "source_path": "research/robin_brascamp_lieb_monotone_score_certificate.py",
+    "source_git_blob_sha1": "108bd6316abd503805f2a925d196bc3575348dee",
+    "input_path": "research/robin_brascamp_lieb_monotone_score_certificate_input.json",
+    "input_git_blob_sha1": "1d9142707185cd36fa250e833853071f45a0aa0b",
+    "output_path": "research/robin_brascamp_lieb_monotone_score_certificate_output.txt",
+    "output_git_blob_sha1": "6f2a6f999394fb2ff4e127c1a17151dd09579096",
+    "KZ_lower": "3.09428774453323101962053840932335467381519454172256810796948881459676050398",
+    "MZ_lower": "0.575119726809668473651247989829887494361122990021042079910887616424860116074",
+    "c_lower": "15.8011230646448328251472287024765334853596071626802477483266715946963436065",
+    "source_provenance_status": "source, input, and native output are archived; original provenance sidecar was absent; repository-audit sidecar is added with this endpoint proof; no rerun was performed"
+  },
+  "score_shape": {
+    "path": "research/ROBIN_SCORE_CONVEXITY_LEMMA.md",
+    "git_blob_sha1": "ff6a1a813e14ec3300e1d5d3e02c9526c5ddbb82",
+    "reused_result": "h_X''(t) >= 0 for all t > 0, hence A_X'(t) <= 0"
+  },
+  "elementary_bounds": {
+    "pi_upper": "4",
+    "e_upper": "3",
+    "t0_lower": "1/110",
+    "t0_upper": "1/90",
+    "gZ_lower": "135/11"
+  },
+  "acceptance": {
+    "QZ_upper": "22019",
+    "fZ_lower": "15",
+    "minus_CZ_upper": "98",
+    "fXprime_at_t1_upper": "-1063",
+    "AX_at_t0_lower": "1063",
+    "potential_curvature_lower": "965",
+    "relative_curvature_lower": "965/1063"
+  }
+}

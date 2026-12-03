@@ -339,3 +339,21 @@ The results that remain established in this note are the exact monotone-likeliho
 3. Certify \(M_X(0.01103)/M_Z(0.01103)<1.7\).
 
 The 300-mode probe is exploratory only. The middle-time correction-factor theorem is not yet established.
+
+
+## 8.1 Current branch audit update (2026-12-03)
+
+The current branch now contains the source, input, and native output for the
+robin_brascamp_lieb_monotone_score_certificate. Their exact Git blob identifiers
+are recorded in the file
+robin_brascamp_lieb_monotone_score_certificate_provenance.json.
+The original provenance sidecar was absent when this branch audit began. The
+new sidecar is explicitly marked as a repository-audit reconstruction: it
+records the exact stored artifacts and the execution environment reported by
+the native output; it does not claim a fresh run. No roots or residues were
+recomputed.
+
+Accordingly, the earlier statement that the source, input, and native output
+were absent applies to the earlier branch snapshot. The current endpoint
+comparison reuses the stored K_Z and M_Z(t_0) interval endpoints, with their
+artifact identities now recorded.

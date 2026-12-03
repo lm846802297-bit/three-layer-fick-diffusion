@@ -1,0 +1,34 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifact": "Endpoint normalization intervals K_Z and M_Z(t0) from the stored monotone-score certificate",
+  "status": "repository_audit_reconstruction_not_a_fresh_execution",
+  "source": {
+    "path": "research/robin_brascamp_lieb_monotone_score_certificate.py",
+    "git_blob_sha1": "108bd6316abd503805f2a925d196bc3575348dee"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_monotone_score_certificate_input.json",
+    "git_blob_sha1": "1d9142707185cd36fa250e833853071f45a0aa0b"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_monotone_score_certificate_output.txt",
+    "git_blob_sha1": "6f2a6f999394fb2ff4e127c1a17151dd09579096"
+  },
+  "method_recorded_in_native_output": {
+    "interval_precision_decimal_digits": 70,
+    "full_global_roots": 82,
+    "right_half_roots": "R2 through R50 interval-isolated; R1 reused",
+    "chi_X_interval_boxes": 45150,
+    "chi_Z_interval_boxes": 47651,
+    "spectral_tail": "analytic Gaussian-type bounds",
+    "runtime_reported": "Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0; Linux 6.18.57 x86_64; 5 visible CPU cores; GPU not used"
+  },
+  "reused_endpoint_intervals": {
+    "K_Z_lower": "3.09428774453323101962053840932335467381519454172256810796948881459676050398",
+    "K_Z_upper": "3.09428774453323101962053950848154089425042902430439768898937339476393864604",
+    "M_Z_t0_lower": "0.575119726809668473651247989829887494361122990021042079910887616424860116074",
+    "M_Z_t0_upper": "0.575119726809676993471871404156203182662311339288106258246542013031722035663"
+  },
+  "audit_note": "The source, input, and native output are present on the current branch. The original provenance sidecar was absent. This sidecar records their exact Git blob identities and the environment stated by the native output; it does not attest to a new execution. No roots or residues were recomputed during this audit."
+}

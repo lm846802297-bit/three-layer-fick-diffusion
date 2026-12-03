@@ -206,3 +206,166 @@ V_{t,\theta}''(u)\ge
 for every \(\theta\in[0,1]\), \(0<t\le t_0\), and \(0<u<t\).
 
 The monotonicity prerequisite is now proved analytically. The endpoint comparison itself remains open; it is the only remaining condition for this particular conditional log-concavity step.
+
+
+## 7. Endpoint comparison closed by cross-time spectral bounds (2026-12-03)
+
+The scalar comparison (3.2) closes without a term-by-term comparison of the two infinite spectra. The proof reuses three archived interval outputs and the established global convexity of the X reverse hazard.
+
+### 7.1 A lower bound for A_X(t_0)
+
+The exact identity is
+\[
+A_X(t)=-h_X'(t)=h_X(t)^2-\frac{f_X'(t)}{F_X(t)}.
+\tag{7.1}
+\]
+Set \(t_1=0.02\). The archived late-time X certificate gives
+\[
+(f_X')_{\{2,3\}}(t_1)
+\le -1356.2070172520368,
+\qquad
+\left|(f_X')_{\ge4}(t_1)\right|<292.874<293.
+\]
+The second bound includes all remaining finite modes and the analytic infinite tail. Hence
+\[
+f_X'(t_1)<-1356.2070172520368+293<-1063.
+\]
+Since \(0<F_X(t_1)<1\), (7.1) gives
+\[
+A_X(t_1)>1063.
+\]
+The established score-convexity theorem gives \(h_X''(t)\ge0\) for all \(t>0\), so
+\[
+A_X'(t)=-h_X''(t)\le0.
+\]
+Because \(t_0=0.01103<t_1\),
+\[
+\boxed{A_X(t_0)\ge A_X(t_1)>1063.}
+\tag{7.2}
+\]
+
+This step reuses the first-pair dominance certificate; no new X roots or residues are computed.
+
+### 7.2 An upper bound for -C_Z(t_0)
+
+The Q30 interval certificate gives
+\[
+Q_{30}(t_0)<22018.00722172170818
+\]
+and
+\[
+\sup_{[0.010,0.012]}|Q_Z-Q_{30}|<1.654\times10^{-25}.
+\]
+Therefore the conservative bound
+\[
+\boxed{0<Q_Z(t_0)<22019}
+\tag{7.3}
+\]
+holds.
+
+The exact transfer factorization is
+\[
+f_Z(t)=K_Ze^{ct}g_Z(t)M_Z(t),
+\qquad
+g_Z(t)=\frac{1}{11\sqrt{\pi}\,t^{3/2}}
+\exp\left(-\frac{1}{121t}\right).
+\]
+The stored endpoint normalization intervals give
+\[
+K_Z>3,\qquad M_Z(t_0)>\frac12,\qquad c>0.
+\]
+Also
+\[
+\frac1{110}<t_0<\frac1{90}.
+\]
+Using \(\pi<4\), \(e<3\), and \(\sqrt{90}>9\), we obtain
+\[
+\begin{aligned}
+g_Z(t_0)
+&>\frac1{22}\,(90)(9)\,\frac13\\
+&=\frac{135}{11}>10.
+\end{aligned}
+\]
+Consequently
+\[
+\boxed{f_Z(t_0)>3\cdot1\cdot\frac12\cdot10=15.}
+\tag{7.4}
+\]
+Combining (7.3) and (7.4),
+\[
+\begin{aligned}
+-C_Z(t_0)
+&=(\log f_Z)''(t_0)
+=\frac{Q_Z(t_0)}{f_Z(t_0)^2}\\
+&<\frac{22019}{225}<98.
+\end{aligned}
+\]
+Thus
+\[
+\boxed{-C_Z(t_0)<98.}
+\tag{7.5}
+\]
+
+### 7.3 Endpoint comparison and uniform conditional convexity
+
+Equations (7.2) and (7.5) give the explicit comparison
+\[
+\boxed{-C_Z(t_0)<98<1063<A_X(t_0).}
+\tag{7.6}
+\]
+In particular, the endpoint defect has a strict margin greater than \(965\).
+
+The analytic monotonicity result in Section 6 shows that \(-C_Z(s)\) is increasing on \((z_*,t_0]\), while \(C_Z(s)>0\) on \((0,z_*)\). Therefore
+\[
+-C_Z(s)\le -C_Z(t_0)<98,
+\qquad 0<s\le t_0.
+\]
+Since \(A_X\) is nonincreasing,
+\[
+A_X(u)\ge A_X(t_0)>1063,
+\qquad 0<u\le t_0.
+\]
+For every \(0<t\le t_0\), \(0<u<t\), and \(\theta\in[0,1]\), it follows that
+\[
+\boxed{
+V_{t,\theta}''(u)
+=A_X(u)+C_Z(t-u)>965.
+}
+\tag{7.7}
+\]
+A uniform relative bound is
+\[
+\boxed{
+V_{t,\theta}''(u)>
+\frac{965}{1063}A_X(u)
+>0.9078\,A_X(u).
+}
+\tag{7.8}
+\]
+
+The conditional-potential convexity condition is therefore closed with a quantitative margin, uniformly in the interpolation parameter.
+
+### 7.4 Reused certificates and reproducibility
+
+No spectral roots, residues, or time scans were recomputed. The proof uses:
+
+1. Q30 full-spectrum curvature and Gaussian-tail certificate;
+2. X late-time first-pair dominance and analytic-tail certificate;
+3. the archived endpoint normalization intervals for \(K_Z\) and \(M_Z(t_0)\);
+4. the global score-convexity theorem \(h_X''\ge0\).
+
+The scalar arithmetic is independently checked by the file
+robin_brascamp_lieb_endpoint_defect_comparison.py. Its input, native output, and provenance record are stored alongside the source.
+
+The endpoint normalization source, input, and native output are present on the current research branch. Its original provenance sidecar was absent; a repository-audit sidecar is added with the exact Git blob identifiers and the runtime information recorded in the native output. This is an audit record, not a fresh execution.
+
+### 7.5 Status
+
+The following items are now closed:
+
+- analytic proof of \(f_Z'(s)<0\) for \(s>z_*\);
+- endpoint maximization of \(-C_Z\) at \(t_0\);
+- strict endpoint comparison \(-C_Z(t_0)<A_X(t_0)\);
+- uniform strict convexity of \(V_{t,\theta}\) on \(0<t\le t_0\).
+
+The remaining research target is the strict weighted spectral-integral inequality needed to absorb the conditional variance, followed by the final capture-rate unimodality theorem.
