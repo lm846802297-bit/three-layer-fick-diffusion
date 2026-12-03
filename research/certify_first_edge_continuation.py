@@ -51,12 +51,12 @@ def moments(theta, u, parameter):
         centered = acb(-y*y, 2*u*y)
         factor, log_z = cdf_factor(theta, p, beta, decay)
         denominator = p**2+EDGE_WAVENUMBER**2*t
-        # The exact convolution multiplier is s/(s+rho_2). In the shifted
-        # saddle variable s=(p^2+c*t)/t and R_2=c+rho_2, so
-        # M=(p^2+c*t)/(p^2+R_2*t), hence M-1=-rho_2*t/(p^2+R_2*t).
-        m_minus_one = -EDGE_RATE*t/denominator
+        # The stored b-moments are for F-I, not I-F. With the exact
+        # convolution multiplier M=s/(s+rho_2), we therefore use 1-M.
+        # In shifted saddle variables, 1-M=(R_2-c)t/(p^2+R_2*t).
+        one_minus_multiplier = EDGE_RATE*t/denominator
         increment_a = weight*(factor-1)
-        increment_b = weight*factor*m_minus_one
+        increment_b = weight*factor*one_minus_multiplier
         if parameter:
             score_perturbation = log_z-DELTA*acb(0, y)/beta
             increment_da = weight*factor*score_perturbation
@@ -149,9 +149,10 @@ def taylor_quotient(ta, tb, sa, sb):
         h = p*p-u*u
         transfer, log_z = cdf_factor(theta0, p, beta, decay)
         lz = log_z-DELTA*acb(shift, y)/beta
-        edge = (p*p+C*t0)/(p*p+EDGE_WAVENUMBER**2*t0)
+        # Match moments(): b stores F-I, so use 1-M rather than M.
+        one_minus_edge = EDGE_RATE*t0/(p*p+EDGE_WAVENUMBER**2*t0)
         weight_a = weight*acb(shift**2, 2*shift*y).exp()*transfer
-        weight_b = weight_a*edge
+        weight_b = weight_a*one_minus_edge
         w = abs(time_step*h+theta_step*lz).upper()
         remainder = w**3*w.exp()/6
         error_a = abs(weight_a)*remainder
@@ -186,7 +187,7 @@ def middle_cover(args):
         return 0
     if (sb-sa)/(sb+sa)<=Fraction(".025") and tb-ta<=Fraction(".04"):
         value = taylor_quotient(ta, tb, sa, sb)
-        if value is not None and value>0:
+        if value is not None and value<0:
             return 1
     assert depth<28, (ta, tb, sa, sb)
     if tb-ta>4*(sb-sa)/(sb+sa):
