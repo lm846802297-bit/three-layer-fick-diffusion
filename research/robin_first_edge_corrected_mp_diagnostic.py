@@ -130,7 +130,7 @@ if __name__=='__main__':
             print('t',ts,'u',mp.nstr(u,20),'S=-Q',mp.nstr(vals[0],30),'dlogtS',mp.nstr(vals[1],30),'dthetaS',mp.nstr(vals[2],30),'seconds',time.time()-st)
     print('R2',mp.nstr(R2,30),'EDGE_RATE',mp.nstr(EDGE_RATE,30))
     print('runtime',sys.version.split()[0],platform.platform())
-    print('PARAMETER_GRID_DIAGNOSTIC')
+    print('PARAMETER_GRID_DIAGNOSTIC corrected transfer')
     roots=[]
     for i in range(21):
         th=mp.mpf(i)/20
