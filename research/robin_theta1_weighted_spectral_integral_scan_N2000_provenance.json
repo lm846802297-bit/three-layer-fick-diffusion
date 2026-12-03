@@ -24,7 +24,8 @@
     "gpu": "not used",
     "mpmath": "1.3.0 for source root/residue cache",
     "band_quadrature": "NumPy float64; 6-point Gauss-Legendre per band; 100-band chunks",
-    "time_grid_points": 31
+    "time_grid_points": 31,
+    "root_method": "double-precision sign scan plus scipy brentq; residue/product evaluation at 60-digit mpmath"
   },
   "results": {
     "theta": "1",
@@ -43,6 +44,15 @@
   "limitations": [
     "Finite-mode point calculations only; no continuous time interval enclosure.",
     "Spectral roots/residues and omitted infinite-band tail are not outward interval enclosed.",
-    "The result is for theta=1 only; theta-uniform coverage remains open."
-  ]
+    "The result is for theta=1 only; theta-uniform coverage remains open.",
+    "The 2000-mode spectral CSV cache is not committed because it is a large generated intermediate; its exact SHA256 and local path are recorded for reproducibility."
+  ],
+  "spectral_cache": {
+    "local_csv_path": "/mnt/data/robin_first_edge_q_spectral_N2000.csv",
+    "local_csv_sha256": "84a944d7c97bc00bc520500408139da021dba15a758086a16ff5973a44b32c1e",
+    "local_constants_path": "/mnt/data/robin_first_edge_q_constants_N2000.json",
+    "local_constants_sha256": "16c0f03c6db2c4c4651d49176ec650100ced56aa2c763352e84cf215552190e3",
+    "generated_by": "robin_first_edge_theta1_weighted_base.py",
+    "note": "The 2000-mode spectral cache is retained in the current computation environment; its SHA256 fingerprints are recorded here. The generating root/residue script and parameters are already archived in the repository."
+  }
 }
