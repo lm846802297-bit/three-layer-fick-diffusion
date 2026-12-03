@@ -90,5 +90,5 @@ The full Arb continuation driver uses a 1/24 Gaussian trapezoid spacing with cut
 1. Verify \(M=s/(s+\rho_2)\) and \(1-M=(R_2-c)t/(p^2+R_2t)\).
 2. Verify that moments and taylor_quotient both encode \(F-I\).
 3. Reproduce the endpoint brackets at \(\theta=0,1\).
-4. Rerun early, crossing, after-crossing, and middle interval covers.
-5. Record source/input/output hashes, runtime, hardware, and native output.
+4. Early, crossing, after-crossing, and middle Arb interval covers: PASS.
+5. Source/input/output hashes, runtime, hardware, and native output: archived in the full continuation provenance.
