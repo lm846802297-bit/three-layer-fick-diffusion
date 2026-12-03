@@ -229,3 +229,33 @@ The variance partition bound (3) is evaluated under
 so its bin masses can use exactly the same interval integrand as (7). The compact expectation \(I_X\) also uses this measure. This allows the edge root, curvature expectation, and variance lower bound to share a single interval quadrature partition and a common error budget.
 
 The low-mode infinite-product bound in the companion T-residue note remains useful as an independent cross-check, but it is no longer required for the primary interval computation.
+
+
+## 8. Extended finite-mode convergence through 2000 modes
+
+A further local finite-mode diagnostic was run at \(N=1600\) and \(N=2000\), keeping the variance-preserving partition at 2000 bins and 8-point Gauss-Legendre quadrature. The finite-mode first-edge roots continue toward the independently certified full-transfer edge interval:
+\[
+t_{\rm edge}^{(1600)}=0.01768157228426141,\qquad
+t_{\rm edge}^{(2000)}=0.01768345425675588,
+\]
+while the full-transfer interval certificate gives
+\[
+t_{\rm edge}\in[0.01769098680016,0.01769098680024].
+\]
+The post-endpoint diagnostic margins are
+\[
+\begin{array}{c|c}
+N&V_{\rm bin}^{\rm lower}-I_X^{\rm upper}+\Gamma\\\hline
+1600&1398.5207652\\
+2000&1405.8547210
+\end{array}
+\]
+with variance lower bounds \(32922.6836\) and \(32921.0290\), respectively. The margin remains positive and stabilizes near \(1.4\times10^3\).
+
+These are additional finite-mode point diagnostics. The N=2000 left endpoint quadrature emitted a roundoff warning, and the local reconstituted script does not have the same source fingerprint as the archived upstream script. Accordingly, these values are not used as a rigorous certificate. The rigorous \(\theta=1\) result remains the separate full-transfer Arb projection:
+\[
+\boxed{\text{projection margin lower bound}>891.2183801.}
+\]
+The extended output and runtime provenance are archived in
+robin_first_edge_theta1_variance_reduction_extended_convergence_output.txt and
+robin_first_edge_theta1_variance_reduction_provenance.json.
