@@ -1,0 +1,20 @@
+{
+  "benchmark":"frozen three-layer Robin model, theta=1",
+  "target_time_interval":["0.01103","0.01769"],
+  "spectral_modes":2000,
+  "spectral_measure":"unit density on interlacing bands [rho_j,sigma_j], j>=2",
+  "quantity":"J_N(t)=sum_j integral_[rho_j,sigma_j] Q_{u,1}(t)/u du; weighted spectral integral has sign -J_N",
+  "band_decomposition":{"B2":"integral_[rho2,sigma2] Q/u","B3":"integral_[rho3,sigma3] Q/u","higher":"sum_{j>=4} B_j"},
+  "quadrature":{"method":"Gauss-Legendre per spectral band","order":6,"chunk_bands":100,"time_grid_points":31,"time_grid":"uniform"},
+  "arithmetic":{"spectral_roots_residues":"mpmath 60 dps finite-mode point values","band_quadrature":"NumPy float64","interval_arithmetic":false},
+  "acceptance_diagnostic":{
+    "min_Q_rho3":"369.8703648295",
+    "min_J_N":"16486.4656881",
+    "min_B2":"-370.3620861947",
+    "min_B3":"2131.159387294",
+    "min_B2_plus_B3":"1760.797301099",
+    "all_values_sampled_positive_except_B2_at_early_times":true
+  },
+  "interpretation":"If Q_{rho3}>0 is certified on the bridge, the single-crossing tilt lemma makes every band j>=3 positive. The only adverse band is B2, and the finite-mode scan shows B2+B3 has a large positive margin.",
+  "status":"finite-mode point diagnostic only; no continuous t enclosure, spectral root/residue intervals, or infinite-band tail certificate"
+}
