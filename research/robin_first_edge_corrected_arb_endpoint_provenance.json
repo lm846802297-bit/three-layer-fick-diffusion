@@ -1,52 +1,54 @@
 {
-  "repository":"lm846802297-bit/three-layer-fick-diffusion",
-  "branch":"fix/first-edge-transfer-factor-2026-12-04",
-  "artifact":"Corrected first-edge Arb endpoint tests",
-  "source":{
-    "continuation_path":"research/certify_first_edge_continuation.py",
-    "continuation_git_blob_sha1":"52ae46efd8621929cdaed38920aa8cfac535e00c",
-    "endpoint_path":"research/certify_first_edge_endpoints.py",
-    "endpoint_git_blob_sha1":"8c08e2e6bf10cc8d1b50e2befd6c155140fcc0f6",
-    "interpolation_path":"research/certify_interpolation.py",
-    "interpolation_git_blob_sha1":"38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Corrected first-edge Arb endpoint tests",
+  "sources": {
+    "continuation": {
+      "path": "research/certify_first_edge_continuation.py",
+      "git_blob_sha1": "52ae46efd8621929cdaed38920aa8cfac535e00c"
+    },
+    "endpoint": {
+      "path": "research/certify_first_edge_endpoints.py",
+      "git_blob_sha1": "8c08e2e6bf10cc8d1b50e2befd6c155140fcc0f6"
+    },
+    "interpolation": {
+      "path": "research/certify_interpolation.py",
+      "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+    }
   },
-  "input":{
-    "path":"research/robin_first_edge_corrected_arb_endpoint_input.json",
-    "git_blob_sha1":"d3f66beb08664fce3e83ef26ee87325170fac5c7"
+  "input": {
+    "path": "research/robin_first_edge_corrected_arb_endpoint_input.json",
+    "git_blob_sha1": "d3f66beb08664fce3e83ef26ee87325170fac5c7"
   },
-  "native_output":{
-    "path":"research/robin_first_edge_corrected_arb_endpoint_output.txt",
-    "git_blob_sha1":"d3b25b9d22140e0d9e5b0f52df26743074623069",
-    "sha256":"1690b0c11c96467623502e7d6265d8621446089f287ca86a3f3834e531444216"
+  "native_output": {
+    "path": "research/robin_first_edge_corrected_arb_endpoint_output.txt",
+    "git_blob_sha1": "d3b25b9d22140e0d9e5b0f52df26743074623069"
   },
-  "runtime":{
-    "os":"Linux 6.18.64 x86_64",
-    "python":"3.13.5",
-    "python_flint":"0.9.0",
-    "flint_arb_acb":"available",
-    "cpu":"AMD EPYC 9V74 80-Core Processor",
-    "visible_cpu_cores":5,
-    "memory_visible":"5.8 GiB",
-    "gpu":"not used / not exposed"
+  "runtime": {
+    "os": "Linux 6.18.64 x86_64",
+    "python": "3.13.5",
+    "python_flint": "0.9.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "memory_visible": "5.8 GiB",
+    "gpu": "not used / not exposed"
   },
-  "environment_bootstrap":{
-    "method":"GitHub Actions downloaded the binary wheel only; wheel installed locally; all Arb calculations below executed in the ChatGPT Linux container",
-    "workflow_run_id":47172989895,
-    "artifact_id":15759047834,
-    "wheel_filename":"python_flint-0.9.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-    "wheel_sha256":"2a0d8db1fab69104afdc7a9763a690337a1cecafbf476b310f5bcd8ccc97b29b"
+  "environment_bootstrap": {
+    "purpose": "Acquire the binary python-flint wheel only; computation performed locally",
+    "workflow_run_id": 47172989895,
+    "artifact_id": 15759047834
   },
-  "parameters":{
-    "late_time_cutoff":"0.14",
-    "contour_line":"83",
-    "contour_threshold":"20",
-    "panels_per_unit":128
+  "parameters": {
+    "late_time_cutoff": "0.14",
+    "contour_line": "83",
+    "contour_threshold": "20",
+    "panels_per_unit": 128
   },
-  "results":{
-    "short_time_optical_bound_u_ge_9":"PASS",
-    "first_residue_and_contour_bounds":"PASS",
-    "late_derivative_margin_t_ge_0_14":"PASS; lower bound approximately 42515.16961"
+  "results": {
+    "short_time_optical_bound_u_ge_9": "PASS",
+    "first_residue_and_contour_bounds": "PASS",
+    "late_derivative_margin_t_ge_0_14": "PASS"
   },
-  "spectral_roots_or_residues_recomputed":false,
-  "status":"PASS"
+  "spectral_roots_or_residues_recomputed": false,
+  "status": "PASS"
 }
