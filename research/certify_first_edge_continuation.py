@@ -51,8 +51,10 @@ def moments(theta, u, parameter):
         centered = acb(-y*y, 2*u*y)
         factor, log_z = cdf_factor(theta, p, beta, decay)
         denominator = p**2+EDGE_WAVENUMBER**2*t
-        # M = u²/(p²+R_2 t); remove its constant 1 before forming quotients.
-        m_minus_one = -(centered+EDGE_WAVENUMBER**2*t)/denominator
+        # The exact convolution multiplier is s/(s+rho_2). In the shifted
+        # saddle variable s=(p^2+c*t)/t and R_2=c+rho_2, so
+        # M=(p^2+c*t)/(p^2+R_2*t), hence M-1=-rho_2*t/(p^2+R_2*t).
+        m_minus_one = -EDGE_RATE*t/denominator
         increment_a = weight*(factor-1)
         increment_b = weight*factor*m_minus_one
         if parameter:
