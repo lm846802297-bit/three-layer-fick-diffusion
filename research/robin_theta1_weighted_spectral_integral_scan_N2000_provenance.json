@@ -1,0 +1,48 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "source": {
+    "path": "research/robin_theta1_weighted_spectral_integral_scan.py",
+    "git_blob_sha1": "f5635e0df073bf48e066bc540c82dcea9b4e43ee",
+    "sha256": "7732d45f972195c731e300ce50e6cec5838426d7317b9582071a3f831ec33330"
+  },
+  "input": {
+    "path": "research/robin_theta1_weighted_spectral_integral_scan_N2000_input.json",
+    "git_blob_sha1": "ff0e1dd476df0e2de3e5cc1b0484fd65f2a3f65a"
+  },
+  "output": {
+    "path": "research/robin_theta1_weighted_spectral_integral_scan_N2000_output.txt",
+    "git_blob_sha1": "f9130b2bebeff5f63f51fff091343ffe297a05c1",
+    "sha256": "dfa78cb9d2b8ab1073121e5da9cdb051cbb18f29d5ccc6082b2f18957f94a722"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cpu": "AMD EPYC 9V74; 5 visible CPUs",
+    "gpu": "not used",
+    "mpmath": "1.3.0 for source root/residue cache",
+    "band_quadrature": "NumPy float64; 6-point Gauss-Legendre per band; 100-band chunks",
+    "time_grid_points": 31
+  },
+  "results": {
+    "theta": "1",
+    "N": 2000,
+    "t_range": [
+      "0.01103",
+      "0.01769"
+    ],
+    "min_Qrho3": "369.8703648295",
+    "min_JN": "16486.4656881",
+    "min_B2": "-370.3620861947",
+    "min_B3": "2131.159387294",
+    "min_B2_plus_B3": "1760.797301099"
+  },
+  "interpretation": "The monotone-tilt lemma implies Q_{u,1}>0 for all u>=rho3 once Q_{rho3,1}>0. Hence all bands j>=3 are positive; the finite-mode grid shows the first two bands B2+B3 remain positive with a large margin.",
+  "limitations": [
+    "Finite-mode point calculations only; no continuous time interval enclosure.",
+    "Spectral roots/residues and omitted infinite-band tail are not outward interval enclosed.",
+    "The result is for theta=1 only; theta-uniform coverage remains open."
+  ]
+}
