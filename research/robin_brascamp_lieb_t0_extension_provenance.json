@@ -1,0 +1,72 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "execution_parent_commit": "d8197d58015c1779fa90f302a35b0269803a2e4d",
+  "artifact": "Strict Brascamp-Lieb gap through t0",
+  "source": {
+    "path": "research/robin_brascamp_lieb_t0_extension.py",
+    "sha256": "f21e982fc1fa70a7e4d0a207f0928d1dab90eb8ddfae2c5fd0f5cb557e29205c",
+    "git_blob_sha1": "640024adf73c3c16b809acb7c294fbf686eaa6fb"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_t0_extension_input.json",
+    "sha256": "2583fe968e2ecb15f7f3f3f33ab6b20e8908702e89cd0c29ab3c357a179d895d",
+    "git_blob_sha1": "2c1aa505a8a546a9036a06e623e0e96e02257956"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_t0_extension_output.txt",
+    "sha256": "163f74896d0fbfd285e190c1a2a69b803ce60cd2c94866d925d1c281392e6279",
+    "git_blob_sha1": "9516e86c0264870646db89bbb0d6cc43f1714abe"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "memory_visible": "5.8 GiB",
+    "gpu": "not used / not exposed"
+  },
+  "arithmetic": {
+    "method": "fractions.Fraction exact rational arithmetic; Decimal 80 digits for display",
+    "spectral_recalculation": false,
+    "root_recalculation": false,
+    "residue_recalculation": false,
+    "time_scan": false
+  },
+  "certified_results": {
+    "negative_curvature_support_x_upper": "1/1103 = 0.0009066183136899365...",
+    "central_z_argument_upper": "0.0057356 < z_star_lower 0.01102",
+    "negative_harmonic_curvature_lower": "-104174/965 = -107.9523316062... > -108",
+    "central_pointwise_H_over_A_lower": "1.218",
+    "central_mass_lower": "0.851",
+    "expectation_over_AX_lower": "1.0213797121354656632173095014...",
+    "Delta_lower": "22.726634 > 22"
+  },
+  "dependencies": {
+    "endpoint_comparison_report": "e7b9bc630f4267d47637dc92e5dc1bacbf4368c7",
+    "alpha_X_input": "0e9b115d36e8763ef22b13fa780bbc875841f153",
+    "alpha_X_output": "cb77f488d26226f1178ea8b55c7e7c688ddd89bd",
+    "alpha_X_provenance": "7a498e4ccada8c6f9f7902acb3e48d08ece71cae",
+    "gamma_Z_source": "a87a810dc984c4cc8d7f8b3169bbcdeeec2a1799",
+    "gamma_Z_input": "231f38b4e8a78030fb561feba8cdb8bf83f273df",
+    "gamma_Z_output": "d8d7d500a6bb46fc6fb5aeda2c8182220c38cb8e",
+    "gamma_Z_provenance": "140313296336aa6cbb6685c05b5520084bec825f",
+    "phase_mass_input": "bb29404b6b01aacaf5a3fe0e6bdaa19aa25ec234",
+    "phase_mass_output": "cb3ceb4c69bd143c78c5828b3a836da7fc00a0e5",
+    "phase_mass_provenance": "776d96209ec67dc4dae59599e14fc1abed917a3e",
+    "monotone_score_source": "108bd6316abd503805f2a925d196bc3575348dee",
+    "monotone_score_input": "1d9142707185cd36fa250e833853071f45a0aa0b",
+    "monotone_score_output": "6f2a6f999394fb2ff4e127c1a17151dd09579096",
+    "monotone_score_provenance": "29b59b08c7ff6c2d54064127e6c04866b77202fb",
+    "score_shape_report": "ff6a1a813e14ec3300e1d5d3e02c9526c5ddbb82",
+    "global_curvature_report": "c21272364f23781322e8ed36118d70e83dab4c8e"
+  },
+  "provenance_boundary": {
+    "alpha_X_source_missing_from_current_branch": true,
+    "phase_mass_source_missing_from_current_branch": true,
+    "their_native_outputs_and_original_source_hashes_are_archived": true,
+    "current_checker_revalidates_only_the_exact_rational_combination": true
+  },
+  "status": "PASS"
+}

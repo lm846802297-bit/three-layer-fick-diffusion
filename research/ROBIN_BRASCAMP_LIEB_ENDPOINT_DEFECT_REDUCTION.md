@@ -361,11 +361,36 @@ The endpoint normalization source, input, and native output are present on the c
 
 ### 7.5 Status
 
-The following items are now closed:
+The following items are closed:
 
 - analytic proof of \(f_Z'(s)<0\) for \(s>z_*\);
 - endpoint maximization of \(-C_Z\) at \(t_0\);
 - strict endpoint comparison \(-C_Z(t_0)<A_X(t_0)\);
-- uniform strict convexity of \(V_{t,\theta}\) on \(0<t\le t_0\).
+- uniform strict convexity of \(V_{t,\theta}\) on \(0<t\le t_0\);
+- strict Brascamp--Lieb comparison \(\Delta(t)>0\) on the full interval \(0<t\le t_0\), using the negative-strip estimate in the separate T0 extension certificate.
 
-The remaining research target is the strict weighted spectral-integral inequality needed to absorb the conditional variance, followed by the final capture-rate unimodality theorem.
+The remaining capture-rate problem is now in the later-time region \(t>t_0\), where the first-spectral-edge crossing and interpolation-score structure become the relevant route.
+
+
+## 8. Extension of the weighted Brascamp--Lieb inequality through \(t_0\)
+
+Let
+\[
+\mathcal H_t(u)=
+\frac{A_X(u)C_Z(t-u)}{A_X(u)+C_Z(t-u)},
+\qquad A_X=-h_X'.
+\]
+The one-dimensional Brascamp--Lieb estimate gives
+\[
+\Delta(t)=h_X'(t)-h_T'(t)
+\ge \mathbb E_{\pi_t}\mathcal H_t(U)-A_X(t).
+\]
+The endpoint comparison above ensures \(A_X+C_Z>0\) uniformly for \(0<t\le t_0\).
+
+The new exact-rational checker proves
+\[
+\boxed{\Delta(t)>22.726634>0,\qquad 0<t\le t_0=0.01103.}
+\]
+The complete argument and reproducibility record are in the separate T0 extension report.
+
+This replaces the earlier stopping point \(t\le z_*\): the negative-curvature strip for \(t>z_*\) is explicitly absorbed by the central positive contribution and the endpoint curvature bound. No new spectral roots, residues, or time scans are used.

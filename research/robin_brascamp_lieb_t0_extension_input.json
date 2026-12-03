@@ -1,0 +1,56 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "time_cutoff": "0.01103",
+  "curvature_zero_lower": "0.01102",
+  "negative_curvature_magnitude_upper": "98",
+  "AX_lower": "1063",
+  "central_x_interval": ["0.48", "0.92"],
+  "central_pointwise_H_over_A_lower": "1.218",
+  "central_conditional_mass_lower": "0.851",
+  "upstream_artifacts": {
+    "endpoint_comparison": {
+      "report_path": "research/ROBIN_BRASCAMP_LIEB_ENDPOINT_DEFECT_REDUCTION.md",
+      "report_git_blob_sha1": "e7b9bc630f4267d47637dc92e5dc1bacbf4368c7",
+      "source_path": "research/robin_brascamp_lieb_endpoint_defect_comparison.py",
+      "source_git_blob_sha1": "926a1d619acde4891fd2ac3ab98e305bc63ae243",
+      "input_git_blob_sha1": "f4fddc6225b45c2fc9a73229f18fc342f086f3af",
+      "output_git_blob_sha1": "89260b5703d433933749de859a51d64b87d101a5"
+    },
+    "alpha_X": {
+      "input_git_blob_sha1": "0e9b115d36e8763ef22b13fa780bbc875841f153",
+      "output_git_blob_sha1": "cb77f488d26226f1178ea8b55c7e7c688ddd89bd",
+      "provenance_git_blob_sha1": "7a498e4ccada8c6f9f7902acb3e48d08ece71cae",
+      "source_git_blob_sha1_recorded_in_provenance": "994ba23541595667fe8a89ab6611cf6eb5d794b9",
+      "source_available_in_current_branch": false
+    },
+    "gamma_Z": {
+      "source_git_blob_sha1": "a87a810dc984c4cc8d7f8b3169bbcdeeec2a1799",
+      "input_git_blob_sha1": "231f38b4e8a78030fb561feba8cdb8bf83f273df",
+      "output_git_blob_sha1": "d8d7d500a6bb46fc6fb5aeda2c8182220c38cb8e",
+      "provenance_git_blob_sha1": "140313296336aa6cbb6685c05b5520084bec825f",
+      "source_available_in_current_branch": true
+    },
+    "phase_mass": {
+      "input_git_blob_sha1": "bb29404b6b01aacaf5a3fe0e6bdaa19aa25ec234",
+      "output_git_blob_sha1": "cb3ceb4c69bd143c78c5828b3a836da7fc00a0e5",
+      "provenance_git_blob_sha1": "776d96209ec67dc4dae59599e14fc1abed917a3e",
+      "source_git_blob_sha1_recorded_in_provenance": "2022c10bd65b74ef0263295595b5bd879e21c29a",
+      "source_available_in_current_branch": false
+    },
+    "monotone_score": {
+      "source_git_blob_sha1": "108bd6316abd503805f2a925d196bc3575348dee",
+      "input_git_blob_sha1": "1d9142707185cd36fa250e833853071f45a0aa0b",
+      "output_git_blob_sha1": "6f2a6f999394fb2ff4e127c1a17151dd09579096",
+      "provenance_git_blob_sha1": "29b59b08c7ff6c2d54064127e6c04866b77202fb",
+      "source_available_in_current_branch": true
+    },
+    "score_shape_report_git_blob_sha1": "ff6a1a813e14ec3300e1d5d3e02c9526c5ddbb82",
+    "global_curvature_report_git_blob_sha1": "c21272364f23781322e8ed36118d70e83dab4c8e"
+  },
+  "acceptance": {
+    "negative_curvature_support_x_upper": "<0.001",
+    "negative_harmonic_curvature_lower": ">-108",
+    "expectation_over_AX_lower": ">1",
+    "Delta_lower": ">22"
+  }
+}

@@ -1,50 +1,32 @@
 {
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "research/robin-continuation-2026-12-02",
-  "parent_commit": "6e42f64a695378d2b08f6776340da7571d9d091f",
+  "execution_commit": "d8197d58015c1779fa90f302a35b0269803a2e4d",
   "artifact": "Robin Brascamp-Lieb endpoint defect comparison",
   "source": {
     "path": "research/robin_brascamp_lieb_endpoint_defect_comparison.py",
-    "sha256": "698a5fac7b6495c988555a9bc32439ada9debdfa55d26d77fb12c8c15f3175e8",
-    "git_blob_sha1": "1cd58002713832b5f89881330f4aadc8f31b4ccc"
+    "sha256": "7f0d811c8cd9cba4148286563bb3bda492704daa3bdc60edd3a8f4d58ad7e885",
+    "git_blob_sha1": "926a1d619acde4891fd2ac3ab98e305bc63ae243"
   },
   "input": {
     "path": "research/robin_brascamp_lieb_endpoint_defect_comparison_input.json",
-    "sha256": "c6c6718cc143ba7347613c65118e685f1e28da16ba3841bd1b32f7500555a19a",
-    "git_blob_sha1": "b7d14b94bd9cc36f0ef70fc300b810a7a10525fa"
+    "sha256": "d0a7d77872a33402340b7fc1a5318207459f0ab1f54f46f33be1780940721c82",
+    "git_blob_sha1": "f4fddc6225b45c2fc9a73229f18fc342f086f3af"
   },
   "native_output": {
     "path": "research/robin_brascamp_lieb_endpoint_defect_comparison_output.txt",
-    "sha256": "2bbf95ae6bb11ebf80c044610da1170a22ab152dbe0a250131317962cd47d8bb",
-    "git_blob_sha1": "0a8cd19fd0529f2ec3aca1ca160378b1b5caa4cf"
+    "sha256": "f964fed8bbbf491e26340e128e193ab93b171fd6541067725206bc78b96a0588",
+    "git_blob_sha1": "89260b5703d433933749de859a51d64b87d101a5"
   },
-  "method": "Python standard-library Decimal arithmetic at 90 digits plus exact Fraction inequalities. The checker validates only the final scalar comparison from frozen upstream interval endpoints. It does not recompute roots, residues, spectral sums, or time scans.",
+  "method": "Python 3.13.5 standard-library Decimal arithmetic at 90 digits plus exact Fraction inequalities. No roots, residues, spectral sums, or time scans were recomputed.",
   "runtime": {
-    "python": "3.13.5",
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-    "kernel": "Linux 6.18.64 x86_64",
+    "python": "3.13.5",
+    "architecture": "x86_64",
     "cpu": "AMD EPYC 9V74 80-Core Processor",
     "visible_cpu_cores": 5,
     "memory_visible": "5.8 GiB",
     "gpu": "not used / not exposed"
-  },
-  "parameters": {
-    "decimal_precision": 90,
-    "rational_arithmetic": "fractions.Fraction",
-    "spectral_recalculation": false,
-    "time_scan": false
-  },
-  "dependencies": {
-    "q30_source_blob_sha1": "e9f552aec3b00e26406bd59cb1dcb0da450a8f24",
-    "q30_input_blob_sha1": "254abd30d755dee53615d2717d23e7fab8043f3a",
-    "q30_output_blob_sha1": "b881c8b8a1616092e563e1a12b8ae037c7e7fce6",
-    "late_x_source_blob_sha1": "af9877c395be99c59d51c0aaf88a0dc4fab4bfd2",
-    "late_x_input_blob_sha1": "404f6eebbdca49c0dc098d76e244ea3e9de043e1",
-    "late_x_output_blob_sha1": "6fb537b653be75ca402c5d8331a2633f3b1d9faf",
-    "normalization_source_blob_sha1": "108bd6316abd503805f2a925d196bc3575348dee",
-    "normalization_input_blob_sha1": "1d9142707185cd36fa250e833853071f45a0aa0b",
-    "normalization_output_blob_sha1": "6f2a6f999394fb2ff4e127c1a17151dd09579096",
-    "score_shape_blob_sha1": "ff6a1a813e14ec3300e1d5d3e02c9526c5ddbb82"
   },
   "certified_results": {
     "Q_Z_t0_upper": "<22019",
