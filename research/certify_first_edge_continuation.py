@@ -11,6 +11,12 @@ from certify_interpolation import (
     levy_log, rat, segment,
 )
 
+# A finer Gaussian trapezoid grid sharpens the analytic quadrature enclosure.
+STEP = 32
+CUTOFF = 8
+NODES = [(rat(j, STEP), (-(rat(j, STEP)**2)).exp()*(1 if j==0 else 2)
+          /(arb.pi().sqrt()*STEP)) for j in range(STEP*CUTOFF+1)]
+
 EDGE_WAVENUMBER = segment("10.17397018820454088", "10.17397018820454089")
 EDGE_RATE = EDGE_WAVENUMBER**2-C
 T_LATE = dec(".14")
@@ -22,10 +28,10 @@ def integration_error():
     """Strip norm of the Gaussian integrands, including the edge multipliers."""
     a = rat(1, 3)
     strip_norm = 2*10**4*20**8*(a*a+rat(1, 25)).exp()
-    alias = 2*strip_norm/((2*arb.pi()*a*24).exp()-1)
+    alias = 2*strip_norm/((2*arb.pi()*a*STEP).exp()-1)
     tail = 2*10**4*20**8*dec("-60.8").exp()/dec("15.6")
-    assert alias+tail < dec(".000001")
-    return arb(0, dec(".000001"))
+    assert alias+tail < dec(".0000000000002")
+    return arb(0, dec(".0000000000002"))
 
 
 ERROR = integration_error()
