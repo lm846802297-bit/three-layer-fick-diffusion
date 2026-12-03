@@ -81,7 +81,11 @@ The exact transform identity and the common quotient convention are algebraic. T
 
 The short-time Brascamp--Lieb result through \(t_0=0.01103\), the independent \(Z_c\) curvature theorem, and the original Robin spectra are unchanged. No roots or residues are recomputed by this correction.
 
-## 5. Fixed acceptance tests
+## 5. Quadrature enclosure refinement
+
+The continuation driver now uses a 1/32 Gaussian trapezoid spacing with cutoff 8. The existing strip-norm and Gaussian-tail majorants give an alias-plus-tail error below (2\times10^{-13}); the code asserts this bound and adds the symmetric radius to each moment enclosure. This is a sharper enclosure of the same integral, not a change to the spectral model.
+
+## 6. Fixed acceptance tests
 
 1. Verify \(M=s/(s+\rho_2)\) and \(1-M=(R_2-c)t/(p^2+R_2t)\).
 2. Verify that moments and taylor_quotient both encode \(F-I\).
