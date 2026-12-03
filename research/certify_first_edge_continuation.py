@@ -50,9 +50,11 @@ def moments(theta, u, parameter):
         p = acb(u, y)
         centered = acb(-y*y, 2*u*y)
         factor, log_z = cdf_factor(theta, p, beta, decay)
-        denominator = p**2+EDGE_WAVENUMBER**2*t
-        # M = u²/(p²+R_2 t); remove its constant 1 before forming quotients.
-        m_minus_one = -(centered+EDGE_WAVENUMBER**2*t)/denominator
+        # For I_rho = exp(-rho .)*f and F'=f, Laplace transforms give
+        # I_hat/F_hat = s/(s+rho). With s=p^2/t and rho=EDGE_RATE,
+        # the exact multiplier is p^2/(p^2+rho*t).
+        denominator = p**2+EDGE_RATE*t
+        m_minus_one = -EDGE_RATE*t/denominator
         increment_a = weight*(factor-1)
         increment_b = weight*factor*m_minus_one
         if parameter:
