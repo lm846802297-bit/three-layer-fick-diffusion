@@ -1,3 +1,5 @@
+> **Audit status (2026-12-04): SUPERSEDED PENDING CORRECTED ARB RERUN.** The transfer multiplier used in the computation below does not match the exact Laplace ratio for the documented kernel (e^{-\rho_2(t-s)}). Preserve this file as a historical record only; see [ROBIN_FIRST_EDGE_TRANSFER_FACTOR_AUDIT.md](ROBIN_FIRST_EDGE_TRANSFER_FACTOR_AUDIT.md) for the exact identity, source correction, and independent direct-convolution sign check.
+
 # Robin 首谱边缘辅助量的全插值唯一穿越证书
 
 ## 1. 结果与范围
