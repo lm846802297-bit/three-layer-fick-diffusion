@@ -47,5 +47,11 @@
       "final capture-rate unimodality theorem"
     ]
   },
-  "reproduction_command": "python robin_theta1_lowband_spectral_diagnostic.py"
+  "reproduction_command": "python robin_theta1_lowband_spectral_diagnostic.py",
+  "status": "SUPERSEDED_BY_RHO3_TWO_BAND_REDUCTION",
+  "superseded_by": {
+    "source": "research/robin_theta1_two_band_edge_diagnostic.py",
+    "output": "research/robin_theta1_two_band_edge_output.txt",
+    "reason": "The sharper threshold u0=rho_3 reduces the infinite spectral tail to positive contributions and leaves only the first two spectral bands to evaluate; the earlier u0=5000/ten-band calculation is retained as a historical cross-check."
+  }
 }
