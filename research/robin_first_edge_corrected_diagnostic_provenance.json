@@ -65,7 +65,8 @@
     "theta_point_box_checks": "S contains zero; dlogtS<0; dthetaS>0; dt_e/dtheta>0",
     "moments_vs_shifted_taylor_numeric_crosscheck": "PASS; max reported absolute difference <3.2e-25",
     "continuous_theta_time_cover": "NOT RUN",
-    "full_Arb_driver": "NOT RUN: python-flint unavailable in this runtime and package-index DNS unavailable"
+    "full_Arb_driver": "Endpoint driver PASS in separate artifact; full continuous early/crossing/after/middle cover launched and pending",
+    "environment_update": "python-flint 0.9.0 installed locally after the mpmath.iv point-check; wheel download was used only for environment bootstrap"
   },
   "status": "POINTWISE_INTERVAL_DIAGNOSTIC_PASS; FULL_CONTINUOUS_CERTIFICATE_PENDING"
 }
