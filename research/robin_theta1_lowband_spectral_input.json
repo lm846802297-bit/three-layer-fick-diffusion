@@ -1,0 +1,28 @@
+{
+  "benchmark": "three-layer Robin diffusion, kappa=4, theta=1",
+  "geometry": {"w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","wR":"1/2","DR":"1"},
+  "target": {
+    "time_interval": ["0.01103","0.025"],
+    "time_grid_points": 41,
+    "high_frequency_cut": "u0=5000",
+    "low_spectral_intervals": "[rho_i,sigma_i), i=2,...,11",
+    "acceptance_diagnostics": ["Q_{5000,1}(t)>0","sum_{i=2}^{11} int_[rho_i,sigma_i) Q_{u,1}(t)/u du > 0"]
+  },
+  "spectral_formulas": {
+    "eta_i": "lambda_{i+1}-c",
+    "rho_i": "R_i-c",
+    "sigma_i": "L_i-c",
+    "BT_i": "BX_i product_{j>=2}(1-eta_i/sigma_j)/(1-eta_i/rho_j)",
+    "fT": "sum_i BT_i exp(-eta_i t)",
+    "Q_u": "R_u''; R_u(t)=int_0^t exp(-u(t-x)) fT(x) dx / FT(t)"
+  },
+  "numerics": {
+    "mode_truncations": [400,800],
+    "root_method": "double-precision bracketing followed by mpmath 60-digit findroot",
+    "residue_method": "60-digit mpmath characteristic derivatives and finite spectral product",
+    "band_quadrature": "16-point Gauss-Legendre per interval",
+    "u_cut": 5000,
+    "high_band_logic": "If Q_{u0,1}(t)>0, the proved one-crossing shape of H implies Q_{u,1}(t)>0 for all u>=u0. Since rho_11>u0, all intervals i>=11 then contribute nonnegatively."
+  },
+  "scope": "finite-mode point diagnostics; no continuous time or root/residue interval certificate is claimed"
+}
