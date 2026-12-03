@@ -158,3 +158,51 @@ t_0^2N_\theta(t_0),
 with the latter evaluated only over \(0<u<t_0-z_*\).
 
 The exact endpoint reduction is established. The inequalities \(f_Z'<0\), (3.2), and the final uniform \(h_\theta,N_\theta\) estimates remain to be proved from the transfer product.
+
+
+## 6. Analytic closure of the monotonicity prerequisite
+
+The previously listed prerequisite \(f_Z'(s)<0\) on \([z_*,t_0]\) follows directly from the already established full-time curvature theorem and does not require a separate spectral estimate.
+
+Put \(\phi(s)=\log f_Z(s)\). The unique-zero theorem gives
+\[
+\phi''(s)>0\qquad(s>z_*).
+\]
+The spectral expansion with \(\rho_2>0\) gives \(f_Z(s)\to0\), hence \(\phi(s)\to-\infty\), as \(s\to\infty\).
+
+If \(\phi'(s_0)\ge0\) at any \(s_0>z_*\), strict convexity implies \(\phi'(s)>0\) for every \(s>s_0\), contradicting \(\phi(s)\to-\infty\). Thus
+\[
+\boxed{f_Z'(s)<0\qquad(s>z_*).}
+\]
+
+The Q30 certificate already gives \(Q_Z'(s)>0\) on \([0.010,0.012]\), which contains \([z_*,t_0]\). Since
+\[
+-C_Z(s)=\frac{Q_Z(s)}{f_Z(s)^2},
+\]
+we obtain
+\[
+\frac{d}{ds}[-C_Z(s)]
+=\frac{Q_Z'(s)}{f_Z(s)^2}
+-\frac{2Q_Z(s)f_Z'(s)}{f_Z(s)^3}>0
+\qquad(z_*<s\le t_0).
+\]
+Therefore the negative-curvature magnitude is strictly increasing on the entire defect interval, and
+\[
+\boxed{
+\sup_{z_*\le s\le t_0}[-C_Z(s)]_+
+=-C_Z(t_0).
+}
+\]
+
+Consequently, the conditional-potential convexity condition is reduced exactly to the single endpoint comparison
+\[
+\boxed{-C_Z(t_0)<A_X(t_0),\qquad t_0=0.01103.}
+\]
+If this holds, then
+\[
+V_{t,\theta}''(u)\ge
+\left(1-\frac{-C_Z(t_0)}{A_X(t_0)}\right)A_X(u)>0
+\]
+for every \(\theta\in[0,1]\), \(0<t\le t_0\), and \(0<u<t\).
+
+The monotonicity prerequisite is now proved analytically. The endpoint comparison itself remains open; it is the only remaining condition for this particular conditional log-concavity step.
