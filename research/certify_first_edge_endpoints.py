@@ -29,7 +29,8 @@ def early():
     perturbation = optical_log_bounds(real_q).expm1()
     tilt_norm = rat(4, 3)**rat(1, 4)
     z = arb(3)**rat(1, 4)/u
-    edge = EDGE_WAVENUMBER**2/real_q**2
+    # The optical remainder uses the same shifted first-edge rate rho_2=R_2-c.
+    edge = EDGE_RATE/real_q**2
     moment = rat(4, 3)*(3*z**2/2+2*z**3/arb.pi().sqrt()+edge/(1-edge))
     denominator = 1-tilt_norm*perturbation
     assert denominator>0
