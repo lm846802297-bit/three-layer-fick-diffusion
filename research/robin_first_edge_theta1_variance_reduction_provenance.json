@@ -100,7 +100,7 @@
     "output": {
       "path": "research/robin_first_edge_theta1_variance_reduction_extended_convergence_output.txt",
       "sha256": "747ad7f22e72512cd31fd1adc7d9bc77c4d419a98076e1763f78f1d7851fc457",
-      "git_blob_sha1": "TO_BE_FILLED"
+      "git_blob_sha1": "4a1c80051465195f2772bbcb1ef50115912d7da7"
     },
     "runtime": {
       "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
