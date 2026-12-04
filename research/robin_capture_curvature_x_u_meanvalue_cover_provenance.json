@@ -4,7 +4,7 @@
   "artifact": "Continuous X-component curvature certificate on [49/30976,1/256]",
   "source": {
     "path": "research/robin_capture_curvature_x_u_meanvalue_cover.py",
-    "git_blob_sha1": "d895686359bc739a52849950f6e4055f6e409a5d",
+    "git_blob_sha1": "2593dc680fe86ad65ec340784c97b6175eb57f37",
     "sha256": "b093636147d5dfc2860ca74f42e760a0fe077d4c5de6acca7d67b18ce586815d"
   },
   "support": {
