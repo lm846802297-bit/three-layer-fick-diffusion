@@ -29,8 +29,7 @@
   },
   "report": {
     "path": "research/ROBIN_OPTICAL_CURVATURE_BRIDGE_CERTIFICATE.md",
-    "git_blob_sha1": "c4a086302c30df5bdfb6107f2b79a9fa25742412",
-    "local_sha256": "54ba4c4f5cfa3f6cc9fb9b01c7cc12b5e85f4eab8b6f6fb56d3a4a16d6d52d7c"
+    "git_blob_sha1": "c4a086302c30df5bdfb6107f2b79a9fa25742412"
   },
   "reused_sources": [
     {
@@ -83,5 +82,6 @@
   "scope": {
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
-  }
+  },
+  "report_note": "The exact report bytes are identified by the Git blob SHA-1 in this provenance record."
 }
