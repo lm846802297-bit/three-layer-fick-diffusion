@@ -108,5 +108,21 @@
     "pending": "compact interval from 1/6400 to the threshold-side neighborhood",
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
+  },
+  "origin_limit": {
+    "source": {
+      "path": "research/robin_capture_curvature_origin_limit.py",
+      "git_blob_sha1": "02f91f965dbd29fd9b6654c6447bcc2d7efcd803",
+      "local_execution_sha256": "9a76b9917e9d144f63951ff79539e898a96bba272387585c1e3b991b3c09294d"
+    },
+    "output": {
+      "path": "research/robin_capture_curvature_origin_limit_output.txt",
+      "git_blob_sha1": "3775dfa202c192d61b6eaae6136061c1f79158ad",
+      "local_execution_sha256": "e9e95c0db11071cb9108965370b908801355d14cfbbd05cfd5ed320148043817"
+    },
+    "result_interval": [
+      "-988.932053916708542295371007065215731541325539703148422438616688627230244392579097237",
+      "-988.9320539167085422953708140772287000713801630467426070435105920394749311836974542003"
+    ]
   }
 }
