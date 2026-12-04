@@ -1,0 +1,13 @@
+INDEPENDENT FINER-GRID POINT CROSS-CHECK
+
+Arithmetic: python-flint 0.9.0 / Arb, 100-bit precision.
+Gaussian trapezoid: step 1/32, cutoff 8.
+Quadrature radius: 3e-13. The existing 1/32 alias-plus-tail bound is 1.384502e-13; the transfer defect is uniformly below 1.938931 < 2, so doubling this bound remains below 3e-13.
+
+(theta,t)             P lower bound         positive sum          negative first-band allowance       Q_rho2             Q_rho3
+(1, 0.01103)           994.693664             1526.456555           531.7628917                       -698.259171        367.064262
+(1, 0.01400)          1503.187570             1750.371978           247.1844084                       -331.3873000      1160.106051
+(0.5, 0.01103)        2315.348618             2678.398304           363.0496860                       -476.7214422      1509.751070
+(0, 0.01103)          3933.287191             3933.287191             0                                72.0052678       3167.063316
+
+The 1/32 values agree with the independent 1/24 point calculations to the displayed precision. At (theta,t)=(1,0.01103), the N=800 finite-mode two-band diagnostic gives B2+B3=1765.339262, above the certified partitioned lower bound P=994.693664.
