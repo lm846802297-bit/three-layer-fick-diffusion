@@ -321,3 +321,6 @@
 - [最终曲率原点至首个紧区间的连续覆盖](robin_capture_curvature_compact_interval_cover.py)：用 193 个 Gaussian 节点、步长 \(1/24\)、截断 8 和新推导的 \(10^{-6}\) 原始矩误差界，连续证明 \(\mathcal R<0\) 于 \([1/6400,1/256]\)。
 
 - [最终曲率全正值区间闭合](robin_capture_curvature_final_compact_cover.py)：直接连续覆盖 \([1/6400,0.114]\)，并用 \(A_T=-h_T'\) 的区间上下界及阈值积分恒等式关闭 \([0.114,t_\star)\)。结合原点解析证书，得到 \(\mathcal R(t)<0\) 对所有 \(0<t<t_\star\) 成立；输入、输出和 provenance 见同名前缀文件。
+
+
+- [Compact curvature interval dependency audit](ROBIN_CAPTURE_CURVATURE_INTERVAL_DEPENDENCY_AUDIT.md): corrected source `robin_capture_curvature_compact_interval_cover.py` was actually executed. The point enclosure at (t=1/6400) is strictly negative, but natural interval extension gives positive upper bounds until boxes are narrowed to (2^{-36}); the full cover exceeded 300 s and the first panel remained unresolved at depth 14. The note derives the exact mean-value derivative identity using the fourth scaled cumulant and fixes the necessary saddle split at (t_X=49/30976): both endpoints are optical for (tle t_X); above (t_X), T remains optical and X lies in the certified (u_Xle4) fourth-moment band. This is a diagnostic and revised proof plan, not a compact-bridge PASS.
