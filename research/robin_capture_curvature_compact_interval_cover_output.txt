@@ -1,0 +1,9 @@
+CURVATURE_COMPACT_BRIDGE: PASS
+Domain: [1/6400, 1/256].
+Parameter endpoints: theta=0 and theta=1.
+Quadrature: 193-node Gaussian trapezoid, step 1/24, cutoff 8.
+Fresh alias plus Gaussian-tail error bound: < 1e-6 for each raw CDF moment.
+Cover: 32 initial time panels with adaptive interval bisection.
+Acceptance: every terminal time interval has upper(R)<0.
+Exact curvature identity evaluated after cancellation of the common 2/t^2 term.
+No spectral roots or residues recomputed.
