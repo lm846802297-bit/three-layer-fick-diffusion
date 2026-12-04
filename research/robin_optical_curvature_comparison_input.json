@@ -1,0 +1,70 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "target": "prove R(t)=phi_T(t)-phi_X(t)<0 on [1/6400,1/256]",
+  "split": {
+    "t_X": "49/30976",
+    "early_both_optical": [
+      "1/6400",
+      "49/30976"
+    ],
+    "mixed_T_optical_X_contour": [
+      "49/30976",
+      "1/256"
+    ],
+    "u_X_early": [
+      "4",
+      "140/11"
+    ],
+    "u_T_early_min": "44/7",
+    "u_T_mixed_min": "4"
+  },
+  "definitions": {
+    "A": "beta*ell_prime=u^2*t*ell_prime",
+    "Q2": "t^2*ell_second",
+    "Q3": "t^3*ell_third",
+    "z": "-t/(2 beta)+lambda*t^2/beta+t^2*ell_prime/beta",
+    "beta2_zpp": "2 lambda beta+2 A+u^2*(4 Q2+Q3)",
+    "phi": "z_second/(1+z)-(z_prime/(1+z))^2",
+    "R": "phi_T-phi_X"
+  },
+  "optical_coefficients": {
+    "endpoint_parameters": [
+      0,
+      1
+    ],
+    "finite_order": 16,
+    "cauchy_coefficient_bound": "|c_n|<=9*8^n for n>=17",
+    "cauchy_tail_ratio_upper": "0.18194396191807394141756833113473037193561422413793103448275862068965517241379310"
+  },
+  "inverse_laplace": {
+    "derivative_envelope": "t^k |r_n^(k)| <= (sqrt(beta)/u^2)^n C_nk",
+    "C_nk": "sum_j binom(k,j) n_falling_j ((n+1)/2)_r 16^(-r) (n/2)_r, r=k-j",
+    "arithmetic": "exact fractions.Fraction"
+  },
+  "reflected_paths": {
+    "outward_CDF_jet_bounds_at_u4": [
+      "0.000046778",
+      "0.000059374",
+      "0.000187107",
+      "0.001216124"
+    ],
+    "shortest_path": "5/33",
+    "max_d_theta": "1/2",
+    "z0": "12160/1089",
+    "scaled_envelope": "z^(k+2)*(z+1)^3*exp(-z) decreases for z>=z0, k=0..3"
+  },
+  "X_compact_cover": {
+    "domain": [
+      "49/30976",
+      "1/256"
+    ],
+    "certified_phi_X_lower": "612.56316",
+    "boxes": 1455,
+    "all_pass": true
+  },
+  "acceptance": {
+    "early": "R_upper<0 on [1/6400,49/30976]",
+    "mixed": "T_phi_upper-612.56316<0 on [49/30976,1/256]"
+  }
+}
