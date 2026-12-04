@@ -5,7 +5,7 @@
   "source": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
     "git_blob_sha1": "a810ee114e17bf6303e7e7e5b13116706aa56c36",
-    "independent_execution_copy_sha256": "7f34a8c9b1d2e3f4a5b6c7d8e9f00112233445566778899aabbccddeeff00112"
+    "independent_execution_copy_sha256": "7f34b3cdfdaf095cb519d2788ac7f359529a28e0a76b9bc7fe74218d87be580b"
   },
   "input": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds_input.json",
