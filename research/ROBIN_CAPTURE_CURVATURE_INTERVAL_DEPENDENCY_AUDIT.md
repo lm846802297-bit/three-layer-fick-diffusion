@@ -149,3 +149,8 @@ Thus
 sup_Iphi_Xle1884.518.
 ]
 This is a single-box diagnostic, not a global cover. It supports using (u_X), rather than (t), as the interval coordinate for the compact (X)-component. Source/input/output/provenance are archived under the `robin_capture_curvature_x_u_meanvalue_diagnostic` prefix.
+
+
+## 5.2 Full X-band cover execution
+
+A fixed partition of 1,455 rational (u_X)-boxes of width (10^{-3}) was launched with five worker processes. The run returned 200 boxes, all with positive certified mean-value lower bounds, before reaching the 300-second execution limit. It did not finish; this is not a full-band certificate. The partial execution record is `robin_capture_curvature_x_u_continuous_cover_parallel_diagnostic.txt`.
