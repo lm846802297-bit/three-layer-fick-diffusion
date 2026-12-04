@@ -327,3 +327,6 @@
 
 
 - [Single-box (u_X)-coordinate mean-value test](robin_capture_curvature_x_u_meanvalue_diagnostic.py): for (u_Xin[28/11,28/11+10^{-3}]), the (J_0,ldots,J_4) interval moments (with the certified (1.3	imes10^{-10}) radius on (u_Xle4)) give (sup_Iphi_Xle1884.518) by a centered mean-value estimate. This is one box only; the full (u_Xin[28/11,4]) cover and the matching optical (T)-component bound remain open.
+
+
+- X-component (u_X)-mean-value cover attempt: 1,455 boxes of width (10^{-3}), five workers; 200 boxes returned with positive lower bounds before the 300-second timeout. Partial progress only; full continuous X-band certification remains open. See `robin_capture_curvature_x_u_continuous_cover_parallel_diagnostic.txt`.
