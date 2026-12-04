@@ -24,7 +24,7 @@
   },
   "output": {
     "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_output.txt",
-    "git_blob_sha1": "de564a261639aeb049e7298059bc874fce42cdb9"
+    "git_blob_sha1": "4e6e020f7f0a705d1ab2b0023d8c46d59d84efa2"
   },
   "results": {
     "theta_subdivision": 10000,
