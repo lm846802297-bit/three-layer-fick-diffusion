@@ -4,9 +4,6 @@
   "artifact": "Corrected optical-origin continuous final-curvature bound",
   "status": "PASS_SHORT_TIME_ORIGIN_NEIGHBORHOOD",
   "execution": {
-    "source_sha256": "490a3e4ea70a8a0132605d86c1305db2016b8a6448343512189ce664c9be476f",
-    "input_sha256": "0a38aada547054e7eec135cef5a666d81753554016d9e7a0c0fdc5224f0550d4",
-    "native_output_sha256": "f5706ac1ad1429a9c91ed587fec890420c30fbb03d07c8b7b992343d1a0788ef",
     "arithmetic": "fractions.Fraction exact rational arithmetic; Decimal 80-digit output"
   },
   "repository_blobs": {
@@ -112,17 +109,16 @@
   "origin_limit": {
     "source": {
       "path": "research/robin_capture_curvature_origin_limit.py",
-      "git_blob_sha1": "02f91f965dbd29fd9b6654c6447bcc2d7efcd803",
-      "local_execution_sha256": "9a76b9917e9d144f63951ff79539e898a96bba272387585c1e3b991b3c09294d"
+      "git_blob_sha1": "02f91f965dbd29fd9b6654c6447bcc2d7efcd803"
     },
     "output": {
       "path": "research/robin_capture_curvature_origin_limit_output.txt",
-      "git_blob_sha1": "3775dfa202c192d61b6eaae6136061c1f79158ad",
-      "local_execution_sha256": "e9e95c0db11071cb9108965370b908801355d14cfbbd05cfd5ed320148043817"
+      "git_blob_sha1": "3775dfa202c192d61b6eaae6136061c1f79158ad"
     },
     "result_interval": [
       "-988.932053916708542295371007065215731541325539703148422438616688627230244392579097237",
       "-988.9320539167085422953708140772287000713801630467426070435105920394749311836974542003"
     ]
-  }
+  },
+  "hashing": "Exact repository file contents are identified by the Git blob SHA-1 values recorded below."
 }
