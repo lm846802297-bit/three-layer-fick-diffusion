@@ -1,11 +1,3 @@
-FINAL_CURVATURE_COMPACT_AND_THRESHOLD: PASS
-Direct R interval cover: [1/6400, 0.114], 64 initial panels with adaptive bisection.
-Threshold neighborhood: T-hazard interval [0.114, 0.116], containing the certified root bracket
-[0.115214306249, 0.115214326249].
-The interval cover certifies A_T=-h_T'>0 and encloses sup(h_T'').
-If H2_max<=0, R_T<0 directly; otherwise the explicit threshold inequality
-delta_max < (A_min/A_max)^2*A_min/H2_max is certified.
-The endpoint identity h_T(t)-alpha = integral_t^t_star A_T(s) ds is used.
-The analytic X-component result R_X<0 for t>=0.0231 completes the threshold side.
-Combined with the origin and compact-bridge certificates:
-R(t)<0 for every 0<t<t_star.
+STATUS: SUPERSEDED — full positive-domain curvature theorem not yet certified.
+
+This aggregate PASS summary depended on the compact-bridge certificate whose native output was invalidated after the corrected driver failed to complete. The optical-origin and new optical-bridge certificates are independently valid, but the interval (1/256, t_star) still needs a fresh continuous certificate. Do not use this file as evidence of a completed full-domain proof.
