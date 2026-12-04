@@ -3,11 +3,11 @@
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
   "branch_head_sha": "6510e831a893b6494526a21a21570d23212e10a4",
   "artifact": "Continuous final-curvature interval cover from the optical-origin endpoint to t=1/256",
-  "status": "PASS_COMPACT_BRIDGE",
+  "status": "SOURCE_PATCHED_RERUN_REQUIRED",
   "hash_scheme": "Git blob SHA-1 identifies exact committed file bytes",
   "source": {
     "path": "research/robin_capture_curvature_compact_interval_cover.py",
-    "git_blob_sha1": "560ed76faffe68c87d549c6d0ec551c3e5bf8034"
+    "git_blob_sha1": "75f982e443b2d2aabfc5156f499daf91029f21a5"
   },
   "input": {
     "path": "research/robin_capture_curvature_compact_interval_cover_input.json",
@@ -53,5 +53,6 @@
     "max_depth": 24,
     "acceptance": "upper endpoint of R(I)<0 on every terminal interval"
   },
-  "conclusion": "R(t)<0 continuously for every t in [1/6400,1/256]."
+  "conclusion": "R(t)<0 continuously for every t in [1/6400,1/256].",
+  "note": "The archived PASS summary predates a discovered tuple-unpacking defect in POLYS[2]. The source has been corrected; the compact interval cover must be rerun before its PASS status is reinstated."
 }
