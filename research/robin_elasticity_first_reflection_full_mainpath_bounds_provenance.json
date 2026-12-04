@@ -4,8 +4,7 @@
   "artifact": "Corrected main-path convolution with all n1^(theta-1) reflected powers",
   "source": {
     "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds.py",
-    "git_blob_sha1": "20d787f56784b7a0e1dce6b93c5f6793517db23c",
-    "independent_execution_copy_sha256": "15d5a81b19bba23bbdac918bb66272a08a8f835576563bc68393c4a045a9877c"
+    "git_blob_sha1": "20d787f56784b7a0e1dce6b93c5f6793517db23c"
   },
   "reused_mainpath": {
     "git_blob_sha1": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7",
