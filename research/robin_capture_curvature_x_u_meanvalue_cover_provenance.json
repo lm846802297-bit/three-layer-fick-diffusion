@@ -1,0 +1,48 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Continuous X-component curvature certificate on [49/30976,1/256]",
+  "source": {
+    "path": "research/robin_capture_curvature_x_u_meanvalue_cover.py",
+    "git_blob_sha1": "d895686359bc739a52849950f6e4055f6e409a5d",
+    "sha256": "b093636147d5dfc2860ca74f42e760a0fe077d4c5de6acca7d67b18ce586815d"
+  },
+  "support": {
+    "path": "research/robin_capture_curvature_cdf_moment_support.py",
+    "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df",
+    "sha256": "b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441"
+  },
+  "input": {
+    "path": "research/robin_capture_curvature_x_u_meanvalue_cover_input.json"
+  },
+  "output": {
+    "path": "research/robin_capture_curvature_x_u_meanvalue_cover_output.json"
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "workers": 5,
+    "gpu": "not used",
+    "chunk_wall_seconds": 228.61308073997498
+  },
+  "results": {
+    "boxes": 1455,
+    "accepted": 1455,
+    "minimum_certified_lower": "612.56316979206840396987800905051715991950381420706702544444141816",
+    "maximum_derivative_bound": "57134.697909996602848378603345471738193351624699037981898172239481"
+  },
+  "local_artifacts": {
+    "aggregate_json_sha256": "2c98ffb2bd0a57d3ce7a5f11b9c9f5ef443ed968ace69e1d2b8cadfa2791442a",
+    "full_box_csv_sha256": "70ce0d9cf87ad4d2b96dca1326800e90fc70c7d0a403f04fe7ac68e59b336d20",
+    "compressed_box_csv_sha256": "1129285b1749071dc301f3077c6a627a02e6515f346fb74b2165f26df5fa4152"
+  },
+  "scope": {
+    "X_component_sign_closed": true,
+    "total_curvature_closed": false,
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  }
+}
