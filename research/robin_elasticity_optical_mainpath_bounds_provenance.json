@@ -45,7 +45,9 @@
   },
   "output": {
     "path": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
-    "git_blob_sha1": "9703f8bd04f0d3e6f1f78a27d8be2a05d9d2427f"
+    "git_blob_sha1": "9703f8bd04f0d3e6f1f78a27d8be2a05d9d2427f",
+    "independent_execution_output_sha256": "d7846de5968260cc995d41d9724f6bd97d75f2a3cac4f6ab17336f4a844bbf2b",
+    "kind": "local native execution output; repository output file is a normalized acceptance summary"
   },
   "results": {
     "W0": "0.06616711779177734818564879011956",
