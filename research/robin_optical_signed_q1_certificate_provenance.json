@@ -4,8 +4,7 @@
   "artifact": "Signed optical first-log-derivative certificate at theta=0 and theta=1 for u>=4",
   "source": {
     "path": "research/robin_optical_signed_q1_certificate.py",
-    "git_blob_sha1": "4bda9e6c259122a82eb84cecd0624ad381647078",
-    "sha256": "fb6eec29fd1af7d8c640feb140da7b564f294506ee0055bda927c525da39cd71"
+    "git_blob_sha1": "a861ccfebdb70f008e1d7c2fc04c5085cf918534"
   },
   "input": {
     "path": "research/robin_optical_signed_q1_certificate_input.json",
@@ -13,7 +12,7 @@
   },
   "output": {
     "path": "research/robin_optical_signed_q1_certificate_output.json",
-    "git_blob_sha1": "1422616cd32221ad2ae6e1cc554d017bdb33f08f",
+    "git_blob_sha1": "55c0b898daa115dcff4e0eeaddccaf759f3fb8fe",
     "native_full_output_sha256": "e63cd2c9160136814ce343c00a31e5ea32125f0aa24177df099729361fc4eae5"
   },
   "reused_sources": [
@@ -52,5 +51,6 @@
     "second_and_third_log_jets_closed": false,
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
-  }
+  },
+  "source_note": "The source's reflected-path z0 metadata was corrected to the shortest path L1=5/33. Numerical A intervals are unchanged; the exact source is identified by Git blob SHA-1."
 }
