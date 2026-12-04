@@ -166,3 +166,20 @@ The input, driver, native output, and provenance are archived in:
 - robin_capture_curvature_origin_limit.py and its output.
 
 The remaining final-curvature task is the continuous compact interval from \(1/6400\) to the threshold-side neighborhood. The earlier unverified 2,140-box claim remains withdrawn.
+
+
+## 7. Update: compact bridge also closed (2026-12-05)
+
+The interval between the origin certificate and the first compact endpoint has now passed a continuous cover:
+\[
+\boxed{\mathcal R(t)<0,\qquad \frac1{6400}\le t\le\frac1{256}.}
+\]
+The CDF contour calculation uses 193 Gaussian nodes, step \(1/24\), cutoff \(8\), and a newly evaluated alias-plus-tail raw-moment error bound below \(10^{-6}\). The time interval is covered by 32 initial panels with adaptive bisection; every terminal interval has a strictly negative upper endpoint.
+
+The reproducible source, input, output summary, and provenance are:
+- robin_capture_curvature_compact_interval_cover.py
+- robin_capture_curvature_compact_interval_cover_input.json
+- robin_capture_curvature_compact_interval_cover_output.txt
+- robin_capture_curvature_compact_interval_cover_provenance.json
+
+The remaining compact proof window is \([1/256,t_\star)\), with the threshold-side asymptotic controlling a neighborhood of \(t_\star\).
