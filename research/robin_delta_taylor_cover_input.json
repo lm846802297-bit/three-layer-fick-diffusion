@@ -1,0 +1,54 @@
+{
+  "benchmark": {
+    "model": "static equal-resistance three-layer Robin diffusion",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusion_coefficients": ["25", "1/4", "1"],
+    "optical_distance_X": "7/22",
+    "optical_increment_Z": "2/11"
+  },
+  "target": {
+    "quantity": "Delta(t)=h_X'(t)-h_T'(t)=A_T(t)-A_X(t)",
+    "distribution_family": "F_theta is the CDF of X+Z_theta; theta=0 gives X and theta=1 gives T=X+Z",
+    "certified_interval": ["1/40", "7/50"],
+    "decimal_interval": ["0.025", "0.14"]
+  },
+  "contour_moments": {
+    "moment_orders": [0, 1, 2],
+    "normalization": "CDF power-zero contour; centered multiplier H=p^2-u^2",
+    "time_center": "t0=(ta+tb)/2 for each rational box",
+    "relative_time_variable": "delta=(t-t0)/t0",
+    "taylor_order": 2,
+    "remainder_bound": "|H delta|^3 exp(|H delta|)/6",
+    "full_transfer_factor": "exp(theta*log_Z)*(1+GROUND*h2)*(1+C*h2)*(1+ve3)/((1+4h/5)*(1+B*h2)*n_full)",
+    "both_X_pole_factors_included": true
+  },
+  "interval_arithmetic": {
+    "backend": "python-flint Arb/Acb",
+    "precision_bits": 100,
+    "contour_grid_step": "1/24",
+    "contour_cutoff": "8",
+    "nodes": 193,
+    "uniform_contour_error_radius": "1e-6",
+    "time_taylor_remainder": "outward interval per box"
+  },
+  "cover": {
+    "initial_partition": "multiply left endpoint by 1.02, cap at 7/50",
+    "initial_relative_width": "2 percent",
+    "maximum_bisection_depth": 24,
+    "accepted_boxes": 87,
+    "unresolved_boxes": 0,
+    "maximum_depth_used": 0
+  },
+  "acceptance": {
+    "every_box_delta_lower_bound_strictly_positive": true,
+    "minimum_box_lower_bound_must_exceed": "1.8",
+    "observed_minimum_lower_bound": "1.8196591045707464218139648438"
+  },
+  "independent_validation": {
+    "method": "finite-mode T-residue product, separate from the CDF contour Taylor cover",
+    "mode_counts": [400, 600, 800],
+    "times": ["0.025", "0.0255", "0.03", "0.04", "0.05", "0.075", "0.10", "0.12", "0.14"],
+    "all_point_values_positive": true
+  }
+}
