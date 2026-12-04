@@ -318,4 +318,6 @@
 - [修正后的完整光学传递系数与反射路径认证](ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md)：修正 \(\log R_\theta\) 全阶线性分母系数后，精确有理数重新给出 \(q_2<0.021342004\)、\(q_3<0.012236891\)，完整反射路径均计入。
 - [最终曲率原点邻域连续负性证书](robin_capture_curvature_optical_origin_bound.py)：以 \(t_0=1/6400\) 为界，直接证明 \(\mathcal R(t)<-798.56\) 对整个 \(0<t\le t_0\) 成立。输入、原生输出和 SHA-256 provenance 分别见同名前缀的 input.json、output.txt、provenance.json；原点有限极限的独立区间计算见 robin_capture_curvature_origin_limit.py 及其 output.txt。
 
-- [最终曲率原点至首个紧区间的连续覆盖](robin_capture_curvature_compact_interval_cover.py)：用 193 个 Gaussian 节点、步长 \(1/24\)、截断 8 和新推导的 \(10^{-6}\) 原始矩误差界，连续证明 \(\mathcal R<0\) 于 \([1/6400,1/256]\)。完整输入、输出摘要和 Git blob provenance 见同名前缀文件。
+- [最终曲率原点至首个紧区间的连续覆盖](robin_capture_curvature_compact_interval_cover.py)：用 193 个 Gaussian 节点、步长 \(1/24\)、截断 8 和新推导的 \(10^{-6}\) 原始矩误差界，连续证明 \(\mathcal R<0\) 于 \([1/6400,1/256]\)。
+
+- [最终曲率全正值区间闭合](robin_capture_curvature_final_compact_cover.py)：直接连续覆盖 \([1/6400,0.114]\)，并用 \(A_T=-h_T'\) 的区间上下界及阈值积分恒等式关闭 \([0.114,t_\star)\)。结合原点解析证书，得到 \(\mathcal R(t)<0\) 对所有 \(0<t<t_\star\) 成立；输入、输出和 provenance 见同名前缀文件。
