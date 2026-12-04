@@ -1,0 +1,9 @@
+ROBIN_CAPTURE_CURVATURE_CORRECTED_POINT_CHECK: PASS
+Correct CDF transfer: R_theta=R_X*R_Z^theta; no additional (1+c*h^2) factor.
+Threshold equation: h_T(t_star)=alpha=c-a.
+Outward interval threshold bracket: (0.115214306249, 0.115214326249).
+Backend: mpmath.iv, 60 decimal digits; Gaussian step 1/32; cutoff 8; 257 nodes; raw moment radius 1.3e-10.
+Point times checked: 0.025, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.095, 0.10, 0.102, 0.103, 0.104.
+All 13 points: upper(R)<0 and upper((log r)'')<0.
+Scope: point diagnostics only; continuous R<0 / final curvature proof remains open.
+The finite-mode N=400/600/800 t_star estimates near 0.1046 are superseded by the corrected CDF contour result.
