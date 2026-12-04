@@ -1,8 +1,4 @@
-"""CDF contour-moment support for compact-band curvature diagnostics.
-
-The 1.3e-10 raw-moment radius is valid on u<=4, as proved in
-ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md.
-"""
+"""CDF contour-moment support for compact-band curvature diagnostics."""
 from fractions import Fraction as F
 from mpmath import iv
 iv.dps=60
