@@ -1,47 +1,71 @@
 # Continuous interval certificate for the Robin reverse-hazard gap on the middle-time bridge
 
-## Result
+## 1. Result
 
-For the frozen \(\kappa=4\) static equal-resistance three-layer Robin benchmark,
-
-\[
-\boxed{0.025\le t\le0.070}
-\]
-
-is now certified, with
+For the frozen \(\kappa=4\) static equal-resistance three-layer Robin benchmark, the remaining compact interval is now certified:
 
 \[
-\boxed{\Delta(t)=h_X'(t)-h_T'(t)>130.80207.}
+\boxed{0.025\le t\le0.070.}
 \]
 
-## Exact derivative reduction
+The certified comparison is
 
-Define
+\[
+\Delta(t)=h_X'(t)-h_T'(t)=A_T(t)-A_X(t)>130.80207.
+\]
+
+Together with the previously certified regions \(0<t\le0.025\) and \(t\ge0.070\), this closes the full time axis for the reverse-hazard derivative comparison.
+
+## 2. Exact derivative reduction
+
+For each endpoint CDF \(F_\theta\), define the scaled cumulants
 
 \[
 \kappa_{2,\theta}=t^2(\log F_\theta)'',\qquad
 \kappa_{3,\theta}=t^3(\log F_\theta)'''.
 \]
 
-Since \(A_\theta=-h_\theta'=-\kappa_{2,\theta}/t^2\), direct differentiation gives
+With \(h_\theta=(\log F_\theta)'\) and \(A_\theta=-h_\theta'\),
+
+\[
+A_\theta=-\frac{\kappa_{2,\theta}}{t^2}.
+\]
+
+Differentiation gives the exact identity
 
 \[
 A_\theta'=-\frac{\kappa_{3,\theta}}{t^3}.
 \]
 
-Thus, with \(G(t)=\kappa_{3,T}(t)-\kappa_{3,X}(t)\),
+Therefore, setting
+
+\[
+G(t)=\kappa_{3,T}(t)-\kappa_{3,X}(t),
+\]
+
+we obtain
 
 \[
 \boxed{\Delta'(t)=-\frac{G(t)}{t^3}.}
 \]
 
-## Continuous Arb cover
+The compact-interval problem is reduced to one scalar sign certificate for \(G\), plus the right endpoint value of \(\Delta\).
 
-The complete CDF power-zero contour factor was evaluated with the frozen transfer enclosures. The five raw moments \(J_0,\ldots,J_4\) receive the outward quadrature radius \(1.3\times10^{-10}\), using step \(1/32\), cutoff \(8\), and 257 Gaussian nodes.
+## 3. Continuous Arb cover
 
-A 240-bit Arb/Acb cover accepted 900 time boxes in 11 blocks. Every box has \(G>0\), with the following uniform block lower bounds:
+The CDF contour engine uses the frozen complete transfer factor and the same CDF power-zero Gaussian normalization as the archived fourth-moment reduction. The five raw contour moments \(J_0,\ldots,J_4\) are evaluated together. Each raw moment receives the outward error radius
 
-| Time block | Lower bound for \(G\) |
+\[
+1.3\times10^{-10},
+\]
+
+which includes the degree-ten trapezoidal alias bound and the omitted Gaussian tail for step \(1/32\) and cutoff \(8\).
+
+The interval cover uses 240-bit Arb/Acb arithmetic and 900 accepted time boxes. The subdivision consists of nine 90-box blocks of width \(5\times10^{-5}\), followed by two 45-box blocks of width \(5\times10^{-5}\). All boxes passed strict positivity; there were zero unresolved boxes.
+
+The outward-rounded lower bounds by block are:
+
+| Time block | Lower bound for \(G=\kappa_{3,T}-\kappa_{3,X}\) |
 |---|---:|
 | [0.025, 0.0295] | 6.7470642269 |
 | [0.0295, 0.034] | 5.6334726410 |
@@ -55,25 +79,30 @@ A 240-bit Arb/Acb cover accepted 900 time boxes in 11 blocks. Every box has \(G>
 | [0.0655, 0.06775] | 1.8868790602 |
 | [0.06775, 0.070] | 1.7124725202 |
 
-Therefore
+Thus the complete cover yields
 
 \[
-\boxed{G(t)>1.71247>0}
+\boxed{G(t)>1.71247>0\quad(0.025\le t\le0.070).}
 \]
 
-throughout the entire bridge, so \(\Delta'(t)<0\).
+It follows that \(\Delta'(t)<0\) throughout the bridge.
 
-## Right endpoint
+## 4. Right-endpoint anchor
 
-The endpoint calculation gives
+The same interval moment engine gives
 
 \[
-\Delta(0.070)\in
-[130.80207925626888876280418116948567330837,\,
+\Delta(0.070)\in[130.80207925626888876280418116948567330837,\,
 130.80208134801430386318088494590483605862].
 \]
 
-Hence \(\Delta(0.070)>130.80207\). Since \(\Delta\) is decreasing,
+In particular,
+
+\[
+\boxed{\Delta(0.070)>130.80207.}
+\]
+
+Since \(\Delta\) is strictly decreasing on the bridge, its minimum is attained at the right endpoint. Hence
 
 \[
 \boxed{
@@ -82,12 +111,16 @@ Hence \(\Delta(0.070)>130.80207\). Since \(\Delta\) is decreasing,
 }
 \]
 
-## Reproducibility
+This closes the middle-time comparison with a substantial strict margin.
 
-- Source: research/robin_midtime_arb.py
-- Input: research/robin_midtime_delta_certificate_input.json
-- Native output: research/robin_midtime_k3gap_arb_full_output.txt
-- Provenance: research/robin_midtime_delta_certificate_provenance.json
-- Runtime: Python 3.13.5, python-flint 0.9.0, Arb/Acb 240-bit
-- Platform: Linux 6.18.64 x86_64, 5 visible CPU cores, GPU not used
-- Existing spectral roots and residues were reused.
+## 5. Reproducibility record
+
+- Source: robin_midtime_arb.py
+- Frozen input: robin_midtime_delta_certificate_input.json
+- Native output: robin_midtime_k3gap_arb_full_output.txt
+- Provenance: robin_midtime_delta_certificate_provenance.json
+- Runtime: Python 3.13.5, python-flint 0.9.0, Arb/Acb at 240-bit precision
+- Platform: Linux 6.18.64, x86_64; 5 visible CPU cores; GPU not used
+- Existing spectral roots and residues were reused; no new spectral-root computation was performed.
+
+The result is a continuous interval proof, not a time-grid sample.
