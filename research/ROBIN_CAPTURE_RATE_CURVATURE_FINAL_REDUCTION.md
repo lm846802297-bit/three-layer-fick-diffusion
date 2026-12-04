@@ -105,54 +105,47 @@ Then
 \]
 as \(t\uparrow t_\star\). Hence the threshold-side curvature is strictly negative sufficiently close to \(t_\star\).
 
-## 6. Final-curvature sign: closed
+## 6. Verified curvature coverage
 
-The full positive-domain sign is now covered by three overlapping arguments.
+The following regions now have independently recorded certificates.
 
 1. **Optical origin**
    \[
    \mathcal R(t)<-798.56,\qquad 0<t\le1/6400.
    \]
-   This is the analytic all-order transfer and reflected-path certificate in Section 4.
+   The all-order transfer and reflected-path estimate is recorded in
+   \`ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md\` and
+   \`robin_capture_curvature_optical_origin_bound.*\`.
 
-2. **Compact interval**
-   A fresh continuous interval cover proves
+2. **Optical bridge**
    \[
-   \mathcal R(t)<0,\qquad 1/6400\le t\le0.114.
+   \boxed{\mathcal R(t)<0,\qquad 1/6400\le t\le1/256.}
    \]
-   The cover uses 193 Gaussian nodes, step \(1/24\), cutoff \(8\), and a newly evaluated trapezoid alias-plus-Gaussian-tail bound below \(10^{-6}\). It uses 64 initial panels and adaptive bisection. The separate cover on \([1/6400,1/256]\) is an independent overlapping verification.
+   The double-optical subinterval has upper bound \(-256.1658530\); the mixed T-optical/X-contour subinterval has upper bound \(-445.3382252\). See \`ROBIN_OPTICAL_CURVATURE_BRIDGE_CERTIFICATE.md\` and \`robin_optical_curvature_comparison.*\`.
 
-3. **Threshold neighborhood**
-   The root is bracketed by
+3. **X endpoint in the mixed interval**
    \[
-   0.115214306249<t_\star<0.115214326249.
+   R_X(t)<-612.56316,\qquad 49/30976\le t\le1/256.
    \]
-   On \([0.114,0.116]\), the interval driver certifies \(A_T=-h_T'>0\), with bounds \(A_{\min}\le A_T\le A_{\max}\) and \(h_T''\le H_{2,\max}\). Since
-   \[
-   h_T(t)-\alpha=\int_t^{t_\star}A_T(s)\,ds,
-   \]
-   putting \(\delta=t_\star-t\) gives
-   \[
-   R_T(t)\le
-   \frac{H_{2,\max}}{A_{\min}\delta}
-   -\frac{(A_{\min}/A_{\max})^2}{\delta^2}.
-   \]
-   If \(H_{2,\max}\le0\), then \(R_T<0\) immediately. Otherwise the certified inequality
-   \[
-   t_\star^{\rm upper}-0.114
-   <
-   \frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
-   \]
-   closes the threshold neighborhood. The analytic result \(R_X<0\) for \(t\ge0.0231\) then gives \(\mathcal R=R_T+R_X<0\).
+   All 1,455 rational mean-value boxes passed. The per-box records, source hashes and provenance are in \`ROBIN_CAPTURE_X_COMPONENT_CONTINUOUS_CERTIFICATE.md\` and \`robin_capture_curvature_x_u_meanvalue_cover.*\`.
 
-Combining the three regions,
+## 7. Remaining interval and status
+
+The remaining global task is
 \[
-\boxed{\mathcal R(t)<0\qquad(0<t<t_\star).}
+\boxed{1/256<t<t_\star.}
 \]
+The earlier \`robin_capture_curvature_compact_interval_cover_output.txt\` and \`robin_capture_curvature_final_compact_cover_output.txt\` PASS summaries have been superseded. The corrected natural-interval cover did not complete a full continuous run, so those summaries are not used as proof certificates.
 
-The reproducible drivers, input specifications, acceptance outputs, and Git-blob provenance are archived in:
-- robin_capture_curvature_optical_origin_bound.*
-- robin_capture_curvature_compact_interval_cover.*
-- robin_capture_curvature_final_compact_cover.*
+The threshold-side asymptotic remains
+\[
+\mathcal R(t)=-\frac1{(t_\star-t)^2}
++O\!\left((t_\star-t)^{-1}\right),
+\]
+which gives negativity sufficiently close to the endpoint. A reproducible interval certificate connecting the compact interval to that threshold neighborhood remains to be completed.
 
-No spectral roots or residues were recomputed in these final-curvature covers.
+Thus the current theorem status is
+\[
+\boxed{\mathcal R(t)<0\quad\text{has been certified on }(0,1/256].}
+\]
+The full positive-domain theorem on \((0,t_\star)\) remains open only on the interval \((1/256,t_\star)\). No spectral roots or residues were recomputed in the completed origin, optical-bridge, or X-component certificates.
