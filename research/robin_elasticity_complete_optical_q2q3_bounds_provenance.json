@@ -17,7 +17,10 @@
   },
   "reused": {
     "corrected_mainpath_source": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7",
-    "corrected_first_reflection_source": "20d787f56784b7a0e1dce6b93c5f6793517db23c"
+    "corrected_first_reflection_source": "20d787f56784b7a0e1dce6b93c5f6793517db23c",
+    "corrected_mainpath_output": "9703f8bd04f0d3e6f1f78a27d8be2a05d9d2427f",
+    "corrected_mainpath_derivation": "f0722391340bc6c56b0b998cf111e313cc28cc35",
+    "corrected_first_reflection_provenance": "bec489a7eaec92483c795f8c3b2988320c4b469b"
   },
   "runtime": {
     "python": "3.13.5",
