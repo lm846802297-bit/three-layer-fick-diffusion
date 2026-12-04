@@ -4,15 +4,18 @@
   "artifact": "Single-box centered mean-value diagnostic for X-component curvature",
   "source": {
     "path": "research/robin_capture_curvature_x_u_meanvalue_diagnostic.py",
-    "sha256": "1f342b3a417c68a7950128b8d6200b60d7166faeb34249a4ccae1f00ed57bdbb"
+    "sha256": "1133aa76a8e3961d50b7d55b8ad574f638f4f04e44bc781d87f8b69712e63ebe",
+    "git_blob_sha1": "79ec76c462054f260e2bb8556c503b2a8886a5e3"
   },
   "support": {
     "path": "research/robin_capture_curvature_cdf_moment_support.py",
-    "sha256": "70f3d05f3f7c72b983a2d055952f46851e153b3100bbc35affdcaedcb7a73086"
+    "sha256": "63648345ded3d8f524729784f017083a3f49860c6ab1790b9c2e6d0b77b3edfd",
+    "git_blob_sha1": "5def85107090cb6f92a29128033ef744d9844147"
   },
   "output": {
     "path": "research/robin_capture_curvature_x_u_meanvalue_diagnostic_output.json",
-    "sha256": "82a89c7891957b82e3aa30b9f671c795e4ca192d23053dac1d79ac7e3e137246"
+    "sha256": "56b29d510ea9f64b2ef33a862589cf509b2b8a3584a55c55203ee98c7d02cac1",
+    "git_blob_sha1": "36d28061aebba1c7ebbf24fbb621956d74ba9471"
   },
   "runtime": {
     "environment": "ChatGPT Linux",
