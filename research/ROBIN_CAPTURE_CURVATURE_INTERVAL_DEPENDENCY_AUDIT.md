@@ -1,0 +1,129 @@
+# Compact curvature bridge: interval-dependency audit and revised proof split
+
+## 1. Fixed target
+
+The corrected source
+\`robin_capture_curvature_compact_interval_cover.py\`
+has Git blob SHA-1
+\`75f982e443b2d2aabfc5156f499daf91029f21a5\`.
+The malformed \`POLYS[2]\` tuple is fixed. The target remains
+\[
+\mathcal R(t)<0,\qquad 1/6400\le t\le1/256.
+\]
+
+## 2. Actual execution result
+
+The full recursive cover was attempted in ChatGPT Linux. It did not finish within the 300-second execution limit. An isolated first-panel run reached the unresolved interval
+\[
+[1/6400,\;65539/419430400]
+\]
+at depth 14. A depth-24 run also exceeded the 300-second limit.
+
+This is not a mathematical counterexample. It is a failure of the current natural interval extension to certify efficiently.
+
+## 3. Reproducible dependency diagnostic
+
+The corrected source was executed at the point \(t=1/6400\) and on intervals
+\([t,t+2^{-n}]\). The point enclosure is
+\[
+\mathcal R(1/6400)\in[-1053.663904,-865.907426].
+\]
+The interval upper bounds are:
+
+| \(n\) | Width \(2^{-n}\) | Upper bound |
+|---:|---:|---:|
+| 20 | \(9.5367\times10^{-7}\) | \(8.5726\times10^6\) |
+| 24 | \(5.9605\times10^{-8}\) | \(5.3770\times10^5\) |
+| 28 | \(3.7253\times10^{-9}\) | \(3.2807\times10^4\) |
+| 32 | \(2.3283\times10^{-10}\) | \(1.2387\times10^3\) |
+| 36 | \(1.4552\times10^{-11}\) | \(-734.371249\) |
+| 40 | \(9.0949\times10^{-13}\) | \(-857.686414\) |
+
+The negative point margin is substantial. The direct interval extension needs extremely narrow boxes because the same time variable enters the saddle \(u=d/(2\sqrt t)\), the transfer factor, and the moment normalization.
+
+The diagnostic source and native output are:
+- \`robin_capture_curvature_interval_dependency_diagnostic.py\`
+- \`robin_capture_curvature_interval_dependency_diagnostic_output.json\`
+
+## 4. Exact derivative identity for a mean-value cover
+
+For either component write
+\[
+h-d=\frac{\beta}{t^2}(1+z),\qquad
+z=-\frac{t}{2\beta}+\frac{\lambda t^2}{\beta}
++\frac{t\,a}{\beta},
+\]
+where
+\[
+a=t\ell',\quad b=t^2\ell'',\quad
+c=t^3\ell''',\quad d_4=t^4\ell''''.
+\]
+Then
+\[
+z'=-\frac1{2\beta}+\frac{2\lambda t}{\beta}
++\frac{2a+b}{\beta},
+\]
+\[
+z''=\frac{2\lambda}{\beta}
++\frac{2a+4b+c}{\beta t},
+\]
+and
+\[
+\boxed{z'''=\frac{6b+6c+d_4}{\beta t^2}.}
+\]
+For \(\phi=(\log(1+z))''\),
+\[
+\boxed{
+\phi'=\frac{z'''}{1+z}
+-\frac{3z'z''}{(1+z)^2}
++\frac{2(z')^3}{(1+z)^3}.
+}
+\]
+Thus a centered enclosure on \(I=[a,b]\), with midpoint \(m\), is
+\[
+\phi(I)\subseteq
+\phi(m)+[-M,M]\frac{b-a}{2},
+\qquad M\ge\sup_I|\phi'|.
+\]
+The fourth scaled cumulant is obtained from the fifth raw contour moment:
+\[
+\kappa_4=m_4-4m_1m_3-3m_2^2+12m_1^2m_2-6m_1^4,
+\qquad d_4=\kappa_4+24u^2-3.
+\]
+This is the exact algebraic route to a centered Taylor/mean-value cover. A preliminary implementation with a provisional \(10^{-6}\) moment radius did not certify; it is not a proof result.
+
+## 5. Mandatory split by the actual saddle domain
+
+The endpoint saddle is
+\[
+u_\theta(t)=\frac{d_\theta}{2\sqrt t},\qquad
+d_\theta=\frac7{22}+\frac{2\theta}{11}.
+\]
+Across the bridge:
+\[
+u_T(1/6400)=20,\quad u_T(1/256)=4,
+\]
+\[
+u_X(1/6400)=140/11,\quad u_X(1/256)=28/11.
+\]
+The fourth-moment quadrature certificate with radius \(1.3\times10^{-10}\) is explicitly valid only for \(u\le4\). It cannot be applied to the whole bridge.
+
+The correct split is
+\[
+t_X=\frac{\beta_X}{16}
+=\frac{49}{30976}\simeq0.0015829.
+\]
+- On \([1/6400,t_X]\), both endpoint components have \(u\ge4\): use the complete optical-tail certificates.
+- On \([t_X,1/256]\), the \(T\) component has \(u_T\ge4\), while the \(X\) component has \(u_X\le4\): combine the optical \(T\)-component estimate with the compact fourth-moment \(X\)-component enclosure.
+
+This split respects the proved domains of the existing quadrature and optical certificates.
+
+## 6. Fixed next acceptance criteria
+
+1. Derive a signed bound for \(a=t\ell'\) by separating the exact first optical coefficient \(c_1r_1(t)\) from the \(n\ge2\) and reflected remainders. The existing absolute \(q_2,q_3\) bounds alone do not preserve this sign.
+2. Use the complete optical \(q_2,q_3\) bounds for the \(T\) component on \(u_T\ge4\).
+3. Use \(J_0,\ldots,J_4\), with the \(1.3\times10^{-10}\) outward radius, only for the \(X\) component on \(u_X\le4\).
+4. Build a centered mean-value cover with explicit derivative bounds; record every accepted box and the minimum margin.
+5. Reproduce the native result and save exact source/input/output hashes before changing the PR status.
+
+No spectral roots or residues were recomputed. The current compact-cover PASS output remains invalidated; no compact-bridge theorem is claimed by this audit.
