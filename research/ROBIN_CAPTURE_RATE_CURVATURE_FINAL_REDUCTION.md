@@ -36,38 +36,58 @@ The \(1.3\times10^{-10}\) raw-moment radius is inherited from the archived diagn
 
 ## 4. Correct optical-origin asymptotic
 
-Write
+Write the CDF transfer expansion as
 \[
 F_\theta(t)=K_\theta t^{-1/2}e^{-\beta_\theta/t}
-\left(1+a_\theta t+O(t^2)\right),
+\left(1+c_1(\theta)\frac{t}{\sqrt{\beta_\theta}}+O(t^2)\right),
 \]
-so
+where
 \[
-h_\theta(t)=\frac{\beta_\theta}{t^2}-\frac1{2t}+a_\theta+O(t).
+c_1(\theta)=-\frac45-\frac{16}{5}\theta.
 \]
+Consequently
+\[
+h_\theta(t)=C+\frac{\beta_\theta}{t^2}
+-\frac1{2t}+\lambda_\theta
++\frac{c_1(\theta)}{\sqrt{\beta_\theta}}+O(t).
+\]
+For a fixed shift \(d\), if
+\[
+h_\theta(t)-d=\frac{\beta_\theta}{t^2}
+-\frac1{2t}+\gamma_\theta+O(t),
+\]
+then
+\[
+(\log(h_\theta-d))''
+=\frac2{t^2}
++\frac{2\gamma_\theta}{\beta_\theta}
+-\frac1{4\beta_\theta^2}+O(t).
+\]
+The \(t^{-1}\) terms cancel within each logarithmic curvature.
 
-For a fixed shift \(d\), direct expansion gives
+For the T and X factors define
 \[
-\frac{h_\theta''}{h_\theta-d}
--\left(\frac{h_\theta'}{h_\theta-d}\right)^2
-=\frac2{t^2}+\frac6{\beta_\theta t}+O(1).
+\gamma_T=L_1+\frac{c_1(1)}{\sqrt{\beta_T}}
+=L_1-16,
 \]
+\[
+\gamma_X=R_1+\frac{c_1(0)}{\sqrt{\beta_X}}
+=R_1-\frac{176}{35}.
+\]
+The certified spectral intervals give
+\[
+R_0:=\lim_{t\to0^+}\mathcal R(t)
+\in[-988.932053916709,\,-988.932053916708].
+\]
+Thus the origin limit is strictly negative.
 
-Here
+More strongly, the corrected all-order optical coefficient recurrence and the full reflected-path derivative envelope prove
 \[
-\beta_X=\frac{(7/22)^2}{4}=\frac{49}{1936},
-\qquad
-\beta_T=\frac{(1/2)^2}{4}=\frac1{16}.
+\boxed{\mathcal R(t)<-798.56,\qquad 0<t\le1/6400.}
 \]
-The \(2/t^2\) terms cancel in \(\mathcal R\), leaving
-\[
-\boxed{
-\mathcal R(t)
-=\frac6t\left(\frac1{\beta_T}-\frac1{\beta_X}\right)+O(1)
-=-\frac{6912}{49t}+O(1).
-}
-\]
-Thus \(\mathcal R(t)<0\) for all sufficiently small positive \(t\). This replaces the earlier incorrect finite-limit claim \(R_0\simeq-245.96\).
+The derivation and exact rational bounds are recorded in
+ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md and
+robin_capture_curvature_optical_origin_bound.py.
 
 ## 5. Threshold-side asymptotic
 
@@ -87,10 +107,14 @@ as \(t\uparrow t_\star\). Hence the threshold-side curvature is strictly negativ
 
 ## 6. Remaining proof task
 
-The exact target is a continuous outward-rounded proof of
+The origin neighborhood is now closed analytically on
+\[
+0<t\le\frac1{6400}.
+\]
+The threshold-side asymptotic in Section 5 closes a neighborhood of \(t_\star\). The remaining target is a continuous outward-rounded proof of
 \[
 \boxed{\mathcal R(t)<\Delta(t)}
 \]
-on the compact interval between the two analytically controlled endpoint regions. The stronger \(\mathcal R<0\) remains the preferred route.
+on the compact interval joining these two endpoint neighborhoods. The stronger \(\mathcal R<0\) remains the preferred route.
 
-The corrected 214-box Arb cover source is prepared but its execution is pending because python-flint 0.9.0 is unavailable in the current runtime. Its previously claimed 214-box output and lower bound are withdrawn until a real run is performed.
+The previously reported compact interval box counts are not used as evidence until their native source and output are available and independently reproduced.
