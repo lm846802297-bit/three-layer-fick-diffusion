@@ -4,8 +4,7 @@
   "artifact": "Corrected complete optical-tail q2,q3 bounds for the full reflected CDF transfer",
   "source": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
-    "git_blob_sha1": "a810ee114e17bf6303e7e7e5b13116706aa56c36",
-    "independent_execution_copy_sha256": "7f34b3cdfdaf095cb519d2788ac7f359529a28e0a76b9bc7fe74218d87be580b"
+    "git_blob_sha1": "a810ee114e17bf6303e7e7e5b13116706aa56c36"
   },
   "input": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds_input.json",
