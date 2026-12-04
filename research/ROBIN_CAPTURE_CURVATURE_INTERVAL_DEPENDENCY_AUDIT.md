@@ -159,3 +159,17 @@ A fixed partition of 1,455 rational (u_X)-boxes of width (10^{-3}) was launched 
 ## 5.3 X-component continuous cover completed
 
 The earlier 1,455-box X-band attempt is now complete using checkpointed chunks. All 1,455 rational boxes on \(u_X\in[28/11,4]\) passed. The minimum certified lower bound for \(\phi_X=(\log(h_X+\beta))''\) is \(612.5631697920684\), so \(R_X<-612.56316\) continuously on \(t\in[49/30976,1/256]\). See ROBIN_CAPTURE_X_COMPONENT_CONTINUOUS_CERTIFICATE.md and its input/output/provenance. The earlier partial 200-box execution record is superseded.
+
+
+## 5.4 Signed first optical logarithmic jet
+
+The endpoint-specific exact-rational coefficient recurrence and the complete reflected-path envelope now give
+\[
+A_\theta=u^2t(\log(1+W_\theta))'<0
+\]
+for both \(\theta=0,1\) and all \(u\ge4\). The certified intervals are
+\[
+A_1\in(-1.146154,-0.813380),\qquad
+A_0\in(-0.189468,-0.065341).
+\]
+This gives a signed first-derivative input for the optical curvature comparison. The second and third logarithmic correction jets still need sharper endpoint-specific bounds. Full derivation, source, input, output and provenance are in ROBIN_OPTICAL_SIGNED_FIRST_JET_CERTIFICATE.md.
