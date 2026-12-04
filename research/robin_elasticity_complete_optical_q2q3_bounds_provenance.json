@@ -13,7 +13,9 @@
   },
   "output": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
-    "git_blob_sha1": "0c58250070c8f27c69c710654cd987d630b35f3c"
+    "git_blob_sha1": "0c58250070c8f27c69c710654cd987d630b35f3c",
+    "independent_execution_output_sha256": "75645d98925c8919d2175c4073732ff7cc9ec817b55f9570c2b12a6978a1f6e9",
+    "kind": "local native execution output; repository output file is a normalized acceptance summary"
   },
   "reused": {
     "corrected_mainpath_source": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7",
