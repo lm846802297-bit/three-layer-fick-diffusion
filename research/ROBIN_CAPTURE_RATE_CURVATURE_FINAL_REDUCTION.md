@@ -107,14 +107,18 @@ as \(t\uparrow t_\star\). Hence the threshold-side curvature is strictly negativ
 
 ## 6. Remaining proof task
 
-The origin neighborhood is now closed analytically on
+The origin neighborhood is closed analytically on
 \[
 0<t\le\frac1{6400}.
 \]
-The threshold-side asymptotic in Section 5 closes a neighborhood of \(t_\star\). The remaining target is a continuous outward-rounded proof of
+The adjacent compact bridge is now continuously certified:
 \[
-\boxed{\mathcal R(t)<\Delta(t)}
+\boxed{\mathcal R(t)<0,\qquad \frac1{6400}\le t\le\frac1{256}.}
 \]
-on the compact interval joining these two endpoint neighborhoods. The stronger \(\mathcal R<0\) remains the preferred route.
+This cover uses the CDF transfer contour with 193 Gaussian nodes, step \(1/24\), cutoff \(8\), and a freshly evaluated alias-plus-tail raw-moment error bound below \(10^{-6}\). Thirty-two initial time panels are adaptively bisected until every terminal interval has a strictly negative upper endpoint.
 
-The previously reported compact interval box counts are not used as evidence until their native source and output are available and independently reproduced.
+The threshold-side asymptotic in Section 5 closes a neighborhood of \(t_\star\). The remaining target is the compact interval between \(1/256\) and that threshold neighborhood:
+\[
+\boxed{\mathcal R(t)<\Delta(t),}
+\]
+with the stronger \(\mathcal R<0\) retained as the preferred route. The previously reported 2,140-box claim remains withdrawn; the new compact-bridge certificate is separately archived with its own source, input, output, and provenance.
