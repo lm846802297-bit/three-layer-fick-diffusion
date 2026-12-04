@@ -120,3 +120,49 @@ The exact compact acceptance condition remains \(\mathcal R<\Delta\); proving \(
 - Re-derive the contour alias/tail bound for the final-curvature moment jets, rather than relying on the inherited point-diagnostic radius.
 
 The point diagnostics are useful for selecting subdivisions, but they are not continuous proofs. No final capture-rate unimodality theorem is claimed here.
+
+
+## 6. Update: optical-origin neighborhood closed (2026-12-05)
+
+The all-order CDF transfer expansion has been corrected. In particular, the linear factors contribute at every order:
+\[
+\ell_n^X=\frac{(-1)^n}{n}\left(\frac45\right)^n
++\mathbf1_{2\mid n}\frac{(-1)^{m+1}}m(G^m-B^m),
+\]
+\[
+\ell_n^Z=\frac{(-1)^n}{n}\left(4^n-\left(\frac45\right)^n\right)
++\mathbf1_{2\mid n}\frac{(-1)^{m+1}}m(B^m-L^m).
+\]
+The corrected complete reflected optical-tail bounds are
+\[
+q_2<0.021342004,\qquad q_3<0.012236891
+\quad(\theta\in[0,1],\ u\ge4).
+\]
+
+For the final curvature, write
+\[
+h_T-\alpha=\frac{\beta_T}{t^2}(1+z_T),\qquad
+h_X+\beta=\frac{\beta_X}{t^2}(1+z_X).
+\]
+The common \(2/t^2\) terms cancel:
+\[
+\mathcal R=(\log(1+z_T))''-(\log(1+z_X))''.
+\]
+Exact rational derivative envelopes, including all reflected paths, give
+\[
+\boxed{\mathcal R(t)<-798.56,\qquad 0<t\le1/6400.}
+\]
+The finite origin limit is
+\[
+\lim_{t\to0^+}\mathcal R(t)
+\in[-988.932053916709,-988.932053916708].
+\]
+
+The input, driver, native output, and provenance are archived in:
+- robin_capture_curvature_optical_origin_bound.py
+- robin_capture_curvature_optical_origin_bound_input.json
+- robin_capture_curvature_optical_origin_bound_output.txt
+- robin_capture_curvature_optical_origin_bound_provenance.json
+- robin_capture_curvature_origin_limit.py and its output.
+
+The remaining final-curvature task is the continuous compact interval from \(1/6400\) to the threshold-side neighborhood. The earlier unverified 2,140-box claim remains withdrawn.
