@@ -9,7 +9,8 @@
   },
   "reused_mainpath": {
     "git_blob_sha1": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7",
-    "output_git_blob_sha1": "d1d61197963ca5c2ed911878a03983edf529963d"
+    "output_git_blob_sha1": "9703f8bd04f0d3e6f1f78a27d8be2a05d9d2427f",
+    "derivation_git_blob_sha1": "f0722391340bc6c56b0b998cf111e313cc28cc35"
   },
   "runtime": {
     "python": "3.13.5",
