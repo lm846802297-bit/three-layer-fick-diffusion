@@ -83,5 +83,5 @@
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
   },
-  "report_note": "The exact report bytes are identified by the Git blob SHA-1 in this provenance record."
+  "report_note": "Report content is identified by its current Git blob SHA-1."
 }
