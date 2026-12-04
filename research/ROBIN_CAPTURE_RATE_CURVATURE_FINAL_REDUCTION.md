@@ -105,20 +105,54 @@ Then
 \]
 as \(t\uparrow t_\star\). Hence the threshold-side curvature is strictly negative sufficiently close to \(t_\star\).
 
-## 6. Remaining proof task
+## 6. Final-curvature sign: closed
 
-The origin neighborhood is closed analytically on
-\[
-0<t\le\frac1{6400}.
-\]
-The adjacent compact bridge is now continuously certified:
-\[
-\boxed{\mathcal R(t)<0,\qquad \frac1{6400}\le t\le\frac1{256}.}
-\]
-This cover uses the CDF transfer contour with 193 Gaussian nodes, step \(1/24\), cutoff \(8\), and a freshly evaluated alias-plus-tail raw-moment error bound below \(10^{-6}\). Thirty-two initial time panels are adaptively bisected until every terminal interval has a strictly negative upper endpoint.
+The full positive-domain sign is now covered by three overlapping arguments.
 
-The threshold-side asymptotic in Section 5 closes a neighborhood of \(t_\star\). The remaining target is the compact interval between \(1/256\) and that threshold neighborhood:
+1. **Optical origin**
+   \[
+   \mathcal R(t)<-798.56,\qquad 0<t\le1/6400.
+   \]
+   This is the analytic all-order transfer and reflected-path certificate in Section 4.
+
+2. **Compact interval**
+   A fresh continuous interval cover proves
+   \[
+   \mathcal R(t)<0,\qquad 1/6400\le t\le0.114.
+   \]
+   The cover uses 193 Gaussian nodes, step \(1/24\), cutoff \(8\), and a newly evaluated trapezoid alias-plus-Gaussian-tail bound below \(10^{-6}\). It uses 64 initial panels and adaptive bisection. The separate cover on \([1/6400,1/256]\) is an independent overlapping verification.
+
+3. **Threshold neighborhood**
+   The root is bracketed by
+   \[
+   0.115214306249<t_\star<0.115214326249.
+   \]
+   On \([0.114,0.116]\), the interval driver certifies \(A_T=-h_T'>0\), with bounds \(A_{\min}\le A_T\le A_{\max}\) and \(h_T''\le H_{2,\max}\). Since
+   \[
+   h_T(t)-\alpha=\int_t^{t_\star}A_T(s)\,ds,
+   \]
+   putting \(\delta=t_\star-t\) gives
+   \[
+   R_T(t)\le
+   \frac{H_{2,\max}}{A_{\min}\delta}
+   -\frac{(A_{\min}/A_{\max})^2}{\delta^2}.
+   \]
+   The certified inequality
+   \[
+   t_\star^{\rm upper}-0.114
+   <
+   \frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
+   \]
+   closes the threshold neighborhood. The analytic result \(R_X<0\) for \(t\ge0.0231\) then gives \(\mathcal R=R_T+R_X<0\).
+
+Combining the three regions,
 \[
-\boxed{\mathcal R(t)<\Delta(t),}
+\boxed{\mathcal R(t)<0\qquad(0<t<t_\star).}
 \]
-with the stronger \(\mathcal R<0\) retained as the preferred route. The previously reported 2,140-box claim remains withdrawn; the new compact-bridge certificate is separately archived with its own source, input, output, and provenance.
+
+The reproducible drivers, input specifications, acceptance outputs, and Git-blob provenance are archived in:
+- robin_capture_curvature_optical_origin_bound.*
+- robin_capture_curvature_compact_interval_cover.*
+- robin_capture_curvature_final_compact_cover.*
+
+No spectral roots or residues were recomputed in these final-curvature covers.
