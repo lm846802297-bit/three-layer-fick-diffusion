@@ -316,4 +316,4 @@
 - [N=8 分瓣谱下界的完整连续 Arb 认证](ROBIN_PARTITIONED_LOBE_ARB_CERTIFICATE.md)：在完整曲边区域 \(0\le\theta\le1,\ t_0\le t\le t_e(\theta)\) 上，以 100-bit Arb 完成 11,052 个自适应终端区间盒的连续覆盖，零未解决盒；全局下界 \(\inf\mathcal P>0.0137679951544502632\)。采用 \(b_*=\sigma_2\)、第三谱带等宽 N=8 分割和弹性根界 \(d_{11}\)，从而严格推出完整无限 Robin 谱积分 \(J_\theta''(t)>0\) 于该桥梁。复用已认证首谱边缘定理与 311,946 盒结果；未重算完整谱或留数。源码、输入、原生输出、1/32 独立点值交叉检查及 provenance 均已归档。
 
 - [修正后的完整光学传递系数与反射路径认证](ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md)：修正 \(\log R_\theta\) 全阶线性分母系数后，精确有理数重新给出 \(q_2<0.021342004\)、\(q_3<0.012236891\)，完整反射路径均计入。
-- [最终曲率原点邻域连续负性证书](robin_capture_curvature_optical_origin_bound.py)：以 \(t_0=1/6400\) 为界，直接证明 \(\mathcal R(t)<-798.56\) 对整个 \(0<t\le t_0\) 成立。输入、原生输出和 SHA-256 provenance 分别见同名前缀的 input.json、output.txt、provenance.json。
+- [最终曲率原点邻域连续负性证书](robin_capture_curvature_optical_origin_bound.py)：以 \(t_0=1/6400\) 为界，直接证明 \(\mathcal R(t)<-798.56\) 对整个 \(0<t\le t_0\) 成立。输入、原生输出和 SHA-256 provenance 分别见同名前缀的 input.json、output.txt、provenance.json；原点有限极限的独立区间计算见 robin_capture_curvature_origin_limit.py 及其 output.txt。
