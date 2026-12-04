@@ -1,0 +1,85 @@
+{
+  "status": "PASS_OPTICAL_BRIDGE_CURVATURE",
+  "early_optical_interval": {
+    "t": [
+      "1/6400",
+      "49/30976"
+    ],
+    "X_phi_lower": "267.6047658",
+    "T_phi_upper": "11.43891282",
+    "R_upper": "-256.1658530"
+  },
+  "mixed_interval": {
+    "t": [
+      "49/30976",
+      "1/256"
+    ],
+    "T_phi_upper": "167.2249348",
+    "X_phi_lower": "612.56316",
+    "R_upper": "-445.3382252"
+  },
+  "endpoint_signed_A": {
+    "X_theta0_u_ge4": [
+      "-0.1778146073",
+      "-0.1174053369"
+    ],
+    "T_theta1_u_ge44_over7": [
+      "-1.0710479726",
+      "-0.8921925955"
+    ],
+    "T_theta1_u_ge4": [
+      "-1.0764283802",
+      "-0.8271951223"
+    ]
+  },
+  "signed_log_jets_at_u4": {
+    "X_theta0": {
+      "Q2": [
+        "-0.00328371259",
+        "0.00081822347"
+      ],
+      "Q3": [
+        "-0.00284520484",
+        "0.00269778407"
+      ]
+    },
+    "T_theta1": {
+      "Q2": [
+        "-0.00205797387",
+        "0.00938351024"
+      ],
+      "Q3": [
+        "-0.00887006668",
+        "0.00687918095"
+      ]
+    }
+  },
+  "X_auxiliary_bounds": {
+    "beta2_zpp_lower": "0.4495195132",
+    "zpp_lower": "701.7252352",
+    "zprime_abs_upper": "19.584358885",
+    "z_abs_upper": "0.034016522"
+  },
+  "reflection_z0": "12160/1089",
+  "r2_second_derivative_positive_lower": "0.184998...",
+  "scope": {
+    "origin_interval_already_closed": "R<-798.56 on (0,1/6400]",
+    "optical_bridge_closed": "R<0 on [1/6400,1/256]",
+    "full_positive_domain_closed": false,
+    "remaining_interval": [
+      "1/256",
+      "t_star"
+    ],
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "arithmetic": "exact Fraction; Decimal 80-digit display",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not used"
+  },
+  "executed_local_source_sha256": "0db7e8f36e351cf9aedc40615bab0f4a4c59d10d26cafa848e15164ea61f3c89",
+  "executed_local_output_sha256": "40667ab612fc9c6a60000af35f7df6774850dcd7dc04b4e53c9cfd72376f7b65"
+}
