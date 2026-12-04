@@ -61,5 +61,9 @@
   "scope": {
     "certified": "non-reflected rational CDF main path only",
     "reflected_paths_included": false
+  },
+  "derivation": {
+    "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
+    "git_blob_sha1": "f0722391340bc6c56b0b998cf111e313cc28cc35"
   }
 }
