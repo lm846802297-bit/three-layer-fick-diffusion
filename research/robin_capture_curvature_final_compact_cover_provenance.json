@@ -1,0 +1,60 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "branch_head_sha": "19771d4e6cc652e4a547cc3998176c99e7387c5a",
+  "artifact": "Final compact interval and threshold-neighborhood curvature proof",
+  "status": "PASS_FINAL_CURVATURE_ON_POSITIVE_DOMAIN",
+  "hash_scheme": "Git blob SHA-1 exact content identifiers",
+  "source": {
+    "path": "research/robin_capture_curvature_final_compact_cover.py",
+    "git_blob_sha1": "a9d0ea3aaf299e3a3a3556dfea771e4154c7a2e5"
+  },
+  "input": {
+    "path": "research/robin_capture_curvature_final_compact_cover_input.json",
+    "git_blob_sha1": "8ba7c90859d0d6e94876374bff8ba3ee0909f392"
+  },
+  "output": {
+    "path": "research/robin_capture_curvature_final_compact_cover_output.txt",
+    "git_blob_sha1": "77af8e39376987629df1eb65acf81b9d610bb12d",
+    "kind": "archived acceptance summary"
+  },
+  "reused_certificates": {
+    "origin_neighborhood": {
+      "path": "research/robin_capture_curvature_optical_origin_bound_provenance.json",
+      "git_blob_sha1": "b654c591440aa0968a84d1ba2557f96955858693"
+    },
+    "compact_bridge": {
+      "path": "research/robin_capture_curvature_compact_interval_cover_provenance.json",
+      "git_blob_sha1": "0c3b7549b924337d31da976aac283b50fd4519ea"
+    }
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "interval_backend": "mpmath.iv",
+    "decimal_digits": 60,
+    "gpu": "not used"
+  },
+  "proof_structure": {
+    "direct_R_cover": [
+      "1/6400",
+      "0.114"
+    ],
+    "threshold_hazard_band": [
+      "0.114",
+      "0.116"
+    ],
+    "t_star_bracket": [
+      "0.115214306249",
+      "0.115214326249"
+    ],
+    "threshold_identity": "h_T(t)-alpha=integral_t^t_star A_T(s) ds",
+    "threshold_bound": "R_T <= H2_max/(A_min*delta) - (A_min/A_max)^2/delta^2",
+    "X_component": "R_X<0 for t>=0.0231"
+  },
+  "conclusion": "R(t)<0 for every 0<t<t_star, combining the analytic origin neighborhood, the interval compact bridge, the direct compact cover, and the threshold-neighborhood inequality.",
+  "scope": {
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  }
+}
