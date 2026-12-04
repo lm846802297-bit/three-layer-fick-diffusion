@@ -127,3 +127,25 @@ This split respects the proved domains of the existing quadrature and optical ce
 5. Reproduce the native result and save exact source/input/output hashes before changing the PR status.
 
 No spectral roots or residues were recomputed. The current compact-cover PASS output remains invalidated; no compact-bridge theorem is claimed by this audit.
+
+
+## 5.1 Single-box centered (u_X) test
+
+On the first compact-band box
+[
+u_Xin[28/11,;28/11+10^{-3}],
+]
+using (J_0,ldots,J_4) with the archived (1.3	imes10^{-10}) outward moment radius (valid here because (u_Xle4)), the centered mean-value calculation gives
+[
+phi_X(u_{m mid})in[1873.9878049,1873.9883916],
+]
+[
+sup_I|partial_{u_X}phi_X|le21059.12,
+qquad
+rac{|I|}{2}sup_I|partial_{u_X}phi_X|le10.52956.
+]
+Thus
+[
+sup_Iphi_Xle1884.518.
+]
+This is a single-box diagnostic, not a global cover. It supports using (u_X), rather than (t), as the interval coordinate for the compact (X)-component. Source/input/output/provenance are archived under the `robin_capture_curvature_x_u_meanvalue_diagnostic` prefix.
