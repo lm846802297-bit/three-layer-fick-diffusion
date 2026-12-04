@@ -56,12 +56,13 @@ def mainpath_coeff_bounds(order=16):
  bcoef=mul(root_b,root_b);lcoef=I("14.2330872273","14.2330872276")
  log_coeff=[[I(0)] for _ in range(order+1)]
  for n in range(1,order+1):
-  if n==1:lx,lz=I(F(-4,5)),I(F(-16,5))
-  elif n%2==0:
+  # Full linear-factor contribution at every order.
+  lx=I(F((-1)**n,n)*F(4,5)**n)
+  lz=I(F((-1)**n,n)*(F(4)**n-F(4,5)**n))
+  if n%2==0:
    m=n//2;sgn=1 if m%2 else -1
-   lx=scale(sub(powi(ground,m),powi(bcoef,m)),F(sgn,m))
-   lz=scale(sub(powi(bcoef,m),powi(lcoef,m)),F(sgn,m))
-  else:lx,lz=I(0),I(0)
+   lx=add(lx,scale(sub(powi(ground,m),powi(bcoef,m)),F(sgn,m)))
+   lz=add(lz,scale(sub(powi(bcoef,m),powi(lcoef,m)),F(sgn,m)))
   log_coeff[n]=[lx,lz]
  coeff=[[I(1)]]
  for n in range(1,order+1):
@@ -88,7 +89,7 @@ def main():
   d[n]=a*sum((c[j]*(F(1) if n-j==0 else 2*F(4,5)**(n-j)) for j in range(n+1)),F(0))
  # On |h|=1/8, |R_theta|<9 and |a w|<=1; product Cauchy tail M=9.
  n0=32
- ratio_c=F(n0+1,n0-3)*F(n0+2,n0+1)**4*F(n0+1,n0)**4
+ ratio_c=F(n0+1,n0-3)*F(n0+1,n0)**8
  ratio_tail=ratio_c/F(8)
  assert ratio_tail<F(1,5)
  wtilde=[]
