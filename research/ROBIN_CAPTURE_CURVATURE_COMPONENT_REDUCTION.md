@@ -113,13 +113,13 @@ The X component is already strictly negative. The remaining proof is now a scala
 
 The exact compact acceptance condition remains \(\mathcal R<\Delta\); proving \(\mathcal R<0\) is the stronger preferred route.
 
-## 5. Remaining proof targets
+## 5. Historical proof targets (superseded by Sections 6–7)
 
 - Establish a continuous strict upper bound \(R_T<-R_X\) on the initial compact segment.
 - Certify the single sign change of \(R_T\), or use a direct continuous cover of \(R_T\) on the later compact segment.
 - Re-derive the contour alias/tail bound for the final-curvature moment jets, rather than relying on the inherited point-diagnostic radius.
 
-The point diagnostics are useful for selecting subdivisions, but they are not continuous proofs. No final capture-rate unimodality theorem is claimed here.
+The point diagnostics were used to select the later interval subdivisions. The original open targets listed in this section were subsequently closed by the continuous origin, compact, and threshold certificates in Sections 6–7.
 
 
 ## 6. Update: optical-origin neighborhood closed (2026-12-05)
