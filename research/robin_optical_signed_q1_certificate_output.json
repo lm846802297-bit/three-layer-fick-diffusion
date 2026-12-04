@@ -26,6 +26,6 @@
     "arithmetic": "exact fractions.Fraction; Decimal 80-digit display",
     "gpu": "not used"
   },
-  "source_sha256": "fb6eec29fd1af7d8c640feb140da7b564f294506ee0055bda927c525da39cd71",
-  "native_output_sha256": "e63cd2c9160136814ce343c00a31e5ea32125f0aa24177df099729361fc4eae5"
+  "native_output_sha256": "e63cd2c9160136814ce343c00a31e5ea32125f0aa24177df099729361fc4eae5",
+  "source_git_blob_sha1": "a861ccfebdb70f008e1d7c2fc04c5085cf918534"
 }
