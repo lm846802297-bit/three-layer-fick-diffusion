@@ -333,3 +333,6 @@
 
 
 - [X-component continuous curvature certificate](ROBIN_CAPTURE_X_COMPONENT_CONTINUOUS_CERTIFICATE.md): completed all 1,455 rational mean-value boxes on \(u_X\in[28/11,4]\), equivalently \(t\in[49/30976,1/256]\). Every box passed; the global lower bound for \((\log(h_X+\beta))''\) is \(612.5631697920684\). Uses \(J_0,\ldots,J_4\), 60-digit interval arithmetic, 257 Gaussian nodes, and the \(1.3\times10^{-10}\) outward moment radius on \(u_X\le4\). Full input/output/provenance and chunked reproduction driver are archived. This closes only \(R_X<0\) on this interval; the total-curvature theorem still requires the matching T-component and earlier optical interval.
+
+
+- [Signed optical first-log-derivative certificate](ROBIN_OPTICAL_SIGNED_FIRST_JET_CERTIFICATE.md): using exact rational transfer coefficients through order 16, Cauchy tail ratio \(<0.182\), and the complete reflected-path envelope, proves \(A_\theta=u^2t(\log(1+W_\theta))'<0\) for both endpoints on \(u\ge4\). The certified intervals are \(A_1\in(-1.146154,-0.813380)\) and \(A_0\in(-0.189468,-0.065341)\). This supplies a signed \(q_1\) input for the remaining optical curvature bound; second- and third-jet curvature bounds remain open.
