@@ -3,7 +3,7 @@
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
   "branch_head_sha": "d34618b045072190437ee9d13c95141a188931c2",
   "artifact": "Final compact interval and threshold-neighborhood curvature proof",
-  "status": "PASS_FINAL_CURVATURE_ON_POSITIVE_DOMAIN",
+  "status": "SUPERSEDED_DEPENDS_ON_INVALIDATED_COMPACT_BRIDGE",
   "hash_scheme": "Git blob SHA-1 exact content identifiers",
   "source": {
     "path": "research/robin_capture_curvature_final_compact_cover.py",
@@ -62,7 +62,7 @@
     "threshold_bound": "If H2_max<=0 then R_T<0; otherwise R_T<=H2_max/(A_min*delta)-(A_min/A_max)^2/delta^2 and delta_max<=(A_min/A_max)^2*A_min/H2_max",
     "X_component": "R_X<0 for t>=0.0231"
   },
-  "conclusion": "R(t)<0 for every 0<t<t_star, combining the analytic origin neighborhood, continuous compact cover, and threshold-neighborhood inequality.",
+  "conclusion": "Optical origin and optical bridge are certified through t=1/256; the interval (1/256,t_star) remains open pending a fresh continuous certificate.",
   "scope": {
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
