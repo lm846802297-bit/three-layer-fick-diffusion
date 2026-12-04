@@ -154,3 +154,8 @@ This is a single-box diagnostic, not a global cover. It supports using (u_X), ra
 ## 5.2 Full X-band cover execution
 
 A fixed partition of 1,455 rational (u_X)-boxes of width (10^{-3}) was launched with five worker processes. The run returned 200 boxes, all with positive certified mean-value lower bounds, before reaching the 300-second execution limit. It did not finish; this is not a full-band certificate. The partial execution record is `robin_capture_curvature_x_u_continuous_cover_parallel_diagnostic.txt`.
+
+
+## 5.3 X-component continuous cover completed
+
+The earlier 1,455-box X-band attempt is now complete using checkpointed chunks. All 1,455 rational boxes on \(u_X\in[28/11,4]\) passed. The minimum certified lower bound for \(\phi_X=(\log(h_X+\beta))''\) is \(612.5631697920684\), so \(R_X<-612.56316\) continuously on \(t\in[49/30976,1/256]\). See ROBIN_CAPTURE_X_COMPONENT_CONTINUOUS_CERTIFICATE.md and its input/output/provenance. The earlier partial 200-box execution record is superseded.
