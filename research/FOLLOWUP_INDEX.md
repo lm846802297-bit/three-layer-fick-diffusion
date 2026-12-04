@@ -324,3 +324,6 @@
 
 
 - [Compact curvature interval dependency audit](ROBIN_CAPTURE_CURVATURE_INTERVAL_DEPENDENCY_AUDIT.md): corrected source `robin_capture_curvature_compact_interval_cover.py` was actually executed. The point enclosure at (t=1/6400) is strictly negative, but natural interval extension gives positive upper bounds until boxes are narrowed to (2^{-36}); the full cover exceeded 300 s and the first panel remained unresolved at depth 14. The note derives the exact mean-value derivative identity using the fourth scaled cumulant and fixes the necessary saddle split at (t_X=49/30976): both endpoints are optical for (tle t_X); above (t_X), T remains optical and X lies in the certified (u_Xle4) fourth-moment band. This is a diagnostic and revised proof plan, not a compact-bridge PASS.
+
+
+- [Single-box (u_X)-coordinate mean-value test](robin_capture_curvature_x_u_meanvalue_diagnostic.py): for (u_Xin[28/11,28/11+10^{-3}]), the (J_0,ldots,J_4) interval moments (with the certified (1.3	imes10^{-10}) radius on (u_Xle4)) give (sup_Iphi_Xle1884.518) by a centered mean-value estimate. This is one box only; the full (u_Xin[28/11,4]) cover and the matching optical (T)-component bound remain open.
