@@ -330,3 +330,6 @@
 
 
 - X-component (u_X)-mean-value cover attempt: 1,455 boxes of width (10^{-3}), five workers; 200 boxes returned with positive lower bounds before the 300-second timeout. Partial progress only; full continuous X-band certification remains open. See `robin_capture_curvature_x_u_continuous_cover_parallel_diagnostic.txt`.
+
+
+- [X-component continuous curvature certificate](ROBIN_CAPTURE_X_COMPONENT_CONTINUOUS_CERTIFICATE.md): completed all 1,455 rational mean-value boxes on \(u_X\in[28/11,4]\), equivalently \(t\in[49/30976,1/256]\). Every box passed; the global lower bound for \((\log(h_X+\beta))''\) is \(612.5631697920684\). Uses \(J_0,\ldots,J_4\), 60-digit interval arithmetic, 257 Gaussian nodes, and the \(1.3\times10^{-10}\) outward moment radius on \(u_X\le4\). Full input/output/provenance and chunked reproduction driver are archived. This closes only \(R_X<0\) on this interval; the total-curvature theorem still requires the matching T-component and earlier optical interval.
