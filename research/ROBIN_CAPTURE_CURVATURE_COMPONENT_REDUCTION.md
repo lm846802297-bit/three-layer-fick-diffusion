@@ -1,0 +1,122 @@
+# Final capture-rate curvature: componentwise reduction
+
+## 1. Exact decomposition
+
+On the positive domain \(0<t<t_\star\), write
+\[
+r(t)=C_0\frac{F_T(t)}{F_X(t)}
+\frac{h_T(t)-\alpha}{h_X(t)+\beta},
+\qquad
+\alpha=c-a,\quad \beta=b-c.
+\]
+Then
+\[
+(\log r)''=-\Delta+\mathcal R,\qquad
+\Delta=h_X'-h_T',
+\]
+and
+\[
+\mathcal R=R_T+R_X,
+\]
+where
+\[
+R_T=(\log(h_T-\alpha))'',\qquad
+R_X=-(\log(h_X+\beta))''.
+\]
+
+Put \(A_\theta=-h_\theta'>0\) and \(e_\theta=t h_\theta''/A_\theta\). Then
+\[
+R_T=\frac{A_T}{(h_T-\alpha)^2}
+\left(\frac{e_T(h_T-\alpha)}{t}-A_T\right),
+\]
+\[
+R_X=\frac{A_X}{(h_X+\beta)^2}
+\left(A_X-\frac{e_X(h_X+\beta)}{t}\right).
+\]
+
+## 2. Analytic closure of the X component
+
+This component is now closed analytically on the entire capture-positive interval \(0<t<t_\star\).
+
+Let \(f=f_X\), \(F=F_X\), \(h=f/F\), and \(q=(\log f)'\). The exact identity
+\[
+h'=h(q-h)
+\]
+implies
+\[
+\boxed{
+h h''-(h')^2
+=h^2\bigl[q'+h(h-q)\bigr].
+}
+\tag{2.1}
+\]
+
+The existing benchmark score-shape certificates establish
+\[
+q_X'(t)>0,\qquad q_X(t)<0,\qquad t\ge0.0231.
+\]
+Therefore \(q_X'+h_X(h_X-q_X)>0\), and (2.1) gives
+\[
+h_Xh_X''-(h_X')^2>0.
+\]
+In particular \(h_X''>0\). Adding the positive constant \(\beta\) preserves strict log-convexity:
+\[
+(h_X+\beta)h_X''-(h_X')^2
+=h_Xh_X''-(h_X')^2+\beta h_X''>0.
+\]
+Consequently
+\[
+\boxed{
+R_X(t)=-(\log(h_X(t)+\beta))''<0,
+\qquad t\ge0.0231.
+}
+\tag{2.2}
+\]
+
+The score-shape input is independently archived in:
+- ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md: \(q_X''>0\) on \([0.0015,0.0231]\);
+- ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md: \(q_X'>0\) on \([0.0231,\infty)\) and \(q_X(0.0231)<0\);
+- ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md: optical short-time score continuation.
+
+Since \(q_X'>0\) and \(q_X(0.0231)<0\), the score remains negative for all later times: the score increases to its negative first-pole limit. Thus \(R_X<0\) on the entire compact capture-positive region \([0.025,t_\star)\).
+
+## 3. Corrected CDF point diagnostics for the T component
+
+The corrected CDF transfer is \(R_\theta=R_XR_Z^\theta\). The mpmath.iv 60-digit point checker gives:
+
+| \(t\) | \(R_T\) | \(R_X\) | \(\mathcal R=R_T+R_X\) |
+|---:|---:|---:|---:|
+| 0.025 | 3074.2215 | -3336.8346 | -262.6130 |
+| 0.040 | 934.9957 | -1291.8896 | -356.8938 |
+| 0.060 | 115.5003 | -610.8587 | -495.3584 |
+| 0.065 | 0.0052 | -533.4329 | -533.4278 |
+| 0.070 | -112.4459 | -469.3956 | -581.8415 |
+| 0.080 | -407.6325 | -365.1117 | -772.7442 |
+| 0.100 | -3754.9502 | -211.3052 | -3966.2554 |
+| 0.110 | -36158.1378 | -155.7922 | -36313.9300 |
+
+The raw-moment radius \(1.3\times10^{-10}\) is inherited from the archived contour setup; its alias/tail derivation was not rerun in this execution. These are point diagnostics only.
+
+The sign change of \(R_T\) is isolated by point interval bisection:
+\[
+t_{R_T=0}\in(0.065000228882,\,0.065000236511).
+\]
+This is a diagnostic bracket pending a fresh contour-error derivation.
+
+## 4. Efficient proof split
+
+The X component is already strictly negative. The remaining proof is now a scalar upper bound on \(R_T+R_X\).
+
+1. On the initial compact segment, where \(R_T\) can be positive, prove \(R_T<-R_X\).
+2. After the unique zero of \(R_T\), prove \(R_T\le0\). Then \(\mathcal R<0\) follows immediately from (2.2).
+3. Use the optical-origin and threshold asymptotics to close the two endpoint neighborhoods.
+
+The exact compact acceptance condition remains \(\mathcal R<\Delta\); proving \(\mathcal R<0\) is the stronger preferred route.
+
+## 5. Remaining proof targets
+
+- Establish a continuous strict upper bound \(R_T<-R_X\) on the initial compact segment.
+- Certify the single sign change of \(R_T\), or use a direct continuous cover of \(R_T\) on the later compact segment.
+- Re-derive the contour alias/tail bound for the final-curvature moment jets, rather than relying on the inherited point-diagnostic radius.
+
+The point diagnostics are useful for selecting subdivisions, but they are not continuous proofs. No final capture-rate unimodality theorem is claimed here.
