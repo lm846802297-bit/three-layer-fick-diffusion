@@ -54,6 +54,6 @@
     "acceptance": "upper endpoint of R(I)<0 on every terminal interval"
   },
   "conclusion": "R(t)<0 continuously for every t in [1/6400,1/256].",
-  "note": "Corrected source passes syntax/tuple repair, but the full adaptive natural interval cover exceeded the 300-second runtime and an isolated first panel remained unresolved at depth 14. The point curvature is strictly negative; dependency overestimation requires boxes as narrow as 2^-36 near the left endpoint. The previous PASS output remains superseded.",
+  "note": "The corrected natural-interval driver did not complete a full continuous cover. The old PASS output is superseded; the dependency audit records the timeout and the replacement mean-value strategy.",
   "last_audit": "ROBIN_CAPTURE_CURVATURE_INTERVAL_DEPENDENCY_AUDIT.md"
 }
