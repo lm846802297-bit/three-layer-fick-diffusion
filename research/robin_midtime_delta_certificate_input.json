@@ -1,11 +1,11 @@
 {
- "benchmark":"frozen kappa=4 static equal-resistance three-layer Robin model",
- "target_interval":["0.025","0.070"],
- "interpolation_endpoints":{"theta_0":"X","theta_1":"T"},
- "identity":{"kappa3_theta":"t^3*(log F_theta)'''","A_theta":"-kappa2_theta/t^2","A_theta_prime":"-kappa3_theta/t^3","Delta_prime":"-(kappa3_T-kappa3_X)/t^3"},
- "interval_cover":{"accepted_boxes":900,"blocks":11,"unresolved_boxes":0,"chunk_partition":[["0.025","0.0295",90],["0.0295","0.034",90],["0.034","0.0385",90],["0.0385","0.043",90],["0.043","0.0475",90],["0.0475","0.052",90],["0.052","0.0565",90],["0.0565","0.061",90],["0.061","0.0655",90],["0.0655","0.06775",45],["0.06775","0.070",45]]},
- "contour":{"gaussian_step":"1/32","cutoff":"8","nodes":257,"raw_moment_outward_radius":"1.3e-10 per J0,...,J4"},
- "interval_arithmetic":{"library":"python-flint","version":"0.9.0","backend":"Arb/Acb","precision_bits":240},
- "frozen_transfer_enclosures":{"L":["14.23308722730","14.23308722760"],"sqrt_B":["4.57785945620680872","4.57785945620680874"],"GROUND":["5.85153416378","5.85153416390"]},
- "acceptance":{"uniform_G_lower":">1.71247","Delta_at_0.070_lower":">130.80207","Delta_lower_full_interval":">130.80207"}
+  "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
+  "target_interval": ["0.025", "0.070"],
+  "interpolation_endpoints": {"theta_0": "X", "theta_1": "T"},
+  "identity": {"scaled_cumulant_3": "kappa3_theta=t^3*(log F_theta)'''", "A_theta": "-h_theta'=-kappa2_theta/t^2", "A_theta_prime": "-kappa3_theta/t^3", "Delta_prime": "-(kappa3_T-kappa3_X)/t^3"},
+  "interval_cover": {"total_boxes": 900, "accepted_boxes": 900, "unresolved_boxes": 0, "chunks": [["0.025","0.0295",90],["0.0295","0.034",90],["0.034","0.0385",90],["0.0385","0.043",90],["0.043","0.0475",90],["0.0475","0.052",90],["0.052","0.0565",90],["0.0565","0.061",90],["0.061","0.0655",90],["0.0655","0.06775",45],["0.06775","0.070",45]]},
+  "contour": {"gaussian_step":"1/32","cutoff":"8","nodes":257,"raw_moment_outward_radius":"1.3e-10 per J0,...,J4"},
+  "interval_arithmetic": {"library":"python-flint","version":"0.9.0","backend":"Arb/Acb","precision_bits":240},
+  "frozen_transfer_enclosures": {"L":["14.23308722730","14.23308722760"],"sqrt_B":["4.57785945620680872","4.57785945620680874"],"GROUND":["5.85153416378","5.85153416390"]},
+  "acceptance": {"uniform_G_lower":">1.71247","Delta_at_0.070_lower":">130.80207","Delta_lower_full_interval":">130.80207"}
 }
