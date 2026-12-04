@@ -103,7 +103,7 @@ result={'status':'PASS_SIGNED_OPTICAL_FIRST_LOG_JET','domain':'u>=4; endpoints t
  'definition':'A_theta=u^2*t*(log(1+W_theta))\'',
  'W0_upper':str(dec(W0)),'C11':str(C11),'Cauchy_tail_ratio_upper':str(dec(rho)),
  'reflected_u2_tWprime_upper':str(dec(reflection_u2_tWprime)),
- 'reflection_envelope_z0':str(F(16)*((1+2*F(16,33))**2-1)),
+ 'reflection_envelope_z0':str(F(16)*((1+2*F(5,33))**2-1)),
  'endpoints':rows,
  'runtime':{'python':sys.version.split()[0],'platform':platform.platform(),'arithmetic':'fractions.Fraction exact rational; Decimal 80-digit display','gpu':'not used'},
  'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
