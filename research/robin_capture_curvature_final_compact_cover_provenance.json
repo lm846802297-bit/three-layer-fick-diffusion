@@ -1,7 +1,7 @@
 {
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
-  "branch_head_sha": "19771d4e6cc652e4a547cc3998176c99e7387c5a",
+  "branch_head_sha": "d34618b045072190437ee9d13c95141a188931c2",
   "artifact": "Final compact interval and threshold-neighborhood curvature proof",
   "status": "PASS_FINAL_CURVATURE_ON_POSITIVE_DOMAIN",
   "hash_scheme": "Git blob SHA-1 exact content identifiers",
@@ -15,7 +15,7 @@
   },
   "output": {
     "path": "research/robin_capture_curvature_final_compact_cover_output.txt",
-    "git_blob_sha1": "77af8e39376987629df1eb65acf81b9d610bb12d",
+    "git_blob_sha1": "978532bf49bcbdc1cbba4ee06e0f2d3388fdbaa1",
     "kind": "archived acceptance summary"
   },
   "reused_certificates": {
@@ -26,6 +26,16 @@
     "compact_bridge": {
       "path": "research/robin_capture_curvature_compact_interval_cover_provenance.json",
       "git_blob_sha1": "0c3b7549b924337d31da976aac283b50fd4519ea"
+    }
+  },
+  "reports": {
+    "final_reduction": {
+      "path": "research/ROBIN_CAPTURE_RATE_CURVATURE_FINAL_REDUCTION.md",
+      "git_blob_sha1": "7a40fbe94a095951be21210c9dc90905e53a4629"
+    },
+    "component_reduction": {
+      "path": "research/ROBIN_CAPTURE_CURVATURE_COMPONENT_REDUCTION.md",
+      "git_blob_sha1": "92adc7a42050ad41b2979788e41750f2aef63f40"
     }
   },
   "runtime": {
@@ -49,10 +59,10 @@
       "0.115214326249"
     ],
     "threshold_identity": "h_T(t)-alpha=integral_t^t_star A_T(s) ds",
-    "threshold_bound": "R_T <= H2_max/(A_min*delta) - (A_min/A_max)^2/delta^2",
+    "threshold_bound": "If H2_max<=0 then R_T<0; otherwise R_T<=H2_max/(A_min*delta)-(A_min/A_max)^2/delta^2 and delta_max<=(A_min/A_max)^2*A_min/H2_max",
     "X_component": "R_X<0 for t>=0.0231"
   },
-  "conclusion": "R(t)<0 for every 0<t<t_star, combining the analytic origin neighborhood, the interval compact bridge, the direct compact cover, and the threshold-neighborhood inequality.",
+  "conclusion": "R(t)<0 for every 0<t<t_star, combining the analytic origin neighborhood, continuous compact cover, and threshold-neighborhood inequality.",
   "scope": {
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
