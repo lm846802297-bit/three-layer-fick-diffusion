@@ -137,7 +137,7 @@ The full positive-domain sign is now covered by three overlapping arguments.
    \frac{H_{2,\max}}{A_{\min}\delta}
    -\frac{(A_{\min}/A_{\max})^2}{\delta^2}.
    \]
-   The certified inequality
+   If \(H_{2,\max}\le0\), then \(R_T<0\) immediately. Otherwise the certified inequality
    \[
    t_\star^{\rm upper}-0.114
    <
