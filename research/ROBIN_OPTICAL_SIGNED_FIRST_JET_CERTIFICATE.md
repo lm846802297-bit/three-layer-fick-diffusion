@@ -56,10 +56,11 @@ The complete reflected-path certificate gives
 \[
 u^2t|W_{\theta,\mathrm{ref}}'|<0.000949974525.
 \]
-The reflected scaling follows from its envelope \(z(z+1)^3e^{-z}\), which is decreasing for \(z\ge z_0\), with
+The reflected scaling follows from its envelope \(z(z+1)^3e^{-z}\); after multiplication by \(u^2\), the relevant envelope is \(z^3(z+1)^3e^{-z}\), decreasing for \(z\ge z_0>8\), with
 \[
-z_0=16\left[\left(1+\frac{32}{33}\right)^2-1\right]
-=\frac{50176}{1089}>46.
+z_0=16\left[\left(1+\frac{L_1}{1/2}\right)^2-1\right]
+=16\left[\left(1+\frac{10}{33}\right)^2-1\right]
+=\frac{12160}{1089}>11>8.
 \]
 
 The uniform CDF correction bound is
