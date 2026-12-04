@@ -9,7 +9,7 @@
   },
   "input": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds_input.json",
-    "git_blob_sha1": "1b2a07fae0ff850a4c9c8bd861ae46f71d193fed"
+    "git_blob_sha1": "07d62e36f0647e14e54ec254716849098970b8d4"
   },
   "output": {
     "path": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
@@ -20,7 +20,7 @@
     "corrected_first_reflection_source": "20d787f56784b7a0e1dce6b93c5f6793517db23c",
     "corrected_mainpath_output": "9703f8bd04f0d3e6f1f78a27d8be2a05d9d2427f",
     "corrected_mainpath_derivation": "f0722391340bc6c56b0b998cf111e313cc28cc35",
-    "corrected_first_reflection_provenance": "bec489a7eaec92483c795f8c3b2988320c4b469b"
+    "corrected_first_reflection_provenance": "12eebeffb1a3d070ede3e7fe6c587c90851346a8"
   },
   "runtime": {
     "python": "3.13.5",
