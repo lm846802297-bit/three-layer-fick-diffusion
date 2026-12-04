@@ -1,0 +1,136 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Continuous CDF-contour Taylor certificate for Delta(t)>0 on [0.025,0.14]",
+  "target": {
+    "quantity": "Delta(t)=h_X'(t)-h_T'(t)=A_T(t)-A_X(t)",
+    "time_interval": ["0.025", "0.14"],
+    "minimum_outward_lower_bound": "1.8196591045707464218139648438",
+    "accepted_boxes": 87,
+    "unresolved_boxes": 0,
+    "maximum_bisection_depth": 0
+  },
+  "source": {
+    "path": "research/robin_delta_taylor_cover.py",
+    "sha256": "8f1441e50bf6f789c6f1a38f911bf49a1953026bfcad6daadbc9c420848f4a5f",
+    "git_blob_sha1": "d8517b112f10847436bca45dc91257e696572774"
+  },
+  "input": {
+    "path": "research/robin_delta_taylor_cover_input.json",
+    "sha256": "359cdc1e1e4aeb5b67108f470c4ee11cfaf32a3d59c2b139c0cd4146064af82f",
+    "git_blob_sha1": "4b9aecc171db3570a4ec4bda4203842fadbf6234"
+  },
+  "native_output": {
+    "path": "research/robin_delta_taylor_cover_output.txt",
+    "sha256": "4d1bc9134a050536c147713da84d3fc543c2909d47db67314ec4aa4029bf3bcf",
+    "git_blob_sha1": "46e95462a5ac316f8fef7ce818b784cfa8d6db70"
+  },
+  "report": {
+    "path": "research/ROBIN_DELTA_CDF_TAYLOR_INTERVAL_CERTIFICATE.md",
+    "sha256": "a28e5bb973bacc586e0195199b7c9527e71eca9205f67b19b3407465e69d2f9e",
+    "git_blob_sha1": "ba4bca4d8cc603abd2b3ecaaf0bda0d42d3ae86c"
+  },
+  "kernel_dependency": {
+    "path": "research/certify_interpolation.py",
+    "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb",
+    "role": "reused full-transfer factors, certified constants, 193-node Gaussian contour grid, and 1e-6 outward quadrature radius"
+  },
+  "independent_validation": {
+    "source": {
+      "path": "research/robin_delta_mid_diagnostic.py",
+      "sha256": "7ba907960ed6f995971dae4fb2327e20e2aa996051d7f1bea925e6cc914dfbed",
+      "git_blob_sha1": "d3d7ab20add41c314f67e735c74538a6d5ce0faf"
+    },
+    "native_output": {
+      "path": "research/robin_delta_mid_diagnostic_output.txt",
+      "sha256": "7bffc9bb0781e6587628b0d875cd9a11e5d5871de5831075e8769b3ecaabf9a5",
+      "git_blob_sha1": "b3abff107e9ac19f98ce2d821d9eee38c548862e"
+    },
+    "mode_counts": [400, 600, 800],
+    "times": ["0.025", "0.0255", "0.03", "0.04", "0.05", "0.075", "0.10", "0.12", "0.14"],
+    "all_point_values_positive": true,
+    "scope": "Independent finite-mode point diagnostic; not used as a proof input."
+  },
+  "runtime": {
+    "os": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "python": "3.13.5",
+    "python_flint": "0.9.0",
+    "interval_backend": "Arb/Acb",
+    "precision_bits": 100,
+    "contour_nodes": 193,
+    "contour_step": "1/24",
+    "contour_cutoff": 8,
+    "contour_error_radius": "1e-6",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "visible_memory": "5.8 GiB",
+    "gpu": "not used",
+    "interval_cover_seconds": 1.149,
+    "independent_diagnostic_seconds": 16.78
+  },
+  "acceptance": {
+    "each_time_box_has_strict_positive_Delta_lower_bound": true,
+    "minimum_lower_bound_exceeds_1_8": true,
+    "unresolved_boxes": 0,
+    "independent_N400_N600_N800_point_values_positive": true
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_BRASCAMP_LIEB_T0_EXTENSION.md",
+      "git_blob_sha1": "ba7d0eae4bab83a56a5a8fec6c0a7041df86f8a6",
+      "role": "Delta(t)>0 on 0<t<=0.01103"
+    },
+    {
+      "path": "research/robin_brascamp_lieb_t0_extension_output.txt",
+      "git_blob_sha1": "704a263e27aad91ac8c479ada42ef37ef4cc8d8c",
+      "role": "native exact-rational T0 extension output"
+    },
+    {
+      "path": "research/ROBIN_PARTITIONED_LOBE_ARB_CERTIFICATE.md",
+      "git_blob_sha1": "959b66bd191d0725bcf606fb32ebd5605aa4af0d",
+      "role": "J_theta''>0 on the curved bridge from t0 to the first-edge root"
+    },
+    {
+      "path": "research/robin_partitioned_lobe_arb_output.txt",
+      "git_blob_sha1": "9addad061efa9ea8e7aad3dd71258c25c4da8916",
+      "role": "native 100-bit Arb continuous-cover output"
+    },
+    {
+      "path": "research/ROBIN_FIRST_EDGE_CONTINUATION_CERTIFICATE.md",
+      "git_blob_sha1": "8ab29aea7fa6d41fcd3d152b041a48c6c3332b25",
+      "role": "unique upward first-edge crossing and its theta continuation"
+    },
+    {
+      "path": "research/ROBIN_TWO_SIDED_ELASTICITY_ONE_CROSSING_LEMMA.md",
+      "git_blob_sha1": "758cd073ce6a8c54658482c408344f15befaa107",
+      "role": "analytic two-sided elasticity lemma; continuous cover and optical tail outputs are separately archived"
+    },
+    {
+      "path": "research/robin_elasticity_compact_cover_output.txt",
+      "git_blob_sha1": "955ef3836cafb594cde353583226ccfaaaec14c2",
+      "role": "5158-box continuous compact elasticity ratio cover"
+    },
+    {
+      "path": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
+      "git_blob_sha1": "59ab4c4fc5e77fffba18e6da85f9cae624558261",
+      "role": "complete reflected optical transfer q2,q3 bounds"
+    },
+    {
+      "path": "research/ROBIN_TWO_BAND_SPECTRAL_BRIDGE_REDUCTION.md",
+      "git_blob_sha1": "6c09f91d4694c7ab630481fd06646fe3f9880ca2",
+      "role": "one-crossing exponential-tilt sign propagation to all spectral rates above rho2"
+    },
+    {
+      "path": "research/ROBIN_DELTA_LATE_SCALAR_INTERVAL_CERTIFICATE.md",
+      "git_blob_sha1": "989bf8770517181550c208630516fc21c641169f",
+      "role": "Delta(t)>0 for t>=0.070, using D(0.035)>16.6704063459"
+    },
+    {
+      "path": "research/robin_delta_late_scalar_interval_output.txt",
+      "git_blob_sha1": "21a82f3ca9e5c673260b29fc982db470f9f3654c",
+      "role": "native 80-digit interval scalar-D output"
+    }
+  ],
+  "combined_status": "The reverse-hazard comparison Delta(t)>0 is established for every t>0 by overlapping certified regions.",
+  "next_stage": "Insert the global reverse-hazard comparison into the full capture-rate curvature identity and complete the final unimodality theorem."
+}
