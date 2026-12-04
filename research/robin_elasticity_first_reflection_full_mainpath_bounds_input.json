@@ -2,7 +2,10 @@
   "benchmark": "frozen three-layer Robin CDF optical tail, theta in [0,1], u>=4",
   "target": {
     "quantity": "q2=t^2*abs(ell''), q3=t^3*abs(ell''')",
-    "acceptance": ["q2<0.022","q3<0.013"],
+    "acceptance": [
+      "q2<0.022",
+      "q3<0.013"
+    ],
     "ell": "log(F_theta/F_theta,0)"
   },
   "transfer_factor": {
@@ -47,7 +50,14 @@
   },
   "scope": {
     "included": "main-path coefficient convolution with every power m>=1 in n1^(theta-1)",
-    "excluded": ["v2/e2 reflected factor","v*e3 reflected factor","remaining transmission-matrix denominator corrections"],
+    "excluded": [
+      "v2/e2 reflected factor",
+      "v*e3 reflected factor",
+      "remaining transmission-matrix denominator corrections"
+    ],
     "status": "partial complete-transfer optical tail; not the final full q2,q3 certificate"
-  }
+  },
+  "coefficient_recurrence": "all-order linear denominator terms: ell_n^X=(-1)^n*(4/5)^n/n plus even quadratic term; ell_n^Z=(-1)^n*(4^n-(4/5)^n)/n plus even quadratic term",
+  "tail_ratio_bound": "8*T0/sqrt(beta_min)*(n0+1)/(n0+1-k)*((n0+1)/n0)^(2k) < 1/2 for k<=3",
+  "status": "corrected exact-rational first-reflection convolution"
 }
