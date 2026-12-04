@@ -4,8 +4,7 @@
   "artifact": "Corrected CDF optical rational main-path coefficient and derivative bound",
   "source": {
     "path": "research/robin_elasticity_optical_mainpath_bounds.py",
-    "git_blob_sha1": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7",
-    "independent_execution_copy_sha256": "5a59b30e32afbcc5ae0b98b913bd31499a9844db66f1520d6c61bfd9e6ee65e3"
+    "git_blob_sha1": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7"
   },
   "input_intervals": {
     "GROUND": [
