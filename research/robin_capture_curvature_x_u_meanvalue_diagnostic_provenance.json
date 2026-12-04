@@ -4,14 +4,15 @@
   "artifact": "Single-box centered mean-value diagnostic for X-component curvature",
   "source": {
     "path": "research/robin_capture_curvature_x_u_meanvalue_diagnostic.py",
-    "sha256": "5195695f14f2ad8f86e6d90c4d38a4ef2604bcb56c7569ec0bafec1c4c999bf9"
+    "sha256": "1f342b3a417c68a7950128b8d6200b60d7166faeb34249a4ccae1f00ed57bdbb"
+  },
+  "support": {
+    "path": "research/robin_capture_curvature_cdf_moment_support.py",
+    "sha256": "70f3d05f3f7c72b983a2d055952f46851e153b3100bbc35affdcaedcb7a73086"
   },
   "output": {
     "path": "research/robin_capture_curvature_x_u_meanvalue_diagnostic_output.json",
-    "sha256": "93137193757234fc16a213af95e0bbe10de34bcc552f854ac38daf87cd3ddff7"
-  },
-  "input": {
-    "path": "research/robin_capture_curvature_x_u_meanvalue_diagnostic_input.json"
+    "sha256": "82a89c7891957b82e3aa30b9f671c795e4ca192d23053dac1d79ac7e3e137246"
   },
   "runtime": {
     "environment": "ChatGPT Linux",
@@ -22,19 +23,12 @@
     "gpu": "not used"
   },
   "result": {
-    "phi_mid": [
-      "1873.987804933981879762429372385040498157849852174453024505185123",
-      "1873.9883915086165717290175451888272024799670238013560783750204748"
-    ],
-    "dphi_du": [
-      "-21059.119208742771075930358274747731302027076632805977287912305255",
-      "14012.902502986973865188870491190767061391672493769903188243578277"
-    ],
-    "mean_value_radius": "10.529559604371385537965179137373865651013538316402988643956151711",
-    "phi_upper": "1884.5179511129879572669827243262010681309805621177590670189766414"
+    "phi_upper": "1884.517951112987957266982724326201068130562",
+    "mean_value_radius": "10.52955960437138553796517913737386565101353831640298864395615"
   },
   "scope": {
     "status": "SINGLE_BOX_DIAGNOSTIC_ONLY",
+    "u_domain": "u_X<=4",
     "global_cover": false,
     "roots_recomputed": false,
     "residues_recomputed": false
