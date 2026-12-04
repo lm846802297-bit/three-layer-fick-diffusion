@@ -1,0 +1,25 @@
+{
+  "benchmark": "static equal-resistance three-layer Fick-Robin, kappa=4",
+  "cdf_transfer": "R_theta=R_X*R_Z^theta; the common c=lambda_2 density tilt is not an additional CDF transfer zero",
+  "interval_constants": {
+    "a=L1": ["14.2330872273413945531881", "14.2330872274923016092321"],
+    "c=lambda2": ["15.80112306464483282", "15.80112306464483284"],
+    "b=R1": ["20.9567972007197597184400", "20.9567972009028740966884"]
+  },
+  "contour": {
+    "backend": "mpmath.iv",
+    "decimal_digits": 60,
+    "gaussian_step": "1/32",
+    "cutoff": "8",
+    "nodes": 257,
+    "outward_raw_moment_error_radius": "1.3e-10"
+  },
+  "threshold": {
+    "equation": "h_T(t_star)=c-a",
+    "bracket": ["0.115214306249", "0.115214326249"],
+    "uniqueness": "h_T is strictly decreasing"
+  },
+  "point_times": [".025", ".03", ".04", ".05", ".06", ".07", ".08", ".09", ".095", ".10", ".102", ".103", ".104"],
+  "acceptance": "at each listed point, interval upper bounds for R and C=(log r)'' are strictly negative",
+  "scope": "point diagnostics only; not a continuous proof of R<0 or C<0"
+}
