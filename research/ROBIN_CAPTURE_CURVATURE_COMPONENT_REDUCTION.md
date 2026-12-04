@@ -182,4 +182,4 @@ The reproducible source, input, output summary, and provenance are:
 - robin_capture_curvature_compact_interval_cover_output.txt
 - robin_capture_curvature_compact_interval_cover_provenance.json
 
-The remaining compact proof window is \([1/256,t_\star)\), with the threshold-side asymptotic controlling a neighborhood of \(t_\star\).
+The final threshold-neighborhood cover is also closed. Combining the origin, compact, and threshold certificates gives \(\mathcal R(t)<0\) throughout \(0<t<t_\star\).
