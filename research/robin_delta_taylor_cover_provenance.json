@@ -17,18 +17,15 @@
   },
   "input": {
     "path": "research/robin_delta_taylor_cover_input.json",
-    "sha256": "359cdc1e1e4aeb5b67108f470c4ee11cfaf32a3d59c2b139c0cd4146064af82f",
-    "git_blob_sha1": "4b9aecc171db3570a4ec4bda4203842fadbf6234"
+    "git_blob_sha1": "f2dc7a4552d2cf14d917ca0b0fe12d179306922e"
   },
   "native_output": {
     "path": "research/robin_delta_taylor_cover_output.txt",
-    "sha256": "4d1bc9134a050536c147713da84d3fc543c2909d47db67314ec4aa4029bf3bcf",
-    "git_blob_sha1": "46e95462a5ac316f8fef7ce818b784cfa8d6db70"
+    "git_blob_sha1": "b5f0d33842aefcdcbae99db8d48af0968f0844d4"
   },
   "report": {
     "path": "research/ROBIN_DELTA_CDF_TAYLOR_INTERVAL_CERTIFICATE.md",
-    "sha256": "a28e5bb973bacc586e0195199b7c9527e71eca9205f67b19b3407465e69d2f9e",
-    "git_blob_sha1": "ba4bca4d8cc603abd2b3ecaaf0bda0d42d3ae86c"
+    "git_blob_sha1": "f3dec0ec1a8e9bd0865b48327d1ff4d79ec21b7e"
   },
   "kernel_dependency": {
     "path": "research/certify_interpolation.py",
@@ -43,8 +40,7 @@
     },
     "native_output": {
       "path": "research/robin_delta_mid_diagnostic_output.txt",
-      "sha256": "7bffc9bb0781e6587628b0d875cd9a11e5d5871de5831075e8769b3ecaabf9a5",
-      "git_blob_sha1": "b3abff107e9ac19f98ce2d821d9eee38c548862e"
+      "git_blob_sha1": "e9378b2bf15f219fa087872832a32d180eabe3b3"
     },
     "mode_counts": [400, 600, 800],
     "times": ["0.025", "0.0255", "0.03", "0.04", "0.05", "0.075", "0.10", "0.12", "0.14"],
