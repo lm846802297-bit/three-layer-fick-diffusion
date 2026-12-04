@@ -27,8 +27,7 @@
   "output": {
     "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds_output.txt",
     "git_blob_sha1": "4e6e020f7f0a705d1ab2b0023d8c46d59d84efa2",
-    "independent_execution_output_sha256": "2cae5edee827df186622918ce588fadf372253d8d725bfbeb3914ddfaf65ef87",
-    "kind": "local native execution output; repository output file is a normalized acceptance summary"
+    "kind": "normalized acceptance summary; exact Git blob SHA-1 recorded"
   },
   "results": {
     "theta_subdivision": 10000,
