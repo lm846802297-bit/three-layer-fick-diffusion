@@ -111,13 +111,19 @@
     "D_epsilon_lower": "16.67040634591804376421886978089339121524160302976970836036708707406166444446828844"
   },
   "status": "PASS_DELTA_POSITIVE_FOR_ALL_T_GE_0.070",
-  "remaining_compact_interval": [
-    "0",
-    "1e-4"
-  ],
+  "remaining_compact_interval": [],
   "current_followup_coverage": {
-    "delta_positive_for": "t>=1e-4",
+    "delta_positive_for": "all t>0",
     "intervals": [
+      {
+        "domain": [
+          "0",
+          "1e-4"
+        ],
+        "certificate": "ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md",
+        "method": "analytic optical q2 bound",
+        "lower": "0.0743758968884562/t^3"
+      },
       {
         "domain": [
           "1e-4",
@@ -154,14 +160,11 @@
         "D_epsilon_lower": "16.67040634591804376421886978089339121524160302976970836036708707406166444446828844"
       }
     ],
-    "remaining_interval": [
-      "0",
-      "1e-4"
-    ]
+    "remaining_interval": []
   },
   "remaining_compact_interval_at_creation": [
     "0.025",
     "0.070"
   ],
-  "status_note": "The original late-time scalar certificate remains valid on t>=0.070. Subsequent CDF-contour and analytic certificates close the former compact interval [0.025,0.070] and the short-time intervals down to t=0. The current Delta-positivity coverage is all t>0."
+  "status_note": "All subsequent continuous and analytic certificates are now complete: Delta(t)>0 for every t>0."
 }
