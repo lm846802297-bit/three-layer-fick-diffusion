@@ -183,3 +183,19 @@ A 64-panel outward interval cover on \([0.114,0.115214326249]\) certifies \(A_T=
 =\frac{1291315424}{411450418719}>0.00313844,
 \]
 whereas \(\delta_{\max}=0.001214326249\). Thus \(R_T<0\) and, using \(R_X<0\) for \(t\ge0.0231\), \(\mathcal R<0\) on \([0.114,t_\star)\). The full driver, moment support, input, output summary, and provenance are in the robin_threshold_neighborhood_certificate files. Current verified coverage is \((0,1/256]\cup[0.114,t_\star)\); the interval \((1/256,0.114)\) remains open.
+
+
+## 5.6 Remaining interval completed; full theorem closed
+
+The remaining interval has been continuously certified in two parts:
+
+- \([1/256,0.07]\): 1,210 rational panels, all passing the centered total-curvature bound, with maximum certified upper bound \(-76.03915984300719\ldots\).
+- \([0.07,0.114]\): 440 rational panels, all passing the centered \(H_2\) and \(\Xi_T\) bounds, with \(H_2>832.2891234580\) and \(\Xi_T>1666.5669358263\).
+
+The T-shape argument uses \(A_T>27.44\) from the threshold certificate on \([0.114,t_\star]\), together with \(A_T'=-H_2<0\), to extend \(A_T>0\) and \(g_T>0\) leftward to \(0.07\). Then \(R_T=-\Xi_T/g_T^2<0\); the analytic X-score theorem supplies \(R_X<0\).
+
+Combining the origin, optical bridge, remaining interval, and threshold-neighborhood certificates gives
+\[
+\boxed{\mathcal R(t)<0\qquad(0<t<t_\star).}
+\]
+The full positive-domain curvature theorem is now closed.
