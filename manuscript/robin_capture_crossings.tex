@@ -201,7 +201,7 @@ In particular, \(r\) has at most one stationary point on this interval; if it ex
 
 \subsection{Certified sign coverage}
 
-The reverse-hazard gap \(\Drev\) is covered on the full positive half-line by an analytic optical-origin estimate, geometric and adaptive rational interval covers, a uniform rational cover, and a late scalar comparison. Their certified lower bounds are recorded in the strict-log-concavity provenance file.
+The reverse-hazard gap \(\Drev\) is covered on the full positive half-line by an analytic optical-origin estimate, geometric and adaptive rational interval covers, a uniform rational cover, and a late scalar comparison. These estimates establish \(\Drev(t)>0\) for every \(t>0\).
 
 The final-curvature component \(\Rcap\) is covered by the following partition:
 \begin{center}
@@ -293,12 +293,6 @@ Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would forc
 \section{Discussion}
 
 The theorem bounds all distinct positive-time zeros, including tangencies, and therefore bounds strict sign-changing capture-order reversals as well. For the fixed equal-resistance three-layer benchmark, strict log-concavity of the exact derivative-response ratio controls the zero structure of the physical cumulative-capture difference.
-
-\section*{Reproducibility statement}
-
-The continuous sign certificates, panel ledgers, interval-arithmetic inputs and outputs, source fingerprints, runtime metadata, and corrected 778-box and 450-panel curvature ledgers are archived in the project repository:
-\url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}.
-The interval certificates use the frozen outward enclosures in \texttt{robin\_threshold\_cdf\_moment\_support.py}, including interval constants for the spectral factors and an explicit raw-moment error radius. The finite root scan and residue construction in \texttt{robin\_spectral\_base.py} provide the benchmark spectral implementation and diagnostic data.
 
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
