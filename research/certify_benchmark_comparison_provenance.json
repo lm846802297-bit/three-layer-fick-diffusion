@@ -1,0 +1,72 @@
+{
+  "artifact": "Exact-one-crossing refinement for the equal-resistance kappa=4 benchmark",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "current_branch": "manuscript/submission-revision-2026-12-06",
+  "original_source_snapshot": {
+    "branch": "manuscript/completion",
+    "commit": "23d65c0b3d142b371def40cef8e91dfe044e2baa",
+    "pr": 2
+  },
+  "benchmark": {
+    "kappa": "4",
+    "widths": ["25/66", "4/33", "1/2"],
+    "diffusion": ["25", "1/4", "1"],
+    "source": "1/2",
+    "left_total_resistance": "1/kappa + w1/D1 + w2/D2 = 3/4",
+    "right_total_resistance": "1/kappa + w3/D3 = 3/4",
+    "eventual_captures": ["1/2", "1/2"]
+  },
+  "input": {
+    "kind": "Exact rational model constants and numerical controls are embedded in the source; the original certificate used no separate input file.",
+    "mode_count": 112,
+    "root_method": "Sturm-indexed mode isolation with interval endpoint residual checks",
+    "source_fingerprint_git_blob_sha1": "ae0076db6e3803ba30486d55c5f395166dcd3fe1"
+  },
+  "source_files": [
+    {
+      "path": "research/certify_benchmark_comparison.py",
+      "original_git_blob_sha1": "ae0076db6e3803ba30486d55c5f395166dcd3fe1",
+      "role": "Interval certificate for the first modal coefficient and crossing bracket; also contains the archived response-shape cover"
+    },
+    {
+      "path": "research/manuscript_modes.py",
+      "original_git_blob_sha1": "27890c870e40261bfffd0ed2326a38a3d6780c3d",
+      "role": "Sturm-indexed spectral roots, midpoint/wall traces, and modal norms"
+    },
+    {
+      "path": "research/certify_theta_one_edge.py",
+      "original_git_blob_sha1": "53aae34fe61f4fa69a92496ceb37baa8128e5e44",
+      "role": "Exact interval-arithmetic helper imported by the benchmark certificate"
+    }
+  ],
+  "native_output": {
+    "path": "research/certify_benchmark_comparison_output.txt",
+    "original_git_blob_sha1": "c03d7b9d353e5ab2aa860af5546929fd5350d45e",
+    "result": {
+      "first_modal_coefficient": "0.08360 < c1 < 0.08361",
+      "crossing_bracket": ["0.06411105444155", "0.06411105444156"],
+      "left_endpoint_sign": "positive",
+      "right_endpoint_sign": "negative"
+    }
+  },
+  "runtime": {
+    "recorded_reproduction_environment": "Windows, CPython 3.14.7",
+    "declared_dependencies": {
+      "mpmath": "1.3.0",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2"
+    },
+    "interval_precision": {
+      "mp_dps": 85,
+      "iv_dps": 68
+    },
+    "hardware": "Not recorded in the original per-certificate output"
+  },
+  "reuse_policy": {
+    "numerical_recomputation": false,
+    "source_replayed": false,
+    "original_output_preserved": true,
+    "current_work": "The current manuscript reuses the archived c1 and endpoint-sign certificates. Its uniqueness proof is derived from the corrected strict-log-concavity theorem and the weighted-average identity for G_R/G_L."
+  }
+}
