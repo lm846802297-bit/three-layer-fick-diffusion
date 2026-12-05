@@ -1,6 +1,15 @@
-# Final capture-rate curvature: componentwise reduction
+# Derivative-response ratio curvature: componentwise reduction
 
-## 1. Exact decomposition
+## 1. Physical observable and exact decomposition
+
+The curvature studied below is that of the derivative-response ratio \(r(t)=G_R'(t)/G_L'(t)\), with exact factorization
+\[
+r(t)=C_0\frac{F_T(t)}{F_X(t)}\frac{h_T(t)-\alpha}{h_X(t)+\beta},
+\qquad C_0=\frac{bM_Z}{a},\quad \alpha=c-a,\quad\beta=b-c.
+\]
+The CDFs \(F_X,F_T\) belong to the exponentially tilted variables \(X_c\) and \(T=X_c+Z_c\). The functions \(h_X,h_T\) are their reverse-hazard rates.
+
+
 
 On the positive domain \(0<t<t_\star\), write
 \[
