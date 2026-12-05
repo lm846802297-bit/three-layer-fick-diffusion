@@ -276,8 +276,8 @@ The paper should distinguish the present crossing theorem from adjacent establis
 
 | Reference | Reusable result or method | Relation to this theorem |
 |---|---|---|
-| Keilson (1971), DOI [10.1017/S0021900200035403](https://doi.org/10.1017/S0021900200035403) | Log-concavity/log-convexity and unimodality of selected passage-time densities | Classical diffusion shape-property context |
-| Grebenkov (2020), DOI [10.1088/1742-5468/abb6e4](https://doi.org/10.1088/1742-5468/abb6e4) | Joint boundary local times and first-passage problems with multiple Robin targets | Probabilistic context for partially reactive boundaries |
+| Keilson (1971), DOI [10.2307/3211909](https://doi.org/10.2307/3211909) | Log-concavity/log-convexity and unimodality of selected passage-time densities | Classical diffusion shape-property context |
+| Grebenkov (2020), DOI [10.1088/1742-5468/abbb6e4](https://doi.org/10.1088/1742-5468/abbb6e4) | Joint boundary local times and first-passage problems with multiple Robin targets | Probabilistic context for partially reactive boundaries |
 | Bressloff (2023), DOI [10.1137/23M1545835](https://doi.org/10.1137/23M1545835) | Renewal equations and transfer matrices for multilayer single-particle diffusion | Reusable multilayer spectral/transfer framework |
 | Saumard & Wellner (2014), DOI [10.1214/14-SS107](https://doi.org/10.1214/14-SS107) | Preservation of log-concavity under convolution, products and marginalization | General shape-theoretic background |
 | Yu (2009), DOI [10.1239/jap/1238592127](https://doi.org/10.1239/jap/1238592127) | Relative log-concavity and hazard/reversed-hazard ordering | Stochastic-order context |
