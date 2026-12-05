@@ -350,7 +350,7 @@ The main text should contain the exact identities, the sign logic, the six-inter
 
 ## 10. Submission gate
 
-The mathematical result is closed. The next manuscript-stage gate is a source-level consistency audit of the model section and exact transform derivation against the spectral definitions and the archived root/residue data, followed by construction of a single clean manuscript source and bibliography. The repository currently contains the theorem and proof architecture in Markdown; no TeX manuscript is present on this branch. Manuscript compilation and journal formatting therefore remain pending.
+The mathematical interval certificates and first-mode/Rolle reduction are archived. A first TeX main manuscript and supplementary source are now present under `manuscript/`. The source audit has verified the benchmark transfer matrices and the finite root/residue implementation. The remaining mathematical dependency is the all-index half-spectrum comparison used by the positive-Lévy interpretation; see Section 12. LaTeX compilation and journal formatting remain pending.
 
 
 ## 11. Source-level benchmark audit
@@ -373,4 +373,42 @@ The file research/spectral.py is a different benchmark: it sets \(\kappa=6.5\), 
 
 The frozen \(\kappa=4\) theorem input and output independently record the intended benchmark and the strict-log-concavity result. The model-source audit therefore fixes robin_spectral_base.py as the source-level benchmark implementation and explicitly excludes spectral.py from this manuscript's computational provenance.
 
-The exact response transform and the first-mode/Rolle reduction are already recorded in ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md and ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md. The next source audit should compare the symbolic definitions of the left/right factor products and their residues against the corresponding construction in robin_spectral_base.py, then record the precise root/residue arrays and hashes used by the manuscript. Do not substitute finite-mode exploratory spectra for the archived interval-certified arrays.
+The source audit confirms that `robin_spectral_base.py` implements the fixed benchmark and the finite global/right-half root and residue construction. Its floating-point scan is diagnostic, not an interval root certificate. The all-index inequality `R_i <= L_i` remains an explicit premise of the positive-Lévy/subordinator interpretation and is not established by that finite scan. The archived high-mode ordering `R_33 < L_21 < L_22 < R_34` is compatible with the pairwise inequality; it instead shows that the overlap-count profile need not be bell-shaped. The paper must retain the exact transfer-factor calculations while supplying a proof of the all-index ordering or an independent positivity proof for the Lévy density before relying on the probability interpretation.
+
+
+## 12. Spectral-order dependency audit
+
+Let
+\[
+\eta_i=\lambda_{i+1}-c,\qquad
+\rho_i=R_i-c,\qquad
+\sigma_i=L_i-c,\qquad c=\lambda_2.
+\]
+The product representation used in the paper is
+\[
+\widehat f_X(s)=\prod_{i\ge2}\frac{1+s/\rho_i}{1+s/\eta_i},
+\qquad
+\widehat\nu(s)=\prod_{i\ge2}\frac{1+s/\sigma_i}{1+s/\rho_i}.
+\]
+The inequality \(\eta_i\le\rho_i\) follows from min--max. Indeed, extend the first left-half Robin--Dirichlet eigenfunction and the first \(i\) right-half Robin--Dirichlet eigenfunctions by zero across the midpoint. They span an \((i+1)\)-dimensional subspace of the full quadratic-form domain. Since \(L_1<R_1\le R_i\), every Rayleigh quotient on this subspace is at most \(R_i\), and hence
+\[
+\lambda_{i+1}\le R_i.
+\]
+
+The second inequality
+\[
+R_i\le L_i,\qquad i\ge2,
+\]
+is the remaining all-index comparison required to write each factor of \(\widehat\nu\) as the Laplace transform of a zero-inflated exponential variable. The current spectral implementation evaluates \(L_1\) as a frozen constant but does not compute or certify the full left-half root sequence. The cited spectral-product notes state this ordering as an input; the finite floating-point root scan does not prove it.
+
+The archived interval brackets
+\[
+\sqrt{R_{33}}<\sqrt{L_{21}}<\sqrt{L_{22}}<\sqrt{R_{34}}
+\]
+do not contradict \(R_i\le L_i\) at equal indices. They do establish a non-unimodal level-crossing pattern for
+\[
+m(u)=\sum_{i\ge2}\mathbf 1_{[\rho_i,\sigma_i)}(u),
+\]
+so no bell-shape property of \(m\) or \(f_Z\) may be used.
+
+The continuous CDF-moment certificates remain the authoritative numerical proof of the two curvature signs. The manuscript's probability language, the positivity of the Lévy density, and the global reverse-hazard monotonicity argument must be tied to the all-index spectral-order lemma (or replaced by a direct positivity proof for the aggregate Lévy density). No spectral roots or curvature panels are to be recomputed for this audit.
