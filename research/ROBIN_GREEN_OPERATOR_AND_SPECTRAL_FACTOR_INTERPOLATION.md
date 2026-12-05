@@ -590,7 +590,7 @@ For the present geometry \(d_X=7/22\), \(\delta_\ell=2/11\), and \(d_T=1/2\), so
 \[
 \frac{d_T^2-d_X^2}{2}=\frac9{121}.
 \]
-This independently recovers the established short-time asymptotic coefficient directly from the positive Robin spectral counting function. The calculation is a leading-order Weyl/Laplace asymptotic; a uniform remainder estimate for the \(u\sim t^{-2}\) scaling is still needed if it is to replace the existing short-time certificate.
+Within hypothesis (H), this recovers the short-time asymptotic coefficient from the positive Robin spectral counting function. The calculation is a leading-order Weyl/Laplace asymptotic; a uniform remainder estimate for the \(u\sim t^{-2}\) scaling is still needed if it is to replace the existing short-time certificate.
 
 ## 12. Remaining global spectral comparison
 
