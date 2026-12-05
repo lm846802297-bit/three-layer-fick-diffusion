@@ -33,7 +33,9 @@
   },
   "aggregate_output": {
     "path": "research/robin_delta_corrected_transfer_early_middle_output_2026-12-06.json",
-    "sha256": "ec40fd9e658f538c7f2a693f6be16e091cbf54fe004ab2f4b41d8a61ff1f20eb"
+    "sha256": "d9054de23b8b246f36bcf55c6c2ec83f8583da4f7cf45dd21a78f2bfb4cf855d",
+    "native_full_output_sha256_recorded": "ec40fd9e658f538c7f2a693f6be16e091cbf54fe004ab2f4b41d8a61ff1f20eb",
+    "hash_scope": "sha256 is the exact byte hash of this archived aggregate JSON file. native_full_output_sha256_recorded preserves the pre-archive native-output fingerprint embedded in the aggregate report; the native run artifact remains in the local run archive."
   },
   "native_per_panel_output": {
     "sha256": "bb613733596d18df9e4e349430356df84cde8db68d77edda23b341f0c2761abf",
@@ -82,5 +84,12 @@
     "wall_seconds": 15.742148399353027
   },
   "spectral_roots_recomputed": false,
-  "spectral_residues_recomputed": false
+  "spectral_residues_recomputed": false,
+  "provenance_audit": {
+    "aggregate_json_sha256": "verified against exact GitHub file bytes",
+    "compact_panel_ledger_sha256": "verified against exact compressed GitHub file bytes",
+    "driver_sha256": "verified against exact GitHub file bytes",
+    "input_sha256": "verified against exact GitHub file bytes",
+    "native_full_output_sha256_recorded": "recorded from the native run fingerprint; native full output itself is retained in the local run archive"
+  }
 }
