@@ -172,7 +172,7 @@ for both \(\theta=0,1\) and all \(u\ge4\). The certified intervals are
 A_1\in(-1.146154,-0.813380),\qquad
 A_0\in(-0.189468,-0.065341).
 \]
-This gives a signed first-derivative input for the optical curvature comparison. The second and third logarithmic correction jets still need sharper endpoint-specific bounds. Full derivation, source, input, output and provenance are in ROBIN_OPTICAL_SIGNED_FIRST_JET_CERTIFICATE.md.
+This gives a signed first-derivative input for the optical curvature comparison. The second and third logarithmic correction jets were subsequently bounded with signed endpoint-specific estimates in ROBIN_OPTICAL_CURVATURE_BRIDGE_CERTIFICATE.md; the optical bridge is closed.
 
 
 ## 5.6 Threshold-neighborhood certificate completed
