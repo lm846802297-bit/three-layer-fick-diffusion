@@ -1,0 +1,31 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-delta-cdf-transfer-2026-12-06",
+  "benchmark": {
+    "model": "static equal-resistance three-layer Fick-Robin diffusion",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusion_coefficients": ["25", "1/4", "1"],
+    "source": "1/2"
+  },
+  "target": {
+    "quantity": "Delta(t)=h_X'(t)-h_T'(t)",
+    "interval": ["1/10000", "3/2000"],
+    "acceptance": "every terminal rational panel has a strictly positive outward lower bound"
+  },
+  "cdf_transfer": {
+    "factorization": "R_theta=R_X*R_Z^theta",
+    "right_wall_log_term": "-log(1+v*e3)",
+    "full_reflected_path_denominator": "n1*(1+v2/3)*(1-((1/3+v2)/(1+v2/3))*v*e3)",
+    "common_density_tilt_normalization": "c=lambda_2 cancels in CDF normalization"
+  },
+  "partition": {"type": "geometric", "ratio": "101/100", "initial_panels": 273, "workers": 5},
+  "quadrature": {
+    "gaussian_step": "1/24", "cutoff": 8, "nodes": 193,
+    "alias_tail_upper": "3.9264673549457468563528103711769049791931857428678306441857e-8",
+    "symmetric_moment_error_radius": "1e-6", "time_taylor_order": 2,
+    "time_taylor_remainder": "|w|^3*exp(|w|)/6"
+  },
+  "interval_arithmetic": {"backend": "mpmath.iv", "decimal_digits": 60},
+  "runtime_target": {"environment": "ChatGPT Linux container", "python": "3.13.5", "mpmath": "1.3.0", "gpu": "not used"}
+}
