@@ -209,3 +209,48 @@ Principal reports:
 - ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md
 
 No spectral roots or residues were recomputed in the full-domain closure.
+
+
+## 8. Consequence for the physical capture-order crossing count
+
+Let
+\[
+\Delta_{\rm cap}=A_L-A_R,\qquad
+F_L=\frac{A_L}{A_L(\infty)},\quad
+F_R=\frac{A_R}{A_R(\infty)},\quad
+\gamma=\frac{A_L(\infty)}{A_R(\infty)}>0,
+\]
+and
+\[
+G_L=F_L+\frac{F_L'}{\lambda_1},\qquad
+G_R=F_R+\frac{F_R'}{\lambda_1}.
+\]
+The exact first-mode identity is
+\[
+J=(\partial_t+\lambda_1)\Delta_{\rm cap}
+=\lambda_1A_L(\infty)\left(G_L-\frac{G_R}{\gamma}\right).
+\]
+Set \(H=G_R-\gamma G_L\). Since \(G_L'>0\),
+\[
+H'=G_L'(r-\gamma).
+\]
+Strict log-concavity of \(r\) on \((0,t_\star)\), together with \(r(0+)=r(t_\star)=0\) and \(r<0\) for \(t>t_\star\), shows that \(r-\gamma\) has at most two positive-time zeros for every \(\gamma>0\). Thus \(H'\) has at most two zeros. Since \(H(0)=0\), Rolle's theorem gives at most two positive-time zeros of \(H\), and hence of \(J\).
+
+Finally,
+\[
+\frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}(t)\right)
+=e^{\lambda_1t}J(t).
+\]
+Because \(\Delta_{\rm cap}(0)=0\), a second Rolle argument gives
+\[
+\boxed{
+\Delta_{\rm cap}(t)=A_L(t)-A_R(t)
+\text{ has at most two distinct zeros for }t>0.
+}
+\]
+In particular, the number of strict capture-order reversals satisfies
+\[
+\boxed{N_{\rm cross}\le2.}
+\]
+The complete first-mode/Rolle reduction is archived in
+ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md.
