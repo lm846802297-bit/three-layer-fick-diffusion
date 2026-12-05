@@ -24,48 +24,48 @@
 \maketitle
 
 \begin{abstract}
-We study the temporal ordering of cumulative absorption at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For a fixed equal-resistance benchmark with equal Robin reactivities and a source at the midpoint, we construct an exact first-mode transform of the normalized cumulative boundary-capture responses. We prove that the ratio of the transformed response derivatives is strictly log-concave on its positive domain, using an exponentially tilted representation, a causal spectral convolution, analytic endpoint estimates, and outward-rounded interval certificates over the full time domain. Its level-set geometry gives a general two-zero bound. The equal-resistance identity and a weighted-average argument for the transformed response ratio sharpen this to exactly one simple positive-time zero of the physical cumulative-capture difference. An archived modal interval certificate places the crossing in \(0.06411105444155<t<0.06411105444156\).
+We investigate the temporal ordering of cumulative capture at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For an equal-resistance benchmark with identical Robin reactivities and a source at the midpoint, we derive an exact first-mode transformation of the normalized cumulative captures. We prove that the ratio of the transformed response derivatives is strictly log-concave on its positive interval. The proof combines exponential tilting, a causal spectral convolution, analytic endpoint estimates, and outward-rounded interval certificates. Strict log-concavity yields a general two-zero bound; the equal-resistance identity and a weighted-average argument sharpen this result to exactly one simple positive-time zero of the physical capture difference. A 112-mode interval certificate locates the crossing in \(0.06411105444155<t<0.06411105444156\).
 \end{abstract}
 
 \noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
 
 \section{Introduction}
 
-Partially reactive boundaries provide a natural model for diffusion-controlled capture. In a finite interval with two reactive walls, the instantaneous fluxes and their time integrals need not have the same ordering at all times. The cumulative captures
+Partially absorbing boundaries provide a natural setting for diffusion-controlled capture. In a finite interval with two reactive walls, the ordering of the instantaneous boundary fluxes can differ from the ordering of their time integrals. The cumulative captures
 \[
  A_L(t)=\kappa\int_0^t p(0,s)\,ds,\qquad
  A_R(t)=\kappa\int_0^t p(1,s)\,ds
 \]
-record the total absorption at the left and right walls up to time \(t\). We ask how often their ordering can change.
+measure the total mass absorbed at the left and right walls by time \(t\). We ask how often this ordering can reverse.
 
-The problem combines multilayer spectral structure with a nonlinear comparison of cumulative responses. Bressloff develops transfer-matrix and renewal descriptions for multilayer diffusion with partially absorbing exterior boundaries, including splitting probabilities \citep{Bressloff2023}. Grebenkov derives the joint law of boundary local times and related first-reaction times for an interval with two reactive endpoints \citep{Grebenkov2020}. Keilson studies log-concavity and log-convexity of passage-time densities \citep{Keilson1971}, while Saumard and Wellner review the convolution theory of log-concave distributions \citep{SaumardWellner2014}. These works provide the multilayer resolvent, two-boundary local-time, and distribution-shape tools used here.
+The analysis draws on several complementary strands of prior work. Bressloff develops transfer-matrix and renewal methods for diffusion in multilayered media with partially absorbing exterior boundaries, including splitting probabilities \citep{Bressloff2023}. Grebenkov derives joint distributions of boundary local times and related first-reaction times for intervals with multiple reactive targets \citep{Grebenkov2020}. Keilson studies log-concavity and log-convexity of diffusion and birth--death passage-time densities \citep{Keilson1971}, and Saumard and Wellner review convolution properties of log-concave distributions \citep{SaumardWellner2014}.
 
-The contribution is an exact first-mode reduction of the two cumulative wall captures and a strict log-concavity theorem for the derivative-response ratio \(r=G_R'/G_L'\). For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), strict log-concavity first gives a two-zero bound through the first-mode transform and two applications of Rolle's theorem. The equal branch resistances then fix the normalized target level at one. A weighted-average identity for \(G_R/G_L\), together with the positive first surviving spectral coefficient, proves that \(A_L-A_R\) has exactly one simple positive-time zero. Its certified bracket is \(0.06411105444155<t_{\rm cross}<0.06411105444156\).
+We derive an exact first-mode reduction of the cumulative captures and prove strict log-concavity of the derivative-response ratio \(r=G_R'/G_L'\). For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), this log-concavity result gives a two-zero bound through the first-mode transformation and two applications of Rolle's theorem. Equal branch resistances set the normalized target level to one. A weighted-average identity for \(G_R/G_L\), together with positivity of the first nonzero spectral coefficient, then proves that \(A_L-A_R\) has exactly one simple positive-time zero. The crossing is certified within \(0.06411105444155<t_{\rm cross}<0.06411105444156\).
 
 \section{Model and benchmark}
 
-We use dimensionless variables \(x=x_{\rm phys}/L\) and \(t=t_{\rm phys}D_{\rm ref}/L^2\), where \(L\) is the interval length and \(D_{\rm ref}\) is a reference diffusivity. Thus the displayed diffusivities are \(D_i/D_{\rm ref}\), and the Robin parameter is \(\kappa_{\rm phys}L/D_{\rm ref}\).
+We nondimensionalize the position and time as \(x=x_{\rm phys}/L\) and \(t=t_{\rm phys}D_{\rm ref}/L^2\), where \(L\) is the interval length and \(D_{\rm ref}\) is a reference diffusivity. The dimensionless diffusivities are \(D_i/D_{\rm ref}\), and the dimensionless Robin parameter is \(\kappa_{\rm phys}L/D_{\rm ref}\).
 
-Let \(p(x,t)\) solve
+Let \(p(x,t)\) denote the solution of
 \begin{equation}
  \partial_t p(x,t)=\partial_x\!\left(D(x)\partial_xp(x,t)\right),
  \qquad 0<x<1,\quad t>0,
  \label{eq:pde}
 \end{equation}
-with initial condition \(p(x,0)=\delta(x-1/2)\). The diffusivity is piecewise constant on three layers of widths \(w_i\):
+with initial condition \(p(x,0)=\delta(x-1/2)\). The diffusivity is piecewise constant across three layers with widths \(w_i\):
 \begin{equation}
  (w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
  \qquad
  (D_1,D_2,D_3)=\left(25,\frac14,1\right).
  \label{eq:benchmark}
 \end{equation}
-At each internal interface, \(p\) and \(D\partial_xp\) are continuous. At the exterior boundaries we impose equal Robin reactivities \(\kappa=4\):
+Across each internal interface, both \(p\) and the diffusive flux \(D\partial_xp\) are continuous. At the two exterior boundaries, we impose identical Robin reactivities, \(\kappa=4\):
 \begin{equation}
  D_1\partial_xp(0,t)=\kappa p(0,t),\qquad
  -D_3\partial_xp(1,t)=\kappa p(1,t).
  \label{eq:robin}
 \end{equation}
-The Green-function derivation of the spectral response factorization, including the boundary resolvent and its Wronskian normalization, is given in the Supplementary Material.
+The Supplementary Material derives the Green function and boundary resolvent and establishes the Wronskian normalization underlying the spectral factorization.
 
 The layer resistances are equal:
 \[
@@ -80,7 +80,7 @@ Including the Robin wall resistance, the two branch resistances are
  \mathcal Q_R=\frac1\kappa+\frac{w_3}{D_3}
  =\frac34.
 \]
-At zero Laplace frequency the boundary resolvent gives
+Evaluating the boundary resolvent at zero Laplace frequency gives
 \[
  A_L(\infty)=\frac{\mathcal Q_R}{\mathcal Q_L+\mathcal Q_R}
  =\frac12,\qquad
@@ -97,32 +97,32 @@ The cumulative captures are
  \Dcap(t)=A_L(t)-A_R(t).
  \label{eq:capture}
 \end{equation}
-Integrating \eqref{eq:pde} over the interval and using the Robin conditions gives the mass balance
+Integrating \eqref{eq:pde} over the interval and applying the Robin conditions yields the mass balance
 \[
 \frac{d}{dt}\int_0^1p(x,t)\,dx
 =-\kappa p(0,t)-\kappa p(1,t).
 \]
-Since the initial mass is one and the finite interval is absorbing, the eventual captures satisfy
+The total mass decays to zero, so integration of this balance gives
 \[
 A_L(\infty)+A_R(\infty)=1.
 \]
-Thus \(A_L\) and \(A_R\) are the two contributions to the total absorbed mass.
+The two cumulative captures therefore partition the unit initial mass.
 
 \section{First-mode transformation and exact response ratio}
 
-Normalize the cumulative responses by their eventual values:
+We normalize the cumulative captures by their eventual values:
 \[
  F_L(t)=\frac{A_L(t)}{A_L(\infty)},\qquad
  F_R(t)=\frac{A_R(t)}{A_R(\infty)},\qquad
  \gamma=\frac{A_L(\infty)}{A_R(\infty)}=1.
 \]
-Let \(\lambda_1>0\) be the first spectral rate and define
+Let \(\lambda_1>0\) denote the lowest spectral rate, and define
 \begin{equation}
  G_L=F_L+\frac{F_L'}{\lambda_1},\qquad
  G_R=F_R+\frac{F_R'}{\lambda_1}.
  \label{eq:G}
 \end{equation}
-Then
+The first-mode transformation then gives
 \begin{equation}
  J(t):=(\partial_t+\lambda_1)\Dcap(t)
  =\lambda_1A_L(\infty)\left(G_L(t)-\frac{G_R(t)}{\gamma}\right).
@@ -134,11 +134,11 @@ The derivative-response ratio is
  \label{eq:rdef}
 \end{equation}
 
-For the spectral factorization, let \(\lambda_n\) be the eigenvalues of the full Sturm--Liouville operator
+To construct the spectral factorization, let \(\lambda_n\) denote the eigenvalues of the full Sturm--Liouville operator
 \[
 \mathcal A u=-(D(x)u'(x))'
 \]
-with the interface conditions of the diffusion problem and the two Robin boundary conditions in \eqref{eq:robin}. Define \(L_i\) as the eigenvalues of the left half-interval problem on \((0,1/2)\), with the left Robin condition and a Dirichlet condition at \(x=1/2\). Define \(R_i\) as the eigenvalues of the right half-interval problem on \((1/2,1)\), with a Dirichlet condition at \(x=1/2\) and the right Robin condition. At the internal layer interface, each half-interval eigenfunction and its diffusive flux are continuous. All three spectra are listed in increasing order, with multiplicity.
+with the interface conditions of the diffusion problem and the two Robin boundary conditions in \eqref{eq:robin}. Let \(L_i\) denote the eigenvalues of the left half-interval problem on \((0,1/2)\), with the left Robin condition and a Dirichlet condition at \(x=1/2\). Similarly, let \(R_i\) denote the eigenvalues of the right half-interval problem on \((1/2,1)\), with a Dirichlet condition at \(x=1/2\) and the right Robin condition. At the material interface within either half-interval, the eigenfunction and its diffusive flux are continuous. We list each spectrum in increasing order, counting multiplicity.
 
 Set
 \[
@@ -151,38 +151,34 @@ where the benchmark has \(a<c<b\). Let
  \qquad
  \widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}.
 \]
-Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu_{\rm ker}\) denote the inverse Laplace objects defined by
+Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu_{\rm ker}\) be the causal inverse-Laplace transforms defined by
 \[
 \widehat k(s)=\frac{K(s)}{s+c},\qquad
 \widehat\nu_{\rm ker}(s)=\widehat\nu(s),
 \]
-so that the convolution identity below is an exact Laplace-product identity. Set \(M_X=K(-c)\) and \(M_Z=\widehat\nu(-c)\). The min--max ordering
-\(\lambda_{i+1}\le R_i\) gives the normalized tilted product associated with
-\(K\) a probability-law representation. Denote the corresponding variable by
-\(X_c\), with CDF \(F_X\). The second product defines the causal convolution factor \(\nu_c\), normalized by \(M_Z\), with Laplace transform
+These definitions give the exact Laplace-product convolution identity used below. Set \(M_X=K(-c)\) and \(M_Z=\widehat\nu(-c)\). The min--max ordering \(\lambda_{i+1}\le R_i\) shows that the exponentially tilted product associated with \(K\) is the Laplace transform of a probability law. Denote the corresponding random variable by \(X_c\), and its CDF by \(F_X\). The second product defines the normalized causal convolution factor \(\nu_c\), whose Laplace transform is
 \[
  \widehat{\nu_c}(s)=\frac{\widehat\nu(s-c)}{M_Z}.
 \]
-The normalized cumulative response associated with the right transformed
-derivative is
+The normalized cumulative response associated with the right transformed derivative is therefore
 \[
  F_T=F_X*\nu_c.
 \]
 \begin{lemma}[Log-concavity of the left tilted CDF]
-The CDF \(F_X\) is log-concave on \((0,\infty)\). Consequently,
+The CDF \(F_X\) is log-concave on \((0,\infty)\). Combining these identities gives
 \[
 h_X'(t)=(\log F_X(t))''\le0.
 \]
 \end{lemma}
 \begin{proof}
-Put \(\eta_i=\lambda_{i+1}-c\) and \(\rho_i=R_i-c\). The min--max comparison gives \(0<\eta_i\le\rho_i\), and each factor of the tilted Laplace product has the representation
+Set \(\eta_i=\lambda_{i+1}-c\) and \(\rho_i=R_i-c\). The min--max comparison gives \(0<\eta_i\le\rho_i\), so each factor of the tilted Laplace product can be written as
 \[
 \frac{1+s/\rho_i}{1+s/\eta_i}
 =\frac{\eta_i}{\rho_i}
 +\left(1-\frac{\eta_i}{\rho_i}\right)
 \frac{\eta_i}{s+\eta_i}.
 \]
-It is therefore the Laplace transform of a zero-inflated exponential law. Its CDF is
+This is the Laplace transform of a zero-inflated exponential distribution, whose CDF is
 \[
 F_i(t)=1-\left(1-\frac{\eta_i}{\rho_i}\right)e^{-\eta_i t},
 \qquad
@@ -190,16 +186,14 @@ F_i(t)=1-\left(1-\frac{\eta_i}{\rho_i}\right)e^{-\eta_i t},
 =-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
 {\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
 \]
-Thus each factor has a log-concave CDF. The DRHR convolution-closure theorem, as stated in \citep[Corollary~1.B.33]{ShakedShanthikumar1994}, implies log-concavity of the CDF of every finite convolution. The finite convolutions converge weakly to the tilted law defining \(F_X\); their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Passing the defining log-concavity inequality to the limit proves the claim.
+Each factor therefore has a log-concave CDF. By the DRHR convolution-closure theorem \citep[Corollary~1.B.33]{ShakedShanthikumar1994}, the CDF of every finite convolution is also log-concave. These finite convolutions converge weakly to the tilted law defining \(F_X\), and their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Taking the limit in the log-concavity inequality proves the result.
 \end{proof}
 
-The exponential tilt of the probability measure with Laplace transform
-\(K\) has normalizing constant \(M_X=K(-c)\). Its cumulative distribution
-therefore has Laplace transform
+The exponential tilt of the probability measure with Laplace transform \(K\) has normalizing constant \(M_X=K(-c)\). The resulting CDF therefore has Laplace transform
 \[
 \widehat F_X(s)=\frac{K(s-c)}{M_Xs}.
 \]
-The corresponding identity for the right response is
+The corresponding transform for the right response is
 \[
 \widehat F_T(s)=
 \frac{K(s-c)\widehat\nu(s-c)}{M_XM_Zs}.
@@ -211,17 +205,11 @@ These formulas give
 \mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
 =\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
-The min--max argument establishes the probability-law representation of
-\(X_c\). The right factor enters through its exact causal Laplace-product
-convolution. The normalized right-response function \(F_T\), together with
-the derivative combinations entering \(h_T\), is evaluated directly from the
-corrected CDF transfer and the outward-rounded CDF-moment certificates in the
-Supplementary Material.
-We use \(F_X,F_T\) for these normalized cumulative-response functions and set
+Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the corrected CDF transfer and the outward-rounded CDF-moment certificates in the Supplementary Material. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
 \[
  h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
 \]
-The convolution identities are
+The corresponding convolution identities are
 \[
  k(t)=M_Xe^{-ct}F_X(t),\qquad
  (\nu_{\rm ker}*k)(t)=M_XM_Ze^{-ct}F_T(t),
@@ -248,18 +236,18 @@ In particular,
  \label{eq:GLpositive}
 \end{equation}
 
-By the certified reverse-hazard gap \(\Delta=h_X'-h_T'>0\) and the preceding lemma,
+The preceding lemma gives \(h_X'\le0\), while the certified reverse-hazard gap satisfies \(\Delta=h_X'-h_T'>0\) for all \(t>0\). Hence
 \[
 h_T'(t)=h_X'(t)-\Delta(t)<0\qquad(t>0).
 \]
-Thus \(h_T\) is strictly decreasing and has a unique crossing of \(\alpha\), denoted by \(t_\star\). The certified bracket is
+Thus \(h_T\) decreases strictly and crosses \(\alpha\) at a unique time \(t_\star\). Its certified bracket is
 \begin{equation}
  0.10462124<t_\star<0.10462125.
  \label{eq:tstar}
 \end{equation}
 The corrected CDF transfer gives \(F_T>0\) and \(M_Z>0\). It follows from \eqref{eq:exact-r} that \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
 
-The optical endpoint asymptotics are
+The short-time optical asymptotics are
 \[
  F_T(t)\sim C_Tt^{-1/2}e^{-\beta_T/t},\qquad
  F_X(t)\sim C_Xt^{-1/2}e^{-\beta_X/t},
@@ -269,7 +257,7 @@ where
  \beta_T=\frac1{16},\qquad \beta_X=\frac{49}{1936},
  \qquad \beta_T-\beta_X=\frac9{242}>0.
 \]
-The reverse-hazard quotient in \eqref{eq:exact-r} has a finite positive limit, whereas \(F_T/F_X\to0\). Thus
+The reverse-hazard quotient in \eqref{eq:exact-r} tends to a finite positive limit, whereas \(F_T/F_X\to0\). It follows that
 \begin{equation}
  \lim_{t\downarrow0}r(t)=0.
  \label{eq:rzero}
@@ -277,7 +265,7 @@ The reverse-hazard quotient in \eqref{eq:exact-r} has a finite positive limit, w
 
 \section{Curvature decomposition and strict log-concavity}
 
-Differentiating \eqref{eq:exact-r} gives
+Differentiating \eqref{eq:exact-r} yields
 \begin{equation}
  (\log r)''=-\Drev+\Rcap,
  \qquad \Drev=h_X'-h_T',
@@ -289,7 +277,7 @@ where
  R_X&=-(\log(h_X+\beta))'',\\
  \Rcap&=R_T+R_X.
 \end{align}
-The proof establishes
+We establish
 \begin{equation}
  \Drev(t)>0\quad(t>0),\qquad
  \Rcap(t)<0\quad(0<t<t_\star).
@@ -300,9 +288,9 @@ The proof establishes
 
 \subsection{Certified sign coverage}
 
-The reverse-hazard gap \(\Drev\) is covered on the full positive half-line by an analytic optical-origin estimate, geometric and adaptive rational interval covers, a uniform rational cover, and a late scalar comparison. These estimates establish \(\Drev(t)>0\) for every \(t>0\).
+We certify the reverse-hazard gap \(\Drev\) on the entire positive half-line using an analytic optical-origin estimate, geometric and adaptive rational interval covers, a uniform rational cover, and a late-time scalar comparison. Together, these bounds give \(\Drev(t)>0\) for every \(t>0\).
 
-The final-curvature component \(\Rcap\) is covered by the following partition:
+The following partition certifies the final-curvature component \(\Rcap\):
 \begin{center}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.29\linewidth}
@@ -324,36 +312,33 @@ Here
  A_T=-h_T',\quad H_2=h_T'',\quad
  g_T=h_T-\alpha,\quad \Xi_T=A_T^2-g_TH_2.
 \]
-The identities
+These identities,
 \[
  A_T'=-H_2,\qquad
  \Xi_T'=-A_TH_2-g_TH_3,\qquad
- g_T(t)=\int_t^{t_\star}A_T(s)\,ds
+ g_T(t)=\int_t^{t_\star}A_T(s)\,ds,
 \]
-give \(g_T>0\) and
+imply \(g_T>0\) and
 \[
  R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
 
 
-The corrected T-component cover uses 450 rational panels on
+The T-component sign is certified on 450 rational panels covering
 \[
  \left[\frac{1225}{20449},0.10462125\right].
 \]
-On every panel, the outward mean-value bounds give
+On each panel, outward-rounded mean-value bounds give
 \[
  H_2>2432.0168606317,\qquad
  \Xi_T>518.1657763921.
 \]
-At the upper threshold-bracket endpoint, \(A_T>61.1017112\). Since
-\(A_T'=-H_2<0\), this proves \(A_T>0\) to the left of that endpoint.
-The threshold bracket gives the unique zero of \(g_T=h_T-\alpha\), and hence
+At the upper endpoint of the threshold bracket, \(A_T>61.1017112\). Because \(A_T'=-H_2<0\), \(A_T\) is positive throughout the interval to its left. The threshold bracket identifies the unique zero of \(g_T=h_T-\alpha\), so
 \[
  g_T(t)=\int_t^{t_\star}A_T(s)\,ds>0
  \qquad (t<t_\star).
 \]
-Therefore \(R_T=-\Xi_T/g_T^2<0\). The analytic X-component estimate supplies
-\(R_X<0\) throughout this interval.
+Consequently, \(R_T=-\Xi_T/g_T^2<0\). The analytic estimate for the \(X\)-component gives \(R_X<0\) on the same interval.
 
 \begin{proposition}[Certified sign inequalities]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
@@ -363,7 +348,7 @@ For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
 \]
 \end{proposition}
 \begin{proof}
-The first inequality follows from the analytic optical-origin estimate, the three corrected CDF-moment interval covers, and the late scalar comparison. The second follows from the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover combined with the analytic \(X\)-component bound. The exact interval partitions and certified margins are listed in the Supplementary Material.
+The first inequality is established by the analytic optical-origin estimate, the three corrected CDF-moment interval covers, and the late-time scalar comparison. The second follows from the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover, together with the analytic bound for the \(X\)-component. The Supplementary Material gives the complete interval partitions and certified margins.
 \end{proof}
 
 \begin{theorem}[Strict log-concavity]
@@ -374,11 +359,11 @@ For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-respons
 In particular, \(r\) has a unique strict maximum on this interval.
 \end{theorem}
 \begin{proof}
-The exact response factorization gives
+The exact factorization yields
 \[
 (\log r)''=-\Delta+\mathcal R.
 \]
-The full-half-line reverse-hazard certificate establishes \(\Delta(t)>0\) for every \(t>0\). The adjacent optical and interval-arithmetic certificates establish \(\mathcal R(t)<0\) for every \(0<t<t_\star\). Hence \((\log r)''<0\) throughout the positive domain. Since \(r(0+)=r(t_\star)=0\) and \(r>0\) in between, strict log-concavity gives a unique strict maximum.
+The full-half-line certificate gives \(\Delta(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathcal R(t)<0\) for \(0<t<t_\star\). Therefore \((\log r)''<0\) throughout the positive interval. Since \(r(0+)=r(t_\star)=0\) and \(r\) is positive between these endpoints, it has a unique strict maximum.
 \end{proof}
 
 \section{Level-set bound and first-mode Rolle reduction}
@@ -388,14 +373,14 @@ Let \(r\) be positive and strictly log-concave on \((0,t_\star)\), with
 \(r(0+)=r(t_\star)=0\), and \(r(t)<0\) for \(t>t_\star\). Then, for every \(\gamma>0\), the equation \(r(t)=\gamma\) has at most two distinct solutions on \((0,\infty)\).
 \end{lemma}
 \begin{proof}
-Set \(f(t)=\log r(t)\) on \((0,t_\star)\). If \(r(t)=\gamma\) had three distinct solutions \(t_1<t_2<t_3\), then \(f(t_j)=\log\gamma\) at all three points. Strict concavity would give
+Set \(f(t)=\log r(t)\) on \((0,t_\star)\). Suppose that \(r(t)=\gamma\) has three distinct solutions \(t_1<t_2<t_3\). Then \(f(t_j)=\log\gamma\) for \(j=1,2,3\), and strict concavity gives
 \[
 f(t_2)>
 \frac{t_3-t_2}{t_3-t_1}f(t_1)
 +\frac{t_2-t_1}{t_3-t_1}f(t_3)
 =\log\gamma,
 \]
-a contradiction. For \(t\ge t_\star\), \(r(t)\le0<\gamma\). Thus there are at most two positive-time solutions.
+a contradiction. For \(t\ge t_\star\), \(r(t)\le0<\gamma\), so no additional solutions occur. Hence the equation has at most two positive-time solutions.
 \end{proof}
 
 \begin{proposition}[General two-zero bound]
@@ -406,7 +391,7 @@ For the three-layer benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the physic
 has at most two distinct zeros for \(t>0\). Hence the cumulative-capture ordering of the two walls can reverse at most twice.
 \end{proposition}
 \begin{proof}
-Fix \(\gamma=A_L(\infty)/A_R(\infty)>0\) and define
+Let \(\gamma=A_L(\infty)/A_R(\infty)>0\) and define
 \[
  H(t)=G_R(t)-\gamma G_L(t).
 \]
@@ -414,14 +399,14 @@ By \eqref{eq:rdef},
 \[
  H'(t)=G_L'(t)(r(t)-\gamma).
 \]
-Since \(G_L'>0\), the preceding lemma shows that \(H'\) has at most two distinct positive-time zeros. Also \(H(0)=0\). If \(H\) had three distinct positive-time zeros, Rolle's theorem applied between these zeros and \(0\) would force at least three positive-time zeros of \(H'\), a contradiction. Thus \(H\), and hence \(J\) by \eqref{eq:firstmode}, has at most two positive-time zeros.
+Because \(G_L'>0\), the preceding lemma implies that \(H'\) has at most two distinct positive-time zeros. Since \(H(0)=0\), three distinct positive-time zeros of \(H\) would, by Rolle's theorem, force at least three positive-time zeros of \(H'\). This contradiction shows that \(H\), and therefore \(J\) by \eqref{eq:firstmode}, has at most two positive-time zeros.
 
 Finally,
 \[
  \frac{d}{dt}\left(e^{\lambda_1t}\Dcap(t)\right)
  =e^{\lambda_1t}J(t).
 \]
-Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would force at least three positive-time zeros of \(J\), again contradicting the preceding bound. The proposition follows.
+Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would similarly force at least three positive-time zeros of \(J\), contradicting the bound above. This proves the proposition.
 \end{proof}
 
 \section{Exact crossing count for the equal-resistance benchmark}
@@ -430,7 +415,7 @@ Set
 \[
  S(t)=\frac{G_R(t)}{G_L(t)},\qquad t>0.
 \]
-The positive heat kernel gives \(F_L,F_R,F_L',F_R'>0\) for \(t>0\), hence \(G_L,G_R>0\). Also \(G_L(0)=G_R(0)=0\), \(G_L'>0\), and \(G_R'=rG_L'\). Therefore
+Positivity of the heat kernel gives \(F_L,F_R,F_L',F_R'>0\) for \(t>0\), and hence \(G_L,G_R>0\). Moreover, \(G_L(0)=G_R(0)=0\), \(G_L'>0\), and \(G_R'=rG_L'\). Thus
 \[
  S(t)=
  \frac{\displaystyle\int_0^t r(u)G_L'(u)\,du}
@@ -438,34 +423,22 @@ The positive heat kernel gives \(F_L,F_R,F_L',F_R'>0\) for \(t>0\), hence \(G_L,
  \qquad
  S'(t)=\frac{G_L'(t)}{G_L(t)}[r(t)-S(t)].
 \]
-Thus \(S\) is the weighted historical average of \(r\). In particular,
-\(S(0+)=0\), while \(S(\infty)=1\) because \(G_L,G_R\to1\).
+Thus \(S\) is the weighted average of \(r\) over the interval \((0,t)\). In particular, \(S(0+)=0\), and \(S(\infty)=1\) because \(G_L,G_R\to1\).
 
-Strict log-concavity of \(r\), together with \(r(0+)=r(t_\star)=0\),
-gives a unique maximizer \(t_m\in(0,t_\star)\), with
-\(r'>0\) on \((0,t_m)\) and \(r'<0\) on \((t_m,t_\star)\).
+Because \(r\) is strictly log-concave and vanishes at both endpoints of \((0,t_\star)\), it has a unique maximizer \(t_m\in(0,t_\star)\). Accordingly, \(r'>0\) on \((0,t_m)\) and \(r'<0\) on \((t_m,t_\star)\).
 Define
 \[
  B(t)=G_L(t)[r(t)-S(t)]=G_L(t)r(t)-G_R(t).
 \]
-Differentiating and using \(G_R'=rG_L'\) gives
+Differentiating \(B\) and using \(G_R'=rG_L'\) yields
 \[
  B'(t)=G_L(t)r'(t).
 \]
-Moreover, \(B(0+)=0\), \(B\) is strictly increasing on
-\((0,t_m)\), and strictly decreasing on \((t_m,t_\star)\). At the
-right endpoint,
+Since \(B(0+)=0\), the derivative identity shows that \(B\) increases strictly on \((0,t_m)\) and decreases strictly on \((t_m,t_\star)\). At the right endpoint,
 \[
  B(t_\star)=-G_L(t_\star)S(t_\star)<0.
 \]
-Hence \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\).
-For \(t\ge t_\star\), \(r(t)<0<S(t)\), so \(S'(t)<0\) there as well.
-It follows that \(S\) strictly increases up to \(t_S\) and strictly
-decreases thereafter. Since this decrease is strict and \(S(\infty)=1\),
-we have \(S(t)>1\) for every finite \(t\ge t_S\), in particular
-\(S(t_S)>1\). Together with \(S(0+)=0\) and strict increase on
-\((0,t_S)\), this gives exactly one upward crossing of the level \(1\),
-at a point \(t_0\in(0,t_S)\).
+Therefore \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\). For \(t\ge t_\star\), \(r(t)<0<S(t)\), which gives \(S'(t)<0\). Thus \(S\) increases strictly on \((0,t_S)\) and decreases strictly for \(t>t_S\). Because \(S\) decreases strictly to the limit \(1\), it satisfies \(S(t)>1\) for every finite \(t\ge t_S\). In particular, \(S(t_S)>1\). Since \(S(0+)=0\) and \(S\) increases strictly on \((0,t_S)\), it crosses the level \(1\) exactly once, from below, at a point \(t_0\in(0,t_S)\).
 
 \begin{theorem}[Exactly one simple capture-order reversal]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
@@ -481,23 +454,20 @@ Because \(\gamma=1\), the first-mode identity becomes
  J(t)=\frac{\lambda_1}{2}[G_L(t)-G_R(t)]
  =\frac{\lambda_1}{2}G_L(t)[1-S(t)].
 \]
-The unique upward crossing of \(S=1\) shows that \(J\) is positive
-before \(t_0\) and negative after \(t_0\). For
+The unique upward crossing of \(S=1\) implies that \(J\) is positive for \(t<t_0\) and negative for \(t>t_0\). Define
 \[
- Y(t)=e^{\lambda_1t}\Dcap(t),
+ Y(t)=e^{\lambda_1t}\Dcap(t).
 \]
-we have \(Y'(t)=e^{\lambda_1t}J(t)\). Therefore \(Y\) strictly
-increases from \(Y(0)=0\) up to \(t_0\), then strictly decreases.
+Then \(Y'(t)=e^{\lambda_1t}J(t)\), so \(Y\) increases strictly from \(Y(0)=0\) to \(t_0\) and decreases strictly thereafter.
 
-Let \(\phi_n\) be the real \(L^2(0,1)\)-normalized eigenfunctions of
-the Robin operator. The spectral expansion is
+Let \(\phi_n\) be real eigenfunctions of the Robin operator, normalized in \(L^2(0,1)\). The spectral expansion reads
 \[
  \Dcap(t)=-\sum_{n\ge1}c_ne^{-\lambda_nt},\qquad
  c_n=\frac{\kappa}{\lambda_n}\phi_n(1/2)
        [\phi_n(0)-\phi_n(1)],
 \]
 where the constant term vanishes because \(A_L(\infty)=A_R(\infty)\).
-The archived interval certificate gives
+The interval certificate gives
 \[
  0.08360<c_1<0.08361.
 \]
@@ -505,15 +475,12 @@ Consequently,
 \[
  \lim_{t\to\infty}Y(t)=-c_1<0.
 \]
-Thus the decreasing branch of \(Y\) crosses zero exactly once.
-At that zero \(Y'<0\), so the crossing is simple. The archived
-112-mode interval expansion also certifies the displayed bracket by
-opposite endpoint signs.
+The decreasing branch of \(Y\) therefore crosses zero exactly once. At the crossing, \(Y'<0\), so the zero is simple. The 112-mode interval expansion certifies the stated bracket through opposite signs at its endpoints.
 \end{proof}
 
 \section{Discussion}
 
-For the fixed equal-resistance three-layer benchmark, the strict log-concavity of \(r\) gives a general level-set bound, while the weighted-average structure of \(G_R/G_L\) and the positive first modal coefficient determine the exact physical count: one simple capture-order reversal. The crossing is enclosed in a certified interval of width \(10^{-14}\).
+For this equal-resistance three-layer benchmark, strict log-concavity of \(r\) yields a general level-set bound, while the weighted-average structure of \(G_R/G_L\) and the positive first modal coefficient determine the exact physical count: one simple capture-order reversal. The crossing time is certified within an interval of width \(10^{-14}\).
 
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
