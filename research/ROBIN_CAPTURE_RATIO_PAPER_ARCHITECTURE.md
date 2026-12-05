@@ -351,3 +351,26 @@ The main text should contain the exact identities, the sign logic, the six-inter
 ## 10. Submission gate
 
 The mathematical result is closed. The next manuscript-stage gate is a source-level consistency audit of the model section and exact transform derivation against the spectral definitions and the archived root/residue data, followed by construction of a single clean manuscript source and bibliography. The repository currently contains the theorem and proof architecture in Markdown; no TeX manuscript is present on this branch. Manuscript compilation and journal formatting therefore remain pending.
+
+
+## 11. Source-level benchmark audit
+
+The repository source tree contains more than one three-layer benchmark. The paper's fixed \(\kappa=4\) benchmark must use the exact parameter tuple
+\[
+(w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
+\qquad
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),
+\qquad \kappa=4.
+\]
+The exact transfer-matrix implementation in research/robin_spectral_base.py uses this tuple and constructs the characteristic functions
+\[
+\mathcal F(k)=p(k)+4y(k),\qquad
+\mathcal R(k)=\cos(k/2)+4\sin(k/2)/k.
+\]
+It computes the global and right-half spectra, then constructs the shifted spectral rates and residue arrays used by the tilted-CDF reduction.
+
+The file research/spectral.py is a different benchmark: it sets \(\kappa=6.5\), widths \((0.0868,0.4132,0.5)\), and diffusivities \((0.04,1.1,1)\). It belongs to the separate late-triple project and must not be used to populate the present paper's benchmark table, roots, residues, or numerical parameters.
+
+The frozen \(\kappa=4\) theorem input and output independently record the intended benchmark and the strict-log-concavity result. The model-source audit therefore fixes robin_spectral_base.py as the source-level benchmark implementation and explicitly excludes spectral.py from this manuscript's computational provenance.
+
+The exact response transform and the first-mode/Rolle reduction are already recorded in ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md and ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md. The next source audit should compare the symbolic definitions of the left/right factor products and their residues against the corresponding construction in robin_spectral_base.py, then record the precise root/residue arrays and hashes used by the manuscript. Do not substitute finite-mode exploratory spectra for the archived interval-certified arrays.
