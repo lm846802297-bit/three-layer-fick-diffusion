@@ -104,18 +104,29 @@ The derivative-response ratio is
  \label{eq:rdef}
 \end{equation}
 
-For the spectral factorization, write
+For the spectral factorization, let \(\lambda_n\) be the eigenvalues of the full Sturm--Liouville operator
+\[
+\mathcal A u=-(D(x)u'(x))'
+\]
+with the interface conditions of the diffusion problem and the two Robin boundary conditions in \eqref{eq:robin}. Define \(L_i\) as the eigenvalues of the left half-interval problem on \((0,1/2)\), with the left Robin condition and a Dirichlet condition at \(x=1/2\). Define \(R_i\) as the eigenvalues of the right half-interval problem on \((1/2,1)\), with a Dirichlet condition at \(x=1/2\) and the right Robin condition. At the internal layer interface, each half-interval eigenfunction and its diffusive flux are continuous. All three spectra are listed in increasing order, with multiplicity.
+
+Set
 \[
  a=L_1,\qquad c=\lambda_2,\qquad b=R_1,\qquad
  \alpha=c-a,\qquad \beta=b-c,
 \]
-where \(L_i\) and \(R_i\) denote the left-half and right-half spectral rates in the factorization of the boundary response. Let
+where the benchmark has \(a<c<b\). Let
 \[
  K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
  \qquad
- \widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i},
+ \widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}.
 \]
-and set \(M_X=K(-c)\), \(M_Z=\widehat\nu(-c)\). The min--max ordering
+Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu\) denote the inverse Laplace objects defined by
+\[
+\widehat k(s)=\frac{K(s)}s,\qquad
+\widehat\nu_{\rm ker}(s)=\widehat\nu(s),
+\]
+so that the convolution identity below is an exact Laplace-product identity. Set \(M_X=K(-c)\), \(M_Z=\widehat\nu(-c)$. The min--max ordering
 \(\lambda_{i+1}\le R_i\) gives the normalized tilted product associated with
 \(K\) a probability-law representation. Denote the corresponding variable by
 \(X_c\), with CDF \(F_X\). The second product defines an algebraically normalized
