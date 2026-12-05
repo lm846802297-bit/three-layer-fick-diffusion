@@ -232,7 +232,7 @@ give \(g_T>0\) and
 \[
  R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
-The analytic X-component estimate supplies \(R_X<0\) on this interval. The threshold-neighborhood certificate completes the right endpoint.
+
 
 The corrected T-component cover uses 450 rational panels on
 \[
@@ -296,7 +296,7 @@ The theorem bounds all distinct positive-time zeros, including tangencies, and t
 
 \section*{Reproducibility statement}
 
-The continuous sign certificates, panel ledgers, interval-arithmetic inputs and outputs, source fingerprints, runtime metadata, and independent tail-average certificate are archived in the project repository:
+The continuous sign certificates, panel ledgers, interval-arithmetic inputs and outputs, source fingerprints, runtime metadata, and corrected 778-box and 450-panel curvature ledgers are archived in the project repository:
 \url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}.
 The interval certificates use the frozen outward enclosures in \texttt{robin\_threshold\_cdf\_moment\_support.py}, including interval constants for the spectral factors and an explicit raw-moment error radius. The finite root scan and residue construction in \texttt{robin\_spectral\_base.py} provide the benchmark spectral implementation and diagnostic data; their floating-point root scan is not itself the interval proof. The separate \(\kappa=6.5\) diagnostic script is not part of this paper's benchmark.
 
