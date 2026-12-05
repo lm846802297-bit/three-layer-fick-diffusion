@@ -224,6 +224,62 @@ and hence
 \]
 This identifies \(F_T\) with the normalized right-response function in the main text. Its positivity and the moment combinations used in \(h_T\) are established directly by the corrected CDF transfer and the outward-rounded certificates. In particular, the corrected transfer establishes \(F_T(t)>0\) for \(t>0\). For \(s>c\), both \(K(s-c)\) and \(\widehat\nu(s-c)\) are positive term by term in their canonical products. The transform identity for \(F_T\) therefore also gives \(M_Z>0\).
 
+\subsection{Hyperbolic transfer used by the CDF-moment certificates}
+
+For the benchmark, let \(q\) denote the square-root contour variable and put \(h=q^{-1}\). Define the round-trip propagation factors and reflection factors
+\[
+e_1=e^{-5q/33},\qquad e_2=e^{-16q/33},\qquad e_3=e^{-q},
+\]
+\[
+r_0=\frac{1-\frac45h}{1+\frac45h},\qquad
+r_3=\frac{1-4h}{1+4h}.
+\]
+The layer-1/layer-2 and layer-2/layer-3 impedance-reflection coefficients are \(9/11\) and \(-1/3\), respectively. Set
+\[
+x=r_0e_1,\qquad n_1=1-\frac9{11}x,\qquad
+r_2=\frac{x-\frac9{11}}{n_1}e_2,
+\]
+\[
+N(q)=n_1\left[
+1+\frac{r_2}{3}-\left(\frac13+r_2\right)r_3e_3
+\right].
+\]
+The normalized left CDF contour transfer and the logarithmic right-factor increment are
+\[
+U_X(q)=
+\frac{(1+\lambda_1h^2)(1+r_3e_3)}
+{(1+\frac45h)(1+R_1h^2)N(q)},
+\]
+\[
+\ell_Z(q)=
+\log\frac{1+\frac45h}{1+4h}
++\log\frac{1+R_1h^2}{1+L_1h^2}
++\log n_1+\log(1+r_2)-\log(1+r_3e_3).
+\]
+For the interval-moment continuation, define
+\[
+\mathcal U_\theta(q)=U_X(q)e^{\theta\ell_Z(q)},
+\qquad 0\le\theta\le1.
+\]
+Only the endpoints have the direct response interpretations: \(\mathcal U_0=U_X\) and \(\mathcal U_1=U_T\). The logarithm branches are continued from positive real \(q\) along the inversion contour.
+
+At \(\theta=1\), cancellation of the intermediate factors gives the explicit hyperbolic transfer
+\[
+U_T(q)=
+\frac{1+\lambda_1h^2}{(1+4h)(1+L_1h^2)}
+\frac{1+r_2}
+{1+\frac{r_2}{3}-(\frac13+r_2)r_3e_3}.
+\]
+Equivalently, in terms of the characteristic functions from the transfer-matrix construction,
+\[
+\boxed{
+U_T(q)=
+\frac34\frac{q^2+\lambda_1}{q^2+L_1}\,
+q e^{q/2}\frac{Y_L(q^2)}{W(q^2)}.
+}
+\]
+This is the direct right-wall resolvent transfer used to validate the interval-moment implementation. In particular, the Wronskian denominator fixes the final logarithmic term as \(-\log(1+r_3e_3)\); this sign makes the \(\theta=1\) factor agree with the direct resolvent. The outward-rounded contour certificates evaluate this exact transfer and its required moment derivatives.
+
 \section{Exact curvature identities}
 
 With \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), define
