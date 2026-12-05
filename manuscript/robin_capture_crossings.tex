@@ -141,7 +141,7 @@ Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu_{\rm ker}\) 
 so that the convolution identity below is an exact Laplace-product identity. Set \(M_X=K(-c)\) and \(M_Z=\widehat\nu(-c)\). The min--max ordering
 \(\lambda_{i+1}\le R_i\) gives the normalized tilted product associated with
 \(K\) a probability-law representation. Denote the corresponding variable by
-\(X_c\), with CDF \(F_X\). The second product defines an algebraically normalized
+\(X_c\), with CDF \(F_X\). The second product defines an algebraically normalized causal
 convolution factor \(\nu_c\), with Laplace transform
 \[
  \widehat{\nu_c}(s)=\frac{\widehat\nu(s-c)}{M_Z}.
@@ -171,13 +171,13 @@ These formulas give
 \]
 The min--max argument above establishes the probability-law representation of
 \(X_c\). It is used only for this left factor. The right factor \(\nu_c\) is
-used through its exact Laplace-product identity; the additional ordering
-\(R_i\le L_i\) for all \(i\ge2\), which would give it a separate probability-law
-representation, is not assumed. The function \(F_T\) is the normalized
-right-response function obtained from the exact CDF transfer. Its positivity
-and the derivative combinations entering \(h_T\) are handled by the direct
-outward-rounded CDF-moment certificates described in Section~4 and the
-Supplementary Material.
+the normalized causal inverse-Laplace convolution factor; it need not be a
+probability measure. The additional ordering \(R_i\le L_i\) for all \(i\ge2\)
+would provide such a representation, but is not assumed. The function \(F_T\)
+is the normalized right-response function obtained from the exact Green
+factorization. Its positivity and the derivative combinations entering
+\(h_T\) are established directly by the corrected CDF transfer and the
+outward-rounded CDF-moment certificates in the Supplementary Material.
 We use \(F_X,F_T\) for these normalized cumulative-response functions and set
 \[
  h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
