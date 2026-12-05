@@ -42,10 +42,31 @@
   },
   "scope": {
     "theorem": "R(t)<0 for every 0<t<t_star",
-    "t_star_bracket": ["0.115214306249", "0.115214326249"],
+    "t_star_bracket": [
+      "0.115214306249",
+      "0.115214326249"
+    ],
     "full_domain_closed": true,
     "tail_average_role": "independent alternative direct-curvature certificate on [0.07,0.114]",
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
+  },
+  "native_execution": {
+    "script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+    "output_sha256": "8a26bea34acd6581fa3de1cb0fadbb415cb027e6e7ac39ad45ad3981e4cd63dd",
+    "description": "Exact local audit source and output from the ChatGPT Linux execution."
+  },
+  "repository_reproduction": {
+    "script_git_blob_sha1": "d3cde89c2f93192a2043112cfed9b9a74d292beb",
+    "output_git_blob_sha1": "68df0be44bdced01b257953b6288528ba31ff1e8",
+    "description": "Compact repository reproduction script and audit summary; these committed files are not byte-identical to the native local audit files."
+  },
+  "coverage": {
+    "full_domain_theorem": "R(t)<0 for every 0<t<t_star",
+    "canonical_remaining_interval": "[1/256,0.114]",
+    "lower_subinterval_already_closed_by": "1210-panel direct total-curvature cover on [1/256,0.07]",
+    "upper_subinterval_primary_method": "440-panel T-shape cover on [0.07,0.114]",
+    "upper_subinterval_independent_method": "440-panel tail-average quadratic cover on [0.07,0.114]",
+    "threshold_interval": "[0.114,t_star)"
   }
 }
