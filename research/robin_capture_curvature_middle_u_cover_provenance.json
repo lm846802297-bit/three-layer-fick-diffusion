@@ -1,105 +1,75 @@
 {
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
-  "branch": "fix/first-edge-transfer-factor-2026-12-04",
-  "artifact": "Continuous curvature certificate on [1/256,0.0675]",
-  "status": "PASS_MIDDLE_CURVATURE_CONTINUOUS_COVER",
-  "hash_scheme": "Git blob SHA-1 identifies exact committed repository bytes; SHA-256 identifies exact local native artifacts.",
-  "repository_files": {
-    "driver": {
-      "path": "research/robin_capture_curvature_middle_u_cover.py",
-      "git_blob_sha1": "b20585c552d4b9c2050ccc9980734e41e95ce118",
-      "local_sha256": "a16f8a91c3b6d7cf1f9f58b8bb480c9ac7cb6ea18bab5ff115c3d596f132be90"
-    },
-    "moment_support": {
-      "path": "research/robin_threshold_cdf_moment_support.py",
-      "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df",
-      "local_sha256": "b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441"
-    },
-    "input": {
-      "path": "research/robin_capture_curvature_middle_u_cover_input.json",
-      "git_blob_sha1": "711ae2dbefe9c9da03327e999a83fafa8b6288e5"
-    },
-    "aggregate_output": {
-      "path": "research/robin_capture_curvature_middle_u_cover_output.json",
-      "git_blob_sha1": "a1f3f92a2111cd84cad40452ad4c6ad423942086"
-    },
-    "report": {
-      "path": "research/ROBIN_CAPTURE_MIDDLE_CURVATURE_CONTINUOUS_CERTIFICATE.md",
-      "git_blob_sha1": "539fd513227c0f5fa42824be05e19b8ba30c8417"
-    }
-  },
-  "local_native_artifacts": {
-    "aggregate_json": {
-      "path": "/robin_middle_curvature_u_cover_output_slim.json",
-      "sha256": "97de9c1259dd4d9fa568516e36d553c92dda2eb24026d3519e0979636f932910",
-      "bytes": 11546
-    },
-    "per_box_csv": {
-      "path": "/robin_middle_curvature_u_cover_boxes.csv",
-      "sha256": "93769afc9852dcd7c13ccd20f0bc4d2c0f6c7497c82c73d9301220cc83c7bb04",
-      "bytes": 849039
-    },
-    "chunked_raw_json_count": 52,
-    "per_box_csv_archived_in_repository": false
-  },
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "branch_head_before": "02c1f9009c20399f74a1084d911070e09115c538",
+  "execution_environment": "ChatGPT Linux container",
   "runtime": {
-    "environment": "ChatGPT Linux container",
+    "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
     "python": "3.13.5",
     "mpmath": "1.3.0",
     "interval_backend": "mpmath.iv",
-    "decimal_digits": 60,
+    "interval_digits": 60,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
     "workers": 5,
-    "accumulated_worker_wall_seconds": 267.1869447231293,
     "gpu": "not used"
   },
-  "mathematical_setup": {
-    "u_T": "1/(4*sqrt(t))",
-    "u_X": "(7/11)*u_T",
-    "t": "1/(16*u_T^2)",
-    "computed_u_T": [
-      "3849/4000",
-      "4"
-    ],
-    "computed_t": [
-      "1/256",
-      "1000000/14814801"
-    ],
-    "target_t": [
-      "1/256",
-      "0.0675"
-    ],
-    "interval_superset": true,
-    "moments": "J0 through J4",
-    "quadrature": {
-      "nodes": 257,
-      "step": "1/32",
-      "cutoff": 8,
-      "raw_moment_outward_radius": "1.3e-10",
-      "validity": "u<=4"
-    },
-    "acceptance": "for every rational box I, upper(R(mid))+upper(sup_I|dR/du_T|)*width(I)/2<0"
+  "artifact": "Corrected total-curvature interval cover on [1/256,1225/20449]",
+  "status": "PASS_CORRECTED_CDF_U_DOMAIN_CURVATURE_COVER",
+  "driver": {
+    "path": "research/robin_capture_curvature_middle_u_cover.py",
+    "git_blob_sha1": "75207c59fc992cc4bcb5833bac67f99d7320174d",
+    "sha256": "48d41cad144c1adb9cd9d361a747da1c26b34651ea6f2613072a40d066612ed7"
+  },
+  "support": {
+    "path": "research/robin_threshold_cdf_moment_support.py",
+    "git_blob_sha1": "41b2a0875734cbcb7d9070b310f0cc07b0a9c603",
+    "sha256": "ebad8c6725cf898a0cc5c3b4b13850a62674ee5a607070d5183d87b148aee613",
+    "corrected_term": "-log(1+v*e3)"
+  },
+  "input": {
+    "path": "research/robin_capture_curvature_middle_u_cover_input.json",
+    "git_blob_sha1": "73961d11c3f0616c2b78b6c9336f759c64983ca7",
+    "sha256": "db7f72195f85375b183f577f58abb5f35dde09b0950b1f660bf0bee8900b0e0d"
+  },
+  "aggregate_output": {
+    "path": "research/robin_capture_curvature_middle_u_cover_output.json",
+    "git_blob_sha1": "fd3ab9875eb4854607e682b9878ebb32a5069868",
+    "sha256": "18e1619e0bb7e46fd456a722ba43f36337f2811ca15dd5b1196bc8ef725ed93f"
+  },
+  "report": {
+    "path": "research/ROBIN_CAPTURE_MIDDLE_CURVATURE_CONTINUOUS_CERTIFICATE.md",
+    "git_blob_sha1": "d6635600ef178884613a43464604a0a9c9a0ca93",
+    "sha256": "020b3898f95707f6838732f2f752119d38082ea99a55fd9f1fddec1dfb0e3661"
+  },
+  "native_per_box_output": {
+    "path": "local ChatGPT Linux artifact corrected_middle_u_cover_boxes_all.csv",
+    "sha256": "06cce2657fe21dae45549e9fe008b0a3d3293729e70796e4be67d25c643477a7",
+    "rows": 778,
+    "archived_compact_table": {
+      "path": "research/robin_capture_curvature_middle_u_cover_boxes.csv.xz",
+      "git_blob_sha1": "a5aac8dd1d5239a3520d632c225565ab60578f61",
+      "sha256": "d2fdea3331533ca2c37bc7dc1f9560a66ccb30890c7ff27751c6a80aa4a27047",
+      "decompressed_sha256": "250200761cfef12cf5c5d34784183cd2b228432ac0f84891a292fdf04d4ccf1b"
+    }
   },
   "result": {
-    "boxes": 838,
-    "accepted": 838,
-    "failed": 0,
-    "minimum_certified_margin": "224.7153333415331367184186846",
-    "maximum_R_upper": "-224.71533334153313671841868461541403818918892458092710602305272085",
-    "maximum_abs_dR_du_bound": "519930.26550411856062123017547189218648090571191998496311308196319",
-    "minimum_margin_box_index": 751,
-    "maximum_R_upper_box_index": 380
-  },
-  "scope": {
-    "interval_closed": [
+    "time_interval": [
       "1/256",
-      "0.0675"
+      "1225/20449"
     ],
-    "full_curvature_theorem_closed": false,
-    "remaining_interval": [
-      "0.0675",
-      "0.114"
+    "u_T_interval": [
+      "143/140",
+      "4"
     ],
-    "spectral_roots_recomputed": false,
-    "spectral_residues_recomputed": false
-  }
+    "u_X_interval": [
+      "13/20",
+      "28/11"
+    ],
+    "boxes": 778,
+    "accepted": 778,
+    "failed": 0,
+    "minimum_certified_margin": "224.73637164410202696946024948961797491272503750388288481353366708",
+    "maximum_R_upper": "-224.73637164410202696946024948961797491272503750388288481353366708"
+  },
+  "wall_seconds_sum": 255.24013233184814
 }
