@@ -62,7 +62,7 @@ which is the lower edge of the certified raw-moment error domain. The T-shape in
 
 ## Threshold monotonicity and sign after the root
 
-The spectral product for X_c is a weak limit of convolutions of zero-inflated exponential variables. Each factor has a log-concave CDF, and the DRHR convolution-closure theorem gives h_X'<=0. The independent full-half-line certificate gives Delta>0. Hence
+The spectral product for X_c is a weak limit of convolutions of zero-inflated exponential variables. Each factor has a log-concave CDF. By the DRHR convolution-closure theorem (Shaked and Shanthikumar, 1994, Corollary 1.B.33), every finite convolution remains DRHR; pointwise passage at continuity points of the limiting CDF preserves log-concavity. Thus h_X'<=0. The independent full-half-line certificate gives Delta>0. Hence
 
 \[
 h_T'=h_X'-\Delta<0\quad(t>0).
