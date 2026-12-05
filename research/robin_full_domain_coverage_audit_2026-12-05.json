@@ -2,18 +2,77 @@
   "status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT",
   "benchmark": "three-layer Robin diffusion, kappa=4",
   "theorem": "R(t)<0 for every 0<t<t_star",
-  "t_star_bracket": ["0.115214306249", "0.115214326249"],
+  "t_star_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
   "canonical_interval_partition": [
-    {"interval": ["0", "1/6400"], "method": "optical-origin", "upper": "-798.56", "left_open": true},
-    {"interval": ["1/6400", "49/30976"], "method": "signed optical bridge X/T", "upper": "-256.1658530"},
-    {"interval": ["49/30976", "1/256"], "method": "signed optical mixed bridge", "upper": "-445.3382252"},
-    {"interval": ["1/256", "0.07"], "method": "direct total-curvature mean-value cover", "panels": 1210, "accepted": 1210, "maximum_R_upper": "-76.03915984300719488896134676369798803877449720360360276602614231"},
-    {"interval": ["0.07", "0.114"], "method": "T-component shape cover", "panels": 440, "accepted": 440, "minimum_H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387", "minimum_Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546"},
-    {"interval": ["0.114", "t_star"], "method": "threshold-neighborhood inequality", "panels": 64, "accepted": 64, "A_min_lower": "27.44", "A_max_upper": "56.61", "H2_max_upper": "2054.24", "right_open": true}
+    {
+      "interval": [
+        "0",
+        "1/6400"
+      ],
+      "method": "optical-origin",
+      "upper": "-798.56",
+      "left_open": true
+    },
+    {
+      "interval": [
+        "1/6400",
+        "49/30976"
+      ],
+      "method": "signed optical bridge X/T",
+      "upper": "-256.1658530"
+    },
+    {
+      "interval": [
+        "49/30976",
+        "1/256"
+      ],
+      "method": "signed optical mixed bridge",
+      "upper": "-445.3382252"
+    },
+    {
+      "interval": [
+        "1/256",
+        "0.07"
+      ],
+      "method": "direct total-curvature mean-value cover",
+      "panels": 1210,
+      "accepted": 1210,
+      "maximum_R_upper": "-76.03915984300719488896134676369798803877449720360360276602614231"
+    },
+    {
+      "interval": [
+        "0.07",
+        "0.114"
+      ],
+      "method": "T-component shape cover",
+      "panels": 440,
+      "accepted": 440,
+      "minimum_H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387",
+      "minimum_Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546"
+    },
+    {
+      "interval": [
+        "0.114",
+        "t_star"
+      ],
+      "method": "threshold-neighborhood inequality",
+      "panels": 64,
+      "accepted": 64,
+      "A_min_lower": "27.44",
+      "A_max_upper": "56.61",
+      "H2_max_upper": "2054.24",
+      "right_open": true
+    }
   ],
   "exact_partition_check": "PASS: adjacent rational endpoints agree; union is (0,t_star)",
   "tail_average_alternative_audit": {
-    "interval": ["0.07", "0.114"],
+    "interval": [
+      "0.07",
+      "0.114"
+    ],
     "panels": 440,
     "accepted": 440,
     "failed": 0,
@@ -48,8 +107,9 @@
     "T_shape_cover_csv_git_blob_sha1": "7c934a2b4de660e4eb3c2b484e41d3791a4ccd54",
     "threshold_output_git_blob_sha1": "cfa53c054aee8b2cb6892d17d3f52544c859bc7b",
     "threshold_provenance_git_blob_sha1": "70a6c94420f4ab952a02673cccec4d4633c97c31",
-    "full_domain_output_git_blob_sha1": "a649f4fec51d76a8086fa9caa42544091d1e1733",
-    "full_domain_provenance_git_blob_sha1": "9f816e3cab0ea9d405447ccd972c94cd5636e6b4"
+    "full_domain_output_git_blob_sha1": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
+    "full_domain_provenance_git_blob_sha1": "cc4370be8fc4a11596c24a7a1787069bd1897654",
+    "canonical_remaining_interval_report_git_blob_sha1": "bd5b1310aa701b540d8e5a81c555b41d0554836b"
   },
   "runtime": {
     "environment": "ChatGPT Linux container",
