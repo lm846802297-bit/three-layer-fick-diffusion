@@ -17,8 +17,8 @@
   "status": "PASS_CORRECTED_FULL_DOMAIN_CURVATURE",
   "report": {
     "path": "research/ROBIN_CORRECTED_CDF_FULL_DOMAIN_CURVATURE_CERTIFICATE_2026-12-05.md",
-    "git_blob_sha1": "bbd439f9f864f999a6082db245abd49995baf637",
-    "sha256": "4d88f2b50f3ed995becdf14b12515617ca61348be86e7c54b1b8d895ccf76646"
+    "git_blob_sha1": "2b2ca8e471d8c9b80b4450d65bef971afb19a005",
+    "sha256": "5b6e6a559ea977f584b463584f00cb4d37010d3941ad3791799b129cc350c859"
   },
   "aggregate_output": {
     "path": "research/robin_corrected_full_domain_curvature_certificate_output.json",
