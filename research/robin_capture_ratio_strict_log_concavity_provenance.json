@@ -1,7 +1,7 @@
 {
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
-  "artifact": "Strict log-concavity of the kappa=4 three-layer Robin capture-rate ratio",
+  "artifact": "Strict log-concavity of the kappa=4 three-layer Fick-Robin derivative-response ratio",
   "theorem": {
     "report": {
       "path": "research/ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md",
@@ -111,5 +111,15 @@
     "benchmark": "fixed kappa=4 three-layer equal-resistance model",
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
+  },
+  "observable": {
+    "definition": "r(t)=G_R'(t)/G_L'(t)",
+    "report_git_blob_sha1": "8ba08d2e2d0b22838ce2307f3b7e4937da95cd84",
+    "report_bytes": 6534,
+    "architecture": {
+      "path": "research/ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md",
+      "git_blob_sha1": "fefbf548e73981bd67234ee75b25849c47fc31f0",
+      "bytes": 10551
+    }
   }
 }
