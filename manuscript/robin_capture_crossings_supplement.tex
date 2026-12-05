@@ -8,6 +8,58 @@
 \begin{document}
 \maketitle
 
+\section{Half-interval spectra and transfer determinants}
+
+Let \(z=q^2\), and represent a solution of
+\[
+-(D(x)u'(x))'=z\,u(x)
+\]
+by its state vector \((u,D u')^{\mathsf T}\). On a layer of width \(w\) and diffusivity \(D\), propagation from the left endpoint to the right endpoint is
+\[
+\begin{pmatrix}u_{\rm out}\\D u'_{\rm out}\end{pmatrix}
+=
+T(D,w;q)
+\begin{pmatrix}u_{\rm in}\\D u'_{\rm in}\end{pmatrix},
+\qquad
+T(D,w;q)=
+\begin{pmatrix}
+\cos(qw/\sqrt D)&\dfrac{\sin(qw/\sqrt D)}{\sqrt D\,q}\\[2mm]
+-\sqrt D\,q\sin(qw/\sqrt D)&\cos(qw/\sqrt D)
+\end{pmatrix}.
+\]
+The left-half state at the midpoint is
+\[
+\begin{pmatrix}Y_L(z)\\P_L(z)\end{pmatrix}
+=
+T(D_2,w_2;q)\,T(D_1,w_1;q)
+\begin{pmatrix}1\\\kappa\end{pmatrix}.
+\]
+Thus \(Y_L(L_i)=0\) defines the left-half Robin--Dirichlet spectrum \(L_i\).
+
+For the right half, propagate the right-wall Robin state \((1,-\kappa)^{\mathsf T}\) backwards over the third layer. With the inward-flux convention \(P_R=-D_3u'(1/2+)\), this gives
+\[
+Y_R(z)=\cos(qw_3/\sqrt{D_3})
++\frac{\kappa}{\sqrt{D_3}\,q}
+ \sin(qw_3/\sqrt{D_3}),
+\]
+\[
+P_R(z)=\kappa\cos(qw_3/\sqrt{D_3})
+-\sqrt{D_3}\,q\sin(qw_3/\sqrt{D_3}).
+\]
+The zeros \(Y_R(R_i)=0\) are the right-half Dirichlet--Robin eigenvalues. The full-interval characteristic determinant is
+\[
+W(z)=P_L(z)Y_R(z)+Y_L(z)P_R(z),
+\]
+and its positive zeros are the full eigenvalues \(\lambda_n\). The plus sign follows from the inward-flux convention on the right half and the continuity of \(u\) and \(D u'\) at the midpoint.
+
+The half-interval characteristic functions and the full determinant are entire functions of \(z\) of order \(1/2\). Their normalized canonical products give the spectral factors used in the main text:
+\[
+K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
+\qquad
+\widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}.
+\]
+The min--max comparison \(\lambda_{i+1}\le R_i\) is sufficient for the probability-law representation of the \(X_c\) factor. The right factor is used algebraically in the exact response identity; its separate probability-law interpretation would require \(R_i\le L_i\) for every \(i\ge2\).
+
 \section{Exact curvature identities}
 
 With \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), define
