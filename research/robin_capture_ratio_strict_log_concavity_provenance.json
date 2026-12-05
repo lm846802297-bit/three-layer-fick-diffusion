@@ -114,8 +114,8 @@
   },
   "observable": {
     "definition": "r(t)=G_R'(t)/G_L'(t)",
-    "report_git_blob_sha1": "8ba08d2e2d0b22838ce2307f3b7e4937da95cd84",
-    "report_bytes": 6534,
+    "report_git_blob_sha1": "c735fd04cf54b83f5c34eec9f094ab868f25de58",
+    "report_bytes": 7836,
     "architecture": {
       "path": "research/ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md",
       "git_blob_sha1": "c4996b3cf98f94c291f989bcd846fa1115c90dca",
