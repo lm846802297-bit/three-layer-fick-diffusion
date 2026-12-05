@@ -35,7 +35,8 @@
     "DRHR_route_report_git_blob_sha1": "c094b829a9d52284b09ea6b32a670ac8dca13d83",
     "corrected_transfer_audit_git_blob_sha1": "ec08acecec991a0ddb04a4d4f5848eb0e42961f5",
     "corrected_transfer_check_output_git_blob_sha1": "ed16301d59bfeefb25630aa1396d5bd12fd82735",
-    "corrected_transfer_check_provenance_git_blob_sha1": "b55558ec86da67982c272bf3d9d10f3f7c6c70d5"
+    "corrected_transfer_check_provenance_git_blob_sha1": "b55558ec86da67982c272bf3d9d10f3f7c6c70d5",
+    "DRHR_convolution_closure": "Shaked and Shanthikumar (1994), Stochastic Orders and Their Applications, Academic Press, Corollary 1.B.33"
   },
   "new_certificates": {
     "total_curvature": "robin_capture_curvature_middle_u_cover_provenance.json",
@@ -43,7 +44,7 @@
     "threshold": "robin_corrected_threshold_bracket_check_provenance.json"
   },
   "logical_closure": {
-    "DRHR_convolution_closure": "h_X_prime<=0",
+    "DRHR_convolution_closure": "finite convolutions of zero-inflated exponential factors are DRHR; log-concavity passes to the continuous weak limit",
     "reverse_hazard_gap": "Delta=h_X_prime-h_T_prime>0 for all t>0",
     "deduction": "h_T_prime=h_X_prime-Delta<0 for all t>0",
     "threshold_sign": "g_T=h_T-alpha is positive before the unique root and negative after it"
