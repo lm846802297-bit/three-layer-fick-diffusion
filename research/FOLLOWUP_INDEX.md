@@ -53,6 +53,11 @@
 - [Robin 插值族中间时间的条件累积量归约](ROBIN_INTERMEDIATE_TIME_CONDITIONAL_CUMULANT_REDUCTION.md)：在基准 score 满足 \(q_X'<0,q_X''>0\) 的区间，独立副本恒等式给出 \(\operatorname{Cov}_{\pi^0}(q_X,q_X')\le0\)，因此该项对 \(q_\theta''\) 的下界是不利的。剩余任务是联合控制负协方差、条件三阶累积量与 \(\mathbb E q_X''\)，而不是忽略协方差。
 # 三层 Fick 扩散：后续研究归档
 
+## 固定 κ=4 试样的全时间证明
+
+[论文附录 D](../manuscript/benchmark-comparison.tex) 对层宽 `(25/66, 4/33, 1/2)`、扩散系数 `(25, 1/4, 1)` 的静态打平试样，直接证明所有正时间均有 `h_X' > h_T'`。导数比 `r = G_R'/G_L'` 在正值区间严格对数凹，全时间只有一个极大值，实际累计捕获量则恰在 0.06411105444155 与 0.06411105444156 之间反超一次。短时证明从两个壁面传递函数出发，紧时间段用 112 个编号模态及无穷尾覆盖，晚时提出共同的首个衰减因子。[区间证书](certify_benchmark_comparison.py) · [原始输出](certify_benchmark_comparison_output.txt)
+
+下节记录这一结果之前的研究状态。连续插值族上的一致曲率、其他几何参数及全三层族的最大反超次数仍是开放问题。
 
 ## Latest mathematical status — 2026-11-30
 

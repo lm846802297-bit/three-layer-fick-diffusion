@@ -1,0 +1,144 @@
+\section{静态打平试样的全时间比较与单峰性}\label{sec:comparison-fixed}
+
+本节处理附录~\ref{sec:edge} 的同一组有理层宽和扩散系数，仍取 $\kappa=4$。
+令 $P_j=A_j/A_j(\infty)$，$G_j=P_j+P_j'/l$，其中 $l=\lambda_1$。
+定义 $r=G_R'/G_L'$。这里比较两端的实际响应。文献~\cite{gapnote} 将这个问题
+归约到两个等待时间的分布函数 $F_X,F_T$。记 $h_i=(\log F_i)'$ 为反向风险率。
+
+\begin{theorem}[固定静态打平试样]\label{th:benchmark-comparison}
+对每个 $t>0$ 有 $h_X'(t)>h_T'(t)$。比值 $r$ 严格先增后减，且在其正值区间上严格对数凹。
+$G_R/G_L$ 有唯一极大值。实际累计捕获差 $\Delta$ 恰有一次简单反超，由左壁领先变为右壁领先。
+三个相关时刻的开夹区为
+\[
+\begin{array}{ll}
+ r\text{ 取极大值} &(0.03438558099586,\ 0.03438558099587),\\
+ \Delta=0 &(0.06411105444155,\ 0.06411105444156),\\
+ r=0 &(0.10462124427262,\ 0.10462124427264).
+\end{array}
+\]
+\end{theorem}
+
+\subsection{两个分布及壁面导数比}\label{sub:two-laws}
+沿用 $c=\lambda_2,\ a=L_1$，另置 $b=R_1$，有 $5<l<a<c<b<21$。
+取 $b_X=b,\ b_T=a$。在式~\eqref{eq:green} 的记号下，令
+$B_L(z)=8Y_R(z)/W(z),\ B_R(z)=8Y_L(z)/W(z)$，它们是 $P_L',P_R'$ 的变换。
+分别令 $j(X)=L,\ j(T)=R$。两种密度 $f_i=F_i'$ 的变换为
+\begin{equation}
+ H_i(s)=\frac{m_i(z)B_{j(i)}(z)}{M_i},\qquad
+ z=s-c,\qquad m_i(z)=\frac{(1+z/l)(1+z/c)}{1+z/b_i}.
+ \label{eq:both-res}
+\end{equation}
+$M_i$ 为分子在 $z=-c$ 的可去极限。式~\eqref{eq:both-res} 中，$T$ 给出式~\eqref{eq:edge-prod}，
+$X$ 将该乘积中的 $L_j$ 换为 $R_j$。后者亦为概率变换，因为左半第一模与右半前 $j$ 模的
+零延拓给出 $\lambda_{j+1}\le R_j$（$j\ge2$）。两种分布均在正时间有严格正的分布函数。
+其全谱展开为
+\begin{equation}
+ F_i(t)=1-\sum_{n\ge3}\frac{v_{i,n}}{e_n}\ee^{-e_nt},\quad e_n=\lambda_n-c,\quad
+ v_{i,n}=\frac{8m_i(-\lambda_n)\phi_n(1/2)\phi_n(x_{j(i)})}{M_i},
+ \label{eq:both-series}
+\end{equation}
+其中 $x_L=0,\ x_R=1$。留数推导与式~\eqref{eq:edge-series} 相同。用墙侧第一层内的
+正弦余弦平方积分即可一致控制该墙振幅，因而两种预解核部分分式均可取极限。
+
+由 $\widehat{G_j'}(z)=(1+z/l)B_j(z)$ 可得
+\begin{equation}
+ n=F_T'+(a-c)F_T,\qquad p=F_X'+(b-c)F_X>0,\qquad
+ r=\frac{bM_T}{aM_X}\,\frac{n}{p}.
+ \label{eq:deriv-ratio}
+\end{equation}
+这里 $G_L'=(cM_X/b)\ee^{-ct}p$，右壁亦有对应公式。指数权重已在比值中约去。
+
+\subsection{短时解析估计}
+将 $q=\sqrt{s-c}$ 取在右半平面。定义
+$d_X=7/22,\ d_T=1/2,\ \alpha_X=4/5,\ \alpha_T=4$。
+式~\eqref{eq:both-res} 除以 $s=q^2+c$，再用附录~\ref{sec:early} 的矩阵分解，得到
+\begin{equation}
+ \widehat F_i(s)=C_i\frac{\ee^{-d_iq}}{q}\,U_i(q),\quad
+ U_i(q)=\frac{q}{q+\alpha_i}\frac{q^2+l}{q^2+b_i}\,
+                    \frac{1+\eta_i(q)}{1+\eta_G(q)},\quad C_i>0.
+ \label{eq:optical-two}
+\end{equation}
+实际光学层厚为 $(\delta_1,\delta_2,\delta_3)=(5/66,8/33,1/2)$。
+写 $E_J(z)=\prod_{j\in J}(1+\ee^{-2\delta_j z})-1$。当 $\Re q\ge z$，
+分母余项满足 $|\eta_G|\le E_{\{1,2,3\}}(z)=E_G(z)$，
+分子余项满足 $|\eta_i|\le E_{J_i}(z)$，其中 $J_X=\{3\}$、$J_T=\{1,2\}$。
+这些界由式~\eqref{eq:opt} 的同一投影矩阵逐项得到。分母的领先 Robin 因子为
+$(1+4/(5q))(1+4/q)$，分子分别消去其中的右端和左端因子。
+
+对实 $t>0$，在 $q=d_i/(2t)+\mathrm iy$ 的直线上反演式~\eqref{eq:optical-two}。
+按附录~\ref{sec:early} 的轮廓形变（在连接线上 $\ee^{-d_i\Re q}$ 提供衰减），有
+\[
+ F_i(t)=C_i\frac{\ee^{ct-d_i^2/(4t)}}{\sqrt{\pi t}}g_i(t),\qquad
+ g_i(w)=\sqrt{w/\pi}\int_{\RR}\ee^{-wy^2}U_i(d_i/(2w)+\mathrm iy)\dd y .
+\]
+积分在以下复圆盘内由高斯函数一致控制，定义了 $g_i$ 的全纯延拓。
+令 $t_s=1/400$。在 $0<t\le t_s,\ |w-t|\le t/2$ 上，
+$\Re(d_i/(2w))\ge z_i=d_i/(3t_s)$，$\sqrt{|w|/\Re w}\le(4/3)^{1/4}$。
+设 $v_i=16/(z_i^2-21)$。由 $b_i-l<16$ 及 $|q/(q+\alpha_i)|\le1$，
+\[
+ |g_i(w)-1|\le E_i=(4/3)^{1/4}
+ \left[\frac{\alpha_i}{z_i}+v_i+(1+v_i)\frac{E_{J_i}(z_i)+E_G(z_i)}{1-E_G(z_i)}\right].
+\]
+在 $|w-t|\le t/4$ 内，引入
+\[
+ k_i(w)=\frac{(d_i^2/4-w/2+b_iw^2)g_i(w)+w^2g_i'(w)}{d_i^2/4}.
+\]
+它是 $F_i'+(b_i-c)F_i$ 除去正的常数及
+$\ee^{ct-d_i^2/(4t)}t^{-5/2}$ 后的因子。Cauchy 估计给 $|g_i'|\le 4E_i/t$。
+于是令 $v=5t_s/4$，可取
+\[
+ |k_i(w)-1|\le K_i=E_i+
+ \frac{(v/2+21v^2)(1+E_i)+4v^2E_i/t_s}{d_i^2/4}.
+\]
+将 $|w|\le5t/4$ 代入以后，各正项均随 $t$ 递增，因此以上端 $t_s$ 验算即可。
+各 $E_i,K_i$ 都小于 $1$。令 $L_i=-\log(1-E_i),\ S_i=-\log(1-K_i)$，
+向外放宽分别得 $(L_X,L_T)<(0.033,0.071)$，$(S_X,S_T)<(0.132,0.124)$（逐项）。
+它们控制相应圆盘内解析对数的模。再对两种半径使用 Cauchy 导数估计，写 $d_g=d_T^2-d_X^2$，得
+\begin{align*}
+ t^3(h_X'-h_T')&\ge d_g/2-8t_s(L_X+L_T)>0.072,\\
+ t^2(\log r)'&\ge d_g/4-4t_s(S_X+S_T)>0.034,\\
+ -t^3(\log r)''&\ge d_g/2-32t_s(S_X+S_T)>0.054 .
+\end{align*}
+最后三项的十进制下界用未放宽的 $E_i,K_i$ 计算。式~\eqref{eq:deriv-ratio} 的光学因子还给出
+$r(0+)=0$，并且 $r>0$ 于整个短时段。
+
+\subsection{有限时间、无穷远及实际穿越}
+令 $V=n'p-np'$，于是 $V'=n''p-np''$。再定义
+\begin{align*}
+ D_h &=(F_X''F_X-(F_X')^2)F_T^2-(F_T''F_T-(F_T')^2)F_X^2,\\
+ D_r &=(nn''-(n')^2)p^2-(pp''-(p')^2)n^2 .
+\end{align*}
+有 $D_h=F_X^2F_T^2(h_X'-h_T')$；当 $n>0$ 时，$D_r=n^2p^2(\log r)''$。
+对前 $112$ 个全区模态按节点编号。区间验证 $M_X>1,\ M_T>1$ 及 $2b<lc$。
+沿用附录~\ref{sec:edge} 的 Gaussian 谱尾界：第 $k$ 阶导数，$k\le3$，在 $t\ge1/400$ 的余项
+由 $80(2.4N^2)^{k+3/2}\ee^{-(2.4N^2-c)t}$ 控制，$N=112$。
+这里 $|m_i(-\lambda)|<\lambda$ 在尾部来自 $\lambda>2b$、$2b_i<lc$，
+故两种壁面振幅适用相同的估计。
+
+\begin{center}\small
+\begin{tabular}{llr}\toprule
+闭时间段 & 除 $F_X,F_T,p,D_h>0$ 外所验条件 & 子区间数\\\midrule
+$[0.0025,0.033]$ & $V>0,\ D_r<0$ & 600\\
+$[0.033,0.036]$  & $V'<0,\ D_r<0$ & 1\\
+$[0.036,0.105]$  & $V<0,\ D_r<0$ & 15\\
+$[0.105,0.2]$    & $V<0$ & 8\\\bottomrule
+\end{tabular}
+\end{center}
+每个子区间在中点先合并式~\eqref{eq:both-series} 的 Taylor 系数到五阶，第六阶
+余项用左端绝对谱和控制。各导数再补相应的无穷谱尾。定理中极大值夹区的两端另验
+$V$ 异号，$r$ 的零点夹区两端另验 $n$ 异号。
+在 $t\ge 0.2$，将 $F_i-1,F_i',F_i'',F_i'''$ 同除以 $\zeta=\ee^{-e_3t}$。
+第一项变为常数，其余指数由 $t=0.2$ 处的上界和零夹住，尾项相应乘 $\ee^{e_3t}$。
+代回得 $D_h/\zeta>1249$、$V/\zeta<-17243$，并且 $F_X,F_T,p>0$、$n<0$。
+前述各段衔接，故 $r$ 在其唯一极大值前严格增、之后严格减，且其正值集合恰在唯一零点之前。
+这就证明了导数比较及所述对数凹性。
+
+最后令 $S=G_R/G_L$。因 $G_L'>0$，$S$ 是以 $G_L'$ 为权的 $r$ 的历史平均，
+且 $(G_L(r-S))'=G_Lr'$。该原函数从零先升后降，最终 $r<0<S$，
+所以 $S$ 严格先增后减。$S(0+)=0,\ S(\infty)=1$，故 $S$ 恰有一次上穿 $1$。
+此处两壁的最终捕获量相同，所以
+$(\partial_t+l)\Delta=(l/2)(G_L-G_R)$ 先正后负。
+函数 $\ee^{lt}\Delta(t)$ 从零先升后降，极限为 $-c_1$，谱证书给
+$0.08360<c_1<0.08361$。因此实际 $\Delta$ 恰有一次简单反超。
+定理所列实际穿越夹区由式~\eqref{eq:spectrum} 两端异号独立确定。
+该单峰性与捕获计数使用本节指定几何及 $\kappa$。

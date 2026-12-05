@@ -1,0 +1,121 @@
+\section{静态打平试样上的辅助曲率零点}\label{sec:edge}
+
+当某个低阶半区本征值的左右次序反转时，命题~\ref{th:order} 的逐项正等待表示不再直接适用。
+为研究这一情形，研究记录\cite{draft}引入了一个指数滤波后的条件等待时间。
+本附录在该研究的 $\theta=1$ 端点直接利用全区预解核，算出最低非空右侧谱边缘的一个曲率零点。
+这个时间标志着辅助响应的凹凸变化。实际捕获反超始终由式~\eqref{eq:capture} 的 $\Delta$ 判定。
+
+取层宽 $(25/66,4/33,1/2)$、扩散系数 $(25,1/4,1)$、$\kappa=4$。两半的介质阻力
+均为 $1/2$，故 $d=0$。全区谱仍记为 $\lambda_n$，半区间谱记作 $L_j,R_j$。
+置 $l=\lambda_1,\ c=\lambda_2,\ a=L_1,\ u=R_2-c$。本例有 $l<a<c<R_1$，
+且 $\lambda_3<R_2<\lambda_4$。令非负变量的密度 $f$ 和分布函数 $F$ 由
+\begin{equation}
+ H(s)=\widehat f(s)=
+ \prod_{j\ge2}\frac{1+s/(L_j-c)}{1+s/(\lambda_{j+1}-c)},\qquad F(t)=\int_0^t f(x)\dd x
+ \label{eq:edge-prod}
+\end{equation}
+定义。该乘积即记录中 $\theta=1$ 的归一化变换。
+由于 $R_1<9\pi^2/4\le L_2$（以半区间 Neumann--Dirichlet 算子比较），
+取右半第一模和左半前 $j$ 模在中点作零延拓，极小极大原理给 $\lambda_{j+1}\le L_j$，
+$j\ge2$。各因子是命题~\ref{th:order} 中的概率变换，独立等待的均值可求和。
+有限前缀全取零的概率为正，而剩余尾和的均值趋于零，故 $F(t)>0$ 于一切 $t>0$。
+下式的热核表示给出正时间光滑密度。由半区与全区的 Weyl 渐近，零等待的无限乘积质量为零。
+设
+\begin{equation}
+ I(t)=\int_0^t\ee^{-u(t-x)}f(x)\dd x,\qquad R(t)=I(t)/F(t),\qquad Q(t)=R''(t).
+ \label{eq:edge-q}
+\end{equation}
+这里 $R(t)$ 是在总等待不超过 $t$ 的条件下，对剩余时间取 $\exp(-u\,\cdot)$ 的期望。
+
+\begin{proposition}\label{th:edge}
+对于上述试样，在 $[0.01,\infty)$ 内 $Q$ 恰有一个简单零点，位于
+\[
+ (0.01769098680022,\ 0.01769098680024).
+\]
+零点之前 $Q<0$，之后 $Q>0$，两侧符号均指上述时间区间。
+\end{proposition}
+
+\begin{proof}
+右壁通量变换除以其最终捕获量等于
+$B_R(z)=8Y_L(z)/W(z)$，在 $z=-\lambda_n$ 的留数为
+$b_n=8\phi_n(1/2)\phi_n(1)$。设
+\[
+ m(z)=\frac{(1+z/l)(1+z/c)}{1+z/a},\qquad
+ M_0=\frac{b_2(1-c/l)}{c(1-c/a)},\qquad z=s-c .
+\]
+将式~\eqref{eq:green} 中的全区、半区特征函数写成因子 $1+z/\mu$ 的收敛乘积，
+消去两个全区低模和一个左半低模，并在 $s=0$ 归一化，得到恒等式
+\begin{equation}
+ H(s)=m(s-c) B_R(s-c)/M_0.
+ \label{eq:edge-res}
+\end{equation}
+其中 $M_0$ 是在 $z=-c$ 取可去极限的值。令
+$e_n=\lambda_n-c,\ B_n=m(-\lambda_n)b_n/M_0$（$n\ge3$），则
+\begin{align}
+ F(t)&=1-\sum_{n\ge3}\frac{B_n}{e_n}\ee^{-e_nt},\nonumber\\
+ I(t)&=H(-u)\ee^{-ut}
+       +\sum_{n\ge3}\frac{B_n}{u-e_n}\ee^{-e_nt}.
+ \label{eq:edge-series}
+\end{align}
+$H(-u)$ 取式~\eqref{eq:edge-res} 在 $z=-R_2$ 处的亚纯延拓值，约为 $-5.841818$。
+这个系数来自滤波器 $1/(s+u)$ 的极点。
+
+为说明该展开可按正时间求导，可先写 $B_R(z)=\sum b_n/(z+\lambda_n)$。
+固定系数下，$b_n$ 一致有界：右半区的本征函数在中点起可写作
+$A\cos(kx)+B\sin(kx)$，其平方积分至少为 $(1/4-1/(2k))(A^2+B^2)$。
+故归一化同时控制中点和右壁振幅，有限低模另行吸收。于是上述预解核级数在避开谱点的紧集上
+绝对收敛。对 $H(s)/s$ 或 $H(s)/(s+u)$ 的有限预解核和作部分分式分解。
+低阶极点项的系数由预解核的收敛值（在 $-c$ 用第二模的留数）决定，
+在 $z=-a$ 的附加项因 $Y_L(-a)=0$ 消失。
+高阶极点项在 $t\ge\epsilon>0$ 有统一的高斯尾界，因此可取极限及逐项时间导数，得到式~\eqref{eq:edge-series}。
+
+前 $64$ 个全区模态按节点数逐一隔离。右半区根的波数 $k$ 由
+$k=(2j-1)\pi+2\arctan(4/k)$ 唯一确定，故可独立识别 $R_2$。
+左半区最低根由两层中零点的数目标定。区间结果给 $M_0>1,\ 2a<lc$。
+对 $j=n-1\ge64$，有 $\lambda_n>2.4j^2$，
+$|m(-\lambda_n)|<\lambda_n$。式~\eqref{eq:tail-basic} 给
+$|B_n|\le40\lambda_n^{3/2}$。在此尾部 $1/e_n,1/|u-e_n|$ 均小于 $1$。
+对式~\eqref{eq:edge-series} 的第 $k$ 阶导数（$0\le k\le3$），
+遗漏项绝对值之和由下式控制，其中 $N=64$，
+\[
+ 80(2.4N^2)^{k+3/2}\exp[-(2.4N^2-c)t],\qquad t\ge0.01.
+\]
+这是先取 $x^{k+3/2}\ee^{-xt}$ 的单调界，再以小于 $1/2$ 的相邻比求和的结果。
+
+实际验号用 $U=F^3Q$。直接微分得到
+\begin{align*}
+ U  &= I''F^2-IF''F-2I'F'F+2I(F')^2,\\
+ U' &= I'''F^2-IF'''F-3I'F''F+3IF'F''.
+\end{align*}
+在表~\ref{tab:edge} 的前三段上，利用式~\eqref{eq:edge-series} 包络 $F,I$ 的导数。
+直接区间值不足以验号时用中点值和整个区间的导数界，必要时二分。
+另验命题中两个精确十进制端点的 $U$ 异号。
+在最后一段，提出首项 $\ee^{-e_3t}$，使主项成为常数，
+每个相对高阶指数的范围均由 $t=0.2$ 控制。所得四段覆盖共同证明结论。
+\end{proof}
+
+\begin{table}[htbp]\centering\small
+\caption{辅助函数的完整覆盖。子区间数统计严格验过所列符号的闭区间。}\label{tab:edge}
+\begin{tabular}{lcc}\toprule
+时间段 & 认证条件 & 子区间数或下界\\\midrule
+$[0.01,0.017]$ & $F>0,\ U<0$ & $308$\\
+$[0.017,0.019]$ & $F>0,\ U'>0$ & $549$\\
+$[0.019,0.2]$ & $F>0,\ U>0$ & $38$\\
+$[0.2,\infty)$ & $F>0,\ \ee^{e_3t}U>0$ & $\ee^{e_3t}U>2098$\\\bottomrule
+\end{tabular}
+\end{table}
+
+同一根盒也给出上穿的定量裕量。记 $h=f/F$，$q=f'/f$，
+$A=-h'$，$C=-q'$，并置
+$\Gamma=(h-q)[h+(u-h)(h-q)/(u+h)]$。
+由 $R'=h-(u+h)R$，在 $Q=0$ 时有
+\[
+ Q'=\frac{u[(u+h)h''-2A^2]}{(u+h)^2+A},\qquad
+ (u+h)h''-2A^2=h(u+h)(\Gamma-C).
+\]
+在所给根盒上，$A=h(h-q)>0$ 且
+$1640.34880<\Gamma-C<1640.34882$。原 $800$ 模乘积计算得到的
+$0.01767216929$ 是截断模型的近似值\cite{draft}。
+式~\eqref{eq:edge-res} 保留完整特征函数，所以低模留数的计算无须截断无穷乘积。
+本命题的时间下限为 $0.01$，参数取 $\theta=1,\kappa=4$。
+它没有给出连续插值族 $0<\theta<1$ 的上穿次数。

@@ -1,0 +1,275 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,linespread=1.25,fontset=fandol]{ctexart}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,tabularx,xcolor,fancyhdr}
+\usepackage{placeins}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={三层 Fick 扩散中累计捕获次序的反转},pdfsubject={零点的全时间计数与晚时穿越的精确指定}}
+\ctexset{section={name={},number=\arabic{section},format=\large\bfseries\raggedright,
+  beforeskip=2.2ex plus .4ex,afterskip=.9ex},
+  subsection={format=\normalsize\bfseries\raggedright,beforeskip=1.5ex plus .3ex,afterskip=.5ex}}
+\newtheoremstyle{paperthm}{7pt plus 1pt}{7pt plus 1pt}{\normalfont}{0pt}{\bfseries}{\quad}{0pt}{}
+\theoremstyle{paperthm}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{lemma}[theorem]{引理}
+\renewcommand{\proofname}{证明}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\scriptname}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\repo}{https://github.com/lm846802297-bit/three-layer-fick-diffusion}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 三层 Fick 扩散中累计捕获次序的反转}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 三层 Fick 扩散中累计捕获次序的反转\par}
+\vspace{5pt}
+{\large 全时间计数与晚时穿越的精确指定\par}
+\end{center}
+\vspace{2pt}
+\noindent\textbf{摘要}\quad
+从区间中点释放一个扩散粒子，两端以相同的 Robin 反应系数捕获粒子。
+若介质至多分为两层，则扩散系数较大一侧的累计捕获概率在每个正时刻均领先。
+三层介质可以有不同的次序。我们给出一组有理参数，证明左、右两壁在全部正时间内
+恰好交换领先三次，并隔离每一个穿越时刻。证明结合实 Laplace 变换的变号下界、
+短时反射估计、按节点编号的谱区间和晚时余项界。
+在另一组有限正参数附近，最终捕获差和前两个谱系数构成局部坐标。
+给定任意 $\tau_1<\tau_2<\tau_3$，对每个充分大的 $T$，都能使仅有的三个穿越
+恰好位于 $T+\tau_1,T+\tau_2,T+\tau_3$，同时保持区间长度和右层扩散系数固定。
+由此，三层是产生累计捕获反超的最少层数。对一个最终捕获量相等的试样，我们还证明了
+反向风险率的导数次序、壁面导数比的单峰性及恰好一次反超。整个三层参数族的最大反超次数仍是开放问题。
+
+\smallskip
+\noindent\textbf{关键词}\quad 分层扩散，Robin 边界，累计捕获概率，Sturm--Liouville 谱，区间算术
+
+\begin{center}\smallskip{\large\bfseries Cumulative capture reversals in three-layer Fick diffusion}\end{center}
+{\small\noindent\textbf{Abstract.}
+A particle released at the midpoint of an interval is captured at two equally reactive Robin walls.
+In a two-layer medium the wall in the faster material leads at every positive time.
+We exhibit a three-layer medium with exactly three simple reversals and give certified time intervals for all three.
+At a second geometry the limiting capture difference and the first two modal amplitudes form local coordinates.
+For any three distinct offsets and every sufficiently large common translation, material and wall parameters can be chosen so that the translated times are precisely the only crossings.
+The length and the reference diffusivity stay fixed. For a separate sample with equal limiting captures,
+we prove a strict reversed-hazard derivative inequality, unimodality of the wall derivative ratio, and exactly one capture reversal.\par}
+
+\section{哪一侧先捕获，哪一侧最终领先}
+
+从长度为 $1$ 的区间中点释放一粒粒子。若左侧的扩散路程较短，而右侧的静态扩散阻力较小，
+则左壁在短时间内领先，右壁在长时间后领先。两项信息合起来只能迫使领先方至少换手一次。
+本文给出的一个介质在 $t=0.01,\,0.05,\,0.13,\,2$ 时，领先方依次为左、右、左、右。
+要确定两次观测之间以及最后一次观测以后还有没有穿越，需要对整条时间轴计数。
+
+设 $x_0=1/2$，$D$ 是严格正的分段常函数。密度 $p$ 满足
+\begin{equation}
+ p_t=(Dp_x)_x,\qquad p(\cdot,0)=\delta_{x_0},\qquad
+ Dp_x(0,t)=\kappa p(0,t),\quad -Dp_x(1,t)=\kappa p(1,t),
+ \label{eq:model}
+\end{equation}
+其中 $\kappa>0$。内部界面上 $p$ 和 $Dp_x$ 连续。定义
+\begin{equation}
+ A_L(t)=\kappa\int_0^t p(0,v)\dd v,\qquad
+ A_R(t)=\kappa\int_0^t p(1,v)\dd v,\qquad \Delta(t)=A_L(t)-A_R(t).
+ \label{eq:capture}
+\end{equation}
+两项均以最初释放的总质量为单位。由质量守恒，
+$A_L(t)+A_R(t)+\int_0^1p(x,t)\dd x=1$。本文把 $\Delta$ 的严格变号称为一次\emph{反超}。
+相切只在讨论重零点时计入。时间以区间长度平方除以参考扩散系数为单位。
+三层算例的第二个界面固定在源点，右半层 $D=1$。所述邻域取在各结论给出的参数族内。
+
+分层扩散的谱解及一般界面条件已有系统研究\cite{carr}。Bressloff 用传递矩阵分析了含半透界面的分层介质
+和外边界首次离开问题\cite{bressloff}。这里采用理想接触界面，研究两个壁面通量积分之差的零点。
+正的实 Laplace 变换对变号数的限制与广义 Descartes 符号法则有关\cite{tokarev}。
+我们在第~\ref{sec:fixed} 节直接证明所需的一维形式。全文用 $\Delta$ 表示实际捕获差。
+附录~\ref{sec:edge} 另用 $Q$ 研究一个与谱比较有关的辅助函数。附录~\ref{sec:comparison-fixed}
+直接比较静态打平试样的两个壁面响应，给出该试样的全部穿越。
+
+\section{壁面响应与两层介质的比较}\label{sec:comparison}
+
+从左右墙分别向中点取向内坐标 $r$。令 $y_j$ 解 $(D y'_j)'=s y_j$，
+初值为 $y_j(0;s)=1,\ D y_j'(0;s)=\kappa$，$j=L,R$。记其中点值和向内通量为
+$Y_j(s),P_j(s)$。设 $q=\sqrt s$，$u=D^{-1/2}$，宽 $w$ 的一层将
+$(y,Dy'/q)^{\mathsf T}$ 左乘矩阵
+\begin{equation}
+ M(w,u;q)=
+ \begin{pmatrix}\cosh(wuq)&u\sinh(wuq)\\ u^{-1}\sinh(wuq)&\cosh(wuq)\end{pmatrix}.
+ \label{eq:transfer}
+\end{equation}
+在源点连续拼接左右解，使 $D\widetilde p_x$ 从左到右跳跃 $-1$，得到
+\begin{equation}
+ W=P_LY_R+Y_LP_R,\qquad
+ \widehat A_L=\frac{\kappa Y_R}{sW},\quad
+ \widehat A_R=\frac{\kappa Y_L}{sW},\quad
+ \widehat\Delta=\frac{\kappa(Y_R-Y_L)}{sW}.
+ \label{eq:green}
+\end{equation}
+帽号表示对时间的 Laplace 变换。实 $s>0$ 时各向内通量均正，故 $W>0$。
+
+令 $\mathcal R_j=\kappa^{-1}+\int_j D^{-1}\dd x$，$\ell_j=\int_j D^{-1/2}\dd x$，
+其中积分取对应半区间。$\ell_j$ 为光学长度。取 $s=0$ 得 $Y_j(0)=\kappa\mathcal R_j$，
+$P_L(0)=P_R(0)=\kappa$。两壁最终捕获的总质量为 $1$，故
+\begin{equation}
+ A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},\qquad
+ d:=\Delta(\infty)=\frac{\mathcal R_R-\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
+ \label{eq:static}
+\end{equation}
+在同一半区内交换两层次序，$\ell_j$ 和 $\mathcal R_j$ 均不变，而矩阵积的次序改变。
+
+\begin{proposition}[有序半区的全时间比较]\label{th:order}
+令 $\mu_{j,n}$ 为第 $j$ 个半区间取墙端 Robin、源端 Dirichlet 条件的第 $n$ 个本征值。
+若 $\mathcal R_L\le\mathcal R_R$ 且对每个 $n$ 有 $\mu_{L,n}\ge\mu_{R,n}$，
+则一切 $t>0$ 有 $A_L(t)\ge A_R(t)$。静态阻力严格有序时，结论也严格。
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:transfer} 给出 $Y_j(s)$ 是阶至多 $1/2$ 的整函数。它的零点恰为
+$-\mu_{j,n}$，均为负的简单实根。半区间二次型的极小极大原理给出
+$\sum_n1/\mu_{j,n}<\infty$。Hadamard 分解因此给
+$Y_j(s)=Y_j(0)\prod_{n\ge1}(1+s/\mu_{j,n})$。
+置 $p_n=\mu_{R,n}/\mu_{L,n}$，则谱比的第 $n$ 项为
+\[
+ \frac{1+s/\mu_{L,n}}{1+s/\mu_{R,n}}
+ =p_n+(1-p_n)\frac{\mu_{R,n}}{\mu_{R,n}+s}.
+\]
+这是非负等待时间 $Z_n$ 的变换，它以概率 $p_n$ 取零，否则服从速率 $\mu_{R,n}$ 的指数分布。
+取各段独立，则 $\sum_n\E Z_n\le\sum_n1/\mu_{R,n}<\infty$。令 $Z=\sum_n Z_n$，
+将 $A_L$ 在非正时间延为零。由式~\eqref{eq:green} 的比值及变换唯一性，
+\[
+ A_R(t)=\frac{\mathcal R_L}{\mathcal R_R}\E[A_L(t-Z)]
+ \le\frac{\mathcal R_L}{\mathcal R_R} A_L(t).
+\]
+正时间热核和墙端捕获均严格为正，从而得到严格阻力序下的断言。
+\end{proof}
+
+\begin{corollary}[最少层数的下界]\label{th:two}
+中点释放、相同正 Robin 反应性和理想界面下，只有一个内部界面的非均匀介质在
+每个 $t>0$ 都由较快材料所在的外壁领先。均匀介质恒有 $A_L=A_R$。
+\end{corollary}
+\begin{proof}
+把较快材料置于左壁。以相同的向内距离比较两半的剖面，有 $D_L(r)\ge D_R(r)$，
+并在正长度区间严格。因此 $\mathcal R_L<\mathcal R_R$。半区间二次型
+$\int D_j|v'|^2\dd r+\kappa|v(0)|^2$ 有公共定义域 $v(1/2)=0$，
+以极小极大原理比较得 $\mu_{L,n}\ge\mu_{R,n}$。应用命题~\ref{th:order}。
+均匀情形由关于中点的反射对称性成立。
+\end{proof}
+
+\section{同一试样的三次反超}\label{sec:fixed}
+
+\begin{theorem}[固定有理基准]\label{th:three}
+取 $\kappa=13/2$。三层从左到右的宽度为 $(0.0868,\,0.4132,\,0.5)$，
+扩散系数依次为 $625$、$100/121$ 和 $1$。$\Delta$ 在 $(0,\infty)$ 恰有三个零点，全部简单。
+表~\ref{tab:three} 给出其开夹区。相同计数在该组参数的一个开邻域内保持成立。
+\end{theorem}
+
+\begin{table}[htbp]\centering\small
+\caption{固定试样的三个正时间零点。两列端点都是精确十进制有理数。}\label{tab:three}
+\begin{tabular}{cccc}\toprule
+穿越 & 下端点 & 上端点 & 穿越前后领先方\\\midrule
+1 & 0.013569414 & 0.013569416 & 左 $\to$ 右\\
+2 & 0.083737507 & 0.083737510 & 右 $\to$ 左\\
+3 & 0.596764946 & 0.596764949 & 左 $\to$ 右\\\bottomrule
+\end{tabular}
+\end{table}
+
+先给出独立于时间反演的下界。本例 $\ell_L=57249/125000=0.457992<\ell_R=0.5$，
+而 $d=-9009/106259009$。在式~\eqref{eq:transfer} 中，左侧先传播 $u=1/25$
+的薄快层，再传播 $u=11/10$ 的慢层。四个实变换值满足
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+$s$ & $1/100$ & $1$ & $100$ & $625$\\\midrule
+$Y_R-Y_L$ 所在区间 & $(-0.0008,-0.0006)$ & $(0.0008,0.0009)$ & $(-4,-1)$ & $(1000,20000)$\\\bottomrule
+\end{tabular}
+\end{center}
+这里 $\sqrt s$ 均为有理数。对每个双曲函数保留正项级数的前 $80$ 项作下界，
+以首个漏项除以 $1-r$ 补足上界，其中 $r=x^2/((j+1)(j+2))<1$，$j$ 是首个漏项的次数。
+全表可仅用有理四则运算核查。
+
+有界且非恒零的连续函数 $f$ 若只有 $m$ 次变号，则 $\widehat f$ 在正实轴至多有 $m$ 个不同零点。
+当 $m=0$ 时变换严格同号。若 $b$ 是首次变号位置，则
+\[
+ (\ee^{bs}\widehat f(s))'=-\ee^{bs}\Lap[(t-b)f](s).
+\]
+右端的原函数少一次变号，Rolle 定理和归纳即证。归纳产生的多项式因子在 $s>0$ 时均可积。
+由上表、$W>0$ 和连续性，$\widehat\Delta$ 至少有三个正零点，所以 $\Delta$ 至少变号三次。
+
+\begin{proof}[定理~\ref{th:three} 的全时间计数]
+记 $H=-\partial_x(D\partial_x)$ 为式~\eqref{eq:model} 的自伴算子，
+$0<\lambda_1<\lambda_2<\cdots$ 为其简单本征值，$\phi_n$ 为实的 $L^2$ 单位本征函数。
+将 $t$ 以后的壁面通量积分得到
+\begin{equation}
+ \Delta(t)=d-\sum_{n\ge1}c_n\ee^{-\lambda_n t},\qquad
+ c_n=\frac{\kappa}{\lambda_n}\phi_n(x_0)[\phi_n(0)-\phi_n(1)].
+ \label{eq:spectrum}
+\end{equation}
+附录~\ref{sec:early} 证明 $0<t\le0.001$ 时 $A_R/A_L<0.06$。附录~\ref{sec:numeric}
+构造谱系数和尾项的区间界。以 $120$ 个有编号的模态对各闭时间段认证，依时间次序得到
+\begin{equation}
+\begin{array}{c@{\quad}l@{\qquad\quad}c@{\quad}l}
+ [0.000999,0.012]&\Delta>0 &[0.09,0.55]&\Delta>0\\
+ {[0.012,0.015]}&\Delta'<0 &[0.55,0.65]&\Delta'<0\\
+ {[0.015,0.08]}&\Delta<0 &[0.65,1]&\Delta<0\\
+ {[0.08,0.09]}&\Delta'>0 &&
+\end{array}
+\label{eq:fixedslabs}
+\end{equation}
+三个单调段各有一对异号端点。表~\ref{tab:three} 的六个十进制端点另行向外取整验号。
+$t\ge1$ 时，有 $\sum |c_n|\ee^{-\lambda_nt}<6.627\times10^{-6}<|d|$，
+故此后 $\Delta<0$。这些区间覆盖了全部正时间。
+简单谱和严格不等式保证有限时间段的性质在小扰动下保持。
+短时的光学长度差及其误差界、晚时主项和余项也都有严格裕量，故可取共同的参数邻域。
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figures/fixed-capture.pdf}
+\caption{固定试样的累计捕获差。蓝实线在黑色零线上方时左壁领先，在下方时右壁领先。
+空心圆标出表~\ref{tab:three} 的三个穿越。左图的时间轴为对数轴，纵轴为 $10^3\Delta$，
+虚线为最终差 $10^3d$。右图在线性时间轴上放大首次穿越，纵轴为 $10^6\Delta$。
+时间和概率差均为无量纲量。}\label{fig:fixed}
+\end{figure}
+
+相同的光学长度和静态阻力还容许不同的中时领先方。若只互换左半两层的位置，
+在 $t=0.05$ 得 $\Delta\simeq+0.01368562$，原次序则为 $-0.00091956$。
+这两个数值由同一解析变换的 de Hoog 与 Cohen 反演分别核对。互换后试样的全时间计数不用于定理~\ref{th:three}。
+
+\subsection{只改变共同壁面反应性}
+保持定理~\ref{th:three} 的层宽和材料，仅调节 $\kappa$。
+表~\ref{tab:fold} 的每个矩形都含有 $(t,\kappa)$ 使 $\Delta=\partial_t\Delta=0$，
+并且 $\partial_t^2\Delta\ne0$。在第一处，增大反应性可产生一对穿越，在第二处可消去一对。
+
+\begin{table}[htbp]\centering\small
+\caption{固定介质中的有限时间相切。曲率列指 $\partial_t^2\Delta$ 在整个矩形上的符号。}
+\label{tab:fold}
+\begin{tabular}{cccc}\toprule
+$\kappa$ 区间 & $t$ 区间 & 曲率 & 随 $\kappa$ 增大的局部变化\\\midrule
+$(5.79250,5.79255)$ & $(0.25470,0.25481)$ & $-$ & 极大值穿过零，出现一对穿越\\
+$(8.66518,8.66522)$ & $(0.023891,0.023918)$ & $+$ & 极小值穿过零，一对穿越消失\\\bottomrule
+\end{tabular}
+\end{table}
+
+验证时将每个反应性区间分为 $64$ 份。按 Robin 二次型关于 $\kappa$ 的单调性夹住前 $32$
+个本征值，认证时间两端的 $\partial_t\Delta$ 异号且整个矩形曲率严格同号。
+于是每个 $\kappa$ 在时间窗内都有唯一内极值。反应性从下端到上端时，极值由严格负变为严格正。
+该极值随参数实解析，故至少有一个变号的零点。在其附近，严格曲率给出两次简单穿越的产生或消失。
+此论证给出相切的存在性，矩形内临界 $\kappa$ 的唯一性和参数方向的横截性仍未确定。
+
+\input{late-results}
+\input{certificate-details}
+\input{edge-comparison}
+\input{benchmark-comparison}
+\input{references}
+\end{document}
