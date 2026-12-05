@@ -316,3 +316,38 @@ The manuscript is ready for submission-level review when:
 7. The literature comparison distinguishes passage-density log-concavity, cumulative-incidence ratio ordering, and the present derivative-response curvature theorem.
 
 The existing full-domain certificate, panel ledgers and provenance remain the authoritative numerical record. No spectral roots or residues are to be recomputed for manuscript assembly.
+
+
+## 8. Literature audit and precise novelty boundary (2026-12-05)
+
+The following source-level comparison was checked against the papers' abstracts and publication records.
+
+| Source | What it establishes | What is reused here | Exact distinction from the present result |
+|---|---|---|---|
+| Keilson (1971), *Log-concavity and log-convexity in passage time densities of diffusion and birth-death processes*, Journal of Applied Probability 8, 391–398, DOI 10.2307/3211909 | Shape properties of passage-time densities for diffusion and birth-death processes | Classical diffusion shape-property context | The present object is a ratio of transformed cumulative boundary-capture responses; the theorem is strict log-concavity of that ratio and a zero-count bound for the physical capture difference. |
+| Grebenkov (2020), *Joint distribution of multiple boundary local times and related first-passage time problems with multiple targets*, Journal of Statistical Mechanics 2020, 103205, DOI 10.1088/1742-5468/abbb6e4 | Joint boundary-local-time statistics and related first-passage problems for multiple targets | Probabilistic interpretation of partially reactive boundaries | It does not provide the derivative-response ratio curvature theorem or the two-crossing result. |
+| Bressloff (2023), *Renewal Equations for Single-Particle Diffusion in Multilayered Media*, SIAM Journal on Applied Mathematics 83(4), 1518–1545, DOI 10.1137/23M1545835 | Renewal formulation and transfer-matrix solution for multilayer diffusion with semipermeable interfaces | Multilayer renewal/transfer-matrix methods as methodological context | The boundary model and target are different; the present paper studies equal Robin-reactive exterior walls and the temporal ordering of cumulative captures. |
+| Saumard & Wellner (2014), *Log-Concavity and Strong Log-Concavity: A Review*, Statistics Surveys 8, 45–114, DOI 10.1214/14-SS107 | General preservation and structural properties of log-concavity, including convolution | General shape-theoretic context | The proof here establishes strict log-concavity for a specific nonlinear combination of CDFs and reverse hazards; it is not a direct application of convolution-preservation alone. |
+| El Barmi (2022), *On comparing competing risks using the ratio of their cumulative incidence functions*, Annals of the Institute of Statistical Mathematics 74, 1067–1083, DOI 10.1007/s10463-022-00823-9 | Monotone-ratio constraints for discrete or grouped cumulative-incidence functions | Adjacent cumulative-incidence ratio-comparison literature | The present theorem concerns continuous-time diffusion, a transformed derivative-response ratio, strict log-concavity, and a two-zero theorem for the untransformed physical capture difference. |
+
+The source checks support a focused positioning: the paper's contribution is not a new general theorem about log-concave passage-time densities, boundary local times, or multilayer transfer matrices. It is the exact response transformation plus the certified strict curvature of its derivative-response ratio, which transfers to a sharp finite crossing bound for the physical cumulative-capture difference.
+
+The earlier Yu (2009) entry is retained as a candidate reference only. Its exact title, bibliographic record, and relevance to the particular reverse-hazard comparison have not yet been source-verified; do not cite it in the submission draft until that check is complete.
+
+## 9. Final manuscript assembly plan
+
+Use the following theorem order to keep the paper's logical dependency transparent:
+
+1. **Model and benchmark definition.** State the PDE, interface continuity, equal Robin reactivities, midpoint release, layer widths, diffusivities and equal-resistance identity.
+2. **Exact response transform.** Derive the normalized responses and first-mode differential transform; establish G_L'>0.
+3. **Exact ratio representation.** Derive the tilted-CDF convolution identity for r=G_R'/G_L', including all positive prefactors and the threshold t_star.
+4. **Curvature decomposition.** Prove the identity (log r)''=-Delta_rev+R, with definitions fixed once.
+5. **Full-domain sign theorem.** Present the analytic optical-origin and bridge estimates, then the rational interval covers, then the threshold-neighborhood argument. The 440-panel tail-average calculation is an independent alternative certificate for [0.07,0.114], not a new domain extension.
+6. **Crossing theorem.** State the strict-log-concavity superlevel lemma and prove the two Rolle transfers with the initial zero included at each stage.
+7. **Physical interpretation.** Translate the theorem into the statement that the two cumulative wall-capture responses can exchange order at most twice for the specified benchmark.
+
+The main text should contain the exact identities, the sign logic, the six-interval coverage table and the final zero-count theorem. Move per-panel CSVs, raw interval strings, chunk logs, moment quadrature details, hardware/runtime fingerprints and SHA-256 manifests to a reproducibility supplement. Keep the independent tail-average route in that supplement as a second verification path. Do not add a parameter-family theorem: the certified result currently concerns the fixed kappa=4, equal-resistance benchmark specified in Section 1.
+
+## 10. Submission gate
+
+The mathematical result is closed. The next manuscript-stage gate is a source-level consistency audit of the model section and exact transform derivation against the spectral definitions and the archived root/residue data, followed by construction of a single clean manuscript source and bibliography. The repository currently contains the theorem and proof architecture in Markdown; no TeX manuscript is present on this branch. Manuscript compilation and journal formatting therefore remain pending.
