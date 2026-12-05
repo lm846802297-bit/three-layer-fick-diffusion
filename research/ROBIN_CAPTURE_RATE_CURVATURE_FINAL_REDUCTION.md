@@ -131,21 +131,31 @@ The following regions now have independently recorded certificates.
 
 ## 7. Remaining interval and status
 
-The remaining global task is
+The threshold neighborhood is now independently closed:
 \[
-\boxed{1/256<t<t_\star.}
+\boxed{\mathcal R(t)<0,\qquad 0.114\le t<t_\star.}
 \]
-The earlier \`robin_capture_curvature_compact_interval_cover_output.txt\` and \`robin_capture_curvature_final_compact_cover_output.txt\` PASS summaries have been superseded. The corrected natural-interval cover did not complete a full continuous run, so those summaries are not used as proof certificates.
+The 64-panel certificate gives \(A_{\min}>27.44\), \(A_{\max}<56.61\), \(H_{2,\max}<2054.24\), and
+\[
+\delta_{\max}=0.001214326249
+<
+\delta_{\mathrm{crit}}
+=\frac{1291315424}{411450418719}>0.00313844.
+\]
+See ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md and the corresponding threshold-neighborhood driver, input, output and provenance.
 
-The threshold-side asymptotic remains
-\[
-\mathcal R(t)=-\frac1{(t_\star-t)^2}
-+O\!\left((t_\star-t)^{-1}\right),
-\]
-which gives negativity sufficiently close to the endpoint. A reproducible interval certificate connecting the compact interval to that threshold neighborhood remains to be completed.
+The earlier robin_capture_curvature_compact_interval_cover_output.txt and robin_capture_curvature_final_compact_cover_output.txt PASS summaries remain superseded. The corrected natural-interval cover did not complete a full continuous run.
 
-Thus the current theorem status is
+The current verified coverage is
 \[
-\boxed{\mathcal R(t)<0\quad\text{has been certified on }(0,1/256].}
+\boxed{
+\mathcal R(t)<0
+\quad\text{on}\quad
+(0,1/256]\ \cup\ [0.114,t_\star).
+}
 \]
-The full positive-domain theorem on \((0,t_\star)\) remains open only on the interval \((1/256,t_\star)\). No spectral roots or residues were recomputed in the completed origin, optical-bridge, or X-component certificates.
+The only remaining interval is
+\[
+\boxed{1/256<t<0.114.}
+\]
+No spectral roots or residues were recomputed in the completed origin, optical-bridge, X-component, or threshold-neighborhood certificates.
