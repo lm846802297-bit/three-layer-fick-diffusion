@@ -79,6 +79,84 @@
       "accepted": 440,
       "minimum_H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387",
       "minimum_Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546"
+    },
+    "tail_average_alternative": {
+      "report": {
+        "path": "research/ROBIN_TAIL_AVERAGE_QUADRATIC_CERTIFICATE.md",
+        "git_blob_sha1": "51367511f759169051d061252a046b022dbd9a8a",
+        "bytes": 4932,
+        "local_sha256": "438dbcf18ef9b6a6dda436a0ad23df50aace96989fdec71a1bf56406f6ba8a34"
+      },
+      "driver": {
+        "path": "research/robin_tail_average_quadratic_cover.py",
+        "git_blob_sha1": "bd0964c82999148cb68454ba8fd306e7c6f2e14a",
+        "bytes": 7184,
+        "local_sha256": "0e1929ac71710b3df27976c23ecc3dc9ddfa4996da82411a69ce1454b35224a2"
+      },
+      "moment_support": {
+        "path": "research/robin_threshold_cdf_moment_support.py",
+        "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df",
+        "bytes": 2346,
+        "local_sha256": "b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441"
+      },
+      "independent_check_driver": {
+        "path": "research/robin_tail_average_independent_check.py",
+        "git_blob_sha1": "1d7ca7b250571116faed6658ff4c24e0e7c7fd89",
+        "bytes": 2621,
+        "local_sha256": "63456b1a25c3c109a5c36baf4ac4b9d15d818408c46d9376364c28ce385a3082"
+      },
+      "input": {
+        "path": "research/robin_tail_average_440_panel_certificate_input.json",
+        "git_blob_sha1": "40c0303661881364494b5610e0adba26bb289564",
+        "bytes": 2948,
+        "local_sha256": "d18e3145aee9f420d0b82eeeef211b43618854d0e47282f96ac8a1e93202aa94"
+      },
+      "output": {
+        "path": "research/robin_tail_average_440_panel_certificate_output.json",
+        "git_blob_sha1": "c64ab9505094eceabf8b3f87500c5e3327f2d7fa",
+        "bytes": 3275,
+        "local_sha256": "15a29f5ed3ac5c9b977d070c2df6542e8c6ef694710abb30531650f9dec0f7d3"
+      },
+      "per_panel_csv": {
+        "path": "research/robin_tail_average_440_panel_certificate.csv",
+        "git_blob_sha1": "6a9b562829c6cf39ca61ffe90243be2884459945",
+        "bytes": 47044,
+        "local_sha256": "8eb80e7f14a6875da8338ac3c88cdf7c231b3c90580d8cea08ef726430aaea72"
+      },
+      "provenance": {
+        "path": "research/robin_tail_average_440_panel_certificate_provenance.json",
+        "git_blob_sha1": "201cd78ea4978f86aa73b0c8b66e2ba36be75466",
+        "bytes": 3579,
+        "local_sha256": "707b992a6066cdcfb7f8b9478b49c65be43c6438d57d4c0fd6639b30249f5662"
+      },
+      "sha256_manifest": {
+        "path": "research/robin_tail_average_440_panel_certificate_sha256.json",
+        "git_blob_sha1": "1b114912fa9274e0aedbf631af1b7a1e080c77a8",
+        "bytes": 1081
+      },
+      "independent_spotchecks": {
+        "path": "research/robin_tail_average_independent_spotchecks_compact.json",
+        "git_blob_sha1": "90c6de0b4f2f99d90e00814790e2809086bc2349",
+        "bytes": 888,
+        "local_sha256": "9fd22eaf2ecd9d14b538c17e95c1a9441c60d67f110db8f7f75c7adecb5bcd1e"
+      },
+      "result": {
+        "interval": [
+          "0.07",
+          "0.114"
+        ],
+        "panels": 440,
+        "accepted": 440,
+        "failed": 0,
+        "minimum_P_exact": "1095864570422016760543613407615205039268269548916481/1390139436171827628439250000000000000000000000000000",
+        "minimum_P_decimal": 0.7883126986454061,
+        "weakest_panel": 1396,
+        "independent_direct_cumulant_checks": 32,
+        "exact_fraction_recomputation_all_panels": true,
+        "compact_csv_matches_raw_bounds": true,
+        "sha256_manifest_checks": "9/9 passed"
+      },
+      "role": "Independent direct-curvature certificate on the same interval already closed by the T-shape cover; it does not extend the canonical domain."
     }
   },
   "combined_previous_certificates": {
@@ -106,6 +184,16 @@
       "path": "research/robin_threshold_neighborhood_certificate_output.json",
       "git_blob_sha1": "cfa53c054aee8b2cb6892d17d3f52544c859bc7b",
       "bytes": 2274
+    },
+    "remaining_interval_report": {
+      "path": "research/ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+      "git_blob_sha1": "bd5b1310aa701b540d8e5a81c555b41d0554836b",
+      "bytes": 7850
+    },
+    "full_domain_output": {
+      "path": "research/robin_capture_curvature_full_domain_certificate_output.json",
+      "git_blob_sha1": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
+      "bytes": 3324
     }
   },
   "runtime": {
@@ -130,5 +218,28 @@
     "domain": "(0,t_star)",
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
+  },
+  "coverage_audit": {
+    "script": {
+      "path": "research/robin_full_domain_coverage_audit.py",
+      "git_blob_sha1": "d3cde89c2f93192a2043112cfed9b9a74d292beb",
+      "bytes": 7769
+    },
+    "output_summary": {
+      "path": "research/robin_full_domain_coverage_audit_2026-12-05.json",
+      "git_blob_sha1": "68df0be44bdced01b257953b6288528ba31ff1e8",
+      "bytes": 4396
+    },
+    "provenance": {
+      "path": "research/robin_full_domain_coverage_audit_provenance_2026-12-05.json",
+      "git_blob_sha1": "5ce75b688d4618e46eed50fc731d7ff16d0fd23d",
+      "bytes": 2451
+    },
+    "native_execution": {
+      "local_audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+      "local_audit_output_sha256": "8a26bea34acd6581fa3de1cb0fadbb415cb027e6e7ac39ad45ad3981e4cd63dd",
+      "note": "The committed audit script and JSON are compact repository reproduction artifacts; the native local audit source/output hashes identify the exact execution files."
+    },
+    "status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT"
   }
 }
