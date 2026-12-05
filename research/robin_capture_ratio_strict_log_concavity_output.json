@@ -11,5 +11,8 @@
   "stationary_point_consequence": "at most one stationary point; if it exists, it is a strict maximum",
   "benchmark": "kappa=4 equal-resistance three-layer Fick-Robin",
   "spectral_roots_recomputed": false,
-  "spectral_residues_recomputed": false
+  "spectral_residues_recomputed": false,
+  "observable": "r(t)=G_R'(t)/G_L'(t), the derivative-response ratio",
+  "positive_domain": "0<t<t_star, where h_T(t_star)=alpha",
+  "shape_consequence": "at most one stationary point; any stationary point is the unique strict maximum"
 }
