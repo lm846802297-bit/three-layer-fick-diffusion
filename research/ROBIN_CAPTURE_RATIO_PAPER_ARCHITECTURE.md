@@ -1,21 +1,17 @@
-# Paper architecture: strict log-concavity of the derivative-response ratio
+# Paper architecture: at most two capture-order crossings in a three-layer Fick–Robin system
 
-## 1. Paper scope
+## 1. Paper scope and benchmark
 
-**Working title:** *Strict Log-Concavity of a Derivative-Response Ratio in a Three-Layer Fick–Robin System*
+**Working title:** *At Most Two Capture-Order Crossings in a Three-Layer Fick–Robin System*
 
-The paper proves a strict shape theorem for the derivative-response ratio
-\[
-r(t)=\frac{G_R'(t)}{G_L'(t)}
-\]
-in the fixed equal-resistance three-layer Fick–Robin benchmark
+The paper establishes a global crossing bound for the fixed equal-resistance three-layer Fick–Robin benchmark
 \[
 \kappa=4,\qquad
 (w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
 \qquad
-(D_1,D_2,D_3)=\left(25,\frac14,1\right).
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),
 \]
-The source is at \(x_0=1/2\). The layer resistances are equal:
+with midpoint release \(x_0=1/2\). The layer resistances agree:
 \[
 \frac{w_1}{D_1}+\frac{w_2}{D_2}
 =\frac1{66}+\frac{32}{66}
@@ -23,21 +19,42 @@ The source is at \(x_0=1/2\). The layer resistances are equal:
 =\frac{w_3}{D_3}.
 \]
 
-This is the \(\kappa=4\) response-ratio project. It is kept as a separate paper from the \(\kappa=13/2\) cumulative-capture-difference / late-triple project and from the natural-scale Robin manuscript.
+The target is the number of positive-time crossings of the physical cumulative-capture difference
+\[
+\Delta_{\rm cap}(t)=A_L(t)-A_R(t).
+\]
+The theorem will give \(N_{\rm cross}\le2\), counting distinct positive-time zeros and therefore also bounding strict sign-changing crossings.
 
-## 2. Physical observable and exact factorization
+This is the fixed \(\kappa=4\) response-ratio project. It remains separate from the \(\kappa=13/2\) late-triple construction and from the natural-scale Robin manuscript.
 
-Let \(F_L,F_R\) denote the normalized cumulative capture responses, and define the transformed responses
+## 2. Physical responses and the exact derivative ratio
+
+Normalize the cumulative capture responses by their eventual values:
+\[
+F_L(t)=\frac{A_L(t)}{A_L(\infty)},\qquad
+F_R(t)=\frac{A_R(t)}{A_R(\infty)},
+\qquad
+\gamma=\frac{A_L(\infty)}{A_R(\infty)}>0.
+\]
+Define the first-mode transformed responses
 \[
 G_L(t)=F_L(t)+\frac{F_L'(t)}{\lambda_1},
 \qquad
 G_R(t)=F_R(t)+\frac{F_R'(t)}{\lambda_1}.
 \]
-The observable studied here is the derivative-response ratio
+Then
+\[
+J(t):=(\partial_t+\lambda_1)\Delta_{\rm cap}(t)
+=\lambda_1 A_L(\infty)
+\left(G_L(t)-\frac{G_R(t)}{\gamma}\right).
+\]
+The auxiliary ratio is
 \[
 \boxed{r(t)=\frac{G_R'(t)}{G_L'(t)}.}
 \]
-The response derivatives admit exact convolution representations. Set
+It is the derivative-response ratio of the transformed cumulative responses.
+
+For the exact spectral factorization, set
 \[
 a=L_1,\qquad c=\lambda_2,\qquad b=R_1,
 \qquad a<c<b,
@@ -45,39 +62,39 @@ a=L_1,\qquad c=\lambda_2,\qquad b=R_1,
 \[
 \alpha=c-a,\qquad \beta=b-c.
 \]
-For the spectral product factors
+The product factors are
 \[
 K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
 \qquad
-\widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i},
+\widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}.
 \]
-write
+Let
 \[
-M_X=K(-c),\qquad M_Z=\widehat\nu(-c).
+M_X=K(-c),\qquad M_Z=\widehat\nu(-c),
 \]
-The exponentially tilted variables satisfy
+and define exponential tilts
 \[
 dP_{X_c}(x)=\frac{e^{cx}}{M_X}\,dP_X(x),
 \qquad
 dP_{Z_c}(z)=\frac{e^{cz}}{M_Z}\,dP_Z(z),
 \qquad T=X_c+Z_c.
 \]
-Let \(F_X,F_T\) be the CDFs of \(X_c,T\), with densities \(f_X,f_T\), and define their reverse-hazard functions
+Write \(F_X,F_T\) for the CDFs of \(X_c,T\), with densities \(f_X,f_T\), and define
 \[
 h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
 \]
-The exact transfer identities are
+The exact convolution identities are
 \[
 k(t)=M_Xe^{-ct}F_X(t),\qquad
 (\nu*k)(t)=M_XM_Ze^{-ct}F_T(t),
 \]
 and
 \[
-G_L'(t)=\frac{c}{b}\,[k'(t)+bk(t)],
+G_L'(t)=\frac{c}{b}[k'(t)+bk(t)],
 \qquad
-G_R'(t)=\frac{c}{a}\,[(\nu*k)'(t)+a(\nu*k)(t)].
+G_R'(t)=\frac{c}{a}[(\nu*k)'(t)+a(\nu*k)(t)].
 \]
-Consequently
+Therefore
 \[
 \boxed{
 r(t)=\frac{bM_Z}{a}
@@ -88,39 +105,54 @@ r(t)=\frac{bM_Z}{a}
      {F_X'(t)+\beta F_X(t)}.
 }
 \]
-This identifies the observable with the derivative responses \(G_R'/G_L'\). The CDF ratio \(F_T/F_X\) is one factor in \(r\); the two reverse-hazard factors are essential to the exact observable.
-
-Because \(F_X,F_T>0\), \(h_X+\beta>0\), and \(bM_Z/a>0\), the positive domain is
+In particular,
 \[
-r(t)>0\quad\Longleftrightarrow\quad h_T(t)>\alpha.
+G_L'(t)=\frac{cM_X}{b}e^{-ct}
+\left(F_X'(t)+\beta F_X(t)\right)>0.
 \]
-The strict decrease of \(h_T\) gives a unique threshold
+
+The numerator factor \(h_T-\alpha\) has a unique zero because \(h_T\) is strictly decreasing:
 \[
 h_T(t_\star)=\alpha,\qquad
 0.115214306249<t_\star<0.115214326249.
 \]
+Thus \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
 
-## 3. Main theorem
-
-**Theorem (strict log-concavity of the derivative-response ratio).**  
-For the benchmark in Section 1, the function \(r(t)=G_R'(t)/G_L'(t)\) is positive and twice differentiable on \((0,t_\star)\), and
+The optical endpoint asymptotics give
 \[
-\boxed{
-\frac{d^2}{dt^2}\log r(t)<0,
-\qquad 0<t<t_\star.
-}
-\]
-Consequently, \((\log r)'\) is strictly decreasing. The ratio \(r\) has at most one stationary point on \((0,t_\star)\); any stationary point is its unique strict maximum on this interval.
-
-The theorem is a benchmark-specific strict shape result. Its proof uses the exact spectral factorization above and continuous sign certificates on the complete positive domain.
-
-## 4. Proof architecture
-
-Taking two derivatives of the exact factorization gives
-\[
-(\log r)''=-\Delta+\mathcal R,
+F_T(t)\sim C_Tt^{-1/2}e^{-\beta_T/t},
 \qquad
-\Delta=h_X'-h_T',
+F_X(t)\sim C_Xt^{-1/2}e^{-\beta_X/t},
+\]
+where
+\[
+\beta_T=\frac1{16},\qquad
+\beta_X=\frac{49}{1936},\qquad
+\beta_T-\beta_X=\frac9{242}>0.
+\]
+The reverse-hazard quotient has a finite positive limit, while \(F_T/F_X\to0\). Hence
+\[
+\boxed{\lim_{t\downarrow0}r(t)=0.}
+\]
+The positive lobe of \(r\) therefore has zero limits at both ends of \((0,t_\star)\).
+
+## 3. Main theorem: at most two positive-time capture-order crossings
+
+**Theorem.** For the benchmark in Section 1, the physical cumulative-capture difference
+\[
+\Delta_{\rm cap}(t)=A_L(t)-A_R(t)
+\]
+has at most two distinct zeros on \(t>0\). In particular, the two walls can exchange their cumulative-capture ordering at most twice.
+
+The proof has two steps.
+
+### Step 1: strict log-concavity makes the derivative-ratio superlevel set an interval
+
+The exact curvature decomposition is
+\[
+(\log r(t))''=-\Delta_{\rm rev}(t)+\mathcal R(t),
+\qquad
+\Delta_{\rm rev}(t)=h_X'(t)-h_T'(t),
 \]
 where
 \[
@@ -130,16 +162,66 @@ R_T=(\log(h_T-\alpha))'',
 \qquad
 R_X=-(\log(h_X+\beta))''.
 \]
-The proof is split into two independent sign theorems:
+The complete interval and analytic certificates prove
 \[
-\boxed{\Delta(t)>0\quad(t>0),}
+\boxed{\Delta_{\rm rev}(t)>0\quad(t>0),}
 \qquad
 \boxed{\mathcal R(t)<0\quad(0<t<t_\star).}
 \]
+Consequently,
+\[
+\boxed{(\log r(t))''<0\quad(0<t<t_\star).}
+\]
+For every \(\gamma>0\), strict log-concavity implies that
+\[
+\{t\in(0,t_\star):r(t)>\gamma\}
+\]
+is an interval (possibly empty). Together with \(r(0+)=r(t_\star)=0\) and \(r<0\) after \(t_\star\), the equation
+\[
+r(t)=\gamma
+\]
+has at most two distinct positive-time solutions. Equivalently, \(r-\gamma\) has at most two sign changes.
+
+### Step 2: Rolle's theorem transfers the bound to the physical capture difference
+
+Set
+\[
+H(t)=G_R(t)-\gamma G_L(t).
+\]
+The exact derivative-ratio identity gives
+\[
+\boxed{H'(t)=G_L'(t)\,[r(t)-\gamma].}
+\]
+Since \(G_L'(t)>0\), \(H'\) has the same sign changes as \(r-\gamma\), hence at most two. Therefore \(H\) has at most three distinct zeros on \([0,\infty)\) by Rolle's theorem. Since
+\[
+G_L(0)=G_R(0)=0,\qquad H(0)=0,
+\]
+it has at most two positive-time zeros.
+
+The first-mode identity gives
+\[
+J(t)=(\partial_t+\lambda_1)\Delta_{\rm cap}(t)
+=\lambda_1 A_L(\infty)
+\left(G_L(t)-\frac{G_R(t)}{\gamma}\right)
+=-\frac{\lambda_1 A_L(\infty)}{\gamma}H(t).
+\]
+Thus \(J\) has at most two distinct positive-time zeros. Finally,
+\[
+\frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}(t)\right)
+=e^{\lambda_1t}J(t).
+\]
+If \(\Delta_{\rm cap}\) had three distinct positive-time zeros, then \(e^{\lambda_1t}\Delta_{\rm cap}\), together with its zero at \(t=0\), would have at least four distinct zeros. Rolle's theorem would force at least three distinct positive-time zeros of \(J\), a contradiction. Therefore
+\[
+\boxed{N_{\rm cross}\le2.}
+\]
+
+This argument counts all distinct positive-time zeros of \(\Delta_{\rm cap}\), including tangencies; the strict-crossing count is bounded by the same number.
+
+## 4. Certified proof of strict log-concavity
+
+The two sign theorems required in Step 1 are established on their full domains.
 
 ### 4.1 Reverse-hazard gap
-
-The complete positive-half-line cover is:
 
 | Time interval | Certificate | Certified lower bound |
 |---|---|---:|
@@ -149,11 +231,9 @@ The complete positive-half-line cover is:
 | \([0.025,0.070]\) | 180 equal rational panels | \(121.1386367\) |
 | \([0.070,\infty)\) | Late scalar comparison | \(\mathcal D(0.035)>16.6704063459\) |
 
-These certificates prove \(\Delta>0\) for every \(t>0\).
+These certificates prove \(\Delta_{\rm rev}>0\) for every \(t>0\).
 
 ### 4.2 Final-curvature component
-
-The complete interval cover for \(\mathcal R\) is:
 
 | Time interval | Certificate | Result |
 |---|---|---:|
@@ -171,52 +251,49 @@ g_T=h_T-\alpha,\qquad \Xi_T=A_T^2-g_TH_2.
 \]
 The exact identities
 \[
-A_T'=-H_2,\qquad \Xi_T'=-A_TH_2-g_TH_3
-\]
-and the endpoint identity
-\[
+A_T'=-H_2,\qquad \Xi_T'=-A_TH_2-g_TH_3,
+\qquad
 g_T(t)=\int_t^{t_\star}A_T(s)\,ds
 \]
 give \(g_T>0\) and
 \[
 R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
-The analytic X-score theorem gives \(R_X<0\) on this interval. The threshold-neighborhood certificate closes the final interval up to \(t_\star\).
+The analytic X-score theorem gives \(R_X<0\) on the same interval. The threshold-neighborhood certificate closes the final interval up to \(t_\star\).
 
 ### 4.3 Independent alternative certificate
 
-The interval \([0.07,0.114]\) also has a separate tail-average quadratic proof. It uses 440 rational panels and exact Fraction minimization:
+The interval \([0.07,0.114]\) also has a separate tail-average quadratic proof. It uses 440 rational panels and exact rational minimization:
 \[
 \min_j\min_{\delta\in I_{\delta,j}}P_j(\delta)
 =0.7883126986454061\ldots>0.
 \]
-All 440 panels pass; 32 direct-cumulant midpoint checks confirm the identity independently. This is an alternative certificate for the T-shape interval and belongs in the computational appendix or supplementary repository record.
+All 440 panels pass; 32 direct-cumulant midpoint checks confirm the identity independently. This is an alternative certificate for the T-shape interval and is retained as an independent reproducibility check.
 
 ## 5. Literature positioning
 
-The paper should distinguish the present response-ratio theorem from adjacent established results.
+The paper should distinguish the present crossing theorem from adjacent established results.
 
 | Reference | Reusable result or method | Relation to this theorem |
 |---|---|---|
-| Keilson (1971), DOI [10.1017/S0021900200035403](https://doi.org/10.1017/S0021900200035403) | Log-concavity/log-convexity and unimodality of selected passage-time densities | Establishes classical diffusion shape-property context |
+| Keilson (1971), DOI [10.1017/S0021900200035403](https://doi.org/10.1017/S0021900200035403) | Log-concavity/log-convexity and unimodality of selected passage-time densities | Classical diffusion shape-property context |
 | Grebenkov (2020), DOI [10.1088/1742-5468/abb6e4](https://doi.org/10.1088/1742-5468/abb6e4) | Joint boundary local times and first-passage problems with multiple Robin targets | Probabilistic context for partially reactive boundaries |
 | Bressloff (2023), DOI [10.1137/23M1545835](https://doi.org/10.1137/23M1545835) | Renewal equations and transfer matrices for multilayer single-particle diffusion | Reusable multilayer spectral/transfer framework |
 | Saumard & Wellner (2014), DOI [10.1214/14-SS107](https://doi.org/10.1214/14-SS107) | Preservation of log-concavity under convolution, products and marginalization | General shape-theoretic background |
-| Yu (2009), DOI [10.1239/jap/1238592127](https://doi.org/10.1239/jap/1238592127) | Relative log-concavity and implications for hazard and reversed-hazard orders | Closest stochastic-order context for the reverse-hazard comparison |
-| El Barmi (2022), DOI [10.1007/s10463-022-00823-9](https://doi.org/10.1007/s10463-022-00823-9) | Monotone ratios of cumulative-incidence functions in discrete/grouped competing-risk models | Adjacent ratio-comparison problem; the present theorem concerns strict curvature of a continuous-time derivative-response ratio |
+| Yu (2009), DOI [10.1239/jap/1238592127](https://doi.org/10.1239/jap/1238592127) | Relative log-concavity and hazard/reversed-hazard ordering | Stochastic-order context |
+| El Barmi (2022), DOI [10.1007/s10463-022-00823-9](https://doi.org/10.1007/s10463-022-00823-9) | Monotone ratios of cumulative-incidence functions in discrete/grouped competing-risk models | Adjacent ratio-comparison problem |
 
-All six DOI records were checked against Crossref. The central contribution should be stated positively: a strict log-concavity theorem for the exact derivative-response ratio in the specified multilayer Fick–Robin system, proved by combining a full-half-line reverse-hazard gap with a full positive-domain curvature certificate.
+The contribution is the certified strict log-concavity of the exact derivative-response ratio and the resulting two-crossing bound for the physical cumulative-capture difference in the specified multilayer Fick–Robin benchmark.
 
 ## 6. Manuscript structure
 
-1. **Introduction:** response ratios in competing-boundary diffusion; state the strict shape theorem and its consequence.
-2. **Three-layer Fick–Robin model:** PDE, interface conditions, Robin walls, equal-resistance benchmark.
-3. **Spectral factorization and response ratio:** product representations, exponential tilts, \(G_L,G_R\), exact formula for \(r\), and \(t_\star\).
-4. **Curvature decomposition:** derive \((\log r)''=-\Delta+\mathcal R\).
-5. **Positive reverse-hazard gap:** analytic optical origin, compact rational covers, late scalar comparison.
-6. **Negative final-curvature component:** optical origin and bridge, direct middle cover, T-shape and threshold certificates.
-7. **Strict log-concavity and response-shape corollary:** combine the two sign theorems.
-8. **Conclusion:** physical interpretation and the certified benchmark result.
+1. **Introduction:** finite-time capture ordering, the two-crossing question and the strict response-ratio shape theorem.
+2. **Three-layer Fick–Robin model:** PDE, interface conditions, Robin walls, capture responses and benchmark.
+3. **First-mode transformation:** normalized responses, \(G_L,G_R\), \(\gamma\), \(J\), and the exact convolution/spectral factorization.
+4. **Derivative-response ratio:** derive \(r=G_R'/G_L'\), identify \(t_\star\), and state the strict log-concavity theorem.
+5. **Full-domain curvature proof:** reverse-hazard gap and final-curvature component.
+6. **At-most-two-crossings theorem:** superlevel-set geometry, \(H'\), \(J\), and the two Rolle steps.
+7. **Conclusion:** physical meaning of the crossing bound and the certified benchmark.
 
 ### Appendices and supplementary artifacts
 
@@ -224,17 +301,18 @@ All six DOI records were checked against Crossref. The central contribution shou
 - **Appendix B:** optical transfer expansion, reflected paths, alias/tail bounds and moment support.
 - **Appendix C:** interval arithmetic, rational panel partitions, acceptance inequalities and weakest margins.
 - **Appendix D:** runtime environment, exact source/input/output hashes, replay instructions and provenance.
-- The tail-average quadratic certificate is an independent alternative proof and should be presented as a reproducibility/robustness appendix, while the T-shape proof remains the shorter main-text route.
+- The tail-average quadratic certificate is an independent alternative proof and belongs in the computational appendix.
 
 ## 7. Fixed paper acceptance criteria
 
-The manuscript is ready for a submission-level review when:
+The manuscript is ready for submission-level review when:
 
-1. The PDE, interface conditions, \(F_L,F_R,G_L,G_R\) and derivative-response ratio are defined consistently.
-2. The spectral factorization yields the displayed \(r(t)\) identity exactly.
-3. The unique threshold and positive domain are stated with the certified bracket.
-4. The two sign theorems \(\Delta>0\) and \(\mathcal R<0\) cover their full stated domains with adjacent interval endpoints.
-5. Every numerical inequality in the proof points to an archived native output and provenance record.
-6. The literature comparison distinguishes passage-density log-concavity, cumulative-incidence ratio ordering, and the present derivative-response curvature theorem.
+1. \(A_L,A_R,F_L,F_R,G_L,G_R,\gamma,J\) are defined with one normalization convention.
+2. The exact identity \(J=(\partial_t+\lambda_1)\Delta_{\rm cap}\) and the derivative-response factorization are shown algebraically.
+3. \(G_L'>0\), \(r(0+)=0\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\) are established.
+4. The two sign theorems \(\Delta_{\rm rev}>0\) and \(\mathcal R<0\) cover their full stated domains.
+5. The two Rolle steps count distinct zeros consistently and include the initial zero \(\Delta_{\rm cap}(0)=0\).
+6. Every numerical inequality points to an archived native output and provenance record.
+7. The literature comparison distinguishes passage-density log-concavity, cumulative-incidence ratio ordering, and the present derivative-response curvature theorem.
 
 The existing full-domain certificate, panel ledgers and provenance remain the authoritative numerical record. No spectral roots or residues are to be recomputed for manuscript assembly.
