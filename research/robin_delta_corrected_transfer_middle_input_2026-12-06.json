@@ -1,0 +1,38 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-delta-cdf-transfer-2026-12-06",
+  "benchmark": {
+    "model": "static equal-resistance three-layer Fick-Robin diffusion",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusion_coefficients": ["25", "1/4", "1"],
+    "source": "1/2"
+  },
+  "target": {
+    "quantity": "Delta(t)=h_X'(t)-h_T'(t)",
+    "identity": "h_theta'(t)=-(j1_theta^2-j2_theta)/t^2",
+    "interval": ["1/40", "7/100"],
+    "acceptance": "strictly positive outward interval lower bound on every time panel"
+  },
+  "cdf_transfer": {
+    "factorization": "R_theta=R_X*R_Z^theta",
+    "R_X": "(1+G*h^2)/((1+4*h/5)*(1+B*h^2))",
+    "R_Z": "((1+4*h/5)/(1+4*h))*((1+B*h^2)/(1+L*h^2))",
+    "G": ["5.85153416378", "5.85153416390"],
+    "sqrt_B": ["4.57785945620680872", "4.57785945620680874"],
+    "L": ["14.2330872273", "14.2330872276"],
+    "right_wall_log_term": "-log(1+v*e3)",
+    "common_density_tilt_normalization": "c=lambda_2 cancels in CDF normalization",
+    "reflected_path_lengths": ["5/33", "16/33", "1"]
+  },
+  "contour": {
+    "gaussian_step": "1/24", "cutoff": 8, "nodes": 193,
+    "time_taylor_order": 2, "time_taylor_remainder_order": 3,
+    "strip_alias_tail_upper": "3.9264673549457468563528103711769049791931857428678306441857e-8",
+    "symmetric_moment_error_radius": "1e-6",
+    "time_taylor_remainder": "|w|^3*exp(|w|)/6"
+  },
+  "interval_arithmetic": {"library": "mpmath.iv", "decimal_digits": 60, "workers": 5},
+  "cover": {"panels": 180, "equal_rational_partition": true, "panel_width": "1/4000", "maximum_bisection_depth_expected": 0},
+  "runtime_target": {"environment": "ChatGPT Linux container", "python": "3.13.5", "mpmath": "1.3.0", "gpu": "not used"}
+}
