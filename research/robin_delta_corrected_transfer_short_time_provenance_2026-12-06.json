@@ -40,7 +40,8 @@
   "native_per_panel_output": {
     "sha256": "ff6a49c60d89dcaac2e8ef6552761fccf6438dc954c49307986fb61804ed44ea",
     "rows": 273,
-    "storage": "full native CSV retained in local run archive"
+    "storage": "Not included in the GitHub repository. The original native-output SHA-256 is retained as a provenance fingerprint; the original CSV file location and current retrievability have not been established. The committed compact panel ledger is the permanent archived panel-level dataset.",
+    "availability": "fingerprint_recorded_file_not_archived"
   },
   "compact_panel_ledger": {
     "path": "research/robin_delta_corrected_transfer_short_time_panels_2026-12-06.csv.xz",
