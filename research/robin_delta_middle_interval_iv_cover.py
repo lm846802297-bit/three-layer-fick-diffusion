@@ -53,7 +53,7 @@ def levy_log(p,speed,decay):
     v2=(x-rat(F(9,11)))/n1*e2
     lz=iv.ln(1-rat(F(16,5))*h/(1+4*h))
     lz+=iv.ln(1+(B-L)*h2/(1+L*h2))
-    lz+=iv.ln(1-rat(F(9,11))*x)+iv.ln(1+v2)-iv.ln(1-v*e3)
+    lz+=iv.ln(1-rat(F(9,11))*x)+iv.ln(1+v2)-iv.ln(1+v*e3)
     return lz,h,h2,n1,v2,v*e3
 def cdf_factor(theta,p,speed,decay):
     lz,h,h2,n1,v2,ve3=levy_log(p,speed,decay)
