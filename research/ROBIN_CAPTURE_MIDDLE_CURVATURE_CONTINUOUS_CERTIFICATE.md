@@ -60,7 +60,7 @@ Each box is accepted only if
 | Maximum interval upper bound | \(-224.715333341533\ldots\) |
 | Maximum \(|d\mathcal R/du_T|\) bound | \(519930.265505\ldots\) |
 
-The minimum margin occurs in box 380. All 838 box indices are present exactly once and in contiguous order.
+The minimum margin occurs in box 751; the maximum interval upper bound occurs in box 380. All 838 box indices are present exactly once and in contiguous order.
 
 ## Numerical provenance
 
