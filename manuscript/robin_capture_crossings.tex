@@ -404,7 +404,7 @@ For the three-layer benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the physic
  \Dcap(t)=A_L(t)-A_R(t)
 \]
 has at most two distinct zeros for \(t>0\). Hence the cumulative-capture ordering of the two walls can reverse at most twice.
-\end{theorem}
+\end{proposition}
 \begin{proof}
 Fix \(\gamma=A_L(\infty)/A_R(\infty)>0\) and define
 \[
@@ -430,21 +430,21 @@ Set
 \[
  S(t)=\frac{G_R(t)}{G_L(t)},\qquad t>0.
 \]
-Since \(G_L'>0\), \(G_L(0)=G_R(0)=0\), and \(G_R'=rG_L'\), we have
+Since \(G_L'>0\), \(G_L(0)=G_R(0)=0\), \(G_L,G_R>0\) for \(t>0\), and \(G_R'=rG_L'\), we have
 \[
  S(t)=
  \frac{\displaystyle\int_0^t r(u)G_L'(u)\,du}
       {\displaystyle\int_0^t G_L'(u)\,du},
  \qquad
  S'(t)=\frac{G_L'(t)}{G_L(t)}[r(t)-S(t)].
- \label{eq:Sweighted}
+ 
 \]
 Thus \(S\) is the weighted historical average of \(r\). In particular,
 \(S(0+)=0\), while \(S(\infty)=1\) because \(G_L,G_R\to1\).
 
-Strict log-concavity of \(r\), together with \(r(0+)=r(t_\\star)=0\),
-gives a unique maximizer \(t_m\in(0,t_\\star)\), with
-\(r'>0\) on \((0,t_m)\) and \(r'<0\) on \((t_m,t_\\star)\).
+Strict log-concavity of \(r\), together with \(r(0+)=r(t_\star)=0\),
+gives a unique maximizer \(t_m\in(0,t_\star)\), with
+\(r'>0\) on \((0,t_m)\) and \(r'<0\) on \((t_m,t_\star)\).
 Define
 \[
  B(t)=G_L(t)[r(t)-S(t)]=G_L(t)r(t)-G_R(t).
@@ -454,23 +454,23 @@ Differentiating and using \(G_R'=rG_L'\) gives
  B'(t)=G_L(t)r'(t).
 \]
 Moreover, \(B(0+)=0\), \(B\) is strictly increasing on
-\((0,t_m)\), and strictly decreasing on \((t_m,t_\\star)\). At the
+\((0,t_m)\), and strictly decreasing on \((t_m,t_\star)\). At the
 right endpoint,
 \[
- B(t_\\star)=-G_L(t_\\star)S(t_\\star)<0.
+ B(t_\star)=-G_L(t_\star)S(t_\star)<0.
 \]
-Hence \(B\) has exactly one zero \(t_S\in(t_m,t_\\star)\).
-For \(t\\ge t_\\star\), \(r(t)<0<S(t)\), so \(S'(t)<0\) there as well.
+Hence \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\).
+For \(t\ge t_\star\), \(r(t)<0<S(t)\), so \(S'(t)<0\) there as well.
 It follows that \(S\) strictly increases up to \(t_S\) and strictly
-decreases thereafter. Since \(S(0+)=0\) and \(S(\\infty)=1\), it crosses
-the level \(1\) exactly once, upward, at a point \(t_0\\in(0,t_S)\).
+decreases thereafter. Since \(S(0+)=0\) and \(S(\infty)=1\), it crosses
+the level \(1\) exactly once, upward, at a point \(t_0\in(0,t_S)\).
 
 \begin{theorem}[Exactly one simple capture-order reversal]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
 \(\Dcap(t)=A_L(t)-A_R(t)\) has exactly one distinct positive-time zero.
 The zero is simple and satisfies
 \[
- \boxed{0.06411105444155<t_{\\rm cross}<0.06411105444156.}
+ \boxed{0.06411105444155<t_{\rm cross}<0.06411105444156.}
 \]
 \end{theorem}
 \begin{proof}
@@ -490,19 +490,19 @@ increases from \(Y(0)=0\) up to \(t_0\), then strictly decreases.
 Let \(\phi_n\) be the real \(L^2(0,1)\)-normalized eigenfunctions of
 the Robin operator. The spectral expansion is
 \[
- \Dcap(t)=-\sum_{n\\ge1}c_ne^{-\\lambda_nt},\qquad
- c_n=\frac{\kappa}{\\lambda_n}\phi_n(1/2)
+ \Dcap(t)=-\sum_{n\ge1}c_ne^{-\lambda_nt},\qquad
+ c_n=\frac{\kappa}{\lambda_n}\phi_n(1/2)
        [\phi_n(0)-\phi_n(1)],
- \label{eq:cap-spectrum}
+ 
 \]
-where the constant term vanishes because \(A_L(\\infty)=A_R(\\infty)\).
+where the constant term vanishes because \(A_L(\infty)=A_R(\infty)\).
 The archived interval certificate gives
 \[
  0.08360<c_1<0.08361.
 \]
 Consequently,
 \[
- \lim_{t\\to\\infty}Y(t)=-c_1<0.
+ \lim_{t\to\infty}Y(t)=-c_1<0.
 \]
 Thus the decreasing branch of \(Y\) crosses zero exactly once.
 At that zero \(Y'<0\), so the crossing is simple. The archived
