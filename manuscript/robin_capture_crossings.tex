@@ -44,7 +44,7 @@ Our result is a strict log-concavity theorem for that ratio, followed by a two-c
 
 \section{Model and benchmark}
 
-We use dimensionless variables, with the interval length as the spatial scale and the corresponding diffusion time as the temporal scale. The diffusivities and Robin reactivity below are therefore dimensionless.
+We use dimensionless variables (x=x_{\rm phys}/L) and (t=t_{\rm phys}D_{\rm ref}/L^2), where (L) is the interval length and (D_{\rm ref}) is a reference diffusivity. Thus the displayed diffusivities are (D_i/D_{\rm ref}), and the Robin parameter is (kappa_{\rm phys}L/D_{\rm ref}).
 
 Let \(p(x,t)\) solve
 \begin{equation}
@@ -65,6 +65,8 @@ At each internal interface, \(p\) and \(D\partial_xp\) are continuous. At the ex
  -D_3\partial_xp(1,t)=\kappa p(1,t).
  \label{eq:robin}
 \end{equation}
+The layer resistances are equal. The Green-function derivation of the spectral response factorization, including the boundary resolvent and its Wronskian normalization, is given in the Supplementary Material.
+
 The layer resistances are equal:
 \[
  \frac{w_1}{D_1}+\frac{w_2}{D_2}
@@ -151,6 +153,23 @@ derivative is
 \[
  F_T=F_X*\nu_c.
 \]
+\begin{lemma}[Log-concavity of the left tilted CDF]
+The CDF \(F_X\) is log-concave on \((0,\infty)\). Consequently,
+\[
+h_X'(t)=(\log F_X(t))''\le0.
+\]
+\end{lemma}
+\begin{proof}
+Put \(\eta_i=\lambda_{i+1}-c\) and \(\rho_i=R_i-c\). The min--max comparison gives \(0<\eta_i\le\rho_i\), and each factor of the tilted Laplace product has the representation
+\[
+\frac{1+s/\rho_i}{1+s/\eta_i}
+=\frac{\eta_i}{\rho_i}
++\left(1-\frac{\eta_i}{\rho_i}\right)
+\frac{\eta_i}{s+\eta_i}.
+\]
+It is therefore the Laplace transform of a zero-inflated exponential law. The CDF of each factor is log-concave. The DRHR convolution-closure theorem implies log-concavity of the CDF of every finite convolution (Shaked and Shanthikumar, 1994, Corollary~1.B.33). The finite convolutions converge weakly to the tilted law defining \(F_X\); their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Passing the defining log-concavity inequality to the limit proves the claim.
+\end{proof}
+
 The exponential tilt of the probability measure with Laplace transform
 \(K\) has normalizing constant \(M_X=K(-c)\). Its cumulative distribution
 therefore has Laplace transform
@@ -209,7 +228,11 @@ In particular,
  \label{eq:GLpositive}
 \end{equation}
 
-The function \(h_T\) is strictly decreasing and has a unique crossing of \(\alpha\). Denote it by \(t_\star\); the certified bracket is
+By the certified reverse-hazard gap \(\Delta=h_X'-h_T'>0\) and the preceding lemma,
+\[
+h_T'(t)=h_X'(t)-\Delta(t)<0\qquad(t>0).
+\]
+Thus \(h_T\) is strictly decreasing. Its unique crossing of \(\alpha\) is denoted by \(t_\star\). Denote it by \(t_\star\); the certified bracket is
 \begin{equation}
  0.10462124<t_\star<0.10462125.
  \label{eq:tstar}
@@ -261,6 +284,13 @@ For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-respons
 \]
 In particular, \(r\) has a unique strict maximum on this interval.
 \end{theorem}
+\begin{proof}
+The exact response factorization gives
+\[
+(\log r)''=-\Delta+\mathcal R.
+\]
+The full-half-line reverse-hazard certificate establishes \(\Delta(t)>0\) for every \(t>0\). The adjacent optical and interval-arithmetic certificates establish \(\mathcal R(t)<0\) for every \(0<t<t_\star\). Hence \((\log r)''<0\) throughout the positive domain. Since \(r(0+)=r(t_\star)=0\) and \(r>0\) in between, strict log-concavity gives a unique strict maximum.
+\end{proof}
 
 \subsection{Certified sign coverage}
 
@@ -326,8 +356,14 @@ Let \(r\) be positive and strictly log-concave on \((0,t_\star)\), with
 \(r(0+)=r(t_\star)=0\), and \(r(t)<0\) for \(t>t_\star\). Then, for every \(\gamma>0\), the equation \(r(t)=\gamma\) has at most two distinct solutions on \((0,\infty)\).
 \end{lemma}
 \begin{proof}
-The strict concavity of \(\log r\) makes each strict superlevel set
-\(\{t:r(t)>\gamma\}\) an interval. Since \(r-\gamma<0\) near both endpoints of the positive lobe and for \(t>t_\star\), its zero set has at most two points.
+Set \(f(t)=\log r(t)\) on \((0,t_\star)\). If \(r(t)=\gamma\) had three distinct solutions \(t_1<t_2<t_3\), then \(f(t_j)=\log\gamma\) at all three points. Strict concavity would give
+\[
+f(t_2)>
+\frac{t_3-t_2}{t_3-t_1}f(t_1)
++\frac{t_2-t_1}{t_3-t_1}f(t_3)
+=\log\gamma,
+\]
+a contradiction. For \(t\ge t_\star\), \(r(t)\le0<\gamma\). Thus there are at most two positive-time solutions.
 \end{proof}
 
 \begin{theorem}[At most two capture-order crossings]
