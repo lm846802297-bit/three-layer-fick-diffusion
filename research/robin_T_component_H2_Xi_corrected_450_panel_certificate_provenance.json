@@ -1,0 +1,67 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "branch_head_before": "02c1f9009c20399f74a1084d911070e09115c538",
+  "execution_environment": "ChatGPT Linux container",
+  "runtime": {
+    "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "workers": 5,
+    "gpu": "not used"
+  },
+  "artifact": "Corrected T-component curvature bridge to the static-tie threshold",
+  "status": "PASS_CORRECTED_T_COMPONENT_SHAPE_COVER",
+  "driver": {
+    "path": "research/robin_T_component_H2_Xi_corrected_450_panel_certificate.py",
+    "git_blob_sha1": "4f8af1e2896fdb45eeaa8cbadf29f13ab4b84a16",
+    "sha256": "36ce6d88bb5efaf9bc76a4d8b357dd9abe82cd35d56735c07e0b80ada685ae07"
+  },
+  "support": {
+    "path": "research/robin_threshold_cdf_moment_support.py",
+    "git_blob_sha1": "41b2a0875734cbcb7d9070b310f0cc07b0a9c603",
+    "sha256": "ebad8c6725cf898a0cc5c3b4b13850a62674ee5a607070d5183d87b148aee613"
+  },
+  "input": {
+    "path": "research/robin_T_component_H2_Xi_corrected_450_panel_certificate_input.json",
+    "git_blob_sha1": "d73921a4060db690159cdfe666154c0233546621",
+    "sha256": "c6b6e5deed18a06114ef34fd8b937061a551e6a8e11bbf6d6a244db0d7dce54d"
+  },
+  "aggregate_output": {
+    "path": "research/robin_T_component_H2_Xi_corrected_450_panel_certificate_output.json",
+    "git_blob_sha1": "b4c9ba9896ca7997f7abb20d2edfa496b33553ca",
+    "sha256": "ddd1532b3b1279f15248cb60cdde4606df04b8259b69b1cfc659c46b571b58bf"
+  },
+  "report": {
+    "path": "research/ROBIN_T_COMPONENT_CURVATURE_THRESHOLD_BRIDGE_2026-12-05.md",
+    "git_blob_sha1": "4f4878372160925d53876b69a19aa9a7aa1ae339",
+    "sha256": "0df0ea1ab49e975468d40f762cc49813b1ade27e0c66fbf2fcef4dcde96b7adf"
+  },
+  "native_per_panel_output": {
+    "path": "local ChatGPT Linux artifact corrected_T_shape_boxes_all.csv",
+    "sha256": "841adbb1ca1eb1983c75e3b3debcc3c57004232c6a3fd18787e67b7c8240af61",
+    "rows": 450,
+    "archived_compact_table": {
+      "path": "research/robin_T_component_H2_Xi_corrected_450_panel_certificate.csv.xz",
+      "git_blob_sha1": "bbb74ae5c1dcb30bde9f0f56149289ca49c63fcb",
+      "sha256": "51799db9900585d79c6bf826e010500d030b9069f563aaeb15abf3ee36272cc9",
+      "decompressed_sha256": "a0d00ba0e06dfd58b3bad43f865795cdd3006bd48dafb72347ebea894f52445c"
+    }
+  },
+  "result": {
+    "time_interval": [
+      "1225/20449",
+      "83697/800000"
+    ],
+    "panels": 450,
+    "accepted": 450,
+    "failed": 0,
+    "minimum_H2_lower": "2432.0168606317707",
+    "minimum_Xi_lower": "518.1657763921706",
+    "A_T_at_threshold_bracket_upper_lower": "61.101711276908439831873318266094460487023629732440950635563102922"
+  },
+  "wall_seconds_sum": 74.71154618263245
+}
