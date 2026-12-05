@@ -341,7 +341,16 @@
 - [Threshold-neighborhood curvature certificate](ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md): 64 equal rational panels on \([0.114,0.115214326249]\) certify \(A_T=-g_T'>0\), with \(A_{\min}>27.44\), \(A_{\max}<56.61\), and \(H_{2,\max}<2054.24\). The exact endpoint identity \(g_T(t)=\int_t^{t_\star}A_T(s)\,ds\) gives \(\delta_{\rm crit}>1291315424/411450418719>0.00313844\), while \(\delta_{\max}=0.001214326249\). Therefore \(R_T<0\), and with \(R_X<0\) for \(t\ge0.0231\), \(\mathcal R<0\) throughout \([0.114,t_\star)\). The remaining compact interval is \((1/256,0.114)\). Source, input, output and provenance are archived under the robin_threshold_neighborhood_certificate prefix.
 
 
-- [Remaining-interval local hazard comparison](ROBIN_REMAINING_INTERVAL_LOCAL_HAZARD_COMPARISON.md): derives the exact panelwise sufficient condition \(P_j(\delta)=B_j\delta^2-(H_j/m_j)\delta+(m_j/M_j)^2>0\), where \(B_j\) is a certified lower bound for \(-R_X\) and \(m_j,M_j,H_j\) are T-hazard tail bounds. This uses the quantitative negative X curvature rather than requiring \(R_T<0\) by itself. It is a proof strategy, not yet a numerical certificate.
+- [Remaining-interval local hazard comparison](ROBIN_REMAINING_INTERVAL_LOCAL_HAZARD_COMPARISON.md): derives the exact panelwise sufficient condition \(P_j(\delta)=B_j\delta^2-(H_j/m_j)\delta+(m_j/M_j)^2>0\), where \(B_j\) is a certified lower bound for \(-R_X\) and \(m_j,M_j,H_j\) are T-hazard tail bounds. This uses the quantitative negative X curvature rather than requiring \(R_T<0\) by itself. This preliminary strategy is superseded by ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md and its 1,650-panel numerical certificate.
 
 
 - [Remaining-interval continuous curvature certificate](ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md): closes \([1/256,0.114]\). The direct total-curvature cover has 1,210/1,210 passing rational panels and maximum upper bound \(-76.0391598430\ldots\) on \([1/256,0.07]\). The T-shape cover has 440/440 passing panels on \([0.07,0.114]\), with \(H_2>832.2891\) and \(\Xi_T>1666.5669\); combined with the threshold \(A_T>27.44\), this proves \(R_T<0\), while the analytic X-score theorem gives \(R_X<0\). Together with origin, optical bridge, and threshold certificates, the full theorem \(\mathcal R(t)<0\) on \(0<t<t_\star\) is closed.
+
+
+## Final theorem status — completed
+
+\[
+\boxed{\mathcal R(t)<0\qquad(0<t<t_\star),\quad
+0.115214306249<t_\star<0.115214326249.}
+\]
+The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-curvature panels on \([1/256,0.07]\) and 440 T-shape panels on \([0.07,0.114]\). Together with the independently archived optical-origin, optical-bridge, and threshold-neighborhood certificates, this completes the full positive-domain curvature theorem. See ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md, robin_capture_curvature_full_domain_certificate_output.json, and robin_capture_curvature_full_domain_certificate_provenance.json.
