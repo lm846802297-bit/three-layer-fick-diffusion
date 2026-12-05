@@ -16,7 +16,7 @@
 \newcommand{\cX}{\mathcal X}
 \newcommand{\cT}{\mathcal T}
 
-\title{At Most Two Capture-Order Crossings in a Three-Layer Fick--Robin System}
+\title{Exactly One Capture-Order Reversal in a Three-Layer Fick--Robin Benchmark}
 \author{ }
 \date{}
 
@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-We study the temporal ordering of cumulative absorption at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For a fixed equal-resistance benchmark with equal Robin reactivities and a source at the midpoint, we construct an exact first-mode transform of the normalized cumulative boundary-capture responses. The derivative of the transformed response on one side is positive, allowing the ratio of the two transformed derivatives to control the zero structure of the physical capture difference. We prove that this derivative-response ratio is strictly log-concave on its positive domain. The proof combines an exact exponentially tilted representation of the left response, a causal spectral convolution representation of the right response, analytic endpoint estimates, and outward-rounded interval certificates covering the full time domain. Two applications of Rolle's theorem then show that the physical cumulative-capture difference has at most two distinct positive-time zeros, including tangencies. The result is established for the specified three-layer benchmark.
+We study the temporal ordering of cumulative absorption at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For a fixed equal-resistance benchmark with equal Robin reactivities and a source at the midpoint, we construct an exact first-mode transform of the normalized cumulative boundary-capture responses. We prove that the ratio of the transformed response derivatives is strictly log-concave on its positive domain, using an exponentially tilted representation, a causal spectral convolution, analytic endpoint estimates, and outward-rounded interval certificates over the full time domain. Its level-set geometry gives a general two-zero bound. The equal-resistance identity and a weighted-average argument for the transformed response ratio sharpen this to exactly one simple positive-time zero of the physical cumulative-capture difference. An archived modal interval certificate places the crossing in \(0.06411105444155<t<0.06411105444156\).
 \end{abstract}
 
 \noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
@@ -40,7 +40,7 @@ record the total absorption at the left and right walls up to time \(t\). We ask
 
 The problem combines multilayer spectral structure with a nonlinear comparison of cumulative responses. Bressloff develops transfer-matrix and renewal descriptions for multilayer diffusion with partially absorbing exterior boundaries, including splitting probabilities \citep{Bressloff2023}. Grebenkov derives the joint law of boundary local times and related first-reaction times for an interval with two reactive endpoints \citep{Grebenkov2020}. Keilson studies log-concavity and log-convexity of passage-time densities \citep{Keilson1971}, while Saumard and Wellner review the convolution theory of log-concave distributions \citep{SaumardWellner2014}. These works provide the multilayer resolvent, two-boundary local-time, and distribution-shape tools used here.
 
-The contribution of this paper is an exact first-mode reduction of the two cumulative wall captures and a strict log-concavity theorem for the resulting derivative-response ratio, which yields a two-zero bound for the physical capture difference. For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), the theorem bounds the number of distinct positive-time zeros of \(A_L-A_R\) by two. The first-mode operator \((\partial_t+\lambda_1)\) converts the capture difference into a transformed response \(J\), and the Green-function factorization reduces its derivative comparison to \(r=G_R'/G_L'\). The full-domain sign certificates make \(r\) strictly log-concave on its positive interval. Its level-set geometry, together with two applications of Rolle's theorem, yields the physical zero-count bound.
+The contribution is an exact first-mode reduction of the two cumulative wall captures and a strict log-concavity theorem for the derivative-response ratio \(r=G_R'/G_L'\). For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), strict log-concavity first gives a two-zero bound through the first-mode transform and two applications of Rolle's theorem. The equal branch resistances then fix the normalized target level at one. A weighted-average identity for \(G_R/G_L\), together with the positive first surviving spectral coefficient, proves that \(A_L-A_R\) has exactly one simple positive-time zero. Its certified bracket is \(0.06411105444155<t_{\rm cross}<0.06411105444156\).
 
 \section{Model and benchmark}
 
@@ -73,6 +73,22 @@ The layer resistances are equal:
  =\frac1{66}+\frac{32}{66}
  =\frac12=\frac{w_3}{D_3}.
 \]
+Including the Robin wall resistance, the two branch resistances are
+\[
+ \mathcal Q_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
+ =\frac34,\qquad
+ \mathcal Q_R=\frac1\kappa+\frac{w_3}{D_3}
+ =\frac34.
+\]
+At zero Laplace frequency the boundary resolvent gives
+\[
+ A_L(\infty)=\frac{\mathcal Q_R}{\mathcal Q_L+\mathcal Q_R}
+ =\frac12,\qquad
+ A_R(\infty)=\frac{\mathcal Q_L}{\mathcal Q_L+\mathcal Q_R}
+ =\frac12.
+\]
+Thus the normalized target level is exactly \(\gamma=1\), and
+\(\Dcap(\infty)=0\).
 The cumulative captures are
 \begin{equation}
  A_L(t)=\kappa\int_0^t p(0,s)\,ds,\qquad
@@ -98,7 +114,7 @@ Normalize the cumulative responses by their eventual values:
 \[
  F_L(t)=\frac{A_L(t)}{A_L(\infty)},\qquad
  F_R(t)=\frac{A_R(t)}{A_R(\infty)},\qquad
- \gamma=\frac{A_L(\infty)}{A_R(\infty)}>0.
+ \gamma=\frac{A_L(\infty)}{A_R(\infty)}=1.
 \]
 Let \(\lambda_1>0\) be the first spectral rate and define
 \begin{equation}
@@ -365,7 +381,7 @@ The exact response factorization gives
 The full-half-line reverse-hazard certificate establishes \(\Delta(t)>0\) for every \(t>0\). The adjacent optical and interval-arithmetic certificates establish \(\mathcal R(t)<0\) for every \(0<t<t_\star\). Hence \((\log r)''<0\) throughout the positive domain. Since \(r(0+)=r(t_\star)=0\) and \(r>0\) in between, strict log-concavity gives a unique strict maximum.
 \end{proof}
 
-\section{At-most-two-crossings theorem}
+\section{Level-set bound and first-mode Rolle reduction}
 
 \begin{lemma}
 Let \(r\) be positive and strictly log-concave on \((0,t_\star)\), with
@@ -382,7 +398,7 @@ f(t_2)>
 a contradiction. For \(t\ge t_\star\), \(r(t)\le0<\gamma\). Thus there are at most two positive-time solutions.
 \end{proof}
 
-\begin{theorem}[At most two capture-order crossings]
+\begin{proposition}[General two-zero bound]
 For the three-layer benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the physical cumulative-capture difference
 \[
  \Dcap(t)=A_L(t)-A_R(t)
@@ -405,12 +421,98 @@ Finally,
  \frac{d}{dt}\left(e^{\lambda_1t}\Dcap(t)\right)
  =e^{\lambda_1t}J(t).
 \]
-Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would force at least three positive-time zeros of \(J\), again contradicting the preceding bound. The theorem follows.
+Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would force at least three positive-time zeros of \(J\), again contradicting the preceding bound. The proposition follows.
+\end{proof}
+
+\section{Exact crossing count for the equal-resistance benchmark}
+
+Set
+\[
+ S(t)=\frac{G_R(t)}{G_L(t)},\qquad t>0.
+\]
+Since \(G_L'>0\), \(G_L(0)=G_R(0)=0\), and \(G_R'=rG_L'\), we have
+\[
+ S(t)=
+ \frac{\displaystyle\int_0^t r(u)G_L'(u)\,du}
+      {\displaystyle\int_0^t G_L'(u)\,du},
+ \qquad
+ S'(t)=\frac{G_L'(t)}{G_L(t)}[r(t)-S(t)].
+ \label{eq:Sweighted}
+\]
+Thus \(S\) is the weighted historical average of \(r\). In particular,
+\(S(0+)=0\), while \(S(\infty)=1\) because \(G_L,G_R\to1\).
+
+Strict log-concavity of \(r\), together with \(r(0+)=r(t_\\star)=0\),
+gives a unique maximizer \(t_m\in(0,t_\\star)\), with
+\(r'>0\) on \((0,t_m)\) and \(r'<0\) on \((t_m,t_\\star)\).
+Define
+\[
+ B(t)=G_L(t)[r(t)-S(t)]=G_L(t)r(t)-G_R(t).
+\]
+Differentiating and using \(G_R'=rG_L'\) gives
+\[
+ B'(t)=G_L(t)r'(t).
+\]
+Moreover, \(B(0+)=0\), \(B\) is strictly increasing on
+\((0,t_m)\), and strictly decreasing on \((t_m,t_\\star)\). At the
+right endpoint,
+\[
+ B(t_\\star)=-G_L(t_\\star)S(t_\\star)<0.
+\]
+Hence \(B\) has exactly one zero \(t_S\in(t_m,t_\\star)\).
+For \(t\\ge t_\\star\), \(r(t)<0<S(t)\), so \(S'(t)<0\) there as well.
+It follows that \(S\) strictly increases up to \(t_S\) and strictly
+decreases thereafter. Since \(S(0+)=0\) and \(S(\\infty)=1\), it crosses
+the level \(1\) exactly once, upward, at a point \(t_0\\in(0,t_S)\).
+
+\begin{theorem}[Exactly one simple capture-order reversal]
+For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
+\(\Dcap(t)=A_L(t)-A_R(t)\) has exactly one distinct positive-time zero.
+The zero is simple and satisfies
+\[
+ \boxed{0.06411105444155<t_{\\rm cross}<0.06411105444156.}
+\]
+\end{theorem}
+\begin{proof}
+Because \(\gamma=1\), the first-mode identity becomes
+\[
+ J(t)=\frac{\lambda_1}{2}[G_L(t)-G_R(t)]
+ =\frac{\lambda_1}{2}G_L(t)[1-S(t)].
+\]
+The unique upward crossing of \(S=1\) shows that \(J\) is positive
+before \(t_0\) and negative after \(t_0\). For
+\[
+ Y(t)=e^{\lambda_1t}\Dcap(t),
+\]
+we have \(Y'(t)=e^{\lambda_1t}J(t)\). Therefore \(Y\) strictly
+increases from \(Y(0)=0\) up to \(t_0\), then strictly decreases.
+
+Let \(\phi_n\) be the real \(L^2(0,1)\)-normalized eigenfunctions of
+the Robin operator. The spectral expansion is
+\[
+ \Dcap(t)=-\sum_{n\\ge1}c_ne^{-\\lambda_nt},\qquad
+ c_n=\frac{\kappa}{\\lambda_n}\phi_n(1/2)
+       [\phi_n(0)-\phi_n(1)],
+ \label{eq:cap-spectrum}
+\]
+where the constant term vanishes because \(A_L(\\infty)=A_R(\\infty)\).
+The archived interval certificate gives
+\[
+ 0.08360<c_1<0.08361.
+\]
+Consequently,
+\[
+ \lim_{t\\to\\infty}Y(t)=-c_1<0.
+\]
+Thus the decreasing branch of \(Y\) crosses zero exactly once.
+At that zero \(Y'<0\), so the crossing is simple. The archived
+112-mode interval expansion also certifies the displayed bracket by
+opposite endpoint signs.
 \end{proof}
 
 \section{Discussion}
 
-The theorem bounds all distinct positive-time zeros, including tangencies, and therefore bounds strict sign-changing capture-order reversals as well. For the fixed equal-resistance three-layer benchmark, strict log-concavity of the exact derivative-response ratio controls the zero structure of the physical cumulative-capture difference.
+For the fixed equal-resistance three-layer benchmark, the strict log-concavity of \(r\) gives a general level-set bound, while the weighted-average structure of \(G_R/G_L\) and the positive first modal coefficient determine the exact physical count: one simple capture-order reversal. The crossing is enclosed in a certified interval of width \(10^{-14}\).
 
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
