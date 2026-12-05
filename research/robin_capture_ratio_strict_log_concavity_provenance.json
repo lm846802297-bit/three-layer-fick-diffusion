@@ -130,5 +130,8 @@
       "bytes": 5950
     },
     "dependency": "Strict log-concavity of r=G_R'/G_L' on (0,t_star), with the complete curvature and reverse-hazard-gap certificates"
-  }
+  },
+  "status": "AUDIT_REQUIRED",
+  "audit_note": "The 2026-12-05 manuscript-readiness audit identified a documented X-component saddle-domain gap and an unproved global late-time sign of h_T-alpha. Historical panel outputs remain archived, but the global theorem is not accepted until the listed repairs pass.",
+  "audit_report": "research/ROBIN_MANUSCRIPT_READINESS_AUDIT_2026-12-05.md"
 }
