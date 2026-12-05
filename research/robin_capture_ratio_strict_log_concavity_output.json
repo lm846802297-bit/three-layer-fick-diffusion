@@ -1,5 +1,5 @@
 {
-  "status": "PASS_STRICT_LOG_CONCAVITY",
+  "status": "AUDIT_REQUIRED",
   "theorem": "(log r(t))''<0 for every 0<t<t_star",
   "t_star_bracket": [
     "0.115214306249",
@@ -28,5 +28,9 @@
       "two Rolle applications imply at most two distinct positive-time zeros of Delta_cap"
     ],
     "counting_convention": "all distinct positive-time zeros, including tangencies; strict sign-changing crossings are therefore also bounded by two"
-  }
+  },
+  "previous_archived_status": "PASS_STRICT_LOG_CONCAVITY",
+  "log_concavity_status": "PENDING_REPAIR_OF_FINAL_CURVATURE_COVER",
+  "crossing_theorem_status": "CONDITIONAL_UNTIL_GLOBAL_THRESHOLD_SIGN_IS_PROVED",
+  "audit_note": "The archived strict-log-concavity summary is retained as historical output. Its full-domain dependencies are under targeted review; see ROBIN_MANUSCRIPT_READINESS_AUDIT_2026-12-05.md."
 }
