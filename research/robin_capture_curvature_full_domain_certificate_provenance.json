@@ -221,8 +221,8 @@
   "coverage_audit": {
     "script": {
       "path": "research/robin_full_domain_coverage_audit.py",
-      "git_blob_sha1": "d3cde89c2f93192a2043112cfed9b9a74d292beb",
-      "bytes": 7769
+      "git_blob_sha1": "77d260b5264e8b8ab8d185284d91846d86d9e91c",
+      "bytes": 6012
     },
     "output_summary": {
       "path": "research/robin_full_domain_coverage_audit_2026-12-05.json",
@@ -231,8 +231,8 @@
     },
     "provenance": {
       "path": "research/robin_full_domain_coverage_audit_provenance_2026-12-05.json",
-      "git_blob_sha1": "5c1f4e3b0d642186d04540b0a82314cdb8d61457",
-      "bytes": 3724
+      "git_blob_sha1": "58566235b01d156a07854c445666a56fd2433f1f",
+      "bytes": 3901
     },
     "native_execution": {
       "local_audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
