@@ -118,8 +118,8 @@ where \(L_i\) and \(R_i\) denote the left-half and right-half spectral rates in 
 and set \(M_X=K(-c)\), \(M_Z=\widehat\nu(-c)\). The min--max ordering
 \(\lambda_{i+1}\le R_i\) gives the normalized tilted product associated with
 \(K\) a probability-law representation. Denote the corresponding variable by
-\(X_c\), with CDF \(F_X\). The second product defines a normalized convolution
-kernel \(\nu_c\), with Laplace transform
+\(X_c\), with CDF \(F_X\). The second product defines an algebraically normalized
+convolution factor \(\nu_c\), with Laplace transform
 \[
  \widehat{\nu_c}(s)=\frac{\widehat\nu(s-c)}{M_Z}.
 \]
@@ -128,6 +128,15 @@ derivative is
 \[
  F_T=F_X*\nu_c.
 \]
+The min--max argument above establishes the probability-law representation of
+\(X_c\). It is used only for this left factor. The right factor \(\nu_c\) is
+used through its exact Laplace-product identity; the additional ordering
+\(R_i\le L_i\) for all \(i\ge2\), which would give it a separate probability-law
+representation, is not assumed. The function \(F_T\) is the normalized
+right-response function obtained from the exact CDF transfer. Its positivity
+and the derivative combinations entering \(h_T\) are handled by the direct
+outward-rounded CDF-moment certificates described in Section~4 and the
+Supplementary Material.
 We use \(F_X,F_T\) for these normalized cumulative-response functions and set
 \[
  h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
