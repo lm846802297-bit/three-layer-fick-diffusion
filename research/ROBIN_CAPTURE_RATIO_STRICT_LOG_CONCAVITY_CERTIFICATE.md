@@ -41,16 +41,17 @@ K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
 \]
 Let
 \[
-M_X=K(-c),\qquad M_Z=\widehat\nu(-c),
+M_X=K(-c),\qquad M_Z=\widehat\nu(-c).
 \]
-and define exponentially tilted variables by
+The min--max ordering \(\lambda_{i+1}\le R_i\) gives the normalized tilted product associated with \(K\) a probability-law representation. Denote the corresponding variable by \(X_c\), with CDF \(F_X\). The second product defines a normalized convolution kernel \(\nu_c\), with Laplace transform
 \[
-dP_{X_c}(x)=\frac{e^{cx}}{M_X}\,dP_X(x),
-\qquad
-dP_{Z_c}(z)=\frac{e^{cz}}{M_Z}\,dP_Z(z),
-\qquad T=X_c+Z_c.
+\widehat{\nu_c}(s)=\frac{\widehat\nu(s-c)}{M_Z}.
 \]
-Write \(F_X,F_T\) for the CDFs of \(X_c,T\), with densities \(f_X,f_T\), and set
+Set
+\[
+F_T=F_X*\nu_c,
+\]
+the normalized cumulative response associated with the right transformed derivative. Define
 \[
 h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
 \]

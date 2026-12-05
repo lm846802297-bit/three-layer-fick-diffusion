@@ -11,7 +11,7 @@
     ],
     "report": {
       "path": "research/ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md",
-      "git_blob_sha1": "32b0675c1570e3ae8580797ececb3404a92c71cc"
+      "git_blob_sha1": "936e67a0c7783968a56e63e8e756e1780d23f424"
     },
     "summary_output": {
       "path": "research/robin_capture_ratio_strict_log_concavity_output.json",
@@ -179,6 +179,6 @@
   },
   "architecture": {
     "path": "research/ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md",
-    "git_blob_sha1": "4694ae2ed18d5dd0775a6c42b0897db9d78ef00a"
+    "git_blob_sha1": "ded51dd3eac043fee60b5eea721a154baae3fa1d"
   }
 }
