@@ -366,3 +366,6 @@ The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-cur
 
 
 - [Analytic Delta origin certificate](ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md): the complete optical bound \(q_2=t^2|\ell_\theta''|<0.021342004\) and exact \(\beta_T,\beta_X\) give \(\Delta(t)>0.0743758968884562/t^3\) on \(0<t\le10^{-4}\). Together with the three continuous CDF Taylor covers and the late scalar comparison, this closes \(\Delta(t)>0\) for every \(t>0\). The implication to strict log-concavity of \(r\) additionally uses the independently certified full-domain \(\mathcal R<0\) theorem.
+
+
+- [Strict log-concavity theorem for the capture-rate ratio](ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md): combines the full-domain \(\mathcal R(t)<0\) certificate with the completed \(\Delta(t)=h_X'-h_T'>0\) proof on \((0,\infty)\), including the analytic origin bound \(\Delta>0.0743758968884562/t^3\) for \(t\le10^{-4}\). It proves \((\log r(t))''<0\) for \(0<t<t_\star\), with \(0.115214306249<t_\star<0.115214326249\), for the fixed \(\kappa=4\) benchmark. Provenance collects the exact Git blob identifiers of the component and gap certificates.
