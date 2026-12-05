@@ -55,7 +55,7 @@ Set
 \[
 S(t)=\frac{G_R(t)}{G_L(t)},\qquad t>0.
 \]
-Since \(G_L'>0\), \(G_L(0)=G_R(0)=0\), \(G_L,G_R>0\) for \(t>0\), and \(G_R'=rG_L'\),
+Positivity of the heat kernel gives \(F_L,F_R,F_L',F_R'>0\) for \(t>0\), hence \(G_L,G_R>0\). Also \(G_L(0)=G_R(0)=0\), \(G_L'>0\), and \(G_R'=rG_L'\). Thus
 \[
 S(t)=\frac{\int_0^t r(u)G_L'(u)\,du}
 {\int_0^t G_L'(u)\,du},
@@ -78,7 +78,7 @@ B(t_\star)=-G_L(t_\star)S(t_\star)<0.
 \]
 It follows that \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\). For \(t\ge t_\star\), \(r(t)<0<S(t)\), so \(S'(t)<0\) there as well. Therefore \(S\) strictly increases up to \(t_S\) and strictly decreases thereafter.
 
-Since \(S(0+)=0\), \(S(\infty)=1\), and \(S\) decreases strictly to \(1\) after its unique maximum, \(S\) crosses the level \(1\) exactly once, upward. At that crossing the derivative is strictly positive.
+Since \(S\) decreases strictly to its limit \(1\) after its unique maximum, \(S(t)>1\) for every finite \(t\ge t_S\), so \(S(t_S)>1\). Together with \(S(0+)=0\) and strict increase on \((0,t_S)\), this proves that \(S\) crosses the level \(1\) exactly once, upward. The derivative is strictly positive at the crossing.
 
 ## Transfer to the physical capture difference
 
