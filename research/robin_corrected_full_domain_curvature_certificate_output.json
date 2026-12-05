@@ -1,0 +1,82 @@
+{
+  "status": "PASS_CORRECTED_FULL_DOMAIN_CURVATURE",
+  "benchmark": "three-layer Robin capture-rate ratio, kappa=4, equal resistance, midpoint source",
+  "theorem": "R(t)<0 for every 0<t<t_star; (log r)''<0 on the same positive domain",
+  "exact_threshold_from_independent_direct_resolvent": "0.104621244272626653168192274368849325977121",
+  "certified_threshold_bracket": [
+    "0.10462124",
+    "0.10462125"
+  ],
+  "curvature_intervals": [
+    {
+      "interval": [
+        "0",
+        "1/6400"
+      ],
+      "method": "corrected all-order optical-origin bound",
+      "upper": "-798.56"
+    },
+    {
+      "interval": [
+        "1/6400",
+        "49/30976"
+      ],
+      "method": "signed double-optical endpoint comparison",
+      "upper": "-256.1658530"
+    },
+    {
+      "interval": [
+        "49/30976",
+        "1/256"
+      ],
+      "method": "mixed optical/contour bridge",
+      "upper": "-445.3382252"
+    },
+    {
+      "interval": [
+        "1/256",
+        "1225/20449"
+      ],
+      "method": "778-box corrected-CDF total-curvature cover",
+      "panels": 778,
+      "maximum_R_upper": "-224.73637164410202696946024948961797491272503750388288481353366708"
+    },
+    {
+      "interval": [
+        "1225/20449",
+        "t_star"
+      ],
+      "method": "450-panel corrected T-shape cover plus analytic X component",
+      "panels": 450,
+      "minimum_H2_lower": "2432.0168606317707",
+      "minimum_Xi_lower": "518.1657763921706",
+      "A_T_at_threshold_bracket_upper_lower": "61.1017112769084"
+    }
+  ],
+  "saddle_domains": {
+    "direct_total_curvature": "13/20<=u_X<=u_T<=4",
+    "T_shape": "0.65<=u_T<=4; actual u_T in [0.772912011...,1.021428571...]"
+  },
+  "threshold_monotonicity": {
+    "delta": "Delta=h_X_prime-h_T_prime>0 for all t>0 from the archived full-half-line certificates",
+    "h_X": "h_X_prime<=0 by DRHR convolution closure for the spectral product of zero-inflated exponentials",
+    "consequence": "h_T_prime=h_X_prime-Delta<0 for all t>0; the corrected root bracket therefore gives g_T>0 before t_star and g_T<0 after t_star"
+  },
+  "strict_log_concavity": {
+    "delta_positive_all_t": true,
+    "curvature_component_negative_on_positive_domain": true,
+    "conclusion": "(log r)''=-Delta+R<0 for 0<t<t_star"
+  },
+  "crossing_count_consequence": "r>0 on (0,t_star), r(t_star)=0, r<0 for t>t_star; strict log-concavity and two Rolle applications give at most two distinct positive-time zeros of the physical cumulative-capture difference",
+  "spectral_roots_recomputed": false,
+  "spectral_residues_recomputed": false,
+  "independent_transfer_validation": {
+    "corrected_right_wall_resolvent_points": 4,
+    "all_interval_boxes_contain_direct_resolvent": true,
+    "direct_inverse_laplace_methods": [
+      "de Hoog",
+      "Cohen"
+    ],
+    "root_source_branch": "research/Dprime-origin-certificate-2026-11-30"
+  }
+}
