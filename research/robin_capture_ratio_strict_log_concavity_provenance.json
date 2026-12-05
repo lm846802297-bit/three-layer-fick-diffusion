@@ -118,12 +118,12 @@
     "report_bytes": 6534,
     "architecture": {
       "path": "research/ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md",
-      "git_blob_sha1": "fefbf548e73981bd67234ee75b25849c47fc31f0",
-      "bytes": 10551
+      "git_blob_sha1": "c4996b3cf98f94c291f989bcd846fa1115c90dca",
+      "bytes": 12460
     }
   },
   "main_theorem": {
-    "statement": "N_cross<=2 for the physical cumulative-capture difference Delta_cap=A_L-A_R in the fixed kappa=4 benchmark",
+    "statement": "N_cross<=2 distinct positive-time zeros of Delta_cap=A_L-A_R, including tangencies, for the fixed kappa=4 benchmark.",
     "proof_note": {
       "path": "research/ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md",
       "git_blob_sha1": "5c211ca91be0f01cf106eff79debacac13ddb7d2",
