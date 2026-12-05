@@ -1,0 +1,15 @@
+{
+  "status": "PASS_STRICT_LOG_CONCAVITY",
+  "theorem": "(log r(t))''<0 for every 0<t<t_star",
+  "t_star_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
+  "delta_positive_all_t": true,
+  "curvature_component_negative_full_domain": true,
+  "log_concavity": "strict",
+  "stationary_point_consequence": "at most one stationary point; if it exists, it is a strict maximum",
+  "benchmark": "kappa=4 equal-resistance three-layer Fick-Robin",
+  "spectral_roots_recomputed": false,
+  "spectral_residues_recomputed": false
+}
