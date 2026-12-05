@@ -53,12 +53,10 @@
   "native_output_sha256": "d871b1852e49211f19d4558ee21be3d406122bfa00a14d5f556bb80f59a2ff9b",
   "scope": {
     "threshold_neighborhood_closed": true,
-    "full_curvature_domain_closed": false,
-    "remaining_interval": [
-      "1/256",
-      "0.114"
-    ],
+    "full_curvature_domain_closed": true,
+    "remaining_interval": [],
     "spectral_roots_recomputed": false,
-    "spectral_residues_recomputed": false
+    "spectral_residues_recomputed": false,
+    "final_theorem": "R(t)<0 for all 0<t<t_star, combining origin, optical bridge, remaining interval and threshold certificates"
   }
 }
