@@ -129,33 +129,90 @@ The following regions now have independently recorded certificates.
    \]
    All 1,455 rational mean-value boxes passed. The per-box records, source hashes and provenance are in \`ROBIN_CAPTURE_X_COMPONENT_CONTINUOUS_CERTIFICATE.md\` and \`robin_capture_curvature_x_u_meanvalue_cover.*\`.
 
-## 7. Remaining interval and status
+## 7. Remaining interval: continuously certified
 
-The threshold neighborhood is now independently closed:
-\[
-\boxed{\mathcal R(t)<0,\qquad 0.114\le t<t_\star.}
-\]
-The 64-panel certificate gives \(A_{\min}>27.44\), \(A_{\max}<56.61\), \(H_{2,\max}<2054.24\), and
-\[
-\delta_{\max}=0.001214326249
-<
-\delta_{\mathrm{crit}}
-=\frac{1291315424}{411450418719}>0.00313844.
-\]
-See ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md and the corresponding threshold-neighborhood driver, input, output and provenance.
+The remaining interval has now been closed by two complementary continuous covers.
 
-The earlier robin_capture_curvature_compact_interval_cover_output.txt and robin_capture_curvature_final_compact_cover_output.txt PASS summaries remain superseded. The corrected natural-interval cover did not complete a full continuous run.
+### 7.1 Direct total-curvature cover
 
-The current verified coverage is
+On
 \[
-\boxed{
-\mathcal R(t)<0
-\quad\text{on}\quad
-(0,1/256]\ \cup\ [0.114,t_\star).
-}
+\frac1{256}\le t\le0.07,
 \]
-The only remaining interval is
+the exact CDF moment representation gives
 \[
-\boxed{1/256<t<0.114.}
+\phi_\theta=\frac{h_\theta''}{g_\theta}
+-\frac{(h_\theta')^2}{g_\theta^2},
+\qquad
+\phi_\theta'=\frac{h_\theta'''}{g_\theta}
+-\frac{3h_\theta'h_\theta''}{g_\theta^2}
++\frac{2(h_\theta')^3}{g_\theta^3}.
 \]
-No spectral roots or residues were recomputed in the completed origin, optical-bridge, X-component, or threshold-neighborhood certificates.
+The midpoint Taylor--Lagrange cover uses 1,210 rational panels. Every panel satisfies
+\[
+\overline{\mathcal R(m)}
++\sup_I|\mathcal R'|\frac{|I|}{2}<0.
+\]
+The largest certified upper bound is
+\[
+\boxed{\mathcal R(t)\le-76.03915984300719488896\ldots<0.}
+\]
+The weakest panel is
+\[
+\left[\frac{97}{5000},\frac{39}{2000}\right].
+\]
+
+### 7.2 T-component shape cover
+
+On \([0.07,0.114]\), set
+\[
+A_T=-h_T',\qquad H_2=h_T'',\qquad H_3=h_T''',
+\qquad g_T=h_T-\alpha,
+\]
+and
+\[
+\Xi_T=A_T^2-g_TH_2.
+\]
+The exact identities
+\[
+H_2'=H_3,\qquad \Xi_T'=-A_TH_2-g_TH_3
+\]
+allow midpoint Taylor--Lagrange enclosures on 440 equal rational panels. All panels pass, giving
+\[
+\boxed{H_2>832.2891234580177,\qquad
+\Xi_T>1666.5669358263004.}
+\]
+The threshold-neighborhood certificate gives \(A_T>27.44\) on \([0.114,t_\star]\). Since \(A_T'=-H_2<0\) on \([0.07,0.114]\), it follows that \(A_T>0\) on \([0.07,t_\star]\). Thus
+\[
+g_T(t)=\int_t^{t_\star}A_T(s)\,ds>0,
+\qquad
+R_T=-\frac{\Xi_T}{g_T^2}<0.
+\]
+The analytic X-score theorem gives \(R_X<0\) for \(t\ge0.0231\), so
+\[
+\boxed{\mathcal R(t)<0\quad(0.07\le t\le0.114).}
+\]
+
+### 7.3 Full-domain theorem
+
+The completed coverage is now:
+\[
+\begin{array}{ll}
+0<t\le1/6400 &: \mathcal R<-798.56,\\
+1/6400\le t\le1/256 &: \mathcal R<0,\\
+1/256\le t\le0.07 &: \mathcal R\le-76.0391598430\ldots,\\
+0.07\le t\le0.114 &: R_T<0,\ R_X<0,\\
+0.114\le t<t_\star &: \mathcal R<0.
+\end{array}
+\]
+Therefore the final curvature theorem is closed:
+\[
+\boxed{\mathcal R(t)<0\qquad(0<t<t_\star),}
+\]
+with
+\[
+0.115214306249<t_\star<0.115214326249.
+\]
+
+The complete new interval proof, all 1,650 per-panel records, exact source hashes, inputs, outputs and runtime provenance are archived in
+\`ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md\` and the companion \`robin_remaining_*\` and \`robin_T_component_*\` files. The old compact-cover PASS summaries remain superseded and are not used.
