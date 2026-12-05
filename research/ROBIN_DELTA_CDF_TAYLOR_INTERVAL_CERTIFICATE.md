@@ -9,3 +9,26 @@ The earlier text claiming 214 accepted boxes and minimum lower bound 0.190690204
 A separate corrected CDF point diagnostic was actually executed with mpmath.iv, 60 decimal digits, 257 Gaussian nodes, step 1/32, cutoff 8, and the inherited raw-moment radius 1.3e-10. It brackets t_star in (0.115214306249,0.115214326249) and finds upper(R)<0 and upper((log r)'')<0 at 13 listed points from 0.025 through 0.104.
 
 The contour alias/tail derivation for the inherited 1.3e-10 radius was not re-executed. These point checks are diagnostics, not a continuous certificate. The corrected Arb cover remains pending execution in a compatible environment.
+
+## 2. Subsequent corrected mpmath.iv continuous covers
+
+The original 214-box Arb calculation remains unexecuted, and its previously reported minimum lower bound remains withdrawn. The corrected CDF transfer has since been evaluated by an independent 60-digit mpmath.iv Taylor-contour driver. The resulting continuous certificates are:
+
+| Interval | Panels | Minimum certified lower bound |
+|---|---:|---:|
+| \([10^{-4},0.0015]\) | 273 geometric | \(2.0817709796\times10^7\) |
+| \([0.0015,0.025]\) | 108 adaptive | \(4083.7186872\) |
+| \([0.025,0.070]\) | 180 uniform | \(121.1386367\) |
+| \([0.070,\infty)\) | scalar criterion | \(\mathcal D(0.035)>16.6704063459\) |
+
+The three CDF-contour runs use the corrected
+\[
+R_\theta=R_XR_Z^\theta
+\]
+transfer, including the exact reflected-path denominator and with the common density-tilt normalization removed from the CDF ratio. They use 193 Gaussian nodes, step \(1/24\), cutoff 8, and a symmetric \(10^{-6}\) moment error radius. Their complete panel ledgers, source, input, output and provenance are archived in the corresponding ROBIN_DELTA certificate records.
+
+The current combined result is
+\[
+\boxed{\Delta(t)>0\quad(t\ge10^{-4}).}
+\]
+The remaining short-time interval is \(0<t<10^{-4}\). The original 214-box Arb claim is still withdrawn and is not used in these proofs.
