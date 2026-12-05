@@ -25,3 +25,12 @@ jobs:
           root_file: robin_capture_crossings_supplement.tex
           working_directory: manuscript
           latexmk_use_lualatex: false
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: robin-manuscript-pdfs
+          path: |
+            manuscript/robin_capture_crossings.pdf
+            manuscript/robin_capture_crossings_supplement.pdf
+          if-no-files-found: error
