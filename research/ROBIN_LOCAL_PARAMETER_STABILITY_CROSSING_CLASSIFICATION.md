@@ -45,7 +45,11 @@ d_\infty(\theta):=\Delta_\theta(\infty)
 {\mathcal R_L(\theta)+\mathcal R_R(\theta)}.
 }
 \]
-At the reference point, both resistances equal \(3/4\), and \(d_\infty(\theta_0)=0\).
+At the reference point, both resistances equal \(3/4\), and \(d_\infty(\theta_0)=0\). Moreover,
+\[
+\partial_{\kappa_R}d_\infty(\theta_0)=-\frac1{24}\ne0,
+\]
+so the static-tie set \(d_\infty=0\) is a smooth codimension-one hypersurface near \(\theta_0\).
 
 The optical lengths from the source to the two walls are
 \[
@@ -64,11 +68,18 @@ This strict optical gap is the short-time ordering condition used below.
 
 **Theorem (local one-/two-reversal classification).** There exists an open neighborhood \(U\) of \(\theta_0\) in the six-dimensional parameter space such that, for every \(\theta\in U\), the following statements hold.
 
-1. The derivative-response ratio
+1. Normalize the cumulative captures by their eventual values,
    \[
-   r_\theta(t)=\frac{G_R'(t;\theta)}{G_L'(t;\theta)}
+   F_L=\frac{A_L}{A_L(\infty)},\qquad
+   F_R=\frac{A_R}{A_R(\infty)},
    \]
-   has exactly one positive component. Its right endpoint \(t_\star(\theta)\) is a simple zero, and \(r_\theta\) has a unique nondegenerate maximum \(t_m(\theta)\) on that component. Both \(t_\star\) and \(t_m\) depend smoothly on \(\theta\).
+   and define
+   \[
+   G_L=F_L+\frac{F_L'}{\lambda_1(\theta)},\qquad
+   G_R=F_R+\frac{F_R'}{\lambda_1(\theta)},\qquad
+   r_\theta(t)=\frac{G_R'(t;\theta)}{G_L'(t;\theta)}.
+   \]
+   The ratio \(r_\theta\) has exactly one positive component. Its right endpoint \(t_\star(\theta)\) is a simple zero, and \(r_\theta\) has a unique nondegenerate maximum \(t_m(\theta)\) on that component. Both \(t_\star\) and \(t_m\) depend smoothly on \(\theta\).
 
 2. The physical capture difference \(\Delta_\theta=A_L-A_R\) has one finite-time simple zero \(\tau_1(\theta)\), smoothly continued from the reference crossing. Its total number of positive-time zeros is
    \[
@@ -111,7 +122,16 @@ The implicit-function theorem gives smooth (indeed analytic locally) eigenvalue 
 {\partial_\lambda\mathcal F}
 \bigg|_{\lambda=\lambda_n(\theta)}.
 \]
-The corresponding normalized eigenfunctions, wall traces, source traces, and modal coefficients also vary smoothly after fixing their signs.
+The corresponding normalized eigenfunctions, wall traces, source traces, and modal coefficients also vary smoothly after fixing their signs. The same theorem gives the crossing sensitivities
+\[
+\partial_{\theta_j}\tau_1
+=-\frac{\partial_{\theta_j}\Delta_\theta(\tau_1)}
+{\partial_t\Delta_\theta(\tau_1)},
+\qquad
+\partial_{\theta_j}t_m
+=-\frac{\partial_{\theta_j}\partial_t r_\theta(t_m)}
+{\partial_t^2r_\theta(t_m)}.
+\]
 
 On a sufficiently small closed parameter box, \(D_{\min}>0\) uniformly. The Robin quadratic form and comparison with the Neumann Laplacian give a uniform lower bound
 \[
@@ -234,8 +254,8 @@ For \(d_\infty(\theta)>0\), write the late expansion as
 where all coefficients and eigenvalues are evaluated at the perturbed parameter. Shrink \(U\) so that
 \[
 1<p:=\frac{\lambda_2}{\lambda_1}
-<q:=\frac{\lambda_3}{\lambda_1},
-\qquad q-p\ge\eta>0,
+<\rho:=\frac{\lambda_3}{\lambda_1},
+\qquad \rho-p\ge\eta>0,
 \]
 and \(a_1\) has a positive lower bound. The spectral tail and its first two derivatives are then locally uniform.
 
@@ -246,12 +266,12 @@ x_0=\frac{d_\infty}{a_1}.
 \]
 At the late root,
 \[
--d_\infty+a_1x+a_2x^p+O(x^q)=0.
+-d_\infty+a_1x+a_2x^p+O(x^\rho)=0.
 \]
 The uniform remainder first gives \(x/x_0\to1\), and a second expansion gives
 \[
 x=x_0-\frac{a_2}{a_1}x_0^p
-+O\!\left(x_0^{\min(2p-1,q)}\right).
++O\!\left(x_0^{\min(2p-1,\rho)}\right).
 \]
 Consequently,
 \[
@@ -261,7 +281,7 @@ t_2
 +\frac{a_2}{\lambda_1a_1}
 \left(\frac{d_\infty}{a_1}\right)^{p-1}
 +O\!\left[
-\left(\frac{d_\infty}{a_1}\right)^{\min(2p-2,q-1)}
+\left(\frac{d_\infty}{a_1}\right)^{\min(2p-2,\rho-1)}
 \right].
 }
 \]
