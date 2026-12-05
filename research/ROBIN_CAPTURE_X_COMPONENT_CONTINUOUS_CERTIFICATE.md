@@ -105,4 +105,4 @@ or equivalently,
 
 ## 5. Scope
 
-This certificate closes the X-component sign on the stated time interval. It does not by itself close the total curvature \(\mathcal R=R_T+R_X\); the matching T-component upper bound and the earlier optical interval still require their own certificate.
+This certificate supplies the quantitative X-component margin used in the optical bridge and remaining-interval proofs. The combined full-domain theorem \(\mathcal R(t)<0\) on \(0<t<t_\star\) is now closed; see ROBIN_CAPTURE_RATE_CURVATURE_FINAL_REDUCTION.md and ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md.
