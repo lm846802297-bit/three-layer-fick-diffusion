@@ -40,7 +40,7 @@ record the total absorption at the left and right walls up to time \(t\). We ask
 
 The problem combines multilayer spectral structure with a nonlinear comparison of cumulative responses. Existing work provides transfer-matrix and renewal descriptions of diffusion in layered media \citep{Bressloff2023}, probabilistic descriptions of multiple Robin boundary local times \citep{Grebenkov2020}, and general shape results for passage-time densities and log-concave convolutions \citep{Keilson1971,SaumardWellner2014}. We analyze the ratio of derivatives of the transformed cumulative boundary-capture responses.
 
-Our result is a strict log-concavity theorem for that ratio, followed by a two-crossing theorem for the physical cumulative-capture difference. For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), the theorem bounds the number of distinct positive-time zeros of \(A_L-A_R\) by two. The proof uses the exact response factorization and the certified curvature decomposition developed below. The argument separates the physical zero-count problem from the analytic shape estimate. The first-mode operator \((\partial_t+\lambda_1)\) converts the capture difference into a transformed response \(J\). The exact spectral factorization then reduces the derivative of \(J\)'s normalized components to the ratio \(r=G_R'/G_L'\). Full-domain sign certificates establish strict log-concavity of \(r\) on its positive interval. The superlevel-set geometry of \(r\), followed by two applications of Rolle's theorem, transfers this shape result back to the physical cumulative-capture difference.
+Our result is a strict log-concavity theorem for the derivative-response ratio, followed by a two-crossing theorem for the physical cumulative-capture difference. For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), the theorem bounds the number of distinct positive-time zeros of \(A_L-A_R\) by two. The first-mode operator \((\partial_t+\lambda_1)\) converts the capture difference into a transformed response \(J\), and the Green-function factorization reduces its derivative comparison to \(r=G_R'/G_L'\). The full-domain sign certificates make \(r\) strictly log-concave on its positive interval. Its level-set geometry, together with two applications of Rolle's theorem, yields the physical zero-count bound.
 
 \section{Model and benchmark}
 
@@ -65,7 +65,7 @@ At each internal interface, \(p\) and \(D\partial_xp\) are continuous. At the ex
  -D_3\partial_xp(1,t)=\kappa p(1,t).
  \label{eq:robin}
 \end{equation}
-The layer resistances are equal. The Green-function derivation of the spectral response factorization, including the boundary resolvent and its Wronskian normalization, is given in the Supplementary Material.
+The Green-function derivation of the spectral response factorization, including the boundary resolvent and its Wronskian normalization, is given in the Supplementary Material. The layer resistances are equal:
 
 The layer resistances are equal:
 \[
@@ -279,7 +279,6 @@ The proof establishes
  \Rcap(t)<0\quad(0<t<t_\star).
  \label{eq:twosigns}
 \end{equation}
-These inequalities imply strict log-concavity of \(r\) on its positive domain.
 
 
 
