@@ -1,0 +1,75 @@
+{
+  "benchmark": "Three-layer Robin diffusion, fixed kappa=4",
+  "target_domain_t": ["7/100", "57/500"],
+  "target_domain_description": "[0.07,0.114]",
+  "partition": {
+    "panels": 440,
+    "equal_rational_panels": true,
+    "panel_width": "1/10000",
+    "first_panel": ["7/100", "701/10000"],
+    "last_panel": ["1139/10000", "57/500"]
+  },
+  "threshold_root_bracket": ["0.115214306249", "0.115214326249"],
+  "definitions": {
+    "A_T": "-h_T_prime",
+    "g_T": "h_T-alpha",
+    "delta": "t_star-t",
+    "Abar_T": "g_T/delta = (1/delta)*integral_t^t_star A_T(s) ds",
+    "B_j": "lower bound for phi_X=(log(h_X+beta))_second = -R_X",
+    "a_j": "lower bound for A_T(t) on the panel",
+    "Abar_lower": "lower bound for Abar_T on the panel",
+    "Abar_upper": "upper bound for Abar_T on the panel",
+    "H_j": "upper bound for h_T_second on the panel",
+    "P_j": "B_j*delta^2-(H_j/Abar_lower_j)*delta+(a_j/Abar_upper_j)^2"
+  },
+  "exact_identities": {
+    "g_prime": "-A_T",
+    "Abar_prime": "(Abar_T-A_T)/(t_star-t)",
+    "A_T_prime": "-h_T_second",
+    "h_T_second_prime": "h_T_third",
+    "phi_X_prime": "h_X_third/g_X-3*h_X_prime*h_X_second/g_X^2+2*h_X_prime^3/g_X^3"
+  },
+  "panel_enclosures": {
+    "B_lower": "phi_X(mid).lower - sup_I(abs(phi_X_prime))*width/2",
+    "a_lower": "A_T(mid).lower - sup_I(abs(h_T_second))*width/2",
+    "H_upper": "h_T_second(mid).upper + sup_I(abs(h_T_third))*width/2",
+    "g_interval": "g_T(mid) + [-1,1]*sup_I(abs(A_T))*width/2",
+    "Abar_interval": "g_interval/[t_star_upper-b, t_star_lower-a] with outward interval arithmetic",
+    "Abar_centered": "Abar(mid) +/- sup_I(abs(Abar_prime))*width/2",
+    "quadratic_minimum": "exact Fraction minimization on delta in [t_star_lower-b,t_star_upper-a]"
+  },
+  "rational_outward_rounding": {
+    "B_lower": "floor to 1e-6",
+    "a_lower": "floor to 1e-6",
+    "H_upper": "ceil to 1e-6",
+    "Abar_lower": "floor to 1e-6",
+    "Abar_upper": "ceil to 1e-6"
+  },
+  "moment_engine": {
+    "path": "research/robin_threshold_cdf_moment_support.py",
+    "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df",
+    "moments": ["J0", "J1", "J2", "J3", "J4"],
+    "gaussian_nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "u<=4; on this interval u_T<=0.944912 and u_X<=0.601308",
+    "error_bound_derivation": {
+      "document": "research/ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md",
+      "section": 4,
+      "alias_upper": "3.812e-12",
+      "tail_upper": "1.157e-10",
+      "combined_upper": "1.3e-10"
+    }
+  },
+  "arithmetic": {
+    "interval": "mpmath.iv at 60 decimal digits",
+    "quadratic_minimum": "fractions.Fraction exact rational arithmetic"
+  },
+  "execution": {
+    "driver": "robin_tail_average_quadratic_cover.py",
+    "start_panel": 1210,
+    "panel_count": 440,
+    "workers": 5
+  }
+}
