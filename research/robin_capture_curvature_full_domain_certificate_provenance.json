@@ -240,5 +240,8 @@
       "note": "The committed audit script and JSON are compact repository reproduction artifacts; the native local audit source/output hashes identify the exact execution files."
     },
     "status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT"
-  }
+  },
+  "status": "AUDIT_REQUIRED",
+  "audit_note": "The 2026-12-05 manuscript-readiness audit identified a documented X-component saddle-domain gap and an unproved global late-time sign of h_T-alpha. Historical panel outputs remain archived, but the global theorem is not accepted until the listed repairs pass.",
+  "audit_report": "research/ROBIN_MANUSCRIPT_READINESS_AUDIT_2026-12-05.md"
 }
