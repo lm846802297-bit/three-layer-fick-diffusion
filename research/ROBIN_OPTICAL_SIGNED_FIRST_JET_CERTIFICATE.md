@@ -99,4 +99,4 @@ No spectral roots or residues were recomputed. Arithmetic uses exact Fraction op
 
 ## 6. Scope
 
-This closes the sign of the first logarithmic optical correction jet at both endpoints. The remaining curvature proof requires sharper endpoint-specific bounds on the second and third logarithmic correction jets, combined with this signed first-jet estimate.
+This closes the sign of the first logarithmic optical correction jet at both endpoints. The second and third logarithmic correction jets were subsequently bounded with signed endpoint-specific estimates in ROBIN_OPTICAL_CURVATURE_BRIDGE_CERTIFICATE.md, which closes the optical bridge and contributes to the full-domain curvature theorem.
