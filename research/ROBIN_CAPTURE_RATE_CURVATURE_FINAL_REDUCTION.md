@@ -216,3 +216,18 @@ with
 
 The complete new interval proof, all 1,650 per-panel records, exact source hashes, inputs, outputs and runtime provenance are archived in
 \`ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md\` and the companion \`robin_remaining_*\` and \`robin_T_component_*\` files. The old compact-cover PASS summaries remain superseded and are not used.
+
+
+## 8. Consequent strict log-concavity theorem
+
+The reverse-hazard gap has now also been closed on the full positive half-line:
+\[
+\Delta(t)=h_X'(t)-h_T'(t)>0,\qquad t>0.
+\]
+The origin interval follows from the complete optical \(q_2\) bound; the remaining intervals are covered by the archived geometric, adaptive, uniform, and late scalar certificates. Combining this with the full-domain curvature result gives the separate theorem
+\[
+\boxed{(\log r(t))''=-\Delta(t)+\mathcal R(t)<0,\qquad 0<t<t_\star.}
+\]
+The combined theorem and dependency hashes are archived in
+ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md and
+robin_capture_ratio_strict_log_concavity_provenance.json.
