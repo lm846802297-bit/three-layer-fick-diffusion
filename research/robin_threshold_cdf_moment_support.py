@@ -28,7 +28,7 @@ def levy_log(p,speed,decay):
     e1=reflection(rat(F(5,33)),p,speed,decay); e2=reflection(rat(F(16,33)),p,speed,decay); e3=reflection(ONE,p,speed,decay)
     x=w*e1; n1=1-rat(F(9,11))*x; v2=(x-rat(F(9,11)))/n1*e2
     lz=iv.log(1-rat(F(16,5))*h/(1+4*h))+iv.log(1+(B-L)*h2/(1+L*h2))
-    lz+=iv.log(1-rat(F(9,11))*x)+iv.log(1+v2)-iv.log(1-v*e3)
+    lz+=iv.log(1-rat(F(9,11))*x)+iv.log(1+v2)-iv.log(1+v*e3)
     return lz,h,h2,n1,v2,v*e3
 def cdf_factor(theta,p,speed,decay):
     lz,iq,iq2,n1,v2,ve3=levy_log(p,speed,decay)
