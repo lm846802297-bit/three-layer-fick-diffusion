@@ -1,0 +1,28 @@
+{
+  "status": "SPECIFICATION_ONLY_NOT_EXECUTED",
+  "benchmark": "Three-layer Robin diffusion, fixed kappa=4",
+  "target_time_domain": ["1/256", "57/500"],
+  "definitions": {
+    "A_T": "-h_T_prime",
+    "g_T": "h_T-alpha = integral_t^t_star A_T(s) ds",
+    "delta": "t_star-t",
+    "B_j": "certified lower bound for -R_X on the relevant panel",
+    "m_j": "certified lower bound for A_T over the full nested tail",
+    "M_j": "certified upper bound for A_T over the full nested tail",
+    "H_j": "certified upper bound for h_T_second on the panel",
+    "P_j": "B_j*delta^2-(H_j/m_j)*delta+(m_j/M_j)^2"
+  },
+  "root_bracket": ["0.115214306249", "0.115214326249"],
+  "required_arithmetic": "outward interval arithmetic for analytic bounds; exact rational arithmetic for the quadratic minimum",
+  "required_artifacts": [
+    "native per-panel output",
+    "frozen input",
+    "source SHA-256",
+    "input SHA-256",
+    "output SHA-256",
+    "runtime and hardware metadata",
+    "independent spot checks"
+  ],
+  "execution_status": "NOT RUN",
+  "numerical_panel_bounds": null
+}

@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Rcap}{\mathcal R}
+\newcommand{\Drev}{\Delta_{\rm rev}}
+\newcommand{\Dcap}{\Delta_{\rm cap}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cT}{\mathcal T}
+
+\title{At Most Two Capture-Order Crossings in a Three-Layer Fick--Robin System}
+\author{ }
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the temporal ordering of cumulative absorption at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For a fixed equal-resistance benchmark with equal Robin reactivities and a source at the midpoint, we construct an exact first-mode transform of the normalized cumulative boundary-capture responses. The derivative of the transformed response on one side is positive, allowing the ratio of the two transformed derivatives to control the zero structure of the physical capture difference. We prove that this derivative-response ratio is strictly log-concave on its positive domain. The proof combines an exact exponentially tilted CDF representation with analytic endpoint estimates and outward-rounded interval certificates covering the full time domain. Two applications of Rolle's theorem then show that the physical cumulative-capture difference has at most two distinct positive-time zeros, including tangencies. The result is established for the specified three-layer benchmark.
+\end{abstract}
+
+\noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
+
+\section{Introduction}
+
+Partially reactive boundaries provide a natural model for diffusion-controlled capture. In a finite interval with two reactive walls, the instantaneous fluxes and their time integrals need not have the same ordering at all times. The cumulative captures
+\[
+ A_L(t)=\kappa\int_0^t p(0,s)\,ds,\qquad
+ A_R(t)=\kappa\int_0^t p(1,s)\,ds
+\]
+record the total absorption at the left and right walls up to time \(t\). We ask how often their ordering can change.
+
+The problem combines multilayer spectral structure with a nonlinear comparison of cumulative responses. Existing work provides transfer-matrix and renewal descriptions of diffusion in layered media \citep{Bressloff2023}, probabilistic descriptions of multiple Robin boundary local times \citep{Grebenkov2020}, and general shape results for passage-time densities and log-concave convolutions \citep{Keilson1971,SaumardWellner2014}. The quantity studied here is different: it is a ratio of derivatives of transformed cumulative boundary-capture responses.
+
+Our result is a strict log-concavity theorem for that ratio, followed by a two-crossing theorem for the physical cumulative-capture difference. The proof uses the exact response factorization and the certified curvature decomposition developed below.
+
+\section{Model and benchmark}
+
+Let \(p(x,t)\) solve
+\begin{equation}
+ \partial_t p(x,t)=\partial_x\!\left(D(x)\partial_xp(x,t)\right),
+ \qquad 0<x<1,\quad t>0,
+ \label{eq:pde}
+\end{equation}
+with initial condition \(p(x,0)=\delta(x-1/2)\). The diffusivity is piecewise constant on three layers of widths \(w_i\):
+\begin{equation}
+ (w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
+ \qquad
+ (D_1,D_2,D_3)=\left(25,\frac14,1\right).
+ \label{eq:benchmark}
+\end{equation}
+At each internal interface, \(p\) and \(D\partial_xp\) are continuous. At the exterior boundaries we impose equal Robin reactivities \(\kappa=4\):
+\begin{equation}
+ D_1\partial_xp(0,t)=\kappa p(0,t),\qquad
+ -D_3\partial_xp(1,t)=\kappa p(1,t).
+ \label{eq:robin}
+\end{equation}
+The layer resistances are equal:
+\[
+ \frac{w_1}{D_1}+\frac{w_2}{D_2}
+ =\frac1{66}+\frac{32}{66}
+ =\frac12=\frac{w_3}{D_3}.
+\]
+The cumulative captures are
+\begin{equation}
+ A_L(t)=\kappa\int_0^t p(0,s)\,ds,\qquad
+ A_R(t)=\kappa\int_0^t p(1,s)\,ds,
+ \qquad
+ \Dcap(t)=A_L(t)-A_R(t).
+ \label{eq:capture}
+\end{equation}
+
+\section{First-mode transformation and exact response ratio}
+
+Normalize the cumulative responses by their eventual values:
+\[
+ F_L(t)=\frac{A_L(t)}{A_L(\infty)},\qquad
+ F_R(t)=\frac{A_R(t)}{A_R(\infty)},\qquad
+ \gamma=\frac{A_L(\infty)}{A_R(\infty)}>0.
+\]
+Let \(\lambda_1>0\) be the first spectral rate and define
+\begin{equation}
+ G_L=F_L+\frac{F_L'}{\lambda_1},\qquad
+ G_R=F_R+\frac{F_R'}{\lambda_1}.
+ \label{eq:G}
+\end{equation}
+Then
+\begin{equation}
+ J(t):=(\partial_t+\lambda_1)\Dcap(t)
+ =\lambda_1A_L(\infty)\left(G_L(t)-\frac{G_R(t)}{\gamma}\right).
+ \label{eq:firstmode}
+\end{equation}
+The derivative-response ratio is
+\begin{equation}
+ r(t)=\frac{G_R'(t)}{G_L'(t)}.
+ \label{eq:rdef}
+\end{equation}
+
+For the spectral factorization, write
+\[
+ a=L_1,\qquad c=\lambda_2,\qquad b=R_1,\qquad
+ \alpha=c-a,\qquad \beta=b-c,
+\]
+where \(L_i\) and \(R_i\) denote the left-half and right-half spectral rates in the factorization of the boundary response. Let
+\[
+ K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
+ \qquad
+ \widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i},
+\]
+and set \(M_X=K(-c)\), \(M_Z=\widehat\nu(-c)\). The corresponding exponential tilts define random variables \(X_c,Z_c\), with \(T=X_c+Z_c\). Let \(F_X,F_T\) be their CDFs and
+\[
+ h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
+\]
+The convolution identities are
+\[
+ k(t)=M_Xe^{-ct}F_X(t),\qquad
+ (\nu*k)(t)=M_XM_Ze^{-ct}F_T(t),
+\]
+and the transformed response derivatives satisfy
+\[
+ G_L'=\frac{c}{b}(k'+bk),\qquad
+ G_R'=\frac{c}{a}((\nu*k)'+a(\nu*k)).
+\]
+Consequently,
+\begin{equation}
+ \boxed{
+ r(t)=\frac{bM_Z}{a}\frac{F_T(t)}{F_X(t)}
+ \frac{h_T(t)-\alpha}{h_X(t)+\beta}
+ =\frac{bM_Z}{a}
+ \frac{F_T'(t)-\alpha F_T(t)}
+      {F_X'(t)+\beta F_X(t)}.}
+ \label{eq:exact-r}
+\end{equation}
+In particular,
+\begin{equation}
+ G_L'(t)=\frac{cM_X}{b}e^{-ct}
+ \bigl(F_X'(t)+\beta F_X(t)\bigr)>0.
+ \label{eq:GLpositive}
+\end{equation}
+
+The function \(h_T\) is strictly decreasing and has a unique crossing of \(\alpha\). Denote it by \(t_\star\); the certified bracket is
+\begin{equation}
+ 0.115214306249<t_\star<0.115214326249.
+ \label{eq:tstar}
+\end{equation}
+It follows from \eqref{eq:exact-r} that \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
+
+The optical endpoint asymptotics are
+\[
+ F_T(t)\sim C_Tt^{-1/2}e^{-\beta_T/t},\qquad
+ F_X(t)\sim C_Xt^{-1/2}e^{-\beta_X/t},
+\]
+where
+\[
+ \beta_T=\frac1{16},\qquad \beta_X=\frac{49}{1936},
+ \qquad \beta_T-\beta_X=\frac9{242}>0.
+\]
+The reverse-hazard quotient in \eqref{eq:exact-r} has a finite positive limit, whereas \(F_T/F_X\to0\). Thus
+\begin{equation}
+ \lim_{t\downarrow0}r(t)=0.
+ \label{eq:rzero}
+\end{equation}
+
+\section{Curvature decomposition and strict log-concavity}
+
+Differentiating \eqref{eq:exact-r} gives
+\begin{equation}
+ (\log r)''=-\Drev+\Rcap,
+ \qquad \Drev=h_X'-h_T',
+ \label{eq:curvdecomp}
+\end{equation}
+where
+\begin{align}
+ R_T&=(\log(h_T-\alpha))'',\\
+ R_X&=-(\log(h_X+\beta))'',\\
+ \Rcap&=R_T+R_X.
+\end{align}
+The proof establishes
+\begin{equation}
+ \Drev(t)>0\quad(t>0),\qquad
+ \Rcap(t)<0\quad(0<t<t_\star).
+ \label{eq:twosigns}
+\end{equation}
+These inequalities imply strict log-concavity of \(r\) on its positive domain.
+
+\begin{theorem}[Strict log-concavity]
+For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-response ratio \(r=G_R'/G_L'\) is positive on \((0,t_\star)\) and satisfies
+\[
+ \boxed{(\log r(t))''<0\qquad(0<t<t_\star).}
+\]
+In particular, \(r\) has at most one stationary point on this interval; if it exists, it is its unique strict maximum.
+\end{theorem}
+
+\subsection{Certified sign coverage}
+
+The reverse-hazard gap \(\Drev\) is covered on the full positive half-line by an analytic optical-origin estimate, geometric and adaptive rational interval covers, a uniform rational cover, and a late scalar comparison. Their certified lower bounds are recorded in the strict-log-concavity provenance file.
+
+The final-curvature component \(\Rcap\) is covered by the following partition:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Time interval & Method & Certified result\\
+\midrule
+\(0<t\le1/6400\) & Optical-origin estimate & \(\Rcap<-798.56\)\\
+\([1/6400,49/30976]\) & Optical bridge & \(\Rcap<-256.1658530\)\\
+\([49/30976,1/256]\) & Mixed optical bridge & \(\Rcap<-445.3382252\)\\
+\([1/256,0.07]\) & 1210 rational panels & \(\Rcap\le-76.0391598430\ldots\)\\
+\([0.07,0.114]\) & 440 T-shape panels & \(H_2>832.2891,\ \Xi_T>1666.5669\)\\
+\([0.114,t_\star)\) & Threshold cover & \(A_T>27.44\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here
+\[
+ A_T=-h_T',\quad H_2=h_T'',\quad
+ g_T=h_T-\alpha,\quad \Xi_T=A_T^2-g_TH_2.
+\]
+The identities
+\[
+ A_T'=-H_2,\qquad
+ \Xi_T'=-A_TH_2-g_TH_3,\qquad
+ g_T(t)=\int_t^{t_\star}A_T(s)\,ds
+\]
+give \(g_T>0\) and
+\[
+ R_T=-\frac{\Xi_T}{g_T^2}<0.
+\]
+The analytic X-component estimate supplies \(R_X<0\) on this interval. The threshold-neighborhood certificate completes the right endpoint.
+
+An independent alternative proof on \([0.07,0.114]\) uses the tail-average identity
+\[
+ \overline A_T(t)=\frac{h_T(t)-\alpha}{t_\star-t}
+ =\frac1{t_\star-t}\int_t^{t_\star}A_T(s)\,ds
+\]
+and a panelwise quadratic acceptance condition. All 440 rational panels pass, with minimum exact-rational margin
+\[
+ \min_j\min_{\delta\in I_{\delta,j}}P_j(\delta)
+ =0.7883126986454061\ldots>0.
+\]
+This is an independent certificate for the same interval.
+
+\section{At-most-two-crossings theorem}
+
+\begin{lemma}
+Let \(r\) be positive and strictly log-concave on \((0,t_\star)\), with
+\(r(0+)=r(t_\star)=0\), and \(r(t)<0\) for \(t>t_\star\). Then, for every \(\gamma>0\), the equation \(r(t)=\gamma\) has at most two distinct solutions on \((0,\infty)\).
+\end{lemma}
+\begin{proof}
+The strict concavity of \(\log r\) makes each strict superlevel set
+\(\{t:r(t)>\gamma\}\) an interval. Since \(r-\gamma<0\) near both endpoints of the positive lobe and for \(t>t_\star\), its zero set has at most two points.
+\end{proof}
+
+\begin{theorem}[At most two capture-order crossings]
+For the three-layer benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the physical cumulative-capture difference
+\[
+ \Dcap(t)=A_L(t)-A_R(t)
+\]
+has at most two distinct zeros for \(t>0\). Hence the cumulative-capture ordering of the two walls can reverse at most twice.
+\end{theorem}
+\begin{proof}
+Fix \(\gamma=A_L(\infty)/A_R(\infty)>0\) and define
+\[
+ H(t)=G_R(t)-\gamma G_L(t).
+\]
+By \eqref{eq:rdef},
+\[
+ H'(t)=G_L'(t)(r(t)-\gamma).
+\]
+Since \(G_L'>0\), the preceding lemma shows that \(H'\) has at most two distinct positive-time zeros. Also \(H(0)=0\). If \(H\) had three distinct positive-time zeros, Rolle's theorem applied between these zeros and \(0\) would force at least three positive-time zeros of \(H'\), a contradiction. Thus \(H\), and hence \(J\) by \eqref{eq:firstmode}, has at most two positive-time zeros.
+
+Finally,
+\[
+ \frac{d}{dt}\left(e^{\lambda_1t}\Dcap(t)\right)
+ =e^{\lambda_1t}J(t).
+\]
+Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would force at least three positive-time zeros of \(J\), again contradicting the preceding bound. The theorem follows.
+\end{proof}
+
+\section{Discussion}
+
+The theorem bounds all distinct positive-time zeros, including tangencies, and therefore bounds strict sign-changing capture-order reversals as well. The proof is benchmark-specific: the certified result concerns the fixed equal-resistance three-layer system in \eqref{eq:benchmark}. Its central mechanism is the strict log-concavity of the exact derivative-response ratio, not a direct monotonicity assertion about the raw cumulative-capture ratio.
+
+\section*{Reproducibility statement}
+
+The continuous sign certificates, panel ledgers, interval-arithmetic inputs and outputs, source fingerprints, runtime metadata, and independent tail-average certificate are archived in the project repository:
+\url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}.
+The interval certificates use the frozen outward enclosures in \texttt{robin\_threshold\_cdf\_moment\_support.py}, including interval constants for the spectral factors and an explicit raw-moment error radius. The finite root scan and residue construction in \texttt{robin\_spectral\_base.py} provide the benchmark spectral implementation and diagnostic data; their floating-point root scan is not itself the interval proof. The separate \(\kappa=6.5\) diagnostic script is not part of this paper's benchmark.
+
+\bibliographystyle{plainnat}
+\bibliography{robin_capture_crossings}
+\end{document}

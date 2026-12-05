@@ -1,0 +1,79 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Continuous T-hazard threshold-neighborhood curvature certificate",
+  "repository_files": {
+    "support": {
+      "path": "research/robin_threshold_cdf_moment_support.py",
+      "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df"
+    },
+    "reproduction_driver": {
+      "path": "research/robin_threshold_neighborhood_certificate.py",
+      "git_blob_sha1": "fec31c634f7d4618d8455a662c1741e0d34e9adc"
+    },
+    "input": {
+      "path": "research/robin_threshold_neighborhood_certificate_input.json",
+      "git_blob_sha1": "8a41cbc4fe71c6e88b23da3df2be11baf7b2cd2d"
+    },
+    "output_summary": {
+      "path": "research/robin_threshold_neighborhood_certificate_output.json",
+      "git_blob_sha1": "2e51b5feefaa23beda430c91fb26fc059305d627"
+    },
+    "report": {
+      "path": "research/ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md",
+      "git_blob_sha1": "196b06082ccd3a1f94769e33f63a99f1e47bbcbc"
+    }
+  },
+  "native_execution": {
+    "local_support_sha256": "c78231f0f8b30992d468a40ca2086f7058d0fb0fa587b1e40e2c3c5c7cda9",
+    "local_driver_sha256": "4e67d9b419079d970f5c63dbc0476ffeff2c4f7f390dfd311df54bd814cc3c59",
+    "local_input_sha256": "36d3b71c443d9cf4c26195c6c37bff1ebd96a06986d5091e9767afdda17f0ba0",
+    "native_output_sha256": "d871b1852e49211f19d4558ee21be3d406122bfa00a14d5f556bb80f59a2ff9b",
+    "note": "Local native source, input and output hashes identify the exact execution artifacts. The committed driver is a repository reproduction copy."
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "workers": 5,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not used",
+    "wall_seconds": 6.069746112
+  },
+  "result": {
+    "domain": [
+      "0.114",
+      "0.115214326249"
+    ],
+    "panels": 64,
+    "accepted_panels": 64,
+    "unresolved_panels": 0,
+    "A_min_lower": "27.44",
+    "A_max_upper": "56.61",
+    "H2_max_upper": "2054.24",
+    "delta_max": "0.001214326249",
+    "delta_critical_lower": "1291315424/411450418719",
+    "delta_critical_decimal_lower": "0.0031384472229250633",
+    "margin_factor_lower": "2.5845173202091125",
+    "root_bracket": [
+      "0.115214306249",
+      "0.115214326249"
+    ]
+  },
+  "scope": {
+    "threshold_neighborhood_closed": true,
+    "full_curvature_domain_closed": true,
+    "remaining_interval": [],
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  },
+  "proof_status": {
+    "origin_and_optical_bridge": "closed through t=1/256",
+    "threshold_neighborhood": "closed from t=0.114 to t_star",
+    "remaining_interval": "closed on [1/256,0.114] by ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+    "full_domain": "R(t)<0 on (0,t_star)"
+  }
+}

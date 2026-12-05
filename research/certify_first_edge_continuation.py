@@ -11,6 +11,12 @@ from certify_interpolation import (
     levy_log, rat, segment,
 )
 
+# A finer Gaussian trapezoid grid sharpens the analytic quadrature enclosure.
+STEP = 24
+CUTOFF = 8
+NODES = [(rat(j, STEP), (-(rat(j, STEP)**2)).exp()*(1 if j==0 else 2)
+          /(arb.pi().sqrt()*STEP)) for j in range(STEP*CUTOFF+1)]
+
 EDGE_WAVENUMBER = segment("10.17397018820454088", "10.17397018820454089")
 EDGE_RATE = EDGE_WAVENUMBER**2-C
 T_LATE = dec(".14")
@@ -22,10 +28,10 @@ def integration_error():
     """Strip norm of the Gaussian integrands, including the edge multipliers."""
     a = rat(1, 3)
     strip_norm = 2*10**4*20**8*(a*a+rat(1, 25)).exp()
-    alias = 2*strip_norm/((2*arb.pi()*a*24).exp()-1)
+    alias = 2*strip_norm/((2*arb.pi()*a*STEP).exp()-1)
     tail = 2*10**4*20**8*dec("-60.8").exp()/dec("15.6")
-    assert alias+tail < dec(".000001")
-    return arb(0, dec(".000001"))
+    assert alias+tail < dec(".0000002")
+    return arb(0, dec(".0000002"))
 
 
 ERROR = integration_error()
@@ -51,10 +57,12 @@ def moments(theta, u, parameter):
         centered = acb(-y*y, 2*u*y)
         factor, log_z = cdf_factor(theta, p, beta, decay)
         denominator = p**2+EDGE_WAVENUMBER**2*t
-        # M = u²/(p²+R_2 t); remove its constant 1 before forming quotients.
-        m_minus_one = -(centered+EDGE_WAVENUMBER**2*t)/denominator
+        # The stored b-moments are for F-I, not I-F. With the exact
+        # convolution multiplier M=s/(s+rho_2), we therefore use 1-M.
+        # In shifted saddle variables, 1-M=(R_2-c)t/(p^2+R_2*t).
+        one_minus_multiplier = EDGE_RATE*t/denominator
         increment_a = weight*(factor-1)
-        increment_b = weight*factor*m_minus_one
+        increment_b = weight*factor*one_minus_multiplier
         if parameter:
             score_perturbation = log_z-DELTA*acb(0, y)/beta
             increment_da = weight*factor*score_perturbation
@@ -147,9 +155,10 @@ def taylor_quotient(ta, tb, sa, sb):
         h = p*p-u*u
         transfer, log_z = cdf_factor(theta0, p, beta, decay)
         lz = log_z-DELTA*acb(shift, y)/beta
-        edge = (p*p+C*t0)/(p*p+EDGE_WAVENUMBER**2*t0)
+        # Match moments(): b stores F-I, so use 1-M rather than M.
+        one_minus_edge = EDGE_RATE*t0/(p*p+EDGE_WAVENUMBER**2*t0)
         weight_a = weight*acb(shift**2, 2*shift*y).exp()*transfer
-        weight_b = weight_a*edge
+        weight_b = weight_a*one_minus_edge
         w = abs(time_step*h+theta_step*lz).upper()
         remainder = w**3*w.exp()/6
         error_a = abs(weight_a)*remainder
@@ -184,7 +193,7 @@ def middle_cover(args):
         return 0
     if (sb-sa)/(sb+sa)<=Fraction(".025") and tb-ta<=Fraction(".04"):
         value = taylor_quotient(ta, tb, sa, sb)
-        if value is not None and value>0:
+        if value is not None and value<0:
             return 1
     assert depth<28, (ta, tb, sa, sb)
     if tb-ta>4*(sb-sa)/(sb+sa):

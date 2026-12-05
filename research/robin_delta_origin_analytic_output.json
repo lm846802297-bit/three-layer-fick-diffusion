@@ -1,0 +1,21 @@
+{
+  "status": "PASS_ANALYTIC_DELTA_ORIGIN",
+  "domain": [
+    "0",
+    "1/10000"
+  ],
+  "exact_leading_coefficient": "9/121",
+  "q2_bound": "0.021342004",
+  "remainder_coefficient": "0.042684008",
+  "bracket_lower_at_tmax": "0.0743758968884562",
+  "delta_lower": "0.0743758968884562/t^3",
+  "delta_lower_at_1e_4": "74375896888.45619",
+  "applies_to_both_endpoints": true,
+  "optical_validity": {
+    "u_T_min": "25",
+    "u_X_min": "175/11",
+    "required": "u>=4"
+  },
+  "reused_certificate": "ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md Section 8",
+  "status_scope": "analytic short-time Delta positivity; full log-concavity also requires independent audit of R theorem"
+}

@@ -1,0 +1,3 @@
+STATUS: SUPERSEDED — full positive-domain curvature theorem not yet certified.
+
+This aggregate PASS summary depended on the compact-bridge certificate whose native output was invalidated after the corrected driver failed to complete. The optical-origin and new optical-bridge certificates are independently valid, but the interval (1/256, t_star) still needs a fresh continuous certificate. Do not use this file as evidence of a completed full-domain proof.

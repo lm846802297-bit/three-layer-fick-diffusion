@@ -1,0 +1,122 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "parent_commit": "7efbbd6a427c5a76fbc5eab131559d5cf3f22bbe",
+  "artifact": "N=8 partitioned-lobe lower-bound full continuous Arb certification",
+  "status": "PASS_FULL_CONTINUOUS_CURVED_BRIDGE",
+  "sources": {
+    "spectral_and_transfer_engine": {
+      "path": "research/robin_partitioned_lobe_arb.py",
+      "sha256": "970c0e5ad1e8e21de426c758a85161959467fd14c64bd6d34ca4b04cf4e5527d"
+    },
+    "continuous_cover_driver": {
+      "path": "research/robin_partitioned_lobe_cover.py",
+      "sha256": "e704b0f4ea0cdd34a3819039dcf6fad5863e169f8b7be929ce7cda1000c0f800"
+    },
+    "input": {
+      "path": "research/robin_partitioned_lobe_arb_input.json",
+      "sha256": "8ddd94ca4ed7b1dfb824dc0b1514abc797093a269dab5cae03863fcdd0eea050"
+    },
+    "native_output": {
+      "path": "research/robin_partitioned_lobe_arb_output.txt",
+      "sha256": "3788b26b7efc481c1b7ce36367c7b280e04a5a690b736be98e1e8a8f3b0d7e7f"
+    },
+    "independent_finer_grid_crosscheck": {
+      "path": "research/robin_partitioned_lobe_arb_step32_crosscheck.txt",
+      "sha256": "e6556137338e6305a5f4a30a92b98e109235521ac83a80321e565e662d7478a3"
+    },
+    "certificate_report": {
+      "path": "research/ROBIN_PARTITIONED_LOBE_ARB_CERTIFICATE.md",
+      "sha256": "72c7ca9487966e81f52426392aa78a28d7a504b9feb164d884737599565ff0e3"
+    }
+  },
+  "runtime": {
+    "os": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "python": "3.13.5",
+    "python_flint": "0.9.0",
+    "arb_precision_bits": 100,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "memory_total": "5.8 GiB",
+    "gpu": "not used / not exposed"
+  },
+  "python_flint_installation": {
+    "source": "flintlib/python-flint GitHub Actions build artifact",
+    "workflow_run_id": 47191500087,
+    "artifact_id": 15769880740,
+    "source_commit": "47ce7e8f253cac2863529ad9c40658eef39f512f",
+    "wheel": "python_flint-0.9.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "wheel_sha256": "39def97993992dcd7b430aa3933055fa73356a695dc878ccd36d2c01d305625a",
+    "artifact_zip_sha256": "152b092ef5a633f2efdda2a7e4ce6246c1fc0a48e904ee2cf21eccd5aa1f2db2"
+  },
+  "benchmark": {
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusivities": ["25", "1/4", "1"],
+    "theta_domain": ["0", "1"],
+    "time_domain": "t0=0.01103 to t_e(theta), covered by ten monotone endpoint slabs and a 2e-10 upper guard",
+    "theorem_window_upper": "0.025"
+  },
+  "spectral_edges": {
+    "c_interval": ["15.80112306464483282", "15.80112306464483284"],
+    "k_R2": ["10.17397018820454088", "10.17397018820454089"],
+    "k_R3": ["16.1923272064458408427", "16.1923272064458408429"],
+    "k_L2": ["13.2572484102734604167", "13.2572484102734604170"],
+    "k_L3": ["25.7675146610676651429", "25.7675146610676651434"],
+    "edge_definitions": {
+      "rho_2": "k_R2^2-c",
+      "sigma_2": "k_L2^2-c",
+      "rho_3": "k_R3^2-c",
+      "sigma_3": "k_L3^2-c"
+    },
+    "endpoint_characteristic_signs": "PASS",
+    "sturm_phase_indices": "PASS at 3*pi/2 and 5*pi/2",
+    "full_spectrum_or_residue_recomputation": false
+  },
+  "analytic_inputs": {
+    "partition_count": 8,
+    "first_band_cutoff": "b_star=sigma_2",
+    "elasticity_bounds": ["2.9", "3.2"],
+    "lambda_theta_t0_upper": "10.8227109726895",
+    "lambda_cutoff": "11",
+    "r11_bracket": ["0.8004954257708927536", "0.8004954257708927538"],
+    "d11_bracket": ["0.1995045742291072462", "0.1995045742291072464"],
+    "H_single_crossing_domain": "0<t<=0.025, theta in [0,1]",
+    "first_edge_root_monotonicity": "t_e'(theta)>0, reused from the full corrected first-edge Arb certificate"
+  },
+  "quadrature": {
+    "gaussian_step": "1/24",
+    "cutoff": 8,
+    "moment_error_radius": "2e-7",
+    "alias_upper": "1.761590732554109350491974038e-7",
+    "tail_upper": "1.291340770554659924373719750e-13",
+    "alias_plus_tail_upper": "1.761592023894879905151898412e-7",
+    "uniform_transfer_defect_bound": "1.938930717956193860 < 2"
+  },
+  "cover": {
+    "theta_root_slabs": 10,
+    "time_tiles_per_slab": 1,
+    "workers": 5,
+    "maximum_adaptive_depth": 16,
+    "accepted_terminal_boxes": 11052,
+    "unresolved_terminal_boxes": 0,
+    "maximum_depth_reached": 15,
+    "elapsed_seconds": 106.139,
+    "minimum_terminal_P_lower_bound": "0.013767995154450263228795847681",
+    "maximum_terminal_P_upper_bound": "6355.9386619263731574847042793",
+    "all_Q_ai_positive": true,
+    "all_P_lower_endpoints_positive": true
+  },
+  "independent_checks": {
+    "finer_gaussian_grid": "1/32",
+    "finer_grid_error_radius": "3e-13",
+    "finer_grid_points": [
+      {"theta": "1", "t": "0.01103", "P": "994.693664", "Q_rho2": "-698.259171", "Q_rho3": "367.064262"},
+      {"theta": "1", "t": "0.014", "P": "1503.187570", "Q_rho2": "-331.3873000", "Q_rho3": "1160.106051"},
+      {"theta": "0.5", "t": "0.01103", "P": "2315.348618", "Q_rho2": "-476.7214422", "Q_rho3": "1509.751070"},
+      {"theta": "0", "t": "0.01103", "P": "3933.287191", "Q_rho2": "72.0052678", "Q_rho3": "3167.063316"}
+    ],
+    "independent_finite_mode_consistency": "At theta=1,t=0.01103, the archived N=800 two-band diagnostic gives B2+B3=1765.339262, above the Arb partitioned lower bound P=994.693664."
+  },
+  "conclusion": "PASS: the exact partitioned-lobe lower bound is strictly positive on the complete continuous curved bridge; hence J_theta''(t)>0 for the full infinite Robin spectral integral throughout this bridge."
+}

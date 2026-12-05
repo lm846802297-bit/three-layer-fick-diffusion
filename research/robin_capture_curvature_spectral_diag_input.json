@@ -1,0 +1,27 @@
+{
+  "benchmark": {
+    "model": "static equal-resistance three-layer Fick-Robin diffusion",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusion_coefficients": ["25", "1/4", "1"],
+    "a_L1_interval": ["14.2330872273413945531881", "14.2330872274923016092321"],
+    "c_lambda2_interval": ["15.80112306464483282", "15.80112306464483284"],
+    "b_R1_interval": ["20.9567972007197597184400", "20.9567972009028740966884"]
+  },
+  "point_diagnostic_parameters": {
+    "a_midpoint": "14.2330872274168480812101",
+    "c_midpoint": "15.80112306464483283",
+    "b_midpoint": "20.9567972008113169075642",
+    "alpha": "1.5680358372279847487899",
+    "beta": "5.1556741361664840775642"
+  },
+  "diagnostic": {
+    "mode_counts": [400, 600, 800],
+    "mpmath_dps": 60,
+    "root_seed_scan_step": "0.05 in k",
+    "root_seed_solver": "SciPy brentq double-precision seed followed by mpmath findroot",
+    "residue_formula": "finite-product Robin half-spectrum residues",
+    "time_samples": ["0.001", "0.005", "0.01", "0.02", "0.025", "0.03", "0.04", "0.05", "0.075", "0.1", "0.14", "0.2", "0.3", "0.5", "1.0"],
+    "status": "exploratory finite-mode point diagnostic only; no interval root enclosures and no analytic infinite-tail bound"
+  }
+}

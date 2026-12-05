@@ -1,0 +1,60 @@
+{
+  "benchmark": "three-layer Robin CDF capture-rate curvature, kappa=4",
+  "target": "prove R(t)<0 on the threshold neighborhood [0.114,t_star)",
+  "threshold_root_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
+  "cover": {
+    "time_interval": [
+      "0.114",
+      "0.115214326249"
+    ],
+    "panels": 64,
+    "panel_partition": "equal rational panels",
+    "acceptance": "A_T=-g_T'(t)>0 on every panel and conservative threshold inequality passes"
+  },
+  "definitions": {
+    "g_T": "h_T-alpha=L1+(u_T^2+m1)/t",
+    "u_T": "1/(4*sqrt(t))",
+    "A_T": "-h_T'=-kappa_2/t^2",
+    "H2": "h_T''=kappa_3/t^3",
+    "threshold_identity": "g_T(t)=integral_t^t_star A_T(s) ds",
+    "curvature_bound": "R_T<=H2_max/(A_min*delta)-(A_min/A_max)^2/delta^2, delta=t_star-t"
+  },
+  "acceptance_constants": {
+    "A_min_lower": "27.44",
+    "A_max_upper": "56.61",
+    "H2_max_upper": "2054.24",
+    "delta_max": "0.001214326249",
+    "delta_critical_lower": "1291315424/411450418719"
+  },
+  "quadrature": {
+    "support_moments": [
+      "J0",
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+    ],
+    "nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "u_T<=4; here u_T<1"
+  },
+  "arithmetic": "mpmath.iv outward interval arithmetic at 60 decimal digits; exact rational panel endpoints",
+  "reused_inputs": {
+    "L1": [
+      "14.2330872273413945531881",
+      "14.2330872274923016092321"
+    ],
+    "C": [
+      "15.80112306464483282",
+      "15.80112306464483284"
+    ],
+    "alpha": "C-L1"
+  },
+  "spectral_roots_recomputed": false,
+  "spectral_residues_recomputed": false
+}

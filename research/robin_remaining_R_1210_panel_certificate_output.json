@@ -1,0 +1,35 @@
+{
+  "status": "PASS_CONTINUOUS_TOTAL_CURVATURE_MID_INTERVAL",
+  "domain": [
+    "1/256",
+    "0.07"
+  ],
+  "total_panels": 1210,
+  "accepted_panels": 1210,
+  "failed_panels": 0,
+  "maximum_certified_R_upper": "-76.03915984300719488896134676369798803877449720360360276602614231",
+  "minimum_certified_margin": "76.03915984300719488896134676369798803877449720360360276602614231",
+  "worst_panel": {
+    "index": 704,
+    "a": "97/5000",
+    "b": "39/2000",
+    "R_upper": "[-76.03915984300719488896134676369798803877449720360360276602614231, -76.03915984300719488896134676369798803877449720360360276602614231]",
+    "Rprime": "[-4866788.7586645199255261248409003090158024748511953952167677756515, 4903201.4485860594534072443328395991858181072085076586798796165703]"
+  },
+  "maximum_abs_Rprime_bound": "85578245.343688223180508876305886538450057105324254313823182854981",
+  "panel_widths": [
+    "1/100000",
+    "1/10000"
+  ],
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "workers": 5,
+    "gpu": "not used",
+    "wall_seconds_sum": 354.7517395019531
+  },
+  "per_panel_csv": "robin_remaining_R_1210_panel_certificate.csv"
+}

@@ -108,15 +108,15 @@ def main():
     order = 16
     log_coeff = [[I(0)] for _ in range(order + 1)]
     for n in range(1, order + 1):
-        if n == 1:
-            lx, lz = I(F(-4, 5)), I(F(-16, 5))
-        elif n % 2 == 0:
+        # Every order receives a contribution from the linear factors:
+        # -log(1+4h/5) + theta*[log(1+4h/5)-log(1+4h)].
+        lx = I(F((-1) ** n, n) * F(4, 5) ** n)
+        lz = I(F((-1) ** n, n) * (F(4) ** n - F(4, 5) ** n))
+        if n % 2 == 0:
             m = n // 2
             sign = 1 if m % 2 else -1
-            lx = scale(sub(powi(ground, m), powi(bcoef, m)), F(sign, m))
-            lz = scale(sub(powi(bcoef, m), powi(lcoef, m)), F(sign, m))
-        else:
-            lx, lz = I(0), I(0)
+            lx = add(lx, scale(sub(powi(ground, m), powi(bcoef, m)), F(sign, m)))
+            lz = add(lz, scale(sub(powi(bcoef, m), powi(lcoef, m)), F(sign, m)))
         log_coeff[n] = [lx, lz]
 
     # Exponentiate the theta-polynomial log series:
@@ -149,12 +149,9 @@ def main():
     # |R_X|<1.804, |R_Z|<3.756, hence |R_theta|<9.
     # Cauchy's estimate therefore gives |c_n(theta)| <= 9*8^n.
     cauchy_M = F(9)
+    print('corrected_c1_to_c16_bounds', [dec_frac(c_bounds[n]) for n in range(1, order + 1)])
     n0 = 32
-    ratio_c = (
-        F(n0 + 1, n0 - 3)
-        * F(n0 + 2, n0 + 1) ** 4
-        * F(n0 + 1, n0) ** 4
-    )
+    ratio_c = F(n0 + 1, n0 - 3) * F(n0 + 1, n0) ** 8
     ratio_tail = ratio_c / 8
     assert ratio_tail < F(1, 5)
 

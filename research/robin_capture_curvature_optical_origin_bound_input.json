@@ -1,0 +1,77 @@
+{
+  "benchmark": "three-layer Robin capture-rate ratio, kappa=4",
+  "target": "prove R=(log(h_T-alpha))''-(log(h_X+beta))''<0 on 0<t<=1/6400",
+  "exact_reduction": {
+    "beta_T": "1/16",
+    "beta_X": "49/1936",
+    "d_T": "1/2",
+    "d_X": "7/22",
+    "c1_theta": "-4/5-(16/5)*theta",
+    "lambda_T": "L1",
+    "lambda_X": "R1",
+    "z_theta": "-t/(2 beta_theta)+lambda_theta*t^2/beta_theta+t^2*ell_theta'(t)/beta_theta",
+    "R_identity": "R=(log(1+z_T))''-(log(1+z_X))''"
+  },
+  "spectral_intervals": {
+    "L1": [
+      "14.2330872273413945531881",
+      "14.2330872274923016092321"
+    ],
+    "R1": [
+      "20.9567972007820985332003074125962705189067628747782692687681320121225473684",
+      "20.9567972007820985332003092437400530016302547319096070077518468121225495962"
+    ]
+  },
+  "transfer_coefficients": {
+    "G": [
+      "5.85153416378",
+      "5.85153416390"
+    ],
+    "sqrt_B": [
+      "4.57785945620680872",
+      "4.57785945620680874"
+    ],
+    "L": [
+      "14.2330872273",
+      "14.2330872276"
+    ],
+    "log_R_theta": "log R_X + theta log R_Z; all-order linear-factor terms retained",
+    "cauchy": "|c_n(theta)|<=9*8^n on |h|=1/8",
+    "finite_order": 16
+  },
+  "inverse_laplace": {
+    "beta_min": "49/1936",
+    "sqrt_beta_min": "7/44",
+    "time_upper": "1/6400",
+    "r_n_derivative_bound": "D_nk=sum_j binom(k,j)(n)_j ((n+1)/2)^(overline(k-j))(n/2)^(overline(k-j))*beta_min^(-n/2-k+j)*T0^(n-j)",
+    "cauchy_tail_start": 32,
+    "cauchy_tail_ratio": "8*T0/sqrt(beta_min)*(n0+1)/(n0+1-k)*((n0+1)/n0)^(2k)"
+  },
+  "reflection": {
+    "first_path_length": "5/33",
+    "minimum_exponent_gamma": "65/2178",
+    "reflected_path_coefficient_sum_upper": 1009,
+    "unweighted_derivative_orders": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reflection_envelope": "6*gamma^(-m)*z^m*(z+1)^m*exp(-z), z=gamma/T0"
+  },
+  "acceptance": {
+    "z_T_second_upper": "-22.7484",
+    "z_X_second_lower": "1185.2922",
+    "z_T_abs_upper": "0.001262",
+    "z_X_abs_upper": "0.003113",
+    "z_X_prime_abs_upper": "20.08094",
+    "phi_T_upper": "-22.7198",
+    "phi_X_lower": "775.8494",
+    "R_upper": "-798.56"
+  },
+  "arithmetic": {
+    "coefficient_and_derivative_bounds": "fractions.Fraction exact rational arithmetic",
+    "display_precision": "Decimal 80 digits",
+    "exponential_tail": "reciprocal finite Taylor lower sum for exp(z), N=500"
+  }
+}

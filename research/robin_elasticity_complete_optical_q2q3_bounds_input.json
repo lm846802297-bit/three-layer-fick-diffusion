@@ -1,8 +1,14 @@
 {
   "benchmark": "frozen three-layer Robin CDF optical tail, theta in [0,1], u>=4",
   "target": {
-    "quantity": ["q2=t^2*abs(ell_theta''(t))", "q3=t^3*abs(ell_theta'''(t))"],
-    "acceptance": ["q2<0.022", "q3<0.013"],
+    "quantity": [
+      "q2=t^2*abs(ell_theta''(t))",
+      "q3=t^3*abs(ell_theta'''(t))"
+    ],
+    "acceptance": [
+      "q2<0.022",
+      "q3<0.013"
+    ],
     "ell": "log(F_theta/F_theta,0)"
   },
   "exact_reflection_factorization": {
@@ -66,5 +72,13 @@
     "included": "all reflected transfer factors y=v2 and z=v*e3, all n1 powers, all final transmission-matrix denominators, convolved with R_theta",
     "excluded": [],
     "status": "complete optical-tail q2,q3 certificate for u>=4"
-  }
+  },
+  "coefficient_recurrence": "all-order linear denominator terms: ell_n^X=(-1)^n*(4/5)^n/n plus even quadratic term; ell_n^Z=(-1)^n*(4^n-(4/5)^n)/n plus even quadratic term",
+  "inherited_cdf_Wjets_main_plus_all_n1_powers": [
+    "0.066295477137048922361129118558872864625226721711621845945590715954094470172658054",
+    "0.072535750148607830037286915027920372134590502915956332682709561048874852398105346",
+    "0.014292114018587657651055588394389434599476403552388818130976945336400767861629314",
+    "0.0072192268159660821812287098192847453737877080381175478117262109413239638656515627"
+  ],
+  "status": "corrected exact-rational full optical-tail q2,q3 certificate"
 }

@@ -1,0 +1,93 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "parent_commit": "7efbbd6a427c5a76fbc5eab131559d5cf3f22bbe",
+  "artifact": "N=8 partitioned-lobe lower-bound continuous Arb certification",
+  "benchmark": {
+    "model": "static equal-resistance three-layer Robin diffusion",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusivities": ["25", "1/4", "1"],
+    "optical_lengths": {"d_X": "7/22", "d_Z": "2/11"}
+  },
+  "analytic_bound": {
+    "third_band_partition_count": 8,
+    "third_band_partition": "a_i = rho_3 + i*(sigma_3-rho_3)/8, i=0,...,8",
+    "first_band_cutoff": "b_star = sigma_2",
+    "crossing_distance_lower_bound": "delta >= d_11*t",
+    "r_11_equation": "((r^(-29/10)-1)*(11/5)^2)/(r^(-11/5)-1)^2 = 11",
+    "r_11_bracket": ["0.8004954257708927536", "0.8004954257708927538"],
+    "d_11_bracket": ["0.1995045742291072462", "0.1995045742291072464"],
+    "elasticity_input": {
+      "p": "2.9",
+      "q": "3.2",
+      "uniform_domain": "0 < s <= 0.025",
+      "lambda_theta_t0_upper": "10.8227109726895",
+      "lambda_cutoff": "11"
+    },
+    "single_crossing_domain": "0 < t <= 0.025, theta in [0,1]"
+  },
+  "spectral_edges": {
+    "c_interval": ["15.80112306464483282", "15.80112306464483284"],
+    "k_R2_interval": ["10.17397018820454088", "10.17397018820454089"],
+    "k_R3_interval": ["16.1923272064458408427", "16.1923272064458408429"],
+    "k_L2_interval": ["13.2572484102734604167", "13.2572484102734604170"],
+    "k_L3_interval": ["25.7675146610676651429", "25.7675146610676651434"],
+    "definitions": {
+      "rho_2": "k_R2^2-c",
+      "rho_3": "k_R3^2-c",
+      "sigma_2": "k_L2^2-c",
+      "sigma_3": "k_L3^2-c"
+    },
+    "root_bracketing": "Arb endpoint sign checks plus Sturm phase-index checks at 3*pi/2 and 5*pi/2; characteristic root order reused from the certified Robin spectral interlacing",
+    "full_spectrum_or_residue_recomputation": false
+  },
+  "parameter_cover": {
+    "theta_slabs": ["0/10-1/10", "1/10-2/10", "2/10-3/10", "3/10-4/10", "4/10-5/10", "5/10-6/10", "6/10-7/10", "7/10-8/10", "8/10-9/10", "9/10-10/10"],
+    "time_lower": "0.01103",
+    "time_upper_rule": "For each theta slab [theta_i,theta_(i+1)], use t in [0.01103, t_e(theta_(i+1))+2e-10]. The previously certified monotonicity t_e'(theta)>0 ensures this covers the entire curved wedge t_0 <= t <= t_e(theta). The slight rectangular over-cover remains inside the theorem window t<=0.025, where the H single-crossing and elasticity bounds hold.",
+    "endpoint_root_values": [
+      "0.01068804318264109", "0.011385613561", "0.012084476938", "0.012784211912", "0.013484523006", "0.014185207494", "0.014886130629", "0.015587207226", "0.016288388020", "0.016989649572", "0.017690986800"
+    ],
+    "endpoint_root_box_radius": "1e-10",
+    "endpoint_root_source": "research/robin_first_edge_corrected_iv_theta_grid_output.txt; each box has S containing zero, d(log t)S<0, d_theta S>0",
+    "root_curve_monotonicity_source": "research/ROBIN_FIRST_EDGE_CORRECTED_ARB_CONTINUATION.md"
+  },
+  "interval_arithmetic": {
+    "library": "python-flint 0.9.0 / Arb",
+    "precision_bits": 100,
+    "gaussian_trapezoid_step": "1/24",
+    "gaussian_cutoff": 8,
+    "quadrature_error_radius": "2e-7",
+    "quadrature_alias_upper": "1.761590732554109350491974038e-7",
+    "quadrature_tail_upper": "1.291340770554659924373719750e-13",
+    "quadrature_alias_plus_tail_upper": "1.761592023894879905151898412e-7",
+    "transfer_defect_uniform_bound_on_complex_strip": "1.938930717956193860 < 2",
+    "source_integrand_envelope_includes_multiplier_bound": 2,
+    "arithmetic": "outward Arb ball arithmetic for all interval endpoints and terminal boxes"
+  },
+  "run_parameters": {
+    "workers": 5,
+    "theta_tiles_per_root_slab": 1,
+    "time_tiles_per_root_slab": 1,
+    "adaptive_max_depth": 16,
+    "assertions_enabled": true
+  },
+  "acceptance": {
+    "required": "Every terminal box has Q_{a_i,theta}>0 for i=0,...,8 and P(theta,t)>0",
+    "P_definition": "sum_i Q_{a_i}/(a_i*t)*(1-exp(-(a_(i+1)-a_i)*t)) - max(-Q_{rho_2},0)/(rho_2*d_11*t)*(1-exp(-(sigma_2-rho_2)*d_11*t))",
+    "full_continuous_theta_time_cover_required": true,
+    "unresolved_terminal_boxes_allowed": 0
+  },
+  "software_artifact": {
+    "python": "3.13.5",
+    "python_flint": "0.9.0",
+    "os": "Linux 6.18.64 x86_64, glibc 2.41",
+    "cpu": "AMD EPYC 9V74; 5 visible CPUs",
+    "memory": "5.8 GiB",
+    "gpu": "not used",
+    "wheel_source": "GitHub Actions build artifact from flintlib/python-flint run 47191500087, artifact 15769880740, source commit 47ce7e8f253cac2863529ad9c40658eef39f512f",
+    "wheel_sha256": "39def97993992dcd7b430aa3933055fa73356a695dc878ccd36d2c01d305625a",
+    "artifact_zip_sha256": "152b092ef5a633f2efdda2a7e4ce6246c1fc0a48e904ee2cf21eccd5aa1f2db2"
+  }
+}

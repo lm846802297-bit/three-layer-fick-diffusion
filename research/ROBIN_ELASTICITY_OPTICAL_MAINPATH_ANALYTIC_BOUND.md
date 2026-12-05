@@ -45,20 +45,23 @@ The logarithm is affine in \(\theta\):
 \[
 \log R_\theta(h)=\log R_X(h)+\theta\log R_Z(h).
 \]
-Its coefficients are explicitly
+The complete coefficients at every order are
 \[
-\ell_1(\theta)=-\frac45-\frac{16}{5}\theta,
+\ell_n^X=
+\frac{(-1)^n}{n}\left(\frac45\right)^n
++\mathbf 1_{2\mid n}\frac{(-1)^{m+1}}m(G^m-B^m),
 \]
-and, for \(m\ge1\),
 \[
-\ell_{2m}(\theta)
-=\frac{(-1)^{m+1}}m
-\left[
-G^m-B^m+\theta(B^m-L^m)
-\right],
-\qquad
-\ell_{2m+1}=0\quad(m\ge1).
+\ell_n^Z=
+\frac{(-1)^n}{n}\left[4^n-\left(\frac45\right)^n\right]
++\mathbf 1_{2\mid n}\frac{(-1)^{m+1}}m(B^m-L^m),
+\qquad m=n/2\text{ for even }n,
 \]
+and
+\[
+\boxed{\ell_n(\theta)=\ell_n^X+\theta\ell_n^Z.}
+\]
+The linear denominator factors contribute at every order.
 The exponential-series recurrence
 \[
 n c_n(\theta)=\sum_{k=1}^n k\ell_k(\theta)c_{n-k}(\theta)
@@ -66,11 +69,11 @@ n c_n(\theta)=\sum_{k=1}^n k\ell_k(\theta)c_{n-k}(\theta)
 was evaluated using exact rational interval arithmetic for the frozen \(G,B,L\) intervals. Bernstein coefficients in \(\theta\in[0,1]\) give the following outward bounds for \(n=1,\ldots,16\):
 \[
 \begin{aligned}
-(|c_1|,\ldots,|c_{16}|)<(&4,\ 14.786,\ 27.481,\ 311.742,\\
-&498.200,\ 6533.000,\ 9118.299,\ 136910.745,\\
-&174479.483,\ 2869210.698,\ 3418156.928,\\
-&60129466.706,\ 68215013.846,\ 1260121039.546,\\
-&1373976886.797,\ 26408101074.203).
+(|c_1|,\ldots,|c_{16}|)<(&4,\ 14.465264,\ 30.473788,\ 307.300166,\\
+&964.762108,\ 6437.368322,\ 8644.427758,\ 134908.324143,\\
+&234978.641486,\ 2827245.300663,\ 2678063.042087,\\
+&59250007.099870,\ 57723470.180215,\ 1241690382.490772,\\
+&1115859033.070546,\ 26021853532.306165).
 \end{aligned}
 \tag{2.1}
 \]
@@ -147,15 +150,15 @@ The rational main-path correction to the CDF is
 \[
 W_\theta(t)=\sum_{n\ge1}c_n(\theta)r_n(t).
 \]
-Combining (2.1), (2.2), and (3.2), the exact-Fraction coefficient bounds through \(n=16\), and a geometric Cauchy tail (ratio below \(0.182\) from \(n=32\) onward), gives the 80-digit Decimal enclosures
+Combining (2.1), (2.2), and (3.2), the exact-Fraction coefficient bounds through \(n=16\), and a geometric Cauchy tail (ratio below \(0.181944\) from \(n=32\) onward), gives the 80-digit Decimal enclosures
 \[
 \boxed{
 \begin{aligned}
-|W_\theta|&<0.066249,\\
-t|W_\theta'|&<0.072477,\\
-t^2|W_\theta''|&<0.014106,\\
-t^3|W_\theta'''|&<0.006004,\\
-t^4|W_\theta''''|&<0.005366.
+|W_\theta|&<0.066167118,\\
+t|W_\theta'|&<0.072302414,\\
+t^2|W_\theta''|&<0.013897523,\\
+t^3|W_\theta'''|&<0.005935498,\\
+t^4|W_\theta''''|<0.005392485.
 \end{aligned}}
 \tag{3.3}
 \]
@@ -167,9 +170,9 @@ In particular \(1+W_\theta>0\). For
 the logarithmic derivative identities give
 \[
 \boxed{
-q_2<0.021131,\qquad
-q_3<0.010882,\qquad
-q_4<0.009737.
+q_2<0.020876935,\qquad
+q_3<0.010741135,\qquad
+q_4<0.009693689.
 }
 \tag{3.4}
 \]
@@ -191,7 +194,7 @@ The previously derived exact perturbation estimate is
 Substitution of (3.4) gives
 \[
 \boxed{
-\mathcal R_{\mathrm{main}}<0.805763<1.
+\mathcal R_{\mathrm{main}}<0.796106<1.
 }
 \tag{4.1}
 \]
@@ -258,18 +261,18 @@ z_m=u^2\left[\left(1+\frac{mL_1}{d_\theta}\right)^2-1\right]
 The \(m\ge2\) series is summed with an exact rational geometric majorant. The resulting outward bounds for the dimensionless CDF derivatives \(W^{(k)}\), \(k=0,1,2,3\), after adding the main path and all \(n_1^{\theta-1}\) powers, are
 \[
 \begin{aligned}
-W_0&<0.06629547720853,\\
-W_1&<0.07253575116944,\\
-W_2&<0.01429212679087,\\
-W_3&<0.00721936275373.
+W_0&<0.06629547713705,\\
+W_1&<0.07253575014861,\\
+W_2&<0.01429211401859,\\
+W_3&<0.00721922681597.
 \end{aligned}
 \]
 Applying the logarithmic derivative identities directly to
 \(F/F_0=1+W\), rather than adding separate logarithmic corrections, gives
 \[
 \boxed{
-q_2^{(\mathrm{main}+n_1)}<0.02134201692431,\qquad
-q_3^{(\mathrm{main}+n_1)}<0.01223703946311.
+q_2^{(\mathrm{main}+n_1)}<0.02134200307320,\qquad
+q_3^{(\mathrm{main}+n_1)}<0.01223689059424.
 }
 \]
 The remaining budgets for the \(v_2/e_2\), \(v e_3\), and associated transmission-denominator contributions are therefore
@@ -324,7 +327,7 @@ t^k|W_{\rm other}^{(k)}|<3\times10^{-10},
 Combining these residual jets with the main-path-plus-\(n_1\) CDF jets and propagating through \(\log(1+W)\) gives the complete bounds
 \[
 \boxed{
-q_2<0.021343,\qquad q_3<0.012238.
+q_2<0.021342004,\qquad q_3<0.012236891.
 }
 \]
 Thus the full optical tail \(u\ge4\) satisfies the two-sided elasticity condition
@@ -333,3 +336,71 @@ Thus the full optical tail \(u\ge4\) satisfies the two-sided elasticity conditio
 \]
 The exact-rational source, input, outward summary and provenance are archived in
 robin_elasticity_complete_optical_q2q3_bounds.*. The optical-tail part of the two-sided elasticity proof is closed; only the compact continuous Arb cover remains.
+
+
+## 9. Corrected optical-origin curvature certificate
+
+For the two endpoints \(\theta=1\) and \(\theta=0\), write
+\[
+h_T-\alpha=\frac{\beta_T}{t^2}(1+z_T),\qquad
+h_X+\beta=\frac{\beta_X}{t^2}(1+z_X),
+\]
+where
+\[
+z_\theta(t)=-\frac{t}{2\beta_\theta}
++\frac{\lambda_\theta t^2}{\beta_\theta}
++\frac{t^2}{\beta_\theta}\ell_\theta'(t).
+\]
+The common \(2/t^2\) terms cancel exactly:
+\[
+\mathcal R=(\log(1+z_T))''-(\log(1+z_X))''.
+\]
+The exact identities are
+\[
+z_\theta'=-\frac1{2\beta_\theta}
++\frac{2\lambda_\theta t+2t\ell_\theta'+t^2\ell_\theta''}{\beta_\theta},
+\]
+\[
+z_\theta''=
+\frac{2\lambda_\theta+2\ell_\theta'
++4t\ell_\theta''+t^2\ell_\theta'''}{\beta_\theta}.
+\]
+
+The corrected all-order coefficient recurrence, exact inverse-Laplace derivative envelopes, and the complete reflected-path coefficient sum give, on \(0<t\le1/6400\),
+\[
+|W|<0.003943,\qquad
+|\ell_T'-c_1/\sqrt{\beta_T}|<0.285,
+\]
+\[
+|\ell_X'-c_1/\sqrt{\beta_X}|<0.232,
+\]
+\[
+|\ell_T''|<2449,\quad |\ell_T'''|<555826,\qquad
+|\ell_X''|<2211,\quad |\ell_X'''|<475287.
+\]
+The reflected contribution to the unweighted derivative bounds
+\((W,W',W'',W''')\) is below
+\[
+(2.68\times10^{-82},\ 3.31\times10^{-76},\
+4.09\times10^{-70},\ 5.05\times10^{-64}).
+\]
+
+Using the outward spectral intervals for \(\lambda_T=L_1\) and
+\(\lambda_X=R_1\), the resulting estimates are
+\[
+z_T''<-22.7484,\qquad z_X''>1185.2922,
+\]
+\[
+|z_T|<0.001262,\quad |z_X|<0.003113,\quad
+|z_X'|<20.08094.
+\]
+Therefore
+\[
+(\log(1+z_T))''<-22.7198,\qquad
+(\log(1+z_X))''>775.8494,
+\]
+and
+\[
+\boxed{\mathcal R(t)<-798.56,\qquad 0<t\le1/6400.}
+\]
+This is a uniform continuous bound on the origin neighborhood.

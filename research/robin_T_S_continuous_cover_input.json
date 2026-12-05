@@ -1,0 +1,42 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "target": "prove R(t)<0 on 0.0675 <= t <= 0.114",
+  "parameterization": {
+    "u_T": "1/(4*sqrt(t))",
+    "t": "1/(16*u_T^2)",
+    "computed_u_T": ["0.7404", "0.96225"],
+    "computed_t": ["1000000/14814801", "390625/3426201"],
+    "target_t": ["0.0675", "0.114"]
+  },
+  "T_component": {
+    "g_T": "h_T-alpha=L1+(u_T^2+m1)/t",
+    "kappa2": "t^2*h_T'",
+    "kappa3": "t^3*h_T''",
+    "kappa4": "t^4*h_T'''",
+    "A_T": "-kappa2/t^2",
+    "S_T": "-kappa3/kappa2*g_T+kappa2/t",
+    "S_T_derivative_t": "[t*g_T*(kappa3^2-kappa2*kappa4-kappa2*kappa3)+kappa2^3]/(t^2*kappa2^2)",
+    "S_T_derivative_u": "S_T_prime_t*(-1/(8*u_T^3))",
+    "curvature_identity": "R_T=A_T*S_T/(t*g_T^2)"
+  },
+  "global_gap_positivity": {
+    "g_T_at_tmax_lower": "0.050410484710297612326591323518645591816916999893564476635851685068",
+    "A_T_uniform_lower": "18.196992026830354222955459225962472291298262276615982662339154957",
+    "argument": "g_T_prime=-A_T<0; hence g_T(t)>=g_T(tmax)>0 for all t<=tmax"
+  },
+  "partition": [
+    {"u_interval": ["0.7404", "0.78"], "boxes": 396, "width": "0.0001"},
+    {"u_interval": ["0.78", "0.96225"], "boxes": 912, "width": "(0.96225-0.78)/912"}
+  ],
+  "box_acceptance": "S_T(mid).upper + sup_I(abs(dS_T/du_T))*width(I)/2 < 0, with A_T(I).lower>0",
+  "quadrature": {
+    "moments": ["J0", "J1", "J2", "J3", "J4"],
+    "nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "u_T<=4"
+  },
+  "arithmetic": "mpmath.iv outward interval arithmetic at 60 decimal digits"
+}
