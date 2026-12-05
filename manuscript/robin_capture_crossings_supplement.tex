@@ -88,19 +88,19 @@ u_R(1,s)=1,\quad D_3u_R'(1,s)=-\kappa.
 \]
 At the source point \(x_0=1/2\), write
 \[
-Y_L(s)=u_L(x_0,s),\quad P_L(s)=D u_L'(x_0-,s),
+\mathsf Y_L(s)=u_L(x_0,s),\quad \mathsf P_L(s)=D u_L'(x_0-,s),
 \]
 \[
-Y_R(s)=u_R(x_0,s),\quad P_R(s)=-D u_R'(x_0+,s).
+\mathsf Y_R(s)=u_R(x_0,s),\quad \mathsf P_R(s)=-D u_R'(x_0+,s).
 \]
 The interface conditions are imposed in the propagation of \(u_L\) through the first two layers. The right solution is propagated backwards through the third layer. The resolvent Wronskian in the inward-flux convention is
 \[
-\mathscr W(s)=P_L(s)Y_R(s)+Y_L(s)P_R(s).
+\mathsf W(s)=\mathsf P_L(s)\mathsf Y_R(s)+\mathsf Y_L(s)\mathsf P_R(s).
 \]
 The Green kernel of \(s+\mathcal A\) is
 \[
 \mathscr G(x,y;s)=
-\frac{u_L(x_<,s)u_R(x_>,s)}{\mathscr W(s)},
+\frac{u_L(x_<,s)u_R(x_>,s)}{\mathsf W(s)},
 \qquad x_<:=\min(x,y),\quad x_>:=\max(x,y).
 \]
 Indeed, continuity at \(x=y\) and the jump condition
@@ -110,26 +110,26 @@ Indeed, continuity at \(x=y\) and the jump condition
 \]
 fix the denominator and its sign. At the midpoint source,
 \[
-\mathscr G(0,x_0;s)=\frac{Y_R(s)}{\mathscr W(s)},\qquad
-\mathscr G(1,x_0;s)=\frac{Y_L(s)}{\mathscr W(s)}.
+\mathscr G(0,x_0;s)=\frac{\mathsf Y_R(s)}{\mathsf W(s)},\qquad
+\mathscr G(1,x_0;s)=\frac{\mathsf Y_L(s)}{\mathsf W(s)}.
 \]
 Consequently, the Laplace transforms of the two boundary-capture densities are
 \[
-\widehat{A_L'}(s)=\kappa\frac{Y_R(s)}{\mathscr W(s)},
+\widehat{A_L'}(s)=\kappa\frac{\mathsf Y_R(s)}{\mathsf W(s)},
 \qquad
-\widehat{A_R'}(s)=\kappa\frac{Y_L(s)}{\mathscr W(s)}.
+\widehat{A_R'}(s)=\kappa\frac{\mathsf Y_L(s)}{\mathsf W(s)}.
 \]
 
-The functions \(Y_L(s)\), \(Y_R(s)\), and \(\mathscr W(s)\) are the characteristic functions from the preceding section evaluated at \(z=-s\). Normalize them at \(s=0\):
+The resolvent functions are the characteristic functions from the preceding section evaluated at \(z=-s\): \(\mathsf Y_L(s)=Y_L(-s)\), \(\mathsf Y_R(s)=Y_R(-s)\), \(\mathsf P_L(s)=P_L(-s)\), \(\mathsf P_R(s)=P_R(-s)\), and \(\mathsf W(s)=W(-s)\). Normalize them at \(s=0\):
 \[
-\mathcal Y_L(s)=\frac{Y_L(s)}{Y_L(0)},\qquad
-\mathcal Y_R(s)=\frac{Y_R(s)}{Y_R(0)},\qquad
-\mathcal W(s)=\frac{\mathscr W(s)}{\mathscr W(0)}.
+\mathcal \mathsf Y_L(s)=\frac{\mathsf Y_L(s)}{Y_L(0)},\qquad
+\mathcal \mathsf Y_R(s)=\frac{\mathsf Y_R(s)}{Y_R(0)},\qquad
+\mathcal W(s)=\frac{\mathsf W(s)}{\mathscr W(0)}.
 \]
 Their canonical products are
 \[
-\mathcal Y_L(s)=\prod_{i\ge1}\left(1+\frac{s}{L_i}\right),\qquad
-\mathcal Y_R(s)=\prod_{i\ge1}\left(1+\frac{s}{R_i}\right),
+\mathcal \mathsf Y_L(s)=\prod_{i\ge1}\left(1+\frac{s}{L_i}\right),\qquad
+\mathcal \mathsf Y_R(s)=\prod_{i\ge1}\left(1+\frac{s}{R_i}\right),
 \]
 \[
 \mathcal W(s)=\prod_{n\ge1}\left(1+\frac{s}{\lambda_n}\right).
@@ -151,11 +151,11 @@ Moreover, \(G_L(0)=G_R(0)=0\) and \(G_L(\infty)=G_R(\infty)=1\), so
 \[
 \widehat{G_L'}(s)
 =\left(1+\frac{s}{\lambda_1}\right)
-\frac{\mathcal Y_R(s)}{\mathcal W(s)},
+\frac{\mathcal \mathsf Y_R(s)}{\mathcal W(s)},
 \qquad
 \widehat{G_R'}(s)
 =\left(1+\frac{s}{\lambda_1}\right)
-\frac{\mathcal Y_L(s)}{\mathcal W(s)}.
+\frac{\mathcal \mathsf Y_L(s)}{\mathcal W(s)}.
 \]
 Cancel the first full-interval factor in \(\mathcal W\), and set
 \(a=L_1\), \(b=R_1\), \(c=\lambda_2\). The products then factor exactly as
