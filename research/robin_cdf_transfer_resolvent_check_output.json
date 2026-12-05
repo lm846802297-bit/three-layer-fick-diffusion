@@ -1,0 +1,53 @@
+{
+  "benchmark": {
+    "kappa": "4",
+    "widths": ["25/66", "4/33", "1/2"],
+    "diffusion": ["25", "1/4", "1"],
+    "source": "1/2"
+  },
+  "correction": "replace -log(1-v*e3) by -log(1+v*e3) in levy_log",
+  "exact_transfer": "U_T(q)=3/4*(q^2+lambda1)/(q^2+L1)*q*exp(q/2)*Y_L(q^2)/W(q^2)",
+  "checks": [
+    {
+      "t": "0.10462124427262665316819227436885",
+      "q": "2.3895720390070966132003",
+      "support_lower": "0.184162584110598957226463153811",
+      "support_upper": "0.184162584116677736100265354279",
+      "direct_resolvent": "0.184162584114049415130768298716",
+      "contained": true
+    },
+    {
+      "t": "0.115214316249",
+      "q": "2.16986923274102986513832",
+      "support_lower": "0.162433111559188178937730593294",
+      "support_upper": "0.162433111564954668565186065505",
+      "direct_resolvent": "0.162433111562452944360168865612",
+      "contained": true
+    },
+    {
+      "t": "0.01",
+      "q": "25.0",
+      "support_lower": "0.850763109521497736770588860749",
+      "support_upper": "0.850763109522067154782904139669",
+      "direct_resolvent": "0.850763109521842044684298748902",
+      "contained": true
+    },
+    {
+      "t": "0.025",
+      "q": "10.0",
+      "support_lower": "0.6592983748966718535606943861",
+      "support_upper": "0.659298374899343230731591860797",
+      "direct_resolvent": "0.65929837489826585171837944545",
+      "contained": true
+    }
+  ],
+  "all_interval_boxes_contain_direct_resolvent": true,
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "mpmath": "1.3.0",
+    "mp_dps": 70,
+    "iv_dps": 60,
+    "gpu": "not used"
+  }
+}
