@@ -163,21 +163,27 @@ Thus the entire bridge is certified:
 \boxed{\mathcal R(t)<0,\qquad 1/6400\le t\le1/256.}
 \]
 
-## 8. Scope and remaining interval
+## 8. Combined full-domain status
 
-Combining with the optical-origin certificate
+The optical-origin certificate proves
 \[
-\mathcal R(t)<-798.56,\qquad0<t\le1/6400,
+\mathcal R(t)<-798.56,\qquad0<t\le1/6400.
 \]
-now closes
+The optical bridge proves
 \[
-\boxed{\mathcal R(t)<0,\qquad0<t\le1/256.}
+\mathcal R(t)<0,\qquad1/6400\le t\le1/256.
 \]
-The interval \((1/256,0.114]\) and the threshold neighborhood still require a fresh executable continuous certificate. The older compact-cover PASS output is superseded because its corrected natural-interval driver did not complete; it is not used in this result. No full positive-domain theorem is claimed here.
-
-## 9. Runtime and reproducibility
-
-- ChatGPT Linux container; Python 3.13.5; AMD EPYC 9V74 80-Core Processor.
-- Exact rational arithmetic (`fractions.Fraction`); 80-digit Decimal rendering.
-- GPU unused; no spectral roots or residues recomputed.
-- Source, input, output and provenance are stored alongside this report.
+The newly completed remaining-interval certificate proves
+\[
+\mathcal R(t)<0,\qquad1/256\le t\le0.114.
+\]
+The 64-panel threshold-neighborhood certificate proves
+\[
+\mathcal R(t)<0,\qquad0.114\le t<t_\star.
+\]
+Consequently,
+\[
+\boxed{\mathcal R(t)<0\qquad(0<t<t_\star).}
+\]
+The final remaining-interval report and its 1,650 per-panel records are in
+\`ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md\`. No spectral roots or residues were recomputed in the combined closure.
