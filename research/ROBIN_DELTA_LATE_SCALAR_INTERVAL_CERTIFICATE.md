@@ -173,15 +173,15 @@ on the following intervals:
 - \([0.025,0.070]\): 180 equal rational panels, all accepted; minimum lower bound \(121.1386367\).
 - \([0.070,\infty)\): the present scalar certificate, with \(\mathcal D(0.035)>16.6704063459\).
 
-Thus the current continuous coverage is
+The analytic origin certificate uses the complete optical bound
+\(t^2|\ell_\theta''|<0.021342004\) and the exact leading coefficient
+\(2(\beta_T-\beta_X)=9/121\) to prove
 \[
-\boxed{\Delta(t)>0,\qquad t\ge10^{-4}.}
+\Delta(t)>\frac{0.0743758968884562}{t^3}>0,
+\qquad 0<t\le10^{-4}.
 \]
-The only remaining interval for a full-time reverse-hazard-gap theorem is
+Together with the four intervals above, this closes
 \[
-\boxed{0<t<10^{-4}.}
+\boxed{\Delta(t)>0\qquad\forall\,t>0.}
 \]
-See the companion certificates named
-ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md,
-ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md, and
-ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md.
+See ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md and the four continuous/late-time companion certificates.
