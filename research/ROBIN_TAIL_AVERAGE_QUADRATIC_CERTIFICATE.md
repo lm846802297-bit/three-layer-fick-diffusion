@@ -77,7 +77,7 @@ The time interval \([0.07,0.114]\) is divided into 440 equal rational panels of 
 - \(H_j\): midpoint \(h_T''\) plus the bound on \(|h_T'''|\) times half-width;
 - \(\overline A_T\): midpoint \(g_T/\delta\), with the derivative bound from \(\overline A_T'=(\overline A_T-A_T)/\delta\).
 
-All interval endpoints are rounded outward to rational multiples of \(10^{-6}\). The final quadratic minimization uses exact Fraction arithmetic.
+All interval endpoints are rounded outward to rational multiples of \(10^{-6}\). The final quadratic minimization uses exact \`fractions.Fraction\` arithmetic.
 
 | Quantity | Certified result |
 |---|---:|
@@ -101,7 +101,7 @@ Using the same panelwise \(B_j,H_j\) but the earlier global bounds \(m=27.44\), 
 
 A separate direct-cumulant implementation checked 32 panel midpoints. At every point, the direct formula for \(R_T\) overlaps the tail-average identity and the direct \(\mathcal R\) interval has a strictly negative upper endpoint.
 
-The run used Python 3.13.5, mpmath 1.3.0, mpmath.iv at 60 decimal digits, five CPU workers, and no GPU. The existing frozen CDF moment support was reused: 257 Gaussian nodes, step \(1/32\), cutoff 8, raw-moment outward radius \(1.3\times10^{-10}\), valid for saddle parameter \(u\le4\). The bound is derived in ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md Section 4:
+The run used Python 3.13.5, mpmath 1.3.0, \`mpmath.iv\` at 60 decimal digits, five CPU workers, and no GPU. The existing frozen CDF moment support was reused: 257 Gaussian nodes, step \(1/32\), cutoff 8, raw-moment outward radius \(1.3\times10^{-10}\), valid for saddle parameter \(u\le4\). The bound is derived in \`ROBIN_ELASTICITY_FOURTH_MOMENT_REDUCTION.md\` Section 4:
 \[
 E_{\rm alias}<3.812\times10^{-12},\quad
 E_{\rm tail}<1.157\times10^{-10},\quad
