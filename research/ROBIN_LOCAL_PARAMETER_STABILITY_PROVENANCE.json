@@ -97,5 +97,8 @@
     "physical_difference": "Delta=A_L-A_R",
     "static_offset": "d_infinity=(R_R-R_L)/(R_L+R_R)",
     "crossing_count": "1 if d_infinity<=0; 2 if d_infinity>0"
-  }
+  },
+  "research_note_blob_sha1": "73c4aae449a4e5700df26c42daa978e2a0ceec33",
+  "status": "qualitative local theorem archived; no parameter-box radius quantified",
+  "proof_basis": "current main strict-log-concavity and exact-one-crossing theorems, plus the previously archived uniform optical and late-modal continuation argument"
 }
