@@ -27,8 +27,8 @@ R_\theta=R_XR_Z^\theta
 \]
 transfer, including the exact reflected-path denominator and with the common density-tilt normalization removed from the CDF ratio. They use 193 Gaussian nodes, step \(1/24\), cutoff 8, and a symmetric \(10^{-6}\) moment error radius. Their complete panel ledgers, source, input, output and provenance are archived in the corresponding ROBIN_DELTA certificate records.
 
-The current combined result is
+The analytic origin certificate now closes the remaining interval \(0<t\le10^{-4}\), using the complete optical bound \(q_2<0.021342004\) and the exact leading coefficient \(9/121\). The combined result is therefore
 \[
-\boxed{\Delta(t)>0\quad(t\ge10^{-4}).}
+\boxed{\Delta(t)>0\quad\forall t>0.}
 \]
-The remaining short-time interval is \(0<t<10^{-4}\). The original 214-box Arb claim is still withdrawn and is not used in these proofs.
+The original 214-box Arb claim remains withdrawn and is not used in these proofs.
