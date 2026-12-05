@@ -227,13 +227,13 @@
     },
     "output_summary": {
       "path": "research/robin_full_domain_coverage_audit_2026-12-05.json",
-      "git_blob_sha1": "c4639bae44b781ed733ad35997e410709e797c11",
-      "bytes": 4882
+      "git_blob_sha1": "76d7d6223125ad44cadebc0d7923c0a28339ad90",
+      "bytes": 4794
     },
     "provenance": {
       "path": "research/robin_full_domain_coverage_audit_provenance_2026-12-05.json",
-      "git_blob_sha1": "90d37f11e67973e957525ba01367d151a2d8fe07",
-      "bytes": 3798
+      "git_blob_sha1": "5c1f4e3b0d642186d04540b0a82314cdb8d61457",
+      "bytes": 3724
     },
     "native_execution": {
       "local_audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
