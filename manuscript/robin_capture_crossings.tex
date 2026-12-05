@@ -50,7 +50,7 @@ Let \(p(x,t)\) solve
  \qquad 0<x<1,\quad t>0,
  \label{eq:pde}
 \end{equation}
-with a point source at \(x_0=1/2\). The diffusivity is piecewise constant on three layers of widths \(w_i\):
+with initial condition \(p(x,0)=\delta(x-1/2)\). The diffusivity is piecewise constant on three layers of widths \(w_i\):
 \begin{equation}
  (w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
  \qquad
@@ -292,7 +292,7 @@ The theorem bounds all distinct positive-time zeros, including tangencies, and t
 
 The continuous sign certificates, panel ledgers, interval-arithmetic inputs and outputs, source fingerprints, runtime metadata, and independent tail-average certificate are archived in the project repository:
 \url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}.
-The spectral roots and residues used by the proof are not recomputed in the interval-certificate stage. The repository's \texttt{robin_spectral_base.py} is the \(\kappa=4\) benchmark implementation; the separate \(\kappa=6.5\) diagnostic script is not part of this paper's benchmark.
+The interval certificates use the frozen outward enclosures in \texttt{robin\_threshold\_cdf\_moment\_support.py}, including interval constants for the spectral factors and an explicit raw-moment error radius. The finite root scan and residue construction in \texttt{robin\_spectral\_base.py} provide the benchmark spectral implementation and diagnostic data; their floating-point root scan is not itself the interval proof. The separate \(\kappa=6.5\) diagnostic script is not part of this paper's benchmark.
 
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
