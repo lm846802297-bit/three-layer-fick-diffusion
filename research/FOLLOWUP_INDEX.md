@@ -342,3 +342,6 @@
 
 
 - [Remaining-interval local hazard comparison](ROBIN_REMAINING_INTERVAL_LOCAL_HAZARD_COMPARISON.md): derives the exact panelwise sufficient condition \(P_j(\delta)=B_j\delta^2-(H_j/m_j)\delta+(m_j/M_j)^2>0\), where \(B_j\) is a certified lower bound for \(-R_X\) and \(m_j,M_j,H_j\) are T-hazard tail bounds. This uses the quantitative negative X curvature rather than requiring \(R_T<0\) by itself. It is a proof strategy, not yet a numerical certificate.
+
+
+- [Remaining-interval continuous curvature certificate](ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md): closes \([1/256,0.114]\). The direct total-curvature cover has 1,210/1,210 passing rational panels and maximum upper bound \(-76.0391598430\ldots\) on \([1/256,0.07]\). The T-shape cover has 440/440 passing panels on \([0.07,0.114]\), with \(H_2>832.2891\) and \(\Xi_T>1666.5669\); combined with the threshold \(A_T>27.44\), this proves \(R_T<0\), while the analytic X-score theorem gives \(R_X<0\). Together with origin, optical bridge, and threshold certificates, the full theorem \(\mathcal R(t)<0\) on \(0<t<t_\star\) is closed.
