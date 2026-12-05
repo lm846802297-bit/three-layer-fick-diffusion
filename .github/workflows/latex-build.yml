@@ -3,8 +3,18 @@ name: LaTeX manuscript build
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'manuscript/**'
+      - '.github/workflows/latex-build.yml'
   push:
     branches: [research/robin-continuation-2026-12-02]
+    paths:
+      - 'manuscript/**'
+      - '.github/workflows/latex-build.yml'
+
+concurrency:
+  group: latex-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-manuscripts:
