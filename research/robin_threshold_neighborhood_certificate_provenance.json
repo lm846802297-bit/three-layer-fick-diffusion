@@ -72,5 +72,13 @@
     ],
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
+  },
+  "proof_status": {
+    "origin_and_optical_bridge": "closed through t=1/256",
+    "threshold_neighborhood": "closed from t=0.114 to t_star",
+    "remaining_interval": [
+      "1/256",
+      "0.114"
+    ]
   }
 }
