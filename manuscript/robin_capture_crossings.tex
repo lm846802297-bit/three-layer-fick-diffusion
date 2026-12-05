@@ -123,7 +123,7 @@ where the benchmark has \(a<c<b\). Let
 \]
 Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu_{\rm ker}\) denote the inverse Laplace objects defined by
 \[
-\widehat k(s)=\frac{K(s)}s,\qquad
+\widehat k(s)=\frac{K(s)}{s+c},\qquad
 \widehat\nu_{\rm ker}(s)=\widehat\nu(s),
 \]
 so that the convolution identity below is an exact Laplace-product identity. Set \(M_X=K(-c)\) and \(M_Z=\widehat\nu(-c)\). The min--max ordering
@@ -138,6 +138,24 @@ The normalized cumulative response associated with the right transformed
 derivative is
 \[
  F_T=F_X*\nu_c.
+\]
+The exponential tilt of the probability measure with Laplace transform
+\(K\) has normalizing constant \(M_X=K(-c)\). Its cumulative distribution
+therefore has Laplace transform
+\[
+\widehat F_X(s)=\frac{K(s-c)}{M_Xs}.
+\]
+The corresponding identity for the right response is
+\[
+\widehat F_T(s)=
+\frac{K(s-c)\widehat\nu(s-c)}{M_XM_Zs}.
+\]
+These formulas give
+\[
+\mathcal L\{M_Xe^{-ct}F_X(t)\}(s)=\frac{K(s)}{s+c},
+\qquad
+\mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
+=\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
 The min--max argument above establishes the probability-law representation of
 \(X_c\). It is used only for this left factor. The right factor \(\nu_c\) is
