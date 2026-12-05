@@ -59,9 +59,9 @@
     "description": "Exact local audit source and output from the ChatGPT Linux execution."
   },
   "repository_reproduction": {
-    "script_git_blob_sha1": "d3cde89c2f93192a2043112cfed9b9a74d292beb",
+    "script_git_blob_sha1": "77d260b5264e8b8ab8d185284d91846d86d9e91c",
     "output_git_blob_sha1": "76d7d6223125ad44cadebc0d7923c0a28339ad90",
-    "description": "Compact repository reproduction script and audit summary; these committed files are not byte-identical to the native local audit files."
+    "description": "The committed audit script verifies the compact 440-panel rational CSV, exact quadratic minima, SHA-256 manifest, and—when run in a full repository checkout—the 1210-panel direct cover, 440-panel T-shape cover, threshold certificate, and exact interval adjacency. It does not require uncommitted raw chunk files."
   },
   "coverage": {
     "full_domain_theorem": "R(t)<0 for every 0<t<t_star",
