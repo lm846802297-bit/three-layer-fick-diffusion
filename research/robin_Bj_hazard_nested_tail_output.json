@@ -1,28 +1,12 @@
 {
-  "status": "PARTIAL_PROOF_EXTENSION",
-  "panels": 1282,
-  "B_j_positive_panels": 1282,
-  "h_T_second_positive_panels": 1282,
-  "quadratic_passed": 24,
-  "quadratic_failed": 1258,
-  "global_rational_bounds": {
-    "minimum_B_j_lower": "50308379/500000",
-    "minimum_h_T_second_lower": "391862353/500000",
-    "maximum_H_j_upper": "63840241382847/40000",
-    "maximum_M_j_upper": "258028515831/125000",
-    "common_m_j_lower": "686/25"
-  },
-  "quadratic_acceptance": {
-    "passed_panel_indices": "0 through 23",
-    "first_failed_panel": 24,
-    "minimum_positive_P": 0.009488651623928548,
-    "first_failed_P": -1.5630295784998034e-5,
-    "all_minima_at": "right endpoint",
-    "minimum_vertex_to_delta_upper_ratio": ">11.6164",
-    "negative_discriminant_panels": 0
-  },
-  "newly_certified_interval": ["0.11039578486594363","0.114"],
-  "combined_proof_boundary": "(0,1/256] union [0.11039578486594363,t_star)",
-  "remaining_interval": "(1/256,0.11039578486594363)",
-  "interpretation": "The 1258 failed panels are inconclusive for this sufficient condition and do not imply that the curvature is nonnegative."
+  "status": "NOT_RUN",
+  "total_panels": null,
+  "B_j_bounds": null,
+  "m_j_bounds": null,
+  "M_j_bounds": null,
+  "H_j_bounds": null,
+  "quadratic_passed": null,
+  "quadratic_failed": null,
+  "newly_certified_interval": null,
+  "interpretation": "No native interval computation was executed for this proposed method in the current session. Any earlier numerical claims in this file are withdrawn and must not be used as proof data."
 }
