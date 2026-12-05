@@ -357,3 +357,6 @@ The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-cur
 
 
 - [Middle-interval reverse-hazard gap certificate](ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md): corrected CDF-contour Taylor method certifies \(\Delta(t)=h_X'(t)-h_T'(t)>121.1386367095\) on \([1/40,7/100]\), using 180 equal rational panels, all accepted without bisection. Uses corrected \(R_\theta=R_XR_Z^\theta\) transfer, 193 Gaussian nodes, step \(1/24\), cutoff 8, 60-digit mpmath.iv, and symmetric \(10^{-6}\) CDF-moment radius. Per-panel CSV, input/output, source and provenance are archived. Together with the late scalar certificate this closes \(\Delta>0\) for \(t\ge0.025\); the short-time interval still requires its separate audit before asserting full-time log-concavity.
+
+
+- [Delta early-middle continuous certificate](ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md): proves \(\Delta(t)>4083.7186872\) on \([0.0015,0.025]\) using 108 adaptive rational terminal boxes, all accepted. Together with the 180-panel \([0.025,0.070]\) certificate and the late scalar result, this closes \(\Delta>0\) on \([0.0015,\infty)\). Only \(0<t<0.0015\) remains for the full-time reverse-hazard gap.
