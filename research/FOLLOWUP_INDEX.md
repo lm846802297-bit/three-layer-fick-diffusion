@@ -363,3 +363,6 @@ The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-cur
 
 
 - [Delta short-time geometric continuous certificate](ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md): proves \(\Delta(t)>2.0817709\times10^7\) on \([10^{-4},0.0015]\) using 273 geometric rational panels with ratio \(1.01\), all accepted without bisection. Together with the two CDF Taylor covers and the late scalar proof, this closes \(\Delta>0\) on \([10^{-4},\infty)\). The only remaining interval for a full-time gap theorem is \(0<t<10^{-4}\).
+
+
+- [Analytic Delta origin certificate](ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md): the complete optical bound \(q_2=t^2|\ell_\theta''|<0.021342004\) and exact \(\beta_T,\beta_X\) give \(\Delta(t)>0.0743758968884562/t^3\) on \(0<t\le10^{-4}\). Together with the three continuous CDF Taylor covers and the late scalar comparison, this closes \(\Delta(t)>0\) for every \(t>0\). The implication to strict log-concavity of \(r\) additionally uses the independently certified full-domain \(\mathcal R<0\) theorem.
