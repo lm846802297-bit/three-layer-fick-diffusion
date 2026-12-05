@@ -1,0 +1,19 @@
+{
+  "benchmark": {"w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","right_width":"1/2","D_right":"1","kappa":"4"},
+  "spectra": {"X_global_roots":102,"X_root_halfwidth":"1e-35","X_density_modes":100,"Z_right_roots":150,"Z_root_halfwidth":"1e-30","Z_density_modes":149,"root_checks":"X Sturm node counts; Z Prüfer phase cells"},
+  "derived_roots": {
+    "a_interval": ["0.01443057835127144432492030024059830927672817174593824205","0.01443085795281659201439767191696374475590092618906130498"],
+    "z_star_interval": ["0.01102314243079731249215264219098275217230901540200485973","0.01102317392881975768108813720400469067479621443353257691"]
+  },
+  "optical_cutoff": "0.00148",
+  "endpoint_domain": "r in [z_star-0.00148,z_star); s=z_star-r in (0,0.00148]",
+  "method": {
+    "C_Z_second": "128 interval boxes using normalized spectral moments through S4 and Gaussian tails",
+    "h_X_third_a_plus": "128 interval boxes",
+    "h_X_third_a_minus": "651 Taylor-MVT boxes of width approximately 2e-6; center h_X''' interval plus sup |h_X''''| times half-width",
+    "F_X_enclosure": "monotonicity F_X'=f_X>0, with separate outward endpoint evaluations",
+    "arithmetic": "mpmath 70 digits; mpmath.iv 50 digits"
+  },
+  "reflection_lower": "3435501086163.86102808192983259",
+  "acceptance": "C_Z''(s) - C_Z''(z+r) - h_X'''(a+r) + h_X'''(a-r) > 0 on the endpoint domain"
+}

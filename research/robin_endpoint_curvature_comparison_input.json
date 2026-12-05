@@ -1,0 +1,14 @@
+{
+  "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
+  "theta_endpoints": ["0", "1"],
+  "times": ["0.02", "0.05", "0.10", "0.14"],
+  "quantity": "Delta(t)=h_X'(t)-h_T'(t)=A_T(t)-A_X(t)",
+  "method": "mpmath.iv evaluation of the CDF power-zero fourth-moment engine; A=-kappa2_scaled/t^2",
+  "interval_precision_digits": 60,
+  "quadrature": {
+    "gaussian_step": "1/32",
+    "cutoff": "8",
+    "raw_moment_error_radius": "1.3e-10"
+  },
+  "source": "robin_elasticity_scaled_cumulant_counterexample.py"
+}

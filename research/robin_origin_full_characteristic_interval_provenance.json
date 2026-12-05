@@ -1,0 +1,72 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_origin_full_characteristic_interval.py",
+    "git_blob_sha1": "d190c246f3dfc1f34903ee53ae243da060b18542",
+    "sha256": "c1809e7105f33e657530e24e4c683a077e0c766afe67afbf562702ccfbac365a"
+  },
+  "input": {
+    "path": "research/robin_origin_full_characteristic_interval_input.json",
+    "git_blob_sha1": "761db9d13bb71e73e56eba9b800216c833b6c4cb"
+  },
+  "native_output": {
+    "path": "research/robin_origin_full_characteristic_interval_output.txt",
+    "git_blob_sha1": "f163a594947f695be2a0fc731c472141d6dc32b2",
+    "sha256": "dc8ccc4e35a659a7d3a35b7b94a54c5416c099ba44d197f2171267900d440609"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "interval_precision_digits": 70,
+    "mpmath_precision_digits": 90,
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "wall_seconds": 2.488748550636768
+  },
+  "method": {
+    "X_global_roots": 102,
+    "X_root_halfwidth": "1e-35",
+    "X_sturm_node_count_verified": true,
+    "X_density_modes": 100,
+    "Z_right_roots_R2_to_R50": 49,
+    "Z_root_halfwidth": "1e-30",
+    "Z_phase_cells_verified": true,
+    "Z_density_modes": 49,
+    "low_roots_reused_from_Q30": [
+      "sqrt_L1",
+      "sqrt_R1",
+      "sqrt_lambda2"
+    ],
+    "interval_engine": "mpmath.iv",
+    "derived_roots": "interval mean-value contraction from midpoint residuals and previously certified derivative lower bounds",
+    "density_tail_bounds_added": true,
+    "characteristic_root_and_residue_uncertainty_propagated": true
+  },
+  "results": {
+    "a_interval": [
+      "0.0144303796905026998311042697313816066515397535614096647852492020125414369784",
+      "0.014450000000000000000000000000000000000000000000000000000000000000000000134"
+    ],
+    "z_star_interval": [
+      "0.0110199999999999999999999999999999999999999999999999999999999999999999998973",
+      "0.0110250000000000000000000000000000000000000000000000000000000000000000001243"
+    ],
+    "B0_interval": [
+      "80190757690.1296975530723176674365376331109404261967039877224619104145891095",
+      "230066699889.294859893131559815167961247929087587622687607416288802926177418"
+    ],
+    "M_upper": "2082674276634911354.45219432514679915577659007363719556758183498118591576522",
+    "B_lower_on_0_to_1e4": "69777386306.9551407808113460417025418542279900580107261498132870044850089192"
+  },
+  "limitations": [
+    "All finite characteristic roots and residues used in X and Z sums are interval-valued; low roots L1, R1 and lambda2 are reused from the existing Q30 certified intervals.",
+    "Infinite density-spectrum tails are included through the previously certified Gaussian growth/rate envelopes.",
+    "The root contraction uses the existing full-model derivative lower bounds N_X'>1.55699e7 and Q_Z'>1.056813181e9 on the original brackets.",
+    "The resulting derived-root intervals are deliberately conservative; no additional interval Newton iteration was needed because the propagated B lower bound remains positive."
+  ],
+  "status": "FULL_FINITE_CHARACTERISTIC_ROOT_RESIDUE_INTERVAL_PROPAGATION_AND_DENSITY_TAILS_PASS_FOR_ORIGIN_SEGMENT"
+}

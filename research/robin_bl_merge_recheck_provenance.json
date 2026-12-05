@@ -1,0 +1,37 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_bl_merge_recheck.py",
+    "git_blob_sha1": "9b28f63cd9a79dbf678d26d736743e64a2948044"
+  },
+  "input": {
+    "path": "research/robin_bl_merge_recheck_input.json",
+    "git_blob_sha1": "b684ae9a4689f80d100df20768cebb1fd2879cba"
+  },
+  "native_output": {
+    "path": "research/robin_bl_merge_recheck_output.txt",
+    "git_blob_sha1": "a69f92125e211cd52b35975f8b9dd6a49c435f0b"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux 6.18.57 x86_64",
+    "gpu": "not used"
+  },
+  "method": "Outward-rounded interval evaluation of the pointwise harmonic-curvature lower bound. Convexity of the denominator reduces the x-minimum to the two endpoints. The central conditional mass is combined with the global pointwise lower bound.",
+  "verified_results": {
+    "global_pointwise_H_over_A_lower": "1.218328211879942476523590395419582449809138551473920333248539014340442600333691774049",
+    "conditional_central_mass_lower": "0.8511137603138992405966338436699176765448554880738939839107865316199040654832865521889",
+    "conditional_expectation_lower": "1.036935905709646810284273508675348403039440092199832505239273379863588350548251989594",
+    "strict_margin_lower": "0.03693590570964681028427350867534840303944009219983250523927337986358835054825198959408",
+    "time_coverage": "0<t<=z*, z*<0.01103"
+  },
+  "upstream_dependencies_and_scope": {
+    "alpha_X": "The archived alpha_X envelope output and provenance are reused. Its original source file is absent from the current branch tree.",
+    "gamma_Z": "The archived gamma_Z envelope output and provenance are reused. Its original source file is absent from the current branch tree.",
+    "phase_mass": "The archived phase central-mass output is reused.",
+    "monotone_score": "The archived score-ratio oscillation bound E<1.7 is reused.",
+    "limitation": "This script independently verifies the deterministic merge arithmetic, not the upstream alpha_X, gamma_Z, phase-mass, or oscillation subcertificates."
+  }
+}

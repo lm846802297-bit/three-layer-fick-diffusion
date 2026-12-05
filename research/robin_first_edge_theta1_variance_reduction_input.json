@@ -1,0 +1,12 @@
+{
+  "benchmark":{"geometry":{"w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","wR":"1/2","DR":"1"},"kappa":"4","theta":"1"},
+  "spectral_truncation":{"global_X_roots":402,"right_half_roots":401,"left_half_roots":401,"density_modes_X_Z_T":400,"root_search":"double-precision bracketing; no outward root enclosures","residues":"60-digit mpmath characteristic-residue formulas and finite 400-factor product for T"},
+  "first_edge":{"u":"rho_2","finite_mode_root_seed_bracket":["0.0176","0.0178"],"root_solver":"mpmath.findroot on finite 400-mode Q"},
+  "conditional_measure":"pi0(du)=f_X(u)f_Z(t-u)/f_T(t) du",
+  "curvature_identity":"C_theta=E_pi0[C_X]-Var_pi0(q_X)",
+  "variance_lower_bound":"sum_{i<j} p_i p_j [q_X(x_i)-q_X(x_{j-1})]^2",
+  "partition":{"bins":2000,"u_interval":["0.001","t_edge-0.001"],"quadrature":"8-point Gauss-Legendre per bin"},
+  "curvature_integral":{"compact_interval":"[0.001,t_edge-0.001]","endpoint_strip_checks":["[0.0005,0.001]","[t_edge-0.001,t_edge-0.0005]"],"unresolved_optical_tails":"u<0.0005 and t_edge-u<0.0005"},
+  "arithmetic":{"Python":"3.13.5","mpmath":"1.3.0","NumPy":"2.3.5","SciPy":"1.17.0","mpmath_digits":60,"platform":"Linux x86_64","visible_CPU_cores":5,"GPU":"not used"},
+  "status":"exploratory diagnostic; interval certification remains open"
+}

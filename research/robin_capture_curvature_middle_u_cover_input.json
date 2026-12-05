@@ -1,0 +1,86 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "target": "R(t)<0 continuously on [1/256,1225/20449] using the corrected right-wall CDF transfer",
+  "benchmark": {
+    "kappa": "4",
+    "widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "diffusion": [
+      "25",
+      "1/4",
+      "1"
+    ],
+    "source": "1/2"
+  },
+  "time_domain": [
+    "1/256",
+    "1225/20449"
+  ],
+  "saddle_parameter": {
+    "u_T": "1/(4*sqrt(t))",
+    "u_X": "(7/11)*u_T",
+    "u_T_domain": [
+      "143/140",
+      "4"
+    ],
+    "u_X_domain": [
+      "13/20",
+      "28/11"
+    ],
+    "lower_error_domain_exact": "u_X=13/20=0.65 at t=1225/20449"
+  },
+  "partition": [
+    {
+      "u_interval": [
+        "143/140",
+        "11/10"
+      ],
+      "boxes": 78
+    },
+    {
+      "u_interval": [
+        "11/10",
+        "3/2"
+      ],
+      "boxes": 200
+    },
+    {
+      "u_interval": [
+        "3/2",
+        "2"
+      ],
+      "boxes": 250
+    },
+    {
+      "u_interval": [
+        "2",
+        "5/2"
+      ],
+      "boxes": 100
+    },
+    {
+      "u_interval": [
+        "5/2",
+        "4"
+      ],
+      "boxes": 150
+    }
+  ],
+  "quadrature": {
+    "nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "13/20<=u_X<=u_T<=4"
+  },
+  "interval_method": "midpoint mean-value enclosure in u_T; accept a rational box I iff upper(R(mid))+sup_I(abs(dR/du_T))*width(I)/2<0",
+  "acceptance": {
+    "required_boxes": 778,
+    "all_upper_bounds_strictly_negative": true,
+    "minimum_margin_required": ">0"
+  }
+}

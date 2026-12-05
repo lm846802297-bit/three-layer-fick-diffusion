@@ -1,0 +1,25 @@
+{
+  "repository":"lm846802297-bit/three-layer-fick-diffusion",
+  "branch":"research/Dprime-origin-certificate-2026-11-30",
+  "artifacts":{
+    "source":{"path":"research/robin_Dprime_origin_certificate.py","git_blob_sha1":"e618a757bb92f9caef2b71a8c579e51ba578c55c"},
+    "input":{"path":"research/robin_Dprime_origin_certificate_input.json","sha256":"f0789cbba046dae5148b68dbc489639eb0c0ff7ea767b211acc6ea3d4bb51557"},
+    "native_output":{"path":"research/robin_Dprime_origin_certificate_output.txt","sha256":"37ef21ad4cc6b4d228a6b98335c744930b92685bf383df653b448c6ef084a5e3"},
+    "symbolic_checker":{"path":"research/robin_Dprime_symbolic_check.py","git_blob_sha1":"72e6374259d40287d4dc995bbb4ed5a0bea366dd","sha256":"717d07769f05c2632f5cf8a3df9fe63a120a0ef1e934859d53f7f5aafcf14c41"},
+    "symbolic_output":{"path":"research/robin_Dprime_symbolic_check_output.txt","sha256":"d91195c03721dec6fba704a19572f622a440411ca9009f8de09bd01f65393528"},
+    "report":{"path":"research/ROBIN_DPRIME_ORIGIN_CERTIFICATE.md","sha256":"291f36a0b30263f3cdcf4d9aa88868607d2ca54b059a5f346ce6d2d881d997bd"}
+  },
+  "independent_rerun":{"source_sha256":"8ab1b71d90fb3a1652db61038e898e9035d92422fe749089639faba88b627c88","platform":"Linux-6.18.57-x86_64-with-glibc2.41","python":"3.13.5","mpmath":"1.3.0","numpy":"2.3.5","scipy":"1.17.0","interval_engine":"mpmath.iv","interval_digits":60,"root_refinement_digits":90,"visible_cpu_cores":5,"gpu":"not used","wall_seconds":1.33},
+  "results":{
+    "h_X_second_a_lower":"3059086.7738811111160115092854114017079053661297169596487013594334",
+    "h_X_second_a_upper":"3059086.773881111116011509285831771154391543741089822892073899625",
+    "C_Z_prime_zstar_lower":"-1639217.5312618241808930585114482906468273493371904093102900828527",
+    "C_Z_prime_zstar_upper":"-1639217.5312618241808880358106229232190029125028961222060454800654",
+    "G_lower":"1419869.2426192869351184507739631110610780167925265503384112765807",
+    "G_upper":"1419869.2426192869351234734752088479353886312381937006860284195596",
+    "D_prime_zero_lower":"-2839738.4852385738702469469504176958707772624763874013720568391192",
+    "D_prime_zero_upper":"-2839738.4852385738702369015479262221221560335850531006768225531615"
+  },
+  "symbolic_checks":"All four exact identities passed.",
+  "status":"PASS_D_PRIME_AT_ORIGIN_STRICTLY_NEGATIVE_CORRECTED_INTERVAL"
+}

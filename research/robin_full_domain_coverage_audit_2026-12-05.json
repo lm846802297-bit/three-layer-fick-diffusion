@@ -1,0 +1,140 @@
+{
+  "status": "AUDIT_GAP_IDENTIFIED",
+  "benchmark": "three-layer Robin diffusion, kappa=4",
+  "theorem": "R(t)<0 for every 0<t<t_star",
+  "t_star_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
+  "canonical_interval_partition": [
+    {
+      "interval": [
+        "0",
+        "1/6400"
+      ],
+      "method": "optical-origin",
+      "upper": "-798.56",
+      "left_open": true
+    },
+    {
+      "interval": [
+        "1/6400",
+        "49/30976"
+      ],
+      "method": "signed optical bridge X/T",
+      "upper": "-256.1658530"
+    },
+    {
+      "interval": [
+        "49/30976",
+        "1/256"
+      ],
+      "method": "signed optical mixed bridge",
+      "upper": "-445.3382252"
+    },
+    {
+      "interval": [
+        "1/256",
+        "0.07"
+      ],
+      "method": "direct total-curvature mean-value cover",
+      "panels": 1210,
+      "accepted": 1210,
+      "maximum_R_upper": "-76.03915984300719488896134676369798803877449720360360276602614231"
+    },
+    {
+      "interval": [
+        "0.07",
+        "0.114"
+      ],
+      "method": "T-component shape cover",
+      "panels": 440,
+      "accepted": 440,
+      "minimum_H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387",
+      "minimum_Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546"
+    },
+    {
+      "interval": [
+        "0.114",
+        "t_star"
+      ],
+      "method": "threshold-neighborhood inequality",
+      "panels": 64,
+      "accepted": 64,
+      "A_min_lower": "27.44",
+      "A_max_upper": "56.61",
+      "H2_max_upper": "2054.24",
+      "right_open": true
+    }
+  ],
+  "exact_partition_check": "PASS: adjacent rational endpoints agree; union is (0,t_star)",
+  "tail_average_alternative_audit": {
+    "interval": [
+      "0.07",
+      "0.114"
+    ],
+    "panels": 440,
+    "accepted": 440,
+    "failed": 0,
+    "minimum_P_exact": "1095864570422016760543613407615205039268269548916481/1390139436171827628439250000000000000000000000000000",
+    "minimum_P_decimal": 0.7883126986454061,
+    "minimum_P_panel": 1396,
+    "exact_fraction_recomputation_all_panels": true,
+    "compact_csv_matches_raw_bounds": true,
+    "raw_chunk_logs_pass": true,
+    "independent_direct_cumulant_checks": 32,
+    "sha256_manifest_checks": {
+      "robin_tail_average_quadratic_cover.py": true,
+      "robin_threshold_cdf_moment_support.py": true,
+      "robin_tail_average_independent_check.py": true,
+      "robin_tail_average_440_panel_certificate_input.json": true,
+      "robin_tail_average_440_panel_certificate_output.json": true,
+      "robin_tail_average_440_panel_certificate.csv": true,
+      "robin_tail_average_independent_spotchecks_compact.json": true,
+      "ROBIN_TAIL_AVERAGE_QUADRATIC_CERTIFICATE.md": true,
+      "robin_tail_average_440_panel_certificate_provenance.json": true
+    },
+    "driver_sha256": "0e1929ac71710b3df27976c23ecc3dc9ddfa4996da82411a69ce1454b35224a2",
+    "moment_support_sha256": "b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441",
+    "driver_git_blob_sha1": "bd0964c82999148cb68454ba8fd306e7c6f2e14a",
+    "input_git_blob_sha1": "40c0303661881364494b5610e0adba26bb289564",
+    "output_git_blob_sha1": "c64ab9505094eceabf8b3f87500c5e3327f2d7fa",
+    "csv_git_blob_sha1": "6a9b562829c6cf39ca61ffe90243be2884459945",
+    "provenance_git_blob_sha1": "201cd78ea4978f86aa73b0c8b66e2ba36be75466"
+  },
+  "existing_github_certificates": {
+    "direct_R_cover_csv_git_blob_sha1": "68f9e921de571d0eafcba979005a88f72e884878",
+    "T_shape_cover_csv_git_blob_sha1": "7c934a2b4de660e4eb3c2b484e41d3791a4ccd54",
+    "threshold_output_git_blob_sha1": "cfa53c054aee8b2cb6892d17d3f52544c859bc7b",
+    "threshold_provenance_git_blob_sha1": "70a6c94420f4ab952a02673cccec4d4633c97c31",
+    "full_domain_output_git_blob_sha1": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
+    "canonical_remaining_interval_report_git_blob_sha1": "bd5b1310aa701b540d8e5a81c555b41d0554836b"
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "workers": 5,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not used"
+  },
+  "spectral_roots_recomputed": false,
+  "spectral_residues_recomputed": false,
+  "interpretation": "The full-domain curvature theorem was already closed by the canonical interval partition. The tail-average result is an additional direct-curvature certificate on [0.07,0.114]. No additional tail-average calculation is required on [1/256,0.07], which is already covered by the 1210-panel direct certificate.",
+  "audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+  "previous_archived_status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT",
+  "audit_findings": {
+    "moment_error_domain": "The 1.3e-10 raw-moment radius is documented for 0.65<=u<=4.",
+    "direct_R_cover": "For u_X=7/(44*sqrt(t)), the lower validity boundary u_X=0.65 corresponds exactly to t=1225/20449. The archived 1210-panel cover extends to t=0.07.",
+    "uncovered_curvature_interval": [
+      "1225/20449",
+      "0.0675"
+    ],
+    "late_threshold_sign": "The local root bracket near t_star does not prove h_T-alpha<0 for every t>t_star.",
+    "tail_average": "The [0.07,0.114] tail-average alternative uses X moments with u_X<0.65 and is excluded pending a valid X error bound."
+  },
+  "accepted_status": "NOT_CLOSED"
+}

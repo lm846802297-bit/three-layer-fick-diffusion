@@ -1,0 +1,147 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "benchmark": {
+    "kappa": "4",
+    "widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "diffusion": [
+      "25",
+      "1/4",
+      "1"
+    ]
+  },
+  "theorem": "(log r(t))''=-Delta(t)+R(t)<0 for 0<t<t_star",
+  "t_star_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
+  "delta_coverage": [
+    {
+      "interval": [
+        "0",
+        "1e-4"
+      ],
+      "method": "analytic optical q2 bound",
+      "lower": "0.0743758968884562/t^3"
+    },
+    {
+      "interval": [
+        "1e-4",
+        "0.0015"
+      ],
+      "method": "273 geometric interval panels",
+      "minimum_lower": "20817709.7965321705261788709910515767156716037566424276245836"
+    },
+    {
+      "interval": [
+        "0.0015",
+        "0.025"
+      ],
+      "method": "108 adaptive interval panels",
+      "minimum_lower": "4083.71868721613348828822655010441841805085218563484610048699"
+    },
+    {
+      "interval": [
+        "0.025",
+        "0.070"
+      ],
+      "method": "180 uniform interval panels",
+      "minimum_lower": "121.138636709546101627502433262725973381249361674887472660454"
+    },
+    {
+      "interval": [
+        "0.070",
+        "infinity"
+      ],
+      "method": "late scalar D(epsilon) criterion",
+      "D_epsilon_lower": "16.67040634591804376421886978089339121524160302976970836036708707406166444446828844"
+    }
+  ],
+  "R_coverage": [
+    {
+      "interval": [
+        "0",
+        "1/6400"
+      ],
+      "method": "optical-origin analytic bound",
+      "upper": "-798.56"
+    },
+    {
+      "interval": [
+        "1/6400",
+        "49/30976"
+      ],
+      "method": "double-optical endpoint comparison",
+      "upper": "-256.1658530"
+    },
+    {
+      "interval": [
+        "49/30976",
+        "1/256"
+      ],
+      "method": "mixed optical/contour comparison",
+      "upper": "-445.3382252"
+    },
+    {
+      "interval": [
+        "1/256",
+        "0.07"
+      ],
+      "method": "1210 continuous interval boxes",
+      "upper": "-76.03915984300719488896134676369798803877449720360360276602614231"
+    },
+    {
+      "interval": [
+        "0.07",
+        "0.114"
+      ],
+      "method": "440 T-shape interval boxes plus analytic X sign",
+      "H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387",
+      "Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546"
+    },
+    {
+      "interval": [
+        "0.114",
+        "t_star"
+      ],
+      "method": "64-panel threshold-neighborhood hazard inequality"
+    }
+  ],
+  "acceptance": "Both Delta>0 and R<0 on their stated domains; then C=-Delta+R<0.",
+  "observable": {
+    "name": "derivative-response ratio",
+    "definition": "r(t)=G_R'(t)/G_L'(t)",
+    "transformed_responses": {
+      "G_L": "F_L+F_L_prime/lambda_1",
+      "G_R": "F_R+F_R_prime/lambda_1",
+      "F_L_F_R": "normalized cumulative capture responses"
+    },
+    "exact_factorization": "(b*M_Z/a)*(F_T/F_X)*((h_T-alpha)/(h_X+beta))",
+    "equivalent_factorization": "(b*M_Z/a)*(F_T_prime-alpha*F_T)/(F_X_prime+beta*F_X)",
+    "definitions": {
+      "a": "L_1",
+      "c": "lambda_2",
+      "b": "R_1",
+      "alpha": "c-a",
+      "beta": "b-c",
+      "M_X": "K(-c)",
+      "M_Z": "nu_hat(-c)",
+      "F_X": "CDF of exponentially tilted X_c",
+      "F_T": "CDF of T=X_c+Z_c",
+      "h_X": "F_X_prime/F_X",
+      "h_T": "F_T_prime/F_T"
+    },
+    "positive_domain": "0<t<t_star, where h_T(t_star)=alpha"
+  },
+  "paper_scope": {
+    "working_title": "Strict Log-Concavity of a Derivative-Response Ratio in a Three-Layer Fick-Robin System",
+    "separate_from": [
+      "kappa=13/2 cumulative-capture-difference / late-triple project",
+      "natural-scale Robin manuscript"
+    ]
+  }
+}

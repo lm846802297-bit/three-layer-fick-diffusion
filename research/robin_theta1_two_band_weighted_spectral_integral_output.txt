@@ -1,0 +1,33 @@
+THETA1_TWO_BAND_WEIGHTED_SPECTRAL_INTEGRAL_DIAGNOSTIC
+Model: frozen three-layer Robin benchmark, theta=1.
+Finite spectral truncation: N=2000 X/Z modes.
+Arithmetic: finite residue arrays computed with mpmath 60 dps; weighted band quadrature NumPy double, 6-point Gauss-Legendre per subpanel; 100 bands per chunk.
+Parameter interval sampled: 31 equally spaced times in [0.01103,0.01769].
+
+The spectral mixture is supported on bands [rho_j,sigma_j]. Define
+B_j(t)=integral_{rho_j}^{sigma_j} Q_{u,1}(t)/u du,
+J_N(t)=sum_{j=2}^{N+1} B_j(t).
+Then the weighted spectral integral has sign opposite to J_N.
+
+Across the 31-point time grid:
+min Q_{rho_3,1}(t) = 369.8703648295 at t=0.01103.
+min J_N(t) = 16486.4656881 at t=0.01769.
+min B_2(t) = -370.3620861947 at t=0.01103.
+min B_3(t) = 2131.159387294 at t=0.01103.
+min [B_2(t)+B_3(t)] = 1760.797301099 at t=0.01103.
+max B_2(t) = 181.7726217788 at t=0.01769.
+
+Representative endpoints:
+t=0.01103: Qrho2=-697.2056132, Qrho3=369.8703648, B2=-370.3620862, B3=2131.1593873, B2+B3=1760.7973011, J_N=68168.4246646.
+t=0.01769: Qrho2=0.4780344437, Qrho3=1498.2360863, B2=181.7726218, B3=2156.3562827, B2+B3=2338.1289045, J_N=16486.4656881.
+
+Monotone-tilt lemma:
+If H_{1,t} has one positive-to-negative crossing and
+M_1(rho_3,t)=integral_0^t exp(rho_3*x)H_{1,t}(x)dx<0,
+then M_1(u,t)<0 for every u>=rho_3. Since
+M_1(u,t)=-exp(u*t)Q_{u,1}(t)/u,
+Q_{u,1}(t)>0 for all u>=rho_3. Thus every spectral band j>=3 contributes positively to J_N. The only potentially adverse contribution is the first band [rho_2,sigma_2]. It is enough to prove
+B_2(t)+B_3(t)>0
+uniformly on the remaining time interval.
+
+The finite-mode grid shows a large candidate margin (>1.76e3) for this two-band inequality, while Qrho3 has a positive point-grid margin (>369). This is a new proof reduction, not yet a continuous interval certificate. The infinite spectral tail and all t between grid points remain to be enclosed.

@@ -1,0 +1,80 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin benchmark, kappa=4",
+  "geometry": {
+    "left_layer_1_width": "25/66",
+    "left_layer_1_diffusivity": "25",
+    "left_layer_2_width": "4/33",
+    "left_layer_2_diffusivity": "1/4",
+    "right_half_width": "1/2",
+    "right_diffusivity": "1",
+    "robin_kappa": "4"
+  },
+  "score_definitions": {
+    "chi_X": "h_X - d/dt(log b_X)",
+    "chi_Z": "d/dt(log f_Z) - d/dt(log g_Z)",
+    "b_X": "exp(-d_X^2/(4t))/sqrt(pi*t)",
+    "g_Z": "d_Z*exp(-d_Z^2/(4t))/(2*sqrt(pi)*t^(3/2))",
+    "d_X": "7/22",
+    "d_Z": "2/11"
+  },
+  "spectral_reuse": {
+    "full_roots": 82,
+    "full_root_interval_radius": "1e-30",
+    "full_sturm_node_counts": "0,...,81",
+    "X_finite_residue_indices": "2,...,80",
+    "X_tail_start_index": 81,
+    "X_tail_bounds": {
+      "abs_B_i": "3e7*i^2",
+      "eta_i_lower": "14*i^2",
+      "eta_i_upper": "100*pi^2*i^2"
+    },
+    "right_roots": "R1 reused; R2,...,R50 interval-isolated in right Prüfer phase cells",
+    "Z_finite_residue_indices": "2,...,50",
+    "Z_tail_start_index": 51,
+    "Z_tail_bounds": {
+      "abs_A_j": "265.424329828643*j",
+      "rho_j_lower": "pi^2*j^2",
+      "rho_j_upper": "4*pi^2*j^2"
+    }
+  },
+  "short_time_score_bounds": {
+    "chi_X_interval": ["0", "0.002"],
+    "chi_X_log_ratio_lower": "4.8",
+    "chi_Z_interval": ["0", "0.0015"],
+    "chi_Z_upper": "-4.6",
+    "X_reflection_path": {
+      "extra_optical_length": "5/33",
+      "combined_optical_length": "31/66",
+      "gap_exponent": "65/2178",
+      "Bromwich_J2_lower_A": 37
+    }
+  },
+  "interval_score_certificates": {
+    "chi_X": {
+      "time_interval": ["0.002", "0.01103"],
+      "box_width_upper": "2e-7",
+      "expected_box_count": 45150,
+      "minimum_lower_target": "0"
+    },
+    "chi_Z": {
+      "time_interval": ["0.0015", "0.01103"],
+      "box_width_upper": "2e-7",
+      "expected_box_count": 47651,
+      "maximum_upper_target": "0"
+    }
+  },
+  "endpoint_ratio": {
+    "time": "0.01103",
+    "target_upper": "1.7",
+    "definition": "E(t)=M_X(t)/M_Z(t)",
+    "K_X": "64*Cnorm*R1/(33*lambda1*c)",
+    "K_Z": "11*C0*L1/(2*R1)"
+  },
+  "acceptance": [
+    "chi_X>0 on (0,0.01103]",
+    "chi_Z<0 on (0,0.01103]",
+    "E(0.01103)<1.7",
+    "no full-spectrum recomputation",
+    "no time-grid scan"
+  ]
+}

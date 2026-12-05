@@ -1,0 +1,48 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_score_qpp_middle_interval_certificate.py",
+    "sha256": "3bec1adce9b8d1a5af1824000c542c174d022ec33efcd1ab5498259f8ae41596"
+  },
+  "input": {
+    "path": "research/robin_score_qpp_middle_interval_certificate_input.json",
+    "sha256": "ad887068456e616db737fd644c715c44021b218bd7a2da33ddbda59bc2dfc2ff"
+  },
+  "native_output": {
+    "path": "research/robin_score_qpp_middle_interval_certificate_output.txt",
+    "sha256": "cdbfe29fafbec190ed6eb99eb889b3b2917ce35c39ea9618b069d6b1731500fb"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux 6.18.57 x86_64",
+    "visible_cpu_cores": 5,
+    "gpu": "not used",
+    "wall_time_seconds": 33.40384578704834
+  },
+  "method": {
+    "root_seeds": "floating scan k in [0,500] with step 0.05; each of 82 seeds refined with 70-digit mpmath",
+    "root_certification": "50-digit outward interval brackets of half-width 1e-30; interval determinant sign change; interval Sturm-Pruefer node counts exactly 0,...,81",
+    "residues": "79 exact characteristic-residue intervals B_i for i=2,...,80",
+    "tail": "analytic Gaussian tail using |B_i|<=3e7 i^2, eta_i>=14 i^2, eta_i<=100 pi^2 i^2 for i>=81",
+    "time_certification": "degree-8 common-centre Taylor model for Q3=f'''f^2-3f'f''f+2(f')^3=f^3 (log f)'''=f^3 q_X'', with a uniform ninth-derivative bound; the output derivative-order label was corrected without changing numeric results.",
+    "boxes": 2161,
+    "maximum_box_width": "0.00000999537251272559",
+    "execution_note": "The interval algorithm was executed in the active Linux container with the archived algorithm and frozen benchmark inputs; the recorded native output values match the run. Source and input hashes below identify the archived reproducibility artifacts."
+  },
+  "results": {
+    "uniform_Q3_ninth_derivative_bound": "1.952315244235360144917341410444242097877788216309080064e54",
+    "minimum_certified_Q3_lower_bound": "278.8263559828799679789699618602558172076463673081043353",
+    "maximum_taylor_remainder": "10.46424284793332056226881042811545924242516774703432491",
+    "conclusion": "Q3=f_X^3 q_X'' is strictly positive on [0.0015,0.0231]; equivalently S3 S0^2-3S1S2S0+2S1^3 is strictly negative there."
+  },
+  "limitations": [
+    "This certificate is for the fixed kappa=4 benchmark and interval [0.0015,0.0231].",
+    "The optical interval (0,0.0015] is handled by the separate analytic transfer-matrix derivation in ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md.",
+    "The late-time sign of q_X' is a separate remaining task.",
+    "The source contains the frozen benchmark and certification parameters as literals; the JSON file is the matching archived input manifest."
+  ]
+}

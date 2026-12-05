@@ -1,0 +1,42 @@
+{
+  "benchmark": {
+    "kappa": "4",
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_half_width": "1/2",
+    "D_right": "1"
+  },
+  "spectrum": {
+    "global_roots_required": 82,
+    "root_scan_kmax": "500",
+    "root_scan_step": "0.05",
+    "root_bracket_half_width": "1e-30",
+    "root_indexing": "interval Sturm-Pruefer node counts 0,...,81",
+    "finite_residue_indices": [2, 80],
+    "right_first_root_wave_number_bracket": [
+      "4.57785945620680872964282824434745928699999999999999999999999999999999997873",
+      "4.57785945620680872964282844434745928700000000000000000000000000000000006073"
+    ],
+    "residue_tail_start": 81,
+    "residue_bound": "|B_i| <= 3e7 i^2",
+    "rate_lower_bound": "eta_i >= 14 i^2",
+    "rate_upper_bound": "eta_i <= 100 pi^2 i^2"
+  },
+  "interval_arithmetic": {
+    "mpmath_digits": 70,
+    "interval_digits": 50,
+    "tail_start_time": "0.0015",
+    "taylor_degree": 8,
+    "time_start": "0.0015",
+    "time_end": "0.0231",
+    "maximum_box_width": "0.00001",
+    "expected_boxes": 2161
+  },
+  "acceptance": {
+    "target_quantity": "Q3 = f''' f^2 - 3 f' f'' f + 2 (f')^3 = f^3 (log f)''",
+    "strict_lower_bound": "Q3 > 0",
+    "equivalent_spectral_conclusion": "S3 S0^2 - 3 S1 S2 S0 + 2 S1^3 < 0"
+  }
+}

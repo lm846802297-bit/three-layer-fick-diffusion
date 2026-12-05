@@ -1,0 +1,21 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_CONDITIONAL_GREEN_FACTOR_POSITIVITY_CRITERION.md",
+    "git_blob_sha1": "25d534327ec7a021b993d123b3d6fbdec182ef66"
+  },
+  "method": "Exact derivative identity H'=p(mu-R), U-shape deduction from a one-crossing curvature profile, and endpoint-score sufficient condition.",
+  "results": {
+    "green_factor_positive_if": "C_theta has exactly one sign change from negative to positive and q_Ztheta(t)<q_theta(t)",
+    "simpler_sufficient_endpoint_gap": "q_X(t)>q_Ztheta(t), using q_theta(t)=E[q_X(U)]>q_X(t) on the decreasing-score branch",
+    "consequence": "H_{t,theta}(u)>0 for all 0<u<t; the q_theta'' proof then reduces to one signed-area comparison at the unique D zero"
+  },
+  "open_items": [
+    "Prove one-crossing of C_theta uniformly over the interpolation family.",
+    "Prove q_X(t)>q_Ztheta(t) uniformly for 0<t<=t_c.",
+    "Certify the remaining signed-area inequality int_{u_D}^t H D > int_0^{u_D} H|D|."
+  ],
+  "scope_note": "The older all-time Green-cut theorem for the law proportional to F_X f_Z is not transferred to the present law proportional to f_X f_Ztheta.",
+  "computation": "No numerical calculation or spectrum recomputation was performed."
+}

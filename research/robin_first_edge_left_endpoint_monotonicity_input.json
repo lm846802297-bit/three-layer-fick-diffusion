@@ -1,0 +1,30 @@
+{
+  "benchmark": {
+    "kappa": "4",
+    "D_optical_squared": "49/484",
+    "time_interval": ["0", "0.0015"]
+  },
+  "reused_optical_bounds": {
+    "abs_log_correction_first_derivative_upper": "8.6",
+    "abs_log_correction_second_derivative_upper": "3200",
+    "abs_log_correction_third_derivative_upper": "56000000"
+  },
+  "definitions": {
+    "A": "D/4",
+    "B": "5/2",
+    "q_X": "A/t^2-B/t-2/(D-2t)+ell'(t)",
+    "C_X": "2A/t^3-B/t^2+4/(D-2t)^2-ell''(t)",
+    "q_X_second": "6A/t^4-2B/t^3-16/(D-2t)^3+ell'''(t)",
+    "target": "(f_X*C_X)'=f_X*(q_X*C_X-q_X_second)>0"
+  },
+  "acceptance": {
+    "q_factor_positive": true,
+    "C_factor_positive": true,
+    "t0_scaled_margin_strictly_positive": true
+  },
+  "arithmetic": {
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 70,
+    "point_precision_digits": 90
+  }
+}

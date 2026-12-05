@@ -1,0 +1,40 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_SCORE_CONVEXITY_LEMMA.md",
+    "git_blob_sha1": "ff6a1a813e14ec3300e1d5d3e02c9526c5ddbb82"
+  },
+  "method": "Analytic derivation. The score-convexity lemma is proved using a tangent bound for log f and the coefficient-of-variation bound Var<=mean^2 for log-concave nonnegative distributions.",
+  "assumptions": [
+    "f is positive and C^3 on (0,infinity), with f(0+)=0",
+    "For the point t under consideration, q=(log f)' is decreasing on (0,t) and convex there",
+    "For the complementary late-time case, q'(t)>=0 and q(t)<=0"
+  ],
+  "results": [
+    "Exact identity h''/h=q'+(h-q)(2h-q)",
+    "If q'(t)<0 and q''>=0 on (0,t), then h''(t)>=0",
+    "If q'(t)>=0 and q(t)<=0, then h''(t)>0",
+    "A global sufficient condition is that q decreases convexly to a negative minimum and then increases while remaining negative",
+    "For the Robin short-time asymptotic, q'<0 and q''>0 for sufficiently small t",
+    "For the two-pole late-time asymptotic with positive first two residues, q<0 and q'>0 for sufficiently large t",
+    "For the fixed kappa=4 benchmark, the score-shape condition is now certified on the full time axis by the fourth-order optical estimate, compact Hankel interval certificate, and late first-pair dominance.",
+    "The fixed kappa=4 benchmark score-shape condition is certified on the full time axis by the fourth-order optical estimate, compact Hankel interval certificate, and late first-pair dominance."
+  ],
+  "literature": [
+    "Jedidi and Simon (2015), Diffusion Hitting Times and the Bell-Shape, arXiv:1503.08549",
+    "Keilson (1971), Log-concavity and log-convexity in passage time densities of diffusion and birth-death processes, J. Appl. Probab. 8, 391-398, DOI 10.2307/3211909"
+  ],
+  "open_items": [
+    "Verify rigorously whether X_c is exactly a conditional hitting-time law covered by the generalized-diffusion Yamazato factorization, rather than merely sharing its spectral-product structure."
+  ],
+  "computation": "Analytic score-convexity lemma plus exact-rational fourth-order optical moment bounds and outward-rounded 2161-box Hankel determinant certificate; no new spectral roots.",
+  "completed_dependencies": [
+    "research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md",
+    "research/robin_score_optical_fourth_order_constants.py",
+    "research/robin_score_hankel3_certificate.py",
+    "research/robin_score_qpp_middle_interval_certificate.py",
+    "research/robin_score_qprime_late_interval_certificate_output.txt"
+  ],
+  "status": "Score-shape condition completed for the fixed benchmark; remaining downstream renewal comparison is the Brascamp-Lieb harmonic-curvature step."
+}

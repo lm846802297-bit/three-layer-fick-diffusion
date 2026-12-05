@@ -1,0 +1,6 @@
+C1_difference = 0
+C2_difference = 0
+C3_difference = 0
+h4_difference = 0
+D2_identity_difference = 0
+ALL_SYMBOLIC_CHECKS: PASS

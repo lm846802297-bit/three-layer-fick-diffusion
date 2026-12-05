@@ -1,0 +1,45 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_origin_root_residual_exploration.py",
+    "git_blob_sha1": "6967fb2c25d4896a61bfb527e7bc3faaf0825ac9",
+    "chars": 4285
+  },
+  "input": {
+    "path": "research/robin_origin_root_residual_exploration_input.json",
+    "git_blob_sha1": "da007476394adc4debb11df8bb285e9d0785df38",
+    "chars": 605
+  },
+  "native_output": {
+    "path": "research/robin_origin_root_residual_exploration_output.txt",
+    "git_blob_sha1": "394817a205c3f4912af8a5b5dbbbe7adeb377dcc",
+    "chars": 1077
+  },
+  "runtime": {
+    "platform": "Linux x86_64 container",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mp_dps": 80,
+    "gpu": "not used"
+  },
+  "method": {
+    "X_modes": 100,
+    "Z_modes": 100,
+    "root_seed": "floating scan then mpmath.findroot",
+    "root_uncertainty_propagated": false,
+    "infinite_spectral_tails_propagated": false,
+    "interval_newton": false
+  },
+  "results": {
+    "NX_midpoint": "305.4862568420138996896307087033826632055726039384",
+    "NX_prime_midpoint": "15799276.490904071067096822538378955598824903673478",
+    "QZ_midpoint": "5948.4385472099596781448081974767378678378630954824",
+    "QZ_prime_midpoint": "3221890640.0667347639702075581857900755914283135641",
+    "a_100_mode": "0.01443071800683619968012010550743145847252228568426471274510735472286044",
+    "z_100_mode": "0.01102315543067930503955570225300667942329981828110923668056014548361136"
+  },
+  "status": "EXPLORATORY_ONLY_NOT_FULL_MODEL_INTERVAL_NEWTON"
+}

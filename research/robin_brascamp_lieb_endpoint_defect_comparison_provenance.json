@@ -1,0 +1,41 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "execution_commit": "d8197d58015c1779fa90f302a35b0269803a2e4d",
+  "artifact": "Robin Brascamp-Lieb endpoint defect comparison",
+  "source": {
+    "path": "research/robin_brascamp_lieb_endpoint_defect_comparison.py",
+    "sha256": "7f0d811c8cd9cba4148286563bb3bda492704daa3bdc60edd3a8f4d58ad7e885",
+    "git_blob_sha1": "926a1d619acde4891fd2ac3ab98e305bc63ae243"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_endpoint_defect_comparison_input.json",
+    "sha256": "d0a7d77872a33402340b7fc1a5318207459f0ab1f54f46f33be1780940721c82",
+    "git_blob_sha1": "f4fddc6225b45c2fc9a73229f18fc342f086f3af"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_endpoint_defect_comparison_output.txt",
+    "sha256": "f964fed8bbbf491e26340e128e193ab93b171fd6541067725206bc78b96a0588",
+    "git_blob_sha1": "89260b5703d433933749de859a51d64b87d101a5"
+  },
+  "method": "Python 3.13.5 standard-library Decimal arithmetic at 90 digits plus exact Fraction inequalities. No roots, residues, spectral sums, or time scans were recomputed.",
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "memory_visible": "5.8 GiB",
+    "gpu": "not used / not exposed"
+  },
+  "certified_results": {
+    "Q_Z_t0_upper": "<22019",
+    "f_Z_t0_lower": ">15",
+    "minus_C_Z_t0_upper": "<98",
+    "A_X_t0_lower": ">1063",
+    "endpoint_margin_lower": ">965",
+    "uniform_V_second_lower": ">965",
+    "uniform_relative_curvature_lower": "965/1063 = 0.907808090310..."
+  },
+  "status": "PASS"
+}

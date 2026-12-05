@@ -1,0 +1,149 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_SHORT_TIME_CERTIFICATE.md",
+    "version_controlled": true,
+    "sha256": "18a1a7e960c56ee81059e0342d1b7721528436fd67931df94c0f7f991678e611"
+  },
+  "source": {
+    "path": "research/robin_brascamp_lieb_short_time_certificate.py",
+    "sha256": "f3ab069947fac1d1f1d67e850937340198806e208dfd4a9ad4c46e4bd086d500"
+  },
+  "input": {
+    "path": "research/robin_brascamp_lieb_short_time_certificate_input.json",
+    "sha256": "be51cdac4fd60eb611c34889e7862b41732a2b4b427c3b7e550313cf91980711"
+  },
+  "native_output": {
+    "path": "research/robin_brascamp_lieb_short_time_certificate_output.txt",
+    "sha256": "eb00ebe9a9b6f012c2f0331b6ad1029426224e8fc7ba017e8eedd8b86b8de61d"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
+      "sha256": "e83aa8f1344a39816b96747ec2c4d94f58c77e2e264b29c5a9236f0ad68eec85",
+      "role": "explicit differentiated reflection remainder and short-time log-curvature bound for f_Z"
+    },
+    {
+      "path": "research/robin_short_time_reflection_certificate.py",
+      "sha256": "b02da68df546f9227bd1202231e2e643dfdfa770a4a80bd8aa022bfc40a92559",
+      "role": "native interval checker for the f_Z reflection certificate"
+    },
+    {
+      "path": "research/robin_short_time_reflection_certificate_input.json",
+      "sha256": "d28514786e904bb487d755996cbbcad7e0a9924f05564076d55940aebcd0c218",
+      "role": "exact benchmark and root-enclosure inputs reused for f_Z"
+    },
+    {
+      "path": "research/robin_short_time_reflection_certificate_output.txt",
+      "sha256": "38f5b5052188bc3d9533f4ce3975a4714c05355e399bf6e92cc0fd3c3326d0a5",
+      "role": "native output containing the H0 and differentiated reflection bounds"
+    },
+    {
+      "path": "research/robin_q30_interval_certificate.py",
+      "sha256": "00c3d30064f9826ca3bdaeca7eb3c3bb448d20a1d705bb515cac523fcca47180",
+      "role": "certified enclosures for c and R1; reused without recomputing these roots"
+    },
+    {
+      "path": "research/robin_q30_interval_certificate_output.txt",
+      "sha256": "cc8340c42bcc5291259c0d64a62887d7d98f1ce002bd9e73fb7669fb72822a06",
+      "role": "native output containing the c and R1 interval brackets"
+    },
+    {
+      "path": "research/robin_psi_x_middle_interval_certificate.py",
+      "sha256": "130cd56b23eb152c2c9c7661b8855cd0ede439d6194febbfdcbe451fc2f1ee19",
+      "role": "existing interval Sturm-Pruefer root indexing, including the first global eigenvalue"
+    },
+    {
+      "path": "research/robin_psi_x_middle_interval_certificate_output.txt",
+      "sha256": "4fb2a356cd41b5c82dc490420cf5ea5784a33be7c6f78c74962e0b56519b2f8f",
+      "role": "native output for the existing global-root certificate"
+    },
+    {
+      "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+      "git_blob_sha1": "b8969271f214c7d6c3be1be190542c43d352f800",
+      "role": "zero-inflated exponential factorization and DRHR convolution-closure reduction"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "mpmath_decimal_digits": 80,
+    "interval_decimal_digits": 70,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "processor": "not exposed by runtime",
+    "gpu": "not used"
+  },
+  "method": "Exact three-layer hyperbolic transfer-matrix factorization for f_X; exact rational partial fractions; positive convolution-ratio bounds for the main inverse Laplace term; differentiated Bromwich control of the first reflected optical path; reused f_Z reflection certificate; one-dimensional Brascamp-Lieb variance inequality; explicit Laplace-phase tail bounds on the conditional law; exact rational final margin. The h_alpha convolution ratio is bounded by its exact positive mixture representation; the derivative bound was corrected from 6.30 to 6.33.",
+  "certified_results": {
+    "time_interval": [
+      "0",
+      "0.0001"
+    ],
+    "lambda_1_coarse_interval": [
+      "5",
+      "6"
+    ],
+    "lambda_1_endpoint_signs": {
+      "D_G_sqrt5": ">1.89074532852713286985100129195599936192721958744341223877527813824326550592",
+      "D_G_sqrt6": "<-0.28506879193032177803062235668241686039130357431447898531050305705746119317"
+    },
+    "independent_transfer_matrix_checks": "q=1,3,10; relative discrepancy <1e-70",
+    "partial_fraction_bounds": {
+      "abs_B": "<3",
+      "abs_E": "<6",
+      "abs_F": "<9",
+      "abs_G": "<8"
+    },
+    "main_inverse_laplace_correction": {
+      "abs_delta": "<0.000509804935719",
+      "abs_delta_prime": "<5.18677581229",
+      "abs_m_X_prime": "<21.2288717276"
+    },
+    "reflected_remainder": {
+      "abs_m_ref": "<1e-120",
+      "abs_m_ref_prime": "<1e-110"
+    },
+    "density_factor": {
+      "m_X_lower": ">0.997",
+      "m_X_upper": "<1.003",
+      "abs_m_X_prime": "<23"
+    },
+    "reverse_hazard_slope_relative_error": "<0.00330841011703",
+    "Z_curvature_relative_error_on_central_region": "<0.00617163263495",
+    "conditional_probability_outside_[0.4,0.9]": "<2.78424792731e-62",
+    "harmonic_curvature_minimum": "1755180/25511453",
+    "A_endpoint_upper_coefficient": "9849/193600",
+    "strict_margin_coefficient": "7740228993/449001572800",
+    "strict_margin_decimal": "0.01723875697078627",
+    "accepted_inequality": "h_X'(t)-h_T'(t)>0.017/t^3 for 0<t<=1e-4",
+    "exact_convolution_mixture": {
+      "r_alpha": "<0.000629813177843",
+      "abs_r_alpha_prime": "<6.32621366128",
+      "derivation": "r_alpha=(2t/d) int_0^infty e^-z(1+2tz/d^2)exp(-tz^2/d^2-2alpha tz/d)dz"
+    }
+  },
+  "acceptance_criteria": {
+    "A_relative_lower": "0.995",
+    "A_relative_upper": "1.005",
+    "C_relative_lower": "0.99",
+    "conditional_central_probability_lower": "0.99",
+    "strict_margin_coefficient_lower": "0.017",
+    "all_passed": true
+  },
+  "computation_scope": {
+    "new_spectral_roots": false,
+    "time_grid_scan": false,
+    "new_physical_simulation": false,
+    "independent_transfer_matrix_validation": true,
+    "note": "Only scalar interval arithmetic and three independent high-precision transfer-matrix identity checks were run. Existing c, R1 and full-root indexing certificates were reused.",
+    "corrected_subbound_independently_checked": true
+  },
+  "limitations": [
+    "The theorem is for the fixed kappa=4 static equal-resistance benchmark.",
+    "The certified time window is only 0<t<=1e-4; the interval 1e-4<t<z_* remains open for this Brascamp-Lieb route.",
+    "No conclusion for t>=z_* is inferred from the Brascamp-Lieb estimate."
+  ]
+}

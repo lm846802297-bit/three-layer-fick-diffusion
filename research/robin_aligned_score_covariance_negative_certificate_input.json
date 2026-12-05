@@ -1,0 +1,69 @@
+{
+  "benchmark": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "research/Dprime-origin-certificate-2026-11-30",
+    "kappa": "4",
+    "geometry": {
+      "left_width_1": "25/66",
+      "diffusivity_1": "25",
+      "left_width_2": "4/33",
+      "diffusivity_2": "1/4",
+      "right_width": "1/2",
+      "right_diffusivity": "1"
+    }
+  },
+  "target": {
+    "alignment_time": "t_star = a + z_star",
+    "a_definition": "unique minimizer of psi_X=f_X'/F_X",
+    "z_star_definition": "unique minimizer of ell_Z=(log f_Z)'",
+    "a_interval": [
+      "0.014430718006836199680120105507389843155796590278331906853061500643",
+      "0.014430718006836199680120105507473073789247981090197518637328537284"
+    ],
+    "z_star_interval": [
+      "0.011023155430679305039555552206536320590838793108874712260888282311",
+      "0.011023155430679305039555852299477038255710629314744732817061282441"
+    ]
+  },
+  "exact_reduction": {
+    "phi": "psi_X(u)-psi_X(a)",
+    "chi": "ell_Z(t_star-u)-ell_Z(z_star)",
+    "A_X": "F_X(u)*phi = f_X'(u)-psi_X(a)*F_X(u)",
+    "B_Z": "f_Z(s)*[ell_Z(s)-ell_Z(z_star)] = f_Z'(s)-ell_Z(z_star)*f_Z(s)",
+    "moments": [
+      "I0 = integral F_X(u)*f_Z(t_star-u) du",
+      "Iphi = integral A_X(u)*f_Z(t_star-u) du",
+      "Ichi = integral F_X(u)*B_Z(t_star-u) du",
+      "Iphichi = integral A_X(u)*B_Z(t_star-u) du"
+    ],
+    "determinant": "Cov(phi,chi) = (I0*Iphichi-Iphi*Ichi)/I0^2"
+  },
+  "spectral_inputs": {
+    "X_global_roots": 152,
+    "X_density_residue_modes": 150,
+    "X_wave_number_interval_halfwidth": "1e-35",
+    "Z_right_roots": 150,
+    "Z_density_residue_modes": 149,
+    "Z_wave_number_interval_halfwidth": "1e-30",
+    "interval_residues": true,
+    "analytic_gaussian_tails": true,
+    "X_tail_start_index": 151,
+    "Z_tail_start_index": 151
+  },
+  "integration": {
+    "interior_u_lower": "0.0015",
+    "interior_s_lower": "0.0005",
+    "mapping": "u=eps_L+x*(t_star-eps_L-eps_R), x in [0,1]",
+    "quadrature": "composite midpoint with interval second-derivative remainder",
+    "boxes": 300,
+    "interval_decimal_digits": 60,
+    "point_precision_decimal_digits": 90
+  },
+  "acceptance": {
+    "all four interior moment intervals finite": true,
+    "endpoint tails for I0 and Iphichi bounded": true,
+    "Iphi and Ichi endpoint tails nonnegative": true,
+    "determinant_upper_strictly_negative": true,
+    "independent_point_quadrature_inside_intervals": true
+  }
+}

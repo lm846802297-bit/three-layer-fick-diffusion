@@ -1,0 +1,23 @@
+{
+  "benchmark":"frozen three-layer Robin CDF interpolation",
+  "target":{"theta":["0","1"],"time":["0","0.025"],"d_theta":"7/22+2*theta/11","saddle":"u=d_theta/(2*sqrt(t))","compact_wedge":"theta in [0,1], d_theta/(2*sqrt(0.025))<=u<=4","elasticity":"e=kappa3/(-kappa2)","acceptance":["J0>0","kappa2<0","kappa3>0","2.9<e<3.2"]},
+  "quadrature":{"normalization":"power-zero CDF contour","step":"1/26","cutoff":8,"nodes":209,"moments":[0,1,2,3],"error_radius":"1.2e-6","alias_tail_total":"1.09298483782291764e-6"},
+  "interval_method":{"engine":"Boost.Interval with outward-rounded long double operations","mantissa_bits":64,"mean_value_form":"Q(center)+Q_theta(box)*delta_theta+Q_u(box)*delta_u+[-E,E]","postprocessing":"affine interval propagation through normalized moments and cumulants"},
+  "rectangles":[
+    {"id":"A","theta":["0","0.25"],"u":["1","1.125"],"grid":"16x32","max_depth":1},
+    {"id":"B","theta":["0","0.125"],"u":["1.125","1.5"],"grid":"16x32","max_depth":1},
+    {"id":"C","theta":["0","0.125"],"u":["1.5","1.75"],"grid":"8x16","max_depth":1},
+    {"id":"D","theta":["0.125","0.25"],"u":["1.125","1.25"],"grid":"16x32","max_depth":1},
+    {"id":"E","theta":["0.125","0.25"],"u":["1.25","1.5"],"grid":"8x16","max_depth":1},
+    {"id":"F","theta":["0.125","0.25"],"u":["1.5","1.75"],"grid":"8x16","max_depth":1},
+    {"id":"G","theta":["0.25","0.5"],"u":["1.125","1.25"],"grid":"16x32","max_depth":1},
+    {"id":"H","theta":["0.25","0.5"],"u":["1.25","1.5"],"grid":"16x32","max_depth":1},
+    {"id":"I","theta":["0.25","0.5"],"u":["1.5","1.75"],"grid":"8x16","max_depth":1},
+    {"id":"J","theta":["0.5","1"],"u":["1.25","1.5"],"grid":"16x32","max_depth":1},
+    {"id":"K","theta":["0.5","1"],"u":["1.5","1.75"],"grid":"16x32","max_depth":1},
+    {"id":"L","theta":["0","1"],"u":["1.75","2"],"grid":"16x32","max_depth":1},
+    {"id":"M","theta":["0","1"],"u":["2","2.5"],"grid":"16x32","max_depth":1},
+    {"id":"N","theta":["0","1"],"u":["2.5","4"],"grid":"16x32","max_depth":1}
+  ],
+  "coverage":"The union of the 14 rectangles covers every point of the compact wedge. Terminal boxes disjoint from the wedge are skipped; every terminal box intersecting the wedge is accepted."
+}

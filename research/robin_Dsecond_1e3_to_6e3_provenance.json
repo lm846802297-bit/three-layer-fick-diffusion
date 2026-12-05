@@ -1,0 +1,59 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_Dsecond_middle_edge_certificate.py",
+    "git_blob_sha1": "c66623c83f9d796b9eb65514b48a6f8e678808f5",
+    "chars": 12590,
+    "sha256": "32697cd2b2de49d932e2eefaded80df6aaba121290b049a5e506c5d04b9794ea"
+  },
+  "input": {
+    "path": "research/robin_Dsecond_1e3_to_6e3_input.json",
+    "git_blob_sha1": "da824ea83b2305cad0982d4931f7c1b8e0b315b7",
+    "chars": 1005
+  },
+  "native_output": {
+    "path": "research/robin_Dsecond_1e3_to_6e3_output.txt",
+    "git_blob_sha1": "be7c070eccd81543b014293a04e426d6aa45428a",
+    "chars": 3472,
+    "sha256": "145640787ed8e7ccd2817dafff8ccff419344fe11de88b7ff182a4ea876ee141"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_digits": 70,
+    "interval_digits": 50,
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "wall_seconds": 9.41563630104065
+  },
+  "method": {
+    "X_global_roots": 102,
+    "X_root_halfwidth": "1e-35",
+    "X_sturm_nodes_verified": true,
+    "X_density_modes": 100,
+    "Z_right_roots": 150,
+    "Z_root_halfwidth": "1e-30",
+    "Z_phase_cells_verified": true,
+    "Z_density_modes": 149,
+    "interval_engine": "mpmath.iv",
+    "Taylor_box_width": "2e-4",
+    "Taylor_box_count": 25,
+    "Dsecond_remainder": "C_Z'''' and h_X''''' interval bounds",
+    "Gaussian_density_tails": true,
+    "derived_roots": "two interval mean-value contractions"
+  },
+  "results": {
+    "interval": [
+      "0.001",
+      "0.006"
+    ],
+    "all_25_boxes_positive": true,
+    "minimum_box_lower": "16619487.794224615131612024777959164",
+    "last_box_lower": "23180013831.53573225972753374602214"
+  },
+  "status": "FULL_CHARACTERISTIC_ROOT_RESIDUE_INTERVAL_TAYLOR_BOX_CERTIFICATE_PASS_ON_1E-3_TO_6E-3"
+}

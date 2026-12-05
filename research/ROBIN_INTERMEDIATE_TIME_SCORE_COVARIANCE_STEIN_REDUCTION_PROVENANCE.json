@@ -1,0 +1,28 @@
+{
+  "title": "Robin interpolation score curvature: conditional Stein-covariance reduction",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "parent_commit": "8afe3a07a6c6c43b07af052ae12e4dc1b15cc541",
+  "derivation_commit": "1fa46656f51beca7ad4987379089c08d91a28f37",
+  "source_file": "research/ROBIN_INTERMEDIATE_TIME_SCORE_COVARIANCE_STEIN_REDUCTION.md",
+  "source_blob_sha": "27072ff7aa1a88d0d216ff441172c6cceae467ee",
+  "index_commit": "173cbb880ca2d638f9e2eab9e3aab57690cf460a",
+  "index_blob_sha": "5ce4120eab5cb79101ca089845257d0605ec17ea",
+  "method": "Analytic derivation and algebraic identity checks by independent integration by parts; no numerical execution.",
+  "inputs": {
+    "research/ROBIN_INTERMEDIATE_TIME_CONDITIONAL_CUMULANT_REDUCTION.md": "9909bc66615aebd083a2854042074ec734922361",
+    "research/ROBIN_SCORE_COORDINATE_NEGATIVE_SCHWARZIAN_AND_EDGE_TEST.md": "ad067d99b4209dde0de9090804b49ed7088fd745",
+    "research/ROBIN_GREEN_KERNEL_SCORE_CUT_COVARIANCE_IDENTITY.md": "1e63071008ae1ea0ed509c90540000837ac8f28d",
+    "research/ROBIN_INTERPOLATION_SCORE_DERIVATIVE_GREEN_KERNEL.md": "675f2005d41e2c424098d1f96db038dc149c6d44"
+  },
+  "acceptance": {
+    "exact_conditional_covariance_identity": true,
+    "independent_integration_by_parts_derivation": true,
+    "hoeffding_green_kernel_reduction": true,
+    "uniform_positivity_on_required_t_theta_rectangle": false,
+    "unique_D_zero_condition_derived": true,
+    "unique_D_zero_condition_certified": false
+  },
+  "status": "Exact Stein-Green identity and unique D-zero theorem established for all theta and t<=t_c. H(u_D) is reduced to a lower-tail conditional-mean test; remaining: uniform H one-crossing and signed-area positivity.",
+  "zero_location_addendum_commit": "7116c4c10a3e177c5e84f7a17d86530c4cfe0e14",
+  "source_file_blob_sha": "c6d88d7ff042ebc7029862f5db3a728ab5d679ef"
+}

@@ -1,0 +1,57 @@
+{
+  "benchmark": "three-layer Robin CDF capture-rate curvature, kappa=4",
+  "target": "complete R(t)<0 proof on [1/6400,t_star)",
+  "direct_interval_cover": {
+    "interval": [
+      "1/6400",
+      "0.114"
+    ],
+    "initial_panels": 64,
+    "method": "adaptive bisection on interval evaluation of R=(log(1+z_T))''-(log(1+z_X))''",
+    "max_depth": 26,
+    "acceptance": "upper endpoint of R(I)<0 for every terminal interval"
+  },
+  "threshold_neighborhood": {
+    "T_hazard_interval": [
+      "0.114",
+      "0.116"
+    ],
+    "t_star_bracket": [
+      "0.115214306249",
+      "0.115214326249"
+    ],
+    "quantities": [
+      "A_T=-h_T'",
+      "A_min",
+      "A_max",
+      "H2_max=sup h_T''"
+    ],
+    "endpoint_identity": "h_T(t)-alpha=integral_t^t_star A_T(s) ds",
+    "bound": "R_T <= H2_max/(A_min*delta) - (A_min/A_max)^2/delta^2, delta=t_star-t",
+    "acceptance": "delta_max < (A_min/A_max)^2*A_min/H2_max; if H2_max<=0, automatic",
+    "X_component": "R_X<0 analytically for t>=0.0231"
+  },
+  "quadrature": {
+    "backend": "mpmath.iv",
+    "decimal_digits": 60,
+    "step": "1/24",
+    "cutoff": 8,
+    "nodes": 193,
+    "strip_width": "1/3",
+    "raw_moment_error": "<1e-6",
+    "error_source": "fresh trapezoid alias plus Gaussian tail bound from certify_interpolation.py"
+  },
+  "constants": {
+    "beta_T": "1/16",
+    "beta_X": "49/1936",
+    "L1": [
+      "14.2330872273413945531881",
+      "14.2330872274923016092321"
+    ],
+    "R1": [
+      "20.9567972007820985332003074125962705189067628747782692687681320121225473684",
+      "20.9567972007820985332003092437400530016302547319096070077518468121225495962"
+    ]
+  },
+  "arithmetic": "outward interval arithmetic for all time and spectral boxes; no spectral roots or residues recomputed"
+}

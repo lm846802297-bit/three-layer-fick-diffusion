@@ -1,0 +1,5 @@
+NOT RUN — the corrected 214-box Arb cover is prepared but has not been executed in this runtime.
+Reason: python-flint 0.9.0 is not installed and network/package installation is unavailable.
+The earlier archived 214-box summary was assembled before a real execution and must not be treated as native output or as a certificate. The claimed 214 accepted boxes and minimum lower bound 0.1906902045 are withdrawn pending an actual run.
+The corrected source removes the extra (1+c*h^2) factor and is retained for execution in a compatible Arb environment.
+Actual execution completed here: mpmath.iv 60-digit corrected CDF point diagnostic, 13/13 listed points passed. Its 1.3e-10 raw-moment radius is inherited; its contour alias/tail derivation was not re-run. No continuous interval conclusion follows.

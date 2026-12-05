@@ -1,0 +1,119 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifacts": {
+    "diagnostic_source": {
+      "path": "research/robin_first_edge_exponential_tilt_diagnostic.py",
+      "git_blob_sha1": "89fbc3128c65ac3995b00138f42e1f2376274154",
+      "sha256": "68200e8678c1130513238bee36ac0cc1f3b52e111b7db5a5f0cb9c423a8d9e57"
+    },
+    "input": {
+      "path": "research/robin_first_edge_exponential_tilt_input.json",
+      "git_blob_sha1": "fcf0a8cae0d4f064cc608ec765519a8351e696b7",
+      "sha256": "26d9c880790cd8f8cb6ff350c7022ef5ae2d796f7b2fb079aefc7cf8a069c6fd"
+    },
+    "output": {
+      "path": "research/robin_first_edge_exponential_tilt_output.txt",
+      "git_blob_sha1": "e0341e440154a51d87e2dcce7b66c786de7d2016",
+      "sha256": "b2b3ffafc1532845dc8c0ca912c74a3effce084b26c660852ea56d5196454c1a"
+    },
+    "root_refinement_source": {
+      "path": "research/robin_first_edge_exponential_tilt_root_refinement.py",
+      "git_blob_sha1": "220607d7542d04d26c488f64b36b309aadb1b7e7",
+      "sha256": "0a93524d5d33db2228cb57c4b7abb53d0134096319aeb9b0e455e6613d09e593"
+    },
+    "root_refinement_output": {
+      "path": "research/robin_first_edge_exponential_tilt_root_refinement_output.txt",
+      "git_blob_sha1": "25c8a6345cc8104d7b5cf80e4fd4e6effb075a98",
+      "sha256": "c090c14ab4455950f65345b1f773467aa50ee218d0dc8cb6089e0b528a715f64"
+    }
+  },
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "precision": "mpmath 60 decimal digits for residue calculations; roots seeded/refined from double-precision brentq brackets"
+  },
+  "spectral_data": {
+    "N_values": [
+      400,
+      800
+    ],
+    "roots": {
+      "global": "N+2",
+      "right_half": "N+1",
+      "left_half": "N+1"
+    },
+    "root_scan_step": "0.05",
+    "brentq": {
+      "xtol": "1e-13",
+      "rtol": "1e-14"
+    },
+    "finite_T_residue_product_factors": "N",
+    "rho2": "87.7085463258298894037361896932",
+    "local_generated_arrays_not_committed_to_repo": [
+      {
+        "path": "/mnt/data/robin_first_edge_q_spectral_N400.csv",
+        "sha256": "aa7fdf14fa10b300a729d2df45ec10e70d36372bd70094488bf1f622188173c4"
+      },
+      {
+        "path": "/mnt/data/robin_first_edge_q_spectral_N800.csv",
+        "sha256": "e21e4350638407a9c66f713c9d3b793507095d7ee56b63d8399e48c3cf38513f"
+      },
+      {
+        "path": "/mnt/data/robin_first_edge_q_constants_N400.json",
+        "sha256": "eca4fd99a0c5daddb5874931dee2738740008db896da5b98fdb868d4f3c9d964"
+      },
+      {
+        "path": "/mnt/data/robin_first_edge_q_constants_N800.json",
+        "sha256": "7028872e82a2bc0cb48c6592919a02478d671dc152c33ed86b60f0ac68921f67"
+      }
+    ]
+  },
+  "method": {
+    "exact_identity": "M_theta(rho2,t)=-exp(rho2*t)*R_{rho2,theta}''(t)/rho2",
+    "scalar_ratio_sign": "sign(Qratio-1)=sign(R_{rho2,theta}'')",
+    "finite_mode_evaluation": "residue expansion f_T=sum BT_i exp(-eta_i t), F_T=1-sum BT_i/eta_i exp(-eta_i t), exponential convolution evaluated termwise",
+    "root_refinement": "finite-mode point bisection of the cached N=800 finite-mode Q; spectral roots/residues are loaded from cached CSV; the collapsed bisection bracket is not an outward interval enclosure"
+  },
+  "results": {
+    "theta1_root_N400": "0.0176533967815958445",
+    "theta1_root_N800": "0.0176721692873908187104721613998864500233110412",
+    "N400_to_N800_root_shift": "1.8772505794974e-5",
+    "theta1_Qratio_N800": {
+      "0.01103": "0.9980048983089008043",
+      "0.014": "0.9977790103147521011",
+      "0.016": "0.9985555773370891964",
+      "0.017": "0.9993240211547341514",
+      "0.01765": "0.99997558514136622696",
+      "0.018": "1.000378220776224095",
+      "0.020": "1.003403012179701991",
+      "0.0231": "1.010568039965896957",
+      "0.025": "1.016372798612838075"
+    },
+    "fractional_interpolation_dehoog_samples": {
+      "theta05_t0140": "Qratio=0.9998112716003982",
+      "theta05_t0142": "Qratio=1.000122473117143",
+      "theta05_t0170": "Qratio=1.006611560939662",
+      "theta075_t0150": "Qratio=0.9990048599297217",
+      "theta075_t0160": "Qratio=1.000172026477615"
+    }
+  },
+  "scope": {
+    "established": "The exponential-tilt scalar criterion is algebraically identical to the previously archived first-spectral-edge curvature test. For theta=1, finite-mode diagnostics show it is positive only after the N=800 first-edge root near 0.01767217.",
+    "not_established": [
+      "outward interval enclosures of spectral roots and residues",
+      "infinite T-residue product tail",
+      "continuous theta-time enclosure of Qratio",
+      "monotonicity of the first-edge root as a function of theta",
+      "the weighted spectral integral averaged over theta on the remaining bridge",
+      "the original capture-rate unimodality theorem",
+      "a rigorous interval enclosure of the finite-mode root and its infinite-product limit"
+    ],
+    "interpretation": "The sufficient first-edge test does not close the full interval beginning at 0.01103; it fails at theta=1 below approximately 0.01767217. The theta=0.5 and 0.75 de Hoog values are exploratory finite-transfer-product samples only."
+  }
+}

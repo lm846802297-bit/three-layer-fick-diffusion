@@ -1,0 +1,65 @@
+{
+  "repository":"lm846802297-bit/three-layer-fick-diffusion",
+  "branch":"fix/first-edge-transfer-factor-2026-12-04",
+  "artifact":"Exploratory finite-mode point diagnostic for the original capture-rate logarithmic curvature",
+  "source":{
+    "path":"research/robin_capture_curvature_spectral_diag.py",
+    "local_sha256":"0e936e54dc463a5c66a9529a365a90ad8c58e0dd4a9efefd6019a3b8b7bed880",
+    "git_blob_sha1":"fb4c1aaa24891bc668864eee9eb5ccebef99e5ac"
+  },
+  "input":{
+    "path":"research/robin_capture_curvature_spectral_diag_input.json",
+    "local_sha256":"9bb3436460ee61ff8573c4e70f7fd3835f45cbec6d488dfb25fdf0113abe317c",
+    "git_blob_sha1":"9fcf54df59cd625654e50cc23d0548a5a2c4d570"
+  },
+  "native_output":{
+    "path":"research/robin_capture_curvature_spectral_diag_output.txt",
+    "local_sha256":"ca9eea3c5de0f1c702fb481ce542d7fd691b314cbc7eb4a43ecf5fb386e3d83f",
+    "git_blob_sha1":"3a395aedb3e8e51a2b9b6dd9843abcc790d5274a"
+  },
+  "report":{
+    "path":"research/ROBIN_CAPTURE_RATE_CURVATURE_FINAL_REDUCTION.md",
+    "local_sha256":"b7b9fc763c2e5e96abb39b5155bc214a0753b91394ba7f33295f0a018c1cacf2",
+    "git_blob_sha1":"9f083e0ea2427e7991a4f05f78eb275d1abf78a8"
+  },
+  "runtime":{
+    "os":"Linux 6.18.64 x86_64 with glibc 2.41",
+    "python":"3.13.5",
+    "mpmath":"1.3.0",
+    "numpy":"2.3.5",
+    "scipy":"1.17.0",
+    "visible_cpu_cores":5,
+    "memory_total_bytes":6236819456,
+    "cpu_model":"not exposed by runtime",
+    "gpu":"not used"
+  },
+  "computation":{
+    "mode_counts":[400,600,800],
+    "mpmath_decimal_digits":60,
+    "root_seed_step":"0.05",
+    "root_seed_method":"SciPy brentq in double precision, then mpmath findroot refinement",
+    "spectral_residues":"finite-product residues",
+    "wall_seconds_by_mode_count":{"400":4.885,"600":8.057,"800":11.767}
+  },
+  "results":{
+    "t_star_point_estimates":{
+      "N400":"0.10458365673368953931390970299",
+      "N600":"0.104596165127964210419845379375",
+      "N800":"0.104602427073135824224718772607"
+    },
+    "curvature_samples_negative":true,
+    "stronger_R_samples_negative":true
+  },
+  "scope":{
+    "status":"EXPLORATORY_ONLY",
+    "not_a_proof":true,
+    "limitations":[
+      "finite spectral truncation",
+      "floating-point root bracketing",
+      "no outward interval root or residue enclosures",
+      "no analytic infinite spectral tail bound",
+      "time samples do not form a continuous cover"
+    ],
+    "purpose":"identify a robust target and seed the rigorous final-curvature interval proof"
+  }
+}

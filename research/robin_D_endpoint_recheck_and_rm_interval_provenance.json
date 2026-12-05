@@ -1,0 +1,58 @@
+{
+  "repository":"lm846802297-bit/three-layer-fick-diffusion",
+  "branch":"research/Dprime-origin-certificate-2026-11-30",
+  "global_D_convexity_recheck":{
+    "source":{"path":"research/robin_Dsecond_global_convexity_certificate_recheck.py","git_blob_sha1":"5f946f9ec7e08ec56c1a9586a2c67d1d510cdd6d","local_execution_sha256":"89bdcd8fb6c0790c0e5e88d76a35ada76f011191ade950b28f8132acc3f23695"},
+    "spectral_dependency":{"path":"research/robin_Dprime_origin_certificate_replay.py","git_blob_sha1":"5cc6606b3a6acbc4e8453bd24f69e0997abe0dea","local_execution_sha256":"2fa57982d682203e77cd7c6b52371fc2a3968c5ebf95468fa7c1abce038487ce"},
+    "input":{"path":"research/robin_Dsecond_global_convexity_certificate_recheck_input.json","git_blob_sha1":"37b8b8b2d9fe1bb1a607b0b52829cbd5c44baee7","local_sha256":"9ad166ed5ffbf756dac47b064eddc9701592a4d559659769ee9eab0f043a0851"},
+    "native_output_summary":{"path":"research/robin_Dsecond_global_convexity_certificate_recheck_output.txt","git_blob_sha1":"39d7db0342754598211ae59d116f264e04372f64","local_raw_sha256":"b8d322cdab21aab63f110e364bd37e960684a604047a4c0c9c329a1b66c964c7"},
+    "symbolic_checker":{"path":"research/robin_Dsecond_derivative_identity_check.py","git_blob_sha1":"426fd22f80d4f4234ad053304833aab30727cc04","local_execution_sha256":"4e58ab9669835d2bdae2b077871d6796d530467e4a2462daa92d1b19b05566d1"},
+    "symbolic_output":{"path":"research/robin_Dsecond_derivative_identity_check_output.txt","git_blob_sha1":"52948e68245c6f924d2b31b749d3013775a936ce","local_sha256":"1732474e9141db451334ee1794dd1312790f06d9132ed5f3e2598814e0d1565e"},
+    "detailed_report":{"path":"research/ROBIN_D_ENDPOINT_RECHECK_AND_RM_INTERVAL_CERTIFICATE.md","git_blob_sha1":"81306c4db5607b9a1eae3984c8ca49ad36f0f72f"},
+    "results":{
+      "endpoint_boxes":290,
+      "endpoint_min_same_box_margin":"2.827602139275431698588869972942896132416e12",
+      "bridge_boxes":11,
+      "bridge_minimum_Dsecond_lower":"2.391749453770368891564475252901983865922e13",
+      "Dsecond":"strictly positive on (0,z_star)",
+      "Dprime_zero":"strictly negative",
+      "unique_D_root_interval":["0.00544947856263531526201977653670049939194086619","0.00544947856263531526202655280027853379465341277"]
+    },
+    "derivative_audit":{
+      "corrected_formula":"h_X^(5)=r5-6*r0*r4-15*r1*r3-10*r2^2+30*r0^2*r3+120*r0*r1*r2+30*r1^3-120*r0^3*r2-270*r0^2*r1^2+360*r0^4*r1-120*r0^6",
+      "exact_symbolic_checks":"C_Z''', C_Z'''', h_X'''', h_X''''' all passed",
+      "effect":"The corrected fifth-derivative Taylor remainder changes the bridge minimum to 2.39174945377e13; it remains strictly positive."
+    }
+  },
+  "aligned_branch_bias_root":{
+    "source":{"path":"research/robin_sign_bias_rm_interval_certificate.py","git_blob_sha1":"666bcbb89cd8c1113aae86f46723f2a419dcfe9f","local_execution_sha256":"2de2548618850949e90c1e9a98948b9a205363d5d2dcd8da503d718863201cfd"},
+    "input":{"path":"research/robin_sign_bias_rm_interval_certificate_input.json","git_blob_sha1":"a6d851d23dae360599a0e7d3067d6dd00cbd07da","local_sha256":"cf2392410a0f894fb7c3c43a41a782a6173120bab950a3ea3bb9eb3cdd6a2935"},
+    "native_output_summary":{"path":"research/robin_sign_bias_rm_interval_certificate_output.txt","git_blob_sha1":"f49d7755e2f7537f9b22ec0709acb9dc80ea5fae","local_raw_sha256":"e8c9ef38d351e75493e393c4f43857dcb87335fde02c2c907231d1f6bae96dc1"},
+    "results":{
+      "initial_bracket":["0.01025","0.0103"],
+      "bisection_iterations":57,
+      "r_m_interval":["0.0102512769475528722366852729663833088125102221965789794921875","0.01025127694755287223703221766157867023139260709285736083984375"],
+      "width":"3.46944695195361418882384896278e-22",
+      "G_lower_strictly_positive":true,
+      "G_upper_strictly_negative":true,
+      "direct_product_difference_signs_agree":true,
+      "uniqueness":"Analytic consequence of L''=-D and the unique D crossing"
+    },
+    "report":{"path":"research/ROBIN_SIGN_BIAS_UNIQUE_REVERSAL_THEOREM.md","git_blob_sha1":"391ba6af76c6be477e464033299fba68af5d4bf8"}
+  },
+  "runtime":{
+    "platform":"Linux-6.18.57-x86_64-with-glibc2.41",
+    "python":"3.13.5",
+    "mpmath":"1.3.0",
+    "numpy":"2.3.5",
+    "scipy":"1.17.0",
+    "interval_engine":"mpmath.iv",
+    "interval_digits":60,
+    "root_refinement_digits":90,
+    "cpu":"AMD EPYC 9V74 80-Core Processor; 5 visible cores",
+    "gpu":"not used",
+    "endpoint_recheck_wall_seconds":17.137163162231445,
+    "branch_bias_root_wall_seconds":1.066226342
+  },
+  "status":"PASS_CORRECTED_GLOBAL_D_CONVEXITY_AND_RM_INTERVAL_ISOLATION"
+}

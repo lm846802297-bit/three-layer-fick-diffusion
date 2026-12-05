@@ -1,0 +1,59 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "result": "Exact finite double-spectral evaluation of five polynomial projection moments",
+  "source": {
+    "path": "research/robin_first_edge_spectral_moment_exact_sum_check.py",
+    "sha256": "64dbe4b8c045359f226d418621615a9fdb3f7de7b70f3f217e15d3c446f014fa",
+    "git_blob_sha1": "df51d8d9476162f1e9e2a31636fe7fa1fcbc52fe"
+  },
+  "input": {
+    "path": "research/robin_first_edge_spectral_moment_exact_sum_check_input.json",
+    "sha256": "1eb975c7e9d59a36b121449217f3ea3241c72ca0859139c81a828f5c2cc1ffac",
+    "git_blob_sha1": "11f4e3436b098c97e03d098157f72ff0d8419440"
+  },
+  "output": {
+    "path": "research/robin_first_edge_spectral_moment_exact_sum_check_output.txt",
+    "sha256": "6dad934d57f073fab81c4336b8d984d5909566c41ec4636166843a318f032ac1",
+    "git_blob_sha1": "0a13e185d038937c4f75a4d7e1160817e3636ab4"
+  },
+  "reused_artifacts": [
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction.py",
+      "git_blob_sha1": "b80c5cb18a49ddb93fa5c2f0646b71dbf73f75a6"
+    },
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction_input.json",
+      "git_blob_sha1": "b855d064dd155b86ce1ed4c5966c53b2c77a1849"
+    },
+    {
+      "path": "research/robin_first_edge_theta1_variance_reduction_output.txt",
+      "git_blob_sha1": "cc2e474dcf178ec0e0499530c467e00358b427d1"
+    }
+  ],
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "precision_digits": 60,
+    "cpu": "Intel Xeon Platinum 8573C",
+    "visible_cpu_cores": 5,
+    "gpu": "not used"
+  },
+  "finite_mode_results": {
+    "modes": 100,
+    "t_edge": "0.017541601912398413703978424425844658",
+    "fT": "19.4181806081782370248149886406",
+    "variance_lower": "33215.610536521831167306518836148",
+    "gauss_check": "33215.61053587935",
+    "difference": "6.42481167307e-7"
+  },
+  "status": "PASS_FINITE_MODE_IDENTITY_CHECK_ONLY",
+  "scope": "The finite-mode moment identity is verified; infinite spectral tails and root isolation are not interval certified.",
+  "report": {
+    "path": "research/ROBIN_FIRST_EDGE_EXACT_SPECTRAL_MOMENT_REDUCTION.md",
+    "git_blob_sha1": "9f872f9454af590b717a9df0dc954bb98ceb6a31"
+  }
+}

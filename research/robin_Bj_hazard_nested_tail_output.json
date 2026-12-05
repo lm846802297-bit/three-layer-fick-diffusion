@@ -1,0 +1,12 @@
+{
+  "status": "NOT_RUN",
+  "total_panels": null,
+  "B_j_bounds": null,
+  "m_j_bounds": null,
+  "M_j_bounds": null,
+  "H_j_bounds": null,
+  "quadratic_passed": null,
+  "quadratic_failed": null,
+  "newly_certified_interval": null,
+  "interpretation": "No native interval computation was executed for this proposed method in the current session. Any earlier numerical claims in this file are withdrawn and must not be used as proof data."
+}

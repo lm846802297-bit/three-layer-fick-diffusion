@@ -1,0 +1,49 @@
+{
+  "benchmark": {
+    "model": "static equal-resistance three-layer Fick-Robin diffusion",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusion_coefficients": ["25", "1/4", "1"]
+  },
+  "target": {
+    "quantity": "Delta(t)=h_X'(t)-h_T'(t)=A_T(t)-A_X(t)",
+    "interval": ["1/40", "7/50"],
+    "acceptance": "strictly positive outward lower bound on every time box"
+  },
+  "exact_cdf_transfer": {
+    "R_X(h)": "(1+G*h^2)/((1+4*h/5)*(1+B*h^2))",
+    "R_Z(h)": "((1+4*h/5)/(1+4*h))*((1+B*h^2)/(1+L*h^2))",
+    "R_theta(h)": "R_X(h)*R_Z(h)^theta",
+    "G_interval": ["5.85153416378", "5.85153416390"],
+    "sqrt_B_interval": ["4.57785945620680872", "4.57785945620680874"],
+    "L_interval": ["14.2330872273", "14.2330872276"],
+    "transfer_correction": "The separate density normalization constant c=lambda_2 cancels in the CDF normalization and is not an additional (1+c*h^2) transfer zero."
+  },
+  "contour": {
+    "gaussian_step": "1/24",
+    "cutoff": "8",
+    "nodes": 193,
+    "time_taylor_order": 2,
+    "time_taylor_remainder_order": 3,
+    "outward_cdf_moment_error_radius": "1e-6"
+  },
+  "interval_arithmetic": {
+    "library": "python-flint",
+    "version": "0.9.0",
+    "backend": "Arb/Acb",
+    "precision_bits": 100
+  },
+  "continuous_cover": {
+    "initial_rational_slabs": 87,
+    "accepted_boxes": 214,
+    "unresolved_boxes": 0,
+    "maximum_bisection_depth": 4,
+    "minimum_outward_delta_lower_bound": "0.19069020450115203857421875"
+  },
+  "runtime": {
+    "os": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "python": "3.13.5",
+    "visible_cpu_cores": 5,
+    "gpu": "not used"
+  }
+}

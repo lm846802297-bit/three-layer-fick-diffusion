@@ -1,0 +1,4 @@
+A_minus_C_covariance_identity PASS 0
+first_edge_covariance_threshold PASS 0
+gamma_equivalent_form PASS 0
+STATUS ALL_FIRST_EDGE_COVARIANCE_IDENTITIES_PASS

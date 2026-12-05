@@ -1,0 +1,63 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "archived_source": {
+    "path": "research/robin_D_convexity_exploration.py",
+    "git_blob_sha1": "afa3aa30776e6503e5b5680fe2624e2b844d0004",
+    "note": "Archived reconstruction based on the corrected local score-bias source plus the D-derivative scan extension; local executed file fingerprint is recorded separately."
+  },
+  "executed_local_source": {
+    "path": "/tmp/robin_D_convexity_exploration.py",
+    "sha256": "80ebd4ed09a8187ed56be44e490bb7760c5b1262290753eb369116a346d71d5c"
+  },
+  "input": {
+    "path": "research/robin_D_convexity_exploration_input.json",
+    "sha256": "ace91c0dda1316839e3a391cf44e1c3dee94374eb168fe152b596b1c056d49b6"
+  },
+  "archived_output": {
+    "path": "research/robin_D_convexity_exploration_output.txt",
+    "note": "Concise native-output transcription; full local run output retained in the execution session."
+  },
+  "executed_local_output": {
+    "path": "/tmp/robin_D_convexity_exploration_output.txt",
+    "sha256": "6e739fd5ce4a685d8254ffd8c266ce7d11fbdb19b268c2ad7d6ff64f31c351a2"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux x86_64 container",
+    "wall_seconds": 19.04,
+    "max_rss_kib": 128140,
+    "gpu": "not used"
+  },
+  "method": {
+    "X_modes": 100,
+    "Z_right_modes": 100,
+    "precision_digits": 60,
+    "root_seeds": "floating scan refined with mpmath findroot",
+    "D_second_scan_points": 475,
+    "D_second_scan_interval_fraction": [
+      0.002,
+      0.95
+    ],
+    "interval_arithmetic": false,
+    "infinite_tail_enclosure": false
+  },
+  "results": {
+    "a": "0.01443071800683619968012010550743145847252",
+    "z_star": "0.0110231554306793050395557022530066794233",
+    "G_star": "-1419869.242619286935120962124585979498222",
+    "D_prime_at_zero": "-2839738.485238573870241924249171958996444",
+    "D_minimum_location": "0.00375048787927124709845759260011",
+    "D_at_minimum": "-8138.72187902499375437560218762",
+    "D_zero": "0.00544947856263531526202299482321",
+    "D_zero_over_z": "0.4943664812589410816206169",
+    "min_sampled_D_second": "3360689.778948985400674548",
+    "min_sampled_D_second_over_r": "152437738907.1198986150185",
+    "D_third_at_zero": "152426431132.137679781960781446",
+    "sampled_D_second_sign_changes": 0
+  },
+  "status": "EXPLORATORY_ONLY"
+}

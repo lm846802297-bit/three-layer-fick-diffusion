@@ -1,0 +1,5 @@
+Full-transfer projection, edge [0.0176909868002 +/- 4.01e-14] compact cut [0.0015000000000000000000000000000 +/- 2.73e-33] cells 16384
+Moments m0, mP, mP2, mq, mqP [0.996 +/- 7.87e-4] [5.3e+1 +/- 0.579] [3.6e+4 +/- 2.56e+2] [5.3e+1 +/- 0.555] [3.6e+4 +/- 2.61e+2]
+Projection, compact curvature integral [3.3e+4 +/- 4.39e+2] [4.8e+4 +/- 4.69e+2]
+Left/right endpoint upper bounds and Gamma 56.731122910976409912109375000 66.565658688545227050781250000 [1.6147e+4 +/- 0.272]
+Full first-edge projection margin, lower and upper [891.21838013154464963605505545 +/- 2.75e-27] [1753.5379220626969933860550555 +/- 4.73e-26]

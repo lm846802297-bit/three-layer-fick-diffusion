@@ -1,0 +1,34 @@
+{
+  "repository":"lm846802297-bit/three-layer-fick-diffusion",
+  "branch":"research/Dprime-origin-certificate-2026-11-30",
+  "theorem":"Unique maximum and unique nonzero sign reversal of the aligned-time branch bias m(r)=tanh(L(r)/2).",
+  "analytic_dependencies":{
+    "global_D_report":{"path":"research/ROBIN_D_GLOBAL_CONVEXITY_CERTIFICATE.md","git_blob_sha1":"d84679b7c8b641abf916741b7fa04a04d9d436a1"},
+    "endpoint_recheck_report":{"path":"research/ROBIN_D_ENDPOINT_RECHECK_AND_RM_INTERVAL_CERTIFICATE.md","git_blob_sha1":"81306c4db5607b9a1eae3984c8ca49ad36f0f72f"},
+    "Z_curvature_single_zero":{"path":"research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md","git_blob_sha1":"c21272364f23781322e8ed36118d70e83dab4c8e"},
+    "X_score_unique_minimum":{"path":"research/ROBIN_PSI_X_LATE_SINGLE_CROSSING_CERTIFICATE.md","git_blob_sha1":"0aafdfae13f959b3b89f4c38a93086171013437f"}
+  },
+  "new_report":{"path":"research/ROBIN_SIGN_BIAS_UNIQUE_REVERSAL_THEOREM.md","git_blob_sha1":"391ba6af76c6be477e464033299fba68af5d4bf8"},
+  "numerical_isolation":{
+    "source":{"path":"research/robin_sign_bias_rm_interval_certificate.py","git_blob_sha1":"666bcbb89cd8c1113aae86f46723f2a419dcfe9f"},
+    "input":{"path":"research/robin_sign_bias_rm_interval_certificate_input.json","git_blob_sha1":"a6d851d23dae360599a0e7d3067d6dd00cbd07da"},
+    "output":{"path":"research/robin_sign_bias_rm_interval_certificate_output.txt","git_blob_sha1":"f49d7755e2f7537f9b22ec0709acb9dc80ea5fae"},
+    "provenance":{"path":"research/robin_D_endpoint_recheck_and_rm_interval_provenance.json"},
+    "r_m_interval":[
+      "0.0102512769475528722366852729663833088125102221965789794921875",
+      "0.01025127694755287223703221766157867023139260709285736083984375"
+    ],
+    "width":"3.46944695195361418882384896278e-22",
+    "endpoint_signs":"G and direct product difference are positive at lower endpoint and negative at upper endpoint"
+  },
+  "results":{
+    "D_sign_change":"unique at r_D",
+    "L_second_derivative":"positive on (0,r_D), negative on (r_D,z_star)",
+    "L_prime_zero":"unique r_L in (r_D,z_star)",
+    "L_nonzero_zero":"unique r_m in (r_L,z_star), interval-isolated above",
+    "m_sign":"positive on (0,r_m), negative on (r_m,z_star)",
+    "m_maximum":"unique at r_L"
+  },
+  "scope":"This is an aligned-time conditional-branch theorem. It does not prove positivity of the full interpolation-score covariance or global single-peakedness of the separate time-dependent ratio r(t).",
+  "status":"ANALYTIC_THEOREM_AND_INTERVAL_ROOT_CERTIFICATE_PASS"
+}

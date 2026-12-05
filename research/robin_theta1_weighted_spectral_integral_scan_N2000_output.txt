@@ -1,0 +1,27 @@
+THETA1_WEIGHTED_SPECTRAL_INTEGRAL_SCAN_N2000
+Domain: theta=1, t in [0.01103,0.01769], 31 equally spaced time points.
+Spectral truncation: 2000 X/Z modes, 2000 spectral bands.
+Numerics: mpmath 60 dps for finite spectral roots/residues; NumPy double-precision band integration; 6-point Gauss-Legendre per band; chunks of 100 bands; 5.71 s for 9-point sparse cross-check and 19.60 s for 31-point scan.
+All values are finite-mode point diagnostics.
+
+Across 31 time points:
+min Q_{rho3}(t) = 369.8703648295 at t=0.01103.
+min J_2000(t) = 16486.4656881 at t=0.01769.
+min B_2(t) = -370.3620861947 at t=0.01103.
+min B_3(t) = 2131.159387294 at t=0.01103.
+min [B_2(t)+B_3(t)] = 1760.797301099 at t=0.01103.
+max B_2(t) = 181.7726217788 at t=0.01769.
+
+The first spectral band can be negative at early bridge times, but the second band dominates it by a factor exceeding 5.7 at the worst sampled point. The first band becomes positive near t=0.0148.
+
+The second-edge tilt identity is
+M_1(u,t) = -exp(u*t) Q_{u,1}(t)/u.
+The one-crossing property of H implies
+M_1(rho3,t)<0 => M_1(u,t)<0 for all u>=rho3.
+Thus Q_{u,1}(t)>0 on all later bands. If this second-edge positivity is certified continuously, all bands j>=3 contribute positively; it then suffices to certify B_2+B_3>0 on the time bridge.
+
+Representative point values:
+t=0.01103: Qrho2=-697.2056132, Qrho3=369.8703648, B2=-370.3620862, B3=2131.1593873, B2+B3=1760.7973011, J2000=68168.4246646.
+t=0.01769: Qrho2=0.4780344437, Qrho3=1498.2360863, B2=181.7726218, B3=2156.3562827, B2+B3=2338.1289045, J2000=16486.4656881.
+
+STATUS: POSITIVE FINITE-MODE DIAGNOSTIC; NOT A CONTINUOUS INTERVAL CERTIFICATE.

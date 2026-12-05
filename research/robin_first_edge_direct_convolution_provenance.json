@@ -1,0 +1,26 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifacts": {
+    "research/robin_first_edge_direct_convolution_identity_check.py": "ae3f451a809932f9c6b292e0295e98627be0cfea",
+    "research/robin_first_edge_direct_convolution_identity_check_output.txt": "c0b13df11ba4777ada118c67822576e53185c820",
+    "research/ROBIN_FIRST_EDGE_DIRECT_CONVOLUTION_IDENTITIES.md": "b94445c599d2176815037e7e821a4d2bd33b69ca"
+  },
+  "symbolic_verification": {
+    "tool": "SymPy",
+    "checks": [
+      "R_rho second-order ODE identity",
+      "single spectral mode K_rho identity"
+    ],
+    "result": "PASS"
+  },
+  "analytic_identities": {
+    "density_derivatives": "f_T^(k)(t)=int_0^t f_X^(k)(u) f_Z(t-u) du for k=0,1,2, using f_X(0+)=f_X'(0+)=0",
+    "first_edge_kernel": "K_rho(w)=int_0^w exp[-rho(w-v)] f_Z(v) dv",
+    "first_edge_ratio": "R_rho=I_rho/F_T; R'=h_T-(rho+h_T)R",
+    "curvature": "R''=[(rho+h_T)^2+A_T]R-[h_T(rho+h_T)+A_T]"
+  },
+  "caveat": "Direct convolution removes the T-residue product but does not remove the need to bound X/Z spectral tails. Near w=0 the spectral expansion of K_rho may have cancellation; use the short-time reflection/image representation rather than a crude termwise absolute bound.",
+  "scope": "Exact identities verified. No numerical interval certificate of the theta=1 edge root or variance inequality is claimed.",
+  "status": "DIRECT_CONVOLUTION_IDENTITIES_VERIFIED"
+}

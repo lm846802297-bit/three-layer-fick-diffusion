@@ -1,0 +1,80 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Full-domain curvature coverage audit with tail-average alternative, 2026-12-05",
+  "status": "AUDIT_GAP_IDENTIFIED",
+  "local_sha256": {
+    "script": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+    "output": "8a26bea34acd6581fa3de1cb0fadbb415cb027e6e7ac39ad45ad3981e4cd63dd"
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "workers": 5,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not used"
+  },
+  "replay_checks": [
+    "all 440 tail-average panel bounds are positive where required",
+    "all 440 exact rational quadratic minima were recomputed and match stored P_min",
+    "compact rational CSV matches all raw per-panel bounds",
+    "all five native chunk logs report PASS_CHUNK",
+    "32 independent direct-cumulant midpoint checks pass",
+    "all nine SHA-256 manifest entries match exact local artifact bytes",
+    "canonical full-domain interval endpoints are exactly adjacent as rationals"
+  ],
+  "repository_evidence": {
+    "canonical_full_domain_output": "a649f4fec51d76a8086fa9caa42544091d1e1733",
+    "canonical_full_domain_provenance": "9f816e3cab0ea9d405447ccd972c94cd5636e6b4",
+    "direct_cover_csv": "68f9e921de571d0eafcba979005a88f72e884878",
+    "T_shape_cover_csv": "7c934a2b4de660e4eb3c2b484e41d3791a4ccd54",
+    "threshold_output": "cfa53c054aee8b2cb6892d17d3f52544c859bc7b",
+    "threshold_provenance": "70a6c94420f4ab952a02673cccec4d4633c97c31",
+    "tail_average_driver": "bd0964c82999148cb68454ba8fd306e7c6f2e14a",
+    "tail_average_input": "40c0303661881364494b5610e0adba26bb289564",
+    "tail_average_output": "c64ab9505094eceabf8b3f87500c5e3327f2d7fa",
+    "tail_average_csv": "6a9b562829c6cf39ca61ffe90243be2884459945",
+    "tail_average_provenance": "201cd78ea4978f86aa73b0c8b66e2ba36be75466",
+    "full_domain_output": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
+    "canonical_remaining_interval_report": "bd5b1310aa701b540d8e5a81c555b41d0554836b"
+  },
+  "scope": {
+    "theorem": "R(t)<0 for every 0<t<t_star",
+    "t_star_bracket": [
+      "0.115214306249",
+      "0.115214326249"
+    ],
+    "full_domain_closed": true,
+    "tail_average_role": "independent alternative direct-curvature certificate on [0.07,0.114]",
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  },
+  "native_execution": {
+    "script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+    "output_sha256": "8a26bea34acd6581fa3de1cb0fadbb415cb027e6e7ac39ad45ad3981e4cd63dd",
+    "description": "Exact local audit source and output from the ChatGPT Linux execution."
+  },
+  "repository_reproduction": {
+    "script_git_blob_sha1": "77d260b5264e8b8ab8d185284d91846d86d9e91c",
+    "output_git_blob_sha1": "76d7d6223125ad44cadebc0d7923c0a28339ad90",
+    "description": "The committed audit script verifies the compact 440-panel rational CSV, exact quadratic minima, SHA-256 manifest, and—when run in a full repository checkout—the 1210-panel direct cover, 440-panel T-shape cover, threshold certificate, and exact interval adjacency. It does not require uncommitted raw chunk files."
+  },
+  "coverage": {
+    "full_domain_theorem": "R(t)<0 for every 0<t<t_star",
+    "canonical_remaining_interval": "[1/256,0.114]",
+    "lower_subinterval_already_closed_by": "1210-panel direct total-curvature cover on [1/256,0.07]",
+    "upper_subinterval_primary_method": "440-panel T-shape cover on [0.07,0.114]",
+    "upper_subinterval_independent_method": "440-panel tail-average quadratic cover on [0.07,0.114]",
+    "threshold_interval": "[0.114,t_star)"
+  },
+  "audit_correction": "The previous PASS status did not check the documented lower saddle-parameter bound u>=0.65 for the 1.3e-10 moment error radius, nor the global sign of h_T-alpha after t_star.",
+  "required_checks": [
+    "X-component u-domain validation for every direct-curvature panel",
+    "global late-time sign proof for h_T-alpha",
+    "spectral-product orientation comparison against the CDF contour factor"
+  ]
+}

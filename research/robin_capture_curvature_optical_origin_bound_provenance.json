@@ -1,0 +1,124 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Corrected optical-origin continuous final-curvature bound",
+  "status": "PASS_SHORT_TIME_ORIGIN_NEIGHBORHOOD",
+  "execution": {
+    "arithmetic": "fractions.Fraction exact rational arithmetic; Decimal 80-digit output"
+  },
+  "repository_blobs": {
+    "source": {
+      "path": "research/robin_capture_curvature_optical_origin_bound.py",
+      "git_blob_sha1": "81a91fd4359b1a9d70b887d54c3c9b3de93c7133"
+    },
+    "input": {
+      "path": "research/robin_capture_curvature_optical_origin_bound_input.json",
+      "git_blob_sha1": "928663125d672085e6f7cb56164f3f3b296b6b6d"
+    },
+    "output": {
+      "path": "research/robin_capture_curvature_optical_origin_bound_output.txt",
+      "git_blob_sha1": "31ce5a1d1066117e3faab3a6c294a42b63187127"
+    },
+    "corrected_mainpath": {
+      "path": "research/robin_elasticity_optical_mainpath_bounds.py",
+      "git_blob_sha1": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7"
+    },
+    "corrected_first_reflection": {
+      "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds.py",
+      "git_blob_sha1": "20d787f56784b7a0e1dce6b93c5f6793517db23c"
+    },
+    "corrected_complete_reflection": {
+      "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
+      "git_blob_sha1": "a810ee114e17bf6303e7e7e5b13116706aa56c36"
+    },
+    "analytic_report": {
+      "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
+      "git_blob_sha1": "f0722391340bc6c56b0b998cf111e313cc28cc35"
+    },
+    "final_reduction": {
+      "path": "research/ROBIN_CAPTURE_RATE_CURVATURE_FINAL_REDUCTION.md",
+      "git_blob_sha1": "e746b15c668bc3213540183261a097a55c73f2d1"
+    }
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "memory_total_kib": 6090644,
+    "libraries": "Python standard library only",
+    "gpu": "not used"
+  },
+  "fixed_domain": {
+    "time_interval": "0<t<=1/6400",
+    "beta_T": "1/16",
+    "beta_X": "49/1936",
+    "beta_min": "49/1936",
+    "sqrt_beta_min": "7/44",
+    "L1": [
+      "14.2330872273413945531881",
+      "14.2330872274923016092321"
+    ],
+    "R1": [
+      "20.9567972007820985332003074125962705189067628747782692687681320121225473684",
+      "20.9567972007820985332003092437400530016302547319096070077518468121225495962"
+    ]
+  },
+  "method": {
+    "transfer_log_coefficients": "all-order linear denominator terms included",
+    "Cauchy_bound": "|c_n(theta)|<=9*8^n",
+    "finite_Bernstein_order": 16,
+    "Cauchy_tail_start": 32,
+    "first_reflection_length": "5/33",
+    "minimum_reflection_gamma": "65/2178",
+    "reflected_path_coefficient_sum_upper": 1009,
+    "exponential_series_terms": 500
+  },
+  "results": {
+    "mainpath_W0_to_W3": [
+      "0.0039425538447797077514025470642541620677137905540825614164475437344634180544226435",
+      "25.400460269244743628958165618184641318040765816810072731165096639844445108315571",
+      "2174.3543947681006621100620616089115171904583051007480644138188976915061212407392",
+      "438808.68834307570432459873021924366290500936385638601355217546453603137242848841"
+    ],
+    "reflected_W0_to_W3": [
+      "2.6740849839304667009462556447245773595978800877202074189628241253870857739053115e-82",
+      "3.3031595141063200352494811767353097453304987537465496287444027769923155795947753e-76",
+      "4.0801133752423234663559631963767870799694096983336720776741461291307565552715460e-70",
+      "5.0396848339211950404668304394154852954818922171249964682752167632642031066514059e-64"
+    ],
+    "z_T_second_upper": "-22.748487439919630202825523203004344954873280612218519281615072301740430829593775",
+    "z_X_second_lower": "1185.2922681819690801702399937154401579174772023844210274918783337285229239391999",
+    "z_X_prime_abs_upper": "20.080935915366442635054397291983263758153652051367949799700132338311893715588576",
+    "phi_T_upper": "-22.719816830184660757954292747295326728440563847715350377953682092087218939536456",
+    "phi_X_lower": "775.84949217373791461423605084406604209719691900313445904229843654915111102749233",
+    "final_R_upper": "-798.56930900392257537219034359136136882563748285084980942025211864123832996702878"
+  },
+  "acceptance": {
+    "exact_fraction_assertions_passed": true,
+    "z_T_abs_upper": "0.0012619208134142522317750165707391168374348371707338675797526800789167322636035358",
+    "z_X_abs_upper": "0.0031120238726804674477445108662415077199365484991212753213860818061717428507901322",
+    "statement": "R(t)<-798.56 for every 0<t<=1/6400"
+  },
+  "scope": {
+    "certified": "continuous short-time origin neighborhood",
+    "pending": "compact interval from 1/6400 to the threshold-side neighborhood",
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  },
+  "origin_limit": {
+    "source": {
+      "path": "research/robin_capture_curvature_origin_limit.py",
+      "git_blob_sha1": "02f91f965dbd29fd9b6654c6447bcc2d7efcd803"
+    },
+    "output": {
+      "path": "research/robin_capture_curvature_origin_limit_output.txt",
+      "git_blob_sha1": "3775dfa202c192d61b6eaae6136061c1f79158ad"
+    },
+    "result_interval": [
+      "-988.932053916708542295371007065215731541325539703148422438616688627230244392579097237",
+      "-988.9320539167085422953708140772287000713801630467426070435105920394749311836974542003"
+    ]
+  },
+  "hashing": "Exact repository file contents are identified by the Git blob SHA-1 values recorded below."
+}

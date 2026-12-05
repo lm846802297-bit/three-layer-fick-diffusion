@@ -1,0 +1,31 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "benchmark": {
+    "kappa": "4",
+    "widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "diffusion": [
+      "25",
+      "1/4",
+      "1"
+    ],
+    "source": "1/2"
+  },
+  "threshold_definition": "g_T(t)=h_T(t)-(lambda_2-L_1)=L_1+(u_T^2+m_1)/t",
+  "target_bracket": [
+    "0.10462124",
+    "0.10462125"
+  ],
+  "quadrature": {
+    "nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "0.65<=u_T<=4"
+  },
+  "acceptance": "g_T(lower)>0, g_T(upper)<0, and A_T=-h_T_prime>0 at both endpoints"
+}

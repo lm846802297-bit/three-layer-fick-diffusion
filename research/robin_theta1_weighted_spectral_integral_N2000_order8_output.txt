@@ -1,0 +1,22 @@
+THETA1_WEIGHTED_SPECTRAL_INTEGRAL_N2000_ORDER8_CROSSCHECK
+N=2000 spectral bands; 8-point Gauss-Legendre per band; 100-band chunks.
+The same nine sparse times were evaluated independently from the 31-point order-6 scan.
+At t=0.01103:
+Qrho3=369.8703648295
+J2000=68168.43078716
+B2=-370.3620861980
+B3=2131.159387291
+B2+B3=1760.797301093
+At t=0.014:
+J2000=33450.44983645
+B2=-64.51311040739
+B3=2472.301772431
+B2+B3=2407.788662023
+At t=0.01769:
+Qrho3=1498.236086270
+J2000=16486.46725542
+B2=181.7726217786
+B3=2156.356282152
+B2+B3=2338.128903930
+All nine order-8 results agree with the order-6 2000-mode scan to the displayed precision.
+STATUS: QUADRATURE_ORDER_CROSSCHECK_PASS; finite-mode point diagnostics only.

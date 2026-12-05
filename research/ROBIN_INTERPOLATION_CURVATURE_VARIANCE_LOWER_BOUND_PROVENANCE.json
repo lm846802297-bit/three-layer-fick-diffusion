@@ -1,0 +1,24 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_CURVATURE_VARIANCE_LOWER_BOUND.md",
+    "git_blob_sha1": "ec5764c8bb027d433edf6648562d6efdee9e5b66"
+  },
+  "method": "Independent-copy variance identity, two separated Robin spectral bands, the right-half Prüfer phase-cell bound, and Laplace/Weyl asymptotics.",
+  "results": {
+    "two_band_bound": "Var_{nu_r}(U) >= (a2-b1)^2 w1(r)w2(r)/Pi_Z(r)^2 for m>=1 on disjoint bands [a1,b1],[a2,b2].",
+    "explicit_count_envelope": "m(u) <= sqrt(u)/(2 pi) + 1/2 + sqrt(c)/(2 pi), derived from (2j-1)pi<k_Rj<2j pi and active interval inclusion.",
+    "explicit_variance_bound": "Substitute Pi_Z(r) <= (1/(2pi))*Gamma(3/2) r^(-3/2) + (1/2+sqrt(c)/(2pi)) r^(-1) into the two-band inequality.",
+    "small_r_variance": "Var_{nu_r}(U)=3/(2r^2)+O(r^(-3/2)).",
+    "zero_history_weight": "I(r)= -delta_ell C_theta'(z_theta)/(6 sqrt(pi)) r^(3/2)[1+o(1)].",
+    "correction_integrand": "I(r)Var_{nu_r}(U)= -delta_ell C_theta'(z_theta)/(4 sqrt(pi)) r^(-1/2)[1+o(1)]>0."
+  },
+  "limitations": [
+    "The first two spectral band endpoints are retained symbolically in the bound; no new root calculation was run.",
+    "A finite-r lower bound for I(r) is still needed.",
+    "The resulting one-dimensional inequality has not been verified uniformly in theta.",
+    "The tangential zero-pair exclusion and final Green-Stein signed-area inequality remain open."
+  ],
+  "computation": "No spectral roots were recomputed and no numerical scan was performed."
+}

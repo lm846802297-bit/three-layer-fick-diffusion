@@ -1,0 +1,38 @@
+{
+  "benchmark": {
+    "theta_interval": ["0", "1"],
+    "saddle_interval": ["4", "+infinity"],
+    "d_theta": "7/22 + 2*theta/11",
+    "time_mapping": "t=d_theta^2/(4*u^2)",
+    "first_reflection_length": "5/33",
+    "first_reflection_coefficient": "9/11",
+    "reflection_factor": "n1^(theta-1) = (1-(9/11)*w(h)*exp(-5*q/33))^(theta-1)"
+  },
+  "subdivision": {
+    "theta_boxes": 10000,
+    "theta_box_width": "1/10000",
+    "worst_saddle_endpoint": "u=4",
+    "series_cutoff_n": 32,
+    "exponential_lower_series_order": 40
+  },
+  "analytic_bounds": {
+    "t_over_sqrt_beta_shift_upper": "1/64",
+    "coefficient_tail_ratio_upper": "0.018127658449370285560344827586206896551724137931034482758620689655172413793103448",
+    "main_path_q2_upper": "21131/1000000",
+    "main_path_q3_upper": "10882/1000000",
+    "main_path_q4_upper": "9737/1000000",
+    "main_path_source": "research/robin_elasticity_optical_mainpath_bounds_output.txt",
+    "main_path_output_sha256": "48aca282c35b234ac898ae74a48d229912e0734db4f99bedceea82871cd7ce20"
+  },
+  "arithmetic": {
+    "exact_rational_layer": "Python fractions.Fraction",
+    "decimal_precision": 80,
+    "external_libraries": "none"
+  },
+  "acceptance": {
+    "all_theta_boxes_enclosed": true,
+    "coefficient_tail_ratio_below_0.2": true,
+    "relative_elasticity_perturbation_below_1": true,
+    "scope": "main path plus the m=1 first reflected path only"
+  }
+}

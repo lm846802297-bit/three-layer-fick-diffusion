@@ -1,0 +1,17 @@
+COMPACT_CURVATURE_INTERVAL_DEPENDENCY_DIAGNOSTIC: COMPLETE
+Corrected source Git blob SHA-1: 75f982e443b2d2aabfc5156f499daf91029f21a5
+Local source SHA-256: e700888586897a5d7eeb3e4e7884fc205c6e64b793bbe267aa426fb3b6cdddcf
+Runtime: ChatGPT Linux; Linux 6.18.64 x86_64 glibc 2.41; Python 3.13.5; mpmath 1.3.0; mpmath.iv 60 digits; GPU unused.
+Point: t=1/6400
+R(point)=[-1053.6639036969358205075405594185823889809228970938086793330892758, -865.90742575318180837102502951918697570446305101276427055811892855]
+Interval upper bounds:
+2^-20: 8572560.2197836477
+2^-24: 537702.1642135599
+2^-28: 32806.5504164260
+2^-32: 1238.6678999215
+2^-36: -734.3712482370
+2^-40: -857.6864135861
+Full adaptive cover: timed out after 300 seconds.
+First-panel isolated cover: unresolved at depth 14.
+Depth-24 isolated cover: timed out after 300 seconds.
+Status: DIAGNOSTIC_ONLY; natural interval extension overestimates strongly. No continuous compact-bridge PASS.

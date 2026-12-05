@@ -1,0 +1,60 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "benchmark": {
+    "geometry": "static equal-resistance three-layer Robin",
+    "kappa": "4",
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "diffusivities": ["25", "1/4", "1"],
+    "optical_lengths": {"d_X": "7/22", "d_Z": "2/11"}
+  },
+  "spectral_inputs_reused": {
+    "shift_c_interval": ["15.80112306464483282", "15.80112306464483284"],
+    "first_right_edge_wavenumber_interval": ["10.17397018820454088", "10.17397018820454089"],
+    "R2_definition": "k_2^2",
+    "rho2_definition": "R2-c",
+    "no_roots_or_residues_recomputed": true
+  },
+  "exact_transfer": {
+    "M": "(p^2+c*t)/(p^2+R2*t)",
+    "one_minus_M": "(R2-c)*t/(p^2+R2*t)",
+    "stored_quotient": "S=(F-I)/F=-R",
+    "target": "S_second=-R_second"
+  },
+  "high_precision_diagnostic": {
+    "engine": "mpmath arbitrary precision complex arithmetic",
+    "dps": 70,
+    "gaussian_grid_step": "1/24",
+    "gaussian_cutoff": "8",
+    "theta_grid": "21 equally spaced points on [0,1]",
+    "root_solver": "scipy.optimize.brentq",
+    "xtol": "1e-14",
+    "root_initial_bracket": "linear interpolation between endpoint brackets, +/- 0.0003",
+    "purpose": "diagnostic and cross-check only"
+  },
+  "interval_point_checks": {
+    "engine": "mpmath.iv rectangular real/complex interval arithmetic",
+    "decimal_digits": 45,
+    "gaussian_grid_step": "1/32",
+    "gaussian_cutoff": "8",
+    "quadrature_error_radius": "2e-13",
+    "quadrature_error_bound_components": {
+      "alias_upper_approx": "9.3161e-15",
+      "gaussian_tail_upper_approx": "1.291341e-13",
+      "sum_upper": "1.384502e-13",
+      "asserted_radius": "2e-13"
+    },
+    "endpoint_time_brackets": {
+      "theta_0": ["0.010687", "0.010689"],
+      "theta_1": ["0.017690", "0.017692"]
+    },
+    "parameter_boxes": "11 point boxes theta=0,0.1,...,1; each root-time interval is centered at a high-precision root with radius 1e-10",
+    "verified_per_box": ["S interval contains zero", "d(log t)S < 0", "d_theta S > 0", "dt_e/dtheta > 0"],
+    "coverage_scope": "pointwise theta boxes only; not a continuous theta-time cover"
+  },
+  "independent_path_check": {
+    "paths": ["moments using 1-M", "shifted taylor_quotient using 1-M"],
+    "test_points": [["0", "0.03"], ["1", "0.03"], ["1", "0.14"]],
+    "maximum_reported_absolute_difference": "3.2e-25"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source":"research/robin_first_edge_theta1_variance_reduction.py",
+  "source_sha256":"88d46f4f5d47f158f26ed471b2148c2c2427725aad1216f40199f909461c5638",
+  "benchmark":{"kappa":"4","theta":"1","geometry":"fixed three-layer Robin benchmark"},
+  "truncation_modes":[100,200,400,800],
+  "root_scan_bounds":{"global_X":"7*N","right_half":"7*N","left_half":"18*N"},
+  "variance_partition":{"bins":2000,"quadrature":"8-point Gauss-Legendre","interval":"[0.001,t_edge-0.001]"},
+  "endpoint_envelopes":{"strips":"[0.0005,0.001] and reflected counterpart","remaining_tail":"monotonicity-based exploratory envelope"},
+  "arithmetic":{"Python":"3.13.5","mpmath":"1.3.0","NumPy":"2.3.5","SciPy":"1.17.0","mp_dps":60,"platform":"Linux x86_64","visible_CPU_cores":5,"GPU":"not used"},
+  "status":"exploratory convergence diagnostic; not an outward interval certificate"
+}

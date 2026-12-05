@@ -1,0 +1,46 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Corrected CDF point diagnostic for original capture-rate logarithmic curvature",
+  "status": "PASS_POINT_DIAGNOSTICS_ONLY",
+  "source": {
+    "path": "research/robin_capture_curvature_corrected_point_check.py",
+    "executed_copy_sha256": "2a8d79b5ebdba62079516a371bbce88fe96ead997306fdb9695a39dbc65acd7e",
+    "git_blob_sha1": "1e1a6ea82419f0eb64e9fc9ae638909c64beb7f4"
+  },
+  "input": {
+    "path": "research/robin_capture_curvature_corrected_point_check_input.json",
+    "git_blob_sha1": "4c8dbccaab92d00d5b79848cc73a73f3bb7773a4"
+  },
+  "native_output": {
+    "path": "research/robin_capture_curvature_corrected_point_check_output.txt",
+    "executed_output_sha256": "0dd6887ab5d9c8d584982f54792f5b38b1f348c40edca0e2269f50835645bb70",
+    "git_blob_sha1": "7ef475b177a390ba549e3336e8d5c58f8db2bf42"
+  },
+  "runtime": {
+    "os": "Linux 6.18.64 x86_64 with glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "decimal_digits": 60,
+    "visible_cpu_cores": 5,
+    "gpu": "not used",
+    "cpu": "AMD EPYC 9V74 80-Core Processor (5 online CPUs visible)",
+    "memory_total_kib": 6090644,
+    "wall_seconds": "recorded by local execution session; exact point run < 1 minute"
+  },
+  "computation": {
+    "gaussian_step": "1/32",
+    "cutoff": "8",
+    "nodes": 257,
+    "raw_moment_radius": "1.3e-10 inherited",
+    "point_count": 13,
+    "threshold_bracket": [
+      "0.115214306249",
+      "0.115214326249"
+    ],
+    "raw_moment_radius_note": "Inherited 1.3e-10 radius; contour alias/tail derivation not rerun in this execution."
+  },
+  "result": "All 13 point intervals have upper(R)<0 and upper((log r)'')<0.",
+  "scope": "Point diagnostics only. The raw-moment radius is inherited; its contour alias/tail derivation was not re-executed. No continuous proof is claimed."
+}

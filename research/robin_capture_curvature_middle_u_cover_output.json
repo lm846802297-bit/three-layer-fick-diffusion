@@ -1,0 +1,33 @@
+{
+  "status": "PASS_CORRECTED_CDF_U_DOMAIN_CURVATURE_COVER",
+  "domain_t": ["1/256", "1225/20449"],
+  "domain_uT": ["143/140", "4"],
+  "uX_relation": "u_X=(7/11)u_T",
+  "uX_lower_exact": "13/20",
+  "total_boxes": 778,
+  "accepted_boxes": 778,
+  "failed_boxes": [],
+  "contiguous_indices": true,
+  "minimum_certified_margin": "[224.73637164410202696946024948961797491272503750388288481353366708, 224.73637164410202696946024948961797491272503750388288481353366708]",
+  "minimum_margin_index": 320,
+  "maximum_R_upper": "[-224.73637164410202696946024948961797491272503750388288481353366708, -224.73637164410202696946024948961797491272503750388288481353366708]",
+  "maximum_upper_index": 320,
+  "maximum_abs_dR_du_bound": "[213658.90063274021962848166197485697349292284200712052353441262179, 213658.90063274021962848166197485697349292284200712052353441262179]",
+  "maximum_derivative_index": 78,
+  "minimum_midpoint_R_lower": "[-3456.5108946444110887017301437753136654825161715474063671798120478, -3456.5108946444110887017301437753136654825161715474063671798120478]",
+  "minimum_midpoint_index": 693,
+  "source_sha256": "48d41cad144c1adb9cd9d361a747da1c26b34651ea6f2613072a40d066612ed7",
+  "support_sha256": "ebad8c6725cf898a0cc5c3b4b13850a62674ee5a607070d5183d87b148aee613",
+  "boxes_csv_sha256": "06cce2657fe21dae45549e9fe008b0a3d3293729e70796e4be67d25c643477a7",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "workers_per_chunk": 5,
+    "gpu": "not used",
+    "sum_chunk_wall_seconds": 255.24013233184814
+  },
+  "archived_per_box_table": "robin_capture_curvature_middle_u_cover_boxes.csv.xz",
+  "archived_per_box_table_sha256": "d2fdea3331533ca2c37bc7dc1f9560a66ccb30890c7ff27751c6a80aa4a27047"
+}

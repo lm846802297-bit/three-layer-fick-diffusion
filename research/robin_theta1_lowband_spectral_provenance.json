@@ -1,0 +1,57 @@
+{
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "arithmetic": "60-digit mpmath root/residue construction; NumPy float64 quadrature"
+  },
+  "artifacts": {
+    "source": {
+      "path": "robin_theta1_lowband_spectral_diagnostic.py",
+      "sha256": "88b6d9bbb339a65fc6cfd90bfa13072ff29492d5066a43a8b757c5d9d94e82d6",
+      "git_blob_sha1": "989b6105be3477e22d799f414d2cfe2a2069163e"
+    },
+    "input": {
+      "path": "robin_theta1_lowband_spectral_input.json",
+      "sha256": "895ee7d1d908b6a1ecddfcef07ad7a1b1ac9f53addbc4eb1e372e664f028cd0f",
+      "git_blob_sha1": "7daf311dd12e8cef051b88df51d4943c93ed27df"
+    },
+    "output": {
+      "path": "robin_theta1_lowband_spectral_output.txt",
+      "sha256": "5f08aa8087675e303b93b456d03c83583a6331782f1128cdf738df1d9ff921f4",
+      "git_blob_sha1": "ee4c150dc515f43f6a81131ab38e55614072ca19"
+    }
+  },
+  "results": {
+    "rho_2": "87.7085463258298894...",
+    "rho_10": "4352.6603118806115",
+    "rho_11": "5221.191144653704",
+    "sigma_10": "10732.838058958976",
+    "N400_min_Q5000": "172.7910524870815",
+    "N400_min_first10_band_sum": "4412.938745863185",
+    "N800_min_Q5000": "173.30968444268095",
+    "N800_min_first10_band_sum": "4422.580065477048"
+  },
+  "scope": {
+    "diagnostic_domain": "theta=1; 41 time points on [0.01103,0.025]",
+    "established": "finite-mode point diagnostics only",
+    "not_established": [
+      "continuous time enclosure",
+      "outward root/residue intervals",
+      "infinite-product residue corrections",
+      "all-theta weighted integral sign",
+      "final capture-rate unimodality theorem"
+    ]
+  },
+  "reproduction_command": "python robin_theta1_lowband_spectral_diagnostic.py",
+  "status": "SUPERSEDED_BY_RHO3_TWO_BAND_REDUCTION",
+  "superseded_by": {
+    "source": "research/robin_theta1_two_band_edge_diagnostic.py",
+    "output": "research/robin_theta1_two_band_edge_output.txt",
+    "reason": "The sharper threshold u0=rho_3 reduces the infinite spectral tail to positive contributions and leaves only the first two spectral bands to evaluate; the earlier u0=5000/ten-band calculation is retained as a historical cross-check."
+  }
+}

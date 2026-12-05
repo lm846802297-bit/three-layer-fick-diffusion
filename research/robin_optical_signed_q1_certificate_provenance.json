@@ -1,0 +1,56 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Signed optical first-log-derivative certificate at theta=0 and theta=1 for u>=4",
+  "source": {
+    "path": "research/robin_optical_signed_q1_certificate.py",
+    "git_blob_sha1": "a861ccfebdb70f008e1d7c2fc04c5085cf918534"
+  },
+  "input": {
+    "path": "research/robin_optical_signed_q1_certificate_input.json",
+    "git_blob_sha1": "0d4ad8a16f7911712b0fbcd4de2a550b2412ce3b"
+  },
+  "output": {
+    "path": "research/robin_optical_signed_q1_certificate_output.json",
+    "git_blob_sha1": "55c0b898daa115dcff4e0eeaddccaf759f3fb8fe",
+    "native_full_output_sha256": "e63cd2c9160136814ce343c00a31e5ea32125f0aa24177df099729361fc4eae5"
+  },
+  "reused_sources": [
+    {
+      "path": "research/robin_elasticity_optical_mainpath_bounds.py",
+      "git_blob_sha1": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7"
+    },
+    {
+      "path": "research/robin_elasticity_first_reflection_full_mainpath_bounds.py",
+      "git_blob_sha1": "20d787f56784b7a0e1dce6b93c5f6793517db23c"
+    },
+    {
+      "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
+      "git_blob_sha1": "a810ee114e17bf6303e7e7e5b13116706aa56c36"
+    }
+  ],
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "arithmetic": "fractions.Fraction exact rational; Decimal 80-digit display",
+    "gpu": "not used"
+  },
+  "result": {
+    "theta1_A_interval": [
+      "-1.1461531761891683071016025997558180791813109257308377799608426963366273011003669",
+      "-0.81338096794593246989614801978281853725009842337975532813853046012493479884381745"
+    ],
+    "theta0_A_interval": [
+      "-0.18946783466826939042999024375480292284899657316837274108265901430060321857144428",
+      "-0.065341933817998170452509473808054628912179276583401874699450679263997126435498754"
+    ]
+  },
+  "scope": {
+    "signed_first_log_jet_closed": true,
+    "second_and_third_log_jets_closed": false,
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  },
+  "source_note": "The source's reflected-path z0 metadata was corrected to the shortest path L1=5/33. Numerical A intervals are unchanged; the exact source is identified by Git blob SHA-1."
+}

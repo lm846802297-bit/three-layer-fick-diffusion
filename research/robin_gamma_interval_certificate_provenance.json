@@ -1,0 +1,98 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_BRASCAMP_LIEB_GAMMA_Z_ENVELOPE_CERTIFICATE.md",
+    "status": "EXECUTED_INTERVAL_CERTIFICATE"
+  },
+  "source": {
+    "path": "research/robin_gamma_interval_certificate.py",
+    "git_blob_sha1": "a87a810dc984c4cc8d7f8b3169bbcdeeec2a1799",
+    "sha256": "6d3752f96060373d6c43af4e507e15e242647214b6d78d02c255f17587d807c2"
+  },
+  "input": {
+    "path": "research/robin_gamma_interval_certificate_input.json",
+    "sha256": "6dc8fa046f65af1d17a49f02aec800fb701241aceb466d918c06858069529f80"
+  },
+  "native_output": {
+    "path": "research/robin_gamma_interval_certificate_output.txt",
+    "sha256": "67a2404eaf1ae43169b85ecf425db16b4227cad78c5129a0a97f3943395fcb71",
+    "status": "PASS"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
+      "role": "analytic short-time bound on the normalized Z curvature"
+    },
+    {
+      "path": "research/robin_q30_interval_certificate_output.txt",
+      "role": "reused interval enclosures for L1, R1 and lambda2"
+    },
+    {
+      "path": "research/robin_q50_taylor_box_300_output.txt",
+      "role": "residue growth and right-half spectral rate bounds"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_decimal_digits": 90,
+    "interval_decimal_digits": 80,
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "visible_cpu_count": 5,
+    "processor": "not exposed",
+    "gpu": "not used",
+    "runtime_seconds": 5.72519
+  },
+  "computation_scope": {
+    "full_spectrum_recomputed": false,
+    "reused_roots": [
+      "L1",
+      "R1",
+      "lambda2"
+    ],
+    "right_roots_reenclosed": "R2 through R50, each in its strict monotone Prüfer phase cell",
+    "finite_residues": "A_2 through A_50",
+    "infinite_tail": "analytic Gaussian majorant from |A_j| <= 265.424329828643*j and pi^2*j^2 <= rho_j <= 4*pi^2*j^2",
+    "time_grid_point_sampling": false,
+    "method": "Taylor mean-value interval boxes with 80-digit outward interval arithmetic and explicit derivative tails through order four"
+  },
+  "results": {
+    "short_time": {
+      "interval": "(0,0.0015]",
+      "gamma_lower_bound": "0.83683094461",
+      "accepted_bound": "0.83"
+    },
+    "G1": {
+      "interval": "[0.0015,0.0026]",
+      "boxes": 550,
+      "certified_lower_bound": "0.76453122795203076147",
+      "accepted_bound": "0.75",
+      "worst_box": "[0.002598,0.0026]"
+    },
+    "G2": {
+      "interval": "[0.0026,0.00468]",
+      "boxes": 1040,
+      "certified_lower_bound": "0.62780550726628488232",
+      "accepted_bound": "0.62",
+      "worst_box": "[0.004678,0.00468]"
+    },
+    "G3": {
+      "interval": "[0.00468,0.0057356]",
+      "boxes": 528,
+      "certified_lower_bound": "0.55827996692042732741",
+      "accepted_bound": "0.55",
+      "worst_box": "[0.00573360075757575758,0.0057356]"
+    },
+    "total_taylor_boxes": 2118,
+    "accepted_uniform_bounds": [
+      "gamma_Z > 0.75 for 0 < v <= 0.0026",
+      "gamma_Z > 0.62 for 0 < v <= 0.00468",
+      "gamma_Z > 0.55 for 0 < v <= 0.0057356"
+    ]
+  },
+  "status": "PASS"
+}

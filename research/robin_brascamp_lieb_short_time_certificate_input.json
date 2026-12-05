@@ -1,0 +1,37 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin benchmark, kappa=4",
+  "geometry": {
+    "left_layer_1_width": "25/66",
+    "left_layer_1_diffusivity": "25",
+    "left_layer_2_width": "4/33",
+    "left_layer_2_diffusivity": "1/4",
+    "right_half_width": "1/2",
+    "right_diffusivity": "1",
+    "robin_kappa": "4"
+  },
+  "optical_lengths": {
+    "d_X": "7/22",
+    "d_Z": "2/11",
+    "d_reflection_X": "31/66",
+    "reflection_gap_exponent": "65/2178"
+  },
+  "reused_spectral_enclosures": {
+    "lambda_1_coarse": ["5", "6"],
+    "lambda_1_sign_test_wave_numbers": ["sqrt(5)", "sqrt(6)"],
+    "c_interval": ["15.8011230646448328251472287024765334853596071626802477483266715946963436065", "15.8011230646448328251472302925015931442233649160274760693957643946963441843"],
+    "R_1_interval": ["20.9567972007820985332003074125962705189067628747782692687681320121225473684", "20.9567972007820985332003092437400530016302547319096070077518468121225495962"],
+    "L_1_interval": ["14.2330872274048414782361839368066665512102034171762619233083054271190034491", "14.2330872274048414782361854458772269905737002190584974009966058271190045468"]
+  },
+  "time_cutoff": "1e-4",
+  "central_interval": ["2/5", "9/10"],
+  "conditional_probability_target": "0.99",
+  "acceptance": {
+    "A_relative_lower": "0.995",
+    "A_relative_upper": "1.005",
+    "C_relative_lower": "0.99",
+    "conditional_central_probability_lower": "0.99",
+    "strict_margin_coefficient_lower": "0.017"
+  },
+  "reused_certificate": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
+  "no_new_spectral_scan": true
+}

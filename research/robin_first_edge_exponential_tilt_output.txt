@@ -1,0 +1,61 @@
+FIRST_EDGE_EXPONENTIAL_TILT_DIAGNOSTIC
+
+Exact identity:
+M_theta(rho2,t) = -exp(rho2*t)*R_{rho2,theta}''(t)/rho2.
+The scalar ratio Q_theta(t) from the exponential-tilt reduction satisfies
+sign(Q_theta(t)-1) = sign(R_{rho2,theta}''(t)).
+Thus the new scalar criterion is exactly the previously archived first-spectral-edge curvature test, not an independent proof route.
+
+THETA=1, N=400
+rho2 = 87.7085463258298894037361896932
+ t          Q=R''                         Q_ratio
+0.01103    -693.00761170693843317        0.9980000811173472315
+0.014      -327.34745360331582759        0.9977821439103021269
+0.016      -132.69772511383047839        0.9985675008806975539
+0.017       -49.55667159485593836        0.9993411185116437265
+0.0176533967815958445 ~0               1.0000000000000000000
+0.018        24.82022719206569731        1.000400858633890148
+0.020       149.43890010019654227        1.003437350042676372
+0.0231      287.70469050962476573        1.010620365206359184
+0.025       345.26625734248923335        1.016435076904643736
+0.030       424.75132573749965029        1.035865735151173086
+
+THETA=1, N=800
+rho2 = 87.7085463258298894037361896932
+ t          Q=R''                         Q_ratio
+0.01103    -695.62839035971970893        0.9980048983089008043
+0.014      -329.36317995525756919        0.9977790103147521011
+0.016      -134.34572387070749900        0.9985555773370891964
+0.017       -51.03506106612278442        0.9993240211547341514
+0.0176533967815958445  -1.37295286414279125 0.9999793164947446175
+0.018        23.50145053827027319        1.000378220776224095
+0.020       148.40875774024733206        1.003403012179701991
+0.0231      287.04224531591906075        1.010568039965896957
+0.025       344.78407629704756201        1.016372798612838075
+0.030       424.60503939572430844        1.035783961289921037
+
+CACHED N=800 ROOT REFINEMENT
+root_N800 = 0.0176721692873908187104721613998864500233110412
+Q_ratio(0.01765) = 0.9999755851413662269601
+Q_ratio(0.01767) = 0.9999976045190469361175
+Q_ratio(0.017672) = 0.9999998130104112155228
+Q_ratio(0.017675) = 1.00000312798259491204
+Q_ratio(0.01768) = 1.000008658897617778253
+Q_ratio(0.01770) = 1.000030857110493587741
+Q_ratio(0.018) = 1.000378220776224094966
+The root matches the archived N=800 first-edge convergence value. The N=400 to N=800 shift is 1.87725e-5, so N=400 is not adequate for a tight root enclosure.
+
+FRACTIONAL INTERPOLATION SPOT CHECKS (DE HOOg, FINITE 800-FACTOR TRANSFER PRODUCT; EXPLORATORY)
+theta=0.5, t=0.0140: Q=-14.64153746163746, Q_ratio=0.9998112716003982
+theta=0.5, t=0.0142: Q=9.062828012337822, Q_ratio=1.000122473117143
+theta=0.5, t=0.0170: Q=271.5575982469626, Q_ratio=1.006611560939662
+theta=0.75, t=0.0150: Q=-84.59136067938441, Q_ratio=0.9990048599297217
+theta=0.75, t=0.0160: Q=11.76018566396305, Q_ratio=1.000172026477615
+
+INTERPRETATION
+1. At theta=1, the sufficient edge criterion fails on the lower part of the remaining bridge and turns on only after t approximately 0.01767217 in the 800-mode finite-product calculation.
+2. At theta=0.5, the exploratory first-edge crossing lies between 0.0140 and 0.0142; at theta=0.75 it lies between 0.0150 and 0.0160.
+3. These samples suggest an increasing first-edge threshold with theta, but do not prove monotonicity of the threshold curve.
+4. The single-edge criterion can certify I_theta(t)<0 when Q_ratio>1, but it does not close the entire bridge 0.01103<=t<=0.01767217, and it is not sufficient by itself for the theta-average.
+
+STATUS: FINITE-MODE DIAGNOSTIC ONLY; no outward interval root/residue certificate, no infinite-product tail enclosure, and no continuous theta-t cover.

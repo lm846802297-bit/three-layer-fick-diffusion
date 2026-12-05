@@ -1,0 +1,42 @@
+{
+  "benchmark": "frozen three-layer Robin CDF optical main path, kappa=4",
+  "domain": {
+    "theta": [
+      "0",
+      "1"
+    ],
+    "u_min": "4"
+  },
+  "transfer": {
+    "R_X": "(1+G*h^2)/((1+4h/5)*(1+B*h^2))",
+    "R_Z": "((1+4h/5)/(1+4h))*((1+B*h^2)/(1+L*h^2))",
+    "R_theta": "R_X*R_Z^theta",
+    "log_coefficients": {
+      "X": "(-1)^n*(4/5)^n/n plus even quadratic term",
+      "Z": "(-1)^n*(4^n-(4/5)^n)/n plus even quadratic term"
+    }
+  },
+  "constants": {
+    "G": [
+      "5.85153416378",
+      "5.85153416390"
+    ],
+    "sqrt_B": [
+      "4.57785945620680872",
+      "4.57785945620680874"
+    ],
+    "L": [
+      "14.2330872273",
+      "14.2330872276"
+    ]
+  },
+  "bounds": {
+    "finite_Bernstein_order": 16,
+    "cauchy_radius": "1/8",
+    "cauchy_supremum": 9,
+    "tail_start": 32,
+    "tail_ratio_upper": "0.1819439619180739415"
+  },
+  "arithmetic": "Fraction exact rational intervals; Decimal 80-digit output",
+  "scope": "non-reflected rational main path only"
+}

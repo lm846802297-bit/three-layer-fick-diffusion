@@ -1,0 +1,43 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "root_equations": {
+    "X": "N_X=f_X''*F_X-f_X'*f_X",
+    "Z": "Q_Z=f_Z*f_Z''-(f_Z')^2"
+  },
+  "broad_brackets": {
+    "a": [
+      "0.0144",
+      "0.0145"
+    ],
+    "z_star": [
+      "0.01102",
+      "0.01103"
+    ]
+  },
+  "midpoint_evaluations": {
+    "a0": "0.01445",
+    "z0": "0.011025"
+  },
+  "reused_derivative_lower_bounds": {
+    "N_X_prime": "15569900",
+    "Q_Z_prime": "1056813181"
+  },
+  "finite_mode": {
+    "X_modes": 100,
+    "Z_modes": 100,
+    "global_characteristic_roots": 102,
+    "right_characteristic_roots": 101,
+    "mp_dps": 80,
+    "iv_dps": 50,
+    "narrow_bracket_radius": "1e-30"
+  },
+  "status": "FINITE_MODE_INTERVAL_CHECK_ONLY; no root/residue uncertainty or infinite spectral tails in midpoint residuals"
+}

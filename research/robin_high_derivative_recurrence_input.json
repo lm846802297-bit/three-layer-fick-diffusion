@@ -1,0 +1,13 @@
+{
+  "purpose": "Generate normalized derivative recurrences required for the origin Taylor bound of E(r)=D''(r)/r",
+  "recurrences": {
+    "spectral_moments": "m_k'=-m_{k+1}+m_1*m_k",
+    "density_over_cdf": "r_k'=r_{k+1}-r_0*r_k"
+  },
+  "required_orders": {
+    "C_Z": 5,
+    "h_X": 6
+  },
+  "method": "SymPy exact symbolic differentiation",
+  "no_spectral_calculation": true
+}

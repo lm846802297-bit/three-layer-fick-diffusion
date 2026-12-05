@@ -1,0 +1,36 @@
+{
+  "benchmark": "fixed kappa=4 three-layer Robin",
+  "central_x_interval": [
+    "0.48",
+    "0.92"
+  ],
+  "phase_transform": {
+    "q_minus": "sqrt(48/91)",
+    "q_plus": "sqrt(46/7)",
+    "psi": "q^2+q^-2",
+    "gamma_min": "7/(484*0.01103)"
+  },
+  "tail_bounds": {
+    "left": {
+      "Delta": "psi(q_minus)-2",
+      "a": "-psi_prime(q_minus)",
+      "m": "psi_second(q_minus)"
+    },
+    "right": {
+      "Delta": "psi(q_plus)-2",
+      "a": "psi_prime(q_plus)",
+      "m": "2"
+    },
+    "integral_upper_method": "left Riemann rectangles for decreasing integrand on [0,Y], followed by exponential tangent tail bound",
+    "step": "0.0001",
+    "Y_target": "5"
+  },
+  "interval_arithmetic": {
+    "mpmath_interval_digits": 80
+  },
+  "transfer_to_true_conditional_law": {
+    "sup_R_over_inf_R_upper": "1.7",
+    "principal_phase_mass_lower_target": "0.9067",
+    "true_conditional_mass_lower_target": "0.851"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "base_commit": "b446ed0f79b0082ccf1c6636c05f284785c24051",
+  "artifact": {
+    "path": "research/ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md",
+    "sha256": "74b3c937823f3ed2649f31a3102beced5f0f23a33b183800c97269d08ac8611e"
+  },
+  "inputs": [
+    {
+      "path": "research/FIRST_INVERSION_RATIO_SHAPE_REDUCTION.md",
+      "sha256": "7a438c2e19d1058653e9ed5a8181dcefc09bd4f14ebba7fc8300591e830a8e2b"
+    },
+    {
+      "path": "research/CONDITIONAL_CDF_GAP_PEAK_ASYMPTOTICS.md",
+      "sha256": "9c958cfa2fab8b6c2e8656ff374d883889fd255143e59a0fe65e0ed3134c6a30"
+    },
+    {
+      "path": "research/WEIGHTED_CONDITIONAL_VARIANCE_AND_FIRST_PASSAGE_LITERATURE.md",
+      "sha256": "004a0cece514d12fe95594e3ad0f71e6cc40380395d9f0f22b15a87502c44e88"
+    },
+    {
+      "path": "research/ROBIN_DELAY_LEVY_BELLSHAPE_REDUCTION.md",
+      "sha256": "b1c813811df5fc8527110ab97c78a29d7eb420fa4652040ac15ee16e5dbe71e0"
+    }
+  ],
+  "method": "Analytic derivation only: Laplace differentiation, uniqueness of Laplace transforms, Sturm-Liouville Weyl counting, conditional-score identities, differentiation of the renewal equation, and single-peak weight bounds.",
+  "computation": "No numerical computation or new spectral-root calculation was performed.",
+  "literature": [
+    {
+      "reference": "L. Bondesson, Classes of Infinitely Divisible Distributions and Densities, Z. Wahrscheinlichkeitstheorie verw. Gebiete 57 (1981), 39-71",
+      "doi": "10.1007/BF00533713"
+    },
+    {
+      "reference": "S. Bridaa, W. Jedidi, H. S. Sendov, Generalized Unimodality and Subordinators, Journal of Theoretical Probability",
+      "doi": "10.1007/s10959-023-01242-z"
+    },
+    {
+      "reference": "M. Kwaśnicki and T. Simon, Characterisation of the class of bell-shaped functions, Mathematische Zeitschrift 301 (2022), 3207-3230",
+      "doi": "10.1007/s00209-022-02997-7"
+    },
+    {
+      "reference": "C. Sangüesa, F. G. Badía and J. H. Cha, Preservation of ageing classes in deterioration models with independent increments, Journal of Inequalities and Applications (2014), 200",
+      "doi": "10.1186/1029-242x-2014-200"
+    },
+    {
+      "reference": "M. Alimohammadi, N. Balakrishnan and T. Simon, An inequality for log-concave functions and its use in the study of failure rates, Probability in the Engineering and Informational Sciences 38 (2024), 695-704",
+      "doi": "10.1017/S0269964824000056"
+    }
+  ]
+}

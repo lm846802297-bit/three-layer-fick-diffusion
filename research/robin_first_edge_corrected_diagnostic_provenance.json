@@ -1,0 +1,72 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "corrected_main_source": {
+    "path": "research/certify_first_edge_continuation.py",
+    "git_blob_sha1": "52ae46efd8621929cdaed38920aa8cfac535e00c"
+  },
+  "correction_note": {
+    "path": "research/ROBIN_FIRST_EDGE_TRANSFER_FACTOR_CORRECTION.md",
+    "git_blob_sha1": "a16a943f10a5786b8dac544986d761cc204aff88"
+  },
+  "diagnostic_sources": {
+    "mpmath": {
+      "path": "research/robin_first_edge_corrected_mp_diagnostic.py",
+      "git_blob_sha1": "bd2d7ef4089877b2aec7bb1009ab2cd78c972ca0"
+    },
+    "interval_endpoint": {
+      "path": "research/robin_first_edge_corrected_iv_endpoint.py",
+      "git_blob_sha1": "cc5a9eecf616925cb8c47eb8962ab707aee77bbf"
+    },
+    "interval_theta_grid": {
+      "path": "research/robin_first_edge_corrected_iv_theta_grid.py",
+      "git_blob_sha1": "a1d0f7087cc613216591ea6b3c06b05b30afa4dd"
+    }
+  },
+  "input": {
+    "path": "research/robin_first_edge_corrected_diagnostic_input.json",
+    "git_blob_sha1": "ffcfe6aea5dc5a21977b3acbc410ce4c941aab6a",
+    "sha256": "1bbb4ff206f70714fd482dfa3df39d73090feb877cbdf8dbded42559ca1ae06e"
+  },
+  "native_outputs": {
+    "mpmath": {
+      "path": "research/robin_first_edge_corrected_mp_output.txt",
+      "git_blob_sha1": "6b3a7cb7c1448f58594adcffe68d42ac92526bc7"
+    },
+    "interval_endpoint": {
+      "path": "research/robin_first_edge_corrected_iv_endpoint_output.txt",
+      "git_blob_sha1": "1355f29897c9b009c77111005e26cda0c570d9a1"
+    },
+    "interval_theta_grid": {
+      "path": "research/robin_first_edge_corrected_iv_theta_grid_output.txt",
+      "git_blob_sha1": "733a04b356ebb648705fc5c0e7b122622e7c7ccf"
+    },
+    "report": {
+      "path": "research/ROBIN_FIRST_EDGE_CORRECTED_POINTWISE_DIAGNOSTIC.md",
+      "git_blob_sha1": "e8c4dc85521c9a584ec684558042093fca520592"
+    }
+  },
+  "runtime": {
+    "os": "Linux 6.18.64 x86_64",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_cores": 5,
+    "memory_visible": "5.8 GiB",
+    "gpu": "not used / not exposed"
+  },
+  "verification": {
+    "exact_symbolic_multiplier_identity": "PASS",
+    "exact_sign_identity_S_equals_minus_R": "PASS",
+    "endpoint_interval_checks": "PASS",
+    "theta_point_boxes": 11,
+    "theta_point_box_checks": "S contains zero; dlogtS<0; dthetaS>0; dt_e/dtheta>0",
+    "moments_vs_shifted_taylor_numeric_crosscheck": "PASS; max reported absolute difference <3.2e-25",
+    "continuous_theta_time_cover": "NOT RUN",
+    "full_Arb_driver": "Endpoint driver PASS in separate artifact; full continuous early/crossing/after/middle cover launched and pending",
+    "environment_update": "python-flint 0.9.0 installed locally after the mpmath.iv point-check; wheel download was used only for environment bootstrap"
+  },
+  "status": "POINTWISE_INTERVAL_DIAGNOSTIC_PASS; FULL_CONTINUOUS_CERTIFICATE_PENDING"
+}

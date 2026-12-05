@@ -1,0 +1,72 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
+    "sha256": "e83aa8f1344a39816b96747ec2c4d94f58c77e2e264b29c5a9236f0ad68eec85"
+  },
+  "source": {
+    "path": "research/robin_short_time_reflection_certificate.py",
+    "sha256": "b02da68df546f9227bd1202231e2e643dfdfa770a4a80bd8aa022bfc40a92559"
+  },
+  "input": {
+    "path": "research/robin_short_time_reflection_certificate_input.json",
+    "sha256": "d28514786e904bb487d755996cbbcad7e0a9924f05564076d55940aebcd0c218"
+  },
+  "native_output": {
+    "path": "research/robin_short_time_reflection_certificate_output.txt",
+    "sha256": "38f5b5052188bc3d9533f4ce3975a4714c05355e399bf6e92cc0fd3c3326d0a5"
+  },
+  "dependencies": [
+    {
+      "path": "research/robin_q30_interval_certificate.py",
+      "sha256": "00c3d30064f9826ca3bdaeca7eb3c3bb448d20a1d705bb515cac523fcca47180",
+      "role": "certified interval enclosures for L1, R1 and lambda_2"
+    },
+    {
+      "path": "research/robin_q30_interval_certificate_output.txt",
+      "sha256": "cc8340c42bcc5291259c0d64a62887d7d98f1ce002bd9e73fb7669fb72822a06",
+      "role": "native output containing the root brackets reused by the short-time proof"
+    },
+    {
+      "path": "research/robin_q30_negative_short_bridge.py",
+      "sha256": "f9ff995bf23f14f4d733425813b0183cebd656486e5ef856e5f9c1bad2a319b3",
+      "role": "independent Q30 negative-sign bridge on [0.0015,0.004]"
+    },
+    {
+      "path": "research/robin_q30_negative_short_bridge_output.txt",
+      "sha256": "af3dd05ff76cc5bac039d828788634afe6b3995f3570690d9ed7fc8728ce8972",
+      "role": "native output for the adjacent finite-spectrum bridge"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 70,
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "exposed_cpus": 5,
+    "processor": "not exposed by runtime"
+  },
+  "method": "Exact hyperbolic transfer-matrix factorization; positive convolution ratios for the rational main factor; reflection-path extraction at optical length d0=1/3; a differentiated Bromwich estimate using J_n(A)<=64/sqrt(A); 70-digit interval checks for all constants.",
+  "certified_results": {
+    "short_time_window": [
+      "0",
+      "0.0015"
+    ],
+    "reflection_exponent_alpha": "0.01951331496786042240587695133149678604",
+    "H0_lower_bound": ">0.9470065151919999",
+    "t0_squared_log_H0_second_derivative_bound": "<0.1890815022136707",
+    "reflection_epsilon_sup": "<0.0001739849424090",
+    "reflection_epsilon_prime_sup": "<2.9204047867370",
+    "reflection_epsilon_second_sup": "<48393.766081562",
+    "log_reflection_curvature_sup": "<48410.719065984",
+    "full_log_curvature_upper_at_t0": "<-4070107.7994525",
+    "logarithmic_first_derivative_sign": "positive on (0,0.0015]",
+    "logarithmic_first_derivative_coefficient_upper": "<0.009",
+    "logarithmic_second_derivative_absolute_coefficient": "<delta^2/2<0.019, using the already-certified negative sign"
+  },
+  "limitations": [
+    "The proof is for the specified kappa=4 static equal-resistance benchmark; it is not uniform over other Robin parameters or geometries."
+  ]
+}

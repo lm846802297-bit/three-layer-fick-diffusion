@@ -1,0 +1,41 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha1": "b8969271f214c7d6c3be1be190542c43d352f800"
+  },
+  "method": "Analytic proof reduction plus exploratory numerical diagnostics; no interval theorem for h_X'' is claimed in this archive.",
+  "assumptions": [
+    "The Robin half-spectrum interlacing gives 0<eta_j<rho_j for each j>=2.",
+    "The existing first-pole asymptotic gives h_X'(t)->0 as t->infinity.",
+    "The conditional convolution density is well-defined and F_X(t), F_T(t) are positive for t>0."
+  ],
+  "results": [
+    "Convexity h_X''>=0 is a sufficient model-specific lemma for the target inequality.",
+    "The Laplace product factors into independent zero-inflated exponential components and has a Thorin/GGC representation.",
+    "Existing first-two-mode estimates close h_X''>0 for t>=0.020 because f_X'<0 and f_X''>0 there.",
+    "Corrected exact identity: h_X'-h_T'=integral w_t h_X'' minus Var_pi(h_X(U_t)); convexity alone is not sufficient.",
+    "Exact covariance-kernel representation of the conditional variance, with K_t(u,v)=w_t(min(u,v))[1-w_t(max(u,v))].",
+    "Schur row-sum bound: Var_pi(h_X(U)) <= integral R_t(u) h_X'(u)^2 du, with explicit R_t(u) given by the row sum of the covariance kernel."
+  ],
+  "exploratory_status": {
+    "modes": 80,
+    "precision_digits": 70,
+    "time_scan": "400 logarithmically spaced points on [1e-3,1]",
+    "negative_samples": 0,
+    "certification": false,
+    "note": "Low-mode truncations are unreliable at early times; the h_X'' positivity scan is diagnostic only."
+  },
+  "open_items": [
+    "Prove the strict weighted Poincare inequality (10.3) for the Robin conditional law.",
+    "Use the spectral structure of F_X and the certified score curvature of f_Z to bound the kernel and obtain a strict positive margin.",
+    "Prove the Robin-specific one-dimensional bound integral w_t h_X'' > integral R_t h_X'^2, retaining the optical endpoint suppression."
+  ],
+  "literature": [
+    "Barlow, Marshall and Proschan (1963), Properties of Probability Distributions with Monotone Hazard Rate.",
+    "Alimohammadi, Alamatsaz and Cramer (2014), DOI 10.1017/S0269964814000060.",
+    "Bondesson (1992), Generalized Gamma Convolutions and Related Classes of Distributions and Densities."
+  ],
+  "computation": "No new certified computation was performed; the numerical scan was an exploratory local evaluation using the existing exact-residue formulas."
+}

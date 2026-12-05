@@ -1,0 +1,51 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_REVERSE_HAZARD_DERIVATIVE_REDUCTION.md",
+    "git_blob_sha1": "b9c12bdc52c244c271f2d9830a6225f0994255a7",
+    "hash_note": "GitHub commit SHA is recorded for this analytic-only revision; no numerical source or input dataset was generated."
+  },
+  "method": "Analytic derivation only; no new spectral roots, numerical scans, or numerical certificate were produced.",
+  "assumptions": [
+    "X_c and Z_c are independent with T_c=X_c+Z_c",
+    "The positive optical gap gives f_X(0+)=0, so f_T'=f_X'*f_Z without a boundary term",
+    "The conditional law pi_t is proportional to F_X(t-z) f_Z(z) on (0,t)",
+    "Existing Robin short-time and late-time asymptotics for f_X are reused"
+  ],
+  "dependencies": [
+    {
+      "path": "research/MIDDLE_TIME_WEIGHTED_POINCARE_OPERATOR.md",
+      "role": "conditional variance and Stein-kernel identities"
+    },
+    {
+      "path": "research/WEIGHTED_CONDITIONAL_VARIANCE_AND_FIRST_PASSAGE_LITERATURE.md",
+      "role": "spectral tilted laws and small/late-time variance asymptotics"
+    },
+    {
+      "path": "research/CONDITIONAL_CDF_GAP_PEAK_ASYMPTOTICS.md",
+      "role": "conditional distributions and optical-length asymptotics"
+    },
+    {
+      "path": "research/ROBIN_CURVATURE_GLOBAL_UNIQUE_ZERO_KAPPA4.md",
+      "role": "completed f_Z score-curvature theorem for the fixed kappa=4 benchmark"
+    }
+  ],
+  "results": [
+    "Exact identity h_T'=E_pi[psi_X(t-Z)]-h_T^2, psi_X=f_X'/F_X",
+    "Exact monotone-weight integral for h_X'-h_T'",
+    "Exact single-integral representation under the law of U_t=t-Z conditional on T_c<=t",
+    "The sufficient condition psi_X'>=0 globally is ruled out by the short-time asymptotic and late-time pole asymptotic",
+    "The origin weight w_t(u) has O(u^(3/2) exp(-d_X^2/(4u))) decay, making the weighted psi_X' integral convergent",
+    "Short-time asymptotic: h_X'(t)-h_T'(t)=9/(121 t^3)+O(t^-2)>0 for sufficiently small t, from d_X=7/22 and d_T=1/2.",
+    "Correction: the full Robin transfer determinant gives f_X(t) ~ C_X t^(-5/2) exp(-d_X^2/(4t)); hence F_X(t) ~ const*t^(-1/2) exp(-d_X^2/(4t)) and the conditional weight w_t(u)=O(u^(3/2) exp(-d_X^2/(4u))). The leading psi_X' asymptotic remains -d_X^4/(4t^5).",
+    "Corrected short-time X_c prefactor: f_X(t)~C_X t^(-5/2) exp(-d_X^2/(4t)), F_X(t)~const*t^(-1/2) exp(-d_X^2/(4t)); hence w_t(u)=O(u^(3/2) exp(-d_X^2/(4u))). The leading psi_X' asymptotic remains -d_X^4/(4t^5)."
+  ],
+  "open_items": [
+    "Certify that psi_X' is negative only on an initial interval and nonnegative thereafter, with a rigorous enclosure of its sign-change point u_0.",
+    "For a chosen epsilon>z_*, certify the scalar margin D(epsilon)>0 in equation (7.3) using the existing root enclosures and analytic spectral tails.",
+    "Close the remaining short-time interval 0<t<=2 epsilon for h_X'-h_T'.",
+    "Make the short-time remainder explicit up to the chosen finite cutoff, so it connects to the weighted-tail criterion."
+  ],
+  "runtime": "No code execution. This is an analytic derivation based on existing archived results."
+}

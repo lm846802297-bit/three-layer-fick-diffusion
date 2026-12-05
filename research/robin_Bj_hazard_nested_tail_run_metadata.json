@@ -1,0 +1,11 @@
+{
+  "project": "three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "task": "X-component curvature lower bounds and T-hazard nested-tail quadratic acceptance",
+  "execution_status": "NOT_RUN",
+  "runtime": null,
+  "source_sha256": null,
+  "input_sha256": null,
+  "output_sha256": null,
+  "note": "This is an audit correction. No source driver or native numerical run was produced in the current session; no interval result is certified."
+}

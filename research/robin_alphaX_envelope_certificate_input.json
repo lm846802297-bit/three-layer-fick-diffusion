@@ -1,0 +1,77 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_half_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "spectral_enclosures": {
+    "full_roots": 82,
+    "root_scan_maximum_wave_number": "500",
+    "root_scan_step": "0.05",
+    "root_bracket_radius": "1e-30",
+    "sturm_node_counts": "0,...,81",
+    "finite_residue_indices": "2,...,80",
+    "tail_start_index": 81,
+    "residue_bound": "|B_i| <= 3e7*i^2",
+    "rate_bounds": "14*i^2 <= eta_i <= 100*pi^2*i^2"
+  },
+  "interval_arithmetic": {
+    "mpmath_decimal_digits": 90,
+    "interval_decimal_digits": 80,
+    "Taylor_box_width": "5e-6",
+    "Taylor_order": 4,
+    "tail_derivative_order": 5
+  },
+  "short_time_analytic_input": {
+    "interval": "(0,0.0015]",
+    "d_squared": "49/484",
+    "main_correction_abs": "0.013",
+    "main_correction_derivative_abs": "8.48",
+    "reflection_correction_abs": "1.18e-4",
+    "reflection_correction_derivative_abs": "2.36",
+    "shift_rate": "16",
+    "m_X_prime_over_m_X_lower": "4.8"
+  },
+  "envelope_targets": {
+    "I1": {
+      "time_interval": [
+        "0.0015",
+        "0.005"
+      ],
+      "alpha_X_time_upper": "1.00",
+      "alpha_X_u_interval": [
+        "0.0015",
+        "0.0046"
+      ],
+      "alpha_X_u_lower": "0.94"
+    },
+    "I2": {
+      "time_interval": [
+        "0.005",
+        "0.009"
+      ],
+      "alpha_X_time_upper": "0.96",
+      "alpha_X_u_interval": [
+        "0.0024",
+        "0.00828"
+      ],
+      "alpha_X_u_lower": "0.895"
+    },
+    "I3": {
+      "time_interval": [
+        "0.009",
+        "0.01103"
+      ],
+      "alpha_X_time_upper": "0.91",
+      "alpha_X_u_interval": [
+        "0.00432",
+        "0.0101476"
+      ],
+      "alpha_X_u_lower": "0.878"
+    }
+  }
+}

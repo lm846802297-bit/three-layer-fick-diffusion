@@ -1,0 +1,45 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "equations": {
+    "NX": "f_X''*F_X-f_X'*f_X",
+    "QZ": "f_Z*f_Z''-(f_Z')^2"
+  },
+  "broad_brackets": {
+    "a": [
+      "0.0144",
+      "0.0145"
+    ],
+    "z_star": [
+      "0.01102",
+      "0.01103"
+    ]
+  },
+  "midpoints": {
+    "a": "0.01445",
+    "z_star": "0.011025"
+  },
+  "modes": {
+    "global_X_roots": 102,
+    "right_half_roots": 101,
+    "X_density_modes": 100,
+    "Z_density_modes": 100
+  },
+  "precision": {
+    "mpmath": 80,
+    "mpmath_iv": 50
+  },
+  "interval_root_radius": "1e-30",
+  "old_derivative_lower_bounds": {
+    "NX_prime": "15569900",
+    "QZ_prime": "1056813181"
+  },
+  "status": "FINITE_MODE_INTERVAL_ONLY; characteristic roots/residues fixed as high precision points; no infinite tails"
+}
