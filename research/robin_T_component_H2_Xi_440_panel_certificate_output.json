@@ -1,0 +1,43 @@
+{
+  "status": "PASS_CONTINUOUS_T_COMPONENT_CURVATURE_SHAPE",
+  "domain": [
+    "0.07",
+    "0.114"
+  ],
+  "total_panels": 440,
+  "accepted_panels": 440,
+  "failed_panels": 0,
+  "minimum_H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387",
+  "worst_H2_panel": {
+    "index": 439,
+    "a": "1139/10000",
+    "b": "57/500",
+    "lower": "[832.28912345801776634457861028270672303126637801105767413454391387, 832.28912345801776634457861028270672303126637801105767413454399352]"
+  },
+  "minimum_Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546",
+  "worst_Xi_panel": {
+    "index": 439,
+    "a": "1139/10000",
+    "b": "57/500",
+    "lower": "[1666.56693582630045901792627051375001313982564699139770561543546, 1666.5669358263004590179262705137500131398256469913977056154356193]"
+  },
+  "maximum_abs_H3_bound": "2108189.992069422486625870498294819720501003986975352899240439723",
+  "maximum_abs_Xi_prime_bound": "12211549.401922545741112873160488164710984506?",
+  "threshold_A_min_lower": "27.44",
+  "threshold_interval": [
+    "0.114",
+    "0.115214326249"
+  ],
+  "conclusion": "A_T>0 and g_T>0 on [0.07,t_star]; Xi>0 implies R_T<0 on [0.07,0.114]. Together with analytic R_X<0, R<0 on this interval.",
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "workers": 5,
+    "gpu": "not used",
+    "wall_seconds_sum": 65.62340974807739
+  },
+  "per_panel_csv": "robin_T_component_H2_Xi_440_panel_certificate.csv"
+}
