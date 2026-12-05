@@ -369,3 +369,6 @@ The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-cur
 
 
 - [Strict log-concavity theorem for the capture-rate ratio](ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md): combines the full-domain \(\mathcal R(t)<0\) certificate with the completed \(\Delta(t)=h_X'-h_T'>0\) proof on \((0,\infty)\), including the analytic origin bound \(\Delta>0.0743758968884562/t^3\) for \(t\le10^{-4}\). It proves \((\log r(t))''<0\) for \(0<t<t_\star\), with \(0.115214306249<t_\star<0.115214326249\), for the fixed \(\kappa=4\) benchmark. Provenance collects the exact Git blob identifiers of the component and gap certificates.
+
+
+- [Exact quadratic acceptance test for the remaining interval](ROBIN_REMAINING_INTERVAL_EXACT_QUADRATIC_ACCEPTANCE.md): minimizes each local hazard-comparison polynomial exactly by clipping its rational vertex to the outward root-bracket interval. The negative-discriminant shortcut certifies a whole panel for every \(\delta\). This is an exact acceptance method, not yet a numerical interval certificate.
