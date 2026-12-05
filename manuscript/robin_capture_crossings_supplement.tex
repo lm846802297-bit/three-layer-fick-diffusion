@@ -299,11 +299,21 @@ The independent full-half-line certificate for \(\Delta=h_X'-h_T'\) uses the fol
 \]
 The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused. For completeness, the scalar comparison is defined as follows. Put
 \[
+f_X=F_X',\qquad
 \psi_X(t)=\frac{f_X'(t)}{F_X(t)},\qquad
-\ell_Z(t)=(\log f_Z(t))',\qquad
-M_\varepsilon=-\ell_Z(\varepsilon),
+f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad
+\rho_j=R_j-c,\qquad
+\rho_2=R_2-c,
 \]
-and let \(u_\psi\) be the unique minimizer of \(\psi_X\). The outward-rounded scalar bound is obtained from
+where \(f_Z\) is the positive right spectral density in the corrected transfer representation. Put
+\[
+\ell_Z(t)=(\log f_Z(t))',\qquad M_\varepsilon=-\ell_Z(\varepsilon).
+\]
+The unique minimizer \(u_\psi\) of \(\psi_X\) is isolated by the certified sign change of its numerator and the positive derivative bound on the enclosing interval:
+\[
+u_\psi\in[0.0144307,\,0.0144308].
+\]
+The outward-rounded scalar bound is obtained from
 \[
 \begin{aligned}
 \mathcal D(\varepsilon)={}&
@@ -344,22 +354,6 @@ The proof dependencies are now explicit:
 \item The exact identity \((\log r)''=-\Delta+\mathcal R\) gives strict log-concavity of \(r\) on its positive interval. The optical endpoint asymptotics give \(r(0+)=0\), while \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
 \item Strict log-concavity bounds the number of intersections \(r=\gamma\) by two. The two Rolle steps in the main text transfer this bound first to \(J\), then to the physical cumulative-capture difference \(A_L-A_R\).
 \end{enumerate}
-
-The min--max principle gives \(\lambda_{i+1}\le R_i\) for every \(i\ge2\). To see this, extend the first left-half Robin--Dirichlet eigenfunction and the first \(i\) right-half Robin--Dirichlet eigenfunctions by zero across the midpoint. They span an \((i+1)\)-dimensional subspace of the full quadratic-form domain. Since \(L_1<R_1\le R_i\), every Rayleigh quotient on this subspace is at most \(R_i\), so \(\lambda_{i+1}\le R_i\).
-
-With \(c=\lambda_2\), put \(\eta_i=\lambda_{i+1}-c\) and \(\rho_i=R_i-c\). Then \(0<\eta_i\le\rho_i\), and each normalized factor of the tilted product for \(X_c\) has the exact representation
-\[
-\frac{1+s/\rho_i}{1+s/\eta_i}
-=\frac{\eta_i}{\rho_i}
-+\left(1-\frac{\eta_i}{\rho_i}\right)\frac{\eta_i}{s+\eta_i}.
-\]
-Thus each factor is a zero-inflated exponential law, and \(X_c\) is a weak limit of their finite convolutions. Each factor has a log-concave CDF. The DRHR convolution-closure theorem gives log-concavity of the CDF of every finite convolution (Shaked and Shanthikumar, 1994, Corollary 1.B.33); pointwise passage to the continuous weak limit preserves log-concavity. Hence \(h_X^{\prime}(t)\le0\).
-
-This probability-law argument applies to the \(X_c\) factor only. The right factor \(\nu_c\) is retained as an algebraic Laplace-product convolution factor. A separate probability-law representation would require the additional all-index ordering \(R_i\le L_i\), which is not used in the present proof. The right-response function \(F_T\) and the quantities involving \(h_T\) are evaluated directly from the corrected CDF transfer and its outward-rounded moment certificates. Combining the certified gap with the \(X_c\) inequality gives
-\[
-h_T'(t)=h_X'(t)-\Delta(t)<0\qquad(t>0).
-\]
-Thus \(g_T=h_T-\alpha\) is strictly decreasing, and the certified threshold bracket determines its unique zero and the sign of \(g_T\) on either side.
 
 \section{Interval arithmetic and moment support}
 
