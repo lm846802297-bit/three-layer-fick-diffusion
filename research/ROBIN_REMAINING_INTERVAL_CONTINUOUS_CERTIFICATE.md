@@ -187,3 +187,48 @@ for start in 0 100 200 300 400; do
   python t_component_shape_cover.py --start $start --count 100 --workers 5
 done
 ~~~
+
+## 7. Independent tail-average quadratic verification on [0.07,0.114]
+
+A second continuous route has now been completed on the upper part of the remaining interval. It uses the endpoint identity
+\[
+g_T(t)=\int_t^{t_\star}A_T(s)\,ds,\qquad
+\overline A_T(t)=\frac{g_T(t)}{t_\star-t},
+\]
+and
+\[
+\overline A_T'(t)=\frac{\overline A_T(t)-A_T(t)}{t_\star-t}.
+\]
+The exact T-component curvature identity becomes
+\[
+R_T(t)=\frac{h_T''(t)}{\delta\overline A_T(t)}
+-\frac{A_T(t)^2}{\delta^2\overline A_T(t)^2},
+\qquad \delta=t_\star-t.
+\]
+With panelwise outward bounds \(B_j\le -R_X\), \(a_j\le A_T\),
+\(\underline A_j\le\overline A_T\le\overline A_j\), and
+\(h_T''\le H_j\), it is sufficient that
+\[
+P_j(\delta)=B_j\delta^2-\frac{H_j}{\underline A_j}\delta
++\left(\frac{a_j}{\overline A_j}\right)^2>0.
+\]
+
+The 440 equal rational panels on \([0.07,0.114]\) all pass. The minimum exact-rational margin is
+\[
+\boxed{\min_j\min_{\delta\in I_{\delta,j}}P_j(\delta)
+=0.7883126986454061\ldots>0,}
+\]
+at panel 1396, \(J_{1396}=[0.0886,0.0887]\). A separate direct-cumulant implementation confirms the tail-average identity and strict negativity of \(\mathcal R\) at 32 panel midpoints. The complete local SHA-256 manifest passes all nine artifact checks.
+
+This gives an independent direct-curvature verification of the same interval already closed by the \(H_2,\Xi_T\) shape cover in Section 3. The lower interval \([1/256,0.07]\) is already closed by the 1,210-panel direct total-curvature cover in Section 2; no additional tail-average computation is required there.
+
+Reproduction artifacts:
+- ROBIN_TAIL_AVERAGE_QUADRATIC_CERTIFICATE.md
+- robin_tail_average_quadratic_cover.py
+- robin_tail_average_440_panel_certificate_input.json
+- robin_tail_average_440_panel_certificate_output.json
+- robin_tail_average_440_panel_certificate.csv
+- robin_tail_average_440_panel_certificate_provenance.json
+- robin_full_domain_coverage_audit.py
+- robin_full_domain_coverage_audit_2026-12-05.json
+- robin_full_domain_coverage_audit_provenance_2026-12-05.json
