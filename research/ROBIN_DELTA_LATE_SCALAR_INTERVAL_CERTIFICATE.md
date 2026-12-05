@@ -160,15 +160,28 @@ This supplies the missing optical-endpoint sign needed by the scalar criterion.
 
 The late-branch score bound for \(Z\) uses the certified unique curvature switch \(z_*\in(0.01102,0.01103)\) and the first-pole limit \(\ell_Z(s)\to-\rho_2\) from below.
 
-## 6. Remaining time interval
+## 6. Subsequent continuous coverage
 
-Combining this result with the already certified short-time and first-edge regions gives
-
+The subsequent corrected CDF-contour Taylor certificates establish
 \[
-(0,0.025]\cup[0.070,\infty)
+\Delta(t)>0
 \]
+on the following intervals:
 
-as the currently closed time set for \(\Delta(t)>0\). The next and only remaining compact time target is
+- \([10^{-4},0.0015]\): 273 geometric rational panels, ratio \(1.01\), all accepted; minimum lower bound \(2.0817709796\times10^7\).
+- \([0.0015,0.025]\): 108 adaptive rational terminal panels, all accepted; minimum lower bound \(4083.7186872\).
+- \([0.025,0.070]\): 180 equal rational panels, all accepted; minimum lower bound \(121.1386367\).
+- \([0.070,\infty)\): the present scalar certificate, with \(\mathcal D(0.035)>16.6704063459\).
 
+Thus the current continuous coverage is
 \[
-\boxed{0.025\leq t\leq0.070.}
+\boxed{\Delta(t)>0,\qquad t\ge10^{-4}.}
+\]
+The only remaining interval for a full-time reverse-hazard-gap theorem is
+\[
+\boxed{0<t<10^{-4}.}
+\]
+See the companion certificates named
+ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md,
+ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md, and
+ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md.
