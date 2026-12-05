@@ -360,3 +360,6 @@ The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-cur
 
 
 - [Delta early-middle continuous certificate](ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md): proves \(\Delta(t)>4083.7186872\) on \([0.0015,0.025]\) using 108 adaptive rational terminal boxes, all accepted. Together with the 180-panel \([0.025,0.070]\) certificate and the late scalar result, this closes \(\Delta>0\) on \([0.0015,\infty)\). Only \(0<t<0.0015\) remains for the full-time reverse-hazard gap.
+
+
+- [Delta short-time geometric continuous certificate](ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md): proves \(\Delta(t)>2.0817709\times10^7\) on \([10^{-4},0.0015]\) using 273 geometric rational panels with ratio \(1.01\), all accepted without bisection. Together with the two CDF Taylor covers and the late scalar proof, this closes \(\Delta>0\) on \([10^{-4},\infty)\). The only remaining interval for a full-time gap theorem is \(0<t<10^{-4}\).
