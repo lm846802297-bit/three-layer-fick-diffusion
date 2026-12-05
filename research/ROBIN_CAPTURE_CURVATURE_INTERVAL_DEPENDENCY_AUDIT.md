@@ -173,3 +173,13 @@ A_1\in(-1.146154,-0.813380),\qquad
 A_0\in(-0.189468,-0.065341).
 \]
 This gives a signed first-derivative input for the optical curvature comparison. The second and third logarithmic correction jets still need sharper endpoint-specific bounds. Full derivation, source, input, output and provenance are in ROBIN_OPTICAL_SIGNED_FIRST_JET_CERTIFICATE.md.
+
+
+## 5.6 Threshold-neighborhood certificate completed
+
+A 64-panel outward interval cover on \([0.114,0.115214326249]\) certifies \(A_T=-g_T'>0\), with \(A_{\min}>27.44\), \(A_{\max}<56.61\), and \(H_{2,\max}<2054.24\). The endpoint identity \(g_T(t)=\int_t^{t_\star}A_T(s)\,ds\) yields
+\[
+\delta_{\rm crit}>\frac{(27.44/56.61)^2(27.44)}{2054.24}
+=\frac{1291315424}{411450418719}>0.00313844,
+\]
+whereas \(\delta_{\max}=0.001214326249\). Thus \(R_T<0\) and, using \(R_X<0\) for \(t\ge0.0231\), \(\mathcal R<0\) on \([0.114,t_\star)\). The full driver, moment support, input, output summary, and provenance are in the robin_threshold_neighborhood_certificate files. Current verified coverage is \((0,1/256]\cup[0.114,t_\star)\); the interval \((1/256,0.114)\) remains open.
