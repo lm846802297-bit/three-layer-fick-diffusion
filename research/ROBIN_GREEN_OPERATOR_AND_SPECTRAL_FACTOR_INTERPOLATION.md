@@ -1,4 +1,7 @@
-# Robin renewal inequality: Green operator and spectral-factor interpolation
+# Robin renewal inequality: Green operator and conditional spectral-factor interpolation
+
+> **Status (2026-12-06):** Sections 1–2 give exact Green-operator and covariance identities. The probability-law, zero-inflated-exponential, activation-interpolation, and positive Lévy-count constructions in Sections 3–5 and 9–12 are conditional on the additional all-index ordering \(R_i\le L_i\) for every \(i\ge2\). This ordering has not been established for the present benchmark. The active manuscript theorem does not use these conditional constructions; its accepted CDF-moment certificates establish the required reverse-hazard sign directly. The Weyl-scale calculation in Section 11 is a formal leading-order calculation within the same conditional spectral-count representation, not an independent global certificate.
+
 
 ## 1. Purpose
 
@@ -6,7 +9,7 @@ This note develops both structural routes for
 \[
 \Delta(t)=h_X'(t)-h_T'(t)>0.
 \]
-No time-grid scan or numerical threshold is introduced. The first route identifies the exact Sturm–Liouville Green operator behind the cross-curvature kernel. The second uses the common intermediate half-spectrum \(\rho_i\) to pair the \(X_c\) and \(Z_c\) Laplace factors mode by mode.
+No time-grid scan or numerical threshold is introduced. The first route identifies the exact Sturm–Liouville Green operator behind the cross-curvature kernel. The second explores a common intermediate half-spectrum \(\rho_i\) to pair the \(X_c\) and \(Z_c\) Laplace factors mode by mode, conditional on an additional all-index ordering stated in Section 3.
 
 The exact cross-curvature identity already established is
 \[
@@ -145,10 +148,12 @@ Use the shifted spectral rates
 \rho_i=R_i-c,\qquad
 \sigma_i=L_i-c,
 \]
-with the established ordering
+with the established min--max inequality and a separate additional hypothesis:
 \[
-0<\eta_i\le\rho_i\le\sigma_i.
+0<\eta_i\le\rho_i,\qquad
+\text{(H)}\quad \rho_i\le\sigma_i\quad\text{for every }i\ge2.
 \]
+The first inequality is established by the min--max argument used in the manuscript. Hypothesis (H), equivalent to \(R_i\le L_i\) for every \(i\ge2\), is an additional spectral comparison and remains open for this benchmark. All probability-law representations involving \(Y_{\rho_i,\sigma_i}\), the activation ordering, and the nonnegative spectral counting measure below are conditional on (H). The algebraic quotient of the Laplace products remains valid without (H), but its interpretation as a probability law or positive Lévy measure requires (H).
 The Laplace products are
 \[
 \boxed{
@@ -384,8 +389,8 @@ No general closure theorem for convexity of the reverse hazard under convolution
 Established in this note:
 
 - the Sturm–Liouville Green operator and its Dirichlet-energy representation;
-- the exact common-intermediate-spectrum factorization \(\eta_i\le\rho_i\le\sigma_i\);
-- the zero-inflated exponential representation and modewise telescoping identity;
+- the algebraic common-intermediate spectral product factorization; the probability-law interpretation additionally assumes (H), which remains open;
+- the zero-inflated exponential representation and modewise telescoping identity, conditional on (H);
 - the finite-product activation interpolation formula (4.2);
 - the exact scalar criterion (4.4) that would make every factor contribution nonnegative.
 
@@ -403,7 +408,9 @@ This scalar lemma is now the preferred target for the spectral-factor route. In 
 No numerical certificate is claimed and no full spectrum has been recomputed.
 
 
-## 9. Continuous Lévy interpolation: the aggregate spectral-pairing identity
+## 9. Conditional continuous Lévy interpolation: the aggregate spectral-pairing identity
+
+This section is conditional on (H), namely \(R_i\le L_i\) for all \(i\ge2\). Under (H), the spectral intervals \([\rho_i,\sigma_i)\) define a nonnegative counting function and hence a positive Lévy measure. Without (H), the interval-counting expression is signed and the subordinator/probability interpretation below is unavailable.
 
 The modewise factorization has a continuous counterpart which keeps the entire spectral interval count together.
 
@@ -546,7 +553,7 @@ R_{u,\theta}''(t)
 \frac{2\beta_\theta u(-\beta_\theta+3ut^2)}
 {(\beta_\theta+ut^2)^3}.
 \]
-The Robin Weyl count is
+The conditional Robin Weyl count is
 \[
 m(u)\sim\frac{\delta_\ell}{\pi}\sqrt u.
 \]
