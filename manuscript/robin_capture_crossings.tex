@@ -430,7 +430,7 @@ Set
 \[
  S(t)=\frac{G_R(t)}{G_L(t)},\qquad t>0.
 \]
-Since \(G_L'>0\), \(G_L(0)=G_R(0)=0\), \(G_L,G_R>0\) for \(t>0\), and \(G_R'=rG_L'\), we have
+The positive heat kernel gives \(F_L,F_R,F_L',F_R'>0\) for \(t>0\), hence \(G_L,G_R>0\). Also \(G_L(0)=G_R(0)=0\), \(G_L'>0\), and \(G_R'=rG_L'\). Therefore
 \[
  S(t)=
  \frac{\displaystyle\int_0^t r(u)G_L'(u)\,du}
@@ -461,8 +461,11 @@ right endpoint,
 Hence \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\).
 For \(t\ge t_\star\), \(r(t)<0<S(t)\), so \(S'(t)<0\) there as well.
 It follows that \(S\) strictly increases up to \(t_S\) and strictly
-decreases thereafter. Since \(S(0+)=0\) and \(S(\infty)=1\), it crosses
-the level \(1\) exactly once, upward, at a point \(t_0\in(0,t_S)\).
+decreases thereafter. Since this decrease is strict and \(S(\infty)=1\),
+we have \(S(t)>1\) for every finite \(t\ge t_S\), in particular
+\(S(t_S)>1\). Together with \(S(0+)=0\) and strict increase on
+\((0,t_S)\), this gives exactly one upward crossing of the level \(1\),
+at a point \(t_0\in(0,t_S)\).
 
 \begin{theorem}[Exactly one simple capture-order reversal]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
