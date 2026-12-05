@@ -1,9 +1,10 @@
 {
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
-  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "branch": "research/robin-continuation-2026-12-02",
   "artifact": {
     "path": "research/ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md",
-    "git_blob_sha": "c3eb2a78adef90625236e516ed54a6b27c4573c6"
+    "git_blob_sha": "9c6e46e108c3c93ebc4178bbd07c682f1b00bdb7",
+    "status": "conditional_research_note"
   },
   "updated_route": {
     "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
@@ -53,18 +54,19 @@
   "established": {
     "green_operator_identity": true,
     "dirichlet_energy_identity": true,
-    "common_intermediate_spectral_factorization": true,
-    "modewise_zero_inflated_exponential_pairing": true,
-    "finite_product_activation_interpolation_identity": true,
-    "continuous_levy_interpolation_identity": true,
-    "weyl_leading_short_time_coefficient_recovered": true
+    "common_intermediate_spectral_factorization": "Algebraic product factorization is established; probability-law interpretation and modewise zero-inflated-exponential pairing are conditional on R_i<=L_i for all i>=2.",
+    "modewise_zero_inflated_exponential_pairing": "conditional on R_i<=L_i for all i>=2",
+    "finite_product_activation_interpolation_identity": "conditional on R_i<=L_i for all i>=2",
+    "continuous_levy_interpolation_identity": "conditional on R_i<=L_i for all i>=2",
+    "weyl_leading_short_time_coefficient_recovered": "formal leading-order consequence of the conditional positive spectral-count representation; not an independent global certificate"
   },
   "open": {
     "scalar_factor_convexity": "The factorwise condition is not globally valid in the atomless short-time limit: for fixed u and p<1, R_{u,theta}/(1-pR_{u,theta}) has negative second derivative as t approaches zero. Factor contributions must be aggregated before the infinite-product limit.",
     "infinite_product_limit": "locally uniform convergence of the finite-product derivative comparison, retaining strict positivity",
     "green_spectral_sign": "control the signed cross-projections in the Green-operator spectral expansion",
-    "aggregate_sign_against_exact_spectral_count": "Prove positivity of integral_0^1 integral_0^infty [m(u)/u] R''_{u,theta}(t) du dtheta for all t, controlling the sign-changing R'' against the exact positive spectral staircase m(u)."
+    "aggregate_sign_against_exact_spectral_count": "Prove positivity of integral_0^1 integral_0^infty [m(u)/u] R''_{u,theta}(t) du dtheta for all t, controlling the sign-changing R'' against the exact positive spectral staircase m(u).",
+    "all_index_spectral_ordering": "R_i<=L_i for every i>=2; required for the positive zero-inflated-exponential representation of Z_c and the nonnegative Lévy counting measure; not established for the current benchmark."
   },
   "status": "Exact reductions archived; no proof of Delta(t)>0 is claimed.",
-  "mathematical_status": "Exact Green and continuous Lévy interpolation identities established. The Weyl leading term recovers the known short-time coefficient 9/121. The global sign of the aggregate spectral-count integral remains open."
+  "mathematical_status": "Exact Green-operator and covariance identities are established. The probability-law, modewise zero-inflated-exponential, activation-interpolation, positive Lévy-count and Weyl-count constructions in Sections 3–5 and 9–12 are conditional on the additional all-index ordering R_i<=L_i for every i>=2; this ordering remains open for the benchmark. No proof of Delta(t)>0 is claimed by this note. The active manuscript theorem uses separate corrected CDF-moment interval certificates."
 }
