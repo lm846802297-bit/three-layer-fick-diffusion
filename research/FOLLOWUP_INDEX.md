@@ -354,3 +354,6 @@
 0.115214306249<t_\star<0.115214326249.}
 \]
 The remaining interval \([1/256,0.114]\) is now closed by 1,210 direct total-curvature panels on \([1/256,0.07]\) and 440 T-shape panels on \([0.07,0.114]\). Together with the independently archived optical-origin, optical-bridge, and threshold-neighborhood certificates, this completes the full positive-domain curvature theorem. See ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md, robin_capture_curvature_full_domain_certificate_output.json, and robin_capture_curvature_full_domain_certificate_provenance.json.
+
+
+- [Middle-interval reverse-hazard gap certificate](ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md): corrected CDF-contour Taylor method certifies \(\Delta(t)=h_X'(t)-h_T'(t)>121.1386367095\) on \([1/40,7/100]\), using 180 equal rational panels, all accepted without bisection. Uses corrected \(R_\theta=R_XR_Z^\theta\) transfer, 193 Gaussian nodes, step \(1/24\), cutoff 8, 60-digit mpmath.iv, and symmetric \(10^{-6}\) CDF-moment radius. Per-panel CSV, input/output, source and provenance are archived. Together with the late scalar certificate this closes \(\Delta>0\) for \(t\ge0.025\); the short-time interval still requires its separate audit before asserting full-time log-concavity.
