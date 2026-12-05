@@ -74,6 +74,144 @@ K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
 \]
 The min--max comparison \(\lambda_{i+1}\le R_i\) is sufficient for the probability-law representation of the \(X_c\) factor. The right factor is used algebraically in the exact response identity; its separate probability-law interpretation would require \(R_i\le L_i\) for every \(i\ge2\).
 
+\section{Green function and exact spectral factorization of the boundary responses}
+
+Let \(s\) lie in the right half-plane and let \(u_L(x,s)\) and \(u_R(x,s)\) solve
+\[
+(s+\mathcal A)u=0,\qquad \mathcal A u=-(D(x)u'(x))',
+\]
+with the left and right Robin data, respectively,
+\[
+u_L(0,s)=1,\quad D_1u_L'(0,s)=\kappa,
+\qquad
+u_R(1,s)=1,\quad D_3u_R'(1,s)=-\kappa.
+\]
+At the source point \(x_0=1/2\), write
+\[
+Y_L(s)=u_L(x_0,s),\quad P_L(s)=D u_L'(x_0-,s),
+\]
+\[
+Y_R(s)=u_R(x_0,s),\quad P_R(s)=-D u_R'(x_0+,s).
+\]
+The interface conditions are imposed in the propagation of \(u_L\) through the first two layers. The right solution is propagated backwards through the third layer. The resolvent Wronskian in the inward-flux convention is
+\[
+\mathscr W(s)=P_L(s)Y_R(s)+Y_L(s)P_R(s).
+\]
+The Green kernel of \(s+\mathcal A\) is
+\[
+\mathscr G(x,y;s)=
+\frac{u_L(x_<,s)u_R(x_>,s)}{\mathscr W(s)},
+\qquad x_<:=\min(x,y),\quad x_>:=\max(x,y).
+\]
+Indeed, continuity at \(x=y\) and the jump condition
+\[
+-D(y)\bigl[\partial_x\mathscr G(y+,y;s)
+-\partial_x\mathscr G(y-,y;s)\bigr]=1
+\]
+fix the denominator and its sign. At the midpoint source,
+\[
+\mathscr G(0,x_0;s)=\frac{Y_R(s)}{\mathscr W(s)},\qquad
+\mathscr G(1,x_0;s)=\frac{Y_L(s)}{\mathscr W(s)}.
+\]
+Consequently, the Laplace transforms of the two boundary-capture densities are
+\[
+\widehat{A_L'}(s)=\kappa\frac{Y_R(s)}{\mathscr W(s)},
+\qquad
+\widehat{A_R'}(s)=\kappa\frac{Y_L(s)}{\mathscr W(s)}.
+\]
+
+The functions \(Y_L(s)\), \(Y_R(s)\), and \(\mathscr W(s)\) are the characteristic functions from the preceding section evaluated at \(z=-s\). Normalize them at \(s=0\):
+\[
+\mathcal Y_L(s)=\frac{Y_L(s)}{Y_L(0)},\qquad
+\mathcal Y_R(s)=\frac{Y_R(s)}{Y_R(0)},\qquad
+\mathcal W(s)=\frac{\mathscr W(s)}{\mathscr W(0)}.
+\]
+Their canonical products are
+\[
+\mathcal Y_L(s)=\prod_{i\ge1}\left(1+\frac{s}{L_i}\right),\qquad
+\mathcal Y_R(s)=\prod_{i\ge1}\left(1+\frac{s}{R_i}\right),
+\]
+\[
+\mathcal W(s)=\prod_{n\ge1}\left(1+\frac{s}{\lambda_n}\right).
+\]
+The convergence follows from the Weyl laws above, which imply summability of the reciprocal eigenvalues.
+
+Since \(F_L(0)=F_R(0)=F_L'(0)=F_R'(0)=0\), their Laplace transforms and the first-mode definition give
+\[
+\widehat{G_L'}(s)
+=\frac{s+\lambda_1}{\lambda_1}\widehat{A_L'}(s)\,
+\frac{1}{A_L(\infty)},
+\qquad
+\widehat{G_R'}(s)
+=\frac{s+\lambda_1}{\lambda_1}\widehat{A_R'}(s)\,
+\frac{1}{A_R(\infty)}.
+\]
+Moreover, \(G_L(0)=G_R(0)=0\) and \(G_L(\infty)=G_R(\infty)=1\), so
+\(\widehat{G_L'}(0)=\widehat{G_R'}(0)=1\). Thus the zero-frequency normalization removes the boundary-amplitude constants, yielding
+\[
+\widehat{G_L'}(s)
+=\left(1+\frac{s}{\lambda_1}\right)
+\frac{\mathcal Y_R(s)}{\mathcal W(s)},
+\qquad
+\widehat{G_R'}(s)
+=\left(1+\frac{s}{\lambda_1}\right)
+\frac{\mathcal Y_L(s)}{\mathcal W(s)}.
+\]
+Cancel the first full-interval factor in \(\mathcal W\), and set
+\(a=L_1\), \(b=R_1\), \(c=\lambda_2\). The products then factor exactly as
+\[
+\boxed{
+\widehat{G_L'}(s)=
+\frac{1+s/b}{1+s/c}\,K(s),\qquad
+\widehat{G_R'}(s)=
+\frac{1+s/a}{1+s/c}\,K(s)\widehat\nu(s).
+}
+\]
+This is the Green-function origin of the spectral factors used in the main text. In particular, the first-mode operation cancels the pole associated with \(\lambda_1\), while the remaining full spectrum begins at \(\lambda_2\).
+
+\subsection{Exponential tilting and the causal convolution identity}
+
+The min--max comparison \(\lambda_{i+1}\le R_i\) makes
+\[
+K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}}
+\]
+the Laplace transform of a probability measure \(\mu_X\) on \([0,\infty)\). With \(c=\lambda_2\), define its exponential tilt
+\[
+\mu_{X,c}(dt)=\frac{e^{ct}}{M_X}\,\mu_X(dt),
+\qquad M_X=K(-c).
+\]
+Its CDF \(F_X(t)=\mu_{X,c}([0,t])\) has transform
+\[
+\widehat F_X(s)=\frac{K(s-c)}{M_Xs}.
+\]
+It follows that
+\[
+\mathcal L\{M_Xe^{-ct}F_X(t)\}(s)=\frac{K(s)}{s+c}.
+\]
+
+Let \(\nu_{\rm ker}\) denote the causal inverse-Laplace distribution with transform
+\(\widehat\nu(s)\). Its exponential tilt is the normalized causal convolution factor
+\[
+\nu_c(dt)=\frac{e^{ct}}{M_Z}\,\nu_{\rm ker}(dt),
+\qquad M_Z=\widehat\nu(-c).
+\]
+No positivity assumption is imposed on \(\nu_c\): the additional ordering
+\(R_i\le L_i\) for every \(i\ge2\) would give a probability-law representation, but is not used. Convolution is understood in the causal Laplace-transform sense. Define
+\[
+F_T=F_X*\nu_c.
+\]
+Then
+\[
+\widehat F_T(s)=
+\frac{K(s-c)\widehat\nu(s-c)}{M_XM_Zs},
+\]
+and hence
+\[
+\mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
+=\frac{K(s)\widehat\nu(s)}{s+c}.
+\]
+This identifies \(F_T\) with the normalized right-response function in the main text. Its positivity and the moment combinations used in \(h_T\) are established directly by the corrected CDF transfer and the outward-rounded certificates.
+
 \section{Exact curvature identities}
 
 With \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), define
