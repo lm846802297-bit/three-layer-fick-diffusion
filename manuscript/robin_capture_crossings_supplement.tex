@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\title{Supplementary Material: Certified Curvature Bounds and Reproducibility}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Exact curvature identities}
+
+With \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), define
+\[
+\Drev=h_X'-h_T',\qquad
+R_T=(\log(h_T-\alpha))'',\qquad
+R_X=-(\log(h_X+\beta))''.
+\]
+Then
+\[
+(\log r)''=-\Drev+\Rcap,\qquad \Rcap=R_T+R_X.
+\]
+The sign certificate is the pair
+\[
+\Drev(t)>0\quad(t>0),\qquad \Rcap(t)<0\quad(0<t<t_\star).
+\]
+
+For the T component, set
+\[
+A_T=-h_T',\quad H_2=h_T'',\quad H_3=h_T''',
+\quad g_T=h_T-\alpha,\quad \Xi_T=A_T^2-g_TH_2.
+\]
+Direct differentiation yields
+\[
+A_T'=-H_2,\qquad \Xi_T'=-A_TH_2-g_TH_3,
+\qquad
+g_T(t)=\int_t^{t_\star}A_T(s)\,ds.
+\]
+Thus \(H_2>0\), \(\Xi_T>0\), and \(A_T>0\) imply
+\[
+R_T=-\frac{\Xi_T}{g_T^2}<0.
+\]
+
+\section{Full-domain sign ledger}
+
+The final-curvature component is covered by the following adjacent intervals.
+
+\begin{center}
+\begin{tabular}{p{0.25\linewidth}p{0.45\linewidth}p{0.2\linewidth}}
+\toprule
+Interval & Method & Certified bound\\
+\midrule
+\((0,1/6400]\) & All-order optical-origin estimate & \(\Rcap<-798.56\)\\
+\([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\Rcap<-256.1658530\)\\
+\([49/30976,1/256]\) & Mixed optical/contour comparison & \(\Rcap<-445.3382252\)\\
+\([1/256,0.07]\) & 1210-panel centered total-curvature cover & \(\Rcap\le-76.0391598430\ldots\)\\
+\([0.07,0.114]\) & 440-panel T-shape cover & \(H_2>832.2891,\ \Xi_T>1666.5669\)\\
+\([0.114,t_\star)\) & Threshold-neighborhood hazard inequality & \(A_T>27.44\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reverse-hazard gap \(\Drev\) has its own full positive-half-line cover:
+\[
+\begin{array}{c|l}
+(0,10^{-4}] & \Drev\ge 0.0743758968884562/t^3\\
+[10^{-4},0.0015] & 273\text{ geometric rational panels}\\
+[0.0015,0.025] & 108\text{ adaptive rational panels}\\
+[0.025,0.070] & 180\text{ uniform rational panels}\\
+[0.070,\infty) & \mathcal D(0.035)>16.6704063459
+\end{array}
+\]
+The root bracket is
+\[
+0.115214306249<t_\star<0.115214326249.
+\]
+
+\section{Independent tail-average certificate}
+
+Let \(\delta=t_\star-t\), \(A_T=-h_T'\), and
+\[
+\overline A_T(t)=\frac{g_T(t)}{\delta}
+=\frac1\delta\int_t^{t_\star}A_T(s)\,ds.
+\]
+Then
+\[
+R_T=\frac{h_T''}{\delta\overline A_T}
+-\frac{A_T^2}{\delta^2\overline A_T^2}.
+\]
+On panel \(J_j\), suppose the outward bounds are
+\[
+B_j\le -R_X,\quad A_T\ge a_j,\quad
+\underline A_j\le\overline A_T\le\overline A_j,\quad
+h_T''\le H_j.
+\]
+A sufficient condition for \(\Rcap<0\) is
+\[
+P_j(\delta)=B_j\delta^2-\frac{H_j}{\underline A_j}\delta
++\left(\frac{a_j}{\overline A_j}\right)^2>0.
+\]
+All 440 equal rational panels on \([0.07,0.114]\) pass. The minimum exact-rational margin is
+\[
+\min_j\min_{\delta\in I_{\delta,j}}P_j(\delta)
+=0.7883126986454061\ldots>0.
+\]
+The weakest panel is \(J_{1396}=[0.0886,0.0887]\). A separate direct-cumulant implementation checks 32 panel midpoints.
+
+\section{Interval arithmetic and moment support}
+
+The CDF moment support uses 257 Gaussian nodes, step \(1/32\), cutoff 8, and an outward raw-moment radius \(1.3\times10^{-10}\). The archived error decomposition is
+\[
+E_{\rm alias}<3.812\times10^{-12},\qquad
+E_{\rm tail}<1.157\times10^{-10},\qquad
+E_4<1.3\times10^{-10}.
+\]
+The moment support uses frozen interval enclosures for the benchmark spectral factors. The finite root/residue scan is retained as a spectral implementation and diagnostic; the continuous proof is the outward interval certificate and its recorded input/output/provenance.
+
+\section{Computational artifacts}
+
+The repository stores the following authoritative records:
+\begin{itemize}
+\item \texttt{research/robin\_capture\_ratio\_strict\_log\_concavity\_input.json} and \texttt{...output.json};
+\item \texttt{research/robin\_capture\_curvature\_full\_domain\_certificate\_output.json};
+\item \texttt{research/robin\_capture\_curvature\_full\_domain\_certificate\_provenance.json};
+\item \texttt{research/robin\_remaining\_R\_1210\_panel\_certificate.csv};
+\item \texttt{research/robin\_T\_component\_H2\_Xi\_440\_panel\_certificate.csv};
+\item \texttt{research/robin\_tail\_average\_440\_panel\_certificate.csv};
+\item \texttt{research/robin\_tail\_average\_440\_panel\_certificate\_provenance.json};
+\item \texttt{research/robin\_full\_domain\_coverage\_audit\_2026-12-05.json}.
+\end{itemize}
+The full provenance records source hashes, input hashes, output hashes, interval settings, runtime environment, hardware, and the independent checks. The main theorem is restricted to the benchmark stated in the article.
+
+\end{document}
