@@ -121,5 +121,14 @@
       "git_blob_sha1": "fefbf548e73981bd67234ee75b25849c47fc31f0",
       "bytes": 10551
     }
+  },
+  "main_theorem": {
+    "statement": "N_cross<=2 for the physical cumulative-capture difference Delta_cap=A_L-A_R in the fixed kappa=4 benchmark",
+    "proof_note": {
+      "path": "research/ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md",
+      "git_blob_sha1": "5c211ca91be0f01cf106eff79debacac13ddb7d2",
+      "bytes": 5950
+    },
+    "dependency": "Strict log-concavity of r=G_R'/G_L' on (0,t_star), with the complete curvature and reverse-hazard-gap certificates"
   }
 }
