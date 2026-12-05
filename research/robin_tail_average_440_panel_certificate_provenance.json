@@ -3,7 +3,7 @@
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
   "artifact": "Tail-average quadratic continuous certificate on [0.07,0.114]",
   "status": "PASS_TAIL_AVERAGE_QUADRATIC_CONTINUOUS_COVER",
-  "hash_scheme": "SHA-256 identifies exact local source, input, output, per-panel table, and native raw chunk bytes; Git blob SHA-1 will be recorded after archive.",
+  "hash_scheme": "SHA-256 identifies exact local source, input, output, per-panel table and spot-check bytes; Git blob SHA-1 will be recorded after archive.",
   "files": {
     "driver": {
       "path": "research/robin_tail_average_quadratic_cover.py",
@@ -45,7 +45,10 @@
     }
   },
   "result": {
-    "domain": ["0.07", "0.114"],
+    "domain": [
+      "0.07",
+      "0.114"
+    ],
     "panels": 440,
     "accepted": 440,
     "failed": 0,
