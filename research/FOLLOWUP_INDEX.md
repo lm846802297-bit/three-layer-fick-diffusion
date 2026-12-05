@@ -336,3 +336,6 @@
 
 
 - [Signed optical first-log-derivative certificate](ROBIN_OPTICAL_SIGNED_FIRST_JET_CERTIFICATE.md): using exact rational transfer coefficients through order 16, Cauchy tail ratio \(<0.182\), and the complete reflected-path envelope, proves \(A_\theta=u^2t(\log(1+W_\theta))'<0\) for both endpoints on \(u\ge4\). The certified intervals are \(A_1\in(-1.146154,-0.813380)\) and \(A_0\in(-0.189468,-0.065341)\). This supplies a signed \(q_1\) input for the remaining optical curvature bound; second- and third-jet curvature bounds remain open.
+
+
+- [Threshold-neighborhood curvature certificate](ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md): 64 equal rational panels on \([0.114,0.115214326249]\) certify \(A_T=-g_T'>0\), with \(A_{\min}>27.44\), \(A_{\max}<56.61\), and \(H_{2,\max}<2054.24\). The exact endpoint identity \(g_T(t)=\int_t^{t_\star}A_T(s)\,ds\) gives \(\delta_{\rm crit}>1291315424/411450418719>0.00313844\), while \(\delta_{\max}=0.001214326249\). Therefore \(R_T<0\), and with \(R_X<0\) for \(t\ge0.0231\), \(\mathcal R<0\) throughout \([0.114,t_\star)\). The remaining compact interval is \((1/256,0.114)\). Source, input, output and provenance are archived under the robin_threshold_neighborhood_certificate prefix.
