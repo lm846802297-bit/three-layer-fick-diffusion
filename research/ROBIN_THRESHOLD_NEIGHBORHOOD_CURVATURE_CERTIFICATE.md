@@ -73,9 +73,18 @@ Since \(A_T>0\), \(g_T\) is strictly decreasing, so \(g_T(t)>0\) for every \(t<t
 
 The exact driver, moment support, input, output and hashes are archived under the robin_threshold_neighborhood_certificate prefix.
 
-## 5. Scope
+## 5. Combined full-domain result
 
-This closes the threshold neighborhood. The remaining global curvature interval is
+This threshold-neighborhood certificate closes
 \[
-\boxed{1/256<t<0.114.}
+\mathcal R(t)<0,\qquad0.114\le t<t_\star.
+\]
+The remaining compact interval is now independently certified by
+\`ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md\`, which covers
+\[
+[1/256,0.114].
+\]
+Together with the optical-origin and optical-bridge certificates, the full theorem is
+\[
+\boxed{\mathcal R(t)<0\qquad(0<t<t_\star).}
 \]
