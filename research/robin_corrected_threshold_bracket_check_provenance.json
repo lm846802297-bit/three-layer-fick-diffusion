@@ -1,0 +1,63 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "branch_head_before": "02c1f9009c20399f74a1084d911070e09115c538",
+  "execution_environment": "ChatGPT Linux container",
+  "runtime": {
+    "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "workers": 5,
+    "gpu": "not used"
+  },
+  "artifact": "Corrected CDF moment threshold bracket and endpoint hazard check",
+  "status": "PASS_CORRECTED_THRESHOLD_BRACKET",
+  "driver": {
+    "path": "research/robin_corrected_threshold_bracket_check.py",
+    "git_blob_sha1": "df77b6a1d2d23ba9441ba17118693878d24860c9",
+    "sha256": "c2835944232d24558f70116d368dba49809047e69381b08b1ce0dab0a8ea8a6a"
+  },
+  "support": {
+    "path": "research/robin_threshold_cdf_moment_support.py",
+    "git_blob_sha1": "41b2a0875734cbcb7d9070b310f0cc07b0a9c603",
+    "sha256": "ebad8c6725cf898a0cc5c3b4b13850a62674ee5a607070d5183d87b148aee613"
+  },
+  "input": {
+    "path": "research/robin_corrected_threshold_bracket_check_input.json",
+    "git_blob_sha1": "82062900312edcd4984fdd33d99a4f9f641ef6ba",
+    "sha256": "80d7d534157412ab682099e0d16e5cf6a9f93d2601086d4223da3a12b41df995"
+  },
+  "output": {
+    "path": "research/robin_corrected_threshold_bracket_check_output.json",
+    "git_blob_sha1": "cab1508ec55dbdafb720d26833d379a7a5be6e25",
+    "sha256": "35d31704bd3d74cdc8c4b936bd35f6080245127b344c9f83d940082027b8a422"
+  },
+  "report": {
+    "path": "research/ROBIN_CORRECTED_STATIC_TIE_THRESHOLD_2026-12-05.md",
+    "git_blob_sha1": "87df22dd9b408738fde0cc6c979a2935bf4fe615",
+    "sha256": "d26c40163cd49e77a9d3bb5f5c49e98529c2c549e8ac1230e1e324f4769178e9"
+  },
+  "independent_resolvent": {
+    "repository_branch": "research/Dprime-origin-certificate-2026-11-30",
+    "report_git_blob_sha1": "5dd876aaa2953fea392983b618447eba63ff8861",
+    "script_git_blob_sha1": "457b3629cf87ca04dbbcbaa6c8f462d9811059a8",
+    "output_git_blob_sha1": "47152f4756e50445b4bd3ac10c70b38cdff56561",
+    "root": "0.104621244272626653168192274368849325977121",
+    "methods": [
+      "de Hoog",
+      "Cohen"
+    ]
+  },
+  "result": {
+    "bracket": [
+      "0.10462124",
+      "0.10462125"
+    ],
+    "gap_lower_endpoint_positive": true,
+    "gap_upper_endpoint_negative": true,
+    "A_T_lower_at_upper_endpoint": "61.101711276908439831873318266094460487023629732440950635563102922"
+  }
+}
