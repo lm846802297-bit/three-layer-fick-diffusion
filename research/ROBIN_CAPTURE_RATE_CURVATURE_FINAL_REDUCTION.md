@@ -1,6 +1,15 @@
-# Original capture-rate ratio: corrected final-curvature reduction
+# Derivative-response ratio: corrected final-curvature reduction
 
-## 1. Exact identity
+## 1. Physical observable and exact identity
+
+The observable is the derivative-response ratio \(r(t)=G_R'(t)/G_L'(t)\), where \(G_L,G_R\) are the transformed normalized cumulative capture responses. Its exact spectral/convolution representation is
+\[
+r(t)=\frac{bM_Z}{a}\frac{F_T(t)}{F_X(t)}\frac{h_T(t)-\alpha}{h_X(t)+\beta},
+\qquad a=L_1,\ c=\lambda_2,\ b=R_1,\ \alpha=c-a,\ \beta=b-c.
+\]
+Here \(F_X,F_T\) are the CDFs of the tilted variables \(X_c\) and \(T=X_c+Z_c\), and \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\). The response-ratio identity is equivalent to \(r=(bM_Z/a)(F_T'-\alpha F_T)/(F_X'+\beta F_X)\).
+
+
 
 \[
 \mathcal C(t)=(\log r(t))''=-\Delta(t)+\mathcal R(t),
