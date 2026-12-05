@@ -25,14 +25,46 @@
     "sha256": "1c63f41599bbf710993b41e601c49539dca71038087e0ecb05b1214ad4376633"
   },
   "dependencies": [
-    {"path": "research/ROBIN_REVERSE_HAZARD_DERIVATIVE_REDUCTION.md", "git_blob_sha1": "b9c12bdc52c244c271f2d9830a6225f0994255a7", "role": "exact scalar D(epsilon) sufficient criterion"},
-    {"path": "research/ROBIN_PSI_X_MIDDLE_INTERVAL_CERTIFICATE.md", "git_blob_sha1": "d3a293d3f08fb21e76991d77652d2b416125fe4c", "role": "negative N_X interval sign on the middle interval"},
-    {"path": "research/robin_psi_x_middle_interval_certificate.py", "git_blob_sha1": "173c1d4d0aa2a85b05b610cac89b859ec93f2414", "role": "certified X root/residue tail framework"},
-    {"path": "research/ROBIN_PSI_X_LATE_SINGLE_CROSSING_CERTIFICATE.md", "git_blob_sha1": "0aafdfae13f959b3b89f4c38a93086171013437f", "role": "unique minimum of psi_X and late sign"},
-    {"path": "research/robin_psi_x_late_single_crossing_certificate.py", "git_blob_sha1": "af9877c395be99c59d51c0aaf88a0dc4fab4bfd2", "role": "X spectral tail and N_X' interval certificate"},
-    {"path": "research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md", "git_blob_sha1": "9cb59b7815dbe37070722040594cd7decb536217", "role": "short-time transfer-matrix derivative estimates"},
-    {"path": "research/ROBIN_CURVATURE_AGGREGATE_SPECTRAL_TAIL.md", "git_blob_sha1": "ad786eaacafe017b3caff23c58acab4783c820a5", "role": "Z residue growth and Gaussian spectral tail bounds"},
-    {"path": "research/ROBIN_GREEN_CUT_POSITIVITY_ALL_TIMES.md", "git_blob_sha1": "fc0be80418c88147727701d96cf26a504f06f1c7", "role": "late-branch Z score ordering and first-pole limit"}
+    {
+      "path": "research/ROBIN_REVERSE_HAZARD_DERIVATIVE_REDUCTION.md",
+      "git_blob_sha1": "b9c12bdc52c244c271f2d9830a6225f0994255a7",
+      "role": "exact scalar D(epsilon) sufficient criterion"
+    },
+    {
+      "path": "research/ROBIN_PSI_X_MIDDLE_INTERVAL_CERTIFICATE.md",
+      "git_blob_sha1": "d3a293d3f08fb21e76991d77652d2b416125fe4c",
+      "role": "negative N_X interval sign on the middle interval"
+    },
+    {
+      "path": "research/robin_psi_x_middle_interval_certificate.py",
+      "git_blob_sha1": "173c1d4d0aa2a85b05b610cac89b859ec93f2414",
+      "role": "certified X root/residue tail framework"
+    },
+    {
+      "path": "research/ROBIN_PSI_X_LATE_SINGLE_CROSSING_CERTIFICATE.md",
+      "git_blob_sha1": "0aafdfae13f959b3b89f4c38a93086171013437f",
+      "role": "unique minimum of psi_X and late sign"
+    },
+    {
+      "path": "research/robin_psi_x_late_single_crossing_certificate.py",
+      "git_blob_sha1": "af9877c395be99c59d51c0aaf88a0dc4fab4bfd2",
+      "role": "X spectral tail and N_X' interval certificate"
+    },
+    {
+      "path": "research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md",
+      "git_blob_sha1": "9cb59b7815dbe37070722040594cd7decb536217",
+      "role": "short-time transfer-matrix derivative estimates"
+    },
+    {
+      "path": "research/ROBIN_CURVATURE_AGGREGATE_SPECTRAL_TAIL.md",
+      "git_blob_sha1": "ad786eaacafe017b3caff23c58acab4783c820a5",
+      "role": "Z residue growth and Gaussian spectral tail bounds"
+    },
+    {
+      "path": "research/ROBIN_GREEN_CUT_POSITIVITY_ALL_TIMES.md",
+      "git_blob_sha1": "fc0be80418c88147727701d96cf26a504f06f1c7",
+      "role": "late-branch Z score ordering and first-pole limit"
+    }
   ],
   "runtime": {
     "os": "Linux 6.18.64 x86_64 with glibc 2.41",
@@ -60,9 +92,18 @@
     "independent_point_check": "100-mode, 60-digit diagnostic gives D(0.035)=16.6787230751 before the optical endpoint allowance"
   },
   "certified_ledger": {
-    "u_psi_bracket": ["0.0144307", "0.0144308"],
-    "rho_2": ["87.70854632582990817251596616585414549998675397047379327554639509135439680434382324161", "87.70854632582990817251596616591074163133616077157583369789681968175479370363992411116"],
-    "M_epsilon": ["89.20521754982851631184150441026707603544344691617467224987284714235832243562133954554", "89.20521754982851631184157169940428051673501846172754546044658275193400474026559834381"],
+    "u_psi_bracket": [
+      "0.0144307",
+      "0.0144308"
+    ],
+    "rho_2": [
+      "87.70854632582990817251596616585414549998675397047379327554639509135439680434382324161",
+      "87.70854632582990817251596616591074163133616077157583369789681968175479370363992411116"
+    ],
+    "M_epsilon": [
+      "89.20521754982851631184150441026707603544344691617467224987284714235832243562133954554",
+      "89.20521754982851631184157169940428051673501846172754546044658275193400474026559834381"
+    ],
     "positive_lobe_lower": "75.27306040863612953333591074128079796508904066871005906626605259271460903419422506",
     "negative_compact_lobe_upper": "58.59472710713109437497260928072277188343949552009872074642756885592376556906918127",
     "negative_optical_lobe_upper": "0.007926955586991394144431679664634866407942118841629959471396662729179020656755309",
@@ -70,5 +111,52 @@
     "D_epsilon_lower": "16.67040634591804376421886978089339121524160302976970836036708707406166444446828844"
   },
   "status": "PASS_DELTA_POSITIVE_FOR_ALL_T_GE_0.070",
-  "remaining_compact_interval": ["0.025", "0.070"]
+  "remaining_compact_interval": [
+    "0.025",
+    "0.070"
+  ],
+  "current_followup_coverage": {
+    "delta_positive_for": "t>=1e-4",
+    "intervals": [
+      {
+        "domain": [
+          "1e-4",
+          "0.0015"
+        ],
+        "certificate": "ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md",
+        "panels": 273,
+        "minimum_lower": "20817709.7965321705261788709910515767156716037566424276245836"
+      },
+      {
+        "domain": [
+          "0.0015",
+          "0.025"
+        ],
+        "certificate": "ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+        "panels": 108,
+        "minimum_lower": "4083.71868721613348828822655010441841805085218563484610048699"
+      },
+      {
+        "domain": [
+          "0.025",
+          "0.070"
+        ],
+        "certificate": "ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+        "panels": 180,
+        "minimum_lower": "121.138636709546101627502433262725973381249361674887472660454"
+      },
+      {
+        "domain": [
+          "0.070",
+          "infinity"
+        ],
+        "certificate": "this late scalar certificate",
+        "D_epsilon_lower": "16.67040634591804376421886978089339121524160302976970836036708707406166444446828844"
+      }
+    ],
+    "remaining_interval": [
+      "0",
+      "1e-4"
+    ]
+  }
 }
