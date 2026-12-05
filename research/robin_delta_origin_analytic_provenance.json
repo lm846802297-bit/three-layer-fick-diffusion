@@ -1,0 +1,43 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Analytic Delta positivity on (0,1e-4]",
+  "report": {
+    "path": "research/ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md",
+    "git_blob_sha1": "1ad1ac73e71d4016c85feba1ec72d70b864c46bc"
+  },
+  "input": {
+    "path": "research/robin_delta_origin_analytic_input.json",
+    "git_blob_sha1": "7681883fc37bf29c3f6ea702f39329de35ac3ccc"
+  },
+  "output": {
+    "path": "research/robin_delta_origin_analytic_output.json",
+    "git_blob_sha1": "447bf607c1ba460c380e8c25e7516f1acbf0e91c"
+  },
+  "reused_optical_bound": {
+    "path": "research/ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md",
+    "git_blob_sha1": "f0722391340bc6c56b0b998cf111e313cc28cc35",
+    "section": "8"
+  },
+  "reused_native_output": {
+    "path": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
+    "git_blob_sha1": "0c58250070c8f27c69c710654cd987d630b35f3c"
+  },
+  "result": {
+    "domain": [
+      "0",
+      "1/10000"
+    ],
+    "bound": "Delta(t)>0.0743758968884562/t^3",
+    "q2": "0.021342004",
+    "u_T_min": "25",
+    "u_X_min": "175/11"
+  },
+  "scope": {
+    "analytic_Delta_origin_closed": true,
+    "full_Delta_positive_all_t": true,
+    "full_log_concavity_claim_pending_R_certificate_audit": true,
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  }
+}
