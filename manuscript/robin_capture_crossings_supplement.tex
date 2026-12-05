@@ -532,14 +532,41 @@ It follows that
 \]
 
 The archived crossing-location certificate uses the first 112 Sturm-indexed
-modes. Its high-mode trace and Neumann comparison give, for \(j=n-1\ge112\),
+modes. We record the uniform tail bounds explicitly. Here
+\(D_{\min}=1/4\). Comparison of the Robin quadratic form with the
+Neumann form gives
 \[
-\lambda_n>2.4j^2,\qquad |c_n|<40.
+\lambda_n\ge D_{\min}\pi^2(n-1)^2
+=\frac{\pi^2}{4}(n-1)^2>2.4j^2,\qquad j=n-1\ge1.
+\]
+For an \(L^2\)-normalized eigenfunction \(\phi_n\), choose a point
+\(x_n\) with \(|\phi_n(x_n)|\le1\). The energy identity and
+Cauchy--Schwarz give
+\[
+\|\phi_n\|_\infty^2
+\le 1+2\|\phi_n\|_2\|\phi_n'\|_2
+\le 1+2\sqrt{\lambda_n/D_{\min}}.
+\]
+Consequently, for \(j\ge112\),
+\[
+\begin{aligned}
+|c_n|
+&=\frac{\kappa}{\lambda_n}
+|\phi_n(1/2)|\,|\phi_n(0)-\phi_n(1)|\\
+&\le\frac{2\kappa}{\lambda_n}\|\phi_n\|_\infty^2
+=\frac8{\lambda_n}+\frac{32}{\sqrt{\lambda_n}}
+<0.19<40.
+\end{aligned}
 \]
 At the two crossing-bracket endpoints the ratio of successive Gaussian
-majorants is below \(1/2\), so the omitted tail is bounded by
+majorants is
+\[
+\exp[-2.4(2j+1)t]<\frac12\qquad(j\ge112).
+\]
+Thus the omitted tail is bounded by
 \[
 \left|\sum_{n>112}c_ne^{-\lambda_nt}\right|
+\le40\sum_{j\ge112}e^{-2.4j^2t}
 \le80e^{-2.4(112)^2t}.
 \]
 The interval modal sum plus this tail bound gives
