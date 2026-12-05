@@ -121,12 +121,12 @@ where the benchmark has \(a<c<b\). Let
  \qquad
  \widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}.
 \]
-Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu\) denote the inverse Laplace objects defined by
+Both products are normalized to one at \(s=0\). Let \(k\) and \(\nu_{\rm ker}\) denote the inverse Laplace objects defined by
 \[
 \widehat k(s)=\frac{K(s)}s,\qquad
 \widehat\nu_{\rm ker}(s)=\widehat\nu(s),
 \]
-so that the convolution identity below is an exact Laplace-product identity. Set \(M_X=K(-c)\), \(M_Z=\widehat\nu(-c)$. The min--max ordering
+so that the convolution identity below is an exact Laplace-product identity. Set \(M_X=K(-c)\) and \(M_Z=\widehat\nu(-c)\). The min--max ordering
 \(\lambda_{i+1}\le R_i\) gives the normalized tilted product associated with
 \(K\) a probability-law representation. Denote the corresponding variable by
 \(X_c\), with CDF \(F_X\). The second product defines an algebraically normalized
@@ -155,12 +155,12 @@ We use \(F_X,F_T\) for these normalized cumulative-response functions and set
 The convolution identities are
 \[
  k(t)=M_Xe^{-ct}F_X(t),\qquad
- (\nu*k)(t)=M_XM_Ze^{-ct}F_T(t),
+ (\nu_{\rm ker}*k)(t)=M_XM_Ze^{-ct}F_T(t),
 \]
 and the transformed response derivatives satisfy
 \[
  G_L'=\frac{c}{b}(k'+bk),\qquad
- G_R'=\frac{c}{a}((\nu*k)'+a(\nu*k)).
+ G_R'=\frac{c}{a}((\nu_{\rm ker}*k)'+a(\nu*k)).
 \]
 Consequently,
 \begin{equation}
