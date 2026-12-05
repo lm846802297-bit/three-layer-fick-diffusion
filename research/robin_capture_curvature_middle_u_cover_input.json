@@ -1,0 +1,40 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "target": "prove R(t)<0 on 1/256 <= t <= 0.0675",
+  "common_parameter": {
+    "u_T": "1/(4*sqrt(t))",
+    "u_X": "(7/11)*u_T",
+    "t": "1/(16*u_T^2)",
+    "computed_u_T_domain": ["3849/4000", "4"],
+    "computed_time_domain": ["1/256", "1000000/14814801"],
+    "target_time_domain": ["1/256", "0.0675"],
+    "computed_upper_time_decimal": "0.0675000629438087"
+  },
+  "partition": [
+    {"u_interval": ["0.96225", "1.1"], "boxes": 138, "width": "(1.1-0.96225)/138"},
+    {"u_interval": ["1.1", "1.5"], "boxes": 200, "width": "0.002"},
+    {"u_interval": ["1.5", "2.0"], "boxes": 250, "width": "0.002"},
+    {"u_interval": ["2.0", "2.5"], "boxes": 100, "width": "0.005"},
+    {"u_interval": ["2.5", "4.0"], "boxes": 150, "width": "0.01"}
+  ],
+  "method": {
+    "curvature": "R(u_T)=phi_T(u_T)-phi_X((7/11)*u_T)",
+    "phi": "z_second/(1+z)-(z_prime/(1+z))^2",
+    "derivative": "dR/du_T=(dR/dt)*(-1/(8*u_T^3))",
+    "fourth_cumulant": "J0..J4",
+    "box_acceptance": "R(mid).upper + sup_I(abs(dR/du_T))*width(I)/2 < 0",
+    "interval_arithmetic": "mpmath.iv outward interval arithmetic"
+  },
+  "quadrature": {
+    "nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "u<=4"
+  },
+  "acceptance": {
+    "all_leaf_boxes_strictly_negative": true,
+    "required_minimum_margin": ">0"
+  }
+}
