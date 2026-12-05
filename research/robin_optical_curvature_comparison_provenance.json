@@ -77,7 +77,8 @@
     "early_optical_R_upper": "-256.1658530",
     "mixed_interval_R_upper": "-445.3382252",
     "total_optical_bridge": "R(t)<0 for 1/6400<=t<=1/256",
-    "full_positive_domain": "not yet closed; interval (1/256,t_star) remains"
+    "full_positive_domain": "closed: R(t)<0 on (0,t_star)",
+    "remaining_interval": "closed by ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md"
   },
   "scope": {
     "spectral_roots_recomputed": false,
