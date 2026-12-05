@@ -292,13 +292,13 @@ Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would forc
 
 \section{Discussion}
 
-The theorem bounds all distinct positive-time zeros, including tangencies, and therefore bounds strict sign-changing capture-order reversals as well. The proof is benchmark-specific: the certified result concerns the fixed equal-resistance three-layer system in \eqref{eq:benchmark}. Its central mechanism is the strict log-concavity of the exact derivative-response ratio, not a direct monotonicity assertion about the raw cumulative-capture ratio.
+The theorem bounds all distinct positive-time zeros, including tangencies, and therefore bounds strict sign-changing capture-order reversals as well. For the fixed equal-resistance three-layer benchmark, strict log-concavity of the exact derivative-response ratio controls the zero structure of the physical cumulative-capture difference.
 
 \section*{Reproducibility statement}
 
 The continuous sign certificates, panel ledgers, interval-arithmetic inputs and outputs, source fingerprints, runtime metadata, and corrected 778-box and 450-panel curvature ledgers are archived in the project repository:
 \url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}.
-The interval certificates use the frozen outward enclosures in \texttt{robin\_threshold\_cdf\_moment\_support.py}, including interval constants for the spectral factors and an explicit raw-moment error radius. The finite root scan and residue construction in \texttt{robin\_spectral\_base.py} provide the benchmark spectral implementation and diagnostic data; their floating-point root scan is not itself the interval proof. The separate \(\kappa=6.5\) diagnostic script is not part of this paper's benchmark.
+The interval certificates use the frozen outward enclosures in \texttt{robin\_threshold\_cdf\_moment\_support.py}, including interval constants for the spectral factors and an explicit raw-moment error radius. The finite root scan and residue construction in \texttt{robin\_spectral\_base.py} provide the benchmark spectral implementation and diagnostic data.
 
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
