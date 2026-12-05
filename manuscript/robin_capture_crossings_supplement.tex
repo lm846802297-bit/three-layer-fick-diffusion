@@ -52,6 +52,20 @@ W(z)=P_L(z)Y_R(z)+Y_L(z)P_R(z),
 \]
 and its positive zeros are the full eigenvalues \(\lambda_n\). The plus sign follows from the inward-flux convention on the right half and the continuity of \(u\) and \(D u'\) at the midpoint.
 
+The half-interval characteristic functions and the full determinant are entire functions of \(z\) of order \(1/2\). Their eigenvalues obey the one-dimensional Weyl laws
+\[
+\lambda_n\sim \left(\frac{\pi n}{\ell_{\rm opt}}\right)^2,\qquad
+L_n\sim \left(\frac{\pi n}{\ell_L}\right)^2,\qquad
+R_n\sim \left(\frac{\pi n}{\ell_R}\right)^2,
+\]
+where \(\ell_{\rm opt}=\int_0^1D(x)^{-1/2}\,dx\) and the half-interval optical lengths are defined analogously. In particular, the reciprocal spectral sums converge. The genus-zero canonical products therefore converge locally uniformly, and normalization at \(s=0\) fixes their multiplicative constants.
+
+The comparison needed for the left factor follows directly from the min--max principle. Let \(\phi_L\) be a normalized first eigenfunction of the left Robin--Dirichlet half-interval problem, and let \(\phi_{R,1},\ldots,\phi_{R,i}\) be the first \(i\) eigenfunctions of the right Dirichlet--Robin problem. Extend these functions by zero to the complementary half-interval. The extensions belong to the quadratic-form domain of the full Robin--Robin operator: their midpoint traces vanish, and their piecewise weak derivatives have finite energy. Their supports are disjoint, so their span has dimension \(i+1\), and every Rayleigh quotient in this span is a weighted average of \(L_1,R_1,\ldots,R_i\). Since \(L_1<R_1\le R_i\), the maximum quotient on the span is \(R_i\). The min--max characterization of the \((i+1)\)-st full eigenvalue gives
+\[
+\boxed{\lambda_{i+1}\le R_i,\qquad i\ge1.}
+\]
+This is the precise spectral comparison used to construct the \(X_c\) probability law.
+
 The half-interval characteristic functions and the full determinant are entire functions of \(z\) of order \(1/2\). Their normalized canonical products give the spectral factors used in the main text:
 \[
 K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}},
