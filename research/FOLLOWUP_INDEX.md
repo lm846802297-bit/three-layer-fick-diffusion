@@ -339,3 +339,6 @@
 
 
 - [Threshold-neighborhood curvature certificate](ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md): 64 equal rational panels on \([0.114,0.115214326249]\) certify \(A_T=-g_T'>0\), with \(A_{\min}>27.44\), \(A_{\max}<56.61\), and \(H_{2,\max}<2054.24\). The exact endpoint identity \(g_T(t)=\int_t^{t_\star}A_T(s)\,ds\) gives \(\delta_{\rm crit}>1291315424/411450418719>0.00313844\), while \(\delta_{\max}=0.001214326249\). Therefore \(R_T<0\), and with \(R_X<0\) for \(t\ge0.0231\), \(\mathcal R<0\) throughout \([0.114,t_\star)\). The remaining compact interval is \((1/256,0.114)\). Source, input, output and provenance are archived under the robin_threshold_neighborhood_certificate prefix.
+
+
+- [Remaining-interval local hazard comparison](ROBIN_REMAINING_INTERVAL_LOCAL_HAZARD_COMPARISON.md): derives the exact panelwise sufficient condition \(P_j(\delta)=B_j\delta^2-(H_j/m_j)\delta+(m_j/M_j)^2>0\), where \(B_j\) is a certified lower bound for \(-R_X\) and \(m_j,M_j,H_j\) are T-hazard tail bounds. This uses the quantitative negative X curvature rather than requiring \(R_T<0\) by itself. It is a proof strategy, not yet a numerical certificate.
