@@ -45,7 +45,7 @@ def main():
           'RT_average':str(RT_average),'R_direct':str(R),'Abar':str(Abar),
           'identity_difference':str(RT_direct-RT_average)})
     out={'status':'PASS_32_INDEPENDENT_MIDPOINT_CHECKS','count':len(jobs),
-      'checks':['direct R_T formula agrees with tail-average R_T identity',
+      'checks':['direct R_T formula agrees with tail-average identity by interval overlap',
                 'direct R=R_T-phi_X is strictly negative at all selected points'],
       'runtime':{'python':sys.version.split()[0],'platform':platform.platform(),
                  'mpmath':__import__('mpmath').__version__,'interval_digits':iv.dps},
