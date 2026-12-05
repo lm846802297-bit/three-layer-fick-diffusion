@@ -305,7 +305,29 @@ The independent full-half-line certificate for \(\Delta=h_X'-h_T'\) uses the fol
 \left[0.070,\infty\right) & \text{late scalar comparison}
 \end{array}
 \]
-The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused.
+The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused. For completeness, the scalar comparison is defined as follows. Put
+\[
+\psi_X(t)=\frac{f_X'(t)}{F_X(t)},\qquad
+\ell_Z(t)=(\log f_Z(t))',\qquad
+M_\varepsilon=-\ell_Z(\varepsilon),
+\]
+and let \(u_\psi\) be the unique minimizer of \(\psi_X\). The outward-rounded scalar bound is obtained from
+\[
+\begin{aligned}
+\mathcal D(\varepsilon)={}&
+[\psi_X(2\varepsilon)-\psi_X(\varepsilon)]
+\int_0^\varepsilon F_X(v)e^{\rho_2v}\,dv\\
+&-\int_0^{u_\psi}F_X(v)e^{M_\varepsilon v}
+[\psi_X(v)-\psi_X(u_\psi)]\,dv .
+\end{aligned}
+\]
+The spectral score comparison gives
+\[
+\Delta(t)\ge\frac{f_Z(t)}{F_T(t)}\mathcal D(\varepsilon),
+\qquad t\ge2\varepsilon.
+\]
+At \(\varepsilon=0.035\), the certified lower bound is
+\(\mathcal D(0.035)>16.6704063459\), so the entire late half-line is covered.
 
 The certified lower margins for the finite interval panels are:
 \[
