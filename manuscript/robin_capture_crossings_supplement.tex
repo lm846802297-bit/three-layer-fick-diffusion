@@ -136,7 +136,7 @@ Their canonical products are
 \]
 The convergence follows from the Weyl laws above, which imply summability of the reciprocal eigenvalues.
 
-Since \(F_L(0)=F_R(0)=F_L'(0)=F_R'(0)=0\), their Laplace transforms and the first-mode definition give
+Because the source \(x_0=1/2\) is a positive distance from either reactive wall, the short-time boundary heat flux is exponentially small in \(1/t\). In particular, \(F_L(0)=F_R(0)=F_L'(0)=F_R'(0)=0\). Their Laplace transforms and the first-mode definition therefore give
 \[
 \widehat{G_L'}(s)
 =\frac{s+\lambda_1}{\lambda_1}\widehat{A_L'}(s)\,
@@ -306,6 +306,30 @@ The independent full-half-line certificate for \(\Delta=h_X'-h_T'\) uses the fol
 \end{array}
 \]
 The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused.
+
+The certified lower margins for the finite interval panels are:
+\[
+\begin{array}{c|r|r}
+\text{time interval}&\text{accepted panels}&
+\text{minimum certified lower bound for }\Delta\\
+\hline
+[10^{-4},\,0.0015]&273&2.081770979653\times10^{7}\\
+[0.0015,\,0.025]&108&4083.720903005\\
+[0.025,\,0.070]&180&130.7068366401
+\end{array}
+\]
+Every panel has zero failed and zero unresolved boxes. The first and third covers require no bisection; the adaptive middle cover has maximum bisection depth two. All three use the corrected right-wall term \(-\log(1+ve_3)\), 60-digit outward interval arithmetic, 193 Gaussian nodes, and the certified symmetric moment-error radius \(10^{-6}\). The full panel-level compact ledgers and their source/input/output fingerprints are archived with the corresponding provenance records.
+
+\subsection{Dependency chain for the strict log-concavity theorem}
+
+The proof dependencies are now explicit:
+\begin{enumerate}
+\item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) makes \(K\) a probability Laplace transform. Its exponentially tilted CDF \(F_X\) is log-concave by DRHR convolution closure, so \(h_X'\le0\).
+\item The analytic-origin, three corrected interval covers, and late scalar comparison establish \(\Delta=h_X'-h_T'>0\) on the whole positive half-line. Hence \(h_T'=h_X'-\Delta<0\), which gives the unique threshold \(t_\star\).
+\item The optical-origin estimate, two optical bridges, 778-box total-curvature cover, and 450-panel T-shape cover establish \(\mathcal R<0\) on \(0<t<t_\star\).
+\item The exact identity \((\log r)''=-\Delta+\mathcal R\) gives strict log-concavity of \(r\) on its positive interval. The optical endpoint asymptotics give \(r(0+)=0\), while \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
+\item Strict log-concavity bounds the number of intersections \(r=\gamma\) by two. The two Rolle steps in the main text transfer this bound first to \(J\), then to the physical cumulative-capture difference \(A_L-A_R\).
+\end{enumerate}
 
 The min--max principle gives \(\lambda_{i+1}\le R_i\) for every \(i\ge2\). To see this, extend the first left-half Robin--Dirichlet eigenfunction and the first \(i\) right-half Robin--Dirichlet eigenfunctions by zero across the midpoint. They span an \((i+1)\)-dimensional subspace of the full quadratic-form domain. Since \(L_1<R_1\le R_i\), every Rayleigh quotient on this subspace is at most \(R_i\), so \(\lambda_{i+1}\le R_i\).
 
