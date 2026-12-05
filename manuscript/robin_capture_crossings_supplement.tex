@@ -297,7 +297,24 @@ The independent full-half-line certificate for \(\Delta=h_X'-h_T'\) uses the fol
 \left[0.070,\infty\right) & \text{late scalar comparison}
 \end{array}
 \]
-The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused. For completeness, the scalar comparison is defined as follows. Put
+The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused.
+
+The right spectral density entering this comparison has the residue expansion
+\[
+f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad \rho_j=R_j-c.
+\]
+The independent spectral-curvature certificate establishes \(f_Z(t)>0\) and a unique curvature transition \(z_*\in(0.01102,0.01103)\), with
+\[
+(\log f_Z(t))''<0\quad(0<t<z_*),\qquad
+(\log f_Z(t))''>0\quad(t>z_*),
+\]
+together with the first-pole limit \(\ell_Z(t)\to-\rho_2\) from below. Since \(\varepsilon=0.035>z_*\), the score \(\ell_Z=(\log f_Z)'\) is increasing on \([\varepsilon,\infty)\), and
+\[
+\ell_Z(\varepsilon)\le\ell_Z(t)<-\rho_2,\qquad t\ge\varepsilon.
+\]
+The residue and rate enclosures used for the tail are \(|A_j|\le266j\) and \(\pi^2j^2\le\rho_j\le4\pi^2j^2\); the finite part encloses 21 right-half and 21 left-half roots, with 20 right-density residues. These bounds control the complete Gaussian spectral tail.
+
+For completeness, the scalar comparison is defined as follows. Put
 \[
 f_X=F_X',\qquad
 \psi_X(t)=\frac{f_X'(t)}{F_X(t)},\qquad
