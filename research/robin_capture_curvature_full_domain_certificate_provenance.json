@@ -161,8 +161,8 @@
   "combined_previous_certificates": {
     "final_reduction": {
       "path": "research/ROBIN_CAPTURE_RATE_CURVATURE_FINAL_REDUCTION.md",
-      "git_blob_sha1": "788ade2bb5038a9fdf96713f7b2af444a80fbf3e",
-      "bytes": 6327
+      "git_blob_sha1": "eea444004c2d1f305f5e309c9bb873b30b149334",
+      "bytes": 7601
     },
     "optical_bridge": {
       "path": "research/ROBIN_OPTICAL_CURVATURE_BRIDGE_CERTIFICATE.md",
