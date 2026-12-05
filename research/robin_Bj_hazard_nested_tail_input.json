@@ -1,0 +1,33 @@
+{
+  "benchmark": "Three-layer Robin diffusion, fixed kappa=4",
+  "target_time_domain": ["1/256", "57/500"],
+  "u_T_domain": ["740436/1000000", "4"],
+  "mapping": "t=1/(16*u_T^2); all panel time endpoints are rational. The first raw panel extends slightly above 0.114 and is clipped to 57/500 for the target-domain acceptance test.",
+  "panel_partition": [
+    {"u_left":"740436/1000000","u_right":"96225/100000","panels":444},
+    {"u_left":"96225/100000","u_right":"11/10","panels":138},
+    {"u_left":"11/10","u_right":"3/2","panels":200},
+    {"u_left":"3/2","u_right":"2","panels":250},
+    {"u_left":"2","u_right":"5/2","panels":100},
+    {"u_left":"5/2","u_right":"4","panels":150}
+  ],
+  "total_panels": 1282,
+  "t_star_bracket": ["0.115214306249","0.115214326249"],
+  "threshold_tail_bounds": {"A_T_lower":"686/25","A_T_upper":"5661/100"},
+  "moment_support": {
+    "path":"research/robin_threshold_cdf_moment_support.py",
+    "git_blob_sha1":"24c936de001a0e07fce3a92c65ce8c94e405e7df",
+    "nodes":257,
+    "step":32,
+    "cutoff":8,
+    "moment_error_radius":"1.3e-10",
+    "validity":"u<=4"
+  },
+  "rational_rounding": {
+    "B_j_lower":"floor(lower endpoint * 10^6)/10^6",
+    "H2_j_lower":"floor(lower endpoint * 10^6)/10^6",
+    "H_j_upper":"ceil(upper endpoint * 10^6)/10^6",
+    "M_j_upper":"ceil(upper endpoint * 10^6)/10^6"
+  },
+  "quadratic": "P_j(delta)=B_j*delta^2-(H_j/m_j)*delta+(m_j/M_j)^2, delta=t_star-t; exact rational minimization over each panel's delta interval."
+}
