@@ -1,0 +1,101 @@
+{
+  "artifact": "Local parameter stability classification near the equal-resistance three-layer Fick-Robin benchmark",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "base_commit": "2628eb4bb66d9144ff5d1bc3dfb3926e5d7365c8",
+  "parameter_family": {
+    "parameters": [
+      "D1",
+      "D2",
+      "D3",
+      "z",
+      "kappa_L",
+      "kappa_R"
+    ],
+    "widths": [
+      "z",
+      "1/2-z",
+      "1/2"
+    ],
+    "source": "1/2",
+    "baseline": [
+      "25",
+      "1/4",
+      "1",
+      "25/66",
+      "4",
+      "4"
+    ]
+  },
+  "fixed_case_inputs": {
+    "exact_one_theorem": {
+      "path": "research/ROBIN_EXACT_ONE_CROSSING_REFINEMENT.md",
+      "blob_sha1": "e0eea2f88355cf76405175abc6452df7795ccccf"
+    },
+    "strict_log_concavity": {
+      "path": "research/ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md",
+      "blob_sha1": "936e67a0c7783968a56e63e8e756e1780d23f424"
+    },
+    "main_manuscript": {
+      "path": "manuscript/robin_capture_crossings.tex",
+      "blob_sha1": "91925aca99c8d99108f63537661b7675e4497803"
+    },
+    "supplement": {
+      "path": "manuscript/robin_capture_crossings_supplement.tex",
+      "blob_sha1": "e8e8a0a1e70538e908b99a6c25a52d8b86089b86"
+    },
+    "modal_certificate": {
+      "path": "research/certify_benchmark_comparison.py",
+      "blob_sha1": "ae0076db6e3803ba30486d55c5f395166dcd3fe1"
+    },
+    "modal_output": {
+      "path": "research/certify_benchmark_comparison_output.txt",
+      "blob_sha1": "c03d7b9d353e5ab2aa860af5546929fd5350d45e"
+    }
+  },
+  "reused_prior_analytic_stability": {
+    "branch_commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
+    "source_path": "research/STATIC_TIE_LOCAL_ANALYTIC_STABILITY.md",
+    "source_blob_sha1": "ee7de6b3a434ffb4d07df66fac03d60ed2b41693",
+    "reuse": "The earlier local endpoint-continuation argument is translated to the current Delta=A_L-A_R sign convention and recast using the current strict-log-concavity and exact-one-crossing theorems."
+  },
+  "external_literature": [
+    {
+      "authors": "Maozhu Zhang and Yicao Wang",
+      "title": "Dependence of eigenvalues of Sturm-Liouville problems with interface conditions",
+      "journal": "Applied Mathematics and Computation",
+      "volume": 265,
+      "pages": "31-39",
+      "year": 2015,
+      "doi": "10.1016/j.amc.2015.05.002"
+    },
+    {
+      "authors": "Arpad Elbert and Martin E. Muldoon",
+      "title": "On the Derivative with Respect to a Parameter of a Zero of a Sturm-Liouville Function",
+      "journal": "SIAM Journal on Mathematical Analysis",
+      "volume": 25,
+      "issue": 2,
+      "pages": "354-364",
+      "year": 1994,
+      "doi": "10.1137/S0036141092228878"
+    },
+    {
+      "organization": "NIST Digital Library of Mathematical Functions",
+      "section": "1.13(ii), Equations with a Parameter",
+      "url": "https://dlmf.nist.gov/1.13.ii"
+    }
+  ],
+  "computation_policy": {
+    "new_spectral_roots": false,
+    "new_residues": false,
+    "new_interval_panels": false,
+    "new_parameter_grid": false,
+    "reused_fixed_case_certificate": true,
+    "neighborhood_radius": "Existential; not explicitly quantified"
+  },
+  "sign_convention": {
+    "physical_difference": "Delta=A_L-A_R",
+    "static_offset": "d_infinity=(R_R-R_L)/(R_L+R_R)",
+    "crossing_count": "1 if d_infinity<=0; 2 if d_infinity>0"
+  }
+}
