@@ -11,9 +11,8 @@
   "remaining_interval": {
     "report": {
       "path": "research/ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md",
-      "git_blob_sha1": "54d37a0f5a93c492fc5a6a93050d7e54d9a53485",
-      "bytes": 5819,
-      "local_sha256": "c40a7155063e90173aebda858406a90f76430cdd1307519cc6ecd528840b7231"
+      "git_blob_sha1": "bd5b1310aa701b540d8e5a81c555b41d0554836b",
+      "bytes": 7850
     },
     "R_cover_driver": {
       "path": "research/remaining_R_cover.py",
