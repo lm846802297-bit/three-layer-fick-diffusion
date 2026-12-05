@@ -95,12 +95,18 @@ The Green kernel of \(s+\mathcal A\) is
 \frac{u_L(x_<,s)u_R(x_>,s)}{\mathsf W(s)},
 \qquad x_<:=\min(x,y),\quad x_>:=\max(x,y).
 \]
-Indeed, continuity at \(x=y\) and the jump condition
+Here \(x_0=1/2\) is the interface between layers 2 and 3. The Green kernel is continuous at the source, while its diffusive flux has the unit resolvent jump
 \[
--D(y)\bigl[\partial_x\mathscr G(y+,y;s)
--\partial_x\mathscr G(y-,y;s)\bigr]=1
+-\left[
+D_3\partial_x\mathscr G(x_0+,x_0;s)
+-D_2\partial_x\mathscr G(x_0-,x_0;s)
+\right]=1.
 \]
-fix the denominator and its sign. At the midpoint source,
+With \(P_L=D_2u_L'(x_0-)\) and \(P_R=-D_3u_R'(x_0+)\), this jump is exactly
+\[
+\frac{P_LY_R+Y_LP_R}{\mathsf W(s)}=1,
+\]
+which fixes the denominator and its sign. At the midpoint source,
 \[
 \mathscr G(0,x_0;s)=\frac{\mathsf Y_R(s)}{\mathsf W(s)},\qquad
 \mathscr G(1,x_0;s)=\frac{\mathsf Y_L(s)}{\mathsf W(s)}.
