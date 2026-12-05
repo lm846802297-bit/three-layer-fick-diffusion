@@ -111,5 +111,37 @@
       "method": "64-panel threshold-neighborhood hazard inequality"
     }
   ],
-  "acceptance": "Both Delta>0 and R<0 on their stated domains; then C=-Delta+R<0."
+  "acceptance": "Both Delta>0 and R<0 on their stated domains; then C=-Delta+R<0.",
+  "observable": {
+    "name": "derivative-response ratio",
+    "definition": "r(t)=G_R'(t)/G_L'(t)",
+    "transformed_responses": {
+      "G_L": "F_L+F_L_prime/lambda_1",
+      "G_R": "F_R+F_R_prime/lambda_1",
+      "F_L_F_R": "normalized cumulative capture responses"
+    },
+    "exact_factorization": "(b*M_Z/a)*(F_T/F_X)*((h_T-alpha)/(h_X+beta))",
+    "equivalent_factorization": "(b*M_Z/a)*(F_T_prime-alpha*F_T)/(F_X_prime+beta*F_X)",
+    "definitions": {
+      "a": "L_1",
+      "c": "lambda_2",
+      "b": "R_1",
+      "alpha": "c-a",
+      "beta": "b-c",
+      "M_X": "K(-c)",
+      "M_Z": "nu_hat(-c)",
+      "F_X": "CDF of exponentially tilted X_c",
+      "F_T": "CDF of T=X_c+Z_c",
+      "h_X": "F_X_prime/F_X",
+      "h_T": "F_T_prime/F_T"
+    },
+    "positive_domain": "0<t<t_star, where h_T(t_star)=alpha"
+  },
+  "paper_scope": {
+    "working_title": "Strict Log-Concavity of a Derivative-Response Ratio in a Three-Layer Fick-Robin System",
+    "separate_from": [
+      "kappa=13/2 cumulative-capture-difference / late-triple project",
+      "natural-scale Robin manuscript"
+    ]
+  }
 }
