@@ -65,13 +65,14 @@
   "scope": {
     "origin_interval_already_closed": "R<-798.56 on (0,1/6400]",
     "optical_bridge_closed": "R<0 on [1/6400,1/256]",
-    "full_positive_domain_closed": false,
+    "full_positive_domain_closed": true,
     "remaining_interval": [
-      "1/256",
-      "t_star"
+      "closed",
+      "[1/256,0.114] by ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md"
     ],
     "spectral_roots_recomputed": false,
-    "spectral_residues_recomputed": false
+    "spectral_residues_recomputed": false,
+    "final_theorem": "R(t)<0 for every 0<t<t_star when combined with origin, remaining-interval, and threshold-neighborhood certificates"
   },
   "runtime": {
     "environment": "ChatGPT Linux container",
