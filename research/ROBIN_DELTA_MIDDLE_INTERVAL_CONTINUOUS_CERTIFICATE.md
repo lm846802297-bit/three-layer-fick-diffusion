@@ -14,7 +14,7 @@ define
 \]
 The corrected CDF-contour Taylor calculation certifies
 \[
-\boxed{\Delta(t)>121.1386367095>0,\qquad
+\boxed{\Delta(t)>130.7068366401>0,\qquad
 \frac1{40}\le t\le\frac7{100}.}
 \]
 All 180 equal rational panels pass without subdivision. The weakest panel is
@@ -23,7 +23,7 @@ All 180 equal rational panels pass without subdivision. The weakest panel is
 \]
 with outward lower bound
 \[
-121.138636709546101627502433262725973381249361674887472660454.
+130.706836640131465766793419199821945932080525292320319624381.
 \]
 
 ## 2. Exact CDF transfer and reverse-hazard derivative
@@ -116,9 +116,9 @@ The full per-panel ledger is preserved in \`robin_delta_middle_interval_180_pane
 - 193 Gaussian contour nodes; step \(1/24\); cutoff \(8\).
 - Alias/tail upper bound: \(3.92646735494574685635\times10^{-8}\).
 - Symmetric CDF moment error radius: \(10^{-6}\).
-- Source SHA-256: \`5dc0af9652502a682a4175ce55d98b8ae8d0243755f84b4fabc6e0a139d031bd\`.
-- Native output SHA-256: \`dbf010dd940a0b245aeeb4c4c07594e653a5c8926ae1010397fa4023fb47f94b\`.
-- Per-panel CSV SHA-256: \`e1b4e833773bb46ae18fa065e1544899f3ff9129a5d7cb7084fd7b566c9cc90f\`.
+- Source SHA-256: \`e3f28e73633d18fce832467e2e99719e51af48d9aa236a8b9b8303e5ff10ced6\`.
+- Native output SHA-256: \`dce23b1034b787d40419a0ac4015da3c48e45c1d0efafa8c56aab802914f1d3a\`.
+- Native full-panel CSV SHA-256: \`28c8c9ad37f70a91d0abf8c0eb4eccae5497d0b62a4a5525506fde8bcf6ce72a\`.
 - Wall time: 25.554 s.
 
 The calculation reuses the existing transfer constants and does not recompute spectral roots or residues.
@@ -133,7 +133,7 @@ with \(\mathcal D(0.035)>16.6704063459\). The present certificate joins it at \(
 \[
 \boxed{\Delta(t)>0,\qquad t\ge0.025.}
 \]
-The short-time interval \(0<t\le0.025\) remains governed by its separate first-edge/short-time certificates and should be audited independently before stating a full-time log-concavity theorem.
+The corrected short-time geometric cover on \([10^{-4},0.0015]\), the adaptive cover on \([0.0015,0.025]\), and the analytic origin bound on \(0<t\le10^{-4}\), together with the present middle and late certificates, establish \(\Delta(t)>0\) for every \(t>0\).
 
 ## 7. Scope
 
@@ -141,4 +141,7 @@ This certificate closes the middle interval for the fixed benchmark. Since the f
 \[
 (\log r(t))''=-\Delta(t)+\mathcal R(t)<0.
 \]
-No claim about the full positive half-line is made here; the short-time \(\Delta\) certificate is a separate dependency.
+The full positive-half-line conclusion follows from the adjacent corrected short-time, origin, and late-scalar certificates.
+
+
+Corrected-transfer archive (2026-12-06): input SHA-256 `9a769873f67058b4ce8138228ec8f9c342a519b17c24abc20212973adb343c33`; compact ledger uncompressed SHA-256 `9dc986e7f125170cf2cef5870ec0adbb283eb3909e972f3dae0c6de248404d92`; compact ledger compressed SHA-256 `ac8ae562fde2a84e5b1bbb144932e074445c36f02d63864d8f21c8a2a80f9d32`. Current provenance: `robin_delta_corrected_transfer_middle_provenance_2026-12-06.json`.

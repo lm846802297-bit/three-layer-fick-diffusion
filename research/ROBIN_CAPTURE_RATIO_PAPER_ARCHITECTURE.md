@@ -114,7 +114,7 @@ G_L'(t)=\frac{cM_X}{b}e^{-ct}
 The numerator factor \(h_T-\alpha\) has a unique zero because \(h_T\) is strictly decreasing:
 \[
 h_T(t_\star)=\alpha,\qquad
-0.115214306249<t_\star<0.115214326249.
+0.10462124<t_\star<0.10462125.
 \]
 Thus \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
 
@@ -350,7 +350,7 @@ The main text should contain the exact identities, the sign logic, the six-inter
 
 ## 10. Submission gate
 
-The mathematical interval certificates and first-mode/Rolle reduction are archived. A first TeX main manuscript and supplementary source are now present under `manuscript/`. The source audit has verified the benchmark transfer matrices and the finite root/residue implementation. The remaining mathematical dependency is the all-index half-spectrum comparison used by the positive-Lévy interpretation; see Section 12. LaTeX compilation and journal formatting remain pending.
+The mathematical interval certificates and first-mode/Rolle reduction are complete for the fixed benchmark. The corrected threshold is \(0.10462124<t_\star<0.10462125\); the full reverse-hazard gap and full curvature-component certificates close the strict-log-concavity theorem, and two Rolle applications give the physical at-most-two-zeros result. The manuscript and supplement are present under \`manuscript/\`, and their exact-source LaTeX build has passed. The all-index comparison \(R_i\le L_i\) remains an optional stronger condition for a positive-probability interpretation of the second convolution factor; the current proof uses that factor as a normalized convolution kernel, so this comparison is not a dependency of the theorem.
 
 
 ## 11. Source-level benchmark audit
@@ -373,10 +373,7 @@ The file research/spectral.py is a different benchmark: it sets \(\kappa=6.5\), 
 
 The frozen \(\kappa=4\) theorem input and output independently record the intended benchmark and the strict-log-concavity result. The model-source audit therefore fixes robin_spectral_base.py as the source-level benchmark implementation and explicitly excludes spectral.py from this manuscript's computational provenance.
 
-The source audit confirms that `robin_spectral_base.py` implements the fixed benchmark and the finite global/right-half root and residue construction. Its floating-point scan is diagnostic, not an interval root certificate. The all-index inequality `R_i <= L_i` remains an explicit premise of the positive-Lévy/subordinator interpretation and is not established by that finite scan. The archived high-mode ordering `R_33 < L_21 < L_22 < R_34` is compatible with the pairwise inequality; it instead shows that the overlap-count profile need not be bell-shaped. The paper must retain the exact transfer-factor calculations while supplying a proof of the all-index ordering or an independent positivity proof for the Lévy density before relying on the probability interpretation.
-
-
-## 12. Spectral-order dependency audit
+The source audit confirms that \`robin_spectral_base.py\` implements the fixed benchmark and the finite global/right-half root and residue construction. Its floating-point scan is diagnostic, not an interval root certificate. The current manuscript assigns a probability-law representation only to \(X_c\), whose product factors are justified by the min--max ordering \(\lambda_{i+1}\le R_i\). The second factor is written as a normalized convolution kernel \(\nu_c\) in \(F_T=F_X*\nu_c\). The stronger all-index inequality \(R_i\le L_i\) remains open for a positive-probability or positive-Lévy interpretation of \(\nu_c\); it is not used by the current CDF-moment proof. The archived high-mode ordering \`R_33 < L_21 < L_22 < R_34\` remains relevant to the shape of the spectral overlap count, but it does not affect the current theorem d## 12. Spectral-order status for the current proof
 
 Let
 \[
@@ -384,31 +381,26 @@ Let
 \rho_i=R_i-c,\qquad
 \sigma_i=L_i-c,\qquad c=\lambda_2.
 \]
-The product representation used in the paper is
+The product for \(K\) is
 \[
-\widehat f_X(s)=\prod_{i\ge2}\frac{1+s/\rho_i}{1+s/\eta_i},
-\qquad
-\widehat\nu(s)=\prod_{i\ge2}\frac{1+s/\sigma_i}{1+s/\rho_i}.
+\widehat f_X(s)=\prod_{i\ge2}\frac{1+s/\rho_i}{1+s/\eta_i}.
 \]
-The inequality \(\eta_i\le\rho_i\) follows from min--max. Indeed, extend the first left-half Robin--Dirichlet eigenfunction and the first \(i\) right-half Robin--Dirichlet eigenfunctions by zero across the midpoint. They span an \((i+1)\)-dimensional subspace of the full quadratic-form domain. Since \(L_1<R_1\le R_i\), every Rayleigh quotient on this subspace is at most \(R_i\), and hence
+The min--max inequality \(\lambda_{i+1}\le R_i\) follows by extending the first left-half Robin--Dirichlet eigenfunction and the first \(i\) right-half Robin--Dirichlet eigenfunctions by zero across the midpoint. Since \(L_1<R_1\le R_i\), the resulting \((i+1)\)-dimensional trial subspace has Rayleigh quotients at most \(R_i\). Thus \(0<\eta_i\le\rho_i\), and
 \[
-\lambda_{i+1}\le R_i.
+\frac{1+s/\rho_i}{1+s/\eta_i}
+=\frac{\eta_i}{\rho_i}
++\left(1-\frac{\eta_i}{\rho_i}\right)\frac{\eta_i}{s+\eta_i}.
 \]
+Every factor is a zero-inflated exponential Laplace transform. This is the probability-law representation used for \(X_c\) and for the DRHR convolution-closure step.
 
-The second inequality
+The second product is
 \[
-R_i\le L_i,\qquad i\ge2,
+\widehat\nu(s)=\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}.
 \]
-is the remaining all-index comparison required to write each factor of \(\widehat\nu\) as the Laplace transform of a zero-inflated exponential variable. The current spectral implementation evaluates \(L_1\) as a frozen constant but does not compute or certify the full left-half root sequence. The cited spectral-product notes state this ordering as an input; the finite floating-point root scan does not prove it.
+The additional comparison \(R_i\le L_i\) would give a zero-inflated exponential representation for its normalized tilt. The current manuscript does not invoke that representation: it defines the normalized convolution kernel \(\nu_c\) by \(\widehat{\nu_c}(s)=\widehat\nu(s-c)/M_Z\) and uses \(F_T=F_X*\nu_c\). The corrected CDF-contour interval certificates evaluate \(F_T\) directly. Accordingly, the all-index \(R_i\le L_i\) comparison remains a separate spectral-shape question and is not a dependency of the strict-log-concavity or crossing-count theorem.
 
-The archived interval brackets
+The archived high-mode ordering
 \[
 \sqrt{R_{33}}<\sqrt{L_{21}}<\sqrt{L_{22}}<\sqrt{R_{34}}
 \]
-do not contradict \(R_i\le L_i\) at equal indices. They do establish a non-unimodal level-crossing pattern for
-\[
-m(u)=\sum_{i\ge2}\mathbf 1_{[\rho_i,\sigma_i)}(u),
-\]
-so no bell-shape property of \(m\) or \(f_Z\) may be used.
-
-The continuous CDF-moment certificates remain the authoritative numerical proof of the two curvature signs. The manuscript's probability language, the positivity of the Lévy density, and the global reverse-hazard monotonicity argument must be tied to the all-index spectral-order lemma (or replaced by a direct positivity proof for the aggregate Lévy density). No spectral roots or curvature panels are to be recomputed for this audit.
+shows that the overlap-count profile need not be bell-shaped. No bell-shape property of that profile is used in the current proof.

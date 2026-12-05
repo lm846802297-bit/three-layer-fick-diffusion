@@ -1,36 +1,56 @@
 {
-  "status": "AUDIT_REQUIRED",
+  "status": "PASS_STRICT_LOG_CONCAVITY_AND_AT_MOST_TWO_CROSSINGS",
   "theorem": "(log r(t))''<0 for every 0<t<t_star",
   "t_star_bracket": [
-    "0.115214306249",
-    "0.115214326249"
+    "0.10462124",
+    "0.10462125"
   ],
   "delta_positive_all_t": true,
   "curvature_component_negative_full_domain": true,
   "log_concavity": "strict",
-  "stationary_point_consequence": "at most one stationary point; if it exists, it is a strict maximum",
+  "stationary_point_consequence": "r has a unique strict maximum on (0,t_star)",
   "benchmark": "kappa=4 equal-resistance three-layer Fick-Robin",
   "spectral_roots_recomputed": false,
   "spectral_residues_recomputed": false,
   "observable": "r(t)=G_R'(t)/G_L'(t), the derivative-response ratio",
   "positive_domain": "0<t<t_star, where h_T(t_star)=alpha",
-  "shape_consequence": "at most one stationary point; any stationary point is the unique strict maximum",
   "main_physical_theorem": {
     "statement": "The physical cumulative-capture difference Delta_cap(t)=A_L(t)-A_R(t) has at most two distinct positive-time zeros for the fixed kappa=4 three-layer benchmark.",
     "crossing_bound": "N_cross<=2",
     "proof_note": "research/ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md",
-    "proof_steps": [
-      "strict log-concavity of r=G_R'/G_L' on (0,t_star)",
-      "r(0+)=r(t_star)=0 and r<0 for t>t_star",
-      "G_L'>0, hence H'=G_L'(r-gamma) has at most two positive-time zeros",
-      "H(0)=0 and J is proportional to H",
-      "e^(lambda_1 t)*Delta_cap has derivative e^(lambda_1 t)*J and Delta_cap(0)=0",
-      "two Rolle applications imply at most two distinct positive-time zeros of Delta_cap"
-    ],
     "counting_convention": "all distinct positive-time zeros, including tangencies; strict sign-changing crossings are therefore also bounded by two"
   },
-  "previous_archived_status": "PASS_STRICT_LOG_CONCAVITY",
-  "log_concavity_status": "PENDING_REPAIR_OF_FINAL_CURVATURE_COVER",
-  "crossing_theorem_status": "CONDITIONAL_UNTIL_GLOBAL_THRESHOLD_SIGN_IS_PROVED",
-  "audit_note": "The archived strict-log-concavity summary is retained as historical output. Its full-domain dependencies are under targeted review; see ROBIN_MANUSCRIPT_READINESS_AUDIT_2026-12-05.md."
+  "corrected_cdf_transfer": {
+    "right_wall_log_term": "-log(1+v*e3)",
+    "interval_replays": [
+      {
+        "interval": "[1/10000,3/2000]",
+        "accepted": 273,
+        "unresolved": 0,
+        "minimum_delta_lower": "20817709.7965321705261788709910515767156716037566424276245836"
+      },
+      {
+        "interval": "[3/2000,1/40]",
+        "accepted": 108,
+        "unresolved": 0,
+        "minimum_delta_lower": "4083.72090300545235011421765228913243366664289692505163652506"
+      },
+      {
+        "interval": "[1/40,7/100]",
+        "accepted": 180,
+        "unresolved": 0,
+        "minimum_delta_lower": "130.706836640131465766793419199821945932080525292320319624381"
+      }
+    ],
+    "origin_bound": "Delta(t)>0.0743758968884562/t^3 for 0<t<=1e-4",
+    "late_scalar_bound": "D(0.035)>16.6704063459 for t>=0.070"
+  },
+  "curvature_certificates": {
+    "origin": "R<-798.56 on (0,1/6400]",
+    "signed_optical": "R<-256.1658530 on [1/6400,49/30976]",
+    "mixed_optical": "R<-445.3382252 on [49/30976,1/256]",
+    "corrected_total_curvature": "778/778 boxes accepted on [1/256,1225/20449], max R upper=-224.7363716441...",
+    "corrected_t_shape": "450/450 panels accepted on [1225/20449,0.10462125], H2>2432.01686 and Xi_T>518.16577"
+  },
+  "status_note": "The threshold bracket near 0.1152143 and the 1210/440 curvature ledger are historical and superseded by the corrected 0.10462124-0.10462125 threshold and 778/450 certificates."
 }

@@ -67,5 +67,7 @@
     "full_log_concavity_claim": false,
     "spectral_roots_recomputed": false,
     "spectral_residues_recomputed": false
-  }
+  },
+  "status": "SUPERSEDED_BY_CORRECTED_CDF_TRANSFER_REPLAY_2026-12-06",
+  "superseded_by": "research/robin_delta_corrected_transfer_short_time_provenance_2026-12-06.json"
 }

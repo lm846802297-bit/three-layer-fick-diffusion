@@ -85,7 +85,7 @@ r(t)>0\quad\Longleftrightarrow\quad h_T(t)>\alpha.
 The strict decrease of \(h_T\) gives a unique threshold
 \[
 h_T(t_\star)=\alpha,\qquad
-\boxed{0.115214306249<t_\star<0.115214326249.}
+\boxed{0.10462124<t_\star<0.10462125.}
 \]
 
 ## 2. Main theorem
@@ -130,9 +130,9 @@ The continuous cover of \(\Delta\) is:
 | Time interval | Certificate | Certified lower bound |
 |---|---|---:|
 | \(0<t\le10^{-4}\) | Analytic optical expansion | \(0.0743758968884562/t^3\) |
-| \([10^{-4},0.0015]\) | 273 geometric rational panels | \(2.0817709796\times10^7\) |
-| \([0.0015,0.025]\) | 108 adaptive rational panels | \(4083.7186872\) |
-| \([0.025,0.070]\) | 180 equal rational panels | \(121.1386367\) |
+| \([10^{-4},0.0015]\) | 273 corrected-transfer geometric panels | \(2.0817709796\times10^7\) |
+| \([0.0015,0.025]\) | 108 corrected-transfer adaptive panels | \(4083.7209030\) |
+| \([0.025,0.070]\) | 180 corrected-transfer rational panels | \(130.7068366401\) |
 | \([0.070,\infty)\) | Late scalar comparison | \(\mathcal D(0.035)>16.6704063459\) |
 
 Thus
@@ -150,40 +150,35 @@ The complete interval cover for \(\mathcal R\) is:
 | \(0<t\le1/6400\) | All-order optical-origin bound | \(\mathcal R<-798.56\) |
 | \([1/6400,49/30976]\) | Signed double-optical bridge | \(\mathcal R<-256.1658530\) |
 | \([49/30976,1/256]\) | Mixed optical/contour bridge | \(\mathcal R<-445.3382252\) |
-| \([1/256,0.07]\) | 1,210-panel direct curvature cover | \(\mathcal R\le-76.0391598430\ldots\) |
-| \([0.07,0.114]\) | 440-panel T-shape cover | \(H_2>832.2891234580\), \(\Xi_T>1666.5669358263\) |
-| \([0.114,t_\star)\) | 64-panel threshold-neighborhood inequality | \(A_T>27.44\), \(A_{\max}<56.61\), \(H_{2,\max}<2054.24\) |
+| \([1/256,1225/20449]\) | 778-box corrected-CDF total-curvature cover | \(\mathcal R\le-224.7363716441\ldots\) |
+| \([1225/20449,t_\star)\) | 450-panel corrected T-shape cover and analytic X component | \(H_2>2432.01686\), \(\Xi_T>518.16577\), \(R_X<0\) |
 
-For the T-shape interval, define
+For the corrected T-shape interval, define
 \[
 A_T=-h_T',\qquad H_2=h_T'',\qquad
 g_T=h_T-\alpha,\qquad \Xi_T=A_T^2-g_TH_2.
 \]
-The exact identities
+The 450-panel cover on \([1225/20449,0.10462125]\) gives
 \[
-A_T'=-H_2,\qquad \Xi_T'=-A_TH_2-g_TH_3
+H_2>2432.01686,\qquad \Xi_T>518.16577.
 \]
-and the endpoint identity
+At the upper threshold-bracket endpoint, \(A_T>61.1017112\). Since
 \[
-g_T(t)=\int_t^{t_\star}A_T(s)\,ds
+A_T'=-H_2<0,\qquad
+g_T(t)=\int_t^{t_\star}A_T(s)\,ds,
 \]
-give \(g_T>0\) and
+we have \(A_T>0\) and \(g_T>0\) to the left of \(t_\star\). Therefore
 \[
 R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
-The analytic X-score theorem gives \(R_X<0\) on this interval. The threshold-neighborhood certificate closes the final interval up to \(t_\star\). Hence
+The analytic X-component estimate gives \(R_X<0\) on this interval. Hence
 \[
 \boxed{\mathcal R(t)<0\qquad(0<t<t_\star).}
 \]
 
-## 6. Independent alternative certificate
+## 6. Historical alternative certificate
 
-The interval \([0.07,0.114]\) also has a separate tail-average quadratic proof. It uses 440 rational panels and exact rational minimization:
-\[
-\min_j\min_{\delta\in I_{\delta,j}}P_j(\delta)
-=0.7883126986454061\ldots>0.
-\]
-All 440 panels pass; 32 direct-cumulant midpoint checks confirm the identity independently. This is an alternative certificate for the T-shape interval and is retained as an independent reproducibility check.
+The previously archived 440-panel tail-average calculation used the superseded threshold bracket near (0.1152143). It remains in the research history. The active proof uses the corrected 778-box total-curvature cover and the corrected 450-panel T-shape cover terminating at (0.10462125).
 
 Combining Sections 4 and 5 proves
 \[
@@ -198,14 +193,16 @@ Combining Sections 4 and 5 proves
 The curvature-component proof and reverse-hazard-gap proof are separately archived. Their exact Git blob identifiers, native outputs, panel ledgers, runtime data and source/input hashes are collected in
 robin_capture_ratio_strict_log_concavity_provenance.json.
 
-Principal reports:
-- ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md
-- ROBIN_TAIL_AVERAGE_QUADRATIC_CERTIFICATE.md
+Principal reports and current replay records:
+- ROBIN_CORRECTED_CDF_FULL_DOMAIN_CURVATURE_CERTIFICATE_2026-12-05.md
 - ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md
 - ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md
 - ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md
 - ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md
 - ROBIN_DELTA_LATE_SCALAR_INTERVAL_CERTIFICATE.md
+- robin_delta_corrected_transfer_short_time_provenance_2026-12-06.json
+- robin_delta_corrected_transfer_early_middle_provenance_2026-12-06.json
+- robin_delta_corrected_transfer_middle_provenance_2026-12-06.json
 - ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md
 
 No spectral roots or residues were recomputed in the full-domain closure.

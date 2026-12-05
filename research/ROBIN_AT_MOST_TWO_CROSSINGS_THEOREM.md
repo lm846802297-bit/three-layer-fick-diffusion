@@ -69,7 +69,7 @@ h_X=\frac{F_X'}{F_X},\quad h_T=\frac{F_T'}{F_T}.
 Its positive interval is \((0,t_\star)\), where
 \[
 h_T(t_\star)=\alpha,\qquad
-0.115214306249<t_\star<0.115214326249.
+0.10462124<t_\star<0.10462125.
 \]
 The full-domain curvature certificate proves
 \[
@@ -200,13 +200,19 @@ The at-most-two-crossings theorem depends on the following completed results:
 5. Strict log-concavity \((\log r)''<0\) on \((0,t_\star)\), certified by the reverse-hazard gap and final-curvature component proofs.
 6. Two applications of Rolle's theorem, with the initial zeros \(H(0)=0\) and \(\Delta_{\rm cap}(0)=0\) included explicitly.
 
-Principal numerical records:
+The corrected threshold bracket is
+\[
+0.10462124<t_\star<0.10462125.
+\]
+The active numerical dependency chain is:
 - ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md
-- ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md
-- ROBIN_TAIL_AVERAGE_QUADRATIC_CERTIFICATE.md
+- ROBIN_CORRECTED_CDF_FULL_DOMAIN_CURVATURE_CERTIFICATE_2026-12-05.md
 - ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md
 - ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md
+- ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md
+- ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md
 - ROBIN_DELTA_LATE_SCALAR_INTERVAL_CERTIFICATE.md
+- robin_delta_corrected_transfer_*_provenance_2026-12-06.json
 - robin_capture_ratio_strict_log_concavity_provenance.json
 
-No spectral roots or residues are recomputed in this crossing-count reduction.
+The former threshold bracket near 0.1152143 and its dependent interval ledgers are historical. No spectral roots or residues are recomputed in this crossing-count reduction.
