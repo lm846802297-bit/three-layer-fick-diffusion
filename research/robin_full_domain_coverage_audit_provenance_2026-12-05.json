@@ -40,7 +40,6 @@
     "tail_average_csv": "6a9b562829c6cf39ca61ffe90243be2884459945",
     "tail_average_provenance": "201cd78ea4978f86aa73b0c8b66e2ba36be75466",
     "full_domain_output": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
-    "full_domain_provenance": "cc4370be8fc4a11596c24a7a1787069bd1897654",
     "canonical_remaining_interval_report": "bd5b1310aa701b540d8e5a81c555b41d0554836b"
   },
   "scope": {
@@ -61,7 +60,7 @@
   },
   "repository_reproduction": {
     "script_git_blob_sha1": "d3cde89c2f93192a2043112cfed9b9a74d292beb",
-    "output_git_blob_sha1": "c4639bae44b781ed733ad35997e410709e797c11",
+    "output_git_blob_sha1": "76d7d6223125ad44cadebc0d7923c0a28339ad90",
     "description": "Compact repository reproduction script and audit summary; these committed files are not byte-identical to the native local audit files."
   },
   "coverage": {
