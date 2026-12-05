@@ -1,15 +1,27 @@
 {
   "benchmark": "Three-layer Robin diffusion, fixed kappa=4",
-  "target_domain_t": ["7/100", "57/500"],
+  "target_domain_t": [
+    "7/100",
+    "57/500"
+  ],
   "target_domain_description": "[0.07,0.114]",
   "partition": {
     "panels": 440,
     "equal_rational_panels": true,
     "panel_width": "1/10000",
-    "first_panel": ["7/100", "701/10000"],
-    "last_panel": ["1139/10000", "57/500"]
+    "first_panel": [
+      "7/100",
+      "701/10000"
+    ],
+    "last_panel": [
+      "1139/10000",
+      "57/500"
+    ]
   },
-  "threshold_root_bracket": ["0.115214306249", "0.115214326249"],
+  "threshold_root_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
   "definitions": {
     "A_T": "-h_T_prime",
     "g_T": "h_T-alpha",
@@ -48,7 +60,13 @@
   "moment_engine": {
     "path": "research/robin_threshold_cdf_moment_support.py",
     "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df",
-    "moments": ["J0", "J1", "J2", "J3", "J4"],
+    "moments": [
+      "J0",
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+    ],
     "gaussian_nodes": 257,
     "step": "1/32",
     "cutoff": 8,
