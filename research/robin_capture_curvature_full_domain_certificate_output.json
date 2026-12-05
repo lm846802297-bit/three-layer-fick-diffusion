@@ -73,5 +73,33 @@
     "interval_digits": 60,
     "workers": 5,
     "gpu": "not used"
+  },
+  "alternative_certificates": {
+    "tail_average_quadratic": {
+      "interval": [
+        "0.07",
+        "0.114"
+      ],
+      "panels": 440,
+      "accepted_panels": 440,
+      "failed_panels": 0,
+      "minimum_P_exact": "1095864570422016760543613407615205039268269548916481/1390139436171827628439250000000000000000000000000000",
+      "minimum_P_decimal": 0.7883126986454061,
+      "weakest_panel": 1396,
+      "method": "Panelwise tail-average quadratic P_j(delta)>0 with exact rational minimization",
+      "independent_direct_cumulant_checks": 32,
+      "role": "Independent direct-curvature verification of the interval already closed by the T-shape cover"
+    }
+  },
+  "coverage_audit": {
+    "status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT",
+    "audit_script": "research/robin_full_domain_coverage_audit.py",
+    "audit_output": "research/robin_full_domain_coverage_audit_2026-12-05.json",
+    "audit_provenance": "research/robin_full_domain_coverage_audit_provenance_2026-12-05.json",
+    "audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+    "audit_output_sha256": "8a26bea34acd6581fa3de1cb0fadbb415cb027e6e7ac39ad45ad3981e4cd63dd",
+    "exact_rational_interval_adjacency": true,
+    "tail_average_exact_fraction_recomputation": true,
+    "tail_average_sha256_manifest": "9/9 passed"
   }
 }
