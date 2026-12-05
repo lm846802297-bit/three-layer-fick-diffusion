@@ -1,0 +1,67 @@
+{
+  "artifact": "Independent direct transfer-resolvent cross-check of the kappa=4 static-tie threshold",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "manuscript/completion",
+  "benchmark": {
+    "kappa": "4",
+    "widths": ["25/66", "4/33", "1/2"],
+    "diffusion": ["25", "1/4", "1"],
+    "source": "1/2"
+  },
+  "source": {
+    "path": "research/robin_static_tie_resolvent_check.py",
+    "sha256": "c33b9974ef1a46f211b375ca240582160b104ac8bb48a4aadee0d9da0e4211ed"
+  },
+  "input": {
+    "kind": "exact rational model parameters and fixed root brackets in source",
+    "source_sha256": "c33b9974ef1a46f211b375ca240582160b104ac8bb48a4aadee0d9da0e4211ed"
+  },
+  "output": {
+    "path": "research/robin_static_tie_resolvent_check_output.json",
+    "sha256": "b729c232a235760f4c177cd8b052f14ce8b5419d35f338f96959937657251638"
+  },
+  "upstream_references": [
+    {
+      "repository_branch": "PR #2 head ee2bc32b76ae8b372982d0dd03eb146a95debba6",
+      "path": "research/certify_benchmark_comparison.py",
+      "git_blob_sha1": "ae0076db6e3803ba30486d55c5f395166dcd3fe1"
+    },
+    {
+      "repository_branch": "PR #2 head ee2bc32b76ae8b372982d0dd03eb146a95debba6",
+      "path": "research/certify_benchmark_comparison_output.txt",
+      "git_blob_sha1": "c03d7b9d353e5ab2aa860af5546929fd5350d45e"
+    },
+    {
+      "repository_branch": "PR #3 head b63de1f8fb62a0a6daf04a8db6d1b38c9df52dfd",
+      "path": "research/robin_threshold_cdf_moment_support.py",
+      "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df"
+    },
+    {
+      "repository_branch": "PR #3 head b63de1f8fb62a0a6daf04a8db6d1b38c9df52dfd",
+      "path": "research/robin_capture_ratio_strict_log_concavity_input.json",
+      "git_blob_sha1": "9c1c50891af89ef875def4dd40be7db4d897839f"
+    },
+    {
+      "repository_branch": "PR #3 head b63de1f8fb62a0a6daf04a8db6d1b38c9df52dfd",
+      "path": "research/robin_capture_ratio_strict_log_concavity_output.json",
+      "git_blob_sha1": "09a6dfbe768cbbd6d3ba4cf649bc3a9f109c1d7c"
+    }
+  ],
+  "result": {
+    "t_star": "0.104621244272626653168192274368849325977121",
+    "dehoog_cohen_agree": true,
+    "direct_resolvent_gap_at_pr5_bracket": "approximately -0.527294 throughout the bracket",
+    "pr5_support_gap_at_pr2_root": "approximately +0.500576"
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "cpu": "5 allocated vCPUs",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "decimal_digits": 65,
+    "inverse_laplace_methods": ["de Hoog", "Cohen"],
+    "gpu": "not used"
+  },
+  "scope": "Independent numerical cross-check of the exact transfer resolvent. It is not a replacement for the outward interval root certificate."
+}
