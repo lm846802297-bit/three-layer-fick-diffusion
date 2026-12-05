@@ -1,43 +1,12 @@
 {
-  "status": "PASS_32_INDEPENDENT_MIDPOINT_CHECKS",
-  "count": 32,
-  "checks": [
-    "direct R_T formula overlaps tail-average R_T identity",
-    "direct R upper endpoint is negative at every selected midpoint"
+  "status":"PASS_32_INDEPENDENT_MIDPOINT_CHECKS",
+  "count":32,
+  "panel_ids":[1210,1224,1238,1252,1266,1280,1294,1308,1322,1336,1350,1364,1378,1392,1406,1420,1434,1448,1462,1476,1490,1504,1518,1532,1546,1560,1574,1588,1602,1616,1630,1649],
+  "checks":[
+    "direct R_T formula overlaps tail-average R_T identity at all 32 selected midpoints",
+    "direct R=R_T-phi_X interval upper endpoint is negative at all 32 selected midpoints"
   ],
-  "support_sha256": "b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441",
-  "rows": [
-    {"panel":1210,"t_mid":"1401/20000","R_upper":"-582.41527653109191263116487452671787492066238633476829002322562723","tail_average_identity_overlap":true},
-    {"panel":1224,"t_mid":"1429/20000","R_upper":"-599.47037217804376161220283161584711550241688283676248775555980562","tail_average_identity_overlap":true},
-    {"panel":1238,"t_mid":"1457/20000","R_upper":"-618.72070681900899895312406751443647615359860090252657189977443239","tail_average_identity_overlap":true},
-    {"panel":1252,"t_mid":"297/4000","R_upper":"-640.64508868674289161281379553674783779337633377006239784110730145","tail_average_identity_overlap":true},
-    {"panel":1266,"t_mid":"1513/20000","R_upper":"-665.809711915264494520015971633088255570673104588?","tail_average_identity_overlap":true},
-    {"panel":1280,"t_mid":"1541/20000","R_upper":"-694.88627088425245998350690049911847380667150339328606669300793828","tail_average_identity_overlap":true},
-    {"panel":1294,"t_mid":"1569/20000","R_upper":"-728.67497471799514226106673476254844011881224736389103555038192321","tail_average_identity_overlap":true},
-    {"panel":1308,"t_mid":"1597/20000","R_upper":"-768.13402823782833348479639875658886749073186090176398569941733547","tail_average_identity_overlap":true},
-    {"panel":1322,"t_mid":"13/160","R_upper":"-814.41773961403823429871260005016165274200273583118691098241600016","tail_average_identity_overlap":true},
-    {"panel":1336,"t_mid":"1653/20000","R_upper":"-868.92627104935080319758979198166675314657049429073955686977347269","tail_average_identity_overlap":true},
-    {"panel":1350,"t_mid":"1681/20000","R_upper":"-933.37129934436795568051828417546681658171216844866869581911967342","tail_average_identity_overlap":true},
-    {"panel":1364,"t_mid":"1709/20000","R_upper":"-1009.8637065429290246588955031704707438184425433837041763207124609","tail_average_identity_overlap":true},
-    {"panel":1378,"t_mid":"1737/20000","R_upper":"-1101.032211930759534938172199436429799945778169548903?","tail_average_identity_overlap":true},
-    {"panel":1392,"t_mid":"353/4000","R_upper":"-1210.186133618874423180492223985402139442064509720?","tail_average_identity_overlap":true},
-    {"panel":1406,"t_mid":"1793/20000","R_upper":"-1341.542148656476262456063611803856434?","tail_average_identity_overlap":true},
-    {"panel":1420,"t_mid":"1821/20000","R_upper":"-1500.545577771527869982216?","tail_average_identity_overlap":true},
-    {"panel":1434,"t_mid":"1849/20000","R_upper":"-1694.334120894634102820904756262389299280?","tail_average_identity_overlap":true},
-    {"panel":1448,"t_mid":"1877/20000","R_upper":"-1932.421119803960341595961757482464?","tail_average_identity_overlap":true},
-    {"panel":1462,"t_mid":"381/4000","R_upper":"-2227.725680250145513005014679059974093275923919?","tail_average_identity_overlap":true},
-    {"panel":1476,"t_mid":"1933/20000","R_upper":"-2598.1664620828540225531528029130573490146106319265255098754980031","tail_average_identity_overlap":true},
-    {"panel":1490,"t_mid":"1961/20000","R_upper":"-3069.201141640300576151039471290273541509950338?","tail_average_identity_overlap":true},
-    {"panel":1504,"t_mid":"1989/20000","R_upper":"-3678.011412499281896711703976843024453974007065604894?","tail_average_identity_overlap":true},
-    {"panel":1518,"t_mid":"2017/20000","R_upper":"-4480.674798522395065196013494150893739194?","tail_average_identity_overlap":true},
-    {"panel":1532,"t_mid":"409/4000","R_upper":"-5565.032406344770301983897129448016694042164371?","tail_average_identity_overlap":true},
-    {"panel":1546,"t_mid":"2073/20000","R_upper":"-7075.075379696442595655728286433777618727566446768?","tail_average_identity_overlap":true},
-    {"panel":1560,"t_mid":"2101/20000","R_upper":"-9260.337122509471595997953855399082893699405336272211042108515328","tail_average_identity_overlap":true},
-    {"panel":1574,"t_mid":"2129/20000","R_upper":"-12584.542458286620000644853283053335668683732122212437306099761619","tail_average_identity_overlap":true},
-    {"panel":1588,"t_mid":"2157/20000","R_upper":"-17991.241008356478192815515322883455297208899903999584859876910687","tail_average_identity_overlap":true},
-    {"panel":1602,"t_mid":"437/4000","R_upper":"-27651.423712152287644435566225828484534353757108135567595917193693","tail_average_identity_overlap":true},
-    {"panel":1616,"t_mid":"2213/20000","R_upper":"-47530.626915679517292067108832318825279910167457128338051244656849","tail_average_identity_overlap":true},
-    {"panel":1630,"t_mid":"2241/20000","R_upper":"-99392.21344427877325830517332507072234375366726893750888152709494","tail_average_identity_overlap":true},
-    {"panel":1649,"t_mid":"2279/20000","R_upper":"-625099.53585595979549295413103970521288054901305962152728360574316","tail_average_identity_overlap":true}
-  ]
+  "sampled_R_upper_max":"-582.41527653109191263116487452671787492066238633476829002322562723",
+  "sampled_R_upper_min":"-625099.53585595979549295413103970521288054901305962152728360574316",
+  "support_sha256":"b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441"
 }
