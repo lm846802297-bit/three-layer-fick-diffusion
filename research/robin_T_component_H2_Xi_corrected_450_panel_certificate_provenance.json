@@ -37,8 +37,8 @@
   },
   "report": {
     "path": "research/ROBIN_T_COMPONENT_CURVATURE_THRESHOLD_BRIDGE_2026-12-05.md",
-    "git_blob_sha1": "4f4878372160925d53876b69a19aa9a7aa1ae339",
-    "sha256": "0df0ea1ab49e975468d40f762cc49813b1ade27e0c66fbf2fcef4dcde96b7adf"
+    "git_blob_sha1": "fa22d07beb6e78cb84eb8a0d7a5b08e0129d16b8",
+    "sha256": "090ab86c3c567f6e38aa554addd35b2dd7da10cbd84dc7ef8b76e30974603923"
   },
   "native_per_panel_output": {
     "path": "local ChatGPT Linux artifact corrected_T_shape_boxes_all.csv",
