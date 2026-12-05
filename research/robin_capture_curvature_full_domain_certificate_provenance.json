@@ -1,0 +1,134 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Full-domain final-curvature theorem certificate for the three-layer Robin benchmark",
+  "theorem": "R(t)<0 for every 0<t<t_star",
+  "t_star_bracket": [
+    "0.115214306249",
+    "0.115214326249"
+  ],
+  "hash_scheme": "Git blob SHA-1 identifies committed repository bytes; local SHA-256 identifies the exact native execution artifacts.",
+  "remaining_interval": {
+    "report": {
+      "path": "research/ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+      "git_blob_sha1": "54d37a0f5a93c492fc5a6a93050d7e54d9a53485",
+      "bytes": 5819,
+      "local_sha256": "c40a7155063e90173aebda858406a90f76430cdd1307519cc6ecd528840b7231"
+    },
+    "R_cover_driver": {
+      "path": "research/remaining_R_cover.py",
+      "git_blob_sha1": "29206f007d7522b706ce0772be3374a2f7a4c3d4",
+      "bytes": 3231,
+      "local_sha256": "76fda75798adcb5351e295568b77a4c0a61b53f0653948f81d9ef153b5c23390"
+    },
+    "T_shape_driver": {
+      "path": "research/t_component_shape_cover.py",
+      "git_blob_sha1": "5d6667a7ac16c938e9b5c20f9ae353a6ca45e640",
+      "bytes": 3124,
+      "local_sha256": "f7ef0d98afb20dd09aae6b3569f7043ea08d0d9e49190921fe00de21f2bda506"
+    },
+    "moment_support": {
+      "path": "research/robin_threshold_cdf_moment_support.py",
+      "git_blob_sha1": "24c936de001a0e07fce3a92c65ce8c94e405e7df",
+      "bytes": 2346,
+      "local_sha256": "b5f26dd2132023e50e83fd2466e8d2f148c1c8e35d8e0b1ea1c3b25164674441"
+    },
+    "R_cover": {
+      "input": {
+        "path": "research/robin_remaining_R_1210_panel_certificate_input.json",
+        "git_blob_sha1": "5366fdb3d9a2d9f59ff363be06b104e253bebc01",
+        "bytes": 1382,
+        "local_sha256": "e0982c17f93db25678744b6c8d21e9a7c1d460076263f9bc4d14c1f57120b8ee"
+      },
+      "output": {
+        "path": "research/robin_remaining_R_1210_panel_certificate_output.json",
+        "git_blob_sha1": "4a792be7a0c43ed47017e219ed3b48f494c8f49a",
+        "bytes": 1270,
+        "local_sha256": "25dd23fa3dfc2c084926b9332a97aa1c000ba668b5affc25736a4a295826358c"
+      },
+      "per_panel_csv": {
+        "path": "research/robin_remaining_R_1210_panel_certificate.csv",
+        "git_blob_sha1": "217cc12eac3fe3e8f6154aa521320d0273cc765c",
+        "bytes": 868314,
+        "local_sha256": "c718e4e9427374078ba0c815d4ae90128c84e32bcb5b11a791106aed3bc75acc"
+      },
+      "panels": 1210,
+      "accepted": 1210,
+      "maximum_R_upper": "-76.03915984300719488896134676369798803877449720360360276602614231"
+    },
+    "T_shape_cover": {
+      "input": {
+        "path": "research/robin_T_component_H2_Xi_440_panel_certificate_input.json",
+        "git_blob_sha1": "2df939094dffa6c76d3c788e882ec38dfec492ac",
+        "bytes": 1511,
+        "local_sha256": "8fca4088f78836de13e32230aa7c849dcdce810c913f718028f6660e9744c316"
+      },
+      "output": {
+        "path": "research/robin_T_component_H2_Xi_440_panel_certificate_output.json",
+        "git_blob_sha1": "ebfcf0bebb2f70389000608ded20429447f1edd1",
+        "bytes": 1623,
+        "local_sha256": "4e5fece335099603b716c7c550e9fb35eca59575540acae5720f3b2b1fc514d7"
+      },
+      "per_panel_csv": {
+        "path": "research/robin_T_component_H2_Xi_440_panel_certificate.csv",
+        "git_blob_sha1": "7c934a2b4de660e4eb3c2b484e41d3791a4ccd54",
+        "bytes": 501431,
+        "local_sha256": "ccdd76e123fa9ea221e1c2d8328fc5aa77c2bb61a830f3b1bded02b7694362f3"
+      },
+      "panels": 440,
+      "accepted": 440,
+      "minimum_H2_lower": "832.28912345801776634457861028270672303126637801105767413454391387",
+      "minimum_Xi_lower": "1666.56693582630045901792627051375001313982564699139770561543546"
+    }
+  },
+  "combined_previous_certificates": {
+    "final_reduction": {
+      "path": "research/ROBIN_CAPTURE_RATE_CURVATURE_FINAL_REDUCTION.md",
+      "git_blob_sha1": "788ade2bb5038a9fdf96713f7b2af444a80fbf3e",
+      "bytes": 6327
+    },
+    "optical_bridge": {
+      "path": "research/ROBIN_OPTICAL_CURVATURE_BRIDGE_CERTIFICATE.md",
+      "git_blob_sha1": "418cf11f601559432e2c6ee8e40509c97b2a0fa3",
+      "bytes": 5993
+    },
+    "optical_origin": {
+      "path": "research/robin_capture_curvature_optical_origin_bound_output.txt",
+      "git_blob_sha1": "31ce5a1d1066117e3faab3a6c294a42b63187127",
+      "bytes": 2565
+    },
+    "threshold_neighborhood_report": {
+      "path": "research/ROBIN_THRESHOLD_NEIGHBORHOOD_CURVATURE_CERTIFICATE.md",
+      "git_blob_sha1": "9871de5ef9378af4eeeb386bc2686de61c80d243",
+      "bytes": 2633
+    },
+    "threshold_neighborhood_output": {
+      "path": "research/robin_threshold_neighborhood_certificate_output.json",
+      "git_blob_sha1": "cfa53c054aee8b2cb6892d17d3f52544c859bc7b",
+      "bytes": 2274
+    }
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "quadrature_nodes": 257,
+    "quadrature_step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "workers": 5,
+    "gpu": "not used",
+    "R_cover_wall_seconds_sum": 354.7517395019531,
+    "T_shape_cover_wall_seconds_sum": 65.62340974807739
+  },
+  "scope": {
+    "full_domain_closed": true,
+    "domain": "(0,t_star)",
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  }
+}
