@@ -5,35 +5,35 @@
   "theorem": {
     "report": {
       "path": "research/ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md",
-      "git_blob_sha1": "3a81b0e547cc203cfcfa3e8101e4505a4c26db95",
-      "bytes": 3483
+      "git_blob_sha1": "c735fd04cf54b83f5c34eec9f094ab868f25de58",
+      "bytes": 7836
     },
     "input": {
       "path": "research/robin_capture_ratio_strict_log_concavity_input.json",
-      "git_blob_sha1": "2ece2d2136a08f4d2db7ee73d58e78f49f8a5062",
-      "bytes": 2711
+      "git_blob_sha1": "9c1c50891af89ef875def4dd40be7db4d897839f",
+      "bytes": 3810
     },
     "output": {
       "path": "research/robin_capture_ratio_strict_log_concavity_output.json",
-      "git_blob_sha1": "693e1839a32e4d49f4708ba154583ae88829883d",
-      "bytes": 528
+      "git_blob_sha1": "703276869378e7fc3342e965d9fe6481b1e3da58",
+      "bytes": 1664
     }
   },
   "curvature_component_proof": {
     "report": {
       "path": "research/ROBIN_REMAINING_INTERVAL_CONTINUOUS_CERTIFICATE.md",
-      "git_blob_sha1": "54d37a0f5a93c492fc5a6a93050d7e54d9a53485",
-      "bytes": 5819
+      "git_blob_sha1": "bd5b1310aa701b540d8e5a81c555b41d0554836b",
+      "bytes": 7850
     },
     "aggregate_output": {
       "path": "research/robin_capture_curvature_full_domain_certificate_output.json",
-      "git_blob_sha1": "a649f4fec51d76a8086fa9caa42544091d1e1733",
-      "bytes": 1966
+      "git_blob_sha1": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
+      "bytes": 3324
     },
     "dependency_provenance": {
       "path": "research/robin_capture_curvature_full_domain_certificate_provenance.json",
-      "git_blob_sha1": "9f816e3cab0ea9d405447ccd972c94cd5636e6b4",
-      "bytes": 5507
+      "git_blob_sha1": "bbafd9c9c92dda57c85f9ed3d3116cef2d619269",
+      "bytes": 10896
     }
   },
   "reverse_hazard_gap_proof": {
@@ -88,8 +88,8 @@
     "late": {
       "report": {
         "path": "research/ROBIN_DELTA_LATE_SCALAR_INTERVAL_CERTIFICATE.md",
-        "git_blob_sha1": "fb62c8a51db0d85da1a7f53838f422d1a9330172",
-        "bytes": 6218
+        "git_blob_sha1": "8bc1897db1b11a1e0775d37cae8899f69be09b7c",
+        "bytes": 6274
       },
       "provenance": {
         "path": "research/robin_delta_late_scalar_interval_provenance.json",
@@ -118,8 +118,8 @@
     "report_bytes": 7836,
     "architecture": {
       "path": "research/ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md",
-      "git_blob_sha1": "c4996b3cf98f94c291f989bcd846fa1115c90dca",
-      "bytes": 12460
+      "git_blob_sha1": "9a0e82e0648ea7d021dd2d26dcd24e56415132a4",
+      "bytes": 22332
     }
   },
   "main_theorem": {
