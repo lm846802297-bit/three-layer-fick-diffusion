@@ -36,6 +36,10 @@ python manuscript/make_figures.py
 | 同一静态打平试样的全时间导数比较与单峰性 | `certify_benchmark_comparison.py` | κ=4，全部正时间。两端反向风险率满足严格导数次序，壁面导数比在正值区间严格对数凹，实际累计捕获量恰好反超一次 |
 | 时间反演复核 | `times.py`、`manuscript_inversion_check.py` | 对未展开的传递函数作高精度数值反演，仅作为交叉核对 |
 
+## 静态打平阈值的独立核对
+
+`research/robin_static_tie_resolvent_check.py` 使用未展开的双侧传递矩阵预解核，并以 de Hoog 与 Cohen 两种逆 Laplace 算法独立核对壁面导数比的零点。结果和运行环境见 `research/robin_static_tie_resolvent_check_output.json` 与 `research/robin_static_tie_resolvent_check_provenance.json`。该检查确认本稿附录 D 的阈值，并指出 continuation 分支另一份 CDF 矩证书的阈值不一致；对应分析见 `research/ROBIN_STATIC_TIE_THRESHOLD_DISCREPANCY_2026-12-05.md`。
+
 ## 来源
 
 原始基准证书见[固定主线版本](https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/00511a77257512932e38227f0adf34dff0a236a0/research)，辅助曲率的先前有限乘积诊断见[固定研究分支版本](https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/4a2aded17caae02874a31135aa946fc4640693d1/research)。[原研究问题](https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/3cefdbec26423fdbea61807e3ab3d7a7e602a534/research/FOLLOWUP_INDEX.md)中固定试样的中间时间缺口由附录 D 的直接壁面比较封闭，短时界也从传递函数重新导出。对整个插值族的符号猜想及整个三层族的最大反超次数仍待证明。
