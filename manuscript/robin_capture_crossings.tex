@@ -282,20 +282,7 @@ The proof establishes
 \end{equation}
 These inequalities imply strict log-concavity of \(r\) on its positive domain.
 
-\begin{theorem}[Strict log-concavity]
-For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-response ratio \(r=G_R'/G_L'\) is positive on \((0,t_\star)\) and satisfies
-\[
- \boxed{(\log r(t))''<0\qquad(0<t<t_\star).}
-\]
-In particular, \(r\) has a unique strict maximum on this interval.
-\end{theorem}
-\begin{proof}
-The exact response factorization gives
-\[
-(\log r)''=-\Delta+\mathcal R.
-\]
-The full-half-line reverse-hazard certificate establishes \(\Delta(t)>0\) for every \(t>0\). The adjacent optical and interval-arithmetic certificates establish \(\mathcal R(t)<0\) for every \(0<t<t_\star\). Hence \((\log r)''<0\) throughout the positive domain. Since \(r(0+)=r(t_\star)=0\) and \(r>0\) in between, strict log-concavity gives a unique strict maximum.
-\end{proof}
+
 
 \subsection{Certified sign coverage}
 
@@ -353,6 +340,32 @@ The threshold bracket gives the unique zero of \(g_T=h_T-\alpha\), and hence
 \]
 Therefore \(R_T=-\Xi_T/g_T^2<0\). The analytic X-component estimate supplies
 \(R_X<0\) throughout this interval.
+
+\begin{proposition}[Certified sign inequalities]
+For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
+\[
+\Delta(t)>0\quad(t>0),\qquad
+\mathcal R(t)<0\quad(0<t<t_\star).
+\]
+\end{proposition}
+\begin{proof}
+The first inequality follows from the analytic optical-origin estimate, the three corrected CDF-moment interval covers, and the late scalar comparison. The second follows from the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover combined with the analytic \(X\)-component bound. The exact interval partitions and certified margins are listed in the Supplementary Material.
+\end{proof}
+
+\begin{theorem}[Strict log-concavity]
+For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-response ratio \(r=G_R'/G_L'\) is positive on \((0,t_\star)\) and satisfies
+\[
+ \boxed{(\log r(t))''<0\qquad(0<t<t_\star).}
+\]
+In particular, \(r\) has a unique strict maximum on this interval.
+\end{theorem}
+\begin{proof}
+The exact response factorization gives
+\[
+(\log r)''=-\Delta+\mathcal R.
+\]
+The full-half-line reverse-hazard certificate establishes \(\Delta(t)>0\) for every \(t>0\). The adjacent optical and interval-arithmetic certificates establish \(\mathcal R(t)<0\) for every \(0<t<t_\star\). Hence \((\log r)''<0\) throughout the positive domain. Since \(r(0+)=r(t_\star)=0\) and \(r>0\) in between, strict log-concavity gives a unique strict maximum.
+\end{proof}
 
 \section{At-most-two-crossings theorem}
 
