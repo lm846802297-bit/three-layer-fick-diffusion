@@ -303,6 +303,25 @@ The right spectral density entering this comparison has the residue expansion
 \[
 f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad \rho_j=R_j-c.
 \]
+For the residue normalization, put
+\[
+F_L(z)=\frac{Y_L(z)}{Y_L(0)},\qquad
+F_R(z)=\frac{Y_R(z)}{Y_R(0)},\qquad
+\bar F_L(z)=\frac{F_L(z)}{1-z/L_1},\qquad
+\bar F_R(z)=\frac{F_R(z)}{1-z/R_1},
+\]
+and \(C_0=\bar F_R(c)/\bar F_L(c)\). With
+\(\widetilde Y_L(q)=Y_L(q^2)\),
+\(\widetilde Y_R(q)=Y_R(q^2)\), and \(k_j=\sqrt{R_j}\), the residues are
+\[
+A_j=-2C_0k_j
+\frac{\widetilde Y_L(k_j)}{\widetilde Y_R'(k_j)}
+\frac{1-R_j/R_1}{1-R_j/L_1}.
+\]
+The interval residue and root enclosures give
+\[
+|A_j|\le266j,\qquad \pi^2j^2\le\rho_j\le4\pi^2j^2.
+\]
 The independent spectral-curvature certificate establishes \(f_Z(t)>0\) and a unique curvature transition \(z_*\in(0.01102,0.01103)\), with
 \[
 (\log f_Z(t))''<0\quad(0<t<z_*),\qquad
