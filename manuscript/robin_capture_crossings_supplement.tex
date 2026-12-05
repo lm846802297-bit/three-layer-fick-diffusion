@@ -314,7 +314,7 @@ The independent full-half-line certificate for \(\Delta=h_X'-h_T'\) uses the fol
 \]
 The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused.
 
-The right spectral density entering this comparison has the residue expansion
+The right spectral kernel entering this comparison has the residue expansion
 \[
 f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad \rho_j=R_j-c.
 \]
@@ -333,16 +333,23 @@ A_j=-2C_0k_j
 \frac{\widetilde Y_L(k_j)}{\widetilde Y_R'(k_j)}
 \frac{1-R_j/R_1}{1-R_j/L_1}.
 \]
-The interval residue and root enclosures give
+The finite root enclosures establish
 \[
-|A_j|\le266j,\qquad \pi^2j^2\le\rho_j\le4\pi^2j^2.
+R_2<L_2<R_3<L_3.
 \]
-The independent spectral-curvature certificate establishes \(f_Z(t)>0\) and a unique curvature transition \(z_*\in(0.01102,0.01103)\). Its sign partition is certified by the short-time reflection bound on \((0,0.0015]\), the Q50 Taylor-box and Gaussian-tail cover on \([0.0015,0.010]\), the Q30 \(C^1\) single-crossing certificate on \([0.010,0.012]\), and first-pair spectral domination on \([0.012,\infty)\). Thus
+Thus the first two residues \(A_2,A_3\) are positive. This finite spectral ordering is sufficient for the late-time argument; the all-index ordering \(R_i\le L_i\) is not used. At \(t=\varepsilon=0.035\), the interval sum of the first 20 residues together with the Gaussian tail gives \(f_Z(\varepsilon)>0\). Since the remaining rates exceed \(\rho_3>\rho_2\), the absolute tail relative to the leading \(A_2e^{-\rho_2t}\) term decreases for \(t\ge\varepsilon\), and therefore \(f_Z(t)>0\) throughout the late branch.
+
+The independent spectral-curvature certificate encloses the unique zero
+\(z_*\in(0.01102,0.01103)\) of
 \[
-(\log f_Z(t))''<0\quad(0<t<z_*),\qquad
-(\log f_Z(t))''>0\quad(t>z_*),
+Q_Z(t)=f_Z(t)f_Z''(t)-(f_Z'(t))^2,
 \]
-together with the first-pole limit \(\ell_Z(t)\to-\rho_2\) from below. Since \(\varepsilon=0.035>z_*\), the score \(\ell_Z=(\log f_Z)'\) is increasing on \([\varepsilon,\infty)\), and
+with \(Q_Z(t)>0\) for \(t>z_*\). Its sign partition is certified by the short-time reflection bound on \((0,0.0015]\), the Q50 Taylor-box and Gaussian-tail cover on \([0.0015,0.010]\), the Q30 \(C^1\) single-crossing certificate on \([0.010,0.012]\), and first-pair spectral domination on \([0.012,\infty)\). Since \(\varepsilon>z_*\) and \(f_Z>0\) for \(t\ge\varepsilon\), this gives
+\[
+\ell_Z'(t)=(\log f_Z(t))''=\frac{Q_Z(t)}{f_Z(t)^2}>0,
+\qquad t\ge\varepsilon.
+\]
+The first-pole asymptotic gives \(\ell_Z(t)\to-\rho_2\) from below, hence
 \[
 \ell_Z(\varepsilon)\le\ell_Z(t)<-\rho_2,\qquad t\ge\varepsilon.
 \]
