@@ -2,7 +2,7 @@
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "fix/first-edge-transfer-factor-2026-12-04",
   "artifact": "Full-domain curvature coverage audit with tail-average alternative, 2026-12-05",
-  "status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT",
+  "status": "AUDIT_GAP_IDENTIFIED",
   "local_sha256": {
     "script": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
     "output": "8a26bea34acd6581fa3de1cb0fadbb415cb027e6e7ac39ad45ad3981e4cd63dd"
@@ -70,5 +70,11 @@
     "upper_subinterval_primary_method": "440-panel T-shape cover on [0.07,0.114]",
     "upper_subinterval_independent_method": "440-panel tail-average quadratic cover on [0.07,0.114]",
     "threshold_interval": "[0.114,t_star)"
-  }
+  },
+  "audit_correction": "The previous PASS status did not check the documented lower saddle-parameter bound u>=0.65 for the 1.3e-10 moment error radius, nor the global sign of h_T-alpha after t_star.",
+  "required_checks": [
+    "X-component u-domain validation for every direct-curvature panel",
+    "global late-time sign proof for h_T-alpha",
+    "spectral-product orientation comparison against the CDF contour factor"
+  ]
 }
