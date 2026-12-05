@@ -108,7 +108,6 @@
     "threshold_output_git_blob_sha1": "cfa53c054aee8b2cb6892d17d3f52544c859bc7b",
     "threshold_provenance_git_blob_sha1": "70a6c94420f4ab952a02673cccec4d4633c97c31",
     "full_domain_output_git_blob_sha1": "ed2c5741615e63c9d613c93910aea87b7ec8a8d8",
-    "full_domain_provenance_git_blob_sha1": "cc4370be8fc4a11596c24a7a1787069bd1897654",
     "canonical_remaining_interval_report_git_blob_sha1": "bd5b1310aa701b540d8e5a81c555b41d0554836b"
   },
   "runtime": {
