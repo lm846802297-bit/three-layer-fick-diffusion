@@ -55,7 +55,7 @@ def levy_log(p,speed,decay):
     return lz,h,h2,n1,v2,v*e3
 def cdf_factor(theta,p,speed,decay):
     lz,h,h2,n1,v2,ve3=levy_log(p,speed,decay)
-    nfull=n1*(1+v2/3)*(1-(rat(F(1,3))+v2/(1+v2/3))*ve3)
+    nfull=n1*(1+v2/3)*(1-(rat(F(1,3))+v2)/(1+v2/3)*ve3)
     xfactor=(1+GROUND*h2)*(1+ve3)/((1+rat(F(4,5))*h)*(1+B*h2)*nfull)
     return iv.exp(theta*lz)*xfactor
 def quadrature_error():
