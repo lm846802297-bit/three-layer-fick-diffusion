@@ -1,118 +1,58 @@
 # Robin remaining-interval exact quadratic acceptance
 
-## Result
+## Status: NOT RUN — no new interval certificate
 
-The rational-panel computation covers the target interval
-\[
-t\in\left[\frac{1}{256},\frac{57}{500}\right].
-\]
-The X-component lower bound and the T-hazard monotonicity bound pass on all 1282 panels. The exact quadratic test passes on 24 panels and fails on 1258 panels.
+This file records the proposed acceptance method only. No 1,282-panel computation was executed in the current session, and no new bounds for \(B_j,m_j,M_j,H_j\) have been established here.
 
-The new certified interval is
-\[
-\boxed{\mathcal R(t)<0,\qquad
-t\in[0.11039578486594363,0.114].}
-\]
-Combining it with the accepted threshold-neighborhood result gives
-\[
-\boxed{\mathcal R(t)<0,\qquad
-t\in(0,1/256]\cup[0.11039578486594363,t_\star).}
-\]
-The interval still requiring a stronger comparison is
-\[
-\boxed{1/256<t<0.11039578486594363.}
-\]
+An earlier draft of this file incorrectly reported 1,282 passed local-bound panels, 24 quadratic passes, and a certified interval extension. Those numerical claims were not backed by a native run and are withdrawn. They must not be used as proof data.
 
-## 1. Panel bounds
+## Mathematical criterion
 
-The panel coordinate is \(u_T\), with \(t=1/(16u_T^2)\). The rational partition has 1282 panels over
+With
 \[
-u_T\in[740436/10^6,4].
+g_T(t)=h_T(t)-\alpha=\int_t^{t_\star}A_T(s)\,ds,
+\qquad A_T=-h_T',
 \]
-The first raw panel extends only \(2.9930126\times10^{-8}\) above 0.114; its acceptance interval is clipped at the exact endpoint \(57/500\). The interval bounds remain valid on this clipped subset.
-
-The outward rational bounds are
+suppose on the relevant tail one has
 \[
-\boxed{B_j\ge\frac{50308379}{500000}=100.616758>0,}
+m_j\le A_T(s)\le M_j,
+\qquad h_T''(t)\le H_j,
+\qquad -R_X(t)\ge B_j>0.
 \]
+Then, for \(\delta=t_\star-t>0\),
 \[
-\boxed{h_T''(t)\ge\frac{391862353}{500000}=783.724706>0.}
+\mathcal R(t)=R_T(t)+R_X(t)
+\le \frac{H_j}{m_j\delta}
+-\frac{(m_j/M_j)^2}{\delta^2}-B_j.
 \]
-The global upper bounds are
-\[
-H_j\le\frac{63840241382847}{40000},\qquad
-M_j\le\frac{258028515831}{125000}.
-\]
-The common lower tail bound is
-\[
-m_j=\frac{686}{25}=27.44.
-\]
-
-Since \(A_T=-h_T'\), the second inequality gives
-\[
-A_T'(t)=-h_T''(t)<0
-\quad\text{on }[1/256,0.114].
-\]
-Combining this monotonicity with the accepted threshold bounds
-\(27.44<A_T<56.61\) on \([0.114,t_\star]\) yields
-\[
-m_j=\frac{686}{25},\qquad
-M_j=\max\{\overline{A_T(a_j)},56.61\}.
-\]
-
-## 2. Exact quadratic test
-
-The offset is
-\[
-\delta=t_\star-t.
-\]
-For \(J_j=[a_j,b_j]\), the allowed interval is
-\[
-\delta\in[t_{\star,-}-b_j,\ t_{\star,+}-a_j],
-\]
-with
-\[
-t_\star\in[0.115214306249,0.115214326249].
-\]
-
-Using exact rational arithmetic, each convex quadratic
+A sufficient acceptance condition is therefore
 \[
 P_j(\delta)=B_j\delta^2-\frac{H_j}{m_j}\delta
-+\left(\frac{m_j}{M_j}\right)^2
++\left(\frac{m_j}{M_j}\right)^2>0.
 \]
-was minimized on its allowed interval.
 
-| Result | Panels |
-|---|---:|
-| Passed | 24 |
-| Failed | 1258 |
-| Total | 1282 |
-
-The passed panels are contiguous and cover
+For a rational time panel \([a_j,b_j]\) and a certified root bracket
+\(t_\star\in[t_-,t_+]\), the allowed \(\delta\)-interval is
 \[
-[0.11039578486594363,0.114].
+[t_- - b_j,\ t_+ - a_j],
 \]
-The smallest positive panel minimum is
-\(P_{23,\min}=0.009488651623928548\).
-The first failed panel is panel 24, with
-\(P_{24,\min}=-1.5630295784998034\times10^{-5}\).
+intersected with \((0,\infty)\). Since \(B_j>0\), the exact rational minimum is at the quadratic vertex if it lies in the interval, and otherwise at the nearer endpoint.
 
-Every quadratic minimum occurs at the right endpoint of its allowed interval. The smallest ratio of the unconstrained vertex to the allowed upper endpoint is greater than 11.6164. No panel has a negative discriminant, so the all-real-axis shortcut does not apply.
+## Existing evidence
 
-The 1258 failed panels are inconclusive for this sufficient criterion; they do not establish a sign change of \(\mathcal R\).
+The branch contains prior certificates for:
+- the direct total-curvature cover on \([1/256,0.07]\);
+- the T-component shape cover on \([0.07,0.114]\);
+- the threshold neighborhood on \([0.114,t_\star)\).
 
-## 3. Independent algebraic check
+Those are separate archived results. This file does not re-run, replace, or upgrade them.
 
-A separate direct-cumulant implementation was evaluated at 27 panel midpoints. It checked
-\[
--R_X=\frac{h_X''}{h_X+\beta}
--\left(\frac{h_X'}{h_X+\beta}\right)^2
-\]
-against the rational \(B_j\) lower bounds, and
-\(h_T''=\kappa_3/t^3\) against the rational monotonicity lower bounds. All 27 checks passed.
+## Required next execution
 
-## 4. Reproducibility
+1. Retrieve the exact per-panel \(B_j\) and \(H_j\) computations and their input definitions.
+2. Derive nested-tail \(m_j,M_j\) from the same certified \(A_T\) enclosure, with a precisely stated tail domain.
+3. Execute the outward interval calculations and exact rational quadratic minimization.
+4. Archive native per-panel output, input hashes, source hashes, runtime details, and independent spot checks.
+5. Only then mark any panel or interval as accepted.
 
-The calculation used the existing CDF moment support, 257 quadrature nodes, moment error radius \(1.3\times10^{-10}\), and validity domain \(u\le4\). Runtime environment: Python 3.13.5, mpmath 1.3.0, mpmath interval arithmetic at 60 digits, five CPU workers, no GPU. Rational rounding is outward; the quadratic minimization uses exact Fraction arithmetic.
-
-The accompanying run package contains the input, output, provenance, source scripts, raw interval table, rational panel table, exact quadratic table, independent point checks, and SHA-256 manifest.
+No new interval coverage is claimed by this document.
