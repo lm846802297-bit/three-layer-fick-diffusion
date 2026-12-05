@@ -1,5 +1,5 @@
 {
-  "status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT",
+  "status": "AUDIT_GAP_IDENTIFIED",
   "benchmark": "three-layer Robin diffusion, kappa=4",
   "theorem": "R(t)<0 for every 0<t<t_star",
   "t_star_bracket": [
@@ -124,5 +124,17 @@
   "spectral_roots_recomputed": false,
   "spectral_residues_recomputed": false,
   "interpretation": "The full-domain curvature theorem was already closed by the canonical interval partition. The tail-average result is an additional direct-curvature certificate on [0.07,0.114]. No additional tail-average calculation is required on [1/256,0.07], which is already covered by the 1210-panel direct certificate.",
-  "audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67"
+  "audit_script_sha256": "0507b91203a0f2f911b198bc095ed3cb3d0e3536965d8a4c862451db83a97f67",
+  "previous_archived_status": "PASS_FULL_DOMAIN_COVERAGE_AND_TAIL_AVERAGE_AUDIT",
+  "audit_findings": {
+    "moment_error_domain": "The 1.3e-10 raw-moment radius is documented for 0.65<=u<=4.",
+    "direct_R_cover": "For u_X=7/(44*sqrt(t)), the lower validity boundary u_X=0.65 corresponds exactly to t=1225/20449. The archived 1210-panel cover extends to t=0.07.",
+    "uncovered_curvature_interval": [
+      "1225/20449",
+      "0.0675"
+    ],
+    "late_threshold_sign": "The local root bracket near t_star does not prove h_T-alpha<0 for every t>t_star.",
+    "tail_average": "The [0.07,0.114] tail-average alternative uses X moments with u_X<0.65 and is excluded pending a valid X error bound."
+  },
+  "accepted_status": "NOT_CLOSED"
 }
