@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-We study the temporal ordering of cumulative absorption at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For a fixed equal-resistance benchmark with equal Robin reactivities and a source at the midpoint, we construct an exact first-mode transform of the normalized cumulative boundary-capture responses. The derivative of the transformed response on one side is positive, allowing the ratio of the two transformed derivatives to control the zero structure of the physical capture difference. We prove that this derivative-response ratio is strictly log-concave on its positive domain. The proof combines an exact exponentially tilted CDF representation with analytic endpoint estimates and outward-rounded interval certificates covering the full time domain. Two applications of Rolle's theorem then show that the physical cumulative-capture difference has at most two distinct positive-time zeros, including tangencies. The result is established for the specified three-layer benchmark.
+We study the temporal ordering of cumulative absorption at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For a fixed equal-resistance benchmark with equal Robin reactivities and a source at the midpoint, we construct an exact first-mode transform of the normalized cumulative boundary-capture responses. The derivative of the transformed response on one side is positive, allowing the ratio of the two transformed derivatives to control the zero structure of the physical capture difference. We prove that this derivative-response ratio is strictly log-concave on its positive domain. The proof combines an exact exponentially tilted representation of the left response, a causal spectral convolution representation of the right response, analytic endpoint estimates, and outward-rounded interval certificates covering the full time domain. Two applications of Rolle's theorem then show that the physical cumulative-capture difference has at most two distinct positive-time zeros, including tangencies. The result is established for the specified three-layer benchmark.
 \end{abstract}
 
 \noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
@@ -44,7 +44,7 @@ Our result is a strict log-concavity theorem for that ratio, followed by a two-c
 
 \section{Model and benchmark}
 
-We use dimensionless variables (x=x_{\rm phys}/L) and (t=t_{\rm phys}D_{\rm ref}/L^2), where (L) is the interval length and (D_{\rm ref}) is a reference diffusivity. Thus the displayed diffusivities are (D_i/D_{\rm ref}), and the Robin parameter is (kappa_{\rm phys}L/D_{\rm ref}).
+We use dimensionless variables \(x=x_{\rm phys}/L\) and \(t=t_{\rm phys}D_{\rm ref}/L^2\), where \(L\) is the interval length and \(D_{\rm ref}\) is a reference diffusivity. Thus the displayed diffusivities are \(D_i/D_{\rm ref}\), and the Robin parameter is \(\kappa_{\rm phys}L/D_{\rm ref}\).
 
 Let \(p(x,t)\) solve
 \begin{equation}
@@ -167,7 +167,7 @@ Put \(\eta_i=\lambda_{i+1}-c\) and \(\rho_i=R_i-c\). The min--max comparison giv
 +\left(1-\frac{\eta_i}{\rho_i}\right)
 \frac{\eta_i}{s+\eta_i}.
 \]
-It is therefore the Laplace transform of a zero-inflated exponential law. The CDF of each factor is log-concave. The DRHR convolution-closure theorem implies log-concavity of the CDF of every finite convolution (\citep[Corollary~1.B.33]{ShakedShanthikumar1994}). The finite convolutions converge weakly to the tilted law defining \(F_X\); their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Passing the defining log-concavity inequality to the limit proves the claim.
+It is therefore the Laplace transform of a zero-inflated exponential law. The CDF of each factor is log-concave. The DRHR convolution-closure theorem, as stated in \\citep[Corollary~1.B.33]{ShakedShanthikumar1994}, implies log-concavity of the CDF of every finite convolution. The finite convolutions converge weakly to the tilted law defining \(F_X\); their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Passing the defining log-concavity inequality to the limit proves the claim.
 \end{proof}
 
 The exponential tilt of the probability measure with Laplace transform
