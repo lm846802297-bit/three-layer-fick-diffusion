@@ -112,8 +112,8 @@
   },
   "status": "PASS_DELTA_POSITIVE_FOR_ALL_T_GE_0.070",
   "remaining_compact_interval": [
-    "0.025",
-    "0.070"
+    "0",
+    "1e-4"
   ],
   "current_followup_coverage": {
     "delta_positive_for": "t>=1e-4",
@@ -158,5 +158,10 @@
       "0",
       "1e-4"
     ]
-  }
+  },
+  "remaining_compact_interval_at_creation": [
+    "0.025",
+    "0.070"
+  ],
+  "status_note": "The original late-time scalar certificate remains valid on t>=0.070. Subsequent CDF-contour and analytic certificates close the former compact interval [0.025,0.070] and the short-time intervals down to t=0. The current Delta-positivity coverage is all t>0."
 }
