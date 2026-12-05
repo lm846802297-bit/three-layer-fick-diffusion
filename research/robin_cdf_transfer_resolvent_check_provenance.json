@@ -1,0 +1,43 @@
+{
+  "artifact": "Right-wall CDF transfer sign correction and direct-resolvent validation",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "source": {
+    "path": "research/robin_threshold_cdf_moment_support.py",
+    "git_blob_sha1": "41b2a0875734cbcb7d9070b310f0cc07b0a9c603",
+    "change": "last levy_log term: -log(1-v*e3) -> -log(1+v*e3)"
+  },
+  "test_source": {
+    "path": "research/robin_cdf_transfer_resolvent_check.py",
+    "sha256": "17423cdbfeb4159705585493b9b70d69bdd3be6abfc0f6768eb22b00ccbe4d29"
+  },
+  "native_output": {
+    "path": "research/robin_cdf_transfer_resolvent_check_output.json",
+    "sha256": "2626ac48960e0769ca0f3922d514d2c947817ad05d22724f5767ad3205336ba8"
+  },
+  "input": {
+    "kind": "exact benchmark parameters and four fixed time points in test source",
+    "benchmark": {
+      "kappa": "4",
+      "widths": ["25/66", "4/33", "1/2"],
+      "diffusion": ["25", "1/4", "1"],
+      "source": "1/2"
+    }
+  },
+  "result": {
+    "interval_boxes_contain_direct_resolvent": true,
+    "points_checked": 4,
+    "old_threshold_bracket_rejected": true,
+    "corrected_threshold_matches_pr2": true
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "mpmath_iv_digits": 60,
+    "mpmath_digits": 70,
+    "gpu": "not used"
+  },
+  "scope": "Direct CDF transfer validation only. Full curvature interval covers and provenance remain to be regenerated."
+}
