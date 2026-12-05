@@ -105,6 +105,21 @@ fix the denominator and its sign. At the midpoint source,
 \mathscr G(0,x_0;s)=\frac{\mathsf Y_R(s)}{\mathsf W(s)},\qquad
 \mathscr G(1,x_0;s)=\frac{\mathsf Y_L(s)}{\mathsf W(s)}.
 \]
+For the initial point source, the Laplace transform of the diffusion solution is the resolvent column
+\[
+\widehat p(x,s)=\mathscr G(x,x_0;s).
+\]
+The boundary-capture densities are \(A_L'(t)=\kappa p(0,t)\) and
+\(A_R'(t)=\kappa p(1,t)\), with \(A_L(0)=A_R(0)=0\). Define
+\[
+F_L(t)=\frac{A_L(t)}{A_L(\infty)},\qquad
+F_R(t)=\frac{A_R(t)}{A_R(\infty)},
+\]
+and, with \(\lambda_1\) the lowest full-interval eigenvalue,
+\[
+G_L(t)=F_L(t)+\frac{F_L'(t)}{\lambda_1},\qquad
+G_R(t)=F_R(t)+\frac{F_R'(t)}{\lambda_1}.
+\]
 Consequently, the Laplace transforms of the two boundary-capture densities are
 \[
 \widehat{A_L'}(s)=\kappa\frac{\mathsf Y_R(s)}{\mathsf W(s)},
