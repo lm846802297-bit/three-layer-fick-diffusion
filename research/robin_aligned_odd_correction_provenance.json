@@ -1,0 +1,69 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifacts": {
+    "source": {
+      "path": "research/robin_aligned_odd_correction_local_certificate.py",
+      "git_blob_sha1": "5116e7f4cc812f727608fb6703b95f764eedd520"
+    },
+    "checker": {
+      "path": "research/robin_aligned_odd_correction_identity_check.py",
+      "git_blob_sha1": "2e2e2cabad33d85bc51cc779be1f9fa9e461ec22"
+    },
+    "input": {
+      "path": "research/robin_aligned_odd_correction_local_certificate_input.json",
+      "git_blob_sha1": "35c9f9e3ae95bff5ab3aa0bb2ad04358423c121e"
+    },
+    "output": {
+      "path": "research/robin_aligned_odd_correction_local_certificate_output.txt",
+      "git_blob_sha1": "39826e2206193ba3ccd05baf714ebb96cf582b9b"
+    },
+    "checker_output": {
+      "path": "research/robin_aligned_odd_correction_identity_check_output.txt",
+      "git_blob_sha1": "3e76affa90837751657f0286bf7751a2bec0d978"
+    },
+    "report": {
+      "path": "research/ROBIN_ALIGNED_ODD_COVARIANCE_LOCAL_SIGN.md",
+      "git_blob_sha1": "c09862b021684bee9c9d2e65cb321e5ee57bca0f"
+    }
+  },
+  "spectral_inputs": {
+    "X_global_roots": 102,
+    "X_root_wave_number_halfwidth": "1e-35",
+    "Z_right_roots": 150,
+    "Z_root_wave_number_halfwidth": "1e-30",
+    "interval_residues": true,
+    "analytic_Gaussian_tails": true
+  },
+  "arithmetic": {
+    "Python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 60,
+    "root_refinement_digits": 90,
+    "platform": "Linux x86_64",
+    "visible_cpu_cores": 5,
+    "GPU": "not used"
+  },
+  "results": {
+    "psi_X_third_at_a": [
+      "-140000470111.10742813987891121791771136128065237552289854762762182",
+      "-140000470111.10742813987891119380774445894489796797349078855449253"
+    ],
+    "C_Z_second_at_zstar": [
+      "833143939.29207192176641488873972506438739851837717452679765323467",
+      "833143939.29207192177019950694275397736750834821065423952568435073"
+    ],
+    "product_over_36": [
+      "-3240015088086389352.408352280573329056251134110390678207196113278",
+      "-3240015088086389352.3936342709149352996664709846320564808256293559"
+    ],
+    "sign": "strictly negative"
+  },
+  "method": {
+    "odd_profile_expansions": "phi_o=psi_X'''(a) r^3/6+O(r^5); chi_o=C_Z''(z_star) r^3/6+O(r^5)",
+    "exact_symbolic_checks": "psi_X''' and C_Z'' derivative recurrences both pass",
+    "consequence": "(1-m^2) phi_o chi_o<0 for all sufficiently small r>0"
+  },
+  "scope": "Local sign of the conditional odd covariance correction only; no sign claim for the full aligned-time covariance."
+}

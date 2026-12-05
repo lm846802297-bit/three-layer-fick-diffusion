@@ -1,0 +1,27 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_STABLE_LIMIT_EXACT_ZERO_MOTION_DECOMPOSITION.md",
+    "git_blob_sha1": "0a2e8c725698aa3c59389aab68be6f414479d694"
+  },
+  "method": "Exact substitutions in the positive 1/2-stable density and its Levy density; Gamma integrals and Tonelli interchange for the variance correction.",
+  "model": {
+    "delta": "2/11",
+    "density": "f_theta(t)=theta*delta/(2 sqrt(pi))*t^(-3/2)*exp[-theta^2 delta^2/(4t)]",
+    "levy_density": "Pi(t)=delta/(2 sqrt(pi))*t^(-3/2)",
+    "curvature_zero": "z_theta=theta^2 delta^2/3"
+  },
+  "results": {
+    "history_weight": "I(r)=delta/(2 sqrt(pi))*z^(-3/2)*(3/4)*int_0^{r/(z-r)}(1+w)*sqrt(w)*exp(-3w/4)dw",
+    "full_history_weight": "I(z)=delta sqrt(3)/2*z^(-3/2)",
+    "spectral_variance": "V_Pi(r)=3/(2 r^2)",
+    "variance_correction": "int_0^z I(r)V_Pi(r)dr=135/(8 theta^5 delta^4)",
+    "endpoint_term": "I(z)[q(z)+M_Pi(z)]=81/(8 theta^5 delta^4)",
+    "total_zero_motion": "partial_theta C_theta(z)=27/(theta^5 delta^4)>0",
+    "zero_velocity": "z_theta'=2 theta delta^2/3",
+    "contribution_ratio": "endpoint:variance=3:5"
+  },
+  "scope": "Exact for the stable limiting model. Transfer to the full Robin family requires weighted convergence of the differentiated zero-motion integral and is not claimed here.",
+  "computation": "Closed-form analytic integration only; no numerical computation, spectrum recomputation, or interval scan."
+}

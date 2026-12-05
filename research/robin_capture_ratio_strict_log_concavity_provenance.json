@@ -1,0 +1,184 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "artifact": "Strict log-concavity of the kappa=4 three-layer Fick-Robin derivative-response ratio and the physical at-most-two-crossings theorem",
+  "status": "PASS_CORRECTED_FULL_DOMAIN_PROOF",
+  "theorem": {
+    "statement": "(log r(t))''<0 for 0<t<t_star; Delta_cap(t)=A_L(t)-A_R(t) has at most two distinct positive-time zeros",
+    "threshold_bracket": [
+      "0.10462124",
+      "0.10462125"
+    ],
+    "report": {
+      "path": "research/ROBIN_CAPTURE_RATIO_STRICT_LOG_CONCAVITY_CERTIFICATE.md",
+      "git_blob_sha1": "936e67a0c7783968a56e63e8e756e1780d23f424"
+    },
+    "summary_output": {
+      "path": "research/robin_capture_ratio_strict_log_concavity_output.json",
+      "git_blob_sha1": "31c9169953d8657de41460db67025b822f89f042"
+    },
+    "crossing_proof": {
+      "path": "research/ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md",
+      "git_blob_sha1": "138dd99b8d0c192e53f0f6637e58f0a4b4ba13ff"
+    }
+  },
+  "manuscript": {
+    "main": {
+      "path": "manuscript/robin_capture_crossings.tex",
+      "git_blob_sha1": "3f38a9c2174c23cb84898555bc3edfd3cc9aa606"
+    },
+    "supplement": {
+      "path": "manuscript/robin_capture_crossings_supplement.tex",
+      "git_blob_sha1": "060903ee5a09ce1ee85375c99338c19dde54cf43"
+    },
+    "mathematical_convention": "X_c has the min-max-justified probability-law representation; nu_c is the normalized convolution kernel in F_T=F_X*nu_c."
+  },
+  "curvature_component_proof": {
+    "report": {
+      "path": "research/ROBIN_CORRECTED_CDF_FULL_DOMAIN_CURVATURE_CERTIFICATE_2026-12-05.md",
+      "git_blob_sha1": "2b2ca8e471d8c9b80b4450d65bef971afb19a005"
+    },
+    "aggregate_output": {
+      "path": "research/robin_corrected_full_domain_curvature_certificate_output.json",
+      "git_blob_sha1": "9e9b495f9bc222742ed3c4dd60002043e8e6a31f"
+    },
+    "provenance": {
+      "path": "research/robin_corrected_full_domain_curvature_certificate_provenance.json",
+      "git_blob_sha1": "1480dddd24d48f865ecf7c7a11acb36dd18a652e"
+    },
+    "corrected_total_curvature": {
+      "interval": [
+        "1/256",
+        "1225/20449"
+      ],
+      "accepted": 778,
+      "unresolved": 0,
+      "upper_bound": "-224.7363716441..."
+    },
+    "corrected_t_shape": {
+      "interval": [
+        "1225/20449",
+        "0.10462125"
+      ],
+      "accepted": 450,
+      "unresolved": 0,
+      "H2_lower": "2432.01686",
+      "Xi_T_lower": "518.16577"
+    }
+  },
+  "reverse_hazard_gap_proof": {
+    "origin": {
+      "report": {
+        "path": "research/ROBIN_DELTA_ORIGIN_ANALYTIC_CERTIFICATE.md",
+        "git_blob_sha1": "1ad1ac73e71d4016c85feba1ec72d70b864c46bc"
+      },
+      "provenance": {
+        "path": "research/robin_delta_origin_analytic_provenance.json",
+        "git_blob_sha1": "d5f21dd05c374b55ef01bd775938235fc235ce83"
+      },
+      "result": "Delta(t)>0.0743758968884562/t^3 on 0<t<=1e-4"
+    },
+    "short_time": {
+      "report": {
+        "path": "research/ROBIN_DELTA_SHORT_TIME_GEOMETRIC_CERTIFICATE.md",
+        "git_blob_sha1": "12e0bfe8d84e5242aaef74c4d3683adc311c61c8"
+      },
+      "corrected_replay_provenance": {
+        "path": "research/robin_delta_corrected_transfer_short_time_provenance_2026-12-06.json",
+        "git_blob_sha1": "cc48cfc99fdda8e7101ad94e555145c602d64fc8"
+      },
+      "interval": [
+        "1/10000",
+        "3/2000"
+      ],
+      "accepted": 273,
+      "unresolved": 0,
+      "minimum_lower": "20817709.7965321705261788709910515767156716037566424276245836"
+    },
+    "early_middle": {
+      "report": {
+        "path": "research/ROBIN_DELTA_EARLY_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+        "git_blob_sha1": "9f640f9d7eb1b86abebeca3350d1cf1304fe10a2"
+      },
+      "corrected_replay_provenance": {
+        "path": "research/robin_delta_corrected_transfer_early_middle_provenance_2026-12-06.json",
+        "git_blob_sha1": "2494f8cadf926e0bbcd51cc86305876ec41b60e9"
+      },
+      "interval": [
+        "3/2000",
+        "1/40"
+      ],
+      "accepted": 108,
+      "unresolved": 0,
+      "minimum_lower": "4083.72090300545235011421765228913243366664289692505163652506"
+    },
+    "middle": {
+      "report": {
+        "path": "research/ROBIN_DELTA_MIDDLE_INTERVAL_CONTINUOUS_CERTIFICATE.md",
+        "git_blob_sha1": "4d267170709cdee436606d1c0e5354ef11968a8b"
+      },
+      "corrected_replay_provenance": {
+        "path": "research/robin_delta_corrected_transfer_middle_provenance_2026-12-06.json",
+        "git_blob_sha1": "f2aa570a8e3080dad7ab2f559b11a5ab5c220126"
+      },
+      "interval": [
+        "1/40",
+        "7/100"
+      ],
+      "accepted": 180,
+      "unresolved": 0,
+      "minimum_lower": "130.706836640131465766793419199821945932080525292320319624381"
+    },
+    "late": {
+      "report": {
+        "path": "research/ROBIN_DELTA_LATE_SCALAR_INTERVAL_CERTIFICATE.md",
+        "git_blob_sha1": "8bc1897db1b11a1e0775d37cae8899f69be09b7c"
+      },
+      "provenance": {
+        "path": "research/robin_delta_late_scalar_interval_provenance.json",
+        "git_blob_sha1": "2e5b4ff6bd2d6f20991d9d3ae000aebbd55524b3"
+      },
+      "result": "D(0.035)>16.6704063459 for t>=0.070"
+    },
+    "conclusion": "Delta(t)>0 for every t>0"
+  },
+  "transfer_correction": {
+    "right_wall_log_term": "-log(1+v*e3)",
+    "direct_hyperbolic_resolvent_check": {
+      "path": "research/robin_cdf_transfer_resolvent_check_output.json",
+      "git_blob_sha1": "ed16301d59bfeefb25630aa1396d5bd12fd82735"
+    },
+    "threshold": "0.10462124<t_star<0.10462125"
+  },
+  "spectral_order_status": {
+    "X_product": "lambda_(i+1)<=R_i follows from min-max and yields zero-inflated exponential factors for X_c",
+    "second_factor": "nu_c is used as a normalized convolution kernel",
+    "optional_open_comparison": "R_i<=L_i remains open for a stronger positive-probability interpretation of nu_c and is not used in the current proof"
+  },
+  "historical_status": {
+    "superseded_threshold": "0.115214306249<t_star<0.115214326249",
+    "superseded_curvature_ledger": "1210 direct-curvature panels and 440 T-shape panels",
+    "historical_provenance_files_marked_superseded": true
+  },
+  "runtime_replay": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "workers": 5,
+    "gpu": "not used",
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false
+  },
+  "research_index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha1": "c5b096cfc1da9896f920a093a62ac1415b580505"
+  },
+  "architecture": {
+    "path": "research/ROBIN_CAPTURE_RATIO_PAPER_ARCHITECTURE.md",
+    "git_blob_sha1": "ded51dd3eac043fee60b5eea721a154baae3fa1d"
+  }
+}

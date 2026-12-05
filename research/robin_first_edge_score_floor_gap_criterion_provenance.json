@@ -1,0 +1,28 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifacts": {
+    "report": {
+      "path": "research/ROBIN_FIRST_EDGE_SCORE_FLOOR_GAP_CRITERION.md",
+      "git_blob_sha1": "e0a280fbcd490f6efc555c6dc501e2b4cc1f0928"
+    },
+    "checker": {
+      "path": "research/robin_first_edge_score_floor_gap_identity_check.py",
+      "git_blob_sha1": "5cac04278802bcd2c4021776c9228d045dfdf04a"
+    },
+    "checker_output": {
+      "path": "research/robin_first_edge_score_floor_gap_identity_check_output.txt",
+      "git_blob_sha1": "56a0bd8b6808afa6f96da205347b4b9ac25d2da8"
+    }
+  },
+  "exact_reduction": {
+    "Q_derivative_at_zero": "u*((u+h)*h''-2*A^2)/((u+h)^2+A)",
+    "reverse_hazard_gap": "r=h-ell; A=-h'; C=-ell'; A-C=-r'; A=h*r",
+    "numerator": "N=(rho_2+h)*(A-C)+(rho_2-h)*r^2",
+    "score_floor": "ell>-rho_2 implies r<h+rho_2",
+    "sufficient_condition": "A-C>(h^2-rho_2^2)_+",
+    "consequence": "Every zero of Q_{rho_2,theta} is an upward crossing if the sufficient condition holds there."
+  },
+  "scope": "Algebraic sufficient condition only. The uniform inequality on the zero set remains to be proved.",
+  "status": "EXACT_FACTORISATION_AND_SCORE_FLOOR_REDUCTION_COMPLETE"
+}

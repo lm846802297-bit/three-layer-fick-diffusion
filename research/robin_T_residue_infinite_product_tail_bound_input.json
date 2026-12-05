@@ -1,0 +1,15 @@
+{
+  "truncation_N":800,
+  "shift_c":"15.801123064644834",
+  "eta_values_for_modes_2_to_11":[
+    "37.42744995205156","118.20573290659041","204.20061633588037",
+    "356.9023387713815","555.5616980313531","726.382789431022",
+    "990.7131346921989","1297.1301209157693","1523.5246146133875",
+    "1771.6046575187183"
+  ],
+  "root_cell_bound":"rho_j > (2*j-1)^2*pi^2 - c",
+  "tail_bound":"log(P_i,N) <= eta_i/[2*pi^2*(2*N-1)*a_i,N]",
+  "a_i,N":"1-(c+eta_i)/[(2*N+1)^2*pi^2]",
+  "arithmetic":{"Python":"3.13.5","mpmath":"1.3.0","mp_dps":60,"platform":"Linux x86_64","GPU":"not used"},
+  "status":"analytic inequality proved; numerical inputs are exploratory point values, not interval enclosures"
+}

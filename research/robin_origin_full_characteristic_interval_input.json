@@ -1,0 +1,10 @@
+{
+  "benchmark": {"w1":"25/66","D1":"25","w2":"4/33","D2":"1/4","right_width":"1/2","D_right":"1","kappa":"4"},
+  "X_spectrum": {"global_characteristic_roots":102,"root_halfwidth":"1e-35","root_index_check":"Sturm node count n-1 interior zeros","density_modes":100,"residue_formula":"exact transfer-matrix residue; interval-valued roots"},
+  "Z_spectrum": {"reused_roots":{"sqrt_L1":"Q30 interval","sqrt_R1":"Q30 interval","sqrt_lambda2":"Q30 interval"},"right_half_roots_R2_to_R50":49,"root_halfwidth":"1e-30","phase_cells":"(2j-1)pi < k_Rj < 2j*pi","density_modes":49,"residue_formula":"exact transfer-matrix residue; interval-valued roots"},
+  "derived_roots": {"a_equation":"N_X=f_X'' F_X-f_X' f_X","z_star_equation":"Q_Z=f_Z f_Z''-(f_Z')^2","initial_brackets":{"a":["0.0144","0.0145"],"z_star":["0.01102","0.01103"]},"midpoints":{"a":"0.01445","z_star":"0.011025"},"derivative_lower_bounds":{"N_X_prime":"15569900","Q_Z_prime":"1056813181"}},
+  "arithmetic":{"mpmath_digits":90,"interval_digits":70,"interval_engine":"mpmath.iv"},
+  "origin_interval":{"r0":"0.0001","Z_argument_floor":"0.01092","X_argument_floor":"0.0143"},
+  "tails":{"Z_residue_bound":"|A_j|<=265.424329828643*j","Z_rate_bounds":["pi^2*j^2<=rho_j","rho_j<=4*pi^2*j^2"],"Z_tail_start":51,"X_residue_bound":"|B_i|<=3e7*i^2","X_rate_bounds":["2.4*i^2<=eta_i","eta_i<=100*pi^2*i^2"],"X_tail_start":101},
+  "status":"interval propagation of characteristic roots and finite residues plus analytic omitted-density tails"
+}

@@ -1,0 +1,41 @@
+{
+  "model": "Robin short-time reflection decomposition",
+  "parameters": {
+    "delta": "2/11",
+    "d0": "1/3",
+    "kappa": "4",
+    "L1": "14.24",
+    "c_upper": "15.81",
+    "time_cutoff": "0.0015"
+  },
+  "existing_H0_bounds": {
+    "H0_lower": "0.947006515192",
+    "abs_H0_prime": "45.485344",
+    "abs_H0_second": "0.17414585996694214876033057851239669421487603305785"
+  },
+  "integral_factors": [
+    "r(t)",
+    "ell(t)",
+    "j(t)"
+  ],
+  "reflection_Jn": {
+    "A_lower": "37",
+    "orders": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "bounds": "J_n(A)<=C_n/sqrt(A)"
+  },
+  "conservative_reflection_coefficients": {
+    "eta0": "100",
+    "eta1": "10",
+    "eta2": "1",
+    "eta3": "0.02",
+    "eta4": "0.002"
+  },
+  "target": "Uniform lower bound for C_Z''(s)=-d^4/ds^4 log f_Z(s) on 0<s<=0.0015",
+  "status": "ANALYTIC_HIGHER_DERIVATIVE_ESTIMATE"
+}

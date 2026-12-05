@@ -1,0 +1,43 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "benchmark": {
+    "kappa": "4",
+    "geometry": {
+      "w1": "25/66", "D1": "25",
+      "w2": "4/33", "D2": "1/4",
+      "wR": "1/2", "DR": "1"
+    },
+    "theta": "1"
+  },
+  "finite_spectral_truncation": {
+    "X_density_modes": 100,
+    "Z_density_modes": 100,
+    "T_density_modes": 100,
+    "root_and_residue_arithmetic": "60 decimal digits mpmath; roots seeded by double precision bracketing"
+  },
+  "compact_interval": {
+    "left": "0.001",
+    "right": "t_edge-0.001",
+    "polynomial_coordinate": "x=(u-0.0108)/0.005",
+    "polynomial_degree": 8,
+    "coefficients_ascending_powers": [
+      "2.6609162840824561", "-93.842698969499367",
+      "28.372972601044857", "20.705339968338670",
+      "247.51625531479780", "-181.55598578108706",
+      "-251.21947752755295", "71.425173803176563",
+      "112.73417753099214"
+    ]
+  },
+  "exact_moment_identity": {
+    "fX": "sum_i B_i exp(-eta_i u)",
+    "fZ": "sum_j A_j exp(-rho_j (t-u))",
+    "qX_fX": "fX'",
+    "integration": "finite double spectral sum with incomplete-exponential moments J_n(beta,L)"
+  },
+  "independent_check": {
+    "quadrature": "32-point Gauss-Legendre",
+    "point_precision": "IEEE double for independent quadrature; 60-digit mpmath for exact finite sum"
+  },
+  "status": "finite-mode identity check only; infinite spectral tails and first-edge root are not interval certified"
+}

@@ -1,0 +1,55 @@
+{
+  "benchmark": "three-layer Robin CDF capture-rate curvature, kappa=4",
+  "target": "continuous proof R(t)<0 on [1/6400,1/256]",
+  "domain": {
+    "t_lower": "1/6400",
+    "t_upper": "1/256",
+    "theta_endpoints": [
+      0,
+      1
+    ]
+  },
+  "exact_reduction": {
+    "beta_theta": "(7/22+2 theta/11)^2/4",
+    "z_theta": "-t/(2 beta)+lambda*t^2/beta+t*a/beta",
+    "a": "m1+1/2",
+    "b": "kappa2+2u^2-1/2",
+    "c": "kappa3-6u^2+1",
+    "z_prime": "-1/(2 beta)+2 lambda t/beta+(2a+b)/beta",
+    "z_second": "2 lambda/beta+(2a+4b+c)/(beta*t)",
+    "curvature": "R=(log(1+z_T))''-(log(1+z_X))''"
+  },
+  "spectral_intervals": {
+    "L1": [
+      "14.2330872273413945531881",
+      "14.2330872274923016092321"
+    ],
+    "R1": [
+      "20.9567972007820985332003074125962705189067628747782692687681320121225473684",
+      "20.9567972007820985332003092437400530016302547319096070077518468121225495962"
+    ]
+  },
+  "quadrature_error": {
+    "step": "1/24",
+    "cutoff": 8,
+    "gaussian_nodes": 193,
+    "strip_width": "1/3",
+    "strip_norm": "2*10^4*12^9*exp((1/3)^2+9/64)",
+    "alias": "2*strip_norm/(exp(2*pi*(1/3)*24)-1)",
+    "tail": "2*10^4*12^9*exp(-8^2+3*8/4)/(2*8-3/4)",
+    "absolute_error_upper": "<1e-6",
+    "raw_moment_interval": "[-1e-6,1e-6]"
+  },
+  "interval_cover": {
+    "initial_panels": 32,
+    "method": "adaptive bisection",
+    "acceptance": "upper endpoint of R(I) is strictly negative on every terminal box",
+    "max_depth": 24
+  },
+  "arithmetic": {
+    "backend": "mpmath.iv",
+    "decimal_digits": 60,
+    "roots_recomputed": false,
+    "residues_recomputed": false
+  }
+}

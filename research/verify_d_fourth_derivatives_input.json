@@ -1,0 +1,15 @@
+{
+  "purpose": "Symbolically verify derivative identities used in D-convexity reduction",
+  "symbols": {
+    "spectral_moments": "m_k=S_k/S_0 with m_k'=-m_{k+1}+m_1*m_k",
+    "reverse_hazard": "h=f/F with F'=f"
+  },
+  "checks": [
+    "C_Z' moment formula",
+    "C_Z'' moment formula",
+    "C_Z''' moment formula",
+    "h_X'''' density derivative formula",
+    "D'' integral/endpoint derivative identity"
+  ],
+  "method": "SymPy exact symbolic differentiation; no numerical model parameters; no spectrum calculation"
+}

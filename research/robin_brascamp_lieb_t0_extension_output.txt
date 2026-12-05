@@ -1,0 +1,11 @@
+ROBIN_BRASCAMP_LIEB_T0_EXTENSION: PASS
+negative-curvature support: x < 0.00090661831368993653671804170444242973708068902991840435176790571169537624660018132 < 0.001 < 0.48
+central Z argument upper: 0.0057356 < z_star_lower=0.01102
+negative harmonic-curvature magnitude: 107.95233160621761658031088082901554404145077720207253886010362694300518134715026 < 108
+central pointwise factor: > 1.218
+central conditional mass: > 0.851
+E[H]/A_X(t) lower: 1.0213797121354656632173095014111006585136406396989651928504233301975540921919097 > 1
+Delta(t) lower: > 22.726634 > 22
+Conclusion: Delta(t)=h_X'(t)-h_T'(t)>0 for every 0<t<=0.01103.
+No roots, residues, spectral sums, or time scans were recomputed.
+Runtime: Python 3.13.5, Linux-6.18.64-x86_64-with-glibc2.41

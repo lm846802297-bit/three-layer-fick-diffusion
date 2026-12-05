@@ -1,0 +1,33 @@
+{
+  "status": "PASS_CORRECTED_T_COMPONENT_SHAPE_COVER",
+  "domain_t": [
+    "1225/20449",
+    "83697/800000"
+  ],
+  "total_panels": 450,
+  "accepted_panels": 450,
+  "failed_panels": [],
+  "contiguous_indices": true,
+  "minimum_H2_lower": 2432.0168606317707,
+  "minimum_H2_panel": 449,
+  "minimum_Xi_lower": 518.1657763921706,
+  "minimum_Xi_panel": 0,
+  "maximum_abs_H3_bound": 3411907.9670416373,
+  "maximum_abs_H3_panel": 0,
+  "maximum_abs_Xi_prime_bound": 27673128.059810486,
+  "maximum_abs_Xi_prime_panel": 0,
+  "source_sha256": "36ce6d88bb5efaf9bc76a4d8b357dd9abe82cd35d56735c07e0b80ada685ae07",
+  "support_sha256": "ebad8c6725cf898a0cc5c3b4b13850a62674ee5a607070d5183d87b148aee613",
+  "boxes_csv_sha256": "841adbb1ca1eb1983c75e3b3debcc3c57004232c6a3fd18787e67b7c8240af61",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "workers_per_chunk": 5,
+    "gpu": "not used",
+    "sum_chunk_wall_seconds": 74.71154618263245
+  },
+  "per_panel_table": "robin_T_component_H2_Xi_corrected_450_panel_certificate.csv.xz",
+  "per_panel_table_sha256": "51799db9900585d79c6bf826e010500d030b9069f563aaeb15abf3ee36272cc9"
+}

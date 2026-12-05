@@ -1,0 +1,37 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "spectral_input": {
+    "X_modes": 100,
+    "Z_right_modes": 100,
+    "root_search": "floating scan to k=700 with step 0.05; mpmath findroot refinement",
+    "a_seed": [
+      "0.0144",
+      "0.0145"
+    ],
+    "z_star_seed": [
+      "0.01102",
+      "0.01103"
+    ]
+  },
+  "arithmetic": {
+    "mpmath_dps": 60,
+    "mpmath_interval_dps": 30,
+    "interval_library": "mpmath.iv"
+  },
+  "target": "B(s) >= B(0) - M*r0^2/2, M >= sup_[0,r0]|B''|",
+  "r0_values": [
+    "0.00001",
+    "0.00005",
+    "0.0001",
+    "0.0002"
+  ],
+  "status": "FINITE_MODE_INTERVAL_EXPLORATION_ONLY; roots/residues treated as point inputs; infinite spectral tails not enclosed"
+}

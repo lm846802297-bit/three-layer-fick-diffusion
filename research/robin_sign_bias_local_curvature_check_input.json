@@ -1,0 +1,31 @@
+{
+  "benchmark": {
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1",
+    "kappa": "4"
+  },
+  "X_spectral_modes": 100,
+  "Z_right_spectral_modes": 100,
+  "global_root_seeds": {
+    "method": "floating scan",
+    "maximum_wave_number": 700,
+    "step": 0.05,
+    "refinement": "mpmath.findroot at 60 decimal digits"
+  },
+  "X_score_minimum_seed_interval": [
+    "0.0144",
+    "0.0145"
+  ],
+  "Z_curvature_zero_seed_interval": [
+    "0.01102",
+    "0.01103"
+  ],
+  "L1_sqrt": "3.772676401098408742004705588694220751",
+  "acceptance_quantity": "Gstar=-C_Z'(z_star)-h_X''(a)",
+  "status": "exploratory_only_no_interval_tail_enclosure",
+  "X_score_minimum_equation": "psi_X'(a)=0 with psi_X=f_X'/F_X; not q_X'(a)=0"
+}

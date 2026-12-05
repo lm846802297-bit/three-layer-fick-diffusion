@@ -1,0 +1,58 @@
+{
+  "benchmark": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "research/Dprime-origin-certificate-2026-11-30",
+    "kappa": "4",
+    "theta": "1",
+    "geometry": {
+      "w1": "25/66",
+      "D1": "25",
+      "w2": "4/33",
+      "D2": "1/4",
+      "wR": "1/2",
+      "DR": "1"
+    }
+  },
+  "compact_interval": {
+    "left": "0.001",
+    "right": "t_edge-0.001",
+    "conditional_measure": "pi0(du)=f_X(u)f_Z(t-u)/f_T(t) du"
+  },
+  "test_polynomial": {
+    "coordinate": "x=(u-0.0108)/0.005",
+    "degree": 8,
+    "coefficients_ascending_powers": [
+      "2.6609162840824561",
+      "-93.842698969499367",
+      "28.372972601044857",
+      "20.705339968338670",
+      "247.51625531479780",
+      "-181.55598578108706",
+      "-251.21947752755295",
+      "71.425173803176563",
+      "112.73417753099214"
+    ]
+  },
+  "projection_identity": {
+    "m0": "integral_J w",
+    "mP": "integral_J w P",
+    "mP2": "integral_J w P^2",
+    "mq": "integral_J w q_X",
+    "mqP": "integral_J w q_X P",
+    "variance_lower_bound": "(m0*mqP-mq*mP)^2/(m0*mP2-mP^2)"
+  },
+  "finite_mode_diagnostics": [100, 200, 400, 800],
+  "point_quadrature": {
+    "base_grid": "2000 equal bins",
+    "Gauss_Legendre_order": 8,
+    "independent_checks": [
+      [500, 16],
+      [1000, 8],
+      [1000, 12],
+      [2000, 8],
+      [2000, 12],
+      [4000, 8]
+    ]
+  },
+  "status": "exploratory point-arithmetic diagnostic; no outward interval certification"
+}

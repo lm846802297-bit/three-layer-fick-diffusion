@@ -1,0 +1,48 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_endpoint_dsecond_join.py",
+    "git_blob_sha1": "dedb134c0c1d8e1e59a243e889b071b719e5b0a6",
+    "sha256": "87b531e33d555545441610f6e4c821de4b0931895611d4e21cf8bc5e50aea8c0"
+  },
+  "input": {
+    "path": "research/robin_endpoint_dsecond_join_input.json",
+    "git_blob_sha1": "be083f7fa927008576e1d98a9dcec3bac4270dd7",
+    "sha256": "e720b0cf588b38922ecdf7779f0399db9d01d82e2b40860b9bcdfe0a38f758da"
+  },
+  "native_output": {
+    "path": "research/robin_endpoint_dsecond_join_output.txt",
+    "git_blob_sha1": "5d216633d1706213ccbd16261555489d413f7ed0",
+    "sha256": "9e03e394ab5d26893282677aa574d947a23ddd8a023bc9ca62b9dfb6c8c96ddc"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_digits": 70,
+    "interval_digits": 50,
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "wall_seconds": 31.771881580352783
+  },
+  "method": {
+    "characteristic_spectra": "X 102 global roots with Sturm count; Z 150 right-half roots in Prüfer cells",
+    "root_residues": "interval-valued roots and residues; 2 interval mean-value contractions for a,z*",
+    "density_tails": "analytic Gaussian bounds included",
+    "C_Z_second_bound": "128 interval boxes over z*+r argument",
+    "h_X_third_a_plus": "128 interval boxes",
+    "h_X_third_a_minus": "651 Taylor-MVT boxes; h_X''' at center plus sup |h_X''''| times half-width",
+    "F_X": "monotonicity F_X'=f_X>0; endpoint enclosures used to avoid natural interval dependency"
+  },
+  "results": {
+    "sup_abs_CZ_second_z_plus": "22160479.351138037647280399174014345",
+    "sup_abs_hX_third_a_plus": "63097211.609796993235575129265925038",
+    "sup_abs_hX_third_a_minus": "1749350382391.7894549118206085296325",
+    "reflection_CZ_second_lower": "40202002693339.8312297234790418",
+    "Dsecond_endpoint_lower": "38452567053257.080839780775577741928"
+  },
+  "status": "PASS_FOR_ENDPOINT_DSECOND_ON_r_in_[z_star-0.0013,z_star)"
+}

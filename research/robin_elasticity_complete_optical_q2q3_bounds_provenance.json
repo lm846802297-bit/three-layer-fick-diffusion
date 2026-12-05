@@ -1,0 +1,63 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "artifact": "Corrected complete optical-tail q2,q3 bounds for the full reflected CDF transfer",
+  "source": {
+    "path": "research/robin_elasticity_complete_optical_q2q3_bounds.py",
+    "git_blob_sha1": "a810ee114e17bf6303e7e7e5b13116706aa56c36"
+  },
+  "input": {
+    "path": "research/robin_elasticity_complete_optical_q2q3_bounds_input.json",
+    "git_blob_sha1": "07d62e36f0647e14e54ec254716849098970b8d4"
+  },
+  "output": {
+    "path": "research/robin_elasticity_complete_optical_q2q3_bounds_output.txt",
+    "git_blob_sha1": "0c58250070c8f27c69c710654cd987d630b35f3c",
+    "kind": "normalized acceptance summary; exact Git blob SHA-1 recorded"
+  },
+  "reused": {
+    "corrected_mainpath_source": "b225d3d6a942c87fb152ff4ae94bebc9baa6fbd7",
+    "corrected_first_reflection_source": "20d787f56784b7a0e1dce6b93c5f6793517db23c",
+    "corrected_mainpath_output": "9703f8bd04f0d3e6f1f78a27d8be2a05d9d2427f",
+    "corrected_mainpath_derivation": "f0722391340bc6c56b0b998cf111e313cc28cc35",
+    "corrected_first_reflection_provenance": "12eebeffb1a3d070ede3e7fe6c587c90851346a8"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "arithmetic": "Fraction exact rational arithmetic; Decimal precision 80"
+  },
+  "domain": "theta in [0,1], u>=4",
+  "reflection": {
+    "all_n1_powers": true,
+    "v2_e2": true,
+    "v_e3": true,
+    "final_transmission_denominators": true,
+    "M_path_upper": "207.90001438993506193",
+    "W_other_k0_to_k3_upper": "2.5177417841238157e-11"
+  },
+  "results": {
+    "W0": "0.06629547716222634020236727483089",
+    "W1": "0.07253575017378524787852507129993",
+    "W2": "0.01429211404376507549229374466640",
+    "W3": "0.00721922684114350002246686609130",
+    "q2": "0.02134200310508682358211860240306",
+    "q3": "0.01223689063017353838704875532956",
+    "q2_margin": "0.00065799689491317641788139759694",
+    "q3_margin": "0.00076310936982646161295124467044"
+  },
+  "checks": {
+    "exact_rational_path_majorants": true,
+    "cauchy_disks_and_denominators": true,
+    "all_reflection_path_families_included": true,
+    "log_derivative_propagation": true,
+    "q2_below_0_022": true,
+    "q3_below_0_013": true
+  },
+  "scope": {
+    "certified": "complete optical-tail q2 and q3 bounds for the full transfer factor on theta in [0,1], u>=4",
+    "not_certified": "compact theta-u continuous Arb ratio cover; final global one-crossing theorem and weighted Robin spectral integral"
+  }
+}

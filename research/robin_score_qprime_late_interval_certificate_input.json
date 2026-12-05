@@ -1,0 +1,72 @@
+{
+  "benchmark": {
+    "kappa": "4",
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_half_width": "1/2",
+    "D_right": "1"
+  },
+  "spectrum": {
+    "global_roots_required": 102,
+    "root_scan_kmax": "500",
+    "root_scan_step": "0.05",
+    "root_bracket_half_width": "1e-30",
+    "root_indexing": "interval Sturm-Pruefer node counts exactly 0,...,101",
+    "finite_residues_for_bridge_and_pair_sum": "B_i for i=2,...,100",
+    "right_first_root_bracket_reused": [
+      "4.57785945620680872964282824434745928699999999999999999999999999999999997873",
+      "4.57785945620680872964282844434745928700000000000000000000000000000000006073"
+    ],
+    "infinite_tail_start": 101,
+    "tail_bounds": {
+      "residue": "|B_i| <= 3e7 i^2",
+      "rate_lower": "eta_i >= 2.4 i^2",
+      "rate_upper": "eta_i <= 100 pi^2 i^2"
+    }
+  },
+  "qprime_bridge": {
+    "target": "Q2(t)=f_X(t) f_X''(t)-f_X'(t)^2",
+    "interval": ["0.0231", "0.0250"],
+    "taylor_degree": 8,
+    "boxes": 1900,
+    "maximum_box_width": "1e-6",
+    "uniform_ninth_derivative_bound": "2.422664731014742551711629252473796132436865455013588271616323131311e29",
+    "maximum_taylor_remainder": "1.3039481516653353853372398268678028745496452937123607233798048522e-33",
+    "certified_lower_bound": "35.346491996089616357221443036025551883080614182549242513845791184"
+  },
+  "late_first_pair_dominance": {
+    "start_time": "0.025",
+    "leading_pair": "(i,j)=(2,3)",
+    "leading_pair_lower_bound": "308623.0534466600248643618504012296923355762421630109594526091571",
+    "finite_competing_pair_upper": "248072.63024954878869093520821983130184560165978554462189401797886",
+    "finite_pair_ratio_upper": "0.8038046007228157572078514585752593103104191578184046944114920164",
+    "tail_pair_upper": "1.8834610698289230928382787426230596776864768666489768515707500322e-239",
+    "total_relative_competition_upper": "0.80380460072281575720785145857525931031049953827847697598721292211"
+  },
+  "endpoint_score": {
+    "time": "0.0231",
+    "f_lower": "20.577854233145157423133785767880514551126477687067098522601038454",
+    "f_upper": "20.577854233145157423133794635525417400851125288255467988069060524",
+    "fprime_upper": "-939.684987259701",
+    "q_upper": "-45.664867513063229517630779603771414099647441928555014452028776698"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux 6.18.57 x86_64",
+    "visible_cpu_cores": 5,
+    "gpu": "not used",
+    "wall_time_seconds": 26.50
+  },
+  "acceptance": [
+    "102 roots have interval Sturm-Pruefer node counts 0,...,101",
+    "Q2>0 on [0.0231,0.0250] with analytic infinite-tail enclosure",
+    "the (2,3) pair dominates the absolute sum of all competing pair terms at t=0.025",
+    "the absolute relative competition is decreasing for t>=0.025",
+    "q_X(0.0231)<0"
+  ]
+}

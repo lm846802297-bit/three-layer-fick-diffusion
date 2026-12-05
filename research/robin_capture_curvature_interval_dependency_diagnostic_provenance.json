@@ -1,0 +1,41 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "source": {
+    "path": "research/robin_capture_curvature_compact_interval_cover.py",
+    "git_blob_sha1": "75f982e443b2d2aabfc5156f499daf91029f21a5",
+    "local_sha256": "e700888586897a5d7eeb3e4e7884fc205c6e64b793bbe267aa426fb3b6cdddcf"
+  },
+  "diagnostic_source": {
+    "path": "research/robin_capture_curvature_interval_dependency_diagnostic.py",
+    "sha256": "6f2727896af227e6b25f882fbf34d0ed5f95efba25acd415caf59e0f11834de0"
+  },
+  "native_output": {
+    "path": "research/robin_capture_curvature_interval_dependency_diagnostic_output.json",
+    "sha256": "7a20ceae162d185278d2ea48abc8c6b33a121d7d8a9fb93b59d6b9821d2320cd"
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux 6.18.64 x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "gpu": "not used"
+  },
+  "execution": {
+    "point_R_interval": [
+      "-1053.6639036969358205075405594185823889809228970938086793330892758",
+      "-865.90742575318180837102502951918697570446305101276427055811892855"
+    ],
+    "negative_interval_first_seen_at_width": "2^-36",
+    "full_cover_timeout_seconds": 300,
+    "first_panel_maxdepth14_unresolved": true,
+    "depth24_timeout_seconds": 300
+  },
+  "scope": {
+    "status": "DIAGNOSTIC_ONLY",
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false,
+    "continuous_bridge_certified": false
+  }
+}

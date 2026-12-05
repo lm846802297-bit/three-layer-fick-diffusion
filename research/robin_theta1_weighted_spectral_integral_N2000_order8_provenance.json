@@ -1,0 +1,11 @@
+{
+  "repository":"lm846802297-bit/three-layer-fick-diffusion",
+  "branch":"research/robin-continuation-2026-12-02",
+  "source":{"path":"research/robin_theta1_weighted_spectral_integral_chunked.py","git_blob_sha1":"82ed82b7838989ad3eb497377035eea3e6489fc0","sha256":"c4e67ce7baa5bbdb4dd440d26ad62b7eb7ea6e843dd8a70c8a5b0dcf5216d965"},
+  "input":{"path":"research/robin_theta1_weighted_spectral_integral_scan_N2000_input.json","git_blob_sha1":"ff0e1dd476df0e2de3e5cc1b0484fd65f2a3f65a"},
+  "output":{"path":"research/robin_theta1_weighted_spectral_integral_N2000_order8_output.txt","git_blob_sha1":"ca50a826439b61986595dcf53bb8dfb72c80a0f5"},
+  "runtime":{"python":"3.13.5","numpy":"2.3.5","platform":"Linux-6.18.64-x86_64-with-glibc2.41","cpu":"AMD EPYC 9V74; 5 visible CPUs","gpu":"not used","spectral_data":"N=2000 finite-mode cache; SHA256 recorded in robin_theta1_weighted_spectral_integral_scan_N2000_provenance.json"},
+  "quadrature":{"order":8,"chunk_bands":100,"times":["0.01103","0.014","0.01769"]},
+  "crosscheck":{"order6_vs_order8":"all nine sparse values agree to displayed precision","status":"pass"},
+  "scope":"finite-mode quadrature convergence check only; no continuous t interval enclosure or infinite spectral tail certificate"
+}

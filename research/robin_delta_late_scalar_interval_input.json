@@ -1,0 +1,54 @@
+{
+  "benchmark": {
+    "geometry": "static equal-resistance three-layer Robin diffusion",
+    "kappa": "4",
+    "w1": "25/66",
+    "D1": "25",
+    "w2": "4/33",
+    "D2": "1/4",
+    "right_width": "1/2",
+    "D_right": "1"
+  },
+  "target": {
+    "Delta": "h_X'(t)-h_T'(t)",
+    "criterion": "D(epsilon)>0 implies Delta(t)>0 for all t>=2 epsilon",
+    "epsilon": "0.035",
+    "time_cutoff": "0.070"
+  },
+  "score_minimum": {
+    "u0_bracket": ["0.0144307", "0.0144308"],
+    "source": "N_X sign change plus N_X'>0 on [0.0144,0.0145]"
+  },
+  "interval_arithmetic": {
+    "library": "mpmath.iv",
+    "mpmath_digits": 90,
+    "interval_digits": 80,
+    "root_bracket_half_width": "1e-30"
+  },
+  "spectral_data": {
+    "X_global_roots": 82,
+    "X_finite_residues": "B_i, i=2,...,80",
+    "X_tail_start": 81,
+    "X_tail_bounds_at_tau_0.0015": {
+      "sum_abs_B_exp": "3e-49",
+      "sum_abs_B_eta_exp": "2e-42",
+      "sum_abs_B_over_eta_exp": "4e-54",
+      "sum_abs_B_eta2_exp": "1.3e-35"
+    },
+    "Z_right_half_roots": 21,
+    "Z_left_half_roots": 21,
+    "Z_finite_residues": "A_j, j=2,...,21",
+    "Z_tail": {
+      "residue_bound": "|A_j|<=266 j",
+      "rate_bounds": "pi^2 j^2 <= rho_j <= 4 pi^2 j^2",
+      "tail_start": 21
+    }
+  },
+  "acceptance": {
+    "D_epsilon_lower_bound": ">16.67",
+    "positive_score_gain": ">620.98",
+    "positive_integral": ">0.12121",
+    "negative_lobe_upper": "<58.61",
+    "all_interval_boxes_and_spectral_tails_included": true
+  }
+}

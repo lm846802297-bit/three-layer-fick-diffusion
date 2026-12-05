@@ -1,0 +1,75 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "theorem": "Strict negative sign of aligned-time interpolation-score covariance",
+  "source": {
+    "path": "research/robin_aligned_score_covariance_negative_certificate.py",
+    "sha256": "8bfdd540507e1f45ed767a7d73fff6c5fc440bc2d755fd0303e9819bb318834c",
+    "git_blob_sha1": "79bf32625edda1ecfac8a4bd65ebe46efb166d89"
+  },
+  "input": {
+    "path": "research/robin_aligned_score_covariance_negative_certificate_input.json",
+    "sha256": "e94002986dd02b39f906943a005ae1d1897befac2c68a3e254c31fabc1ab6e49",
+    "git_blob_sha1": "75a61cdde1a3cff569f1a1f7fb9622c28bb5c955"
+  },
+  "output": {
+    "path": "research/robin_aligned_score_covariance_negative_certificate_output.txt",
+    "sha256": "2244c257e4534c9270e463decf7915da18cdc2bdc9f2042ccce3c9b4cc154b13",
+    "git_blob_sha1": "c3b9411e532d0336bf78d1e42a5effaaff2a5478"
+  },
+  "report": {
+    "path": "research/ROBIN_ALIGNED_SCORE_COVARIANCE_NEGATIVE_CERTIFICATE.md",
+    "git_blob_sha1": "b0d4041dcba0823cd1951c17dc7c0de775009023",
+    "sha256": "52a87b2b8489d22b6ac0ca99007de29d8f81a84282487dc99dfee03481263b08"
+  },
+  "arithmetic": {
+    "python": "3.14.7",
+    "mpmath": "1.3.0",
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 60,
+    "point_precision_digits": 90,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "spectral_data": {
+    "X_global_roots": 152,
+    "X_density_modes": 150,
+    "X_root_halfwidth": "1e-35",
+    "Z_right_roots": 150,
+    "Z_density_modes": 149,
+    "Z_root_halfwidth": "1e-30",
+    "interval_residues": true,
+    "analytic_gaussian_tails": true
+  },
+  "integration": {
+    "method": "composite midpoint with outward interval second-derivative remainder",
+    "boxes": 300,
+    "left_cut": "0.0015",
+    "right_cut": "0.0005"
+  },
+  "results": {
+    "determinant_upper": "-18463.91601292023800706564894560813444511",
+    "covariance_upper": "-237743.179237427061522522266972323870058",
+    "status": "PASS_NEGATIVE_COVARIANCE",
+    "normalizer_upper": "0.2786813302890831624959417323833218145229"
+  },
+  "independent_point_validation": {
+    "quadrature_orders": [
+      12,
+      16,
+      20,
+      28,
+      36
+    ],
+    "covariance_at_36": "-245050.573149594264159663290957"
+  },
+  "scope": "Fixed aligned time for the kappa=4 benchmark.",
+  "upstream_commit": "3423f66d4072e8bdabd91e2e0791e51d5d591f13",
+  "dependencies": [
+    {
+      "path": "research/robin_Dprime_origin_certificate_replay.py",
+      "sha256": "2fa57982d682203e77cd7c6b52371fc2a3968c5ebf95468fa7c1abce038487ce",
+      "git_blob_sha1": "5cc6606b3a6acbc4e8453bd24f69e0997abe0dea"
+    }
+  ]
+}

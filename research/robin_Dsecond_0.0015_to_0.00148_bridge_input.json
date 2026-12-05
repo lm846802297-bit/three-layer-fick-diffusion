@@ -1,0 +1,9 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "spectra": {"X_global_roots":102,"Z_right_roots":150,"X_density_modes":100,"Z_density_modes":149,"interval_root_checks":"Sturm and Prüfer phase cells"},
+  "derived_root_lower": "z_star_lower=0.01102314243079731249215264219098275217230901540200485973",
+  "interval": ["z_star_lower-0.0015","z_star_lower-0.00148"],
+  "partition": {"boxes":2,"box_width":"1e-5"},
+  "method": "First-order Taylor-box enclosure of D'' with C_Z'''' and h_X''''' remainder bounds; full characteristic-root/residue intervals and Gaussian density tails retained",
+  "arithmetic": {"mpmath_digits":70,"interval_digits":50,"engine":"mpmath.iv"}
+}

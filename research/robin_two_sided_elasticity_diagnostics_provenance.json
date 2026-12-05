@@ -1,0 +1,108 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used"
+  },
+  "shared_helper": {
+    "path": "research/robin_iv_cdf_moments.py",
+    "git_blob_sha1": "f50416b2f441db291a929ae44f483aaf59aea67a",
+    "sha256": "d9a603cf34de03308b2e55a3fd99790bfdeeb9103995b37b1d204576457f221b"
+  },
+  "ratio_spotcheck": {
+    "source": {
+      "path": "research/robin_theorem_wedge_ratio_spotcheck.py",
+      "git_blob_sha1": "86bc1c3e819dbfc469d3cb520cc54b369d070269",
+      "sha256": "1bcc4d32dc197dce39f4a1b78e37235d29bf1414504f8e0223c1ce4146cdfafe"
+    },
+    "output": {
+      "path": "research/robin_theorem_wedge_ratio_spotcheck_output.txt",
+      "git_blob_sha1": "a89bd98f301d6078895e956c8d3e9738aba3b785",
+      "sha256": "30ee83d7172eed52bbbb581393499db592d419f6718fb1e1cf387a5936d7533e"
+    },
+    "interval_digits": 60,
+    "point_interval_count": 58,
+    "minimum_e_lower": "2.9435319116104293863994833041187400842954410672410826559020465616",
+    "maximum_e_upper": "3.0954563327827024394523038832613567371668415823474211093211863586",
+    "compact_and_optical": "40 compact/seam points plus 18 optical-tail points at theta={0,0.5,1}, u={4,5,6,8,10,16}"
+  },
+  "scaled_cumulant_sign": {
+    "source": {
+      "path": "research/robin_theorem_wedge_elasticity_sign_summary.py",
+      "git_blob_sha1": "28e8f646d416230e488b9b789bdd3f152d5263e9"
+    },
+    "output": {
+      "path": "research/robin_theorem_wedge_elasticity_sign_summary_output.txt",
+      "git_blob_sha1": "dc869c45acc4992dff7cca0635cec03cc7659fb6"
+    },
+    "interval_digits": 60,
+    "negative_boxes": 12,
+    "positive_boxes": 3,
+    "interpretation": "e_theta' monotonicity fails on part of the theorem time window"
+  },
+  "Xi_prime_bracket": {
+    "source": {
+      "path": "research/robin_theorem_wedge_H_bracket_summary.py",
+      "git_blob_sha1": "eccf2db32d913feab4db21bdcf8f803ddc841a50"
+    },
+    "output": {
+      "path": "research/robin_theorem_wedge_H_bracket_summary_output.txt",
+      "git_blob_sha1": "54608ce1319658a63a680902da06b58c05ab78fe"
+    },
+    "interval_digits": 50,
+    "point_interval_count": 42,
+    "largest_B_upper": "-939.39471600369376852361450991558030956784927827205581",
+    "location": {
+      "theta": "0",
+      "t": "0.025",
+      "x": "0.024999"
+    }
+  },
+  "method": {
+    "cdf_contour": "power-zero CDF contour",
+    "gaussian_step": "1/32",
+    "cutoff": 8,
+    "raw_moment_error_radius": "1.3e-10 per moment",
+    "spectral_roots_recomputed": false
+  },
+  "scope": {
+    "certified": [
+      "point-parameter ratio interval diagnostics",
+      "point-parameter direct B bracket diagnostics",
+      "complete optical-tail q2 and q3 bounds",
+      "continuous compact theta-u interval cover",
+      "two-sided elasticity condition on theta in [0,1], 0<t<=0.025",
+      "unique positive-to-negative crossing of H_theta,t on theta in [0,1], 0<t<=0.025"
+    ],
+    "not_certified": [
+      "weighted Robin spectral integral",
+      "final global capture-rate unimodality theorem"
+    ]
+  },
+  "reproduction": {
+    "execution_status": "Re-executed from the exact GitHub helper and spotcheck source; local Git blob SHA-1 fingerprints match both repository files.",
+    "command": "python robin_theorem_wedge_ratio_spotcheck.py",
+    "runtime_seconds": "16.189703464508057",
+    "accepted_checks": 58,
+    "result": "All 58 point-parameter interval checks satisfy 2.9<e<3.2; this is a point grid, not a continuous cover."
+  },
+  "compact_continuous_cover": {
+    "source": "research/robin_elasticity_compact_interval_cover.cpp",
+    "input": "research/robin_elasticity_compact_cover_input.json",
+    "output": "research/robin_elasticity_compact_cover_output.txt",
+    "provenance": "research/robin_elasticity_compact_cover_provenance.json",
+    "engine": "Boost.Interval long double; 64-bit mantissa; outward interval operations",
+    "quadrature_step": "1/26",
+    "raw_moment_error_radius": "1.2e-6",
+    "accepted_terminal_boxes": 5158,
+    "skipped_outside_wedge": 1043,
+    "unresolved_intersecting_boxes": 0,
+    "minimum_ratio_margin": "1.00642953978940511e-4",
+    "status": "PASS - full compact wedge covered continuously"
+  }
+}

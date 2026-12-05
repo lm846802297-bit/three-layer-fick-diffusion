@@ -1,0 +1,5 @@
+R_second_order_ODE_identity PASS
+KZ_spectral_mode_identity PASS
+convolution_first_derivative_boundary_term fX(0)*fZ(t)
+convolution_second_derivative_boundary_terms fX'(0)*fZ(t)+fX(0)*fZ'(t)
+STATUS PASS

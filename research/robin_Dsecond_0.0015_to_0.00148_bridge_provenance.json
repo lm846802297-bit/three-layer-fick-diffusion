@@ -1,0 +1,49 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "local_path": "/mnt/data/robin_Dsecond_0.0015_to_0.00148_bridge_2box.py",
+    "local_git_blob_sha1": "19af45635636ecf8c8c19da5bd4fddd3071ab8f9",
+    "local_sha256": "e05d60bae8e119ebe5d7cb6fe985387cd1fd71289027660e82df4f128f93aee4",
+    "note": "Exact executed source is supplied as a sandbox artifact; repository records its hash and full native output."
+  },
+  "input": {
+    "path": "research/robin_Dsecond_0.0015_to_0.00148_bridge_input.json",
+    "local_git_blob_sha1": "85234e981b2a2cb9dde61991bc871c3b9ef061bb",
+    "sha256": "2d55ffa70b04fa6bdfc281f38986879f735a84366a05d32ba74a4ab210d572b5"
+  },
+  "native_output": {
+    "path": "research/robin_Dsecond_0.0015_to_0.00148_bridge_output.txt",
+    "local_git_blob_sha1": "67e3bb0061948e604a5e02144b3c88b7d13b14b7",
+    "sha256": "aa2b752cc1fc34a95b711a687be61dd18a458dc59be91d45787414dbf9a63ff3"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_digits": 70,
+    "interval_digits": 50,
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "wall_seconds": 32.26056289689636
+  },
+  "method": {
+    "full_characteristic_root_residue_intervals": true,
+    "Gaussian_density_tails": true,
+    "Taylor_boxes": 2,
+    "box_width": "1e-5",
+    "Taylor_remainder": "C_Z'''' and h_X''''' interval bounds"
+  },
+  "results": {
+    "interval": [
+      "0.00952314243079731249215264219098",
+      "0.00954314243079731249215264219098"
+    ],
+    "box0_lower": "18976143302390.95046298505880040865947543",
+    "box1_lower": "19029353000237.24203031581276748541355319",
+    "minimum_lower": "18976143302390.95046298505880040865947543"
+  },
+  "status": "PASS_FOR_COMPACT_BRIDGE_FROM_0.0015_TO_0.00148"
+}

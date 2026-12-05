@@ -1,0 +1,68 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "base_source_commit": "0889c64f41e936d1568c08b5e3744a2012a75008",
+  "artifacts": {
+    "source": {
+      "path": "research/robin_elasticity_scaled_cumulant_counterexample.py",
+      "sha256": "c2685a5b3778117a613e6507264397e819f8c00274132b40eae63171553bf1a9",
+      "git_blob_sha1": "d9cebaec18d9554237a4002ed427f9ea823942e2"
+    },
+    "input": {
+      "path": "research/robin_elasticity_scaled_cumulant_counterexample_input.json",
+      "sha256": "edd2f1d0df659403e6f7317ba83493b6e65ecef0938c71cc3c703ef5cf57ab7f",
+      "git_blob_sha1": "95eede6d5eb231e38b2474577384fe1cca52e7bf"
+    },
+    "output": {
+      "path": "research/robin_elasticity_scaled_cumulant_counterexample_output.txt",
+      "sha256": "ce56794bd2bffc930274ca63138964db50ce24ff4eb19f175ce297cdda0c7eaa",
+      "git_blob_sha1": "b0f49f8ac7f74afcabc18b3bf5ffd488de0e9de8"
+    }
+  },
+  "reused_sources": {
+    "fourth_moment_driver_before_formula_patch": {
+      "path": "research/certify_elasticity_fourth_moment.py",
+      "git_blob_sha1": "fe02a324eb3bb136b90ac8cdfa8198048cf570d1"
+    },
+    "transfer_base": {
+      "path": "research/certify_interpolation.py",
+      "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+    },
+    "moment_error_output": {
+      "path": "research/robin_elasticity_fourth_moment_check_output.txt",
+      "git_blob_sha1": "77e7f6057f03c74bf9df7faef9831bbd611bebcb"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_engine": "mpmath.iv",
+    "interval_digits": 60,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "command": "python3 robin_elasticity_scaled_cumulant_counterexample.py"
+  },
+  "numerical_method": {
+    "gaussian_step": "1/32",
+    "gaussian_cutoff": "8",
+    "outward_radius_per_raw_moment": "1.3e-10",
+    "spectral_roots_recomputed": false,
+    "transfer_factor": "same CDF power-zero cdf_factor as the archived fourth-moment driver"
+  },
+  "results": {
+    "negative_K_box_D_upper": "-0.98251839328279052436052824471892522035607083290867454094115444031",
+    "positive_K_box_D_lower": "0.28950774655764034942320624707709367787658158478256252966346428441",
+    "H_sign_sequence_at_theta1_t014": [
+      "positive",
+      "negative",
+      "positive"
+    ]
+  },
+  "scope": {
+    "interval_status": "mpmath.iv interval diagnostic, not an Arb run",
+    "certified_here": "small-box signs of D and H bracket using the archived moment error radius",
+    "not_certified": "full H zero curves, weighted spectral integral sign, global Delta positivity, original unimodality theorem"
+  }
+}

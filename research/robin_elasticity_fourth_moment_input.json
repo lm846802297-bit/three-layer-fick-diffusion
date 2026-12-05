@@ -1,0 +1,61 @@
+{
+  "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
+  "inherited_base": {
+    "path": "research/certify_interpolation.py",
+    "git_blob_sha1": "38deb106527b9c1717c29407d8f8ef9c8e8ccedb"
+  },
+  "target": {
+    "parameter_theta": [
+      "0",
+      "1"
+    ],
+    "time_mapping": "t=((7/22 + theta*2/11)/(2u))^2",
+    "quantity": "K_theta=D/t^5; e_theta'(t)=D/(t*kappa2^2)",
+    "cumulants": [
+      "kappa_2",
+      "kappa_3",
+      "kappa_4"
+    ],
+    "formula": "D=kappa_3^2-kappa_2*kappa_4-kappa_2*kappa_3; K_theta=D/t^5",
+    "time_window": [
+      "0",
+      "0.025"
+    ],
+    "saddle_wedge": "u >= (7/22 + 2*theta/11)/(2*sqrt(0.025)), u <= 4"
+  },
+  "quadrature": {
+    "gaussian_step": "1/32",
+    "cutoff": "8",
+    "strip_half_width": "1/3",
+    "integrand_majorant": "2e4*(20+abs(Re(y)))^10",
+    "alias_bound": "3.8112088378573725523722202350789393489382315205511515956030955572370879418630403e-12",
+    "tail_bound": "1.1569892930324176550467693403815362608302552337218736928776873024583880871451585e-10",
+    "total_bound": "1.1951013814109913805704915427323256543196375489273852088337182580307589665637889e-10",
+    "applied_outward_radius": "1.3e-10",
+    "alias_exponent_maximum": "1/16",
+    "gaussian_weight": "power-zero CDF contour; same normalization as certify_first_edge_continuation.py",
+    "base_majorant": "2e4*(20+abs(Re(y)))^8 for third CDF centered moment",
+    "fourth_multiplier_bound": "|p^2-u^2| <= (20+|Re y|)^2 on u<=4",
+    "fourth_majorant": "2e4*(20+abs(Re(y)))^10"
+  },
+  "subdivision": {
+    "theta_initial_pieces": 32,
+    "u_initial_pieces": 32,
+    "max_bisection_depth": 28,
+    "workers_default": 4,
+    "u_initial_range": [
+      "1",
+      "4"
+    ]
+  },
+  "scope": {
+    "included": "theta in [0,1], 0<t<=0.025; compact saddle wedge u >= d_theta/(2*sqrt(0.025)), u<=4, CDF power-zero contour",
+    "excluded": [
+      "optical u>4 tail",
+      "times t>0.025"
+    ],
+    "acceptance": "every terminal Arb box in a claimed positive region has J0>0, kappa2<0 and D>0; negative boxes are recorded",
+    "note": "CDF factor and power-zero Gaussian normalization match certify_first_edge_continuation.py"
+  },
+  "acceptance": "every terminal Arb box intersecting the theorem wedge has J0>0, kappa2<0 and D=kappa3^2-kappa2*kappa4-kappa2*kappa3>0; boxes outside the wedge are discarded"
+}

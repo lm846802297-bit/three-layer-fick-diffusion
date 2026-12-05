@@ -1,0 +1,55 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "z_star_interval": [
+    "0.01102",
+    "0.01103"
+  ],
+  "central_x_interval": [
+    "0.48",
+    "0.92"
+  ],
+  "conditional_mass_inputs": {
+    "principal_phase_mass_lower": "0.9067",
+    "sup_R_over_inf_R_upper": "1.7"
+  },
+  "certified_envelopes": {
+    "short_time": {
+      "alpha_X_t_upper": "0.995",
+      "alpha_X_xt_lower": "0.968",
+      "gamma_Z_lower": "0.83"
+    },
+    "I1": {
+      "time_interval": [
+        "0.0015",
+        "0.005"
+      ],
+      "alpha_X_t_upper": "0.993",
+      "alpha_X_xt_lower": "0.952",
+      "gamma_Z_lower": "0.75"
+    },
+    "I2": {
+      "time_interval": [
+        "0.005",
+        "0.009"
+      ],
+      "alpha_X_t_upper": "0.948",
+      "alpha_X_xt_lower": "0.902",
+      "gamma_Z_lower": "0.62"
+    },
+    "I3": {
+      "time_interval": [
+        "0.009",
+        "0.01103"
+      ],
+      "alpha_X_t_upper": "0.895",
+      "alpha_X_xt_lower": "0.884",
+      "gamma_Z_lower": "0.55"
+    }
+  },
+  "pointwise_formula": "H_t(xt)/A_X(t) = [alpha_X(t)*(x^3/alpha_X(xt)+(49/16)*(1-x)^3/gamma_Z((1-x)t))]^-1",
+  "acceptance": [
+    "global pointwise lower bound > 1.218",
+    "conditional expectation lower bound > 1.036",
+    "strict Delta positive on 0<t<=z_star"
+  ]
+}

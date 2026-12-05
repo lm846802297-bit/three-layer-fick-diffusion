@@ -1,0 +1,57 @@
+THETA1_FIRST_EDGE_VARIANCE_REDUCTION_EXTENDED_CONVERGENCE
+Local execution: ChatGPT Linux, Python 3.13.5, mpmath 1.3.0, NumPy 2.3.5, SciPy 1.17.0, AMD EPYC 9V74, 5 visible CPUs, no GPU.
+Arithmetic: 60 decimal digits for spectral sums; root seeds/refinement inherit the script's double-precision root scan and scipy brentq; 2000-bin x 8-point Gauss-Legendre compact partition; endpoint strips use scipy.integrate.quad. These are finite-mode point diagnostics.
+
+N=1600
+rho2=87.70854632582988940373619
+t_edge=0.017681572284261409662348759837812187
+Q_at_root=-9.68599881969e-56
+fT=19.41832180994471094547078
+FT=0.1120883912634665852184086
+h=173.2411500518502109821514
+qtheta=52.41353138985450524790286
+Ctheta=14506.68709050246182372883
+Gamma=16147.03589351822753248257
+Gamma_minus_Ctheta=1640.348803015765708753743
+IX_compact=47670.76774834196
+variance_lower_from_2000_bins=32922.683613314824
+required_variance=31523.731854823734
+variance_margin_before_endpoint=1398.95175849109
+IX_endpoint_strips=0.4298309621721865
+optical_tail_envelopes=0.0011623411267878282
+variance_margin_after_endpoint_envelopes=1398.52076518779
+compact_probability_mass=0.9993013984967862
+runtime_seconds=22.183854341506958
+
+N=2000
+rho2=87.70854632582988940373619
+t_edge=0.017683454256755879956397986948926387
+Q_at_root=1.01957882312e-55
+fT=19.41832182744640786728256
+FT=0.1120883916544973804794528
+h=173.2411496036242438386104
+qtheta=52.41353112062886845846958
+Ctheta=14506.68703329518875676448
+Gamma=16147.03583938554388744499
+Gamma_minus_Ctheta=1640.348806090355130680506
+IX_compact=47661.77940068835
+variance_lower_from_2000_bins=32921.02896101179
+required_variance=31514.743561302806
+variance_margin_before_endpoint=1406.2853997089842
+IX_endpoint_strips=0.42951721560286815
+optical_tail_envelopes=0.001161472697962851
+variance_margin_after_endpoint_envelopes=1405.8547210206816
+compact_probability_mass=0.999400241780528
+runtime_seconds=32.52840828895569
+warning: scipy.integrate.quad reported roundoff limitation on the left endpoint strip; its requested tolerance may be underestimated.
+
+Convergence context:
+N=100  t_edge=0.0175416019119697466  margin_after_endpoint=844.646943552633
+N=200  t_edge=0.0176159793216398242  margin_after_endpoint=1140.982253022295
+N=400  t_edge=0.0176533967815958445  margin_after_endpoint=1288.348817233306
+N=800  t_edge=0.0176721692873908187  margin_after_endpoint=1361.830648223890
+N=1600 t_edge=0.0176815722842614097  margin_after_endpoint=1398.52076518779
+N=2000 t_edge=0.0176834542567558800  margin_after_endpoint=1405.854721020682
+
+STATUS: POSITIVE FINITE-MODE DIAGNOSTIC THROUGH N=2000.
+The variance-preserving margin remains positive and increases along the truncation sequence. This is not an outward interval certificate: spectral roots/residues, finite-product tails, compact bin masses, quadrature remainders, and endpoint-strip integrals are not all interval-enclosed. The separate Arb certificate certify_edge_projection_output.txt remains the rigorous theta=1 first-edge projection certificate.

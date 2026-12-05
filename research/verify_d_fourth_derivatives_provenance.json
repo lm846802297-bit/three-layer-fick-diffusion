@@ -1,0 +1,32 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/verify_d_fourth_derivatives.py",
+    "git_blob_sha1": "60be9fc517a999eb45e7a5f7829ccca9e69008da",
+    "sha256": "a962a07f0d4d9c456a1097a696a622e2d0454d7f14bee283ad3302b3df6d2e24"
+  },
+  "input": {
+    "path": "research/verify_d_fourth_derivatives_input.json",
+    "git_blob_sha1": "00217cc4fe605d1ea215be71c05f0c0cdf11e1cb",
+    "sha256": "e85c1e22d78d248c612d4d0a21021da93e2dd7a7cd8f875b9aa888fd3bb0aaa6"
+  },
+  "native_output": {
+    "path": "research/verify_d_fourth_derivatives_output.txt",
+    "git_blob_sha1": "98ac517b71e0686ef473673155ed9a407a40af74",
+    "sha256": "4783ab820990d79139f162138e16a6784853b89185182693b976d92e7a265968"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "method": "exact symbolic algebra",
+    "wall_seconds": "not recorded"
+  },
+  "checks": {
+    "C_Z_first_three_derivatives": true,
+    "h_X_fourth_derivative": true,
+    "D_second_derivative_identity": true
+  },
+  "status": "SYMBOLIC_IDENTITY_CHECK_ONLY_NO_NUMERICAL_SPECTRAL_CERTIFICATE"
+}

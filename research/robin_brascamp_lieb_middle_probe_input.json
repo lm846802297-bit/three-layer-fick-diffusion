@@ -1,0 +1,55 @@
+{
+  "benchmark": "static equal-resistance three-layer Robin, kappa=4",
+  "geometry": {
+    "left_layer_1_width": "25/66",
+    "left_layer_1_diffusivity": "25",
+    "left_layer_2_width": "4/33",
+    "left_layer_2_diffusivity": "1/4",
+    "right_half_width": "1/2",
+    "right_diffusivity": "1"
+  },
+  "spectral_probe": {
+    "full_modes": 300,
+    "right_modes": 300,
+    "root_seed_scan": {
+      "full_wave_number_max": 1500,
+      "step": "0.05",
+      "bracket_half_width": "1e-5"
+    },
+    "mpmath_decimal_precision": 60
+  },
+  "quadrature": {
+    "rule": "Gauss-Legendre",
+    "nodes": 50,
+    "conditional_core_interval": ["0.1", "0.99"],
+    "central_interval": ["0.48", "0.92"]
+  },
+  "dimensionless_coefficients": {
+    "a_X": "49/968",
+    "a_Z": "2/121",
+    "time_slabs": [
+      {
+        "name": "I1",
+        "t": ["0.0015", "0.005"],
+        "u": ["0.48*0.0015", "0.92*0.005"],
+        "v": ["0.08*0.0015", "0.52*0.005"]
+      },
+      {
+        "name": "I2",
+        "t": ["0.005", "0.009"],
+        "u": ["0.48*0.005", "0.92*0.009"],
+        "v": ["0.08*0.005", "0.52*0.009"]
+      },
+      {
+        "name": "I3",
+        "t": ["0.009", "0.01103"],
+        "u": ["0.48*0.009", "0.92*0.01103"],
+        "v": ["0.08*0.009", "0.52*0.01103"]
+      }
+    ],
+    "probe_points_per_coefficient_range": 15,
+    "time_samples": ["0.0015", "0.005", "0.009", "0.01102"]
+  },
+  "status": "exploratory_only_no_interval_arithmetic_no_infinite_tail_certificate",
+  "purpose": "Identify conservative pointwise curvature bounds and central conditional mass targets for the analytic middle-time proof."
+}

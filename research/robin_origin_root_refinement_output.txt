@@ -1,0 +1,60 @@
+ORIGIN_ROOT_REFINEMENT: FINITE-MODE INTERVAL PASS
+model: static equal-resistance three-layer Robin, kappa=4
+runtime: Linux 6.18.57 x86_64; Python 3.13.5; mpmath 1.3.0; NumPy 2.3.5; SciPy 1.17.0
+arithmetic: 80 decimal digit root refinement; mpmath.iv 50 decimal interval arithmetic
+spectral truncation: 102 global characteristic roots, 101 right-half roots; 100 X and 100 Z density modes
+root seed: floating scan followed by mpmath.findroot
+IMPORTANT: all interval checks below enclose finite-mode sums with fixed high-precision characteristic roots and residues. Root/residue interval uncertainty and infinite spectral tails are NOT included.
+
+A ROOT OF N_X(t)=f_X''(t)F_X(t)-f_X'(t)f_X(t)
+broad bracket: [0.0144,0.0145]
+midpoint: 0.01445
+N_X(midpoint) interval:
+[305.4862568420138996896307087033826632055726039220152119,
+ 305.4862568420138996896307087033826632055726039547705635]
+N_X'(midpoint) interval:
+[15799276.49090407106709682253837895559882490367347234278,
+ 15799276.49090407106709682253837895559882490367348440516]
+reused full-model certified derivative lower bound on broad bracket: 15569900
+mean-value contraction using the residual upper endpoint:
+[0.0144303796905026998311042697314238766682377168380044, 0.01445]
+100-mode root:
+0.0144307180068361996801201055074314584725222856842647127451074
+independent 1e-30 endpoint-sign bracket:
+[0.01443071800683619968012010550643145847252228568426471213355648705130697,
+ 0.01443071800683619968012010550843145847252228568426471335665822239417791]
+left endpoint N_X < 0; right endpoint N_X > 0
+N_X' interval on the narrow bracket:
+[15886947.04172814076124452930746316872441803558866268732,
+ 15886947.04172814076124452933094793382844800716952625641]
+
+B ROOT OF Q_Z(t)=f_Z(t)f_Z''(t)-f_Z'(t)^2
+broad bracket: [0.01102,0.01103]
+midpoint: 0.011025
+Q_Z(midpoint) interval:
+[5948.438547209959678144808197476737867837863082300657842,
+ 5948.438547209959678144808197476737867837863108398440442]
+Q_Z'(midpoint) interval:
+[3221890640.066734763970207558185790075591428313562966641,
+ 3221890640.066734763970207558185790075591428313565256788]
+reused full-model certified derivative lower bound on broad bracket: 1056813181
+mean-value contraction using the residual upper endpoint:
+[0.0110193713433422723749334606300699832604871363133496, 0.011025]
+intersection with old certified bracket:
+[0.01102,0.011025]
+100-mode root:
+0.0110231554306793050395557022530066794232998182811092366805601
+independent 1e-30 endpoint-sign bracket:
+[0.01102315543067930503955570225200667942329981828110923668056014548361136,
+ 0.01102315543067930503955570225400667942329981828110923668056014548361136]
+left endpoint Q_Z < 0; right endpoint Q_Z > 0
+Q_Z' interval on the narrow bracket:
+[3227788202.619839081421342914933644767333213676959021287,
+ 3227788202.619839081421342937021018581129654670504916228]
+
+RESULT:
+- Both finite-mode roots are isolated in 2e-30-wide intervals by interval endpoint signs and positive derivative intervals.
+- The midpoint mean-value contractions improve the X broad bracket substantially and cut the Z bracket in half.
+- The contraction intervals based on midpoint residuals are finite-mode diagnostics because residual root/residue/tail uncertainties were not propagated.
+- The 1e-30 endpoint-sign brackets are also finite-mode brackets, not full Robin root certificates.
+- Full-model interval Newton remains open until the certified characteristic-root/residue intervals and analytic spectral tails are inserted into the midpoint residual intervals.

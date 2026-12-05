@@ -1,0 +1,46 @@
+{
+  "status": "PASS_CONTINUOUS_X_COMPONENT_CURVATURE",
+  "component": "X; theta=0",
+  "domain_u": [
+    "28/11",
+    "4"
+  ],
+  "equivalent_time_domain": [
+    "49/30976",
+    "1/256"
+  ],
+  "total_boxes": 1455,
+  "accepted_boxes": 1455,
+  "rejected_boxes": 0,
+  "uniform_box_width": "16/16005",
+  "minimum_certified_lower_bound": "612.56316979206840396987800905051715991950381420706702544444141816",
+  "minimum_box_index": 1030,
+  "minimum_box_u": [
+    "11444/3201",
+    "57236/16005"
+  ],
+  "maximum_abs_derivative_bound": "57134.697909996602848378603345471738193351624699037981898172239481",
+  "maximum_derivative_box_index": 1454,
+  "quadrature": {
+    "step": "1/32",
+    "cutoff": 8,
+    "nodes": 257,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "u_X<=4"
+  },
+  "runtime": {
+    "environment": "ChatGPT Linux container",
+    "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "workers": 5,
+    "gpu": "not used",
+    "chunk_wall_seconds": 228.61308073997498
+  },
+  "local_native_artifacts": {
+    "aggregate_json_sha256": "2c98ffb2bd0a57d3ce7a5f11b9c9f5ef443ed968ace69e1d2b8cadfa2791442a",
+    "full_box_csv_sha256": "70ce0d9cf87ad4d2b96dca1326800e90fc70c7d0a403f04fe7ac68e59b336d20",
+    "compressed_box_csv_sha256": "1129285b1749071dc301f3077c6a627a02e6515f346fb74b2165f26df5fa4152"
+  }
+}

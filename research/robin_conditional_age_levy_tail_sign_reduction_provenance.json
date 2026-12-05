@@ -1,0 +1,73 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md",
+    "git_blob_sha": "d32bc424b0771c95e1825216576779a0b02eda1d"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_GREEN_OPERATOR_AND_SPECTRAL_FACTOR_INTERPOLATION.md",
+      "role": "continuous Levy interpolation identity and Weyl spectral count"
+    },
+    {
+      "path": "research/ROBIN_CONDITIONAL_CROSS_CURVATURE_KERNEL_IDENTITY.md",
+      "role": "exact cross-curvature kernel identity and conditional score integration by parts"
+    },
+    {
+      "path": "research/ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md",
+      "role": "Robin spectral interval count, Levy density and mean-inactivity-time renewal identities"
+    }
+  ],
+  "literature": [
+    {
+      "authors": "Antonio Di Crescenzo and Abdolsaeed Toomaj",
+      "title": "Weighted Mean Inactivity Time Function with Applications",
+      "journal": "Mathematics 10 (2022), 2828",
+      "doi": "10.3390/math10162828",
+      "use": "mean-inactivity-time derivative and weighted inactivity function framework; no convexity theorem for the present tail-Levy functional"
+    },
+    {
+      "authors": "Yaming Yu",
+      "title": "Stochastic Ordering of Exponential Family Distributions and Their Mixtures",
+      "journal": "Journal of Applied Probability 46 (2009), 244–254",
+      "doi": "10.1239/jap/1238592127",
+      "use": "relative log-concavity and reversed-hazard order boundary"
+    },
+    {
+      "authors": "Marie Ernst, Gesine Reinert and Yvik Swan",
+      "title": "First-order covariance inequalities via Stein's method",
+      "journal": "Bernoulli 26 (2020), 2051–2081",
+      "doi": "10.3150/19-BEJ1182",
+      "use": "Hoeffding covariance and Stein-kernel representations"
+    }
+  ],
+  "established": [
+    "J_theta(t)=E[overline_Pi_Z(D_theta,t)]",
+    "J_theta'' is an integral of the explicit zero-mass signed source S against the positive tail-Levy kernel",
+    "equivalent primitive representation J_theta''=-integral Pi_Z(t-x) H_theta,t(x) dx",
+    "H_theta,t has an exact expression in terms of h_theta and A_theta",
+    "Pi_Z(t-x) is increasing log-convex with logarithmic slope at least rho_2",
+    "the Weyl singularity of overline_Pi_Z is delta_l/sqrt(pi*y)"
+  ],
+  "open": [
+    "prove the one-crossing inequality (4.5) for the Robin reverse hazard family, or an alternative sign-variation theorem for H_theta,t",
+    "prove that the increasing spectral weight Pi_Z(t-x) makes the weighted integral of H_theta,t negative",
+    "integrate the resulting J_theta'' sign over theta to establish Delta(t)>0"
+  ],
+  "computation_scope": {
+    "numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false
+  },
+  "status": "Exact conditional-age and signed-source reductions established. The strict sign Delta(t)>0 remains open.",
+  "route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "9a1b8ea925bc64e6cf8b03975d727a9a654871c1"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "c7818d29cef9c4ab7e2422497b93b7169fe2df77"
+  }
+}

@@ -1,0 +1,46 @@
+name: LaTeX manuscript build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'manuscript/**'
+      - '.github/workflows/latex-build.yml'
+  push:
+    branches: [research/robin-continuation-2026-12-02]
+    paths:
+      - 'manuscript/**'
+      - '.github/workflows/latex-build.yml'
+
+concurrency:
+  group: latex-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-manuscripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build main manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: robin_capture_crossings.tex
+          working_directory: manuscript
+          latexmk_use_lualatex: false
+
+      - name: Build supplementary material
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: robin_capture_crossings_supplement.tex
+          working_directory: manuscript
+          latexmk_use_lualatex: false
+
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: robin-manuscript-pdfs
+          path: |
+            manuscript/robin_capture_crossings.pdf
+            manuscript/robin_capture_crossings_supplement.pdf
+          if-no-files-found: error

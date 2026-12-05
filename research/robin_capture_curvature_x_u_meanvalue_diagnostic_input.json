@@ -1,0 +1,27 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "component": "X (theta=0)",
+  "u_interval": [
+    "28/11",
+    "28011/11000"
+  ],
+  "beta_X": "49/1936",
+  "t_relation": "t=beta_X/u_X^2",
+  "moments": [
+    "J0",
+    "J1",
+    "J2",
+    "J3",
+    "J4"
+  ],
+  "quadrature": {
+    "step": "1/32",
+    "cutoff": 8,
+    "nodes": 257,
+    "outward_radius": "1.3e-10",
+    "validity": "u_X<=4"
+  },
+  "method": "centered mean-value enclosure in u_X using exact derivative phi_u = phi_t*(-2 beta_X/u_X^3)",
+  "status": "single-box diagnostic only; not a global cover"
+}

@@ -1,0 +1,3 @@
+STATUS: SUPERSEDED — no compact-bridge PASS is currently certified.
+
+The previous output summary is invalidated. The compact-cover source was corrected for its malformed POLYS[2] tuple, but the full adaptive natural-interval cover did not complete within the execution limit. The dependency audit records the point diagnostic, unresolved cover behavior, and the replacement mean-value strategy. Do not use the former PASS summary as a continuous proof.

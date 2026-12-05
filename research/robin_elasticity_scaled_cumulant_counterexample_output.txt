@@ -1,0 +1,26 @@
+ROBIN_SCALED_CUMULANT_COUNTEREXAMPLE: PASS
+Arithmetic: mpmath.iv 1.3.0, 60 digits; Python 3.13.5; Linux x86_64; 5 visible CPUs; no GPU.
+Quadrature: step=1/32, cutoff=8, outward radius=1.3e-10 per raw moment.
+
+NEGATIVE K BOX
+  theta=[0.999999,1], u=[0.799999,0.800001]
+  J0>0; kappa2_scaled<0
+  D_scaled in [-2.109426,-0.982518] < 0
+  time in [0.0976559348,0.0976564942]
+  legacy eprime in [3.135314,3.522499] > 0
+  corrected eprime in [-46.445298,-21.122149] < 0
+  K in [-237504.067,-110620.353] < 0
+
+POSITIVE K BOX
+  theta=[0.999999,1], u=[0.839999,0.840001]
+  J0>0; kappa2_scaled<0
+  D_scaled in [0.289507,1.241951] > 0
+
+H SIGN WITNESS
+  theta=1, t=0.14
+  x=0.02: bracket in [3273.681670,3273.681704] > 0
+  x=0.04: bracket in [-869.036495,-869.036485] < 0
+  x=0.12: bracket in [5.538775,5.538781] > 0
+  Since F(x)/F(t)>0, H has sign sequence +,-,+.
+
+STATUS: PASS. Global K_theta>0 and unrestricted global H one-crossing are false. The weighted spectral integral and original unimodality theorem remain undecided.

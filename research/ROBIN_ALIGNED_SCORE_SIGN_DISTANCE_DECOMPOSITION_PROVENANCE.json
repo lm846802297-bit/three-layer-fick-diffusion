@@ -1,0 +1,41 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_ALIGNED_SCORE_SIGN_DISTANCE_DECOMPOSITION.md",
+    "git_blob_sha1": "f83b86ee02b5c7b3e03d08c12eb73934fea4673d"
+  },
+  "reused_certificates": [
+    {
+      "path": "research/robin_Dprime_origin_certificate_input.json",
+      "role": "fixed benchmark, spectral roots, residue bounds and tail envelopes"
+    },
+    {
+      "path": "research/robin_Dprime_origin_certificate_output.txt",
+      "role": "outward interval enclosures of h_X''(a), C_Z'(z*) and D'(0)"
+    },
+    {
+      "path": "research/robin_Dprime_origin_certificate_replay.py",
+      "role": "replay source for full spectral interval propagation"
+    },
+    {
+      "path": "research/ROBIN_ALIGNED_ODD_COVARIANCE_LOCAL_SIGN.md",
+      "role": "separate aligned-score local odd-correction sign"
+    }
+  ],
+  "results": {
+    "derivative_at_zero": "D'(0)=-2[C_Z'(z*)+h_X''(a)] in the interval [-2839738.48523857387024694695041769587078,-2839738.48523857387023690154792622212215] < 0.",
+    "endpoint_asymptotic": "For eps=z*-r, D(r)=delta^2/(2 eps^3)+O(eps^-2), D'(r)=3 delta^2/(2 eps^4)+O(eps^-3); both tend to +infinity.",
+    "root_existence": "D is negative immediately right of 0 and positive near z*, hence at least one interior zero.",
+    "terminal_monotonicity": "D'(r)>0 sufficiently near z* because the optical term -C_Z'(z*-r) diverges positively while the other terms remain bounded.",
+    "terminal_convexity": "D''(r)=C_Z''(z*-r)-C_Z''(z*+r)+h_X'''(a-r)-h_X'''(a+r). Optical asymptotics imply D''(r)=6 delta^2/(z*-r)^5+O((z*-r)^-4)>0 near r=z*, so D' is strictly increasing on a terminal interval and has at most one zero there.",
+    "global_reduction": "D(0)=0, D'(0)<0, D->+infinity and D'->+infinity at optical endpoint. Uniqueness of the positive zero reduces to controlling D' on one compact interior interval; no compact interval certificate yet."
+  },
+  "limitations": [
+    "Uniqueness of the interior zero of D is not proved.",
+    "Uniqueness of the nonzero branch-bias root and full aligned-score covariance sign remain open.",
+    "This is the aligned-score covariance problem, distinct from the curvature Green covariance.",
+    "Strict convexity of D is established only near the optical endpoint, not globally; uniqueness of its interior zero remains open."
+  ],
+  "computation": "No new roots, numerical scans, or computations. Reused the archived outward interval certificate and derived endpoint asymptotics analytically."
+}

@@ -1,0 +1,11 @@
+Q_explicit_identity PASS
+Q_prime_interval_newton_identity PASS
+h_second_requires_only_f_fprime_fsecond_PASS
+Q_prime = -3*A*R*h - 3*A*R*rho + 3*A*h + A*rho - R*h**3 - 3*R*h**2*rho - 3*R*h*rho**2 - R*hpp - R*rho**3 + h**3 + 2*h**2*rho + h*rho**2 + hpp
+h_second = (F**2*fpp - 3*F*f*fp + 2*f**3)/F**3
+STATUS PASS
+
+Executed locally in ChatGPT Linux:
+Python 3.13.5; SymPy version available in runtime.
+Source SHA-256: 2a1701ecdab89b295cc46e9acc420d20670ad033aaba376f11afe8239859fa06
+Output SHA-256: 13cb01e7d10d4ca956c2e281a2d100178d6eefc58e6672af22002379bb8eb762

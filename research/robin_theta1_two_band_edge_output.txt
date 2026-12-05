@@ -1,0 +1,33 @@
+ROBIN_THETA1_TWO_BAND_SPECTRAL_EDGE_DIAGNOSTIC
+Domain: theta=1; 41 equally spaced time points in [0.01103,0.025].
+Spectral intervals: [rho_2,sigma_2), [rho_3,sigma_3), ...
+rho_2 = 87.70854632582991
+sigma_2 = 159.95351234705336
+rho_3 = 246.39033729596133
+sigma_3 = 648.1636887436922
+
+N=400:
+minimum Q_{rho_3,1}(t) = 381.0240665590837 at t=0.01103
+minimum first-two-band sum = 1570.2496080653523 at t=0.025
+N=800:
+minimum Q_{rho_3,1}(t) = 374.0660505155396 at t=0.01103
+minimum first-two-band sum = 1572.1493165207814 at t=0.025
+
+Representative N=800 values:
+t=0.01103: Q_rho3=374.06605051554; band1=-368.99334493114; band2=2134.3326069421; pair=1765.339262011
+t=0.0145225: Q_rho3=1246.5024303694; band1=-20.43861458616; band2=2458.1898770459; pair=2437.7512624597
+t=0.018015: Q_rho3=1505.268993512; band1=198.04080981223; band2=2112.0343790696; pair=2310.0751888819
+t=0.0215075: Q_rho3=1441.3527846468; band1=318.73686238; band2=1629.4284103934; pair=1948.1652727734
+t=0.025: Q_rho3=1243.0546313201; band1=371.74035468149; band2=1200.4089618393; pair=1572.1493165208
+
+Structural reduction:
+The proved single-positive-to-negative crossing of H implies
+M(u2)<=exp((u2-u1)x0)M(u1), where M(u)=int_0^t exp(u x)H(x)dx.
+Since M(u)=-exp(u t)Q_u(t)/u, Q_{rho_3}(t)>0 implies Q_u(t)>0 for every u>=rho_3.
+Because rho_i>=rho_3 for i>=3, all spectral bands i>=3 contribute positively.
+Thus, for theta=1, the full spectral sign reduces to:
+Q_{rho_3,1}(t)>0 and
+int_[rho_2,sigma_2)Q_{u,1}(t)du/u + int_[rho_3,sigma_3)Q_{u,1}(t)du/u > 0.
+
+STATUS: FINITE-MODE POINT DIAGNOSTIC ONLY.
+The 41-point time grid is not a continuous cover. Characteristic-root/residue interval enclosures, finite-product tail corrections, continuous-time bounds, and the extension to all theta remain open.

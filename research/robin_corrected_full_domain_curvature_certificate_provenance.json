@@ -1,0 +1,61 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "branch_head_before": "02c1f9009c20399f74a1084d911070e09115c538",
+  "execution_environment": "ChatGPT Linux container",
+  "runtime": {
+    "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "interval_digits": 60,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "workers": 5,
+    "gpu": "not used"
+  },
+  "artifact": "Corrected full-domain curvature and strict-log-concavity closure",
+  "status": "PASS_CORRECTED_FULL_DOMAIN_CURVATURE",
+  "report": {
+    "path": "research/ROBIN_CORRECTED_CDF_FULL_DOMAIN_CURVATURE_CERTIFICATE_2026-12-05.md",
+    "git_blob_sha1": "2b2ca8e471d8c9b80b4450d65bef971afb19a005",
+    "sha256": "5b6e6a559ea977f584b463584f00cb4d37010d3941ad3791799b129cc350c859"
+  },
+  "aggregate_output": {
+    "path": "research/robin_corrected_full_domain_curvature_certificate_output.json",
+    "git_blob_sha1": "9e9b495f9bc222742ed3c4dd60002043e8e6a31f",
+    "sha256": "fa3614a5accd57680612e4ef8a89174d20463be1b1de0752747de79bf6c72114"
+  },
+  "dependencies": {
+    "optical_origin_report_git_blob_sha1": "ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md:f0722391340bc6c56b0b998cf111e313cc28cc35",
+    "optical_origin_provenance_git_blob_sha1": "b654c591440aa0968a84d1ba2557f96955858693",
+    "optical_bridge_report_git_blob_sha1": "418cf11f601559432e2c6ee8e40509c97b2a0fa3",
+    "optical_bridge_output_git_blob_sha1": "58d2979ad564f125cb4f492bad2db10b4995df65",
+    "reverse_hazard_report_git_blob_sha1": "c735fd04cf54b83f5c34eec9f094ab868f25de58",
+    "late_delta_report_git_blob_sha1": "8bc1897db1b11a1e0775d37cae8899f69be09b7c",
+    "DRHR_route_report_git_blob_sha1": "c094b829a9d52284b09ea6b32a670ac8dca13d83",
+    "corrected_transfer_audit_git_blob_sha1": "ec08acecec991a0ddb04a4d4f5848eb0e42961f5",
+    "corrected_transfer_check_output_git_blob_sha1": "ed16301d59bfeefb25630aa1396d5bd12fd82735",
+    "corrected_transfer_check_provenance_git_blob_sha1": "b55558ec86da67982c272bf3d9d10f3f7c6c70d5",
+    "DRHR_convolution_closure": "Shaked and Shanthikumar (1994), Stochastic Orders and Their Applications, Academic Press, Corollary 1.B.33"
+  },
+  "new_certificates": {
+    "total_curvature": "robin_capture_curvature_middle_u_cover_provenance.json",
+    "T_shape": "robin_T_component_H2_Xi_corrected_450_panel_certificate_provenance.json",
+    "threshold": "robin_corrected_threshold_bracket_check_provenance.json"
+  },
+  "logical_closure": {
+    "DRHR_convolution_closure": "finite convolutions of zero-inflated exponential factors are DRHR; log-concavity passes to the continuous weak limit",
+    "reverse_hazard_gap": "Delta=h_X_prime-h_T_prime>0 for all t>0",
+    "deduction": "h_T_prime=h_X_prime-Delta<0 for all t>0",
+    "threshold_sign": "g_T=h_T-alpha is positive before the unique root and negative after it"
+  },
+  "result": {
+    "threshold_bracket": [
+      "0.10462124",
+      "0.10462125"
+    ],
+    "curvature_domain": "(0,t_star)",
+    "strict_log_concavity": "(log r)''<0 on (0,t_star)",
+    "physical_capture_difference": "at most two distinct positive-time zeros"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "source": {
+    "path": "research/robin_Dsecond_middle_edge_certificate.py",
+    "git_blob_sha1": "132ad986f690aacee648dced561a45efebc69afa",
+    "chars": 12593,
+    "sha256": "d0e788d833403b28a8d6f3cf650f2326b187ef89ffafda4444f6f30219536fd6"
+  },
+  "input": {
+    "path": "research/robin_Dsecond_middle_edge_input.json",
+    "git_blob_sha1": "0c8beea9ab8d830373d8e62b770fc76f014f4b50",
+    "chars": 1261
+  },
+  "native_output": {
+    "path": "research/robin_Dsecond_middle_edge_output.txt",
+    "git_blob_sha1": "45b884da7b7eac84778de3ee5e7c239774b24d46",
+    "chars": 4883,
+    "sha256": "4c9b2704d0e26bc395f9a1a0e08ce94e350a87b43432f12320739285883bd5e9"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_digits": 70,
+    "interval_digits": 50,
+    "visible_cpu_count": 5,
+    "gpu": "not used",
+    "wall_seconds": 13.861292123794556
+  },
+  "method": {
+    "X_global_characteristic_roots": 102,
+    "X_root_halfwidth": "1e-35",
+    "X_sturm_node_counts_verified": true,
+    "X_density_modes": 100,
+    "Z_right_characteristic_roots": 150,
+    "Z_root_halfwidth": "1e-30",
+    "Z_phase_cells_verified": true,
+    "Z_density_modes": 149,
+    "interval_engine": "mpmath.iv",
+    "Dsecond_method": "first-order Taylor box with C4 and h5 remainder bounds",
+    "box_count": 45,
+    "box_width": "2e-5",
+    "interval": "[1e-4,1e-3]",
+    "gaussian_density_tails_included": true,
+    "derived_roots": "two interval mean-value contractions using full root/residue intervals and certified derivative lower bounds"
+  },
+  "results": {
+    "minimum_box_lower_bound": "1991095.1496308092763201313169577887",
+    "first_box_lower": "1991095.1496308092763201313169577887",
+    "last_box_lower": "157467357.88850534839605890017669473",
+    "all_45_boxes_positive": true
+  },
+  "status": "FULL_CHARACTERISTIC_ROOT_RESIDUE_INTERVAL_TAYLOR_BOX_CERTIFICATE_PASS_ON_1E-4_TO_1E-3",
+  "source_path": "research/robin_Dsecond_1e4_to_1e3_certificate.py",
+  "source_note": "Exact executed source archived under run-specific filename."
+}

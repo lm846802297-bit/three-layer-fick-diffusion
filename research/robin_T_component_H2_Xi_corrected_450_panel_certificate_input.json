@@ -1,0 +1,63 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/robin-cdf-right-wall-transfer-2026-12-05",
+  "target": "R_T<0 on [1225/20449,0.10462125] via H2>0 and Xi_T>0",
+  "benchmark": {
+    "kappa": "4",
+    "widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "diffusion": [
+      "25",
+      "1/4",
+      "1"
+    ],
+    "source": "1/2"
+  },
+  "time_domain": [
+    "1225/20449",
+    "83697/800000"
+  ],
+  "threshold_bracket": [
+    "0.10462124",
+    "0.10462125"
+  ],
+  "definitions": {
+    "A_T": "-h_T_prime",
+    "H2": "h_T_second",
+    "H3": "h_T_third",
+    "g_T": "h_T-alpha",
+    "Xi_T": "A_T^2-g_T*H2",
+    "Xi_T_prime": "-A_T*H2-g_T*H3"
+  },
+  "partition": {
+    "panels": 450,
+    "equal_rational_panels": true,
+    "panel_width": "(83697/800000-1225/20449)/450"
+  },
+  "moment_support": {
+    "orders": [
+      "J0",
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+    ],
+    "nodes": 257,
+    "step": "1/32",
+    "cutoff": 8,
+    "raw_moment_outward_radius": "1.3e-10",
+    "validity": "0.65<=u_T<=4; actual u_T interval is [0.772912011...,1.021428571...]"
+  },
+  "mean_value_acceptance": {
+    "H2_lower": "H2(mid).lower-sup_I|H3|*width/2>0",
+    "Xi_lower": "Xi(mid).lower-sup_I|Xi_prime|*width/2>0"
+  },
+  "acceptance": {
+    "required_panels": 450,
+    "all_H2_lower_bounds_positive": true,
+    "all_Xi_lower_bounds_positive": true
+  }
+}

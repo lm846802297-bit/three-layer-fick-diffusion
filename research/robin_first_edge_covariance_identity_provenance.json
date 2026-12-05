@@ -1,0 +1,38 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifacts": {
+    "research/robin_first_edge_covariance_identity_input.json": "36e20bbec2045322fb2807a016a485aaa601a80f",
+    "research/robin_first_edge_covariance_identity_check.py": "5bd527b06869e6cd694b2d43e873a789fd0607af",
+    "research/robin_first_edge_covariance_identity_check_output.txt": "43d1e34fed7eefa6af5ade2ad6d2c797a5bd9505",
+    "research/ROBIN_FIRST_EDGE_COVARIANCE_THRESHOLD.md": "a322af270e6e595f5356ca6f296f3330f3882a4c"
+  },
+  "arithmetic": {
+    "execution_environment": "ChatGPT Linux container",
+    "Python": "3.13",
+    "SymPy": "installed container version",
+    "execution": "python research/robin_first_edge_covariance_identity_check.py",
+    "GPU": "not used"
+  },
+  "results": {
+    "exact_symbolic_checks": "A-C covariance identity, first-edge numerator covariance threshold, and two equivalent Gamma formulas all simplify identically to zero.",
+    "covariance_identity": "A_theta-C_theta = h_theta*(h_theta-q_theta) + Cov_pi0(q_X,L_theta)",
+    "first_edge_threshold": "N/h_theta = (rho_2+h_theta)*(Cov_pi0(q_X,L_theta)+Gamma_theta)",
+    "Gamma": "r_theta*[h_theta+(rho_2-h_theta)*r_theta/(rho_2+h_theta)]",
+    "score_floor_effect": "q_theta>-rho_2 and r_theta>0 imply Gamma_theta>0."
+  },
+  "literature": {
+    "title": "Asymmetric Covariance Estimates of Brascamp-Lieb Type and Related Inequalities for Log-concave Measures",
+    "authors": [
+      "Eric A. Carlen",
+      "Dario Cordero-Erausquin",
+      "Elliott H. Lieb"
+    ],
+    "year": 2013,
+    "doi": "10.1214/11-AIHP462",
+    "theorem": "One-dimensional p=infinity asymmetric covariance estimate",
+    "url": "https://doi.org/10.1214/11-AIHP462"
+  },
+  "scope": "Exact algebraic reduction is proved. The asymmetric Brascamp-Lieb application requires certification of C_X+C_{Z_theta}>0 on the first-edge zero set; that sign and the final covariance bound remain open.",
+  "status": "EXACT_COVARIANCE_THRESHOLD_PROVED_ABL_ROUTE_IDENTIFIED"
+}

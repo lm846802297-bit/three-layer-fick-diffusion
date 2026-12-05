@@ -1,0 +1,31 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "fix/first-edge-transfer-factor-2026-12-04",
+  "target": "Delta(t)=h_X'(t)-h_T'(t)>0 for 0<t<=1e-4",
+  "exact_parameters": {
+    "beta_T": "1/16",
+    "beta_X": "49/1936",
+    "leading_coefficient": "9/121"
+  },
+  "optical_certificate": {
+    "quantity": "q2_theta=t^2*|ell_theta''|",
+    "uniform_bound": "0.021342004",
+    "validity": "u_theta>=4",
+    "source": "ROBIN_ELASTICITY_OPTICAL_MAINPATH_ANALYTIC_BOUND.md Section 8"
+  },
+  "saddle_bounds": {
+    "u_T_min": "25",
+    "u_X_min": "175/11"
+  },
+  "final_bound": {
+    "coefficient": "0.0743758968884562",
+    "inequality": "Delta(t)>0.0743758968884562/t^3",
+    "endpoint_lower": "7.4375896888e10"
+  },
+  "arithmetic": "exact rational subtraction with decimal outward lower bound",
+  "scope": {
+    "spectral_roots_recomputed": false,
+    "spectral_residues_recomputed": false,
+    "new_time_grid": false
+  }
+}

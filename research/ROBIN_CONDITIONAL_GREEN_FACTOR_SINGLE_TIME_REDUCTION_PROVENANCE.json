@@ -1,0 +1,40 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_CONDITIONAL_GREEN_FACTOR_SINGLE_TIME_REDUCTION.md",
+    "git_blob_sha1": "631edea80791ab17388217460ea7639075e4abc4"
+  },
+  "method": "Exact conditional-score identities and monotonicity on either side of the unique curvature switch.",
+  "results": {
+    "for_t_le_z_theta": "q_theta(t)=E[q_Ztheta(t-U)]>q_Ztheta(t) because q_Ztheta is decreasing on (0,z_theta).",
+    "for_z_theta_lt_t_le_tc": "q_Ztheta(t)<=q_Ztheta(tc), while q_theta(t)>q_X(t)>=q_X(tc).",
+    "sufficient_fixed_time_condition": "q_X(t_c)>sup_{theta:z_theta<t_c} q_Ztheta(t_c); parameters with z_theta>=t_c are already covered by the decreasing-score case.",
+    "consequence": "H_{t,theta}(u)>0 for all 0<u<t<=tc; the q_theta'' integral reduces to one signed-area comparison at the unique D zero.",
+    "parameter_derivative_identity": "Endpoint-regular generator identity: partial_theta q_Ztheta(t)=f_theta(t)^(-1) int_0^t f_theta(s) [(q_Ztheta(s)-q_Ztheta(t))/(t-s)] Lambda_Z(t-s) ds, with Lambda_Z=x Pi_Z.",
+    "spectral_frequency_kernel": "Under the one-minimum assumption on q_Ztheta and q_Ztheta(t)<0<q_Ztheta'(t), J_ttheta(u)=int f(s)(q(s)-q(t)) exp[-u(t-s)]ds has exactly one positive-to-negative crossing in u. Parameter derivative is the spectral interval sum sum_i int_{rho_i}^{sigma_i}J(u)du.",
+    "tail_score_ordering": "For each fixed theta<1, Watson inversion at the rightmost branch point gives q_Ztheta(t)=-rho2+(theta-1)/t+O(t^-2), hence below -rho2 eventually. For theta=1, A2,A3>0 gives approach from below. Conditional on the unique curvature switch, q_Ztheta is strictly increasing after z_theta, hence q_Ztheta(t)<-rho2 for every finite t>z_theta.",
+    "base_score_margin": "q_X(t_c)>-46>-rho2, using q_X(0.0231)>-45.665, q_X'(0.0231)<0.21, q_X''>0, and t_c>0.",
+    "endpoint_gap": "The required endpoint ordering q_X(t_c)>sup_{theta:z_theta<t_c}q_Ztheta(t_c) follows from the tail score bound, conditional only on the one-zero property of C_theta."
+  },
+  "existing_endpoint_evidence": {
+    "qX_at_0_0231_interval": "[-45.66486751306323,-45.66486751306322]",
+    "z1_curvature_zero_interval": "(0.01102,0.01103)",
+    "z1_score_at_0_023_exploratory": -97.0805,
+    "small_theta_limit": "q_PiZ(tc)<=-rho2",
+    "rho2": 87.7085463258299
+  },
+  "limitations": [
+    "The theta=1 score value is exploratory, not an interval certificate.",
+    "The small-theta limit uses a fixed-t one-large-jump density limit and is not a uniform theta bound.",
+    "No interpolation monotonicity/convexity theorem for q_Ztheta(tc) has been proved.",
+    "The one-zero property of C_theta has not been established uniformly in theta.",
+    "The final signed-area inequality remains open.",
+    "The uncompensated split into a covariance and a separate E[Pi_Z(t-S)] term is divergent at S=t and is explicitly excluded; use the compensated formula (8.2)."
+  ],
+  "computation": "No numerical computation or spectrum recomputation performed.",
+  "open_items": [
+    "Prove the one-zero property of C_theta uniformly over 0<theta<=1.",
+    "Prove the final signed-area inequality int_{u_D}^t H D > int_0^{u_D} H|D|."
+  ]
+}

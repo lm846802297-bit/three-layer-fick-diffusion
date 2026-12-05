@@ -1,0 +1,22 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/Dprime-origin-certificate-2026-11-30",
+  "artifact": {
+    "path": "research/ROBIN_INTERPOLATION_CURVATURE_HISTORY_WEIGHT_FINITE_TIME_BOUND.md",
+    "git_blob_sha1": "34ae5efc6ba45b6cb89d407a95fe8bcdae35c1ae"
+  },
+  "method": "Monotonicity of the pre-switch score, a first Robin spectral-band lower bound for the Levy density, and monotonicity of the cumulative history weight I(r).",
+  "results": {
+    "density_ratio_lower_bound": "f_theta(z-x)/f_theta(z) >= exp(-r [q_theta(z-r)]_+) for x in [r/2,r].",
+    "score_gap_lower_bound": "A(x)>=q_theta(z-r/2)-q_theta(z) on [r/2,r].",
+    "levy_band_lower_bound": "Pi_Z(x)>= (sigma2-rho2) exp(-sigma2 r) for 0<x<=r.",
+    "finite_time_history_bound": "I(r)>= (r/2)(sigma2-rho2)[q_theta(z-r/2)-q_theta(z)] exp(-r(sigma2+[q_theta(z-r)]_+)).",
+    "propagated_variance_bound": "int_0^z I(r)V_Pi(r)dr >= I(r0) int_{r0}^z V_Pi,lower(r)dr."
+  },
+  "limitations": [
+    "The score values in the finite-time bound require interval enclosures uniformly in theta.",
+    "The negative endpoint contribution requires an upper bound or interval enclosure for I(z).",
+    "The final zero-motion inequality and tangential zero-pair exclusion remain open."
+  ],
+  "computation": "Pure analytic derivation; no spectral roots recomputed and no numerical scan."
+}

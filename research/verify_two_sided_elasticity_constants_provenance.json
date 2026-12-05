@@ -1,0 +1,9 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/robin-continuation-2026-12-02",
+  "source": {"path":"research/verify_two_sided_elasticity_constants.py","sha256":"318d1b967cf6fca5b69ecedd41459c951eefb316eef4503deede12214726482a"},
+  "output": {"path":"research/verify_two_sided_elasticity_constants_output.txt","sha256":"ec0aca603d965d52005bc67e1342675d83d04d75d8efb7f52bd1f5b88f8fde84"},
+  "runtime": {"python":"3.13.5","platform":"Linux-6.18.64-x86_64-with-glibc2.41","arithmetic":"fractions.Fraction exact rational arithmetic"},
+  "results": {"p":"29/10","q":"16/5","lemma_margin":"6/19","optical_e_lower":"94987/32000","optical_e_upper":"48000/15739"},
+  "scope": "exact algebraic verification of the sufficient-constant margin and conditional optical e enclosure; it does not certify the transfer-jet bounds q2 and q3"
+}

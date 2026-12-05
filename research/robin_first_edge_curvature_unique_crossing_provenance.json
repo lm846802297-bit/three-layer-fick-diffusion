@@ -1,0 +1,49 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "artifact": {
+    "path": "research/ROBIN_FIRST_EDGE_CURVATURE_UNIQUE_CROSSING.md",
+    "git_blob_sha": "350efc1da2a28bd988941397b9d700e0e9a627ec"
+  },
+  "dependencies": [
+    {
+      "path": "research/ROBIN_SPECTRAL_EDGE_MOMENT_TEST_AND_UNIFORM_LATE_TIME_PROOF.md",
+      "git_blob_sha": "86afd1a191717e34a3b1c9946d29dc1d3670524a",
+      "role": "spectral-edge moment reduction and uniform late-time positivity"
+    },
+    {
+      "path": "research/ROBIN_CONDITIONAL_AGE_LEVY_TAIL_SIGN_REDUCTION.md",
+      "role": "conditional-age primitive and one-crossing criterion"
+    },
+    {
+      "path": "research/ROBIN_SHORT_TIME_REFLECTION_CERTIFICATE.md",
+      "role": "optical short-time expansion framework"
+    }
+  ],
+  "updated_route": {
+    "path": "research/ROBIN_REVERSE_HAZARD_CONVEXITY_ROUTE.md",
+    "git_blob_sha": "b2f7adc69919de22f8c6d3b40b482dcee003467f"
+  },
+  "index": {
+    "path": "research/FOLLOWUP_INDEX.md",
+    "git_blob_sha": "a8e4edea7d6c92931106447d46df421b48d9e08a"
+  },
+  "established": [
+    "At a zero of Q=R'' the exact derivative is u[(u+h)h''-2A^2]/[(u+h)^2+A].",
+    "A differentiated optical saddle gives Q_{u,theta}(t)=-2u/beta_theta+O(t) for fixed u as t tends to zero.",
+    "The uniform first-pole expansion gives Q_{u,theta}(t)>0 for sufficiently large t uniformly over u>=rho_2 and theta in [0,1].",
+    "If h_theta<rho_2 and log h_theta is convex, every zero of Q_{rho_2,theta} is an upward crossing."
+  ],
+  "open": [
+    "Prove log-convexity of h_theta on the region h_theta<rho_2 for the full Robin interpolation.",
+    "Prove the differentiated optical saddle remainder uniformly in theta if a common short-time interval is needed.",
+    "Prove the one-crossing property of H_{theta,t} and apply the spectral-edge moment test."
+  ],
+  "computation_scope": {
+    "new_numerical_computation": false,
+    "spectrum_recomputed": false,
+    "time_grid_scan": false,
+    "interval_certificate": false
+  },
+  "status": "Conditional unique-crossing theorem established; its log-convexity premise and the H single-crossing theorem remain open."
+}

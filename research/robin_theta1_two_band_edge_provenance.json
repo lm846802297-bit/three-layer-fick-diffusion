@@ -1,0 +1,55 @@
+{
+  "runtime": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cpu": "AMD EPYC 9V74; 5 visible vCPUs",
+    "gpu": "not used",
+    "arithmetic": "60-digit mpmath root/residue construction; NumPy float64 band quadrature"
+  },
+  "artifacts": {
+    "source": {
+      "path": "robin_theta1_two_band_edge_diagnostic.py",
+      "sha256": "35310f2492e5965abc14b9921d57cf02c61aada8cafd4995e79b02f22ddbf427",
+      "git_blob_sha1": "c5d733d13116b5f76b17695b4de714e883084afd"
+    },
+    "input": {
+      "path": "robin_theta1_two_band_edge_input.json",
+      "sha256": "32dc05a4590cdb956fba6908f5289e3f38757f0504483b8111964054c2111757",
+      "git_blob_sha1": "df8e383e6073396858b79f6db5bd6e3b5d968a66"
+    },
+    "output": {
+      "path": "robin_theta1_two_band_edge_output.txt",
+      "sha256": "b82b14ce19731541d9f9c6c2a6eb071a8d8df2e14dbf847ffdc89369702d452b",
+      "git_blob_sha1": "d5bcb2e5fb69a581f7f08ea2ca62559e323f7eba"
+    }
+  },
+  "dependencies": {
+    "spectral_builder": "robin_theta1_lowband_spectral_diagnostic.py",
+    "spectral_builder_sha256": "88b6d9bbb339a65fc6cfd90bfa13072ff29492d5066a43a8b757c5d9d94e82d6",
+    "spectral_builder_git_blob_sha1": "989b6105be3477e22d799f414d2cfe2a2069163e"
+  },
+  "results": {
+    "rho_2": "87.70854632582991",
+    "sigma_2": "159.95351234705336",
+    "rho_3": "246.39033729596133",
+    "sigma_3": "648.1636887436922",
+    "N400_min_Q_rho3": "381.0240665590837",
+    "N400_min_two_band_sum": "1570.2496080653523",
+    "N800_min_Q_rho3": "374.0660505155396",
+    "N800_min_two_band_sum": "1572.1493165207814"
+  },
+  "scope": {
+    "diagnostic_domain": "theta=1; 41 time points on [0.01103,0.025]",
+    "established": "finite-mode point diagnostics only",
+    "not_established": [
+      "continuous time enclosure",
+      "outward root/residue intervals",
+      "infinite-product residue correction",
+      "all-theta weighted spectral integral sign",
+      "final capture-rate unimodality theorem"
+    ]
+  }
+}

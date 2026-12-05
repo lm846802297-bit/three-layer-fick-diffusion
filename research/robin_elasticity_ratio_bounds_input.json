@@ -1,0 +1,9 @@
+{
+  "benchmark": "frozen kappa=4 static equal-resistance three-layer Robin model",
+  "target": {"theta":["0","1"],"time":["0","0.025"],"saddle_wedge":"u >= (7/22 + 2*theta/11)/(2*sqrt(0.025)), u <= 4","quantity":"e_theta(t)=kappa3/(-kappa2)=t*(-A_theta'/A_theta)","bounds":["2.9","3.2"]},
+  "sufficient_condition": {"p":"29/10","q":"16/5","condition":"1<p and q<2*(p-1)","margin":"2-q/(p-1)=6/19","consequence":"Xi_theta,t'(x)<0 and H_theta,t has one positive-to-negative crossing"},
+  "cdf_contour": {"gaussian_step":"1/32","cutoff":"8","power":0,"moment_orders":[0,1,2,3],"outward_radius_per_moment":"1.3e-10","error_majorant":"2e4*(20+abs(Re(y)))^10"},
+  "subdivision": {"theta_pieces":32,"u_pieces":32,"u_initial_range":["1","4"],"max_depth":28,"workers_default":4},
+  "acceptance":"every terminal Arb box intersecting the theorem wedge has J0>0, kappa2<0, kappa3>0 and 2.9<kappa3/(-kappa2)<3.2",
+  "optical_tail":{"region":"u>=4","required_q2":"t^2*abs(ell'')<0.022","required_q3":"t^3*abs(ell''')<0.013","predicted_e_enclosure":["2.968","3.050"],"status":"complete reflected transfer factors still need certification"}
+}

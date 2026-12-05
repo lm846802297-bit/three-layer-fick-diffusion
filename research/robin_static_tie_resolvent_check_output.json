@@ -1,0 +1,38 @@
+{
+  "benchmark": {
+    "kappa": "4",
+    "widths": ["25/66", "4/33", "1/2"],
+    "diffusion": ["25", "1/4", "1"],
+    "source": "x0=1/2"
+  },
+  "spectral_parameters": {
+    "lambda1": "5.851534163839626930458681828741978852",
+    "lambda2": "15.801123064644832825147229497489063318",
+    "L1": "14.233087227404841478236184691341946772",
+    "alpha=lambda2-L1": "1.5680358372399913469110448061471165468"
+  },
+  "resolvent": {
+    "B_R(z)": "8 Y_L(z)/(P_L(z)Y_R(z)+Y_L(z)P_R(z))",
+    "multiplier": "(1+z/lambda1)(1+z/lambda2)/(1+z/L1)",
+    "shift": "z=s-lambda2",
+    "cdf_laplace_transform": "density_transform(s)/s",
+    "normalization": "overall positive constant omitted; cancels in f_T/F_T"
+  },
+  "root": "0.104621244272626653168192274368849325977121",
+  "checks": [
+    {"t":"0.10462124427262","dehoog_gap":"4.06520063210518909350856384019e-13","cohen_gap":"4.06520063210518909350856384019e-13"},
+    {"t":"0.10462124427262665316819227436885","dehoog_gap":"0.0","cohen_gap":"0.0"},
+    {"t":"0.10462124427264","dehoog_gap":"-8.15514466691967260375410118945e-13","cohen_gap":"-8.15514466691967260375410118945e-13"},
+    {"t":"0.115214306249","dehoog_gap":"-0.527293977483094106070203733612","cohen_gap":"-0.527293977483094106070203733612"},
+    {"t":"0.115214316249","dehoog_gap":"-0.527294377711861656414815122468","cohen_gap":"-0.527294377711861656414815122468"},
+    {"t":"0.115214326249","dehoog_gap":"-0.527294777940471230620167720163","cohen_gap":"-0.527294777940471230620167720163"}
+  ],
+  "methods": ["direct hyperbolic transfer matrix", "mpmath inverse Laplace: de Hoog", "mpmath inverse Laplace: Cohen"],
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "mpmath": "1.3.0",
+    "mp_dps": 65,
+    "gpu": "not used"
+  }
+}

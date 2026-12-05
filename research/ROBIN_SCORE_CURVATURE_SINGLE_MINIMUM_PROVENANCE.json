@@ -1,0 +1,35 @@
+{
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/two-parameter-spectral-bridge-2026-11-27",
+  "base_commit": "a0dcc9544bbdd3a1d8a6c9a3129915d830e8ae5a",
+  "artifact": {
+    "path": "research/ROBIN_SCORE_CURVATURE_SINGLE_MINIMUM.md",
+    "sha256": "544d137d148991f6373671b85fe8ccbb7964615fc931d616fbdc1b770de9ed45"
+  },
+  "inputs": [
+    {
+      "path": "research/ZC_DENSITY_CURVATURE.md",
+      "sha256": "fd40db8509e499ccfeb312b7870958ae1e2d3be3c488479baea688f248acc0d8"
+    },
+    {
+      "path": "research/ROBIN_SPECTRAL_RENEWAL_KERNEL_AND_REVERSE_HAZARD_COMPARISON.md",
+      "sha256": "74b3c937823f3ed2649f31a3102beced5f0f23a33b183800c97269d08ac8611e"
+    }
+  ],
+  "method": "Analytic derivation: inverse-Laplace residue expansion, pairwise symmetrization of f f''-(f')^2, exact residue-sign counting, and Weyl counting at the right half-spectrum poles.",
+  "computation": "No numerical computation, spectral-root solve, or scan was performed. Existing Weyl asymptotics and certified spectral ordering were reused.",
+  "literature": [
+    {
+      "reference": "U. Sumita and Y. Masuda, Classes of probability density functions having Laplace transforms with negative zeros and poles, Advances in Applied Probability 19 (1987), 632-651",
+      "doi": "10.2307/1427410"
+    },
+    {
+      "reference": "B. G. Hansen, On Log-Concave and Log-Convex Infinitely Divisible Sequences and Densities, Annals of Probability 16 (1988), 1832-1839",
+      "doi": "10.1214/aop/1176991600"
+    },
+    {
+      "reference": "J. Keilson, Log-concavity and log-convexity in passage time densities of diffusion and birth-death processes, Journal of Applied Probability 8 (1971), 391-398",
+      "doi": "10.2307/3211909"
+    }
+  ]
+}

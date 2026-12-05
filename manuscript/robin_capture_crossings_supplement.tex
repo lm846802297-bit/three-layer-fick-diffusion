@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\title{Supplementary Material: Corrected Curvature Certificates}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Exact curvature identities}
+
+With \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), define
+\[
+\Delta=h_X'-h_T',\qquad
+R_T=(\log(h_T-\alpha))'',\qquad
+R_X=-(\log(h_X+\beta))''.
+\]
+Then
+\[
+(\log r)''=-\Delta+\mathcal R,\qquad
+\mathcal R=R_T+R_X.
+\]
+The sign certificate is
+\[
+\Delta(t)>0\quad(t>0),\qquad
+\mathcal R(t)<0\quad(0<t<t_\star).
+\]
+
+For the T component, set
+\[
+A_T=-h_T',\quad H_2=h_T'',\quad H_3=h_T''',
+\quad g_T=h_T-\alpha,\quad
+\Xi_T=A_T^2-g_TH_2.
+\]
+Direct differentiation yields
+\[
+A_T'=-H_2,\qquad
+\Xi_T'=-A_TH_2-g_TH_3,\qquad
+g_T(t)=\int_t^{t_\star}A_T(s)\,ds.
+\]
+Thus \(A_T>0\), \(H_2>0\), and \(\Xi_T>0\) imply
+\[
+R_T=-\frac{\Xi_T}{g_T^2}<0.
+\]
+
+\section{Corrected full-domain curvature ledger}
+
+The right-wall CDF transfer uses the logarithmic term
+\[
+-\log(1+ve_3).
+\]
+The corrected interval support is checked against the exact hyperbolic right-wall resolvent at four points. The threshold is independently reproduced by de Hoog and Cohen inverse-Laplace inversion:
+\[
+t_\star=0.104621244272626653168192274368849325977121\ldots,
+\qquad
+0.10462124<t_\star<0.10462125.
+\]
+
+The final-curvature component is covered by the following adjacent intervals.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\toprule
+Interval & Method & Certified bound\\
+\midrule
+\((0,1/6400]\) & Corrected all-order optical-origin estimate & \(\mathcal R<-798.56\)\\
+\([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathcal R<-256.1658530\)\\
+\([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathcal R<-445.3382252\)\\
+\([1/256,1225/20449]\) & 778-box corrected-CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
+\([1225/20449,t_\star)\) & 450-panel T-shape cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 778-box cover has zero failed boxes. Its exact common saddle parameter is
+\[
+u_T=\frac{1}{4\sqrt t},\qquad u_X=\frac{7}{11}u_T.
+\]
+The moment error radius \(1.3\times10^{-10}\) is certified for \(0.65\le u\le4\). Hence the direct total-curvature interval ends at
+\[
+u_X=\frac{13}{20}
+\quad\Longleftrightarrow\quad
+t=\frac{1225}{20449}.
+\]
+The 450-panel T-only calculation uses \(u_T\in[0.772912011\ldots,1.021428572\ldots]\), entirely inside the same validity domain. All 450 panels pass both mean-value inequalities. At the upper threshold-bracket endpoint,
+\[
+A_T>61.1017112.
+\]
+Together with \(A_T'=-H_2<0\), this establishes \(A_T>0\) to the left of the endpoint and therefore \(g_T(t)>0\) for \(t<t_\star\).
+
+\section{Reverse-hazard gap}
+
+The independent full-half-line certificate for \(\Delta=h_X'-h_T'\) uses the following coverage:
+\[
+\begin{array}{c|l}
+(0,10^{-4}] & \Delta\ge 0.0743758968884562/t^3\\
+\left[10^{-4},0.0015\right] & 273\text{ geometric rational panels}\\
+\left[0.0015,0.025\right] & 108\text{ adaptive rational panels}\\
+\left[0.025,0.070\right] & 180\text{ uniform rational panels}\\
+\left[0.070,\infty\right) & \text{late scalar comparison}
+\end{array}
+\]
+The late scalar comparison is recorded as \(\mathcal D(0.035)>16.6704063459\). No spectral roots or residues were recomputed for the corrected CDF transfer audit; the existing interval spectral certificates are reused.
+
+The min--max principle gives \(\lambda_{i+1}\le R_i\) for every \(i\ge2\). To see this, extend the first left-half Robin--Dirichlet eigenfunction and the first \(i\) right-half Robin--Dirichlet eigenfunctions by zero across the midpoint. They span an \((i+1)\)-dimensional subspace of the full quadratic-form domain. Since \(L_1<R_1\le R_i\), every Rayleigh quotient on this subspace is at most \(R_i\), so \(\lambda_{i+1}\le R_i\).
+
+With \(c=\lambda_2\), put \(\eta_i=\lambda_{i+1}-c\) and \(\rho_i=R_i-c\). Then \(0<\eta_i\le\rho_i\), and each normalized factor of the tilted product for \(X_c\) has the exact representation
+\[
+\frac{1+s/\rho_i}{1+s/\eta_i}
+=\frac{\eta_i}{\rho_i}
++\left(1-\frac{\eta_i}{\rho_i}\right)\frac{\eta_i}{s+\eta_i}.
+\]
+Thus each factor is a zero-inflated exponential law, and \(X_c\) is a weak limit of their finite convolutions. Each factor has a log-concave CDF. The DRHR convolution-closure theorem gives log-concavity of the CDF of every finite convolution (Shaked and Shanthikumar, 1994, Corollary 1.B.33); pointwise passage to the continuous weak limit preserves log-concavity. Hence \(h_X^{\prime}(t)\le0\). Combining this with \(\Delta=h_X^{\prime}-h_T^{\prime}>0\) yields
+\[
+h_T'(t)=h_X'(t)-\Delta(t)<0\qquad(t>0).
+\]
+Thus \(g_T=h_T-\alpha\) is strictly decreasing, and the certified threshold bracket determines its unique zero and the sign of \(g_T\) on either side.
+
+\section{Interval arithmetic and moment support}
+
+The corrected CDF moment support uses 257 Gaussian nodes, step \(1/32\), cutoff 8, and an outward raw-moment radius \(1.3\times10^{-10}\). The support's logarithmic transfer term is \(-\log(1+ve_3)\). The direct total-curvature cover uses \(13/20\le u_X\le u_T\le4\); the T-only bridge uses its stated \(u_T\) interval.
+
+\section*{Reference}
+Shaked, M., and J. G. Shanthikumar (1994). \emph{Stochastic Orders and Their Applications}. Academic Press, San Diego, Corollary 1.B.33.
+
+\end{document}
