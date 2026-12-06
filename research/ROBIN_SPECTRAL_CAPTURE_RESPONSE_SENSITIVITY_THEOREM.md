@@ -364,21 +364,39 @@ Hence
 }
 \tag{9.2}
 \]
-For the moving interface \(z\), differentiation of the form with fixed domain \(H^1(0,1)\) gives the exact shape derivative
+The moving interface \(z\) is a transmission-shape parameter. The derivative trace \(u'(z)\) is generally discontinuous, so the shape derivative must be expressed using the continuous flux
 \[
-V_z[u,v]=(D_1-D_2)u'(z)v'(z).
+J_u(z)=D_1u'(z-)=D_2u'(z+).
 \]
-Consequently,
+For piecewise smooth transmission functions, differentiating the two layer integrals at the moving interface gives
+\[
+\boxed{
+V_z^{\rm shape}[u,v]
+=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z).
+}
+\tag{9.3a}
+\]
+This is the Hadamard derivative of the transmission form, evaluated on heat-kernel sections for positive time. The corresponding kernel sensitivity is
 \[
 \boxed{
 \partial_zK_\theta(t;x,y)
-=-(D_1-D_2)\int_0^t
-\partial_\xi K_\theta(t-s;x,z)
-\partial_\xi K_\theta(s;z,y)\,ds.
+=-\left(\frac1{D_1}-\frac1{D_2}\right)
+\int_0^t
+J_{K_\theta(t-s;x,\cdot)}(z)
+J_{K_\theta(s;\cdot,y)}(z)\,ds.
 }
 \tag{9.3}
 \]
-The interface derivatives are the one-dimensional transmission-shape derivative; continuity of the flux is built into the form domain and no additional interface term is omitted.
+Equivalently, the interface shape derivative of a simple eigenvalue is
+\[
+\boxed{
+\partial_z\lambda_n
+=\left(\frac1{D_1}-\frac1{D_2}\right)
+J_{\phi_n}(z)^2.
+}
+\tag{9.3b}
+\]
+The flux formulation is essential: replacing the two one-sided derivative traces by a single \(u'(z)\) is incorrect when \(D_1\ne D_2\).
 
 Integrating the boundary flux gives the exact capture-response sensitivities:
 \[
@@ -414,10 +432,12 @@ D_z(x)=D_1\mathbf1_{(0,z)}(x)
 +D_2\mathbf1_{(z,1/2)}(x)
 +D_3\mathbf1_{(1/2,1)}(x),
 \]
-so differentiation under the form integral gives
+so the moving-interface shape derivative on transmission-smooth functions is
 \[
-\partial_zq_z[u,v]=(D_1-D_2)u'(z)v'(z).
+\partial_zq_z^{\rm shape}[u,v]
+=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z),
 \]
+with the common flux \(J_u(z)=D_1u'(z-)=D_2u'(z+)\). The derivative is understood in the transmission-shape sense, not as a bounded derivative of the form on all of \(H^1(0,1)\).
 The standard Duhamel identity for a differentiable self-adjoint form family is
 \[
 \partial_\alpha e^{-tH_\theta}
