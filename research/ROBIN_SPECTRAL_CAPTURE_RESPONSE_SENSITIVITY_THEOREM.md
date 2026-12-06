@@ -368,7 +368,7 @@ The moving interface \(z\) is a transmission-shape parameter. The derivative tra
 \[
 J_u(z)=D_1u'(z-)=D_2u'(z+).
 \]
-For piecewise smooth transmission functions, differentiating the two layer integrals at the moving interface gives
+For transmission solutions, differentiating the continuity and flux conditions at the moving interface and applying the Green identity gives
 \[
 \boxed{
 V_z^{\rm shape}[u,v]
