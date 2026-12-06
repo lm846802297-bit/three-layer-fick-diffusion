@@ -1,0 +1,53 @@
+# Robin parameter theory: theorem index
+
+This bundle collects the analytic parameter theory for the three-layer Fick--Robin cumulative-capture problem. It is a theory-only PR: it introduces no new numerical interval claim and does not alter the JPA manuscript.
+
+## Main results
+
+1. [Static-imbalance classification theorem](ROBIN_STATIC_IMBALANCE_CROSSING_THEOREM.md)  
+   Reduces the one-/two-crossing classification to the filtered-response level-set bound, a short-time sign, and strict late-time monotonicity. The static resistance imbalance determines whether the late crossing exists.
+
+2. [Reactivity monotonicity and root-motion theorem](ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md)  
+   Uses exponential boundary-local-time thresholds to derive exact all-order response derivatives. The capture difference is completely monotone in the right reactivity after a sign change, and has the symmetric property in the left reactivity. It gives strict root-motion directions, the exact second-order remainder, Robin eigenvalue sensitivities, and the two-term logarithmic escape expansion.
+
+3. [Static-tie hypersurface and multiparameter escape theorem](ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md)  
+   Gives the equal-resistance hypersurface and its full six-coordinate gradient. The static capture imbalance is a normal coordinate, and a transverse path through the hypersurface produces logarithmic escape of the late root.
+
+4. [Principal-eigenvalue concavity theorem](ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md)  
+   Proves that, at fixed interface position, the principal Robin eigenvalue is strictly increasing and jointly concave in the three layer diffusivities and two wall reactivities. It gives Hellmann--Feynman and spectral second-derivative formulas.
+
+5. [Spectral capture-response sensitivity theorem](ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md)  
+   Differentiates the full physical capture response through its static term, eigenvalues, and modal coefficients, then gives first- and second-order implicit sensitivity formulas for simple crossing times.
+
+## Logical structure
+
+The proof architecture is
+\[
+\text{local-time order}
+\Longrightarrow
+\text{all-order reactivity response}
+\Longrightarrow
+\text{root-motion signs},
+\]
+and
+\[
+\text{spectral perturbation}
+\Longrightarrow
+\text{capture-response derivatives}
+\Longrightarrow
+\text{crossing-time derivatives}.
+\]
+The static resistance formula supplies the bifurcation surface and the late-root asymptotics.
+
+## Review gate
+
+Before these notes are treated as a merged theorem package, review:
+
+- the normalization of boundary local time against the Robin flux convention;
+- strict positivity of the local-time expectations for every \(t>0\);
+- the quadratic-form domain and spectral perturbation formulas;
+- termwise parameter differentiation of the modal series on compact positive-time intervals;
+- the generalized Rolle multiplicity argument in the static-imbalance theorem;
+- the uniform spectral remainder needed for the two-term late-root expansion.
+
+The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice certificate remains archived separately in the research branch. The wider \(10^{-10}\) candidate remains subject to its own reproducibility audit. Neither numerical result is upgraded by this theory-only bundle.
