@@ -68,15 +68,10 @@ This strict optical gap is the short-time ordering condition used below.
 
 **Theorem (local one-/two-reversal classification).** There exists an open neighborhood \(U\) of \(\theta_0\) in the six-dimensional parameter space such that, for every \(\theta\in U\), the following statements hold.
 
-1. Normalize the cumulative captures by their eventual values,
+1. Set \(P_L=A_L\), \(P_R=A_R\), and define the physical first-mode filters
    \[
-   F_L=\frac{A_L}{A_L(\infty)},\qquad
-   F_R=\frac{A_R}{A_R(\infty)},
-   \]
-   and define
-   \[
-   G_L=F_L+\frac{F_L'}{\lambda_1(\theta)},\qquad
-   G_R=F_R+\frac{F_R'}{\lambda_1(\theta)},\qquad
+   G_L=P_L+\frac{P_L'}{\lambda_1(\theta)},\qquad
+   G_R=P_R+\frac{P_R'}{\lambda_1(\theta)},\qquad
    r_\theta(t)=\frac{G_R'(t;\theta)}{G_L'(t;\theta)}.
    \]
    The ratio \(r_\theta\) has exactly one positive component. Its right endpoint \(t_\star(\theta)\) is a simple zero, and \(r_\theta\) has a unique nondegenerate maximum \(t_m(\theta)\) on that component. Both \(t_\star\) and \(t_m\) depend smoothly on \(\theta\).
@@ -235,6 +230,17 @@ Choose the common short and late cutoffs from Sections 4 and 5. On the remaining
 Away from small disjoint neighborhoods of the reference maximum, the reference sign of \(r'\) is strict and has a positive compact minimum in absolute value. Near the maximum, \(r_{\theta_0}''<0\), so this strict concavity persists locally and gives exactly one critical point. Similarly, the simple zero of \(r_{\theta_0}\) persists by the implicit-function theorem, with its crossing direction unchanged. The short- and late-time estimates exclude additional positive components. This proves the unique positive lobe and its nondegenerate maximum throughout a sufficiently small \(U\).
 
 For the physical difference, the short-time estimate gives a uniform positive sign. On the compact interval away from \(\tau_0\), the baseline sign is strict and persists. Near \(\tau_0\), the implicit-function theorem and \(\Delta_{\theta_0}'(\tau_0)<0\) give exactly one simple finite-time zero \(\tau_1(\theta)\). By construction, \(\Delta_\theta(T)<0\) for a common late cutoff \(T\).
+
+The first-mode identity
+\[
+\frac{d}{dt}\!\left(e^{\lambda_1t}\Delta_\theta(t)\right)
+=\lambda_1e^{\lambda_1t}(G_L-G_R)
+\]
+and \(G_L'>0\) give
+\[
+(G_L-G_R)'=G_L'(1-r_\theta).
+\]
+A single-peaked positive component of \(r_\theta\) makes the level equation \(r_\theta=1\) have at most two positive solutions. Since \(G_L(0)=G_R(0)=0\), two applications of Rolle's theorem imply that \(\Delta_\theta\) has at most two positive-time zeros.
 
 Section 5 shows that \(\Delta_\theta\) is strictly increasing on \([T,\infty)\). It increases from a negative value to its limit \(d_\infty(\theta)\). Therefore:
 - if \(d_\infty(\theta)\le0\), it has no further finite zero;
