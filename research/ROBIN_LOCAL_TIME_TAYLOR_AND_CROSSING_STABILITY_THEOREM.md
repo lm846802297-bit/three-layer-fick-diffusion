@@ -29,6 +29,29 @@ Hence
 \tag{1.2}
 \]
 
+### 1.1 Exact normalization of the boundary local time
+
+Let \(X_t\) be the conservative reflected diffusion associated with the Neumann Dirichlet form
+\[
+\mathcal E_0(u,v)=\int_0^1D(x)u'(x)v'(x)\,dx
+\]
+on \(L^2(0,1)\). Normalize its boundary local times \(L^L,L^R\) to have Revuz measures \(\delta_0,\delta_1\), respectively, relative to Lebesgue measure. The Robin Feynman--Kac multiplicative functional
+\[
+\exp[-\kappa_LL_t^L-\kappa_RL_t^R]
+\]
+then has associated quadratic form
+\[
+\mathcal E_{\boldsymbol\kappa}(u,v)
+=\mathcal E_0(u,v)
++\kappa_Lu(0)v(0)+\kappa_Ru(1)v(1).
+\]
+Integration by parts identifies its operator with \(H=-(Du')'\), continuity of \(u\) and \(Du'\) at the internal interfaces, and the exterior conditions
+\[
+D(0)u'(0)=\kappa_Lu(0),\qquad
+D(1)u'(1)=-\kappa_Ru(1).
+\]
+Thus the threshold convention in (1.1) uses exactly the Robin coefficients in the Fick--Robin boundary flux law, with no additional diffusivity factor. Independent unit exponential thresholds \(E_L,E_R\) are the standard exponential-clock representation of the same multiplicative functional.
+
 ## 2. All-order derivative theorem
 
 **Theorem 1 (all-order Robin response and derivative bound).** For every integer \(n\ge1\), every \(t>0\), and every \(\kappa_R>0\),
