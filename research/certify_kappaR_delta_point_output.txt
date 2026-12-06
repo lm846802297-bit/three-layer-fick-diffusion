@@ -1,4 +1,8 @@
-quadrature [-0.004674207478034812, -0.004674207478034812]
-alias [0.0, 0.0] tail [1.2e-128, 1.2e-128]
-Delta(0.07) enclosure [-0.004674208940, -0.004674206016]
-PASS Delta(0.07)<0
+Outward-rounded summary of the direct contour interval run.
+Parameter interval: kappa_R in [4-1e-12, 4+1e-12].
+Evaluation time: t=0.07.
+Contour quadrature value: approximately -0.004674207478034812.
+Alias error < 1e-50; truncation error < 1.3e-128.
+Final outward enclosure:
+-0.004674209 < Delta(0.07;kappa_R) < -0.004674206.
+PASS Delta(0.07)<0.
