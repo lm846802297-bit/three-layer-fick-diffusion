@@ -334,3 +334,78 @@ so
 \tag{9.3}
 \]
 Thus increasing \(z\) at the benchmark simultaneously increases the static left-capture advantage and widens the short-time optical advantage of the left branch. The finite-time derivative \(\partial_z\Delta(t)\) remains governed by the signed Duhamel correlation (3.3); its sign is determined by that time-dependent kernel expression.
+
+
+## 10. Uniform integrability of the triangular Duhamel kernels
+
+Let \(Q\) be a compact admissible parameter box with
+\[
+0<D_{\min}\le D_j\le D_{\max},\qquad
+z_{\min}\le z\le z_{\max}<1/2,
+\]
+and Robin coefficients in a compact positive interval. Uniform one-dimensional transmission heat-kernel estimates give constants \(C,c>0\), depending only on \(Q\) and a fixed \(T<\infty\), such that for \(0<u\le T\),
+\[
+|\partial_xK_\theta(u;x,y)|
+\le C u^{-1}\exp\left(-\frac{|x-y|^2}{cu}\right)
+\]
+on each side of an interface, with the corresponding one-sided flux estimate
+\[
+|J_{K_\theta(u;\cdot,y)}(z)|
+\le C u^{-1}\exp\left(-\frac{|z-y|^2}{cu}\right).
+\]
+
+For the diffusivity response, the Gaussian product identity
+\[
+\frac{|x_0-\xi|^2}{a}+\frac{|\xi-x_i|^2}{b}
+=
+\frac{|x_0-x_i|^2}{a+b}
++\frac{a+b}{ab}
+\left|\xi-\frac{bx_0+ax_i}{a+b}\right|^2
+\]
+implies
+\[
+\boxed{
+\begin{aligned}
+&\int_{I_j}
+|\partial_\xi K_\theta(a;x_0,\xi)|
+|\partial_\xi K_\theta(b;\xi,x_i)|\,d\xi\\
+&\qquad\le
+\frac{C_1}{\sqrt{ab(a+b)}}
+\exp\left(-\frac{|x_0-x_i|^2}{c(a+b)}\right).
+\end{aligned}}
+\tag{10.1}
+\]
+Since \(|x_0-x_i|=1/2\), integration over the triangular time region is finite uniformly on \(Q\):
+\[
+\boxed{
+\int_{\substack{a,b>0\\a+b\le T}}
+\frac{\exp[-1/(4c(a+b))]}{\sqrt{ab(a+b)}}\,da\,db
+=
+\pi\int_0^Tq^{-1/2}e^{-1/(4cq)}\,dq<\infty.
+}
+\tag{10.2}
+\]
+Thus the first diffusivity variations of the cumulative capture probabilities are uniformly bounded on \(Q\) for \(0\le t\le T\).
+
+For the interface response, assume the chosen box keeps the interface separated from both the release point and the two exterior walls:
+\[
+|x_0-z|\ge d_0>0,\qquad
+|z-x_i|\ge d_1>0.
+\]
+The flux estimate gives
+\[
+\begin{aligned}
+&\int_{\substack{a,b>0\\a+b\le T}}
+|J_{K_\theta(a;x_0,\cdot)}(z)|
+|J_{K_\theta(b;\cdot,x_i)}(z)|\,da\,db\\
+&\quad\le C_2
+\left(\int_0^T a^{-1}e^{-d_0^2/(ca)}\,da\right)
+\left(\int_0^T b^{-1}e^{-d_1^2/(cb)}\,db\right)<\infty.
+\end{aligned}
+\tag{10.3}
+\]
+This proves uniform absolute convergence of the first interface-shape variation on \(Q\).
+
+For the higher time jets needed in the filtered-curvature calculation, it is more efficient to use the spectral representation after obtaining the first parameter variation from Duhamel. On a compact positive-time interval, the uniform eigenvalue growth \(\lambda_n(\theta)\ge c_0(n-1)^2\), uniform eigenfunction trace bounds, and the differentiated transfer-matrix characteristic equation give locally uniform bounds for the required time derivatives and their first parameter derivatives. The Duhamel formulas (10.1)--(10.3) provide the exact first-variation identities; the spectral expansion supplies the compact-time jet bounds. The resulting constants are computable from the one-dimensional transfer matrix and the chosen compact box.
+
+These bounds supply the analytic finiteness input for the constants \(B_{i,\alpha,k}\) in the six-parameter filtered-curvature lemma. Their outward numerical evaluation remains a separate interval-arithmetic step.
