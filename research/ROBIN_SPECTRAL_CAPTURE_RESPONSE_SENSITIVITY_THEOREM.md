@@ -481,10 +481,6 @@ where the products are interpreted as compositions of the form perturbation with
 
 For a single affine form coordinate \(D_j\), the same formula gives \(\partial_{D_j}^2K_\theta\) and hence \(\partial_{D_j}^2A_i\). Mixed derivatives are obtained by replacing \(2V_v(\cdot)V_v(\cdot)\) with the two orderings \(V_\alpha V_\beta+V_\beta V_\alpha\).
 
-The moving-interface coordinate is different: \(q_z\) is affine in \(z\) when \(D_1,D_2\) are fixed, so its second form derivative vanishes, and (11.1) applies with \(V_z\) as well. Mixed derivatives between \(z\) and the diffusivities include the derivative of
-\[
-V_z[u,v]=(D_1-D_2)u'(z)v'(z),
-\]
-together with the differentiated heat-kernel traces. This identifies the exact terms required for a second-order six-coordinate response expansion.
+The moving-interface coordinate is different: its second derivative is a transmission-shape derivative, not the second derivative of an affine form on the common domain. It must be obtained by differentiating the transfer matrix or the flux-based Hadamard formula (9.3a), including derivatives of one-sided traces and the continuous flux. Mixed derivatives with respect to the interface position and diffusivities also differentiate the factor $D_1^{-1}-D_2^{-1}$. 
 
 These identities provide the analytic starting point for bounding \(\partial_\alpha\partial_\beta A_i\) on compact positive-time intervals. No coordinatewise sign is asserted for these second derivatives.
