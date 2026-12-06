@@ -17,6 +17,8 @@ This bundle collects the analytic parameter theory for the three-layer Fick--Rob
    Proves that, at fixed interface position, the principal Robin eigenvalue is strictly increasing and jointly concave in the three layer diffusivities and two wall reactivities. It gives Hellmann--Feynman and spectral second-derivative formulas.
 
 5. [Spectral capture-response sensitivity theorem](ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md)  
+6. [Quantitative persistence of filtered-response log-concavity](ROBIN_QUANTITATIVE_LOG_CONCAVITY_PERSISTENCE_THEOREM.md)  
+   Reduces the explicit six-parameter neighborhood to a compact-time curvature margin, parameter-derivative bounds, and uniform optical/threshold endpoint estimates. It gives a formula for the radius once those analytic constants are bounded.
    Differentiates the full physical capture response through its static term, eigenvalues, and modal coefficients, then gives first- and second-order implicit sensitivity formulas for simple crossing times.
 
 ## Logical structure
