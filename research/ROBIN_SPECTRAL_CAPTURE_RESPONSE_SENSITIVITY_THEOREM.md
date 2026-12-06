@@ -402,11 +402,11 @@ Integrating the boundary flux gives the exact capture-response sensitivities:
 \[
 \boxed{
 \partial_\alpha A_i(t;\theta)
-=-\kappa_i\int_0^t\!\int_0^s
+=-\kappa_i\int_0^t da\int_0^{t-a}db\,
 V_\alpha[
-K_\theta(s-u;x_0,\cdot),
-K_\theta(u;\cdot,x_i)
-]\,du\,ds,
+K_\theta(a;x_0,\cdot),
+K_\theta(b;\cdot,x_i)
+],
 }
 \tag{9.4}
 \]
@@ -414,11 +414,11 @@ for \(\alpha\in\{D_1,D_2,D_3,z\}\). Equivalently, after reversing the order of i
 \[
 \boxed{
 \partial_\alpha A_i(t;\theta)
-=-\kappa_i\int_0^t(t-v)
+=-\kappa_i\int_0^t da\int_0^{t-a}db\,
 V_\alpha[
-K_\theta(t-v;x_0,\cdot),
-K_\theta(v;\cdot,x_i)
-]\,dv.
+K_\theta(a;x_0,\cdot),
+K_\theta(b;\cdot,x_i)
+].
 }
 \tag{9.5}
 \]
@@ -449,7 +449,7 @@ in its form-pairing interpretation. Taking heat-kernel matrix elements yields (9
 \[
 A_i(t)=\kappa_i\int_0^tK_\theta(s;x_0,x_i)\,ds.
 \]
-Integrating (9.1) over the triangular time region and applying Fubini gives (9.4)--(9.5). \(\square\)
+Integrating (9.1) over the triangular time region and applying Fubini gives the triangular convolution region (a,b\ge0), (a+b\le t), yielding (9.4)--(9.5). \(\square\)
 
 ## 10. No universal sign for diffusivity or interface response
 
