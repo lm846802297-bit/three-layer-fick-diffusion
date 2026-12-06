@@ -748,3 +748,107 @@ where
 The derivative order changes only the polynomial factor \(N_\nu\); the leading optical exponential is unchanged.
 
 This proves the high-frequency tail mechanism required in (8.1). The remaining denominator check is finite-dimensional: on \(|\omega|\le\Omega\), compactness of \(Q\), \(\Re s=\sigma>0\), and positivity of \(H_\theta\) imply \(\mathscr D(s;\theta)\ne0\); an outward interval cover gives the explicit minimum modulus.
+
+
+### 14.1 Explicit reflected-path remainder and contour-tail integral
+
+The eight terms in the product expansion (14.1) are indexed by signs
+\(\varepsilon_j\in\{+1,-1\}\). Relative to the all-forward term, the coefficient of a sign pattern is
+\[
+\frac{\kappa_R+\varepsilon_3d_3}{\kappa_R+d_3}
+\prod_{j=1}^2
+\frac{1+\varepsilon_{j+1}\varepsilon_jd_j/d_{j+1}}
+{1+d_j/d_{j+1}}
+\frac{1+\varepsilon_1\kappa_L/d_1}
+{1+\kappa_L/d_1}.
+\]
+Every factor has modulus at most one: \(d_j/d_{j+1}=\sqrt{D_j/D_{j+1}}>0\), \(\Re d_3>0\), and \(\Re(\kappa_L/d_1)>0\). Every non-forward sign pattern contains at least one \(e^{-2\chi_j}\). Hence the relative remainder has the explicit bound
+\[
+\boxed{
+\left|
+\frac{\mathscr D}{\mathscr D_{\rm fwd}}-1
+\right|
+\le
+7e^{-2\min_j\Re\chi_j}.
+}
+\tag{14.6}
+\]
+
+Let
+\[
+m_Q=\min_{\theta\in Q,\ j=1,2,3}
+\frac{h_j(\theta)}{\sqrt{D_j}}>0.
+\]
+On \(s=\sigma+i\omega\),
+\[
+\Re\sqrt{s}\ge\sqrt{\frac{|\omega|}{2}},
+\]
+so
+\[
+7e^{-2\min_j\Re\chi_j}
+\le7e^{-\sqrt2m_Q\sqrt{|\omega|}}.
+\]
+It is therefore sufficient to choose
+\[
+\boxed{
+\Omega_Q=
+\left(\frac{\log14}{\sqrt2m_Q}\right)^2
+}
+\tag{14.7}
+\]
+to make the relative remainder at most \(1/2\) for \(|\omega|\ge\Omega_Q\).
+
+Since
+\[
+|\kappa_R+d_3|\ge\Re d_3
+\ge\sqrt{D_{\min}}\sqrt{\frac{|\omega|}{2}},
+\]
+and the remaining forward factors in (14.2) have modulus at least one, we obtain the explicit residual lower bound
+\[
+\boxed{
+|\mathscr D(\sigma+i\omega;\theta)|
+\ge
+\frac{\sqrt{D_{\min}}}{16\sqrt2}
+\sqrt{|\omega|}
+\exp\left[
+\ell_{\rm tot,min}\sqrt{\frac{|\omega|}{2}}
+\right],
+\quad |\omega|\ge\Omega_Q,
+}
+\tag{14.8}
+\]
+where
+\[
+\ell_{\rm tot,min}
+=\min_{\theta\in Q}\sum_{j=1}^3\frac{h_j(\theta)}{\sqrt{D_j}}>0.
+\]
+The source numerators in (13.2) grow at most like the corresponding forward optical exponent. Differentiating a finite number of times in \(s\) or in a physical parameter introduces only polynomial factors in \(|\omega|\). Thus for each fixed response-jet order there are explicit \(C,N<\infty\) such that
+\[
+|\partial_\theta^\nu\widehat A_i(\sigma+i\omega;\theta)|
+\le C(1+|\omega|)^N
+e^{-\ell_*\sqrt{|\omega|/2}},
+\qquad |\omega|\ge\Omega_Q,
+\tag{14.9}
+\]
+where
+\[
+\ell_*=\min_{\theta\in Q}\min(\ell_L(\theta),\ell_R(\theta))>0.
+\]
+
+The tail of every Bromwich L1 integral in (8.4)--(8.5) is therefore bounded by an incomplete gamma function. For \(m=k+N\),
+\[
+\boxed{
+\int_{\Omega_Q}^{\infty}
+\omega^m e^{-a\sqrt\omega}\,d\omega
+=
+2a^{-2m-2}\Gamma(2m+2,a\sqrt{\Omega_Q}),
+\qquad a=\frac{\ell_*}{\sqrt2}.
+}
+\tag{14.10}
+\]
+The negative-frequency tail has the same bound. Consequently, the infinite contour is reduced to:
+1. the explicit analytic tail (14.10);
+2. a finite interval enclosure of the transfer residual and numerators on
+   \([-\Omega_Q,\Omega_Q]\times Q\).
+
+This fixes the contour truncation analytically before any interval computation begins.
