@@ -336,3 +336,151 @@ Thus the compact-region persistence radius in (5.1) can be written explicitly as
 \tag{7.2}
 \]
 The baseline margin is now a numerical theorem input, not an unevaluated compactness constant. The remaining central-region task is the uniform response-jet bound \(M_{1/3}\).
+
+
+## 8. Bromwich \(L^1\) bounds for the response jets
+
+The source-to-wall transfer formulas give
+\[
+\widehat A_i(s;\theta)
+=\frac{\kappa_i}{s}\frac{U_i(s;\theta)}{\mathscr D(s;\theta)},
+\qquad i=L,R,
+\]
+where \(U_L=u_R(x_0)\), \(U_R=u_L(x_0)\), and \(\mathscr D\) is the scalar transfer residual in (13.1) of the Duhamel/transfer theorem.
+
+Choose a fixed Bromwich line \(\Re s=\sigma>0\). Since the source and both walls are separated by a uniformly positive optical distance on \(Q\), the layered transfer representation has the uniform high-frequency form
+\[
+\boxed{
+\left|\partial_\theta^\nu\widehat A_i(\sigma+i\omega;\theta)\right|
+\le
+C_{\nu}(1+|\omega|)^{N_\nu}
+\exp[-\ell_*\,\Re\sqrt{\sigma+i\omega}],
+}
+\tag{8.1}
+\]
+for every fixed finite multi-index \(\nu\), with \(\ell_*>0\) the minimum source-to-wall optical distance over \(Q\). The constants follow from the explicit transfer matrices, their derivatives, and a uniform lower bound for \(|\mathscr D|\) on the finite part of the contour. Since
+\[
+\Re\sqrt{\sigma+i\omega}\asymp\sqrt{|\omega|}
+\qquad(|\omega|\to\infty),
+\]
+the right side of (8.1) is integrable after multiplication by any fixed power of \(|s|\).
+
+All time derivatives of the capture response are therefore given by absolutely convergent Bromwich integrals:
+\[
+A_i^{(k)}(t;\theta)
+=\frac1{2\pi}\int_{-\infty}^{\infty}
+e^{(\sigma+i\omega)t}
+(\sigma+i\omega)^k
+\widehat A_i(\sigma+i\omega;\theta)\,d\omega,
+\tag{8.2}
+\]
+and
+\[
+\partial_\alpha A_i^{(k)}(t;\theta)
+=\frac1{2\pi}\int_{-\infty}^{\infty}
+e^{(\sigma+i\omega)t}
+(\sigma+i\omega)^k
+\partial_\alpha\widehat A_i(\sigma+i\omega;\theta)\,d\omega.
+\tag{8.3}
+\]
+The optical flatness at \(t=0\) removes the initial-value terms in the Laplace differentiation formula.
+
+Consequently, for any fixed \(0<t_-\le t\le t_+<\infty\), define the computable outward bounds
+\[
+\boxed{
+\mathfrak B_{i,k}
+=\frac{e^{\sigma t_+}}{2\pi}
+\int_{\mathbb R}
+|\sigma+i\omega|^k
+\sup_{\theta\in Q}
+|\widehat A_i(\sigma+i\omega;\theta)|\,d\omega,
+}
+\tag{8.4}
+\]
+\[
+\boxed{
+\mathfrak B_{i,\alpha,k}
+=\frac{e^{\sigma t_+}}{2\pi}
+\int_{\mathbb R}
+|\sigma+i\omega|^k
+\sup_{\theta\in Q}
+|\partial_\alpha\widehat A_i(\sigma+i\omega;\theta)|\,d\omega.
+}
+\tag{8.5}
+\]
+Then
+\[
+|A_i^{(k)}|\le\mathfrak B_{i,k},\qquad
+|\partial_\alpha A_i^{(k)}|
+\le\mathfrak B_{i,\alpha,k}
+\]
+uniformly on \([t_-,t_+]\times Q\).
+
+Let \(a_i(\theta)=A_i(\infty;\theta)>0\), and suppose
+\[
+a_i\ge a_{i,\min}>0,\qquad
+|\partial_\alpha a_i|\le a_{i,\alpha}^{(1)}.
+\]
+For \(k\ge1\), the normalized response bounds are
+\[
+\boxed{
+|F_i^{(k)}|
+\le\frac{\mathfrak B_{i,k}}{a_{i,\min}},
+}
+\tag{8.6}
+\]
+\[
+\boxed{
+|\partial_\alpha F_i^{(k)}|
+\le
+\frac{\mathfrak B_{i,\alpha,k}}{a_{i,\min}}
++\frac{\mathfrak B_{i,k}a_{i,\alpha}^{(1)}}{a_{i,\min}^2}.
+}
+\tag{8.7}
+\]
+The explicit formulas
+\[
+P_i=F_i'+\frac{F_i''}{\lambda_1},
+\qquad
+\partial_\alpha P_i
+=\partial_\alpha F_i'
++\frac{\partial_\alpha F_i''}{\lambda_1}
+-\frac{F_i''\partial_\alpha\lambda_1}{\lambda_1^2}
+\]
+then convert (8.6)--(8.7) into the response-jet constants \(B_{i,k}\) and \(B_{i,\alpha,k}\) of Section 3.
+
+Thus the compact curvature bound \(M_\eta\) is reduced to finitely many one-dimensional outward contour integrals of explicit transfer-matrix expressions. The remaining numerical certification is a fixed contour-tail and finite-contour interval calculation, not a six-dimensional parameter grid.
+
+
+The static capture normalizations have explicit derivatives. With
+\[
+S=\mathcal R_L+\mathcal R_R,\qquad
+a_L=\frac{\mathcal R_R}{S},\qquad
+a_R=\frac{\mathcal R_L}{S},
+\]
+one has
+\[
+\boxed{
+\partial_\alpha a_L
+=\frac{\mathcal R_L\,\partial_\alpha\mathcal R_R
+-\mathcal R_R\,\partial_\alpha\mathcal R_L}{S^2},
+\qquad
+\partial_\alpha a_R
+=\frac{\mathcal R_R\,\partial_\alpha\mathcal R_L
+-\mathcal R_L\,\partial_\alpha\mathcal R_R}{S^2}.
+}
+\tag{8.8}
+\]
+The only nonzero resistance derivatives are
+\[
+\begin{aligned}
+&\partial_{D_1}\mathcal R_L=-\frac z{D_1^2},\qquad
+\partial_{D_2}\mathcal R_L=-\frac{1/2-z}{D_2^2},\\
+&\partial_z\mathcal R_L=\frac1{D_1}-\frac1{D_2},\qquad
+\partial_{\kappa_L}\mathcal R_L=-\frac1{\kappa_L^2},\\
+&\partial_{D_3}\mathcal R_R=-\frac1{2D_3^2},\qquad
+\partial_{\kappa_R}\mathcal R_R=-\frac1{\kappa_R^2}.
+\end{aligned}
+\tag{8.9}
+\]
+Thus \(a_{i,\alpha}^{(1)}\) in (8.7) is an explicit rational bound on \(Q\).
