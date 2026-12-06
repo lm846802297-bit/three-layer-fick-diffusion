@@ -35,7 +35,7 @@ These identities are the only model-specific algebra used in the abstract zero-c
 
 ## 3. Theorem
 
-**Theorem (static-imbalance classification).** Suppose \(A_L,A_R\) and the filtered functions above are sufficiently smooth on \((0,\infty)\), continuous at \(t=0\), and satisfy:
+**Theorem (static-imbalance classification).** Suppose \(A_L,A_R\) and the filtered functions above are real analytic on \((0,\infty)\), continuous at \(t=0\), and satisfy:
 
 1. \(G_L(0)=G_R(0)=0\) and \(G_L'(t)>0\) for every \(t>0\);
 2. the equation \(r(t)=1\) has at most two positive roots counted with multiplicity;
