@@ -273,3 +273,66 @@ Still to be evaluated:
 - uniform short-time and threshold-end radii.
 
 No six-dimensional numerical radius is claimed in this note. The theorem isolates the exact finite set of interval quantities required to produce one.
+
+
+## 7. An explicit baseline curvature margin
+
+The fixed benchmark certificate gives
+\[
+0.10462124<t_*(\theta_0)<0.10462125,
+\]
+and on the full time interval
+\[
+0.025\le t\le0.070
+\]
+it gives
+\[
+h_X'(t)-h_T'(t)>130.7068366401,\qquad
+\mathcal R(t)<0.
+\]
+Since
+\[
+g_{tt}(t,\theta_0)
+=-(h_X'-h_T')+\mathcal R(t),
+\]
+we have
+\[
+g_{tt}(t,\theta_0)<-130.7068366401
+\qquad(0.025\le t\le0.070).
+\]
+
+Choose
+\[
+\eta=\frac13.
+\]
+For every \(s\in[1/3,2/3]\),
+\[
+\frac{t_*(\theta_0)}3
+< s\,t_*(\theta_0)
+<\frac{2t_*(\theta_0)}3,
+\]
+and the threshold bracket places this entire interval inside \([0.025,0.070]\). Therefore
+\[
+\Psi(s,\theta_0)
+=t_*(\theta_0)^2g_{tt}(s t_*(\theta_0),\theta_0)
+<-130.7068366401(0.10462124)^2.
+\]
+Outward-rounded scalar arithmetic gives
+\[
+\boxed{
+m_{1/3}
+:=-\max_{1/3\le s\le2/3}\Psi(s,\theta_0)
+>1.4306.
+}
+\tag{7.1}
+\]
+Thus the compact-region persistence radius in (5.1) can be written explicitly as
+\[
+\boxed{
+\rho_{\rm central}
+=\frac{m_{1/3}}{2M_{1/3}}
+>\frac{0.7153}{M_{1/3}}.
+}
+\tag{7.2}
+\]
+The baseline margin is now a numerical theorem input, not an unevaluated compactness constant. The remaining central-region task is the uniform response-jet bound \(M_{1/3}\).
