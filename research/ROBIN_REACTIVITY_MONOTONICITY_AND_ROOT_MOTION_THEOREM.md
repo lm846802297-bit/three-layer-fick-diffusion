@@ -1,0 +1,303 @@
+# Monotonicity in Robin reactivity and motion of capture-order crossings
+
+## 1. Main result
+
+This theorem gives an analytic parameter-sensitivity result for the physical cumulative-capture probabilities. It uses the encounter-based representation of Robin reactivity, rather than differentiating a numerically evaluated contour integral.
+
+Fix the layered diffusivity, interface positions, release point, and left reactivity \(\kappa_L>0\). Vary only the right reactivity \(\kappa_R>0\). Write
+\[
+\Delta(t;\kappa_R)=A_L(t;\kappa_R)-A_R(t;\kappa_R).
+\]
+
+**Theorem 1 (strict monotonicity of the capture imbalance).** For every \(t>0\) and every \(0<\kappa_1<\kappa_2\),
+\[
+\boxed{\Delta(t;\kappa_2)<\Delta(t;\kappa_1).}
+\tag{1.1}
+\]
+Equivalently, increasing the right Robin reactivity strictly decreases the left-minus-right cumulative-capture difference at every positive time.
+
+Suppose, in addition, that on a reactivity interval \(I\) the capture-order classification theorem applies: every \(\Delta(\cdot;\kappa_R)\) has one simple early downward crossing \(\tau_1(\kappa_R)\); for \(\kappa_R<\kappa_*\) it has one additional simple late upward crossing \(\tau_2(\kappa_R)\); and for \(\kappa_R\ge\kappa_*\) it has no late crossing. Then
+\[
+\boxed{
+\kappa_2>\kappa_1
+\quad\Longrightarrow\quad
+\tau_1(\kappa_2)<\tau_1(\kappa_1),
+}
+\tag{1.2}
+\]
+and, whenever \(\kappa_1<\kappa_2<\kappa_*\),
+\[
+\boxed{
+\tau_2(\kappa_2)>\tau_2(\kappa_1).
+}
+\tag{1.3}
+\]
+Thus the two crossings move in opposite directions as the right boundary becomes more reactive: the early crossing moves earlier, while the late crossing moves later.
+
+If the response is differentiable in \((t,\kappa_R)\), the simple-root sensitivities are
+\[
+\boxed{
+\tau_j'(\kappa_R)=
+-\frac{\partial_{\kappa_R}\Delta(\tau_j(\kappa_R);\kappa_R)}
+{\partial_t\Delta(\tau_j(\kappa_R);\kappa_R)}.
+}
+\tag{1.4}
+\]
+Since (1.1) implies \(\partial_{\kappa_R}\Delta\le0\) wherever the derivative exists, it follows that
+\[
+\tau_1'(\kappa_R)\le0,\qquad
+\tau_2'(\kappa_R)\ge0.
+\tag{1.5}
+\]
+The finite-difference inequalities (1.2)--(1.3) are strict even at parameter values where a derivative in (1.5) may vanish.
+
+## 2. Proof by a common-path coupling
+
+Let \(X_t\) be the underlying reflected diffusion in the layered interval, before reaction. Denote its left and right boundary local times by \(L_t^L,L_t^R\). Choose the local-time normalization for which Robin reactivity \(\kappa_i\) is represented by an independent exponential threshold \(E_i/\kappa_i\), where \(E_L,E_R\) are unit-rate exponential random variables independent of the reflected path.
+
+Define
+\[
+T_L=\inf\{t\ge0:\kappa_L L_t^L\ge E_L\},\qquad
+T_R(\kappa)=\inf\{t\ge0:\kappa L_t^R\ge E_R\}.
+\]
+The particle is captured at the first of \(T_L,T_R\). Consequently,
+\[
+A_L(t;\kappa)=
+\mathbb P(T_L\le t,\ T_L<T_R(\kappa)),
+\]
+\[
+A_R(t;\kappa)=
+\mathbb P(T_R(\kappa)\le t,\ T_R(\kappa)<T_L).
+\]
+
+For \(\kappa_2>\kappa_1\), the same reflected path and the same exponential thresholds give
+\[
+T_R(\kappa_2)\le T_R(\kappa_1)
+\]
+pathwise. Therefore the right-capture event under \(\kappa_1\) is contained in the right-capture event under \(\kappa_2\), while the left-capture event under \(\kappa_2\) is contained in the left-capture event under \(\kappa_1\). Hence
+\[
+A_R(t;\kappa_2)\ge A_R(t;\kappa_1),\qquad
+A_L(t;\kappa_2)\le A_L(t;\kappa_1).
+\]
+
+The first inequality is strict for every \(t>0\). Indeed, the reflected diffusion has positive probability of accumulating positive right local time by any positive time:
+\[
+\mathbb P(L_t^R>0)>0.
+\]
+On a path with \(L_t^R>0\), the conditional event
+\[
+E_L>\kappa_L L_t^L,\qquad
+\kappa_1L_t^R<E_R\le\kappa_2L_t^R
+\]
+has probability
+\[
+e^{-\kappa_LL_t^L}
+\left(e^{-\kappa_1L_t^R}-e^{-\kappa_2L_t^R}\right)>0.
+\]
+On this event the left threshold has not been reached by time \(t\), the right threshold is reached by time \(t\) at reactivity \(\kappa_2\), and the right threshold has not been reached by time \(t\) at reactivity \(\kappa_1\). Thus
+\[
+A_R(t;\kappa_2)>A_R(t;\kappa_1).
+\]
+Combining this with the nonincrease of \(A_L\) proves (1.1). \(\square\)
+
+## 3. Opposite motion of the two roots
+
+Assume the one-/two-crossing classification and its sign pattern hold throughout \(I\).
+
+Let \(\kappa_2>\kappa_1\). At the first root for \(\kappa_1\),
+\[
+\Delta(\tau_1(\kappa_1);\kappa_1)=0.
+\]
+By (1.1),
+\[
+\Delta(\tau_1(\kappa_1);\kappa_2)<0.
+\]
+Since \(\Delta(t;\kappa_2)>0\) for sufficiently small \(t>0\), its first downward crossing must occur strictly before \(\tau_1(\kappa_1)\). This proves (1.2).
+
+Now suppose \(\kappa_1<\kappa_2<\kappa_*\). At the late root for \(\kappa_1\),
+\[
+\Delta(\tau_2(\kappa_1);\kappa_2)<0.
+\]
+The late branch for \(\kappa_2\) is strictly increasing and has exactly one zero. It must therefore cross zero strictly after \(\tau_2(\kappa_1)\), proving (1.3).
+
+At a simple root, the implicit-function theorem gives (1.4). Differentiating (1.1) with respect to \(\kappa_R\) gives \(\partial_{\kappa_R}\Delta\le0\) wherever this derivative exists. The first root is a downward crossing, so \(\partial_t\Delta(\tau_1)<0\); the late root is an upward crossing, so \(\partial_t\Delta(\tau_2)>0\). Formula (1.5) follows.
+
+## 4. Exact static-imbalance derivative
+
+For the three-layer Fick--Robin model with source at \(x_0=1/2\), let
+\[
+\mathcal R_L=\frac1{\kappa_L}+\frac{z}{D_1}
++\frac{1/2-z}{D_2},\qquad
+\mathcal R_R(\kappa_R)=\frac1{\kappa_R}+\frac1{2D_3}.
+\]
+The zero-frequency splitting probabilities give
+\[
+d_\infty(\kappa_R)
+=\lim_{t\to\infty}\Delta(t;\kappa_R)
+=\frac{\mathcal R_R-\mathcal R_L}
+{\mathcal R_R+\mathcal R_L}.
+\]
+Differentiation yields the exact sign and magnitude
+\[
+\boxed{
+\frac{d d_\infty}{d\kappa_R}
+=-\frac{2\mathcal R_L}
+{\kappa_R^2(\mathcal R_L+\mathcal R_R)^2}<0.
+}
+\tag{4.1}
+\]
+The static imbalance and the finite-time imbalance therefore move in the same direction under an increase of right reactivity.
+
+For the benchmark
+\[
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),\quad
+(w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),\quad
+\kappa_L=4,
+\]
+one has \(\mathcal R_L=3/4\), and
+\[
+\boxed{
+d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},\qquad
+d_\infty'(\kappa_R)=-\frac{24}{(4+5\kappa_R)^2}<0.
+}
+\tag{4.2}
+\]
+The static-tie value is \(\kappa_*=4\), with
+\[
+d_\infty'(4)=-\frac1{24}.
+\]
+Combining (4.2) with the static-imbalance crossing theorem gives one positive-time crossing for \(\kappa_R\ge4\), and two for \(\kappa_R<4\), throughout any interval where the shape and endpoint hypotheses of that theorem hold.
+
+## 5. Spectral sensitivity from the Robin quadratic form
+
+There is also an exact analytic sensitivity formula for every eigenvalue. Let \(H_{\kappa_R}\) be the positive self-adjoint operator
+\[
+H_{\kappa_R}u=-(D u')'
+\]
+with the fixed left Robin condition and right boundary condition
+\[
+D(1)u'(1)=-\kappa_Ru(1).
+\]
+Its quadratic form on the parameter-independent domain \(H^1(0,1)\) is
+\[
+q_{\kappa_R}[u,v]
+=\int_0^1D(x)u'(x)v'(x)\,dx
++\kappa_Lu(0)v(0)+\kappa_Ru(1)v(1).
+\]
+Let \(\lambda_n(\kappa_R)\) be its simple ordered eigenvalues and let \(\phi_n(\cdot;\kappa_R)\) be real \(L^2\)-normalized eigenfunctions. Analytic perturbation theory for this form family gives
+\[
+\boxed{
+\lambda_n'(\kappa_R)=\phi_n(1;\kappa_R)^2>0.
+}
+\tag{5.1}
+\]
+With the eigenfunction phase fixed locally by
+\(\langle\phi_n,\partial_{\kappa_R}\phi_n\rangle=0\), one has
+\[
+\boxed{
+\partial_{\kappa_R}\phi_n(x)
+=\phi_n(1)\sum_{m\ne n}
+\frac{\phi_m(1)\phi_m(x)}
+{\lambda_n-\lambda_m}.
+}
+\tag{5.2}
+\]
+Consequently,
+\[
+\boxed{
+\lambda_n''(\kappa_R)
+=2\phi_n(1)^2
+\sum_{m\ne n}
+\frac{\phi_m(1)^2}{\lambda_n-\lambda_m}.
+}
+\tag{5.3}
+\]
+For the ground state, every denominator in (5.3) is negative. Therefore
+\[
+\boxed{\lambda_1'(\kappa_R)>0,\qquad
+\lambda_1''(\kappa_R)<0.}
+\tag{5.4}
+\]
+The lowest decay rate is strictly increasing and strictly concave as the right Robin reactivity increases.
+
+The series in (5.2)--(5.3) converge for the regular one-dimensional Sturm--Liouville operator: the boundary traces have at most polynomial growth in the mode index, while the eigenvalue denominators grow quadratically.
+
+## 6. First-mode coefficient sensitivity
+
+For the physical spectral expansion
+\[
+\Delta(t;\kappa_R)
+=d_\infty(\kappa_R)
+-\sum_{n\ge1}a_n(\kappa_R)e^{-\lambda_n(\kappa_R)t},
+\]
+the first coefficient is
+\[
+a_1(\kappa_R)
+=\frac{\phi_1(x_0;\kappa_R)}{\lambda_1(\kappa_R)}
+\left[\kappa_L\phi_1(0;\kappa_R)
+-\kappa_R\phi_1(1;\kappa_R)\right].
+\]
+Put \(u_1=\partial_{\kappa_R}\phi_1\) and
+\(B_1=\kappa_L\phi_1(0)-\kappa_R\phi_1(1)\). Then
+\[
+\boxed{
+\begin{aligned}
+a_1'={}&
+\frac{
+u_1(x_0)B_1+
+\phi_1(x_0)\bigl[
+\kappa_Lu_1(0)-\phi_1(1)-\kappa_Ru_1(1)
+\bigr]}
+{\lambda_1}\\
+&-\frac{\lambda_1'}{\lambda_1}a_1.
+\end{aligned}}
+\tag{6.1}
+\]
+Equation (5.2) gives \(u_1\) as an explicit spectral series. Thus the leading late-time amplitude has an analytic parameter derivative, independent of finite-difference fitting.
+
+## 7. Consequence: the late root escapes while the early root remains regular
+
+On the two-crossing side, assume the locally uniform spectral expansion
+\[
+\Delta(t;\kappa_R)
+=d_\infty(\kappa_R)
+-a_1(\kappa_R)e^{-\lambda_1(\kappa_R)t}
++O(e^{-\lambda_2(\kappa_R)t}),
+\]
+with \(a_1>0\) and a uniform spectral gap
+\(\lambda_2-\lambda_1>0\). The late root then satisfies
+\[
+t_2(\kappa_R)
+=\frac1{\lambda_1(\kappa_R)}
+\log\frac{a_1(\kappa_R)}{d_\infty(\kappa_R)}
++o(1)
+\]
+as \(d_\infty\downarrow0\).
+
+For the benchmark right-wall slice,
+\[
+d_\infty(\kappa_R)
+=\frac{4-\kappa_R}{4+5\kappa_R}.
+\]
+Smoothness of \(\lambda_1,a_1\) at \(\kappa_R=4\) therefore gives
+\[
+\boxed{
+t_2(\kappa_R)
+=\frac1{\lambda_{1,0}}
+\log\frac{24a_{1,0}}{4-\kappa_R}
++o(1)
+\qquad(\kappa_R\uparrow4).
+}
+\tag{7.1}
+\]
+The second crossing moves monotonically to later times and diverges logarithmically. The first crossing instead remains in the finite-time region and moves monotonically earlier. The bifurcation at \(\kappa_R=4\) is consequently an escape of the late zero to infinity.
+
+## 8. Research implication
+
+The parameter response now has three analytic layers:
+
+1. **Pathwise order:** the Robin local-time threshold coupling proves strict pointwise monotonicity of \(\Delta(t;\kappa_R)\).
+2. **Spectral order:** the quadratic-form perturbation proves \(\lambda_n'>0\), and in particular strict concavity of the ground-state eigenvalue.
+3. **Root order:** the static imbalance determines whether the late root exists, while the coupling determines the opposite monotone motions of the early and late roots.
+
+These results give parameter sensitivity statements without recomputing the time-dependent capture curves. The remaining model-specific task is to prove the filtered-ratio shape and uniform late-time hypotheses on a parameter set; the monotonicity and spectral derivative theorems above are analytic inputs to that proof.
