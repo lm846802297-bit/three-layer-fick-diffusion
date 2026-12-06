@@ -206,3 +206,98 @@ F_\tau(\kappa_R)\mathbb E_{\tau,\kappa_R}[X]
 This recovers the opposite root-motion directions from a single positive tilted local-time mean: the early downward crossing has \(\tau_1'<0\), while the late upward crossing has \(\tau_2'>0\).
 
 The theorem is exact for every fixed positive time and does not introduce a new numerical parameter interval. It complements the local-time Taylor and crossing-time stability theorem.
+
+
+## 7. Monotone likelihood-ratio order of the tilted local-time laws
+
+For \(\kappa_2>\kappa_1>0\), the two tilted laws in (4.1) satisfy
+\[
+\frac{d\mathbb P_{t,\kappa_2}}
+{d\mathbb P_{t,\kappa_1}}(x)
+=
+\frac{F_t(\kappa_1)}{F_t(\kappa_2)}
+e^{-(\kappa_2-\kappa_1)x}.
+\]
+This Radon--Nikodym derivative is strictly decreasing in \(x\). Hence the family is ordered by monotone likelihood ratio, and therefore by first-order stochastic dominance:
+\[
+\boxed{
+\mathbb P_{t,\kappa_2}(X\ge a)
+\le
+\mathbb P_{t,\kappa_1}(X\ge a)
+\qquad(a\ge0).
+}
+\tag{7.1}
+\]
+The inequality is strict for thresholds \(a\) that split the support of the nondegenerate local-time measure.
+
+Equivalently, for every bounded increasing measurable function \(\varphi\),
+\[
+\boxed{
+\mathbb E_{t,\kappa_2}[\varphi(X)]
+\le
+\mathbb E_{t,\kappa_1}[\varphi(X)].
+}
+\tag{7.2}
+\]
+When \(\varphi\) is differentiable and the relevant expectations are finite, differentiation gives the covariance identity
+\[
+\boxed{
+\frac{d}{d\kappa_R}
+\mathbb E_{t,\kappa_R}[\varphi(X)]
+=
+-\operatorname{Cov}_{t,\kappa_R}(\varphi(X),X).
+}
+\tag{7.3}
+\]
+For increasing \(\varphi\), the covariance is nonnegative; it is strictly positive when \(\varphi\) is strictly increasing on a nontrivial part of the support. In particular,
+\[
+\frac{d}{d\kappa_R}\mathbb E_{t,\kappa_R}[X^p]
+=-\operatorname{Cov}_{t,\kappa_R}(X^p,X)<0
+\qquad(p>0).
+\tag{7.4}
+\]
+Thus every positive tilted local-time moment decreases as the right Robin reactivity increases.
+
+This is stronger than monotonicity of the mean alone: increasing the Robin reactivity shifts the entire exponentially tilted local-time distribution toward smaller local times.
+
+## 8. Root sensitivity is the tilted mean local time
+
+At a crossing time \(t=\tau(\kappa_R)\), the root equation gives
+\[
+\Delta(\tau;\kappa_R)=0,
+\qquad F_\tau(\kappa_R)=1.
+\]
+Therefore the tilted measure (4.1) coincides at the crossing with the unnormalized local-time measure weighted by \(e^{-\kappa_Rx}\), whose total mass is exactly one. Formula (6.1) simplifies to
+\[
+\boxed{
+\tau'(\kappa_R)
+=
+\frac{\mathbb E_{\tau,\kappa_R}[X]}
+{\partial_t\Delta(\tau;\kappa_R)}.
+}
+\tag{8.1}
+\]
+The numerator is the mean boundary local time under the probability law selected by the crossing condition itself.
+
+Consequently,
+\[
+\boxed{
+\begin{aligned}
+\tau_1'(\kappa_R)
+&=-\frac{\mathbb E_{\tau_1,\kappa_R}[X]}
+{|\partial_t\Delta(\tau_1;\kappa_R)|}<0,\\
+\tau_2'(\kappa_R)
+&=\frac{\mathbb E_{\tau_2,\kappa_R}[X]}
+{\partial_t\Delta(\tau_2;\kappa_R)}>0.
+\end{aligned}}
+\tag{8.2}
+\]
+This identifies the magnitude of crossing-time susceptibility as a ratio of a positive mean local time to the physical crossing slope.
+
+The uniform first-crossing slope certificate therefore converts a bound on the tilted local-time mean directly into a root-sensitivity bound. The universal estimate
+\[
+\mathbb E_{t,\kappa_R}[X]
+=-\partial_{\kappa_R}\log F_t
+\le\frac{2}{e\kappa_RF_t}
+\]
+recovers the existing Lipschitz estimate; sharper local-time moment information can improve it.
