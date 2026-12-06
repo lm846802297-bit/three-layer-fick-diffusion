@@ -71,7 +71,7 @@ U_{Q,\Omega}
 \sup_{\theta\in Q,\ |\omega|\le\Omega}
 \left|
 e_1^{\mathsf T}
-T_2(1/2-z,D_2;s)T_1(z,D_1;s)
+T_3(1/2,D_3;s)T_2(1/2-z,D_2;s)T_1(z,D_1;s)
 \begin{pmatrix}1\\\kappa_L\end{pmatrix}
 \right|,
 \qquad s=\sigma+i\omega.
@@ -156,7 +156,7 @@ R_{\sigma,\Omega}
 :=
 \sqrt{\frac{\sqrt{\sigma^2+\Omega^2}+\sigma}{2}}.
 \]
-If \(h_1,h_2\le h_{\max}\), then
+If all three layer widths \(h_1,h_2,h_3\le h_{\max}\), then
 \[
 \Re\chi_j
 \le\frac{h_{\max}}{\sqrt{D_{\min}}}R_{\sigma,\Omega}.
@@ -168,9 +168,9 @@ U_{Q,\Omega}
 \le
 \left(2+
 D_{\max}\sqrt{\sigma^2+\Omega^2}
-+\frac1{D_{\min}\sigma}\right)
++\frac1{D_{\min}\sigma}\right)^{3/2}
 \exp\left(
-\frac{2h_{\max}}{\sqrt{D_{\min}}}R_{\sigma,\Omega}
+\frac{3h_{\max}}{\sqrt{D_{\min}}}R_{\sigma,\Omega}
 \right)
 \sqrt{1+\kappa_{\max}^2}.
 }
@@ -184,8 +184,8 @@ Combining (3.1) and (6.2) gives the explicit scalar finite-contour residual lowe
 \frac{\kappa_{L,\min}}
 {
 \left(2+D_{\max}\sqrt{\sigma^2+\Omega^2}
-+(D_{\min}\sigma)^{-1}\right)
-\exp\left(2h_{\max}R_{\sigma,\Omega}/\sqrt{D_{\min}}\right)
++(D_{\min}\sigma)^{-1}\right)^{3/2}
+\exp\left(3h_{\max}R_{\sigma,\Omega}/\sqrt{D_{\min}}\right)
 \sqrt{1+\kappa_{\max}^2}
 }.
 }
