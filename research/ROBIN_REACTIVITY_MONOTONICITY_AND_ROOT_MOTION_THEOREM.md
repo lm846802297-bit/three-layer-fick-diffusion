@@ -614,3 +614,50 @@ For the left reactivity, the corresponding integral remainder is negative:
 \tag{12.5}
 \]
 This provides a signed second-order enclosure on either wall-reactivity coordinate.
+
+
+## 13. Root susceptibility as a local-time expectation
+
+At a simple physical crossing \(t=\tau(\kappa_R)\), implicit differentiation gives
+\[
+\tau'(\kappa_R)
+=-\frac{\partial_{\kappa_R}\Delta(\tau;\kappa_R)}
+{\partial_t\Delta(\tau;\kappa_R)}.
+\]
+Substituting (11.3) yields the exact formula
+\[
+\boxed{
+\tau'(\kappa_R)=
+\frac{
+\mathbb E[
+\mathbf1_{\{T_L\le\tau\}}L^R_{T_L}e^{-\kappa_RL^R_{T_L}}
+]
++
+\mathbb E[
+L^R_{\tau\wedge T_L}e^{-\kappa_RL^R_{\tau\wedge T_L}}
+]
+}
+{\partial_t\Delta(\tau;\kappa_R)}.
+}
+\tag{13.1}
+\]
+Thus the magnitude of the root susceptibility is the sum of two positive local-time response terms divided by the physical crossing slope. The sign is determined entirely by the crossing orientation:
+\[
+\tau_1'<0\quad\text{at the early downward crossing},\qquad
+\tau_2'>0\quad\text{at the late upward crossing}.
+\]
+
+A second differentiation of the root equation gives
+\[
+\boxed{
+\tau''(\kappa_R)=-
+\frac{
+\Delta_{\kappa_R\kappa_R}
++2\Delta_{t\kappa_R}\tau'
++\Delta_{tt}(\tau')^2
+}{\Delta_t}
+\bigg|_{t=\tau(\kappa_R)}.
+}
+\tag{13.2}
+\]
+The pure parameter term \(\Delta_{\kappa_R\kappa_R}\) is the strictly positive local-time expectation in (12.2). The remaining two terms encode the time variation of the response and its mixed time-reactivity sensitivity. Equation (13.2) is the exact curvature formula for the crossing branch; its sign is not fixed by convexity in \(\kappa_R\) alone.
