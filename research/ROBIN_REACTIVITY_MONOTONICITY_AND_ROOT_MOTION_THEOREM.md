@@ -394,3 +394,62 @@ In particular,
 The late crossing therefore has a divergent positive susceptibility at the static-tie boundary, while the first crossing remains a regular finite-time root.
 
 The condition \(\lambda_{2,0}>2\lambda_{1,0}\) is used only to make the second-mode correction \(o(\varepsilon)\). Without it, the leading logarithmic law (7.1) remains valid, but the first correction may be controlled by the second spectral mode instead.
+
+
+## 10. Two-wall reactivity order
+
+The coupling is symmetric in the two walls. If \(\kappa_{L,2}>\kappa_{L,1}\) while \(\kappa_R\) is fixed, the left threshold is reached earlier on the common reflected path. The left-capture event increases and the right-capture event decreases. The same positive-probability threshold-strip argument used in Section 2 gives
+\[
+\boxed{
+\Delta(t;\kappa_{L,2},\kappa_R)>
+\Delta(t;\kappa_{L,1},\kappa_R),
+\qquad t>0.
+}
+\tag{10.1}
+\]
+Together with (1.1), this gives the two-parameter order
+\[
+\boxed{
+\partial_{\kappa_L}\Delta\ge0,\qquad
+\partial_{\kappa_R}\Delta\le0
+}
+\tag{10.2}
+\]
+where the derivatives exist. The corresponding finite-difference inequalities are strict.
+
+For simple roots with the sign pattern of Theorem 1, the implicit-function formula gives the complete wall-reactivity sensitivity table:
+\[
+\boxed{
+\begin{array}{c|cc}
+&\kappa_L&\kappa_R\\ \hline
+\tau_1&\ge0&\le0\\
+\tau_2&\le0&\ge0
+\end{array}}
+\tag{10.3}
+\]
+The early crossing moves later when the left wall is made more reactive and earlier when the right wall is made more reactive. The late crossing moves in the opposite directions.
+
+The static imbalance has the matching exact derivatives
+\[
+\boxed{
+\partial_{\kappa_L}d_\infty
+=\frac{2\mathcal R_R}
+{\kappa_L^2(\mathcal R_L+\mathcal R_R)^2}>0,
+\qquad
+\partial_{\kappa_R}d_\infty
+=-\frac{2\mathcal R_L}
+{\kappa_R^2(\mathcal R_L+\mathcal R_R)^2}<0.
+}
+\tag{10.4}
+\]
+Thus both the finite-time capture imbalance and its static limit have the same coordinatewise monotonicity in the two Robin reactivities.
+
+The eigenvalue sensitivity is symmetric as well:
+\[
+\boxed{
+\partial_{\kappa_L}\lambda_n=\phi_n(0)^2>0,\qquad
+\partial_{\kappa_R}\lambda_n=\phi_n(1)^2>0.
+}
+\tag{10.5}
+\]
+For either single-wall variation, the ground-state eigenvalue is strictly concave in that wall's reactivity, by the corresponding second-derivative formula obtained from the Robin quadratic form.
