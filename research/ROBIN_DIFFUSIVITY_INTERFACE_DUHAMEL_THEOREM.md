@@ -285,3 +285,52 @@ Substitution into
 -\frac{\partial_\alpha P_L}{P_L}
 \]
 and two time differentiations produce the parameter derivative of the rescaled curvature \(\Psi\). This closes the analytic representation layer for all six coordinates. The remaining quantitative task is to bound these explicit contour integrands uniformly on the chosen compact parameter-time box and to combine those bounds with the short- and late-time endpoint estimates.
+
+
+## 9. Direction of interface motion at the benchmark
+
+At the reference diffusivities
+\[
+D_1=25>D_2=\frac14,
+\]
+the transmission-shape coefficient is
+\[
+\frac1{D_2}-\frac1{D_1}=4-\frac1{25}=\frac{99}{25}>0.
+\]
+Therefore every simple eigenvalue satisfies
+\[
+\boxed{
+\partial_z\lambda_n
+=\frac{99}{25}J_{\phi_n}(z)^2\ge0.
+}
+\tag{9.1}
+\]
+The derivative is strict whenever the corresponding eigenfunction has nonzero interface flux. In particular, the principal decay rate cannot decrease when the faster first layer is extended into the slower second layer.
+
+The static resistance imbalance has the exact derivative
+\[
+\boxed{
+\partial_zd_\infty
+=\frac{2\mathcal R_R(1/D_2-1/D_1)}
+{(\mathcal R_L+\mathcal R_R)^2}
+=\frac{66}{25}>0
+}
+\tag{9.2}
+\]
+at the equal-resistance benchmark.
+
+The optical distance from the release point to the left wall is
+\[
+d_L(z)=\frac z{\sqrt{D_1}}+
+\frac{1/2-z}{\sqrt{D_2}},
+\]
+so
+\[
+\boxed{
+\partial_z(d_R-d_L)
+=\frac1{\sqrt{D_2}}-\frac1{\sqrt{D_1}}
+=2-\frac15=\frac95>0.
+}
+\tag{9.3}
+\]
+Thus increasing \(z\) at the benchmark simultaneously increases the static left-capture advantage and widens the short-time optical advantage of the left branch. The finite-time derivative \(\partial_z\Delta(t)\) remains governed by the signed Duhamel correlation (3.3); its sign is determined by that time-dependent kernel expression.
