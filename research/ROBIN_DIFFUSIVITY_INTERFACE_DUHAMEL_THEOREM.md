@@ -213,3 +213,71 @@ The corresponding simple-crossing sensitivity is
 Equations (2.2), (3.3), and (6.1) therefore give exact first-order root sensitivities for the four non-Robin coordinates. Their signs depend on the Duhamel flux correlations and are not assumed in advance.
 
 This theorem supplies the missing analytic response module for diffusivity and interface perturbations. A quantitative six-dimensional box still requires uniform bounds on these Duhamel kernels and their time derivatives on the compact region used in the filtered-curvature argument, together with the already identified short- and late-time endpoint bounds.
+
+
+## 7. Explicit resolvent kernels for transfer-matrix implementation
+
+Let \(G_\theta(s;x,y)\) be the Green kernel of \(H_\theta+s\), with \(\Re s>0\). The weak resolvent identity yields the spatial formulas
+\[
+\boxed{
+\partial_{D_j}G_\theta(s;x,y)
+=-\int_{I_j}
+\partial_\xi G_\theta(s;x,\xi)
+\partial_\xi G_\theta(s;\xi,y)\,d\xi.
+}
+\tag{7.1}
+\]
+For the moving interface,
+\[
+\boxed{
+\partial_zG_\theta(s;x,y)
+=-\left(\frac1{D_1}-\frac1{D_2}\right)
+J_{G_\theta(s;x,\cdot)}(z)
+J_{G_\theta(s;\cdot,y)}(z).
+}
+\tag{7.2}
+\]
+The Laplace transform of the cumulative capture response is
+\[
+\widehat A_i(s;\theta)
+=\frac{\kappa_i}{s}G_\theta(s;x_0,x_i).
+\]
+Therefore
+\[
+\boxed{
+\begin{aligned}
+\partial_{D_j}\widehat A_i(s;\theta)
+&=-\frac{\kappa_i}{s}
+\int_{I_j}
+\partial_\xi G_\theta(s;x_0,\xi)
+\partial_\xi G_\theta(s;\xi,x_i)\,d\xi,\\
+\partial_z\widehat A_i(s;\theta)
+&=-\frac{\kappa_i}{s}
+\left(\frac1{D_1}-\frac1{D_2}\right)
+J_{G_\theta(s;x_0,\cdot)}(z)
+J_{G_\theta(s;\cdot,x_i)}(z).
+\end{aligned}}
+\tag{7.3}
+\]
+These are exact expressions in the same Green functions already computed by the layered transfer-matrix method. They avoid differentiating numerically located eigenvalues and residues: one differentiates the Green kernel analytically with respect to the physical parameter.
+
+For piecewise-constant layers, each Green-function factor and its one-sided flux are elementary combinations of hyperbolic or trigonometric functions of \(\sqrt{s/D_j}\) times the layer widths. Thus (7.1)--(7.3) can be inserted directly into the existing contour-integral representation of \(A_i(t)\). Interval bounds can be applied to the spatial integral for \(D_j\), or to the single interface-flux product for \(z\), before inverse Laplace transformation.
+
+## 8. Consequence for the six-dimensional curvature derivative
+
+The filtered derivatives
+\[
+P_i(t;\theta)=G_i'(t;\theta)
+\]
+are linear combinations of time derivatives of \(A_i\) and the principal eigenvalue. Equations (7.1)--(7.3), together with the Hellmann--Feynman and transmission-shape formulas for \(\partial_\alpha\lambda_1\), therefore give an exact contour-integrand formula for
+\[
+\partial_\alpha P_i,\qquad
+\alpha\in\{D_1,D_2,D_3,z\}.
+\]
+Substitution into
+\[
+\partial_\alpha\log r
+=\frac{\partial_\alpha P_R}{P_R}
+-\frac{\partial_\alpha P_L}{P_L}
+\]
+and two time differentiations produce the parameter derivative of the rescaled curvature \(\Psi\). This closes the analytic representation layer for all six coordinates. The remaining quantitative task is to bound these explicit contour integrands uniformly on the chosen compact parameter-time box and to combine those bounds with the short- and late-time endpoint estimates.
