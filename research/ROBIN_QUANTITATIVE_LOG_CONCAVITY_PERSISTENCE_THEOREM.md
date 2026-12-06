@@ -102,13 +102,13 @@ m_\eta
 }
 \tag{4.1}
 \]
-Suppose a parameter ball \(B_\rho(\theta_0)\) satisfies
+Choose a preliminary admissible closed ball \(B_{\bar\rho}(\theta_0)\) on which the threshold remains simple, the optical gap remains positive, and all denominators in \(\Psi\) stay nonzero. Define
 \[
-\sup_{(s,\theta)\in K_\eta\times B_\rho(\theta_0)}
-\|\nabla_\theta\Psi(s,\theta)\|
-\le M_\eta<\infty.
+M_\eta=
+\sup_{(s,\theta)\in K_\eta\times B_{\bar\rho}(\theta_0)}
+\|\nabla_\theta\Psi(s,\theta)\|<\infty.
 \tag{4.2}
-\]
+]
 Then the mean-value theorem gives
 \[
 \Psi(s,\theta)
@@ -138,7 +138,7 @@ Combining the three regions gives the explicit persistence radius
 \boxed{
 \rho_*=
 \min\left\{
-\rho_0,\rho_1,\rho_{\rm adm},
+\rho_0,\rho_1,\bar\rho,
 \frac{m_\eta}{2M_\eta}
 \right\}>0,
 }
@@ -161,12 +161,11 @@ The endpoint neighborhoods are controlled by the uniform asymptotic expansions (
 
 ## 5. Consequences for the crossing theorem
 
-The endpoint asymptotics also give
+The endpoint asymptotics give
 \[
-r_\theta(0+)=r_\theta(t_*(\theta))=0,\qquad
-r_\theta(t)<0\quad(t>t_*(\theta)).
+r_\theta(0+)=r_\theta(t_*(\theta))=0.
 \]
-Strict log-concavity on the positive component therefore implies a unique nondegenerate maximum. For every \(\gamma>0\), the level equation
+If, in addition, the reverse-hazard threshold remains globally monotone, so that \(h_{T,\theta}'<0\) and \(h_{T,\theta}(t)\to0\) as \(t\to\infty\), then \(r_\theta(t)<0\) for every \(t>t_*(\theta)\). Strict log-concavity on the positive component therefore implies a unique nondegenerate maximum. For every \(\gamma>0\), the level equation
 \[
 r_\theta(t)=\gamma
 \]
@@ -195,7 +194,7 @@ Hence
 \]
 Differentiating twice in time gives \(\partial_\alpha\Psi\). On \(K_\eta\), all denominators are bounded away from zero, and the modal series for these derivatives converge uniformly. This yields a finite analytic bound \(M_\eta\).
 
-The only remaining quantitative input is an explicit bound on these parameter derivatives over the chosen compact parameter box, together with uniform constants in the two endpoint expansions. The proof does not require a new parameter grid or a repeated time scan.
+The remaining quantitative inputs are an explicit bound on these parameter derivatives over the preliminary compact parameter ball, uniform constants in the two endpoint expansions, and persistence of the global reverse-hazard monotonicity that fixes the sign of the ratio after its threshold. The proof does not require a new parameter grid or a repeated time scan.
 
 ## 7. Status
 
