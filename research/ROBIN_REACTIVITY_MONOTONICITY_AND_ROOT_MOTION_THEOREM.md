@@ -301,3 +301,96 @@ The parameter response now has three analytic layers:
 3. **Root order:** the static imbalance determines whether the late root exists, while the coupling determines the opposite monotone motions of the early and late roots.
 
 These results give parameter sensitivity statements without recomputing the time-dependent capture curves. The remaining model-specific task is to prove the filtered-ratio shape and uniform late-time hypotheses on a parameter set; the monotonicity and spectral derivative theorems above are analytic inputs to that proof.
+
+
+## 9. Two-term asymptotic expansion of the late root
+
+The logarithmic law can be sharpened because the benchmark has
+\[
+\lambda_{2,0}>2\lambda_{1,0}.
+\]
+This strict inequality persists on a sufficiently small reactivity interval. Write
+\[
+\varepsilon=4-\kappa_R\downarrow0,\qquad
+\lambda_0=\lambda_1(4),\qquad a_0=a_1(4),
+\]
+and use primes for derivatives with respect to \(\kappa_R\), evaluated at \(4\).
+
+The static imbalance is exactly
+\[
+d_\infty(4-\varepsilon)
+=\frac{\varepsilon}{24-5\varepsilon}.
+\]
+The uniform spectral expansion and \(\lambda_2/\lambda_1>2\) imply
+\[
+t_2(\kappa_R)
+=\frac1{\lambda_1(\kappa_R)}
+\log\frac{a_1(\kappa_R)}{d_\infty(\kappa_R)}
++o(\varepsilon).
+\tag{9.1}
+\]
+Indeed, the relative contribution of the second and higher modes at the late root is
+\(O(d_\infty^{p-1})=o(\varepsilon)\), where \(p=\lambda_2/\lambda_1>2\).
+
+Smoothness of the ground eigenvalue and first modal coefficient gives
+\[
+\lambda_1(4-\varepsilon)
+=\lambda_0-\lambda_0'\varepsilon+O(\varepsilon^2),
+\]
+\[
+a_1(4-\varepsilon)
+=a_0-a_0'\varepsilon+O(\varepsilon^2),
+\]
+and
+\[
+\log\frac{a_1(4-\varepsilon)}{d_\infty(4-\varepsilon)}
+=
+\log\frac{24a_0}{\varepsilon}
+-\left(\frac{a_0'}{a_0}+\frac5{24}\right)\varepsilon
++O(\varepsilon^2).
+\]
+Combining these expansions yields the two-term theorem
+\[
+\boxed{
+\begin{aligned}
+t_2(4-\varepsilon)
+={}&\frac1{\lambda_0}\log\frac{24a_0}{\varepsilon}\\
+&+\frac{\lambda_0'}{\lambda_0^2}
+\varepsilon\log\frac{24a_0}{\varepsilon}
+-\frac1{\lambda_0}
+\left(\frac{a_0'}{a_0}+\frac5{24}\right)\varepsilon
++o(\varepsilon).
+\end{aligned}}
+\tag{9.2}
+\]
+The coefficient of the \(\varepsilon\log(1/\varepsilon)\) correction is strictly positive because
+\[
+\lambda_0'=\phi_1(1;4)^2>0.
+\]
+The coefficient \(a_0'\) is given by the convergent spectral formula (5.2) substituted into (6.1). Thus every coefficient in (9.2) is determined by the baseline Sturm--Liouville eigenfunctions and eigenvalues.
+
+If the spectral remainder and its \(\kappa_R\)-derivative satisfy the corresponding uniform bounds, differentiating (9.2) gives
+\[
+\boxed{
+\begin{aligned}
+\frac{dt_2}{d\kappa_R}
+={}&\frac1{\lambda_0\varepsilon}
+-\frac{\lambda_0'}{\lambda_0^2}
+\left(\log\frac{24a_0}{\varepsilon}-1\right)\\
+&+\frac1{\lambda_0}
+\left(\frac{a_0'}{a_0}+\frac5{24}\right)
++o(1).
+\end{aligned}}
+\tag{9.3}
+\]
+In particular,
+\[
+\boxed{
+\frac{dt_2}{d\kappa_R}
+\sim\frac1{\lambda_0(4-\kappa_R)}.
+}
+\tag{9.4}
+\]
+The late crossing therefore has a divergent positive susceptibility at the static-tie boundary, while the first crossing remains a regular finite-time root.
+
+The condition \(\lambda_{2,0}>2\lambda_{1,0}\) is used only to make the second-mode correction \(o(\varepsilon)\). Without it, the leading logarithmic law (7.1) remains valid, but the first correction may be controlled by the second spectral mode instead.
