@@ -1,0 +1,13 @@
+d_infinity at kappa_R endpoints: [4.166666666667e-14, 4.166666666668e-14] [-4.166666666668e-14, -4.166666666667e-14]
+first-mode derivative lower bound at t=1: [0.00140665514, 0.00140665515]
+all higher-mode derivative upper bound at t=1: [0.00003292529, 0.00003292530]
+uniform positive derivative margin: [0.00137372984, 0.00137372986]
+Delta(1) upper bound: [-0.00023831327, -0.00023831325]
+lambda1 inverse interval: [0.170896..., 0.170897...]
+24 a1 interval: [2.006402832153175198989, 2.006402832168919178713]
+leading late-root estimates, delta_kappa=4-kappa_R:
+1e-12 [4.841014989, 4.841014991]
+1e-13 [5.234516082, 5.234516085]
+1e-14 [5.628017176, 5.628017178]
+1e-15 [6.021518269, 6.021518272]
+PASS: Delta prime >0 for every t>=1; Delta(1)<0.
