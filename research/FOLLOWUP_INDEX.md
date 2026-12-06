@@ -6,6 +6,7 @@
 - [静态阻力分岔超曲面与多参数晚时根逃逸定理](ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md)：显式给出六维参数空间中等阻力分岔面的方程和梯度，并以静态捕获差作为法向坐标，证明任意横截参数路径上的第二个零点满足普适对数逃逸律；给出法向坐标下的两项渐近展开。
 - [主 Robin 特征值的联合凹性与参数灵敏度定理](ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md)：固定界面位置时，证明最低特征值对三个层扩散系数和两个壁面反应系数严格递增、联合凹，并给出 Hellmann--Feynman 一阶导数、谱和形式的二阶导数及界面位置的特征行列式灵敏度公式。
 - [物理捕获响应与穿越时间的谱灵敏度定理](ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md)：将六维参数导数写成静态阻力导数、特征值导数和模态系数导数的收敛谱级数，并给出简单穿越根的一阶、二阶隐函数灵敏度公式。
+- [滤波响应严格对数凹性的定量持续性定理](ROBIN_QUANTITATIVE_LOG_CONCAVITY_PERSISTENCE_THEOREM.md)：将六维对数凹性稳定性归约为固定端点坐标下的紧区间曲率裕量、参数导数上界，以及短时光学端点和阈值端点的统一渐近控制；给出显式半径公式，尚未填入最终六维数值半径。
 - **已认证窄区间：** [显式右壁参数稳定性证书](ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md) 证明固定几何和 \(\kappa_L=4\) 时，\(\kappa_R\in[4-10^{-12},4+10^{-12}]\) 的穿越分类，区间内每个正时间零点均简单；六个源码、输入、原生输出和运行环境由 [provenance](ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json) 固定。此前 \(10^{-12}\) 基准证书继续有效。
 - **扩大区间候选：** [\(10^{-10}\) 右壁参数切片](ROBIN_KAPPA_R_1E10_SLICE_STABILITY_CERTIFICATE.md) 已有证明结构及多数区间输出；原生子区间日志汇总、损坏的首穿越输出行和完整哈希清单仍待补齐，因此不升级为已验收证书。
 - [1e-10 右侧 Robin 参数切片的可复现性审查](ROBIN_KAPPA_R_1E10_REPRODUCIBILITY_AUDIT.md)：已有数学证明框架与大部分区间输出；100 个晚时子区间的原生汇总、首个零点输出的损坏行修复，以及完整 SHA-256 provenance 尚待补齐。因此 1e-10 结果暂列候选证书，不升级为最终验收。
