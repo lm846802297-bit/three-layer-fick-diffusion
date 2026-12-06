@@ -90,7 +90,7 @@ A simple fully explicit, though generally conservative, choice is
 U_{Q,\Omega}
 \le
 \sup_{\theta\in Q,\ |\omega|\le\Omega}
-\|T_2\|_2\|T_1\|_2
+\|T_3\|_2\|T_2\|_2\|T_1\|_2
 \sqrt{1+\kappa_L^2}.
 \tag{3.2}
 \]
