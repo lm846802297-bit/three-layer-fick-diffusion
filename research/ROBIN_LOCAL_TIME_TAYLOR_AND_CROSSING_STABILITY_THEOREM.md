@@ -232,3 +232,70 @@ Dependencies:
 - ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md: local-time threshold representation and response derivatives.
 
 The scalar evaluation of (5.1)--(5.2) was performed locally with Python 3.13.5 on Linux 6.18.64 x86_64, AMD EPYC 9V74, 5 logical CPUs, and 6,090,644 kB reported memory. No external service or GitHub Actions computation was used.
+
+
+## 8. Two-wall Lipschitz stability
+
+The symmetric left-wall representation gives
+\[
+\boxed{
+0<\partial_{\kappa_L}\Delta(t;\kappa_L,\kappa_R)
+\le\frac{2}{e\kappa_L},
+\qquad
+-\frac{2}{e\kappa_R}
+\le\partial_{\kappa_R}\Delta(t;\kappa_L,\kappa_R)<0.
+}
+\tag{8.1}
+\]
+Let
+\[
+\boldsymbol\kappa(s)
+=(\kappa_{L,0}+s\delta_L,\kappa_{R,0}+s\delta_R),
+\qquad 0\le s\le1,
+\]
+and define
+\[
+\kappa_{L,\min}=\min(\kappa_{L,0},\kappa_{L,0}+\delta_L),
+\quad
+\kappa_{R,\min}=\min(\kappa_{R,0},\kappa_{R,0}+\delta_R).
+\]
+Suppose a simple crossing branch \(\tau(s)\) exists along this segment and has the uniform slope bound
+\[
+|\partial_t\Delta(\tau(s);\boldsymbol\kappa(s))|\ge m>0.
+\]
+Differentiating the root equation along the segment and applying (8.1) gives
+\[
+\boxed{
+\left|\frac{d\tau}{ds}\right|
+\le\frac{2}{em}
+\left(
+\frac{|\delta_L|}{\kappa_{L,\min}}
++\frac{|\delta_R|}{\kappa_{R,\min}}
+\right).
+}
+\tag{8.2}
+\]
+Integration yields the two-wall root-stability estimate
+\[
+\boxed{
+|\tau(\boldsymbol\kappa_0+\boldsymbol\delta)
+-\tau(\boldsymbol\kappa_0)|
+\le
+\frac{2}{em}
+\left(
+\frac{|\delta_L|}{\kappa_{L,\min}}
++\frac{|\delta_R|}{\kappa_{R,\min}}
+\right).
+}
+\tag{8.3}
+\]
+The root-motion signs remain directional:
+\[
+\partial_{\kappa_L}\tau_1>0,\quad
+\partial_{\kappa_R}\tau_1<0,\qquad
+\partial_{\kappa_L}\tau_2<0,\quad
+\partial_{\kappa_R}\tau_2>0,
+\]
+where the two-root branch exists. Thus (8.3) bounds the magnitude, while the local-time coupling determines the orientation of each coordinate contribution.
+
+This result is the two-dimensional Robin-reactivity version of (4.2). A rectangular parameter certificate can therefore be converted into a root-location enclosure once a common crossing-slope lower bound is available on that rectangle.
