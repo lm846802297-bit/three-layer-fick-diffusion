@@ -230,16 +230,24 @@ The first eigenvalue and first modal coefficient satisfy
 \[
 0.08360011800638229<a_1<0.08360011800703829.
 \]
-The second and third spectral lower bounds used in the tail are
+The second full eigenvalue is enclosed by
 \[
-\lambda_2>15.80112306464437,\qquad
-\lambda_3>20.95679720078023.
+\lambda_2>15.80112306464437.
 \]
-For \(n\ge4\), Neumann min--max comparison gives
+The half-interval interlacing gives \(\lambda_3\ge b=R_1\), with
 \[
-\lambda_n\ge2.4(n-1)^2.
+b>20.95679720078023.
 \]
-The normalized eigenfunction trace estimate gives \(|a_n|<15\). Consequently the first-mode contribution to \(\Delta'(1)\) exceeds \(0.0014066551398\), while the absolute higher-mode tail is below \(0.00003292529385\). Therefore
+For \(n\ge4\), Neumann min--max comparison with \(D_{\min}=1/4\) gives
+\[
+\lambda_n\ge\frac{\pi^2}{4}(n-1)^2>2.4(n-1)^2.
+\]
+For \(L^2\)-normalized eigenfunctions, the one-dimensional trace estimate gives
+\[
+\|\phi_n\|_\infty^2\le1+4\sqrt{\lambda_n},
+\qquad
+|a_n|\le\frac{4+\kappa_R}{\lambda_n}
+(1+4\sqrt{\lambda_n})<15. Consequently the first-mode contribution to \(\Delta'(1)\) exceeds \(0.0014066551398\), while the absolute higher-mode tail is below \(0.00003292529385\). Therefore
 \[
 \boxed{\Delta_{\kappa_R}'(t)>0\qquad(t\ge1)}
 \]
