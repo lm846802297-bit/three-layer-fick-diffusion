@@ -48,10 +48,10 @@ Consequently,
 \[
 \boxed{
 \partial_{D_j}A_i(t;\theta)
-=-\kappa_i\int_0^t(t-s)
+=-\kappa_i\int_0^t da\int_0^{t-a}db
 \int_{I_j}
-\partial_\xi K_\theta(t-s;x_0,\xi)
-\partial_\xi K_\theta(s;\xi,x_i)\,d\xi\,ds.
+\partial_\xi K_\theta(a;x_0,\xi)
+\partial_\xi K_\theta(b;\xi,x_i)\,d\xi.
 }
 \tag{2.2}
 \]
@@ -68,7 +68,7 @@ Taking heat-kernel matrix elements and integrating by parts in the spatial form 
 \[
 A_i(t)=\kappa_i\int_0^tK_\theta(s;x_0,x_i)\,ds,
 \]
-substitution of (2.1), followed by Fubini on the triangular time region, gives (2.2). \(\square\)
+substitution of (2.1), followed by Fubini and the change of variables from the outer capture time and Duhamel time to two nonnegative heat-kernel times whose sum is at most (t), gives (2.2). \(\square\)
 
 The integrand in (2.2) is a product of two heat-kernel gradients. It has no fixed sign in general. Thus the theorem gives an exact sensitivity representation and a route to rigorous absolute bounds, rather than a universal monotonicity assertion in \(D_j\).
 
@@ -103,9 +103,9 @@ The cumulative capture response satisfies
 \boxed{
 \partial_zA_i(t;\theta)
 =-\kappa_i\left(\frac1{D_2}-\frac1{D_1}\right)
-\int_0^t(t-s)
-J_{K_\theta(t-s;x_0,\cdot)}(z)
-J_{K_\theta(s;\cdot,x_i)}(z)\,ds.
+\int_0^t da\int_0^{t-a}db\,
+J_{K_\theta(a;x_0,\cdot)}(z)
+J_{K_\theta(b;\cdot,x_i)}(z).
 }
 \tag{3.3}
 \]
@@ -124,7 +124,7 @@ The Green identity for the differentiated equation therefore leaves the interfac
 \[
 J_u(z)J_v(z)\left(\frac1{D_2}-\frac1{D_1}\right),
 \]
-which proves (3.1). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and time integration gives (3.3). \(\square\)
+which proves (3.1). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region (a,b\ge0, a+b\le t) gives (3.3). \(\square\)
 
 The same formula gives the exact simple-eigenvalue derivative
 \[
