@@ -319,3 +319,152 @@ The ground mode cancels exactly. Differentiating gives
 \tag{8.5}
 \]
 All these series and the time derivatives required for the filtered-curvature calculation converge locally uniformly on compact positive-time intervals. Equations (8.1)--(8.5) provide the individual-response inputs needed to evaluate the parameter derivative of the filtered ratio, rather than only the derivative of the difference \(A_L-A_R\).
+
+
+## 9. Duhamel representation of diffusivity and interface sensitivities
+
+The diffusivity and interface coordinates admit a direct semigroup representation, which complements the Robin local-time representation.
+
+Let \(H_\theta\) be the positive self-adjoint operator associated with
+\[
+q_\theta[u,v]
+=\sum_{i=1}^3D_i\int_{I_i}u'v'\,dx
++\kappa_Lu(0)v(0)+\kappa_Ru(1)v(1),
+\]
+and let \(K_\theta(t;x,y)\) be the heat kernel of \(e^{-tH_\theta}\). The capture flux is
+\[
+A_i'(t;\theta)=\kappa_iK_\theta(t;x_0,x_i),
+\qquad x_L=0,\quad x_R=1.
+\]
+For a differentiable form perturbation \(V_\alpha=\partial_\alpha q_\theta\), the Duhamel formula gives
+\[
+\boxed{
+\partial_\alpha K_\theta(t;x,y)
+=-\int_0^t
+V_\alpha\!\left[
+K_\theta(t-s;x,\cdot),
+K_\theta(s;\cdot,y)
+\right]ds.
+}
+\tag{9.1}
+\]
+The pairing is the bilinear form \(V_\alpha\) evaluated on the two indicated heat-kernel sections. For \(s\in(0,t)\), both sections belong to the form domain; the endpoint integral is understood as its convergent improper limit.
+
+For a layer diffusivity,
+\[
+V_{D_j}[u,v]=\int_{I_j}u'(x)v'(x)\,dx.
+\]
+Hence
+\[
+\boxed{
+\partial_{D_j}K_\theta(t;x,y)
+=-\int_0^t\!\int_{I_j}
+\partial_\xi K_\theta(t-s;x,\xi)
+\partial_\xi K_\theta(s;\xi,y)\,d\xi\,ds.
+}
+\tag{9.2}
+\]
+For the moving interface \(z\), differentiation of the form with fixed domain \(H^1(0,1)\) gives the exact shape derivative
+\[
+V_z[u,v]=(D_1-D_2)u'(z)v'(z).
+\]
+Consequently,
+\[
+\boxed{
+\partial_zK_\theta(t;x,y)
+=-(D_1-D_2)\int_0^t
+\partial_\xi K_\theta(t-s;x,z)
+\partial_\xi K_\theta(s;z,y)\,ds.
+}
+\tag{9.3}
+\]
+The interface derivatives are the one-dimensional transmission-shape derivative; continuity of the flux is built into the form domain and no additional interface term is omitted.
+
+Integrating the boundary flux gives the exact capture-response sensitivities:
+\[
+\boxed{
+\partial_\alpha A_i(t;\theta)
+=-\kappa_i\int_0^t\!\int_0^s
+V_\alpha[
+K_\theta(s-u;x_0,\cdot),
+K_\theta(u;\cdot,x_i)
+]\,du\,ds,
+}
+\tag{9.4}
+\]
+for \(\alpha\in\{D_1,D_2,D_3,z\}\). Equivalently, after reversing the order of integration,
+\[
+\boxed{
+\partial_\alpha A_i(t;\theta)
+=-\kappa_i\int_0^t(t-v)
+V_\alpha[
+K_\theta(t-v;x_0,\cdot),
+K_\theta(v;\cdot,x_i)
+]\,dv.
+}
+\tag{9.5}
+\]
+For \(i=L,R\), the boundary evaluation is interpreted through the continuous heat-kernel trace at \(x_i\).
+
+### Proof
+
+The closed forms \(q_\theta\) have the common domain \(H^1(0,1)\) and depend differentiably on \(D_1,D_2,D_3,\kappa_L,\kappa_R\). For the moving interface, the coefficient function is
+\[
+D_z(x)=D_1\mathbf1_{(0,z)}(x)
++D_2\mathbf1_{(z,1/2)}(x)
++D_3\mathbf1_{(1/2,1)}(x),
+\]
+so differentiation under the form integral gives
+\[
+\partial_zq_z[u,v]=(D_1-D_2)u'(z)v'(z).
+\]
+The standard Duhamel identity for a differentiable self-adjoint form family is
+\[
+\partial_\alpha e^{-tH_\theta}
+=-\int_0^t e^{-(t-s)H_\theta}
+(\partial_\alpha H_\theta)
+e^{-sH_\theta}\,ds
+\]
+in its form-pairing interpretation. Taking heat-kernel matrix elements yields (9.1), and substituting the explicit forms gives (9.2)--(9.3). Finally,
+\[
+A_i(t)=\kappa_i\int_0^tK_\theta(s;x_0,x_i)\,ds.
+\]
+Integrating (9.1) over the triangular time region and applying Fubini gives (9.4)--(9.5). \(\square\)
+
+## 10. No universal sign for diffusivity or interface response
+
+The integrands in (9.2)--(9.3) are products of two spatial heat-kernel gradients. Their signs depend on the two time arguments and on the source/observation locations. Therefore the Duhamel formulas provide exact sensitivities and rigorous bounds, but do not imply a coordinatewise monotonicity theorem for \(A_L-A_R\) under arbitrary changes of \(D_j\) or \(z\).
+
+The distinction is structural:
+- Robin reactivity changes an exponential boundary threshold while leaving the reflected path fixed, giving a positive local-time Laplace measure and a complete monotonicity hierarchy.
+- Diffusivity and interface changes alter the generator and the reflected path law. Their exact first variations are the signed Duhamel bilinear forms (9.2)--(9.5).
+
+Thus the six-dimensional sensitivity theory naturally splits into a probabilistic Laplace-transform module for the two Robin coordinates and a semigroup perturbation module for the three diffusivities and the interface coordinate.
+
+## 11. Second-order form perturbations
+
+For fixed \(z\), the form is affine in each \(D_j\). Along a direction \(v=(v_1,v_2,v_3,v_L,v_R)\), the second derivative of the semigroup contains the time-ordered double Duhamel integral
+\[
+\boxed{
+\begin{aligned}
+D_v^2 e^{-tH_\theta}
+=2\int_{0<s_1<s_2<t}
+&e^{-(t-s_2)H_\theta}V_v
+e^{-(s_2-s_1)H_\theta}\\
+&\qquad\qquad\cdot V_v e^{-s_1H_\theta}
+\,ds_1\,ds_2,
+\end{aligned}
+}
+\tag{11.1}
+\]
+where the products are interpreted as compositions of the form perturbation with the semigroup, or equivalently through the associated weak bilinear pairings. The positive sign follows from differentiating the negative first-order Duhamel formula a second time.
+
+For a single affine form coordinate \(D_j\), the same formula gives \(\partial_{D_j}^2K_\theta\) and hence \(\partial_{D_j}^2A_i\). Mixed derivatives are obtained by replacing \(2V_v(\cdot)V_v(\cdot)\) with the two orderings \(V_\alpha V_\beta+V_\beta V_\alpha\).
+
+The moving-interface coordinate is different: \(q_z\) is affine in \(z\) when \(D_1,D_2\) are fixed, so its second form derivative vanishes, and (11.1) applies with \(V_z\) as well. Mixed derivatives between \(z\) and the diffusivities include the derivative of
+\[
+V_z[u,v]=(D_1-D_2)u'(z)v'(z),
+\]
+together with the differentiated heat-kernel traces. This identifies the exact terms required for a second-order six-coordinate response expansion.
+
+These identities provide the analytic starting point for bounding \(\partial_\alpha\partial_\beta A_i\) on compact positive-time intervals. No coordinatewise sign is asserted for these second derivatives.
