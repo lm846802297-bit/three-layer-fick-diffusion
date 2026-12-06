@@ -90,7 +90,7 @@ D_{\kappa_R}=f_X+(b-c)F_X
 \]
 Here \(F_X,F_T\) are the tilted suffix CDFs, \(f_X,f_T\) their densities, and \(h_X=(\log F_X)'\), \(h_T=(\log F_T)'\). In particular \(D_{\kappa_R}>0\).
 
-The previously certified independent-wall box
+The previously certified independent-wall box in commit `7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496` (see `research/REVERSED_HAZARD_UNIFORM_WALL_BOX.md`, blob `89dcf366f05eec0d19949096f4a035fb77764327`)
 \[
 (\kappa_L,\kappa_R)\in[3.99999,4.00001]^2
 \]
@@ -102,12 +102,40 @@ throughout the interval. Consequently \(N_{\kappa_R}\) has exactly one zero \(t_
 
 ### 3.1 Uniform analytic control at the origin
 
-The uniform saddle estimates for the same wall box give, for \(0<t\le0.0015\),
+The reused uniform wall-box proof gives the saddle representation
 \[
-h_T-h_X>\frac{0.037}{t^2}-412,\qquad
-h_T-\alpha>\frac{0.06}{t^2},\qquad
-h_T'>-\frac{0.128}{t^3}.
+F_W(t)=C_W e^{ct-d_W^2/(4t)}t^{-1/2}J_W(t),
+\qquad d_X=\frac7{22},\quad d_T=\frac12,
 \]
+and the explicit bounds
+\[
+\left|\frac{J_W'}{J_W}\right|<\frac{40}{x_Wt}
+=\frac{80}{d_W},\qquad
+\left|\frac{J_W''}{J_W}\right|<\frac{270}{x_Wt^2}
+=\frac{540}{d_Wt},
+\qquad x_W=\frac{d_W}{2t}.
+\]
+Since \(a>14.23\), these imply, for \(0<t\le0.0015\),
+\[
+h_T-h_X>
+\frac{d_T^2-d_X^2}{4t^2}
+-\frac{80}{d_T}-\frac{80}{d_X}
+>\frac{0.037}{t^2}-412,
+\]
+\[
+h_T-\alpha
+=a+\frac{d_T^2}{4t^2}-\frac1{2t}
++\frac{J_T'}{J_T}
+>\frac{0.06}{t^2},
+\]
+and
+\[
+h_T'
+=-\frac{d_T^2}{2t^3}+\frac1{2t^2}
++(\log J_T)''
+>-\frac{0.128}{t^3}.
+\]
+The last two inequalities follow by substituting \(d_T=1/2\) and the displayed uniform bounds; after multiplication by the corresponding powers of \(t\), their lower margins are positive at \(t=0.0015\) and increase towards the origin. The wall-box bounds were proved for independent rates in \([3.99999,4.00001]^2\), which contains the present slice.
 Since
 \[
 (\log r_{\kappa_R})'
