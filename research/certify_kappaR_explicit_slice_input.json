@@ -1,0 +1,65 @@
+{
+  "artifact": "Explicit local parameter-slice stability certificate for the three-layer Robin capture problem",
+  "parameter_interval": {
+    "kappa_L": "4",
+    "kappa_R": [
+      "3.999999999999",
+      "4.000000000001"
+    ]
+  },
+  "fixed_geometry": {
+    "diffusivities": [
+      "25",
+      "1/4",
+      "1"
+    ],
+    "layer_widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "source_position": "1/2",
+    "internal_interface_conditions": "continuity of u and D u'"
+  },
+  "derived_constants": {
+    "left_resistance": "3/4",
+    "right_resistance": "1/kappa_R + 1/2",
+    "static_capture_imbalance": "(4-kappa_R)/(4+5*kappa_R)",
+    "left_optical_length": "7/22",
+    "right_optical_length": "1/2"
+  },
+  "filtered_ratio_certificate": {
+    "interval_precision_decimal_digits": 40,
+    "contour_real_part": 16,
+    "trapezoid_step_early": "1/2",
+    "trapezoid_step_late": "1/4",
+    "time_taylor_degree": 6,
+    "time_panels": 715,
+    "late_contour_nodes": 200,
+    "early_contour_nodes": 500,
+    "time_range": [
+      "0.0015",
+      "0.106"
+    ]
+  },
+  "endpoint_and_crossing_certificates": {
+    "N_endpoint_time": "0.106",
+    "delta_point_time": "0.07",
+    "first_crossing_bracket": [
+      "0.06410",
+      "0.06415"
+    ],
+    "first_crossing_derivative_interval": [
+      "-0.803",
+      "-0.802"
+    ],
+    "late_monotonicity_start": "1"
+  },
+  "computation": {
+    "interval_arithmetic": "mpmath.iv",
+    "new_spectral_roots": true,
+    "new_parameter_grid": false,
+    "reused_112_mode_certificate": false,
+    "native_outputs_preserved": true
+  }
+}
