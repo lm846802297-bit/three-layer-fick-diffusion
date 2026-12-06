@@ -1,0 +1,48 @@
+{
+  "artifact": "Explicit local kappa_R slice stability certificate, radius 1e-10",
+  "fixed_parameters": {
+    "D": ["25", "1/4", "1"],
+    "layer_widths": ["25/66", "4/33", "1/2"],
+    "source_position": "1/2",
+    "kappa_L": "4"
+  },
+  "varied_parameter": {
+    "name": "kappa_R",
+    "interval": ["3.9999999999", "4.0000000001"],
+    "radius": "1e-10"
+  },
+  "static_imbalance": "(4-kappa_R)/(4+5*kappa_R)",
+  "filtered_ratio_certificate": {
+    "unique_time_panels": 715,
+    "time_panels_full_parameter_box": 555,
+    "late_time_panels_per_parameter_subbox": 160,
+    "late_time_parameter_subboxes": 100,
+    "total_panel_box_checks": 16555,
+    "time_blocks_full_box": [
+      "0.0015-0.002", "0.002-0.004", "0.004-0.008", "0.008-0.014",
+      "0.014-0.020", "0.020-0.025", "0.025-0.030", "0.030-0.039",
+      "0.039-0.060", "0.060-0.080"
+    ],
+    "time_blocks_parameter_subdivided": ["0.080-0.100", "0.100-0.106"],
+    "parameter_subbox_width": "2e-12",
+    "subbox_table": "certify_kappaR_filtered_ratio_box_1e10_subboxes.tsv",
+    "interval_precision_decimal_digits": 40,
+    "time_taylor_degree": 6,
+    "contour_real_part": 16
+  },
+  "independent_physical_certificates": {
+    "signed_endpoint": "N(0.106)<0",
+    "physical_point": "Delta(0.07)<0",
+    "first_crossing_bracket": ["0.06410", "0.06415"],
+    "first_crossing_derivative_window": ["0.064", "0.0642"],
+    "late_monotonicity_start": "1",
+    "late_modal_coefficient": "a1>0"
+  },
+  "reproducibility": {
+    "interval_arithmetic": "mpmath.iv",
+    "execution": "ChatGPT Linux local container",
+    "new_112_mode_scan": false,
+    "github_actions_used_for_scientific_computation": false,
+    "parallel_subbox_workers": 5
+  }
+}
