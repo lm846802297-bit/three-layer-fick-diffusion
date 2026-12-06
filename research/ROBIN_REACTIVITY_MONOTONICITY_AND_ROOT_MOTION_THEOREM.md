@@ -45,8 +45,8 @@ If the response is differentiable in \((t,\kappa_R)\), the simple-root sensitivi
 \]
 Since (1.1) implies \(\partial_{\kappa_R}\Delta\le0\) wherever the derivative exists, it follows that
 \[
-\tau_1'(\kappa_R)\le0,\qquad
-\tau_2'(\kappa_R)\ge0.
+\tau_1'(\kappa_R)<0,\qquad
+\tau_2'(\kappa_R)>0.
 \tag{1.5}
 \]
 The finite-difference inequalities (1.2)--(1.3) are strict even at parameter values where a derivative in (1.5) may vanish.
@@ -410,8 +410,8 @@ The coupling is symmetric in the two walls. If \(\kappa_{L,2}>\kappa_{L,1}\) whi
 Together with (1.1), this gives the two-parameter order
 \[
 \boxed{
-\partial_{\kappa_L}\Delta\ge0,\qquad
-\partial_{\kappa_R}\Delta\le0
+\partial_{\kappa_L}\Delta>0,\qquad
+\partial_{\kappa_R}\Delta<0
 }
 \tag{10.2}
 \]
@@ -422,8 +422,8 @@ For simple roots with the sign pattern of Theorem 1, the implicit-function formu
 \boxed{
 \begin{array}{c|cc}
 &\kappa_L&\kappa_R\\ \hline
-\tau_1&\ge0&\le0\\
-\tau_2&\le0&\ge0
+\tau_1&>0&<0\\
+\tau_2&<0&>0
 \end{array}}
 \tag{10.3}
 \]
@@ -453,3 +453,89 @@ The eigenvalue sensitivity is symmetric as well:
 \tag{10.5}
 \]
 For either single-wall variation, the ground-state eigenvalue is strictly concave in that wall's reactivity, by the corresponding second-derivative formula obtained from the Robin quadratic form.
+
+
+## 11. Exact derivative formulas from exponential-threshold conditioning
+
+The pathwise order can be sharpened to strict derivative inequalities. Fix the reflected path and the left exponential threshold, and let \(T_L\) be the left capture time in the absence of right capture. It is independent of \(\kappa_R\). Conditional on this path and \(T_L\), right capture occurs by time \(t\) precisely when
+\[
+E_R\le\kappa_R L^R_{t\wedge T_L}.
+\]
+Since \(E_R\) is unit exponential,
+\[
+\boxed{
+A_R(t;\kappa_R)
+=\mathbb E\left[1-e^{-\kappa_R L^R_{t\wedge T_L}}\right].
+}
+\tag{11.1}
+\]
+Similarly, left capture occurs by time \(t\) precisely when \(T_L\le t\) and the right threshold exceeds the accumulated right local time at \(T_L\), so
+\[
+\boxed{
+A_L(t;\kappa_R)
+=\mathbb E\left[
+\mathbf1_{\{T_L\le t\}}e^{-\kappa_R L^R_{T_L}}
+\right].
+}
+\tag{11.2}
+\]
+Differentiation under the expectation is justified on finite time intervals by the finite moments of reflected local time. It gives
+\[
+\boxed{
+\begin{aligned}
+\partial_{\kappa_R}A_R(t;\kappa_R)
+&=\mathbb E\left[
+L^R_{t\wedge T_L}e^{-\kappa_R L^R_{t\wedge T_L}}
+\right]>0,\\
+\partial_{\kappa_R}A_L(t;\kappa_R)
+&=-\mathbb E\left[
+\mathbf1_{\{T_L\le t\}}
+L^R_{T_L}e^{-\kappa_R L^R_{T_L}}
+\right]\le0.
+\end{aligned}}
+\tag{11.3}
+\]
+The first inequality is strict because the reflected diffusion has positive probability to accumulate positive right local time before \(t\) while the independent left threshold remains unreached. Therefore
+\[
+\boxed{
+\partial_{\kappa_R}\Delta(t;\kappa_R)<0
+\qquad(t>0).
+}
+\tag{11.4}
+\]
+
+Interchanging left and right gives the symmetric formulas. If \(T_R\) is the right capture time in the absence of left capture, then
+\[
+\boxed{
+\begin{aligned}
+A_L(t;\kappa_L)
+&=\mathbb E\left[1-e^{-\kappa_L L^L_{t\wedge T_R}}\right],\\
+A_R(t;\kappa_L)
+&=\mathbb E\left[
+\mathbf1_{\{T_R\le t\}}e^{-\kappa_L L^L_{T_R}}
+\right],
+\end{aligned}}
+\tag{11.5}
+\]
+and
+\[
+\boxed{
+\partial_{\kappa_L}A_L>0,\qquad
+\partial_{\kappa_L}A_R\le0,\qquad
+\partial_{\kappa_L}\Delta>0
+\quad(t>0).
+}
+\tag{11.6}
+\]
+
+Consequently, at every simple crossing,
+\[
+\boxed{
+\begin{array}{c|cc}
+&\kappa_L&\kappa_R\\ \hline
+\tau_1'&>0&<0\\
+\tau_2'&<0&>0
+\end{array}}
+\tag{11.7}
+\]
+whenever the two-root branch exists. These are strict differential sensitivities, not merely finite-difference ordering statements.
