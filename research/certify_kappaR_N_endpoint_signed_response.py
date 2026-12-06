@@ -68,7 +68,7 @@ for j in range(M+1):
     maxz = max(maxz, abs(z).b)
 
 A, XMIN = 8, 8
-delta = I(1)/2
+delta = I(7)/22
 mx, yend = Q+A, (M+1)*h
 mom = [iv.sqrt(iv.pi/t)/2, 1/(2*t)]
 for j in range(2, 7):
