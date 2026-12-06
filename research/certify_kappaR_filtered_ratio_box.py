@@ -108,7 +108,7 @@ def setup(qx, Yr):
         L, R, D = data(q, iv)
         Y = R if Yr else L
         z = (1 if not j else 2)*h/iv.pi*Y/D*(p+la)
-        z *= iv.exp(p*(T0+w))
+        z *= iv.exp(p*(T0-w))
         rho = iv.exp(p*st)
         expand = iv.exp(abs(p.real)*w)*abs(p)**(DEG+1)*w**(DEG+1)/factorial(DEG+1)
         powers = [p**k for k in range(DEG+1)]
@@ -126,12 +126,13 @@ def coeffs(rows, err):
     rem = [I(0)]*3
     for row in rows:
         z, rho, table, est = row
-        row[0] = z*rho
-        az = abs(z)
+        znew = z*rho
+        row[0] = znew
+        az = abs(znew)
         for i in range(3):
             rem[i] += az*est[i]
             for j, p in enumerate(table[i]):
-                out[i][j] += (z*p).real
+                out[i][j] += (znew*p).real
     return out, [v+err.b for v in rem]
 
 def evaluate(result, beta):
@@ -147,7 +148,11 @@ def evaluate(result, beta):
     return [sum(p*b0 for p, b0 in zip(P, row))+I([-e.b, e.b])
             for row, e in zip(rows, E)]
 
-for lo, hi, qx, qt, step, mode in blocks:
+import sys
+selected = {int(x) for x in sys.argv[1:]}
+for block_index, (lo, hi, qx, qt, step, mode) in enumerate(blocks):
+    if selected and block_index not in selected:
+        continue
     T0, T1, st = map(I, (lo, hi, step))
     N = (Fraction(hi)-Fraction(lo))/Fraction(step)
     assert N.denominator == 1
