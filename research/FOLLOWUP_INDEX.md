@@ -4,6 +4,9 @@
 - [局部参数稳定性：恰好一次/两次反超的分界与晚时根逃逸](ROBIN_LOCAL_PARAMETER_STABILITY_CROSSING_CLASSIFICATION.md)：在六维参数族 \(D_1,D_2,D_3,z,\kappa_L,\kappa_R\) 的某个开邻域内，证明 \(N_{\rm cross}=1\) 当 \(d_\infty=(\mathcal R_R-\mathcal R_L)/(\mathcal R_R+\mathcal R_L)\le0\)，而 \(N_{\rm cross}=2\) 当 \(d_\infty>0\)。第二个根在静态打平面处以对数规律逃向无穷远；该结论为定性局部定理，邻域半径尚未显式量化。
 - [Robin 反应性单调性与捕获穿越根运动定理](ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md)：利用共同反射扩散路径和独立指数局部时阈值，证明左右壁反应性分别使累计捕获差严格增加／减少，并给出两个穿越根的相反运动方向；Robin 二次型进一步给出特征值与第一模态系数的解析灵敏度，以及晚时根的两项对数逃逸展开。
 - [静态阻力分岔超曲面与多参数晚时根逃逸定理](ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md)：显式给出六维参数空间中等阻力分岔面的方程和梯度，并以静态捕获差作为法向坐标，证明任意横截参数路径上的第二个零点满足普适对数逃逸律；给出法向坐标下的两项渐近展开。
+- [主 Robin 特征值的联合凹性与参数灵敏度定理](ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md)：固定界面位置时，证明最低特征值对三个层扩散系数和两个壁面反应系数严格递增、联合凹，并给出 Hellmann--Feynman 一阶导数、谱和形式的二阶导数及界面位置的特征行列式灵敏度公式。
+- **已认证窄区间：** [显式右壁参数稳定性证书](ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md) 证明固定几何和 \(\kappa_L=4\) 时，\(\kappa_R\in[4-10^{-12},4+10^{-12}]\) 的穿越分类，区间内每个正时间零点均简单；六个源码、输入、原生输出和运行环境由 [provenance](ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json) 固定。此前 \(10^{-12}\) 基准证书继续有效。
+- **扩大区间候选：** [\(10^{-10}\) 右壁参数切片](ROBIN_KAPPA_R_1E10_SLICE_STABILITY_CERTIFICATE.md) 已有证明结构及多数区间输出；原生子区间日志汇总、损坏的首穿越输出行和完整哈希清单仍待补齐，因此不升级为已验收证书。
 - [1e-10 右侧 Robin 参数切片的可复现性审查](ROBIN_KAPPA_R_1E10_REPRODUCIBILITY_AUDIT.md)：已有数学证明框架与大部分区间输出；100 个晚时子区间的原生汇总、首个零点输出的损坏行修复，以及完整 SHA-256 provenance 尚待补齐。因此 1e-10 结果暂列候选证书，不升级为最终验收。
 - [固定等阻力 \(\kappa=4\) 基准的恰好一次捕获顺序反转定理](ROBIN_EXACT_ONE_CROSSING_REFINEMENT.md)：在严格对数凹性基础上，利用 \(G_R/G_L\) 的加权历史平均结构和正的第一模态系数，进一步得到唯一简单过零；认证夹区为 \((0.06411105444155,0.06411105444156)\)。原 112 模态区间输出和依赖源码已原样归档。
 - [固定 \(\kappa=4\) 三层 Fick–Robin 的至多两次捕获顺序反转定理](ROBIN_AT_MOST_TWO_CROSSINGS_THEOREM.md)：以物理累计捕获差 \(\Delta_{\rm cap}=A_L-A_R\) 为对象。严格对数凹性证书给出导数响应比 \(r=G_R'/G_L'\) 的单峰超水平集；利用 \(G_L'>0\)、\(J=(\partial_t+\lambda_1)\Delta_{\rm cap}\) 与两次 Rolle 论证，严格得到 \(N_{\rm cross}\le2\)（计入所有不同正时间零点，因而也控制严格反超）。证明链和端点条件见定理文件。
