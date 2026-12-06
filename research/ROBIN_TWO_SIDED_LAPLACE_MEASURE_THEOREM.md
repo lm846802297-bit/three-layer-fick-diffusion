@@ -183,15 +183,15 @@ At a crossing \(\Delta=0\), the prefactors equal one. Therefore the exact root s
 \]
 For the early downward crossing, \(\partial_t\Delta<0\), so
 \[
-\partial_{\kappa_R}\tau_1>0,\qquad
-\partial_{\kappa_L}\tau_1<0.
+\boxed{\partial_{\kappa_R}\tau_1<0,\qquad
+\partial_{\kappa_L}\tau_1>0.}
 \]
 For the late upward crossing, \(\partial_t\Delta>0\), so
 \[
-\partial_{\kappa_R}\tau_2>0,\qquad
-\partial_{\kappa_L}\tau_2<0.
+\boxed{\partial_{\kappa_R}\tau_2>0,\qquad
+\partial_{\kappa_L}\tau_2<0.}
 \]
-The signs here follow directly from the definitions \(\Delta=A_L-A_R\). They are to be compared with the chosen crossing orientation in the project’s existing root-motion statements; the early/late directions should always be checked against the sign convention before reuse.
+These directions agree with the pathwise monotonicity theorem for \(\Delta=A_L-A_R\).
 
 ## 6. Scope
 
