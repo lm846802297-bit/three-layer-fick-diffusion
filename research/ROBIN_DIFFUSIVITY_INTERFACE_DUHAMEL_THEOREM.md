@@ -645,3 +645,106 @@ The inverse Laplace transform of (13.4) gives \(\partial_\alpha A_i(t;\theta)\).
 It is algebraically equivalent to the Duhamel and spectral formulas, while being particularly convenient for outward interval evaluation because it avoids differentiating numerical roots or residues.
 
 For \(\Re s>0\), \(\mathscr D(s;\theta)\ne0\), since \(H_\theta\) is positive self-adjoint. On a fixed inversion contour, a quantitative lower bound for \(|\mathscr D|\) is the remaining denominator estimate needed to turn (13.4) into uniform interval bounds.
+
+
+## 14. High-frequency factorization of the transfer residual
+
+The scalar residual in (13.1) has an explicit leading optical factor. For each layer put
+\[
+d_j=\sqrt{D_js},\qquad \chi_j=\frac{h_j}{\sqrt{D_j}}\sqrt{s},
+\qquad (h_1,h_2,h_3)=(z,1/2-z,1/2).
+\]
+The exact layer matrix admits the rank-one decomposition
+\[
+T_j
+=\frac{e^{\chi_j}}2
+\begin{pmatrix}1\\d_j\end{pmatrix}
+\begin{pmatrix}1&d_j^{-1}\end{pmatrix}
++\frac{e^{-\chi_j}}2
+\begin{pmatrix}1\\-d_j\end{pmatrix}
+\begin{pmatrix}1&-d_j^{-1}\end{pmatrix}.
+\tag{14.1}
+\]
+Multiplying the three forward terms gives
+\[
+\boxed{
+\mathscr D_{\rm fwd}(s;\theta)
+=\frac{e^{\chi_1+\chi_2+\chi_3}}8
+(\kappa_R+d_3)
+\left(1+\frac{d_2}{d_3}\right)
+\left(1+\frac{d_1}{d_2}\right)
+\left(1+\frac{\kappa_L}{d_1}\right).
+}
+\tag{14.2}
+\]
+All remaining seven terms in the product contain at least one backward factor \(e^{-\chi_j}\). Relative to (14.2), each such term has an additional factor \(e^{-2\chi_j}\) for at least one layer. Since \(Q\) is compact and every layer width is bounded below by a positive number, there are constants \(c_*,C_*>0\) such that on the Bromwich line \(s=\sigma+i\omega\),
+\[
+\boxed{
+\left|
+\frac{\mathscr D(s;\theta)}
+{\mathscr D_{\rm fwd}(s;\theta)}-1
+\right|
+\le C_*e^{-c_*\sqrt{|\omega|}}
+}
+\tag{14.3}
+\]
+uniformly for \(\theta\in Q\) and all sufficiently large \(|\omega|\).
+
+Moreover, \(\Re d_3>0\), \(\Re(d_1^{-1})>0\), and \(d_2/d_3,d_1/d_2\) are positive real numbers. Hence
+\[
+|\kappa_R+d_3|\ge\Re d_3,\qquad
+\left|1+\frac{\kappa_L}{d_1}\right|\ge1,
+\]
+and the two diffusivity-ratio factors in (14.2) are bounded below by positive constants on \(Q\). Thus, for a sufficiently large explicit cutoff \(\Omega\), (14.3) implies
+\[
+\boxed{
+|\mathscr D(\sigma+i\omega;\theta)|
+\ge c_Q(1+|\omega|)^{1/2}
+\exp\left[
+\Re\sqrt{\sigma+i\omega}
+\sum_{j=1}^3\frac{h_j}{\sqrt{D_j}}
+\right]
+}
+\tag{14.4}
+\]
+for \(|\omega|\ge\Omega\), with \(c_Q>0\).
+
+The two source numerators have matching forward optical factors:
+\[
+u_R(x_0)
+=\frac{e^{\chi_3}}2
+\left(1+\frac{\kappa_R}{d_3}\right)
++O(e^{-\chi_3}\operatorname{poly}(|s|)),
+\]
+\[
+u_L(x_0)
+=\frac{e^{\chi_1+\chi_2}}4
+\left(1+\frac{d_1}{d_2}\right)
+\left(1+\frac{\kappa_L}{d_1}\right)
++O(e^{\Re(\chi_1+\chi_2)-c\sqrt{|s|}}\operatorname{poly}(|s|)).
+\]
+Combining these with (14.4) gives the optical resolvent decay
+\[
+\boxed{
+|\partial_\theta^\nu\widehat A_L(\sigma+i\omega;\theta)|
+\le C_{\nu,Q}(1+|\omega|)^{N_\nu}
+e^{-\ell_L(\theta)\Re\sqrt{\sigma+i\omega}},
+}
+\]
+\[
+\boxed{
+|\partial_\theta^\nu\widehat A_R(\sigma+i\omega;\theta)|
+\le C_{\nu,Q}(1+|\omega|)^{N_\nu}
+e^{-\ell_R(\theta)\Re\sqrt{\sigma+i\omega}},
+}
+\tag{14.5}
+\]
+where
+\[
+\ell_L(\theta)=\frac z{\sqrt{D_1}}+\frac{1/2-z}{\sqrt{D_2}},
+\qquad
+\ell_R(\theta)=\frac1{2\sqrt{D_3}}.
+\]
+The derivative order changes only the polynomial factor \(N_\nu\); the leading optical exponential is unchanged.
+
+This proves the high-frequency tail mechanism required in (8.1). The remaining denominator check is finite-dimensional: on \(|\omega|\le\Omega\), compactness of \(Q\), \(\Re s=\sigma>0\), and positivity of \(H_\theta\) imply \(\mathscr D(s;\theta)\ne0\); an outward interval cover gives the explicit minimum modulus.
