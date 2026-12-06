@@ -372,7 +372,7 @@ For piecewise smooth transmission functions, differentiating the two layer integ
 \[
 \boxed{
 V_z^{\rm shape}[u,v]
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z).
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
 }
 \tag{9.3a}
 \]
@@ -380,7 +380,7 @@ This is the Hadamard derivative of the transmission form, evaluated on heat-kern
 \[
 \boxed{
 \partial_zK_\theta(t;x,y)
-=-\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
 \int_0^t
 J_{K_\theta(t-s;x,\cdot)}(z)
 J_{K_\theta(s;\cdot,y)}(z)\,ds.
@@ -391,7 +391,7 @@ Equivalently, the interface shape derivative of a simple eigenvalue is
 \[
 \boxed{
 \partial_z\lambda_n
-=\left(\frac1{D_1}-\frac1{D_2}\right)
+=\left(\frac1{D_2}-\frac1{D_1}\right)
 J_{\phi_n}(z)^2.
 }
 \tag{9.3b}
@@ -435,7 +435,7 @@ D_z(x)=D_1\mathbf1_{(0,z)}(x)
 so the moving-interface shape derivative on transmission-smooth functions is
 \[
 \partial_zq_z^{\rm shape}[u,v]
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z),
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z),
 \]
 with the common flux \(J_u(z)=D_1u'(z-)=D_2u'(z+)\). The derivative is understood in the transmission-shape sense, not as a bounded derivative of the form on all of \(H^1(0,1)\).
 The standard Duhamel identity for a differentiable self-adjoint form family is
