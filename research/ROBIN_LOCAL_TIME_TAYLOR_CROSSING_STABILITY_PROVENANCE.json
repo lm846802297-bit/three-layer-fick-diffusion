@@ -7,7 +7,7 @@
   "reused_sources": [
     {
       "path": "research/ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md",
-      "git_blob_sha1": "47a3f5f57cdf672b6deabdd1d50bc8d428d586b6"
+      "git_blob_sha1": "ba511431e3e911841664da7445820e7b0a5f1f5f"
     },
     {
       "path": "research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md",
@@ -16,6 +16,10 @@
     {
       "path": "research/ROBIN_EXACT_ONE_CROSSING_REFINEMENT.md",
       "git_blob_sha1": "e0eea2f88355cf76405175abc6452df7795ccccf"
+    },
+    {
+      "path": "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md",
+      "git_blob_sha1": "fff5c67bd559d88133317f4215e2a66b46bfaf19"
     }
   ],
   "derived_bounds": {
