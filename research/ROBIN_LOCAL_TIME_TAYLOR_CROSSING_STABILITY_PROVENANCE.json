@@ -1,0 +1,51 @@
+{
+  "artifact": "Local-time Taylor bounds and sharpened first-crossing enclosure",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "method": "Analytic derivation from exponential boundary-local-time thresholds; scalar outward arithmetic only",
+  "no_new_scientific_computation": true,
+  "reused_sources": [
+    {
+      "path": "research/ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md",
+      "git_blob_sha1": "ba511431e3e911841664da7445820e7b0a5f1f5f"
+    },
+    {
+      "path": "research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md",
+      "git_blob_sha1": "fd977af7d28a97886e561291dd4d0a52c093cec7"
+    },
+    {
+      "path": "research/ROBIN_EXACT_ONE_CROSSING_REFINEMENT.md",
+      "git_blob_sha1": "e0eea2f88355cf76405175abc6452df7795ccccf"
+    }
+  ],
+  "derived_bounds": {
+    "all_order_parameter_derivative": "|partial_kappa^n Delta(t;kappa)| <= 2*(n/(e*kappa))^n",
+    "taylor_remainder": "|R_N| <= 2*|delta|^N/N!*(N/(e*kappa_min))^N",
+    "root_lipschitz": "|tau'(kappa)| <= 2/(e*kappa_min*m)",
+    "certified_interval": [
+      "4-1e-12",
+      "4+1e-12"
+    ],
+    "slope_lower_bound": "m=0.802333",
+    "conservative_root_lipschitz": "L<0.229257",
+    "baseline_crossing_bracket": [
+      "0.06411105444155",
+      "0.06411105444156"
+    ],
+    "sharpened_crossing_bracket_outward": [
+      "0.064111054441320",
+      "0.064111054441790"
+    ]
+  },
+  "arithmetic": {
+    "operation": "L=2/(e*(4-1e-12)*0.802333); shift=L*1e-12; expand the baseline crossing bracket by +/- shift",
+    "python": "3.13.5",
+    "os": "Linux 6.18.64 x86_64, glibc 2.41",
+    "cpu": "AMD EPYC 9V74",
+    "logical_cpus": 5,
+    "memory_kb": 6090644,
+    "external_services": false,
+    "github_actions": false
+  },
+  "status": "The 1e-12 interval remains the certified scope. The sharpened root bracket is an analytic corollary of already archived interval certificates. The 1e-10 slice remains a separate candidate pending its reproducibility audit."
+}
