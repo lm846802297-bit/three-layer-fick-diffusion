@@ -231,3 +231,91 @@ The six-parameter stability problem is now separated into three analytic modules
 3. **Geometric module:** simple-root continuation and sensitivity, equations (5.1)--(5.2).
 
 The remaining global ingredient is the filtered-response shape theorem on the desired parameter neighborhood. Once that shape condition and the uniform short-/late-time endpoint estimates are available, the crossing count and the motion of each root follow from the static module and the sensitivity formulas above.
+
+
+## 8. Individual normalized capture spectra and filtered derivatives
+
+Let \(x_L=0\), \(x_R=1\), and let \(\kappa_i\) denote the corresponding wall reactivity. The boundary flux identity and the heat-kernel expansion give
+\[
+A_i'(t;\theta)
+=\kappa_i\sum_{n\ge1}
+\phi_n(x_i;\theta)\phi_n(x_0;\theta)e^{-\lambda_n(\theta)t}.
+\]
+After integration,
+\[
+\boxed{
+A_i(t;\theta)
+=A_i(\infty;\theta)
+-\sum_{n\ge1}c_{in}(\theta)e^{-\lambda_n(\theta)t},
+\qquad
+c_{in}=
+\frac{\kappa_i\phi_n(x_i)\phi_n(x_0)}{\lambda_n}.
+}
+\tag{8.1}
+\]
+The static amplitudes are
+\[
+A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},
+\qquad
+A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
+\]
+Define normalized modal coefficients
+\[
+\bar c_{in}=\frac{c_{in}}{A_i(\infty)}.
+\]
+Then the normalized cumulative responses satisfy
+\[
+\boxed{
+F_i(t;\theta)=1-\sum_{n\ge1}\bar c_{in}(\theta)e^{-\lambda_n(\theta)t}.
+}
+\tag{8.2}
+\]
+For any parameter coordinate \(\alpha\),
+\[
+\boxed{
+\partial_\alpha F_i(t;\theta)
+=-\sum_{n\ge1}
+\left[
+\partial_\alpha\bar c_{in}
+-t\bar c_{in}\partial_\alpha\lambda_n
+\right]e^{-\lambda_nt}.
+}
+\tag{8.3}
+\]
+Here
+\[
+\partial_\alpha\bar c_{in}
+=\frac{\partial_\alpha c_{in}}{A_i(\infty)}
+-\frac{c_{in}\partial_\alpha A_i(\infty)}
+{A_i(\infty)^2},
+\]
+and \(\partial_\alpha c_{in}\) follows by differentiating (8.1) with the eigenpair formulas in Sections 2--3.
+
+For the physical first-mode filter
+\[
+G_i=F_i+\frac{F_i'}{\lambda_1},
+\]
+its derivative is
+\[
+\boxed{
+P_i(t;\theta):=G_i'(t;\theta)
+=\sum_{n\ge2}b_{in}(\theta)e^{-\lambda_n(\theta)t},
+\qquad
+b_{in}=\bar c_{in}\lambda_n
+\left(1-\frac{\lambda_n}{\lambda_1}\right).
+}
+\tag{8.4}
+\]
+The ground mode cancels exactly. Differentiating gives
+\[
+\boxed{
+\partial_\alpha P_i
+=\sum_{n\ge2}
+\left[
+\partial_\alpha b_{in}
+-tb_{in}\partial_\alpha\lambda_n
+\right]e^{-\lambda_nt}.
+}
+\tag{8.5}
+\]
+All these series and the time derivatives required for the filtered-curvature calculation converge locally uniformly on compact positive-time intervals. Equations (8.1)--(8.5) provide the individual-response inputs needed to evaluate the parameter derivative of the filtered ratio, rather than only the derivative of the difference \(A_L-A_R\).
