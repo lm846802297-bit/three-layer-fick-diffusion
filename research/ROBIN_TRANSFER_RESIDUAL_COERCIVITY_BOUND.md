@@ -119,3 +119,76 @@ The source-to-wall Green functions have numerators \(u_R(x_0)\) and \(u_L(x_0)\)
 3. the analytic high-frequency tail from the reflected-path expansion.
 
 The remaining work is now a finite collection of scalar interval maximizations of \(2\times2\) matrix entries and their derivatives. The spectral roots and residues do not enter this calculation.
+
+
+## 6. Closed scalar envelope on a finite Bromwich segment
+
+The matrix norm in (3.2) can itself be bounded without interval evaluation of matrix products. For \(\chi=x+iy\),
+\[
+|\cosh\chi|^2=\sinh^2x+\cos^2y\le\cosh^2x,
+\qquad
+|\sinh\chi|^2=\sinh^2x+\sin^2y\le\cosh^2x.
+\]
+Therefore
+\[
+\boxed{
+\|T(D,h;s)\|_2
+\le\|T(D,h;s)\|_{\rm F}
+\le e^{\Re\chi}
+\sqrt{2+|d|^2+|d|^{-2}},
+}
+\tag{6.1}
+\]
+where \(d=\sqrt{Ds}\), \(\chi=h\sqrt{s/D}\).
+
+For \(s=\sigma+i\omega\), \(|\omega|\le\Omega\), and \(D\in[D_{\min},D_{\max}]\),
+\[
+|d|^2=D|s|
+\le D_{\max}\sqrt{\sigma^2+\Omega^2},
+\qquad
+|d|^{-2}\le\frac1{D_{\min}\sigma}.
+\]
+Also
+\[
+\Re\sqrt{s}
+\le
+R_{\sigma,\Omega}
+:=
+\sqrt{\frac{\sqrt{\sigma^2+\Omega^2}+\sigma}{2}}.
+\]
+If \(h_1,h_2\le h_{\max}\), then
+\[
+\Re\chi_j
+\le\frac{h_{\max}}{\sqrt{D_{\min}}}R_{\sigma,\Omega}.
+\]
+Consequently a closed envelope is
+\[
+\boxed{
+U_{Q,\Omega}
+\le
+\left(2+
+D_{\max}\sqrt{\sigma^2+\Omega^2}
++\frac1{D_{\min}\sigma}\right)
+\exp\left(
+\frac{2h_{\max}}{\sqrt{D_{\min}}}R_{\sigma,\Omega}
+\right)
+\sqrt{1+\kappa_{\max}^2}.
+}
+\tag{6.2}
+\]
+Combining (3.1) and (6.2) gives the explicit scalar finite-contour residual lower bound
+\[
+\boxed{
+|\mathscr D(s;\theta)|
+\ge
+\frac{\kappa_{L,\min}}
+{
+\left(2+D_{\max}\sqrt{\sigma^2+\Omega^2}
++(D_{\min}\sigma)^{-1}\right)
+\exp\left(2h_{\max}R_{\sigma,\Omega}/\sqrt{D_{\min}}\right)
+\sqrt{1+\kappa_{\max}^2}
+}.
+}
+\tag{6.3}
+\]
+This bound is conservative but entirely explicit in the six-dimensional box endpoints, \(\sigma\), and \(\Omega\). It removes the finite-contour nonvanishing calculation as a separate proof obligation. Tighter interval bounds may still be used to improve the final value of \(M_\eta\).
