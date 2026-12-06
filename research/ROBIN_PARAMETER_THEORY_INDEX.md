@@ -63,3 +63,6 @@ Before these notes are treated as a merged theorem package, review:
 - the uniform spectral remainder needed for the two-term late-root expansion.
 
 The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice certificate remains archived separately in the research branch. The wider \(10^{-10}\) candidate remains subject to its own reproducibility audit. Neither numerical result is upgraded by this theory-only bundle.
+
+11. [Coercive lower bound for the transfer residual](ROBIN_TRANSFER_RESIDUAL_COERCIVITY_BOUND.md)  
+    Uses the energy identity for the left-normalized homogeneous resolvent solution to prove \(|\mathscr D|\ge\kappa_{L,\min}/U_{Q,\Omega}\). A closed scalar matrix-norm envelope then gives an explicit finite-Bromwich-segment lower bound without complex root searches or direct interval minimization of the residual.
