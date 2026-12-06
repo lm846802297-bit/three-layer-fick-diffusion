@@ -661,3 +661,87 @@ A second differentiation of the root equation gives
 \tag{13.2}
 \]
 The pure parameter term \(\Delta_{\kappa_R\kappa_R}\) is the strictly positive local-time expectation in (12.2). The remaining two terms encode the time variation of the response and its mixed time-reactivity sensitivity. Equation (13.2) is the exact curvature formula for the crossing branch; its sign is not fixed by convexity in \(\kappa_R\) alone.
+
+
+## 14. Complete monotonicity in each Robin reactivity
+
+The exponential-threshold formulas permit differentiation to every order. For \(n\ge1\),
+\[
+\boxed{
+\begin{aligned}
+\partial_{\kappa_R}^{\,n}\Delta(t;\kappa_R)
+={}&(-1)^n\mathbb E\left[
+\mathbf1_{\{T_L\le t\}}
+(L^R_{T_L})^n e^{-\kappa_RL^R_{T_L}}
+\right]\\
+&+(-1)^n\mathbb E\left[
+(L^R_{t\wedge T_L})^n
+e^{-\kappa_RL^R_{t\wedge T_L}}
+\right].
+\end{aligned}}
+\tag{14.1}
+\]
+Consequently,
+\[
+\boxed{
+(-1)^n\partial_{\kappa_R}^{\,n}\Delta(t;\kappa_R)>0,
+\qquad n\ge1,\ t>0.
+}
+\tag{14.2}
+\]
+In particular, the right-reactivity response is strictly decreasing, strictly convex, strictly third-order decreasing, and continues with alternating derivative signs. Equivalently,
+\[
+-\partial_{\kappa_R}\Delta(t;\kappa_R)
+\]
+is a completely monotone function of \(\kappa_R\).
+
+The symmetric left-wall formula is
+\[
+\boxed{
+\begin{aligned}
+\partial_{\kappa_L}^{\,n}\Delta(t;\kappa_L)
+={}&(-1)^{n+1}\mathbb E\left[
+(L^L_{t\wedge T_R})^n
+e^{-\kappa_LL^L_{t\wedge T_R}}
+\right]\\
+&+(-1)^{n+1}\mathbb E\left[
+\mathbf1_{\{T_R\le t\}}
+(L^L_{T_R})^n e^{-\kappa_LL^L_{T_R}}
+\right],
+\end{aligned}}
+\tag{14.3}
+\]
+so
+\[
+\boxed{
+(-1)^{n+1}\partial_{\kappa_L}^{\,n}\Delta(t;\kappa_L)>0,
+\qquad n\ge1,\ t>0.
+}
+\tag{14.4}
+\]
+Thus \(\partial_{\kappa_L}\Delta\) is completely monotone in \(\kappa_L\).
+
+All derivatives are justified by dominated differentiation: for finite \(t\), reflected local time has finite moments of every order, and \(x^ne^{-\kappa x}\) is bounded on \(x\ge0\) for every fixed \(\kappa>0\).
+
+### 14.1 All-order signed Taylor remainder
+
+For a right-reactivity increment \(\delta\) with \(\kappa_R+\delta>0\), Taylor's theorem with integral remainder gives
+\[
+\Delta(t;\kappa_R+\delta)
+=\sum_{j=0}^{N-1}
+\frac{\delta^j}{j!}\partial_{\kappa_R}^{\,j}
+\Delta(t;\kappa_R)
++\frac{\delta^N}{(N-1)!}
+\int_0^1(1-s)^{N-1}
+\partial_{\kappa_R}^{\,N}
+\Delta(t;\kappa_R+s\delta)\,ds.
+\tag{14.5}
+\]
+The sign of the remainder is known exactly from (14.2):
+\[
+\operatorname{sgn}R_N
+=\operatorname{sgn}\bigl[(-1)^N\delta^N\bigr].
+\]
+For \(\delta>0\), this is positive for even \(N\) and negative for odd \(N\). The left-reactivity remainder has the opposite alternating pattern.
+
+This gives a hierarchy of rigorous one-sided Taylor bounds in Robin reactivity. It is an analytic alternative to independently enclosing the full response at a dense set of parameter nodes.
