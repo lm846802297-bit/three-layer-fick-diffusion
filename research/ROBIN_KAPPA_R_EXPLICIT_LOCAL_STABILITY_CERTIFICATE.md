@@ -299,3 +299,40 @@ The six source files, input JSON, native interval outputs, source SHA-256 hashes
 The filtered-ratio calculation uses 40-decimal interval arithmetic, 715 contiguous time panels, sixth-order time Taylor enclosures, and analytic contour alias/truncation bounds. The endpoint and crossing calculations use 55-decimal interval arithmetic; the late spectral tail uses 60 decimal digits. The calculations were executed locally in the ChatGPT Linux environment, not by GitHub Actions.
 
 This result is a certified one-dimensional slice. It does not quantify a six-dimensional radius or assert a maximal interval in \(\kappa_R\). The broader qualitative six-parameter neighborhood theorem remains a separate result.
+
+
+## 10. Sharpened first-crossing enclosure from the local-time sensitivity theorem
+
+The uniform slope certificate in Section 5 and the exact benchmark bracket in the separate one-crossing theorem can be combined with the analytic bound
+\[
+|\partial_{\kappa_R}\Delta(t;\kappa_R)|
+\le\frac{2}{e\kappa_R}.
+\]
+On the full interval \([4-10^{-12},4+10^{-12}]\), the first crossing lies in \([0.064,0.0642]\) and
+\[
+|\partial_t\Delta(\tau_1(\kappa_R);\kappa_R)|>0.802333.
+\]
+The implicit-function theorem therefore gives
+\[
+|\tau_1'(\kappa_R)|
+\le
+\frac{2}{e(4-10^{-12})(0.802333)}
+<0.229257.
+\]
+Combining this with
+\[
+0.06411105444155<\tau_1(4)<0.06411105444156
+\]
+gives the sharper uniform enclosure
+\[
+\boxed{
+0.064111054441320
+<
+\tau_1(\kappa_R)
+<
+0.064111054441790
+}
+\]
+for every \(\kappa_R\in[4-10^{-12},4+10^{-12}]\). Endpoints are rounded outward.
+
+This is an analytic post-processing of the already archived slope and baseline-root certificates. It requires no new spectral root, residue, contour panel, or parameter scan. The full local-time Taylor and root-stability derivation is in ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md.
