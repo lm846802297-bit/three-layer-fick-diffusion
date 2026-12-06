@@ -205,3 +205,63 @@ The remaining quantitative inputs are an explicit bound on these parameter deriv
 - Explicit six-dimensional radius: not yet evaluated.
 
 This note is a theorem-level reduction of the remaining six-parameter problem. It introduces no new numerical certification claim.
+
+
+### 6.1 Explicit formula for the parameter derivative of the rescaled curvature
+
+Put
+\[
+P_i(t;\theta)=G_i'(t;\theta),\qquad
+g(t,\theta)=\log r_\theta(t)
+=\log P_R(t;\theta)-\log P_L(t;\theta).
+\]
+The right endpoint of the positive component is the simple zero
+\[
+P_R(t_*(\theta);\theta)=0,\qquad
+\partial_tP_R(t_*(\theta);\theta)<0.
+\]
+Thus its parameter derivative is
+\[
+\boxed{
+\partial_\alpha t_*(\theta)
+=-\frac{\partial_\alpha P_R(t_*;\theta)}
+{\partial_tP_R(t_*;\theta)}.
+}
+\tag{6.1}
+\]
+For \(t=s\,t_*(\theta)\), define
+\[
+g_{tt}=\partial_t^2g,\qquad
+g_{ttt}=\partial_t^3g.
+\]
+At fixed \(t\),
+\[
+\boxed{
+\partial_\alpha g_{tt}
+=
+\partial_t^2\left(
+\frac{\partial_\alpha P_R}{P_R}
+-\frac{\partial_\alpha P_L}{P_L}
+\right).
+}
+\tag{6.2}
+\]
+Differentiating (2.1) at fixed \(s\) gives the exact formula
+\[
+\boxed{
+\begin{aligned}
+\partial_\alpha\Psi(s,\theta)
+={}&2t_*\partial_\alpha t_*\,g_{tt}(s t_*,\theta)\\
+&+t_*^2\left[
+\partial_\alpha g_{tt}(s t_*,\theta)
++s\,\partial_\alpha t_*\,g_{ttt}(s t_*,\theta)
+\right].
+\end{aligned}}
+\tag{6.3}
+\]
+All terms in (6.1)--(6.3) are expressible through the individual normalized capture spectra (8.2)--(8.5) of the companion spectral-sensitivity theorem. In particular, the compact-region constant \(M_\eta\) can be obtained from uniform bounds on:
+- \(P_L,P_R\) and their first three time derivatives;
+- \(\partial_\alpha P_L,\partial_\alpha P_R\) and their first two time derivatives;
+- \(\partial_\alpha t_*\), using the nonzero endpoint slope in (6.1).
+
+The modal series for these quantities converge uniformly on \(K_\eta\) because \(t=s t_*(\theta)\) stays bounded away from zero and from the moving endpoint. This gives an explicit analytic recipe for \(M_\eta\), with no finite-difference approximation to \(\Psi\).
