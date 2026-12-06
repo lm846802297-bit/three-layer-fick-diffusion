@@ -83,7 +83,7 @@ def setup(qx, Yr):
     U = 20*iv.exp(T1*mx**2-delta*(Q-A))*sum(comb(6,j)*mx**(6-j)*mom[j] for j in range(7))
     rr = iv.exp(-2*iv.pi*A/h)
     alias = 2*U*rr/(1-rr)
-    M = 200 if T0 >= I('.020') else 500
+    M = 100 if T0 >= I('.020') else 500
     yend = (M+1)*h
     rr = ((Q+yend+h)/(Q+yend))**6*iv.exp(-T0*(2*yend*h+h*h))
     assert rr < 1
