@@ -450,3 +450,37 @@ P_i=F_i'+\frac{F_i''}{\lambda_1},
 then convert (8.6)--(8.7) into the response-jet constants \(B_{i,k}\) and \(B_{i,\alpha,k}\) of Section 3.
 
 Thus the compact curvature bound \(M_\eta\) is reduced to finitely many one-dimensional outward contour integrals of explicit transfer-matrix expressions. The remaining numerical certification is a fixed contour-tail and finite-contour interval calculation, not a six-dimensional parameter grid.
+
+
+The static capture normalizations have explicit derivatives. With
+\[
+S=\mathcal R_L+\mathcal R_R,\qquad
+a_L=\frac{\mathcal R_R}{S},\qquad
+a_R=\frac{\mathcal R_L}{S},
+\]
+one has
+\[
+\boxed{
+\partial_\alpha a_L
+=\frac{\mathcal R_L\,\partial_\alpha\mathcal R_R
+-\mathcal R_R\,\partial_\alpha\mathcal R_L}{S^2},
+\qquad
+\partial_\alpha a_R
+=\frac{\mathcal R_R\,\partial_\alpha\mathcal R_L
+-\mathcal R_L\,\partial_\alpha\mathcal R_R}{S^2}.
+}
+\tag{8.8}
+\]
+The only nonzero resistance derivatives are
+\[
+\begin{aligned}
+&\partial_{D_1}\mathcal R_L=-\frac z{D_1^2},\qquad
+\partial_{D_2}\mathcal R_L=-\frac{1/2-z}{D_2^2},\\
+&\partial_z\mathcal R_L=\frac1{D_1}-\frac1{D_2},\qquad
+\partial_{\kappa_L}\mathcal R_L=-\frac1{\kappa_L^2},\\
+&\partial_{D_3}\mathcal R_R=-\frac1{2D_3^2},\qquad
+\partial_{\kappa_R}\mathcal R_R=-\frac1{\kappa_R^2}.
+\end{aligned}
+\tag{8.9}
+\]
+Thus \(a_{i,\alpha}^{(1)}\) in (8.7) is an explicit rational bound on \(Q\).
