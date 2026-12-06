@@ -20,7 +20,7 @@ This bundle collects the analytic parameter theory for the three-layer Fick--Rob
 6. [Quantitative persistence of filtered-response log-concavity](ROBIN_QUANTITATIVE_LOG_CONCAVITY_PERSISTENCE_THEOREM.md)  
 7. [Local-time Taylor bounds and crossing-time stability](ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md)  
    Gives all-order parameter derivative bounds, signed Taylor remainders, and a Lipschitz theorem for simple crossing times. Reusing the certified \(10^{-12}\) slice slope and the benchmark crossing bracket sharpens the uniform first-root enclosure without new spectral calculations.
-   Reduces the explicit six-parameter neighborhood to a compact-time curvature margin, parameter-derivative bounds, and uniform optical/threshold endpoint estimates. It gives a formula for the radius once those analytic constants are bounded.
+   Reduces the explicit six-parameter neighborhood to a compact-time curvature margin, explicit formulas for the rescaled-curvature parameter derivative, parameter-derivative bounds, and uniform optical/threshold endpoint estimates. It gives a formula for the radius once those analytic constants are bounded.
    Differentiates the full physical capture response through its static term, eigenvalues, and modal coefficients, then gives first- and second-order implicit sensitivity formulas for simple crossing times.
 
 ## Logical structure
