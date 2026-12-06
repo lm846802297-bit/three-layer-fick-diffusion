@@ -526,3 +526,122 @@ by direct interval evaluation.
 Substituting these bounds into the inverse-Laplace representation of \(A_i\), and then into (4.1) and the response-jet bounds of the six-parameter filtered-curvature lemma, produces \(B_{i,k}\), \(B_{i,\alpha,k}\), and ultimately \(M_\eta\).
 
 The only new interval object required is the contour-parameter lower bound for the transfer Wronskian. All other expressions are explicit products, sums, and quotients of the transfer entries in (11.1)--(11.6). No parameter finite differences are needed.
+
+
+## 13. Closed source-to-wall Green functions at the fixed source/interface
+
+Because the release point \(x_0=1/2\) is the interface between layers 2 and 3, the two Green functions needed for capture have a particularly simple transfer representation.
+
+Let
+\[
+v_L=(1,\kappa_L)^{\mathsf T},\qquad
+v_R=(1,-\kappa_R)^{\mathsf T},
+\]
+\[
+S=T_2T_1,\qquad M=T_3T_2T_1.
+\]
+The left-normalized state at the source is
+\[
+Y_L(x_0;s,\theta)=Sv_L,
+\]
+and the right-normalized state at the source is
+\[
+Y_R(x_0;s,\theta)=T_3^{-1}v_R.
+\]
+Write
+\[
+u_L(x_0)=e_1^{\mathsf T}Sv_L,\qquad
+u_R(x_0)=e_1^{\mathsf T}T_3^{-1}v_R,
+\]
+and define the right-boundary residual
+\[
+\boxed{
+\mathscr D(s;\theta)
+=(\kappa_R,1)Mv_L.
+}
+\tag{13.1}
+\]
+The Green Wronskian is \(-\mathscr D\). With the resolvent convention
+\[
+(H_\theta+s)G_\theta(s;\cdot,y)=\delta_y,
+\]
+the two source-to-wall Green values are
+\[
+\boxed{
+G_\theta(s;x_0,0)=\frac{u_R(x_0;s,\theta)}{\mathscr D(s;\theta)},
+\qquad
+G_\theta(s;x_0,1)=\frac{u_L(x_0;s,\theta)}{\mathscr D(s;\theta)}.
+}
+\tag{13.2}
+\]
+Therefore the Laplace transforms of the physical cumulative captures are
+\[
+\boxed{
+\widehat A_L(s;\theta)
+=\frac{\kappa_L}{s}
+\frac{u_R(x_0;s,\theta)}{\mathscr D(s;\theta)},
+\qquad
+\widehat A_R(s;\theta)
+=\frac{\kappa_R}{s}
+\frac{u_L(x_0;s,\theta)}{\mathscr D(s;\theta)}.
+}
+\tag{13.3}
+\]
+This is the exact transfer-matrix form of the capture observables.
+
+For any physical parameter coordinate \(\alpha\), differentiate (13.3):
+\[
+\boxed{
+\begin{aligned}
+\partial_\alpha\widehat A_L
+={}&\frac{\partial_\alpha\kappa_L}{s}
+\frac{u_R}{\mathscr D}
++\frac{\kappa_L}{s}
+\left(
+\frac{\partial_\alpha u_R}{\mathscr D}
+-\frac{u_R\partial_\alpha\mathscr D}{\mathscr D^2}
+\right),\\
+\partial_\alpha\widehat A_R
+={}&\frac{\partial_\alpha\kappa_R}{s}
+\frac{u_L}{\mathscr D}
++\frac{\kappa_R}{s}
+\left(
+\frac{\partial_\alpha u_L}{\mathscr D}
+-\frac{u_L\partial_\alpha\mathscr D}{\mathscr D^2}
+\right).
+\end{aligned}}
+\tag{13.4}
+\]
+The derivatives in (13.4) are finite matrix products. In particular,
+\[
+\partial_\alpha u_L
+=e_1^{\mathsf T}\bigl[(\partial_\alpha S)v_L
++S(\partial_\alpha v_L)\bigr],
+\]
+\[
+\partial_\alpha u_R
+=e_1^{\mathsf T}\left[
+-T_3^{-1}(\partial_\alpha T_3)T_3^{-1}v_R
++T_3^{-1}(\partial_\alpha v_R)
+\right],
+\]
+and
+\[
+\boxed{
+\partial_\alpha\mathscr D
+=(\partial_\alpha\kappa_R,0)Mv_L
++(\kappa_R,1)
+\left[(\partial_\alpha M)v_L+M(\partial_\alpha v_L)\right].
+}
+\tag{13.5}
+\]
+Equations (11.2)--(11.5) give every matrix derivative appearing here.
+
+The inverse Laplace transform of (13.4) gives \(\partial_\alpha A_i(t;\theta)\). Time derivatives are obtained by multiplying the integrand by powers of \(s\), with the standard small- and large-contour arcs controlled by the optical and Robin asymptotics. This gives a single explicit computational route for all six response-jet families:
+\[
+\partial_t^k A_i,\qquad
+\partial_\alpha\partial_t^k A_i.
+\]
+It is algebraically equivalent to the Duhamel and spectral formulas, while being particularly convenient for outward interval evaluation because it avoids differentiating numerical roots or residues.
+
+For \(\Re s>0\), \(\mathscr D(s;\theta)\ne0\), since \(H_\theta\) is positive self-adjoint. On a fixed inversion contour, a quantitative lower bound for \(|\mathscr D|\) is the remaining denominator estimate needed to turn (13.4) into uniform interval bounds.
