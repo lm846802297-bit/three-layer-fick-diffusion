@@ -27,7 +27,7 @@ for j in range(M+1):
     val += (weight*iv.exp(p*t)*(4*R-kap*L)/(q*q*D)).real
 
 # On Re(q)>=8, the transfer bounds give |L/D|<=9 exp(-7 Re(q)/22)
-# and |R/D|<=9 exp(-Re(q)/2). C=20 safely bounds the combined numerator.
+# and |R/D|<=9 exp(-Re(q)/2). C=100 safely bounds the combined numerator.
 A, d, C = 8, I(7)/22, I(100)
 low, high = Q-A, Q+A
 U = C*iv.exp(t*high**2-d*low)*iv.sqrt(iv.pi/t)
