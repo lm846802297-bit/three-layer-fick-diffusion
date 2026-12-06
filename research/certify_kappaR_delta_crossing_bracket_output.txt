@@ -1,5 +1,9 @@
-.0640 .06405 Delta [0.000014326, 0.000054213] Delta prime [-0.802617, -0.802333]
-.06405 .06410 Delta [0.000008870, 0.000048997] Delta prime [-0.802617, -0.802333]
-.06410 .06415 Delta [-0.0000256, 0.0000188] Delta prime [-0.802617, -0.802333]
-.06415 .06420 Delta [-0.0000714, -0.00003125] Delta prime [-0.802617, -0.802333]
-PASS Delta is strictly decreasing on [0.064,0.0642]
+Outward-rounded summary of the continuous contour interval run.
+Parameter interval: kappa_R in [4-1e-12, 4+1e-12].
+Delta is positive on [0.06405,0.06410].
+Delta is negative on [0.06415,0.06420].
+Throughout [0.06400,0.06420]:
+-0.803 < Delta'(t;kappa_R) < -0.802.
+Therefore the first zero is unique and simple, with
+0.06410 < tau_1(kappa_R) < 0.06415.
+PASS Delta'<0 on the full bracket window.
