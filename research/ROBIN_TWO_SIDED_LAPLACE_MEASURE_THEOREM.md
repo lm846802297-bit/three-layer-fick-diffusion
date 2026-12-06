@@ -196,3 +196,70 @@ These directions agree with the pathwise monotonicity theorem for \(\Delta=A_L-A
 ## 6. Scope
 
 The theorem is exact for each fixed positive time and for either Robin reactivity with the opposite reactivity held fixed. It does not assert joint log-convexity in \((\kappa_L,\kappa_R)\), because the representing measure for one coordinate depends on the other coordinate. The result gives two compatible one-dimensional Laplace structures and their cumulant identities.
+
+
+## 7. Differential inequalities and global tangent bounds
+
+The variance identities imply the strict differential inequalities
+\[
+\boxed{
+(1+\Delta)\,\partial_{\kappa_R}^2\Delta
+>(\partial_{\kappa_R}\Delta)^2,
+}
+\tag{7.1}
+\]
+and
+\[
+\boxed{
+-(1-\Delta)\,\partial_{\kappa_L}^2\Delta
+>(\partial_{\kappa_L}\Delta)^2.
+}
+\tag{7.2}
+\]
+Equivalently, the relative sensitivities
+\[
+M_R=-\partial_{\kappa_R}\log(1+\Delta),\qquad
+M_L=-\partial_{\kappa_L}\log(1-\Delta)
+\]
+are positive and strictly decreasing in their respective reactivities:
+\[
+\partial_{\kappa_R}M_R
+=-\operatorname{Var}^R(X_R)<0,\qquad
+\partial_{\kappa_L}M_L
+=-\operatorname{Var}^L(X_L)<0.
+\tag{7.3}
+\]
+
+Convexity of the logarithms gives global tangent inequalities. For every \(\delta\) with \(\kappa_R+\delta>0\),
+\[
+\boxed{
+1+\Delta(t;\kappa_R+\delta)
+\ge
+[1+\Delta(t;\kappa_R)]
+\exp[-M_R(t,\kappa_R)\delta].
+}
+\tag{7.4}
+\]
+Similarly, for every \(\eta\) with \(\kappa_L+\eta>0\),
+\[
+\boxed{
+1-\Delta(t;\kappa_L+\eta)
+\ge
+[1-\Delta(t;\kappa_L)]
+\exp[-M_L(t,\kappa_L)\eta].
+}
+\tag{7.5}
+\]
+These bounds hold on the entire positive reactivity axis, not only in a local Taylor neighborhood.
+
+At a physical crossing, \(\Delta(t;\kappa_L,\kappa_R)=0\), so (7.1)--(7.2) simplify to
+\[
+\boxed{
+\partial_{\kappa_R}^2\Delta
+>(\partial_{\kappa_R}\Delta)^2,\qquad
+-\partial_{\kappa_L}^2\Delta
+>(\partial_{\kappa_L}\Delta)^2.
+}
+\tag{7.6}
+\]
+Thus the second-order response at a crossing is bounded below by the square of the first-order response. This is an exact local-time moment inequality and can be inserted directly into the second implicit derivative formula for the crossing branch.
