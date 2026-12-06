@@ -149,6 +149,15 @@
   },
   "research_note": {
     "path": "research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md",
-    "git_blob_sha1": "fd977af7d28a97886e561291dd4d0a52c093cec7"
+    "git_blob_sha1": "b1a59278ff79694137429471a7fc66eb36967d77"
+  },
+  "derived_analytic_corollary": {
+    "path": "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md",
+    "sharpened_first_crossing_bracket": [
+      "0.064111054441320",
+      "0.064111054441790"
+    ],
+    "provenance": "ROBIN_LOCAL_TIME_TAYLOR_CROSSING_STABILITY_PROVENANCE.json",
+    "note": "Analytic post-processing of the archived slope and benchmark-root enclosures; no new spectral or contour computation."
   }
 }
