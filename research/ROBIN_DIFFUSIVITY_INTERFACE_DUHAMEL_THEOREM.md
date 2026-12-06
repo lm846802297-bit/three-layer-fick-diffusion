@@ -409,3 +409,120 @@ This proves uniform absolute convergence of the first interface-shape variation 
 For the higher time jets needed in the filtered-curvature calculation, it is more efficient to use the spectral representation after obtaining the first parameter variation from Duhamel. On a compact positive-time interval, the uniform eigenvalue growth \(\lambda_n(\theta)\ge c_0(n-1)^2\), uniform eigenfunction trace bounds, and the differentiated transfer-matrix characteristic equation give locally uniform bounds for the required time derivatives and their first parameter derivatives. The Duhamel formulas (10.1)--(10.3) provide the exact first-variation identities; the spectral expansion supplies the compact-time jet bounds. The resulting constants are computable from the one-dimensional transfer matrix and the chosen compact box.
 
 These bounds supply the analytic finiteness input for the constants \(B_{i,\alpha,k}\) in the six-parameter filtered-curvature lemma. Their outward numerical evaluation remains a separate interval-arithmetic step.
+
+
+## 11. Closed transfer-matrix derivatives for all geometric parameters
+
+For the resolvent equation
+\[
+-(Du')'+su=0,\qquad \Re s>0,
+\]
+use the state vector
+\[
+Y(x)=\begin{pmatrix}u(x)\\p(x)\end{pmatrix},
+\qquad p(x)=D(x)u'(x).
+\]
+On a constant layer with diffusivity \(D\) and width \(h\), put
+\[
+q=\sqrt{\frac{s}{D}},\qquad \chi=qh,\qquad d=Dq=\sqrt{Ds}.
+\]
+The exact transfer matrix is
+\[
+\boxed{
+T(D,h;s)=
+\begin{pmatrix}
+\cosh\chi&\dfrac{\sinh\chi}{d}\\[2mm]
+d\sinh\chi&\cosh\chi
+\end{pmatrix}.
+}
+\tag{11.1}
+\]
+Its two parameter derivatives are
+\[
+\boxed{
+\partial_hT=
+\begin{pmatrix}
+q\sinh\chi&\dfrac{\cosh\chi}{D}\\[2mm]
+s\cosh\chi&q\sinh\chi
+\end{pmatrix},
+}
+\tag{11.2}
+\]
+and
+\[
+\boxed{
+\partial_DT=
+\frac1{2D}
+\begin{pmatrix}
+-\chi\sinh\chi&
+-\dfrac{\sinh\chi+\chi\cosh\chi}{d}\\[3mm]
+d(\sinh\chi-\chi\cosh\chi)&
+-\chi\sinh\chi
+\end{pmatrix}.
+}
+\tag{11.3}
+\]
+These formulas are analytic in \(s\) on the chosen resolvent branch and contain no numerical differentiation.
+
+For the three layers, define
+\[
+T_1=T(D_1,z;s),\quad
+T_2=T(D_2,1/2-z;s),\quad
+T_3=T(D_3,1/2;s),
+\]
+and
+\[
+M(s;\theta)=T_3T_2T_1.
+\]
+The product rule gives
+\[
+\boxed{
+\begin{aligned}
+\partial_{D_1}M&=T_3T_2(\partial_DT_1),\\
+\partial_{D_2}M&=T_3(\partial_DT_2)T_1,\\
+\partial_{D_3}M&=(\partial_DT_3)T_2T_1,\\
+\partial_zM&=T_3\left[-(\partial_hT_2)T_1
++T_2(\partial_hT_1)\right].
+\end{aligned}}
+\tag{11.4}
+\]
+The Robin boundary vectors are
+\[
+v_L=(1,\kappa_L)^{\mathsf T},\qquad
+v_R=(1,-\kappa_R)^{\mathsf T},
+\]
+so
+\[
+\partial_{\kappa_L}v_L=(0,1)^{\mathsf T},\qquad
+\partial_{\kappa_R}v_R=(0,-1)^{\mathsf T}.
+\tag{11.5}
+\]
+Thus the transfer matrix, both boundary solutions, their Wronskian, and the Green kernel all have explicit derivatives in the six physical coordinates. In particular, if \(u_L\) and \(u_R\) are the left- and right-normalized solutions and
+\[
+W=u_Lp_R-p_Lu_R,
+\]
+then
+\[
+G_\theta(s;x,y)
+=-\frac{u_L(x_<;s,\theta)u_R(x_>;s,\theta)}{W(s;\theta)}.
+\tag{11.6}
+\]
+Differentiating (11.6) by the quotient and product rules gives the same resolvent sensitivities as (7.1)--(7.2). Equations (11.1)--(11.6) are the explicit transfer-matrix implementation of the six-coordinate derivative formulas.
+
+## 12. Consequence for interval evaluation
+
+For a fixed contour segment \(s\in\Gamma\) and a compact parameter box \(Q\), the entries of \(T_j\), \(\partial_{D_j}T_j\), and \(\partial_hT_j\) are elementary analytic functions of
+\[
+\sqrt{s/D_j}\,h_j.
+\]
+The same is true of \(M\), its six parameter derivatives, and the Green numerator and Wronskian. Once a lower bound on \(|W(s;\theta)|\) is available on \(\Gamma\times Q\), the quotient formula (11.6) gives outward bounds for
+\[
+G_\theta,\quad \partial_{\theta_\alpha}G_\theta,\quad
+\partial_s^kG_\theta,\quad
+\partial_s^k\partial_{\theta_\alpha}G_\theta
+\]
+by direct interval evaluation.
+
+Substituting these bounds into the inverse-Laplace representation of \(A_i\), and then into (4.1) and the response-jet bounds of the six-parameter filtered-curvature lemma, produces \(B_{i,k}\), \(B_{i,\alpha,k}\), and ultimately \(M_\eta\).
+
+The only new interval object required is the contour-parameter lower bound for the transfer Wronskian. All other expressions are explicit products, sums, and quotients of the transfer entries in (11.1)--(11.6). No parameter finite differences are needed.
