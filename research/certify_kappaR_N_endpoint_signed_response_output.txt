@@ -1,8 +1,13 @@
-lambda0 [5.85153416383918192359588644652812640127124932, 5.85153416384007193732147747159032149702451175] delta_lambda [4.449e-13, 4.451e-13]
-base N0 [-0.0221786623267355121765309265, -0.0221786623267355121765309265]
-signed sensitivities dN/dlambda, dN/dkappa [0.490312774605, 0.490312774605] [-0.386750903221, -0.386750903221]
-residual abs sum [4.954331217e-16, 4.954331217e-16]
-contour error [1.905e-52, 1.905e-52]
-max |d|, |z| [7.054e-14, 7.054e-14] [2.421e-17, 2.421e-17]
-N(0.106) interval for kappa_R box [-0.022178662327226, -0.022178662326245]
-PASS N(0.106)<0
+Outward-rounded summary of the signed-parameter native interval run.
+Parameter interval: kappa_R in [4-1e-12, 4+1e-12].
+Evaluation time: t=0.106.
+Base N_0(t): approximately -0.0221786623267355.
+Signed first-order response coefficients:
+dN/dlambda_1 approximately 0.4903127746
+dN/dkappa_R approximately -0.3867509032
+Absolute second-and-higher-order residual sum < 5.0e-16.
+Contour alias/truncation error < 2.0e-52.
+Maximum node bounds: |d|<7.1e-14, |z|<2.5e-17.
+Final outward enclosure:
+-0.022178663 < N(0.106;kappa_R) < -0.022178662.
+PASS N(0.106)<0.
