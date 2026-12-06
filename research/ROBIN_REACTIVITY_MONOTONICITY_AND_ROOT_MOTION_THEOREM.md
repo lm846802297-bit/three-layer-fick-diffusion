@@ -539,3 +539,78 @@ Consequently, at every simple crossing,
 \tag{11.7}
 \]
 whenever the two-root branch exists. These are strict differential sensitivities, not merely finite-difference ordering statements.
+
+
+## 12. Exact second-order response and convexity in wall reactivity
+
+Differentiating (11.1)--(11.2) a second time gives
+\[
+\boxed{
+\begin{aligned}
+\partial_{\kappa_R}^2A_R(t;\kappa_R)
+&=-\mathbb E\left[
+(L^R_{t\wedge T_L})^2e^{-\kappa_RL^R_{t\wedge T_L}}
+\right]<0,\\
+\partial_{\kappa_R}^2A_L(t;\kappa_R)
+&=\mathbb E\left[
+\mathbf1_{\{T_L\le t\}}
+(L^R_{T_L})^2e^{-\kappa_RL^R_{T_L}}
+\right]\ge0.
+\end{aligned}}
+\tag{12.1}
+\]
+Therefore
+\[
+\boxed{
+\partial_{\kappa_R}^2\Delta(t;\kappa_R)
+=
+\mathbb E\left[
+\mathbf1_{\{T_L\le t\}}
+(L^R_{T_L})^2e^{-\kappa_RL^R_{T_L}}
+\right]
++
+\mathbb E\left[
+(L^R_{t\wedge T_L})^2e^{-\kappa_RL^R_{t\wedge T_L}}
+\right]>0.
+}
+\tag{12.2}
+\]
+The second expectation is strictly positive by the same positive-probability event used in (11.3). Thus, for every fixed \(t>0\), the physical capture difference is strictly convex as a function of the right Robin reactivity.
+
+By symmetry,
+\[
+\boxed{
+\partial_{\kappa_L}^2\Delta(t;\kappa_L,\kappa_R)<0,
+\qquad t>0.
+}
+\tag{12.3}
+\]
+Hence \(\Delta\) is strictly concave in the left reactivity and strictly convex in the right reactivity, with all other parameters fixed.
+
+### 12.1 Exact Taylor formula
+
+For any \(\kappa_R,\kappa_R+\delta>0\),
+\[
+\boxed{
+\begin{aligned}
+\Delta(t;\kappa_R+\delta)
+={}&\Delta(t;\kappa_R)
++\delta\,\partial_{\kappa_R}\Delta(t;\kappa_R)\\
+&+\delta^2\int_0^1(1-s)
+\partial_{\kappa_R}^2
+\Delta(t;\kappa_R+s\delta)\,ds.
+\end{aligned}}
+\tag{12.4}
+\]
+The second-order remainder is positive for \(\delta\ne0\). Formula (12.4) is an exact probabilistic Taylor representation. It gives a natural analytic starting point for a parameter interval enclosure: the first- and second-order responses are expectations of explicit local-time functionals, rather than derivatives of a contour integral evaluated independently at every parameter node.
+
+For the left reactivity, the corresponding integral remainder is negative:
+\[
+\Delta(t;\kappa_L+\delta)
+=\Delta(t;\kappa_L)
++\delta\,\partial_{\kappa_L}\Delta(t;\kappa_L)
++\delta^2\int_0^1(1-s)
+\partial_{\kappa_L}^2\Delta(t;\kappa_L+s\delta)\,ds.
+\tag{12.5}
+\]
+This provides a signed second-order enclosure on either wall-reactivity coordinate.
