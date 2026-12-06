@@ -1,0 +1,275 @@
+# Six-parameter filtered-curvature bound lemma
+
+## 1. Fixed compact region
+
+Let
+\[
+\theta=(D_1,D_2,D_3,z,\kappa_L,\kappa_R),\qquad
+\theta_0=\left(25,\frac14,1,\frac{25}{66},4,4\right).
+\]
+Choose a closed admissible parameter box \(Q\) around \(\theta_0\), with
+\[
+0<D_{\min}\le D_j\le D_{\max},\quad
+0<z_{\min}\le z\le z_{\max}<\frac12,\quad
+0<\kappa_{\min}\le\kappa_i\le\kappa_{\max}.
+\]
+Fix \(0<\eta<1/2\). Let \(t_*(\theta)\) be the simple right endpoint of the positive component of
+\[
+r_\theta(t)=\frac{P_R(t;\theta)}{P_L(t;\theta)},\qquad
+P_i(t;\theta)=G_i'(t;\theta).
+\]
+Assume the endpoint remains simple on \(Q\), and define the fixed-coordinate strip
+\[
+\mathcal K_\eta=\{(s,\theta):\eta\le s\le1-\eta,\ \theta\in Q\},
+\qquad t=s\,t_*(\theta).
+\]
+On this strip \(P_L,P_R\) are strictly positive.
+
+Define
+\[
+g(t,\theta)=\log r_\theta(t),\qquad
+\Psi(s,\theta)=t_*(\theta)^2g_{tt}(s\,t_*(\theta),\theta).
+\]
+
+## 2. Exact parameter derivative
+
+For each coordinate \(\alpha\in\{D_1,D_2,D_3,z,\kappa_L,\kappa_R\}\), put
+\[
+q_{i,\alpha}(t,\theta)
+=\frac{\partial_\alpha P_i(t;\theta)}{P_i(t;\theta)}.
+\]
+Since \(g=\log P_R-\log P_L\),
+\[
+\partial_\alpha g_{tt}
+=\partial_t^2(q_{R,\alpha}-q_{L,\alpha}).
+\]
+Differentiating the moving-endpoint coordinate gives
+\[
+\partial_\alpha t_*
+=-\frac{\partial_\alpha P_R(t_*;\theta)}
+{\partial_tP_R(t_*;\theta)}.
+\]
+Therefore
+\[
+\boxed{
+\begin{aligned}
+\partial_\alpha\Psi(s,\theta)
+={}&2t_*\partial_\alpha t_*\,g_{tt}(st_*,\theta)\\
+&+t_*^2\left[
+\partial_t^2(q_{R,\alpha}-q_{L,\alpha})(st_*,\theta)
++s\,\partial_\alpha t_*\,g_{ttt}(st_*,\theta)
+\right].
+\end{aligned}}
+\tag{2.1}
+\]
+This is the exact six-coordinate derivative of the rescaled curvature.
+
+## 3. Algebraic upper bound from response jets
+
+Suppose the following uniform enclosures have been obtained on \(Q\) and the corresponding time sets:
+\[
+P_i\ge p_i>0,
+\qquad
+|\partial_t^kP_i|\le B_{i,k}\quad(0\le k\le3),
+\]
+\[
+|\partial_\alpha\partial_t^kP_i|
+\le B_{i,\alpha,k}\quad(0\le k\le2),
+\]
+\[
+t_*\le T_*,\qquad
+|\partial_\alpha t_*|\le T_\alpha.
+\]
+Define
+\[
+B_g=
+\sum_{i=L,R}\left(
+\frac{B_{i,2}}{p_i}
++\frac{B_{i,1}^2}{p_i^2}
+\right),
+\]
+\[
+B_{g,3}=
+\sum_{i=L,R}\left(
+\frac{B_{i,3}}{p_i}
++\frac{3B_{i,2}B_{i,1}}{p_i^2}
++\frac{2B_{i,1}^3}{p_i^3}
+\right),
+\]
+and
+\[
+\begin{aligned}
+B_{q,\alpha}
+=\sum_{i=L,R}\bigg(
+&\frac{B_{i,\alpha,2}}{p_i}
++\frac{B_{i,2}B_{i,\alpha,0}}{p_i^2}
++\frac{2B_{i,1}B_{i,\alpha,1}}{p_i^2}\\
+&+\frac{2B_{i,1}^2B_{i,\alpha,0}}{p_i^3}
+\bigg).
+\end{aligned}
+\]
+The identities
+\[
+(\log P_i)_{tt}
+=\frac{P_i''}{P_i}-\left(\frac{P_i'}{P_i}\right)^2,
+\]
+\[
+(\log P_i)_{ttt}
+=\frac{P_i'''}{P_i}
+-\frac{3P_i'P_i''}{P_i^2}
++\frac{2(P_i')^3}{P_i^3}
+\]
+and
+\[
+\partial_t^2\left(\frac{\partial_\alpha P_i}{P_i}\right)
+=
+\frac{\partial_\alpha P_i''}{P_i}
+-\frac{P_i''\partial_\alpha P_i}{P_i^2}
+-\frac{2P_i'\partial_\alpha P_i'}{P_i^2}
++\frac{2(P_i')^2\partial_\alpha P_i}{P_i^3}
+\]
+then imply
+\[
+\boxed{
+\sup_{\mathcal K_\eta}|\partial_\alpha\Psi|
+\le
+M_{\eta,\alpha}:=
+2T_*T_\alpha B_g
++T_*^2(B_{q,\alpha}+T_\alpha B_{g,3}).
+}
+\tag{3.1}
+\]
+For a chosen scaled parameter norm
+\[
+\|\delta\theta\|_{\mathbf s}
+=\left(\sum_{\alpha}s_\alpha^2\delta\theta_\alpha^2\right)^{1/2},
+\]
+the corresponding gradient bound is
+\[
+\boxed{
+\|\nabla_{\mathbf s}\Psi\|_2
+\le
+M_\eta:=
+\left(\sum_\alpha\frac{M_{\eta,\alpha}^2}{s_\alpha^2}\right)^{1/2}.
+}
+\tag{3.2}
+\]
+The scales \(s_\alpha>0\) are fixed before the parameter-box calculation.
+
+## 4. How the six response-jet bounds are obtained
+
+The normalized responses are
+\[
+F_i(t;\theta)=\frac{A_i(t;\theta)}{A_i(\infty;\theta)},
+\qquad
+G_i=F_i+\frac{F_i'}{\lambda_1},
+\qquad
+P_i=F_i'+\frac{F_i''}{\lambda_1}.
+\]
+Thus
+\[
+\partial_\alpha P_i
+=\partial_\alpha F_i'
++\frac{\partial_\alpha F_i''}{\lambda_1}
+-\frac{F_i''\partial_\alpha\lambda_1}{\lambda_1^2}.
+\tag{4.1}
+\]
+The static normalization \(A_i(\infty)\) and all its six derivatives are explicit rational functions of the two resistances.
+
+The remaining response derivatives have two exact representations.
+
+### 4.1 Robin coordinates
+
+For \(\alpha=\kappa_L,\kappa_R\), the exponential boundary-local-time representation gives all parameter derivatives. In particular, the right-wall derivatives are Laplace moments of the positive local-time measure:
+\[
+\partial_{\kappa_R}^n\Delta(t;\theta)
+=(-1)^n\int_0^\infty x^ne^{-\kappa_Rx}\,d\mu_t(x).
+\]
+The left-wall formula has the opposite sign. Time derivatives are obtained by differentiating the heat-kernel boundary flux before taking the local-time expectation.
+
+### 4.2 Diffusivity and interface coordinates
+
+For \(D_j\), the exact heat-kernel derivative is
+\[
+\partial_{D_j}K_\theta(t;x,y)
+=-\int_0^t\!\int_{I_j}
+\partial_\xi K_\theta(t-a;x,\xi)
+\partial_\xi K_\theta(a;\xi,y)\,d\xi\,da.
+\]
+For the moving interface, with continuous flux
+\[
+J_u(z)=D_1u'(z-)=D_2u'(z+),
+\]
+the transmission-shape derivative is
+\[
+\partial_zK_\theta(t;x,y)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
+\int_0^t
+J_{K_\theta(t-a;x,\cdot)}(z)
+J_{K_\theta(a;\cdot,y)}(z)\,da.
+\]
+Integrating these kernel derivatives over the capture time produces the triangular time convolution
+\[
+\partial_\alpha A_i(t;\theta)
+=-\kappa_i\int_{\substack{a,b\ge0\\a+b\le t}}
+V_\alpha[
+K_\theta(a;x_0,\cdot),K_\theta(b;\cdot,x_i)
+]\,da\,db,
+\tag{4.2}
+\]
+where
+\[
+V_{D_j}[u,v]=\int_{I_j}u'v'\,dx,\qquad
+V_z[u,v]=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
+\]
+Equation (4.2) is a triangular convolution over two independent heat times; it is not a one-dimensional integral with the two heat times constrained to sum to \(t\).
+
+The resolvent versions are
+\[
+\partial_{D_j}G_\theta(s;x,y)
+=-\int_{I_j}\partial_\xi G_\theta(s;x,\xi)
+\partial_\xi G_\theta(s;\xi,y)\,d\xi,
+\]
+\[
+\partial_zG_\theta(s;x,y)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
+J_{G_\theta(s;x,\cdot)}(z)
+J_{G_\theta(s;\cdot,y)}(z).
+\]
+For the piecewise-constant three-layer model, all Green functions and interface fluxes are explicit transfer-matrix expressions. These are the preferred formulas for interval evaluation of the response jets.
+
+## 5. Compact persistence theorem
+
+Let
+\[
+m_\eta=-\max_{\eta\le s\le1-\eta}\Psi(s,\theta_0)>0
+\]
+be the baseline curvature margin. If the response-jet bounds in Section 3 hold on a preliminary admissible box \(Q\), then
+\[
+\boxed{
+\|\theta-\theta_0\|_{\mathbf s}
+\le\frac{m_\eta}{2M_\eta}
+\quad\Longrightarrow\quad
+\Psi(s,\theta)\le-\frac{m_\eta}{2}
+\quad(\eta\le s\le1-\eta).
+}
+\tag{5.1}
+\]
+This is the compact-time part of the six-dimensional stability theorem.
+
+The complete parameter neighborhood is obtained by intersecting (5.1) with the uniform short-time optical radius and the uniform simple-threshold radius. The global late-time sign is handled by the uniform spectral-tail estimate.
+
+## 6. Status and next proof obligation
+
+Established in the companion notes:
+- exact six-coordinate first-variation representations;
+- exact moving-interface flux shape derivative;
+- exact formula (2.1) for \(\partial_\alpha\Psi\);
+- algebraic conversion (3.1)--(3.2) from response-jet bounds to \(M_\eta\).
+
+Still to be evaluated:
+- outward bounds \(B_{i,k}\) and \(B_{i,\alpha,k}\) on the chosen compact box;
+- the baseline margin \(m_\eta\) in the same fixed \(s\)-coordinate;
+- uniform short-time and threshold-end radii.
+
+No six-dimensional numerical radius is claimed in this note. The theorem isolates the exact finite set of interval quantities required to produce one.
