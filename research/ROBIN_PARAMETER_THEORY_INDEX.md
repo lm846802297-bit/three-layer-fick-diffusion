@@ -21,6 +21,8 @@ This bundle collects the analytic parameter theory for the three-layer Fick--Rob
 7. [Local-time Taylor bounds and crossing-time stability](ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md)  
 8. [Laplace-measure representation and strict log-convexity](ROBIN_LAPLACE_MEASURE_AND_LOG_CONVEXITY_THEOREM.md)  
 9. [Duhamel and transmission-shape sensitivity theorem](ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md)  
+10. [Six-parameter filtered-curvature bound lemma](ROBIN_SIX_PARAMETER_FILTERED_CURVATURE_BOUND_LEMMA.md)  
+    Gives an exact formula for each coordinate derivative of the rescaled log-curvature and an algebraic bound for \(M_\eta\) in terms of finitely many response jets. The Duhamel triangular convolution and spectral expansion provide the analytic route to those jet bounds; the explicit numerical radius remains to be evaluated.
    Gives exact heat-kernel and cumulative-capture derivatives with respect to all three diffusivities by Duhamel's formula, and the moving-interface derivative through the continuous transmission flux. It also supplies resolvent and second-variation representations.
 9. [Two-sided Laplace-measure representation](ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md)  
    Gives dual positive-measure representations for \(1+\Delta\) in the right reactivity and \(1-\Delta\) in the left reactivity. Their log-curvatures are tilted local-time variances, and the resulting root-sensitivity formulas fix the early/late sign directions for both walls.
