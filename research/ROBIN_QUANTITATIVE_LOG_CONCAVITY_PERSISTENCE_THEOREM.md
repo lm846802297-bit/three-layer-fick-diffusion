@@ -108,7 +108,7 @@ M_\eta=
 \sup_{(s,\theta)\in K_\eta\times B_{\bar\rho}(\theta_0)}
 \|\nabla_\theta\Psi(s,\theta)\|<\infty.
 \tag{4.2}
-]
+\]
 Then the mean-value theorem gives
 \[
 \Psi(s,\theta)
@@ -127,7 +127,7 @@ Therefore
 \]
 If \(M_\eta=0\), the compact-region curvature is unchanged and this restriction is unnecessary.
 
-Assume in addition that the optical and threshold expansions are uniform on \(B_\rho(\theta_0)\), with their leading coefficients bounded away from zero and their remainders bounded by common constants. Then there exist endpoint cutoffs \(\eta_0,\eta_1>0\) and radii \(\rho_0,\rho_1>0\) such that
+Assume in addition that the optical and threshold expansions are uniform on \(B_{\bar\rho}(\theta_0)\), with their leading coefficients bounded away from zero and their remainders bounded by common constants. Then there exist endpoint cutoffs \(\eta_0,\eta_1>0\) and radii \(\rho_0,\rho_1>0\) such that
 \[
 \Psi(s,\theta)<0
 \]
@@ -144,7 +144,7 @@ Combining the three regions gives the explicit persistence radius
 }
 \tag{4.4}
 \]
-where \(\rho_{\rm adm}\) keeps all diffusivities, widths, reactivities, the optical gap, and the simple threshold inside their admissible domains.
+where the preliminary ball \(B_{\bar\rho}(\theta_0)\) is chosen to keep all diffusivities, widths, reactivities, the optical gap, and the simple threshold inside their admissible domains.
 
 For every \(\theta\) with \(\|\theta-\theta_0\|\le\rho_*\),
 \[
