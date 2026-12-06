@@ -20,6 +20,8 @@ This bundle collects the analytic parameter theory for the three-layer Fick--Rob
 6. [Quantitative persistence of filtered-response log-concavity](ROBIN_QUANTITATIVE_LOG_CONCAVITY_PERSISTENCE_THEOREM.md)  
 7. [Local-time Taylor bounds and crossing-time stability](ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md)  
 8. [Laplace-measure representation and strict log-convexity](ROBIN_LAPLACE_MEASURE_AND_LOG_CONVEXITY_THEOREM.md)  
+9. [Duhamel and transmission-shape sensitivity theorem](ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md)  
+   Gives exact heat-kernel and cumulative-capture derivatives with respect to all three diffusivities by Duhamel's formula, and the moving-interface derivative through the continuous transmission flux. It also supplies resolvent and second-variation representations.
 9. [Two-sided Laplace-measure representation](ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md)  
    Gives dual positive-measure representations for \(1+\Delta\) in the right reactivity and \(1-\Delta\) in the left reactivity. Their log-curvatures are tilted local-time variances, and the resulting root-sensitivity formulas fix the early/late sign directions for both walls.
    Represents \(1+\Delta\) as the Laplace transform of a finite positive boundary-local-time measure. Its logarithmic curvature is exactly the variance under the exponentially tilted measure, giving strict log-convexity and cumulant formulas of every order.
