@@ -83,7 +83,7 @@ J_u(z)=D_1u'(z-)=D_2u'(z+).
 \[
 \boxed{
 V_z^{\rm shape}[u,v]
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z).
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
 }
 \tag{3.1}
 \]
@@ -91,7 +91,7 @@ Consequently, the heat-kernel shape derivative is
 \[
 \boxed{
 \partial_zK_\theta(t;x,y)
-=-\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
 \int_0^t
 J_{K_\theta(t-s;x,\cdot)}(z)
 J_{K_\theta(s;\cdot,y)}(z)\,ds.
@@ -102,7 +102,7 @@ The cumulative capture response satisfies
 \[
 \boxed{
 \partial_zA_i(t;\theta)
-=-\kappa_i\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\kappa_i\left(\frac1{D_2}-\frac1{D_1}\right)
 \int_0^t(t-s)
 J_{K_\theta(t-s;x_0,\cdot)}(z)
 J_{K_\theta(s;\cdot,x_i)}(z)\,ds.
@@ -118,7 +118,7 @@ D_1u'(z-)v'(z-)-D_2u'(z+)v'(z+).
 \]
 Using \(u'(z-)=J_u/D_1\), \(u'(z+)=J_u/D_2\), and the corresponding identities for \(v\), this difference is
 \[
-J_uJ_v\left(\frac1{D_1}-\frac1{D_2}\right),
+J_uJ_v\left(\frac1{D_2}-\frac1{D_1}\right),
 \]
 which proves (3.1). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and time integration gives (3.3). \(\square\)
 
@@ -126,7 +126,7 @@ The same formula gives the exact simple-eigenvalue derivative
 \[
 \boxed{
 \partial_z\lambda_n
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_{\phi_n}(z)^2.
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_{\phi_n}(z)^2.
 }
 \tag{3.4}
 \]
@@ -231,7 +231,7 @@ For the moving interface,
 \[
 \boxed{
 \partial_zG_\theta(s;x,y)
-=-\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
 J_{G_\theta(s;x,\cdot)}(z)
 J_{G_\theta(s;\cdot,y)}(z).
 }
@@ -253,7 +253,7 @@ Therefore
 \partial_\xi G_\theta(s;\xi,x_i)\,d\xi,\\
 \partial_z\widehat A_i(s;\theta)
 &=-\frac{\kappa_i}{s}
-\left(\frac1{D_1}-\frac1{D_2}\right)
+\left(\frac1{D_2}-\frac1{D_1}\right)
 J_{G_\theta(s;x_0,\cdot)}(z)
 J_{G_\theta(s;\cdot,x_i)}(z).
 \end{aligned}}
