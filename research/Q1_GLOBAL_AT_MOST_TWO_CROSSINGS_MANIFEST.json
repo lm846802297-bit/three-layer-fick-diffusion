@@ -1,0 +1,39 @@
+{
+  "artifact": "Q1 full-box at-most-two-cumulative-capture-crossings theorem",
+  "status": "PASS_Q1_AT_MOST_TWO_CROSSINGS",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "pull_request": 9,
+  "theorem": "For every theta in Q1, the cumulative-capture difference has at most two distinct positive-time zeros, including tangencies.",
+  "key_results": {
+    "delta_positive_on": "0<t<=1/4",
+    "compact_delta_panels": 960,
+    "compact_delta_min_lower": "13.0535615320362788941955787741691598858794349",
+    "P_R_negative_for": "t>=1/4",
+    "mode2_negative_lower": "0.03099733255369568975",
+    "higher_mode_tail_upper": "0.00512442795334654",
+    "spectral_margin_lower": "0.0258729046003491",
+    "threshold_bracket": [
+      "0.10460",
+      "0.10464"
+    ],
+    "log_curvature": "g_tt<0 on 0<t<t*(theta)"
+  },
+  "curvature_refs": {
+    "response_jet_output_blob_sha1": "74de844600c51189d9bc216861607e89f0ce309c",
+    "late_time_curvature_output_blob_sha1": "79714d861305aef2e34f6f7d557a8ebd8e824b81",
+    "response_jet_report_blob_sha1": "7483cd0cd067001b0b0d2a255197b3e149fd6320",
+    "late_time_curvature_report_blob_sha1": "21d68d781d5be001f12aea08e0708b6cc3083167"
+  },
+  "local_native_data": {
+    "q1_delta_global_compact_panel_data_sha256": "11eedced340e7f1710c1e22fd3ac8b99e6b521d634a2fdee117e4df7d20d7bbe",
+    "q1_delta_global_compact_output_sha256": "6373b58a7513314830749b2f760015bd0749e1ab9307d956c0510f17a9d2643b",
+    "q1_postthreshold_modal_edge_output_sha256": "b3bb70ae081c25347cefc01578b23ec62e81318c32424fd9368d29a1ac443f82",
+    "verified_short_time_replay_archive_sha256": "2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff"
+  },
+  "acceptance": {
+    "checks": 11,
+    "failed": 0,
+    "local_clean_audit": "PASS_Q1_AT_MOST_TWO_CROSSINGS_FINAL_ACCEPTANCE"
+  }
+}
