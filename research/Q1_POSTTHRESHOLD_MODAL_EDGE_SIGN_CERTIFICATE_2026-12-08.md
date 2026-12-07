@@ -67,8 +67,10 @@ Every higher-mode-to-mode-2 ratio decreases for \(t\ge1/4\), because \(\lambda_n
 
 Provenance:
 - Modal payload: research/q1_response_jet_modal_payload_part_01.json.
-- GitHub blob SHA-1: 8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56.
+- GitHub blob SHA-1: 3c01bbfaa0bc8fcf152b39aaf9cfd5a21a3104eb.
+- Payload wrapper SHA-256: 8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56.
 - Compressed fragment SHA-256: c90f5c347c218522f146e461eef6907cf5bacbffbe2658de2a28f34d68d311ba.
+- Archive-index blob SHA-1: 992dad5724cc90cc3f1778298faa4bad1aa510e1.
 - Native 46-mode JSON SHA-256: 6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903.
 - Q1 optical input SHA-256: b1f1f2e779731e8e98cc6256b973232688172d4597fe54f438a43e59baca255f.
 - Python 3.13.5, mpmath 1.3.0, 70 interval digits, ChatGPT Linux, AMD EPYC 9V74, no GPU.
