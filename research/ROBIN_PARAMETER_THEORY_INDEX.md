@@ -68,3 +68,5 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
     Uses the energy identity for the left-normalized homogeneous resolvent solution to prove \(|\mathscr D|\ge\kappa_{L,\min}/U_{Q,\Omega}\). A closed scalar matrix-norm envelope then gives an explicit finite-Bromwich-segment lower bound without complex root searches or direct interval minimization of the residual.
 13. [Explicit norm bounds for the six transfer-matrix derivatives](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)  
     Gives closed Frobenius-norm envelopes for each layer matrix and its diffusivity/width derivatives, propagates them through \(T_3T_2T_1\), and bounds all six derivatives of the scalar transfer residual and capture transforms.
+14. [Independent sign audit for the moving-interface shape derivative](ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md)  
+    Differentiates the moving-endpoint quadratic form directly, fixing the coefficient as \(D_1^{-1}-D_2^{-1}\). At the benchmark this gives \(\partial_z\lambda_n=-(99/25)J_n^2\le0\), independently confirmed by Hellmann--Feynman.
