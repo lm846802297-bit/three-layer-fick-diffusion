@@ -13,13 +13,13 @@
   "archived_git_blob_sha1": {
     "source": "04a76b3777ee51fb5d11070d49a8e99b25e05ecb",
     "input": "a3311c51f630dff8afb2cfeaeccbd771d6e9fc69",
-    "output": "624c170885173c309a9fde92770e520daf685e5e"
+    "output": "ba2dc68da1836bc322178c5597dc886842704564"
   },
   "execution_fingerprints": {
-    "executed_local_source_sha256": "45073769d710278a97b6ed9153dbc5c019dc9fad6750db0a7997becdab0f052f",
-    "exact_archived_input_sha256": "136cb456c0567855ceb243e98838945c643722f0366705ea9b7b34e7d82d8694",
-    "local_compact_output_sha256": "8849513b96f65f722735ff10a066536a76d4ae1f9a0594a03cbb4b82177fc151",
-    "archive_note": "The execution_source_sha256 identifies the exact local ChatGPT Linux runner used for the interval calculation. The committed Python file is the cleaned reproducibility runner for the same seven-slot interval-dual algorithm; its Git blob SHA is recorded separately under archived_git_blob_sha1. The local compact output hash identifies the locally generated compact result; the committed output is separately pinned by its Git blob SHA."
+    "executed_source_sha256": "6a92d18a303a66dd3b29247497898add654507e9c58a0a83d23a3badad6d98e0",
+    "input_sha256": "136cb456c0567855ceb243e98838945c643722f0366705ea9b7b34e7d82d8694",
+    "native_output_sha256": "5f1c1886cc99736191e141bada50ae6646e07f16e2b86be16544ef163896ea73",
+    "note": "The exact committed Python source was rerun in ChatGPT Linux. The archived output was transcribed from that run; one mode-2 kappa_L derivative endpoint transcription was caught by comparison with the native run and corrected."
   },
   "method": "Six dual slots carry derivatives with respect to D1,D2,D3,z,kappa_L,kappa_R; a separate seventh slot computes F_k. For each of the first four certified root intervals, evaluate F_alpha at fixed k, compute k_alpha=-F_alpha/F_k, then repropagate the transfer states and exact layerwise trigonometric norm integrals with the implicit k derivatives. Differentiate c_Ln and c_Rn by quotient rules.",
   "benchmark_validation": {
@@ -69,5 +69,5 @@
       ]
     }
   },
-  "scope": "Continuous-Q1 enclosures for all 48 first-four modal-amplitude derivatives. Higher-mode derivatives, infinite spectral tail, full response jet, M_(1/3), filtered curvature, and crossing count remain open."
+  "scope": "Continuous-Q1 enclosures for all 48 first-four modal-amplitude derivatives. All 48 contain independent 50-digit benchmark mpmath.diff values. Higher-mode derivatives, infinite spectral tail, full response jet, M_(1/3), filtered curvature, and crossing count remain open."
 }
