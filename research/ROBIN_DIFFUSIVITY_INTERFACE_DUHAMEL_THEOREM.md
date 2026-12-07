@@ -59,89 +59,36 @@ The improper time integrals converge for the interior release point and boundary
 
 ### Proof
 
-The form family is affine in \(D_j\), with common form domain \(H^1(0,1)\). The derivative of the semigroup in form sense is the Duhamel identity
-\[
-\partial_{D_j}e^{-tH_\theta}
-=-\int_0^t e^{-(t-s)H_\theta}V_je^{-sH_\theta}\,ds.
-\]
-Taking heat-kernel matrix elements and integrating by parts in the spatial form pairing gives (2.1). Since
-\[
-A_i(t)=\kappa_i\int_0^tK_\theta(s;x_0,x_i)\,ds,
-\]
-substitution of (2.1), followed by Fubini and the change of variables from the outer capture time and Duhamel time to two nonnegative heat-kernel times whose sum is at most (t), gives (2.2). \(\square\)
-
-The integrand in (2.2) is a product of two heat-kernel gradients. It has no fixed sign in general. Thus the theorem gives an exact sensitivity representation and a route to rigorous absolute bounds, rather than a universal monotonicity assertion in \(D_j\).
-
-## 3. Theorem: moving-interface shape derivative
-
-The interface position \(z\) moves the discontinuity of the diffusion coefficient. The derivative trace \(u'(z)\) is generally discontinuous. Define the common interface flux
-\[
-J_u(z)=D_1u'(z-)=D_2u'(z+).
-\]
-
-**Theorem 2 (transmission-shape derivative).** For piecewise smooth transmission solutions \(u,v\), the Hadamard derivative of the diffusion form under motion of the interface is
-\[
-\boxed{
-V_z^{\rm shape}[u,v]
-=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
-}
-\tag{3.1}
-\]
-Consequently, the heat-kernel shape derivative is
-\[
-\boxed{
-\partial_zK_\theta(t;x,y)
-=-\left(\frac1{D_2}-\frac1{D_1}\right)
-\int_0^t
-J_{K_\theta(t-s;x,\cdot)}(z)
-J_{K_\theta(s;\cdot,y)}(z)\,ds.
-}
-\tag{3.2}
-\]
-The cumulative capture response satisfies
-\[
-\boxed{
-\partial_zA_i(t;\theta)
-=-\kappa_i\left(\frac1{D_2}-\frac1{D_1}\right)
-\int_0^t da\int_0^{t-a}db\,
-J_{K_\theta(a;x_0,\cdot)}(z)
-J_{K_\theta(b;\cdot,x_i)}(z).
-}
-\tag{3.3}
-\]
-
 ### Proof
 
-Let \(u_z\) be a simple eigenfunction, and set \(w=\partial_z u_z\) at fixed spatial coordinate. On each open layer,
+For fixed diffusivities, the moving interface is a transmission-shape perturbation. Let \(u_z\) be a simple eigenfunction and \(w=\partial_z u_z\) at fixed spatial coordinate. On each open layer,
 \[
 -(D_iw')'=\lambda' u+\lambda w.
 \]
 Differentiating continuity of \(u\) at the moving interface gives
 \[
 w(z-)-w(z+)=u'(z+)-u'(z-).
-\tag{3.4}
 \]
-Differentiating continuity of the flux and using \(D_i u''=-\lambda u\) gives
+Differentiating flux continuity gives
 \[
 D_1w'(z-)=D_2w'(z+).
-\tag{3.5}
 \]
-Multiply the differentiated eigen-equation by \(u\), subtract \(w\) times the original eigen-equation, and integrate over the two sides. The boundary terms at the fixed Robin endpoints vanish because the Robin conditions do not depend on \(z\). The interface contribution is
-\[
-J_u(z)\,[w(z-)-w(z+)]
-=J_u(z)\,[u'(z+)-u'(z-)].
-\]
-Using flux continuity,
-\[
-u'(z+)-u'(z-)
-=J_u(z)\left(\frac1{D_2}-\frac1{D_1}\right).
-\]
-Thus
+Green's identity on the two sides, with the fixed Robin endpoint terms cancelling, yields
 \[
 \lambda'\int_0^1u(x)^2\,dx
-=J_u(z)^2\left(\frac1{D_2}-\frac1{D_1}\right),
+=J_u(z)\,[u'(z+)-u'(z-)].
 \]
-which proves (3.1) for an \(L^2\)-normalized eigenfunction. Polarization gives the bilinear form (3.1) for \(u,v\). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region \(a,b\ge0,\ a+b\le t\) gives (3.3). \(\square
+Since
+\[
+u'(z+)-u'(z-)
+=J_u(z)\left(\frac1{D_2}-\frac1{D_1}\right),
+\]
+we obtain
+\[
+\lambda'\int_0^1u(x)^2\,dx
+=J_u(z)^2\left(\frac1{D_2}-\frac1{D_1}\right).
+\]
+For an \(L^2\)-normalized eigenfunction this proves the eigenvalue identity. Polarization gives the bilinear transmission-shape derivative on transmission-smooth solutions. Applying the Duhamel formula to this shape perturbation gives the heat-kernel derivative, and integration over the triangular time region gives the cumulative-capture formula. \(\square\)
 
 The same formula gives the exact simple-eigenvalue derivative
 \[
