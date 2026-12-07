@@ -582,6 +582,282 @@ on branch \texttt{manuscript/completion}. We reuse the archived source and outpu
 
 The corrected CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+ve_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
 
+\section{Six-dimensional Q1 robustness certificate}
+
+\subsection{Parameter box and uniform spectral data}
+
+The Q1 robustness theorem is proved over the outward physical-coordinate enclosure
+\[
+\begin{aligned}
+D_1&\in[24.9999999975,25.0000000025],&
+D_2&\in[0.249999999975,0.250000000025],\\
+D_3&\in[0.9999999999,1.0000000001],&
+z&\in[0.3787878787500000000,0.3787878788257575758],\\
+\kappa_L&\in[3.9999999996,4.0000000004],&
+\kappa_R&\in[3.9999999931,4.0000000069].
+\end{aligned}
+\]
+The layer widths are \(w_1=z\), \(w_2=1/2-z\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
+
+Uniform interval Newton enclosures for the first full and half-interval roots are
+\[
+\begin{aligned}
+\lambda_1&\in[5.8515341576842639419,\,5.8515341699949899283],\\
+L_1&\in[14.2330872213493004935,\,14.2330872334603824616],\\
+R_1&\in[20.9567971858205644760,\,20.9567972157436325994],\\
+\lambda_2&\in[15.8011230531582333897,\,15.8011230761314322737],\\
+\lambda_3&\in[53.2285729802727612824,\,53.2285730531199394119].
+\end{aligned}
+\]
+In particular,
+\[
+L_1<\lambda_2<R_1
+\]
+uniformly on the box. The optical lengths satisfy
+\[
+\begin{aligned}
+\ell_X&\in[0.3181818180825757576,\,0.3181818182810606061],\\
+\ell_T&\in[0.4999999999750000000,\,0.5000000000250000001],
+\end{aligned}
+\]
+and therefore
+\[
+\boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
+\]
+The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal Q_1\).
+
+For each \(\theta\), the exact factorization of the left transformed derivative is
+\[
+P_L(t,\theta)=\frac{cM_X}{b}e^{-ct}
+\left(F_X'(t,\theta)+(b-c)F_X(t,\theta)\right),
+\quad c=\lambda_2,\quad b=R_1,
+\]
+where \(M_X>0\), \(F_X>0\), and \(F_X'>0\). Since \(b-c>0\),
+\[
+\boxed{P_L(t,\theta)>0\qquad(t>0,\ \theta\in\mathcal Q_1).}
+\]
+
+\subsection{Log-concavity of the left tilted CDF}
+
+For \(i\ge2\), put
+\[
+\eta_i=\lambda_{i+1}-\lambda_2,\qquad
+\rho_i=R_i-\lambda_2.
+\]
+The min--max ordering gives \(0<\eta_i\le\rho_i\). The \(i\)-th factor of the exponentially tilted product for \(F_X\) is
+\[
+\frac{1+s/\rho_i}{1+s/\eta_i}
+=\frac{\eta_i}{\rho_i}
++\left(1-\frac{\eta_i}{\rho_i}\right)\frac{\eta_i}{s+\eta_i}.
+\]
+It is the Laplace transform of a zero-inflated exponential law, whose CDF is
+\[
+F_i(t)=1-\left(1-\frac{\eta_i}{\rho_i}\right)e^{-\eta_i t}.
+\]
+Direct differentiation gives
+\[
+(\log F_i(t))''
+=-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
+{\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
+\]
+Thus each factor has a log-concave CDF. The DRHR class, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Marshall and Olkin (2007), Proposition F.9 \citep{MarshallOlkin2007}. Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
+\[
+h_X'(t,\theta)=(\log F_X(t,\theta))''\le0
+\qquad(t>0,\ \theta\in\mathcal Q_1).
+\]
+
+\subsection{Continuous Q1 curvature cover}
+
+The curvature variable is
+\[
+g(t,\theta)=\log\frac{P_R(t,\theta)}{P_L(t,\theta)}.
+\]
+The Q1 proof combines five adjacent pieces.
+
+\paragraph{Optical origin.}
+On \(0<t\le3/2000\), the matched optical expansion gives
+\[
+\Delta_{\rm rev}(t,\theta)>
+\frac{0.0743691697220919589}{t^3},
+\qquad
+\mathcal R(t,\theta)<-60.2563602162.
+\]
+Since \(g_{tt}=-\Delta_{\rm rev}+\mathcal R\), this proves \(g_{tt}<0\) on the origin interval.
+
+\paragraph{Short-time compact interval.}
+The interval \([3/2000,1/40]\) is covered by 169 adjacent rational panels of width \(47/338000\). All 169 pass. The maximum outward upper bound for \(g_{tt}\) is
+\[
+-4428.2219318039646243<0,
+\]
+and the minimum outward lower bound for \(\Delta_{\rm rev}\) is
+\[
+3591.8244106521615>0.
+\]
+The Gaussian contour uses 193 nodes, step \(1/24\), cutoff 8, 60-digit interval arithmetic, and a symmetric moment-error radius \(10^{-6}\). The alias-plus-tail estimate is below \(3.9264673549457468564\times10^{-8}\).
+
+\paragraph{Central response jet.}
+The finite modal block contains 46 continuous-Q1 eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. The committed independent 90-digit benchmark validation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); all lie in their certified intervals. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
+\[
+P_L>2.9442039352643726,\qquad
+P_R>2.7492034775798521,
+\]
+\[
+-6384.6638358387<g_{tt}<-48.8045005362.
+\]
+The differentiated infinite spectral tail after mode 46 is below \(2.918\times10^{-16}\) on this interval.
+
+For \(n\ge19\), the spectral tail bounds are
+\[
+2.1n^2\le\lambda_n\le24n^2,\qquad
+|\partial_\alpha\lambda_n|\le2000n^2,
+\]
+\[
+|c_{in}|\le90n^{-2},\qquad
+|\partial_\alpha c_{in}|\le1.5\times10^{11}n^{-1},
+\]
+for each of the six physical coordinates \(\alpha\). The same differentiated tail bound on the threshold bracket is below \(3.054\times10^{-16}\), both below the fixed \(10^{-12}\) tolerance.
+
+\paragraph{Late compact interval and moving threshold.}
+The interval \([0.070,0.10460]\) is covered by 192 rational panels. The late-time certificate gives
+\[
+P_L>0,\qquad P_R>0,\qquad g_{tt}<-63.6508.
+\]
+The moving threshold is the unique simple root of \(P_R\) and satisfies
+\[
+0.10460<t_*(\theta)<0.10464.
+\]
+On the threshold bracket,
+\[
+P_R'\in[-23.1175395483,-23.0067462592],
+\]
+and the exact endpoint identity
+\[
+P_R(t,\theta)=\int_t^{t_*(\theta)}-P_R'(s,\theta)\,ds
+\]
+gives the uniform endpoint curvature inequality up to \(t_*(\theta)\). The resulting threshold-neighbourhood upper bound for \(g_{tt}\) is below \(-6.1729\times10^8\).
+
+Together, the optical-origin, 169-panel, central, late compact, and threshold-neighbourhood pieces establish
+\[
+\boxed{g_{tt}(t,\theta)<0
+\qquad(0<t<t_*(\theta),\ \theta\in\mathcal Q_1).}
+\]
+
+\subsection{Reverse-hazard gap through \(t=1/4\)}
+
+Define
+\[
+\Delta_{\rm rev}(t,\theta)=h_X'(t,\theta)-h_T'(t,\theta).
+\]
+The Q1 interval cover is the following adjacent partition:
+\[
+\begin{array}{c|l|l}
+\text{time interval}&\text{method}&\text{certified result}\\
+\hline
+(0,0.0015]&\text{optical-origin expansion}&
+\Delta_{\rm rev}>0.0743691697220919589/t^3\\
+[0.0015,0.025]&169\text{ rational panels}&
+\min\underline{\Delta}_{\rm rev}>3591.8244106521615\\
+[0.025,0.1046]&192\text{ rational panels}&
+\min\underline{\Delta}_{\rm rev}>13.0535615320362789\\
+[0.1046,0.25]&768\text{ rational panels}&
+\min\underline{\Delta}_{\rm rev}>17.8574432196467773
+\end{array}
+\]
+The last two subcovers form a contiguous 960-panel rational ledger on \([1/40,1/4]\), with zero failed and zero unresolved panels. Its minimum outward lower bound is
+\[
+\boxed{
+\min_{\substack{t\in[1/40,1/4]\\\theta\in\mathcal Q_1}}
+\underline{\Delta}_{\rm rev}
+=13.0535615320362788941955787741691598858794349>0.
+}
+\]
+Since \(h_X'\le0\) and \(\Delta_{\rm rev}>0\), it follows that
+\[
+h_T'=h_X'-\Delta_{\rm rev}<0
+\qquad(0<t\le1/4,\ \theta\in\mathcal Q_1).
+\]
+The unique threshold then gives \(P_R>0\) before \(t_*\), \(P_R(t_*)=0\), and \(P_R<0\) from \(t_*\) to \(1/4\).
+
+\subsection{Late-time sign of the right transformed derivative}
+
+For \(t\ge1/4\), the first mode cancels from the expansion of \(P_R\):
+\[
+P_R(t,\theta)=\frac1{a_R(\theta)}
+\sum_{n\ge2}c_{Rn}(\theta)\lambda_n(\theta)
+\left(1-\frac{\lambda_n(\theta)}{\lambda_1(\theta)}\right)
+e^{-\lambda_n(\theta)t}.
+\]
+The Q1 modal intervals give
+\[
+\begin{aligned}
+\lambda_1&\in[5.8515341576842639419,5.8515341699949899283],\\
+\lambda_2&\in[15.8011230531582333897,15.8011230761314322737],\\
+c_{R2}&\in[0.0599357738127321441,0.0599357771633395484],\\
+\lambda_3&\in[53.2285729802727612824,53.2285730531199394119].
+\end{aligned}
+\]
+Hence the second-mode term is strictly negative. For an \(L^2\)-normalized eigenfunction, the quadratic-form identity and \(D_{\min}=0.249999999975\) give
+\[
+\|\phi_n'\|_2\le\sqrt{\lambda_n/D_{\min}}.
+\]
+Choosing a point where \(|\phi_n|\le1\), then applying the fundamental theorem of calculus and Cauchy--Schwarz, yields
+\[
+\|\phi_n\|_\infty^2\le1+2\sqrt{\lambda_n/D_{\min}}.
+\]
+Using
+\[
+c_{Rn}=\frac{\kappa_R}{\lambda_n}\phi_n(1/2)\phi_n(1),
+\qquad
+\kappa_{R,\max}=4.0000000069,
+\]
+we obtain
+\[
+|c_{Rn}|\le
+\frac{\kappa_{R,\max}}{\lambda_n}
+\left(1+2\sqrt{\lambda_n/D_{\min}}\right).
+\]
+The Neumann min--max comparison gives
+\[
+\lambda_n\ge D_{\min}\pi^2(n-1)^2.
+\]
+At \(t_0=1/4\), the mode-2 magnitude and the complete higher-mode tail satisfy
+\[
+|P_{R,2}(t_0)|a_R>0.03099733255369568975,
+\]
+\[
+\sum_{n\ge3}|P_{R,n}(t_0)|a_R
+<0.00512442795334654.
+\]
+The resulting strict mode-dominance margin is
+\[
+\boxed{0.0258729046003491>0.}
+\]
+The higher-mode-to-mode-2 ratios decrease for \(t\ge t_0\), so
+\[
+\boxed{P_R(t,\theta)<0\qquad(t\ge1/4,\ \theta\in\mathcal Q_1).}
+\]
+Combining this with the monotonicity of \(h_T\) on \((0,1/4]\) gives the full sign pattern
+\[
+P_L>0,\quad r(0+)=r(t_*)=0,\quad r(t)<0\quad(t>t_*).
+\]
+
+\subsection{Archive and replay provenance}
+
+The Q1 final-acceptance manifest records 19 checks, all passing, with zero failed checks. It records the exact input, source, native-output, and panel-ledger SHA-256 values. Principal archive identifiers are:
+\begin{itemize}
+\item Q1 optical parameter input: \texttt{b1f1f2e779731e8e98cc6256b973232688172d4597fe54f438a43e59baca255f};
+\item Q1 optical constants output: \texttt{23df23a74d62fbc3caa8fefed19429599e38f720a736cb9218375d4809b26a30};
+\item 960-panel reverse-hazard ledger: \texttt{11eedced340e7f1710c1e22fd3ac8b99e6b521d634a2fdee117e4df7d20d7bbe};
+\item 169-panel short-time ledger: \texttt{b0716073d3f86da159da42f43e57ab09ced516d6bdd3aac6899614ed53047b5b};
+\item 46-mode native modal archive: \texttt{6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903};
+\item verified short-time replay archive: \texttt{2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff}.
+\end{itemize}
+The replay archive contains the four short-time stage drivers and inputs, native outputs, the 169-panel JSON and gzip ledger, ten panel slices, provenance records, and the SHA-256 manifest. The optical-origin stage was rerun and reproduced byte-for-byte after its stale provenance hashes were corrected. The native 169-panel ledger was reconstructed from ten slices and the aggregate JSON and gzip outputs were regenerated byte-for-byte.
+
+The Q1 modal archive contains 46 modes, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. The committed independent 90-digit benchmark validation contains 126 checks at modes \(1,2,3,4,5,23,46\). These 126 checks are the archived independent-validation count used here. The 192-panel pre-threshold reverse-hazard result is retained as native interval output; the independent PR audit replayed a two-panel smoke slice of its driver rather than rerunning all 192 panels. The full raw panel arrays are retained in the companion reproducibility bundle, while the repository contains the compressed per-panel lower-bound ledgers and their hashes.
+
+The full-path optical bounds \(W_0,\ldots,W_3\) used by the short-time origin calculation are frozen outward inputs from the Q1 optical-transfer audit. The short-time replay verifies their logarithmic-jet consequences and the signed endpoint jets; the generator for those four frozen bounds is not part of the replay bundle. The exact provenance manifest identifies the source and input hashes for every replayed stage. No spectral roots or modal coefficients were recomputed for the Q1 manuscript assembly.
+
 \section*{Reference}
 Shaked, M., and J. G. Shanthikumar (1994). \emph{Stochastic Orders and Their Applications}. Academic Press, Boston, Corollary 1.B.33.
 
