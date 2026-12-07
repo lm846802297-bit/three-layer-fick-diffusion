@@ -61,5 +61,12 @@
     "benchmark_principal_eigenvalue_sensitivity": "-(99/25)*J_phi(z)^2",
     "independent_check": "Direct derivative of the moving-endpoint Rayleigh quadratic form"
   },
-  "latest_analytic_addition": "Explicit six-coordinate source-numerator derivatives and quotient bounds for both Laplace-domain capture transforms have been added. The D3 derivative of the right source numerator includes the inverse-matrix factor B3^2*C3."
+  "latest_analytic_addition": "Explicit six-coordinate source-numerator derivatives and quotient bounds for both Laplace-domain capture transforms have been added. The D3 derivative of the right source numerator includes the inverse-matrix factor B3^2*C3.",
+  "related_analytic_results": [
+    {
+      "path": "research/ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md",
+      "git_blob_sha1": "4dd534c21f55740d5cc99673c2e8bd4f9c0938c7",
+      "role": "Exact normal/tangent decomposition of the static-capture tie hypersurface"
+    }
+  ]
 }
