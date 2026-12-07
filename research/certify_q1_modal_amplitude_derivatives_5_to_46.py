@@ -7,7 +7,7 @@ L2 norm primitives, and a Sturm node-count check. A separate 90-digit mpmath.dif
 calculation differentiates the complete root-normalization-amplitude pipeline
 at the benchmark point.
 """
-import hashlib, json, os, platform, sys, time
+import base64, gzip, hashlib, json, os, platform, sys, time
 from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
 from pathlib import Path
 import mpmath as mp
@@ -376,12 +376,25 @@ def main():
                 'checked_coefficient_derivative_count': 12 * len(keys),
                 'checked_eigenvalue_derivative_count': 6 * len(keys),
                 'all_reference_values_inside_Q1_intervals': True}}
-        chunk_path.write_text(json.dumps(chunk, separators=(',', ':'), ensure_ascii=False) + '\n')
-        chunk_records.append({'path': chunk_name, 'mode_range': [start, end],
-                              'sha256': hashlib.sha256(chunk_path.read_bytes()).hexdigest()})
-    index_obj = {'artifact': 'Index of Q1 modal derivative interval output chunks, modes 5--46',
+        raw_chunk = json.dumps(chunk, separators=(',', ':'), ensure_ascii=False).encode('utf-8') + b'\n'
+        chunk_path.write_bytes(raw_chunk)
+        raw_sha = hashlib.sha256(raw_chunk).hexdigest()
+        wrapper_name = chunk_name + '.gz.b64.json'
+        wrapper_path = HERE / wrapper_name
+        compressed = gzip.compress(raw_chunk, compresslevel=9, mtime=0)
+        wrapper = {'artifact': 'Lossless gzip/base64 wrapper for a Q1 modal interval output chunk',
+                   'original_filename': chunk_name, 'original_sha256': raw_sha,
+                   'original_size_bytes': len(raw_chunk), 'compression': 'gzip', 'encoding': 'base64',
+                   'payload_base64': base64.b64encode(compressed).decode('ascii')}
+        wrapper_bytes = json.dumps(wrapper, separators=(',', ':'), ensure_ascii=False).encode('utf-8') + b'\n'
+        wrapper_path.write_bytes(wrapper_bytes)
+        chunk_records.append({'path': wrapper_name, 'mode_range': [start, end],
+                              'sha256': hashlib.sha256(wrapper_bytes).hexdigest(),
+                              'uncompressed_sha256': raw_sha, 'uncompressed_size_bytes': len(raw_chunk)})
+    index_obj = {'artifact': 'Index of compressed Q1 modal derivative interval output chunks, modes 5--46',
                  'mode_range': [5, 46], 'coefficient_derivative_count': checked_coeff,
                  'eigenvalue_derivative_count': checked_lambda, 'sturm_mode_count': 42,
+                 'compression': 'gzip payload stored as base64 in JSON wrappers; restore with restore_q1_modal_output_chunks.py',
                  'chunks': chunk_records}
     INDEX.write_text(json.dumps(index_obj, indent=2) + '\n')
     source_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -392,7 +405,7 @@ def main():
         'runtime': result['runtime'], 'source_sha256': source_sha,
         'input_sha256': INPUT_SHA256, 'native_output_sha256': output_sha,
         'output_index_sha256': hashlib.sha256(INDEX.read_bytes()).hexdigest(),
-        'archived_output_chunks': chunk_records,
+        'archived_output_chunks': chunk_records,\n        'native_json_chunk_sha256': {row['path'].replace('.gz.b64.json',''): row['uncompressed_sha256'] for row in chunk_records},
         'interval_precision_decimal_digits': 60,
         'independent_validation_precision_decimal_digits': 90,
         'checked_coefficient_derivative_count': checked_coeff,
