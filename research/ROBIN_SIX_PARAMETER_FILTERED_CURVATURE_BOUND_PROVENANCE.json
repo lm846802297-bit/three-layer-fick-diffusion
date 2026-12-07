@@ -65,8 +65,9 @@
   "related_analytic_results": [
     {
       "path": "research/ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md",
-      "git_blob_sha1": "d2bbb2ec4d4a2e127cc02186cd48f8c61bd589ec",
+      "git_blob_sha1": "5040f83b7ea6be5bf5af95fb2a3066ce0b295ae0",
       "role": "Exact normal/tangent decomposition of the static-capture tie hypersurface"
     }
-  ]
+  ],
+  "latest_coordinate_result": "Exact static-imbalance normal chart Jacobian at the benchmark: d kappa_R/d nu=-24 and tangential gradient (8/825,512/33,-8,1584/25,1)."
 }
