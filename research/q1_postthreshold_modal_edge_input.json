@@ -4,9 +4,12 @@
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "theory/parameter-sensitivity-theorems-2026-12-06",
     "path": "research/q1_response_jet_modal_payload_part_01.json",
-    "github_blob_sha1": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+    "github_blob_sha1": "3c01bbfaa0bc8fcf152b39aaf9cfd5a21a3104eb",
     "compressed_fragment_sha256": "c90f5c347c218522f146e461eef6907cf5bacbffbe2658de2a28f34d68d311ba",
-    "native_modal_file_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903"
+    "native_modal_file_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+    "wrapper_sha256": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+    "archive_index_path": "research/q1_response_jet_modal_archive_index.json",
+    "archive_index_blob_sha1": "992dad5724cc90cc3f1778298faa4bad1aa510e1"
   },
   "modal_intervals": {
     "lambda_1": [
