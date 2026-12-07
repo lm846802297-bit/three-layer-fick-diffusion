@@ -1,0 +1,66 @@
+{
+  "artifact": "Q1 continuous-box first-four modal capture amplitude interval certificate",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 60,
+    "arithmetic": "mpmath.iv outward interval arithmetic"
+  },
+  "archived_git_blob_sha1": {
+    "source": "77d11813433ad39327b065cdd516a0deb351b879",
+    "input": "8043661d764cae499fedf961c509fa57e6f38683",
+    "output": "1c4780094a15ace4f8909adfcc572f8802b4f115"
+  },
+  "local_execution_sha256": {
+    "source": "451c1de3e4f9997929d250100845bf8649c944018c51557288a9f6a9d1dc5166",
+    "output": "29e12e1ddce9ed1c9a53d61ce5f55e5eb66196f126cc8b089f940bb9c26c70cb"
+  },
+  "method": "Use the already certified continuous root intervals for modes 1-4, propagate the left-normalized eigenfunction through all three layers, evaluate each L2 norm by exact trigonometric primitives, and form the two modal capture coefficients by interval quotient.",
+  "results": {
+    "mode1": {
+      "cL": [
+        "0.66167191564312448346769683485782411",
+        "0.66167192709949683759405189770555376"
+      ],
+      "cR": [
+        "0.57807179401659985236510536837236442",
+        "0.57807181271260097098499946300273472"
+      ]
+    },
+    "mode2": {
+      "cL": [
+        "-0.11086989223238933924275991894472735",
+        "-0.11086988561557571880525777496189098"
+      ],
+      "cR": [
+        "0.05993577296267657397950409189602555",
+        "0.05993577801339515980546387983805889"
+      ]
+    },
+    "mode3": {
+      "cL": [
+        "-0.04849555577488137073967839247359528",
+        "-0.04849555503634931781229289160626278"
+      ],
+      "cR": [
+        "-0.18757925276441605816409496580692182",
+        "-0.18757924798321308799124215221303540"
+      ]
+    },
+    "mode4": {
+      "cL": [
+        "-0.01039044090503656116435120690000098",
+        "-0.01039044066797260860722981343834567"
+      ],
+      "cR": [
+        "0.04410504803296066198176267407928513",
+        "0.04410504971168023932034604516053952"
+      ]
+    }
+  },
+  "scope": "Continuous Q1 interval enclosures of the first four modal amplitudes only. Parameter derivatives of modal amplitudes, the infinite spectral tail, full response jets, curvature, and crossing count remain open."
+}
