@@ -141,7 +141,7 @@ Thus
 \lambda'\int_0^1u(x)^2\,dx
 =J_u(z)^2\left(\frac1{D_2}-\frac1{D_1}\right),
 \]
-which proves (3.1) for an \(L^2\)-normalized eigenfunction. Polarization gives the bilinear form (3.1) for \(u,v\). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region \(a,b\ge0,\ a+b\le t\) gives (3.3). \(\square\`
+which proves (3.1) for an \(L^2\)-normalized eigenfunction. Polarization gives the bilinear form (3.1) for \(u,v\). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region \(a,b\ge0,\ a+b\le t\) gives (3.3). \(\square
 
 The same formula gives the exact simple-eigenvalue derivative
 \[
