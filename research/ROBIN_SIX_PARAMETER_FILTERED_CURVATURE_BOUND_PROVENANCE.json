@@ -90,7 +90,7 @@
   ],
   "latest_coordinate_result": "Exact static-imbalance normal chart Jacobian at the benchmark: d kappa_R/d nu=-24 and tangential gradient (8/825,512/33,-8,1584/25,1).",
   "corrected_dependency_hashes": {
-    "duhamel": "14b582512b0f7f6d320d7a590fa4bd29158b60cd",
+    "duhamel": "6f2c47410c3e4298cf9ee2fe399d91d57f4dd513",
     "curvature": "764ad0007fdbe60d18592d6df16d56d3354ff990",
     "spectral": "535da9ff1981c768f93f89f079b0c1987a689c00"
   },
