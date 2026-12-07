@@ -14,7 +14,7 @@
     },
     {
       "path": "research/ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md",
-      "git_blob_sha1": "d800c2ec96430cf33bc212cdb8aec889112cb939"
+      "git_blob_sha1": "5600460ca597d325e96fe9f13a4a3edb8b6086b5"
     },
     {
       "path": "research/ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md",
@@ -80,7 +80,7 @@
     },
     "monotonicity": "For D1>D2, increasing z increases D(x) pointwise; min-max monotonicity requires nondecreasing eigenvalues."
   },
-  "latest_analytic_addition": "The source-branch theorem now explicitly lists both source-numerator derivatives and quotient bounds for both capture transforms; synced verbatim from the research branch.",
+  "latest_analytic_addition": "Explicit six-coordinate source-numerator derivatives and quotient bounds for both Laplace-domain capture transforms have been added. The D3 derivative of the right source numerator includes the inverse-matrix factor B3^2*C3.",
   "related_analytic_results": [
     {
       "path": "research/ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md",
