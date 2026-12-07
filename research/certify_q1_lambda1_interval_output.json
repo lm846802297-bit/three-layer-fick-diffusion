@@ -1,5 +1,5 @@
 {
-  "artifact": "Q1 continuous-box first-eigenvalue interval certificate",
+  "artifact": "Q1 continuous-box principal-eigenvalue and interface-sensitivity interval certificate",
   "arithmetic": "mpmath.iv outward interval arithmetic",
   "precision_decimal_digits": 60,
   "uniform_root_bracket": ["2.4189", "2.4191"],
@@ -24,14 +24,21 @@
     "0.58642289834202568010117779352202911101",
     "1.20949722745246008162978542362987709656"
   ],
-  "interface_state_lower_bounds": {
-    "u_at_z": "1.04352275336580706817800419261211314365",
-    "flux_at_z": "1.72891649191017775177430962244245143281",
-    "u_at_half": "1.66021338633400583571132647437674487138",
-    "flux_at_half": "0.74161035694943700741931598279430053697"
-  },
+  "principal_eigenfunction_norm_total": [
+    "1.71518690027306072636588759937293757326",
+    "1.71518691698915314450586620095414604297"
+  ],
+  "normalized_interface_flux": [
+    "1.32013482951754259867443588601245761120",
+    "1.32013484222165459491778034173515919171"
+  ],
+  "d_lambda1_dz": [
+    "6.90131363299295918358538773570567160204",
+    "6.90131376722854119520083346416810108603"
+  ],
+  "shape_sensitivity_formula": "(1/D2-1/D1)*J_phi1(z)^2",
   "principal_eigenvalue_identification": "All layer phase maxima are below pi/2 and the incoming displacement/flux are positive at each layer start; the eigenfunction is strictly positive, so Sturm oscillation identifies the enclosed root as lambda_1.",
-  "scope": "Continuous Q1 principal-eigenvalue enclosure only; no response-jet, curvature, or crossing-count certification.",
+  "scope": "Continuous Q1 enclosure of lambda_1 and its interface-coordinate derivative only; no full response-jet, curvature, or crossing-count certification.",
   "runtime": {
     "python": "3.13.5",
     "mpmath": "1.3.0",
