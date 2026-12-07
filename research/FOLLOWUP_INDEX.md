@@ -412,3 +412,5 @@
 - [Q1 高阶模态 Sturm 节点数连续认证](certify_q1_higher_mode_sturm_indices_output.json)：对第二至第四特征根分支在三个材料层进行 60 位区间相位传播，逐一严格包含或排除所有零点阈值；证明节点数分别为 1、2、3，故 Sturm 序号为 2、3、4。
 
 - [Q1 前四模态捕获系数连续区间证书](certify_q1_modal_amplitudes_1_to_4_output.json)：将连续 Q1 根区间代入分层特征函数传播与解析 (L^2) 范数积分，得到左右四个模态系数的向外区间界；不含参数导数和谱尾。
+
+- [归一化模态捕获系数的六维导数定理](ROBIN_MODAL_AMPLITUDE_SIX_PARAMETER_DERIVATIVE_THEOREM.md)：给出特征根隐函数导数、移动界面归一化积分导数、左右模态系数六维对数导数公式，以及 48 个 Q1 区间量的计算步骤。
