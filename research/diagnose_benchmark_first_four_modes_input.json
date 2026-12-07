@@ -1,0 +1,11 @@
+{
+  "artifact": "Benchmark first four capture modes",
+  "parameters": {"D1":"25","D2":"1/4","D3":"1","z":"25/66","kappa_L":"4","kappa_R":"4"},
+  "normalization": "Left-normalized eigenfunction u(0)=1, D u'(0)=kappa_L; N_n=integral_0^1 u_n^2 dx evaluated by exact trigonometric primitives in each layer.",
+  "modal_coefficients": {
+    "c_Ln": "kappa_L*u_n(1/2)/(N_n*lambda_n)",
+    "c_Rn": "kappa_R*u_n(1)*u_n(1/2)/(N_n*lambda_n)"
+  },
+  "method": "60-digit mpmath roots of the transfer-matrix characteristic residual, then layerwise exact norm integration.",
+  "scope": "Benchmark point diagnostic only."
+}
