@@ -400,3 +400,5 @@
 - [Q1 主特征值 64 顶点诊断](diagnose_q1_lambda1_corners_output.json)：50 位 mpmath 在法向坐标 Q1 的 64 个顶点求解第一特征值；仅作端点诊断，不构成连续盒特征值区间证书。
 
 - [Q1 连续参数盒第一特征值区间证书](certify_q1_lambda1_interval_output.json)：对完整六维 Q1 参数区间进行 60 位 mpmath.iv 传递矩阵残差、根导数和区间 Newton 认证；再用特征函数逐层正性及 Sturm 振荡定理确认该根为第一特征值，并给出 \(\partial_z\lambda_1\) 的连续区间界。
+
+- [Q1 主特征值六维梯度连续区间证书](certify_q1_lambda1_six_derivatives_output.json)：对传递矩阵六个参数方向解析求导，结合连续根区间进行隐函数区间求导；六个 \(\partial_\alpha\lambda_1\) 均得到严格正的区间界，并以归一化界面通量公式独立核验 \(z\) 方向。
