@@ -17,12 +17,12 @@
       "git_blob_sha1": "d800c2ec96430cf33bc212cdb8aec889112cb939"
     },
     {
-      "path": "research/ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md",
-      "git_blob_sha1": "7bd16e89c8a44f6427de52b38b96993c89854698"
-    },
-    {
       "path": "research/ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md",
       "git_blob_sha1": "97b62780eae3d3ac32631f284030a7eac159aedd"
+    },
+    {
+      "path": "research/ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md",
+      "git_blob_sha1": "d2f7e835035a9455e4bf47c6fb74b8a354bc6987"
     }
   ],
   "baseline_margin": {
@@ -57,9 +57,15 @@
   ],
   "audit_update": {
     "date": "2026-12-07",
-    "interface_shape_sign": "D1^{-1}-D2^{-1}",
-    "benchmark_principal_eigenvalue_sensitivity": "-(99/25)*J_phi(z)^2",
-    "independent_check": "Direct derivative of the moving-endpoint Rayleigh quadratic form"
+    "correction": "The prior sign reversal was itself incorrect. The correct transmission shape coefficient is (1/D2-1/D1), giving positive eigenvalue derivative at D1>D2.",
+    "independent_transfer_check": {
+      "lambda1": "5.851534163839626930458681828741978851989",
+      "implicit_dz_lambda1": "6.901313700110749929537325911615668297092",
+      "normalized_interface_flux": "1.320134835869598587879174451981235155798",
+      "coefficient_times_flux_squared": "6.901313700110749929537325911615668297092",
+      "ratio": "1"
+    },
+    "monotonicity_check": "D1>D2 and increasing z increases D(x) pointwise; min-max monotonicity requires nondecreasing eigenvalues."
   },
   "latest_analytic_addition": "The source-branch theorem now explicitly lists both source-numerator derivatives and quotient bounds for both capture transforms; synced verbatim from the research branch.",
   "related_analytic_results": [
@@ -69,5 +75,10 @@
       "role": "Exact normal/tangent decomposition of the static-capture tie hypersurface"
     }
   ],
-  "latest_coordinate_result": "Exact static-imbalance normal chart Jacobian at the benchmark: d kappa_R/d nu=-24 and tangential gradient (8/825,512/33,-8,1584/25,1)."
+  "latest_coordinate_result": "Exact static-imbalance normal chart Jacobian at the benchmark: d kappa_R/d nu=-24 and tangential gradient (8/825,512/33,-8,1584/25,1).",
+  "corrected_dependency_hashes": {
+    "duhamel": "14b582512b0f7f6d320d7a590fa4bd29158b60cd",
+    "curvature": "764ad0007fdbe60d18592d6df16d56d3354ff990",
+    "spectral": "535da9ff1981c768f93f89f079b0c1987a689c00"
+  }
 }
