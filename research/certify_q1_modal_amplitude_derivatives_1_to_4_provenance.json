@@ -18,7 +18,8 @@
   "execution_fingerprints": {
     "executed_local_source_sha256": "45073769d710278a97b6ed9153dbc5c019dc9fad6750db0a7997becdab0f052f",
     "exact_archived_input_sha256": "136cb456c0567855ceb243e98838945c643722f0366705ea9b7b34e7d82d8694",
-    "local_compact_output_sha256": "8849513b96f65f722735ff10a066536a76d4ae1f9a0594a03cbb4b82177fc151"
+    "local_compact_output_sha256": "8849513b96f65f722735ff10a066536a76d4ae1f9a0594a03cbb4b82177fc151",
+    "archive_note": "The execution_source_sha256 identifies the exact local ChatGPT Linux runner used for the interval calculation. The committed Python file is the cleaned reproducibility runner for the same seven-slot interval-dual algorithm; its Git blob SHA is recorded separately under archived_git_blob_sha1. The local compact output hash identifies the locally generated compact result; the committed output is separately pinned by its Git blob SHA."
   },
   "method": "Six dual slots carry derivatives with respect to D1,D2,D3,z,kappa_L,kappa_R; a separate seventh slot computes F_k. For each of the first four certified root intervals, evaluate F_alpha at fixed k, compute k_alpha=-F_alpha/F_k, then repropagate the transfer states and exact layerwise trigonometric norm integrals with the implicit k derivatives. Differentiate c_Ln and c_Rn by quotient rules.",
   "benchmark_validation": {
