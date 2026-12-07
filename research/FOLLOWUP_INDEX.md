@@ -402,3 +402,5 @@
 - [Q1 连续参数盒第一特征值区间证书](certify_q1_lambda1_interval_output.json)：对完整六维 Q1 参数区间进行 60 位 mpmath.iv 传递矩阵残差、根导数和区间 Newton 认证；再用特征函数逐层正性及 Sturm 振荡定理确认该根为第一特征值，并给出 \(\partial_z\lambda_1\) 的连续区间界。
 
 - [Q1 主特征值六维梯度连续区间证书](certify_q1_lambda1_six_derivatives_output.json)：对传递矩阵六个参数方向解析求导，结合连续根区间进行隐函数区间求导；六个 \(\partial_\alpha\lambda_1\) 均得到严格正的区间界，并以归一化界面通量公式独立核验 \(z\) 方向。
+
+- [Q1 基准第一模态捕获系数及灵敏度诊断](diagnose_q1_first_mode_amplitudes_output.json)：用 60 位 mpmath、传递根重求和逐层精确三角积分归一化，得到左右第一模态系数及六个参数方向的点值导数；这是基准点诊断，不是连续 Q1 区间证书。
