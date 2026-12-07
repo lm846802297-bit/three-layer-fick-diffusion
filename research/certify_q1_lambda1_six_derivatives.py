@@ -47,8 +47,8 @@ def mat_and_derivatives(k, h, D):
     Tk = [[-s * h / sd, (c * h / sd * k - s) / (sd * k * k)],
           [-sd * (s + k * c * h / sd), -s * h / sd]]
     Th = [[-s * k / sd, c / D], [-k * k * c, -s * k / sd]]
-    TD = [[s * q / (2 * D), -(s + q * c) / (2 * D * sd * k)],
-          [-k * (s - q * c) / (2 * sd), s * q / (2 * D)]]
+    TD = [[-s * q / (2 * D), -(s + q * c) / (2 * D * sd * k)],
+          [-k * (s - q * c) / (2 * sd), -s * q / (2 * D)]]
     return T, Tk, Th, TD
 
 T1, K1, H1, E1 = mat_and_derivatives(k, h1, D1)
