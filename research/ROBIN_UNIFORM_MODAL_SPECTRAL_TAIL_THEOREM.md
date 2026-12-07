@@ -96,7 +96,20 @@ which are uniformly bounded. For the moving interface,
 \]
 The layer-amplitude bound gives \(|J_{\phi_n}(z)|\le C\sqrt{\lambda_n}\). Together with (2.1), all six eigenvalue derivatives are \(O(n^2)\), uniformly on Q1.
 
-**Step 4: eigenfunction parameter derivatives.** Use the scaled transfer state \((\phi_n,D\phi_n'/\sqrt{\lambda_n})\). Its layer transfer matrices have uniformly bounded entries. Differentiating a layer phase
+**Step 4: eigenfunction parameter derivatives.** Put \(k_n=\sqrt{\lambda_n}\) and use the scaled flux state
+\[
+Y(x)=\left(u(x),\frac{D(x)u'(x)}{k_n}\right).
+\]
+Across a segment of width \(h\) in a layer of diffusivity \(D\), its exact transfer matrix is
+\[
+T(D,h;k_n)=
+\begin{pmatrix}
+\cos\theta&D^{-1/2}\sin\theta\\
+-D^{1/2}\sin\theta&\cos\theta
+\end{pmatrix},
+\qquad \theta=\frac{k_nh}{\sqrt D}.
+\]
+For the left-normalized solution \(u(0)=1\), \(D_1u'(0)=\kappa_L\), the initial state is \(Y(0)=(1,\kappa_L/k_n)\). Each transfer matrix and its inverse have uniformly bounded norms on Q1. Differentiating a layer phase
 \[
 q_{jn}=\frac{\sqrt{\lambda_n}h_j}{\sqrt{D_j}}
 \]
@@ -196,4 +209,270 @@ Thus the infinite spectral expansion is reduced to:
 2. finite-mode interval evaluation up to \(N\);
 3. the incomplete-Gamma tail in (4.1).
 
-The theorem supplies the uniform growth structure and the closed tail formula. It does not yet assign numerical values to \(c_\lambda\) or \(C_{k,Q1}\), and therefore does not yet produce a numerical response-jet tail certificate or \(M_{1/3}(Q1)\).
+The uniform growth structure is supplemented by explicit Q1 constants in Section 6. The numerical tail certificate covers the full parameter-derivative jet through time order five on \([0.025,0.070]\). The finite modal block and the Q1 moving-threshold enclosure remain separate tasks before \(M_{1/3}(Q1)\) is certified.
+
+
+## 6. Explicit Q1 constants and a numerical tail certificate
+
+The physical Q1 enclosure is contained in the following coarse rational bounds:
+\[
+\begin{gathered}
+24.999<D_1<25.001,\quad
+0.249999<D_2<0.250001,\quad
+0.999999<D_3<1.000001,\\
+h_1=z>0.37,\qquad h_2=\frac12-z>0.12,\qquad h_3=\frac12,
+\qquad 0<\kappa_L,\kappa_R<5.
+\end{gathered}
+\]
+In particular \(D_{\min}>0.24\), \(D_{\max}<26\).
+
+### 6.1 Explicit eigenvalue bounds
+
+The Robin form dominates the Neumann form:
+\[
+q_\theta[u]\geq0.24\int_0^1|u'|^2dx.
+\]
+Hence the min-max principle gives
+\[
+\lambda_n\geq0.24\pi^2(n-1)^2.
+\]
+For \(n\geq19\), using \(\pi^2>9.86\) and \((n-1)/n\geq18/19\),
+\[
+\lambda_n>2.1n^2.
+\]
+
+For the upper bound, define the optical layer lengths
+\[
+\ell_j=\frac{h_j}{\sqrt{D_j}},\qquad
+L_{\rm opt}=\ell_1+\ell_2+\ell_3.
+\]
+The Q1 enclosure implies
+\[
+\ell_1>0.0725,\qquad \ell_2>0.239,\qquad
+\ell_3>0.499,
+\]
+so \(L_{\rm opt}>0.81\) and \(\ell_3>0.49\).
+For a fixed \(n\geq19\), take
+\[
+m_1=\left\lfloor\frac{n\ell_1}{L_{\rm opt}}\right\rfloor,\quad
+m_2=\left\lfloor\frac{n\ell_2}{L_{\rm opt}}\right\rfloor,\quad
+m_3=\left\lfloor\frac{n\ell_3}{L_{\rm opt}}\right\rfloor+3.
+\]
+Then \(m_1+m_2+m_3\geq n\). Use the first \(m_j\) Dirichlet sine modes supported on each individual layer and extended by zero to the other layers. These trial functions belong to the Robin form domain and vanish at all layer endpoints, so their Robin boundary contributions vanish. The maximum Rayleigh quotient on their span is bounded by
+\[
+\pi^2\max_j\left(\frac{m_j}{\ell_j}\right)^2
+\leq\pi^2\left(\frac{n}{0.81}+\frac{3}{0.49}\right)^2
+<24n^2.
+\]
+Thus, for every \(\theta\in Q1\) and \(n\geq19\),
+\[
+\boxed{2.1n^2\leq\lambda_n(\theta)\leq24n^2.}
+\tag{6.1}
+\]
+We take
+\[
+n_0=19,\qquad c_\lambda=2.1,\qquad C_\lambda=24.
+\]
+
+### 6.2 Uniform eigenfunction amplitudes and eigenvalue derivatives
+
+For \(n=19\), the Neumann lower bound and the Q1 layer-width bounds give the following outward lower bounds on the three phase advances:
+\[
+q_{1n}h_1>2.0051,\qquad
+q_{2n}h_2>6.6067,\qquad
+q_{3n}h_3>13.8053.
+\]
+They increase with \(n\). On each layer, the integral of a squared sinusoid with phase advance at least \(2\) is at least one quarter of the layer width. Since \(\|\phi_n\|_2=1\) and every layer width is at least \(0.12\), its sinusoidal amplitude on every layer is less than \(6\). Consequently,
+\[
+\|\phi_n\|_\infty\leq6,\qquad n\geq19.
+\]
+
+For diffusivities and Robin parameters, the Hellmann--Feynman identities yield
+\[
+|\partial_{D_j}\lambda_n|
+\leq\frac{\lambda_n}{0.24}\leq100n^2,
+\qquad
+|\partial_{\kappa_L}\lambda_n|,
+|\partial_{\kappa_R}\lambda_n|\leq36.
+\]
+At the moving interface, use the layer-2 side:
+\[
+|J_{\phi_n}(z)|
+=|D_2\phi_n'(z+)|
+\leq6\sqrt{0.251}\,k_n<3.1k_n.
+\]
+Together with
+\[
+\left|\frac1{D_2}-\frac1{D_1}\right|
+\leq\frac2{0.24},
+\]
+the interface shape derivative gives
+\[
+|\partial_z\lambda_n|
+\leq\frac2{0.24}(3.1)^2\lambda_n
+<2000n^2.
+\]
+Therefore
+\[
+\boxed{
+|\partial_\alpha\lambda_n|\leq C_{\partial\lambda}n^2,
+\qquad C_{\partial\lambda}=2000.
+}
+\tag{6.2}
+\]
+
+### 6.3 Explicit transfer-matrix derivative bound
+
+For the scaled state in Step 4,
+\[
+\|T(D,h;k)\|_F^2
+\leq2+D+D^{-1}.
+\]
+The Q1 diffusivity intervals therefore give
+\[
+\|T_1\|<5.21,\qquad
+\|T_2\|<2.51,\qquad
+\|T_3\|<2.01.
+\]
+For \(n\geq19\), (6.1)--(6.2) imply
+\[
+|\partial_\alpha k_n|<700n,\qquad k_n<4.9n.
+\]
+Since \(h_j\leq1/2\), \(D_j>0.24\), \(D_j<26\), and the six physical coordinate derivatives of \(h_j,D_j\) have absolute value at most one, direct differentiation of
+\[
+\theta_j=\frac{k_nh_j}{\sqrt{D_j}}
+\]
+gives
+\[
+|\partial_\alpha\theta_j|<750n,\qquad
+\|\partial_\alpha T_j\|_F<7000n.
+\]
+The product rule, including both moving widths \(h_1,h_2\) for \(\alpha=z\), gives
+\[
+\|\partial_\alpha(T_3T_2T_1)\|<109000n.
+\]
+The initial vector satisfies
+\[
+\|Y(0)\|<1.1,\qquad
+\|\partial_\alpha Y(0)\|<\frac{1668}{n}.
+\]
+The same estimates hold for partial-layer transfer products, so the left-normalized solution satisfies
+\[
+\|u_n\|_\infty<30,\qquad
+\|\partial_\alpha u_n\|_\infty<130000n.
+\]
+
+Let \(N_n=\int_0^1u_n(x)^2dx\). On the first layer the unnormalized oscillation amplitude is at least one, and the phase advance exceeds \(2\); hence
+\[
+N_n>\frac{h_1}{4}>0.09.
+\]
+Differentiating the three layer integrals gives
+\[
+|\partial_\alpha N_n|<7800000n.
+\]
+For \(\alpha=z\), the two moving-interface terms cancel because \(u_n(z-)=u_n(z+)\). Normalization \(\phi_n=u_n/\sqrt{N_n}\) now yields
+\[
+\boxed{
+\|\partial_\alpha\phi_n\|_\infty<5\times10^9n,
+\qquad n\geq19.
+}
+\tag{6.3}
+\]
+
+### 6.4 Explicit modal coefficient constants
+
+Using \(\|\phi_n\|_\infty\leq6\), \(\lambda_n\geq2.1n^2\), and \(\kappa_i<5\),
+\[
+|c_{in}|
+\leq\frac{5\cdot6^2}{2.1n^2}
+<90n^{-2}.
+\]
+Differentiating the coefficient formula and applying (6.2)--(6.3) gives
+\[
+|\partial_\alpha c_{in}|
+\leq
+\left[
+\frac{36}{2.1}
++\frac{2\cdot5\cdot6\cdot(5\times10^9)}{2.1}
++\frac{5\cdot6^2\cdot2000}{2.1^2}
+\right]n^{-1}
+<1.5\times10^{11}n^{-1}.
+\]
+Thus we may take
+\[
+\boxed{
+C_c=90,\qquad C_{\partial c}=1.5\times10^{11}.
+}
+\tag{6.4}
+\]
+
+For \(k=0,\ldots,5\), define
+\[
+\boxed{
+C_{k,Q1}
+=24^k(1.5\times10^{11})
++k24^{k-1}(90)(2000)
++24^k(90)(2000),
+}
+\tag{6.5}
+\]
+where the middle term is zero for \(k=0\). The resulting constants are:
+
+| \(k\) | \(C_{k,Q1}\) |
+|---:|---:|
+| 0 | \(1.5000018\times10^{11}\) |
+| 1 | \(3.6000045\times10^{12}\) |
+| 2 | \(8.640011232\times10^{13}\) |
+| 3 | \(2.07360279936\times10^{15}\) |
+| 4 | \(4.976646967296\times10^{16}\) |
+| 5 | \(1.19439533187072\times10^{18}\) |
+
+### 6.5 Certified cutoff \(N=46\)
+
+Fix
+\[
+t_-=\frac1{40}=0.025,\qquad
+t_+=\frac7{100}=0.070,\qquad
+a=c_\lambda t_-=0.0525.
+\]
+For \(f_{n,k}=n^{2k}e^{-an^2}\), the consecutive ratio
+\[
+r_{n,k}=\frac{f_{n+1,k}}{f_{n,k}}
+=\left(1+\frac1n\right)^{2k}e^{-a(2n+1)}
+\]
+is strictly decreasing in \(n\), since
+\[
+\frac{d}{dn}\log r_{n,k}
+=-\frac{2k}{n(n+1)}-2a<0.
+\]
+Consequently, for every \(k=0,\ldots,5\),
+\[
+\sum_{n>46}n^{2k}e^{-an^2}
+\leq
+\frac{47^{2k}e^{-a47^2}}{1-r_{47,k}}.
+\]
+Outward interval evaluation gives \(r_{47,5}<0.008422\). Combining this geometric majorant with (6.5) yields:
+
+| \(k\) | Uniform response-jet tail upper bound |
+|---:|---:|
+| 0 | \(6.9540\times10^{-40}\) |
+| 1 | \(3.6878\times10^{-35}\) |
+| 2 | \(1.9558\times10^{-30}\) |
+| 3 | \(1.0372\times10^{-25}\) |
+| 4 | \(5.5006\times10^{-21}\) |
+| 5 | \(2.9173\times10^{-16}\) |
+
+Therefore
+\[
+\boxed{
+\max_{0\leq k\leq5}
+E_{i,k,\alpha}(46;0.025,0.070)
+<2.918\times10^{-16}<10^{-12}.
+}
+\tag{6.6}
+\]
+The same envelope bounds the undifferentiated time-derivative tails through order five.
+
+The exact-rational constant checks, 60-digit outward interval tail evaluation, and an independent 90-digit Decimal cross-check are archived with the accompanying input, source, output, and provenance files.
+
+**Current scope.** Equation (6.6) certifies the infinite tail after mode 46. The finite block \(n=1,\ldots,46\), including the still-needed modes 5 through 46, must be combined with it before the complete response jet and \(M_{1/3}(Q1)\) are certified.
