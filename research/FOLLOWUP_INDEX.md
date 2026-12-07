@@ -416,3 +416,5 @@
 - [归一化模态捕获系数的六维导数定理](ROBIN_MODAL_AMPLITUDE_SIX_PARAMETER_DERIVATIVE_THEOREM.md)：给出特征根隐函数导数、移动界面归一化积分导数、左右模态系数六维对数导数公式，以及 48 个 Q1 区间量的计算步骤。
 
 - [Q1 前四模态捕获系数 48 个六维导数区间](certify_q1_modal_amplitude_derivatives_1_to_4_output.json)：采用七槽区间前向自动微分，六槽对应物理参数，第七槽独立计算 \(F_k\)；结合隐函数求导、分层特征函数传播和精确归一化积分，得到全部 \(\partial_\alpha c_{Ln},\partial_\alpha c_{Rn}\) 区间。48 个区间均包含独立基准点高精度导数。
+
+- [Q1 统一模态增长与不完全 Gamma 谱尾定理](ROBIN_UNIFORM_MODAL_SPECTRAL_TAIL_THEOREM.md)：证明 \(\lambda_n\asymp n^2\)、\(c_{in}=O(n^{-2})\)、\(\partial_\alpha c_{in}=O(n^{-1})\)、\(\partial_\alpha\lambda_n=O(n^2)\)，并将正时间区间上的参数响应 jet 谱尾化为不完全 Gamma 函数上界。数值常数尚待认证。
