@@ -1,0 +1,24 @@
+{
+  "artifact": "Q1 continuous-box Sturm ordinal-index certificate for higher roots",
+  "parameter_box": {
+    "D1": "25*(1+/-1e-10)",
+    "D2": "0.25*(1+/-1e-10)",
+    "D3": "1+/-1e-10",
+    "z": "(25/66)*(1+/-1e-10)",
+    "kappa_L": "4*(1+/-1e-10)",
+    "kappa_R": "[3.9999999931,4.0000000069]"
+  },
+  "root_intervals": {
+    "mode_2": ["3.97506264659470996819209495593409696", "3.97506265169960882361955632754187336"],
+    "mode_3": ["7.29579145633682257998746471172665032", "7.29579146214002790025091450991362064"],
+    "mode_4": ["11.57613302852664988538834861193539614", "11.57613303518600921447543209395212577"]
+  },
+  "method": "60-digit outward interval phase propagation in each layer. Every possible zero threshold pi/2+m*pi is either strictly enclosed by a layer phase interval or strictly excluded; interface displacements are nonzero.",
+  "acceptance": [
+    "Mode-2 branch has exactly one interior zero for every Q1 parameter.",
+    "Mode-3 branch has exactly two interior zeros for every Q1 parameter.",
+    "Mode-4 branch has exactly three interior zeros for every Q1 parameter.",
+    "No zero lies at either material interface."
+  ],
+  "scope": "Sturm ordinal indexing only; not a modal-amplitude, response-jet, curvature, or crossing-count certificate."
+}
