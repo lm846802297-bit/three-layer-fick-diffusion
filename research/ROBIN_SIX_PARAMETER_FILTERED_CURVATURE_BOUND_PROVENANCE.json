@@ -19,6 +19,10 @@
     {
       "path": "research/ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md",
       "git_blob_sha1": "7bd16e89c8a44f6427de52b38b96993c89854698"
+    },
+    {
+      "path": "research/ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md",
+      "git_blob_sha1": "97b62780eae3d3ac32631f284030a7eac159aedd"
     }
   ],
   "baseline_margin": {
@@ -56,5 +60,6 @@
     "interface_shape_sign": "D1^{-1}-D2^{-1}",
     "benchmark_principal_eigenvalue_sensitivity": "-(99/25)*J_phi(z)^2",
     "independent_check": "Direct derivative of the moving-endpoint Rayleigh quadratic form"
-  }
+  },
+  "latest_analytic_addition": "The source-branch theorem now explicitly lists both source-numerator derivatives and quotient bounds for both capture transforms; synced verbatim from the research branch."
 }
