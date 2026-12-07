@@ -1,0 +1,21 @@
+{
+  "status":"PASS_Q1_SHORT_TIME_GTT_CONTINUOUS_COVER",
+  "domain":{"t_lower":"3/2000","t_upper":"1/40","decimal":["0.0015","0.025"]},
+  "panels":169,"accepted_panels":169,"failed_panels":0,"unresolved_panels":0,
+  "partition":"169 adjacent equal-width rational panels; no gaps or overlaps",
+  "maximum_gtt_upper":"-4428.22193180396462427290845643231312003924263",
+  "minimum_gtt_lower":"-26666342.7594840765382543405071107646647526939",
+  "minimum_Delta_lower":"3591.82441065216150571261319679844122238896506",
+  "maximum_R_remainder_upper":"1515714.45583117984052690733376853863553247108",
+  "minimum_hT_minus_alpha":"78.580802689324713978071349202007326",
+  "minimum_hX_plus_beta":"38.667834346919808551398269272821034",
+  "quadrature":{"step":"1/24","cutoff":8,"nodes":193,"moment_error_radius":"1e-6","alias_tail_upper":"[0.00000003926467354945746856352810371176904979193185742867830644185750104, 0.00000003926467354945746856352810371176904979193185742867830644185750104]"},
+  "input_sha256":"b1f1f2e779731e8e98cc6256b973232688172d4597fe54f438a43e59baca255f",
+  "optical_constants_output_sha256":"23df23a74d62fbc3caa8fefed19429599e38f720a736cb9218375d4809b26a30",
+  "panel_data_sha256":"0b8f647086126d05bc519888bae0ca83e0fceb4e05c58734f2a87d0aa4f8eb21",
+  "panel_data_gzip_sha256":"ea2384338bd06398d05945fd90592baf58e8911e5d86964cecdc830fe8d16ce1",
+  "run_input_sha256":"d61e1fd95162da67c1bdcd41a771bdb4357c326f48daa5e8fd71279c9ecb9246",
+  "parameter_input_sha256":"b1f1f2e779731e8e98cc6256b973232688172d4597fe54f438a43e59baca255f",
+  "source_sha256":"72dd11eff7be779876a9a2659bda9da31e14ac7e1b9c49f22d023e35eb5cc648",
+  "runtime":{"environment":"ChatGPT Linux container","python":"3.13.5","platform":"Linux-6.18.64-x86_64-with-glibc2.41","cpu":"AMD EPYC 9V74 80-Core Processor","mpmath":"1.3.0","interval_backend":"mpmath.iv","interval_digits":60,"workers":5,"gpu":"not used"}
+}
