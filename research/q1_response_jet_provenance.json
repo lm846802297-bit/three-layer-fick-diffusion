@@ -161,5 +161,5 @@
     "central_persistence_pass": true,
     "direct_Psi_upper_on_central_Q1_strip": "-0.5339778490869844053153321262404915038996"
   },
-  "scope": "The complete response jet through fifth time derivative, P_L/P_R positivity, the Q1 simple moving threshold, and M_{1/3}(Q1) are certified on the central compact strip. The short-time optical and global late-time crossing components remain separate proof obligations."
+  "scope": "The complete central response jet, P_L/P_R positivity, Q1 simple moving threshold, and M_{1/3}(Q1) are certified on [0.025,0.070]. Combined with Q1_SHORT_TIME_CURVATURE_CERTIFICATE.md and Q1_LATE_TIME_CURVATURE_AND_THRESHOLD_CERTIFICATE.md, the full Q1 curvature sign is certified for 0<t<t_*(theta)."
 }
