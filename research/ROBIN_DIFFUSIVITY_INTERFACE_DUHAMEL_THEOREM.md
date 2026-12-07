@@ -120,9 +120,9 @@ Differentiating flux continuity and using the differential equation on both side
 \[
 D_1w'(z-)-D_2w'(z+)=0.
 \]
-The Green identity for the differentiated equation therefore leaves the interface contribution (J_u(z)[v'(z+)-v'(z-)]). Since (v'(z-)=J_v/D_1) and (v'(z+)=J_v/D_2), this contribution is
+The Green identity for the differentiated equation therefore leaves the interface contribution (J_u(z)[v'(z-)-v'(z+)]). Since (v'(z-)=J_v/D_1) and (v'(z+)=J_v/D_2), this contribution is
 \[
-J_u(z)J_v(z)\left(\frac1{D_2}-\frac1{D_1}\right),
+J_u(z)J_v(z)\left(\frac1{D_1}-\frac1{D_2}\right),
 \]
 which proves (3.1). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region (a,b\ge0, a+b\le t) gives (3.3). \(\square\)
 
