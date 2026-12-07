@@ -1,0 +1,34 @@
+{
+  "artifact": "Lossless archive index for modal response-jet native output",
+  "key": "modal",
+  "original_filename": "q1_modal_first_variations_1_to_46.json",
+  "original_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+  "original_size_bytes": 171501,
+  "compression": "gzip",
+  "compressed_sha256": "427789eccd3cb6e9183d1aa9b500a331315d7943c0c45fbbcac91294e8b929ec",
+  "compressed_size_bytes": 59620,
+  "total_parts": 3,
+  "parts": [
+    {
+      "path": "q1_response_jet_modal_payload_part_01.json",
+      "part_index": 1,
+      "fragment_sha256": "c90f5c347c218522f146e461eef6907cf5bacbffbe2658de2a28f34d68d311ba",
+      "wrapper_sha256": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+      "compressed_fragment_bytes": 19874
+    },
+    {
+      "path": "q1_response_jet_modal_payload_part_02.json",
+      "part_index": 2,
+      "fragment_sha256": "fa464e517aa1ec67f7312aa48f6357c6c0186aaa776ec49f69c81001ca9b8899",
+      "wrapper_sha256": "dd0bd89e19db52bc590a6bdb8cedaf88308a18399d0f45a95975b80e58d1d7ec",
+      "compressed_fragment_bytes": 19874
+    },
+    {
+      "path": "q1_response_jet_modal_payload_part_03.json",
+      "part_index": 3,
+      "fragment_sha256": "d5a6cb751da6ceef0bfd4b0a8e69a3c811a9c1b160e3c0e6f30d70d0f3ea12c5",
+      "wrapper_sha256": "695358a4545d0c10b64cb3a5f83f1ec54771049ad2ceca0c85d8d1b78e278b7f",
+      "compressed_fragment_bytes": 19872
+    }
+  ]
+}
