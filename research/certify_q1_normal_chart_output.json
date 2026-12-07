@@ -1,0 +1,39 @@
+{
+  "artifact": "Q1 exact static-imbalance normal-chart physical-box enclosure",
+  "arithmetic": "fractions.Fraction exact rational arithmetic",
+  "epsilon": "1/10000000000",
+  "tangential_relative_coordinates": {
+    "D1": "[-1e-10,1e-10]",
+    "D2": "[-1e-10,1e-10]",
+    "D3": "[-1e-10,1e-10]",
+    "z": "[-1e-10,1e-10]",
+    "kappa_L": "[-1e-10,1e-10]"
+  },
+  "normal_coordinate": "nu=d_infinity in [-1e-10,1e-10]",
+  "corner_count": 64,
+  "corner_extrema_justification": "On Q1, partial_D1 R_L<0, partial_D2 R_L<0, partial_z R_L=1/D1-1/D2<0, partial_kappaL R_L<0; kappa_R is monotone in R_L, nu, and D3. Hence extrema occur at the 64 vertices.",
+  "physical_intervals": {
+    "D1": ["9999999999/400000000", "10000000001/400000000"],
+    "D2": ["9999999999/40000000000", "10000000001/40000000000"],
+    "D3": ["9999999999/10000000000", "10000000001/10000000000"],
+    "z": ["303030303/800000000", "10000000001/26400000000"],
+    "kappa_L": ["9999999999/2500000000", "10000000001/2500000000"],
+    "kappa_R_exact_corner_extrema": [
+      "222222222199999999997777777778/55555555644444444467",
+      "2000000000199999999979999999998/499999999200000000064999999997"
+    ],
+    "kappa_R_outward_decimal_enclosure": ["3.9999999931", "4.0000000069"]
+  },
+  "kappa_R_corner_extrema_decimal": ["3.9999999932", "4.0000000068"],
+  "all_64_corners_positive_denominator": true,
+  "physical_admissibility": {
+    "D1_positive": true,
+    "D2_positive": true,
+    "D3_positive": true,
+    "z_strictly_between_0_and_1_2": true,
+    "kappa_L_positive": true,
+    "kappa_R_positive": true
+  },
+  "important_scope": "This certifies only the exact coordinate-map image and physical admissibility of Q1. It does not certify filtered-ratio curvature, response jets, crossing count throughout Q1, or a six-dimensional stability radius.",
+  "runtime": {"python": "3.13.5", "platform": "Linux-6.18.64-x86_64-with-glibc2.41"}
+}
