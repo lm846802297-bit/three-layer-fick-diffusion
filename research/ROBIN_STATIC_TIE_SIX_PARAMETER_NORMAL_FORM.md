@@ -180,3 +180,62 @@ N_{\rm cross}(\xi,\nu)=
 throughout any neighborhood where the finite-time filtered-ratio hypotheses of the local classification theorem hold.
 
 Thus the bifurcation geometry is exactly a product coordinate: five tangential physical parameters and one scalar normal coordinate equal to the static capture imbalance. This is preferable to a linearized normal coordinate because the sign classification is exact at every point in the chart.
+
+
+## 7. Jacobian of the exact normal-coordinate chart
+
+Write
+\[
+B(\xi,\nu)=\mathcal R_L(\xi)\frac{1+\nu}{1-\nu}-\frac1{2D_3},
+\qquad \kappa_R=B^{-1}.
+\]
+The exact coordinate derivatives are
+\[
+\boxed{
+\partial_\nu\kappa_R
+=-\kappa_R^2\frac{2\mathcal R_L}{(1-\nu)^2},
+}
+\tag{7.1}
+\]
+and, for each tangential coordinate \(\xi_j\),
+\[
+\boxed{
+\partial_{\xi_j}\kappa_R
+=-\kappa_R^2
+\left[
+\frac{1+\nu}{1-\nu}\partial_{\xi_j}\mathcal R_L
++\frac{\mathbf1_{\{\xi_j=D_3\}}}{2D_3^2}
+\right].
+}
+\tag{7.2}
+\]
+At the benchmark \(\nu=0,\kappa_R=4,\mathcal R_L=3/4\), these become
+\[
+\boxed{
+\partial_\nu\kappa_R=-24,
+}
+\tag{7.3}
+\]
+and, in the order \((D_1,D_2,D_3,z,\kappa_L)\),
+\[
+\boxed{
+\nabla_\xi\kappa_R
+=
+\left(
+\frac8{825},\frac{512}{33},-8,\frac{1584}{25},1
+\right).
+}
+\tag{7.4}
+\]
+The identity \(\partial_\nu\kappa_R=-24\) is exactly the inverse of
+\(\partial_{\kappa_R}d_\infty=-1/24\). The five tangential derivatives in (7.4) agree with the tangent-plane relation
+\[
+d\kappa_R=-24\left(
+\frac{dD_1}{2475}+\frac{64\,dD_2}{99}
+-\frac{dD_3}{3}+\frac{66\,dz}{25}
++\frac{d\kappa_L}{24}
+\right)
+\]
+on the static-tie surface.
+
+Consequently, interval boxes in \((\xi,\nu)\) can be mapped to physical parameter enclosures by evaluating the single positive denominator \(B(\xi,\nu)\). This preserves the exact normal coordinate and avoids an independently chosen \(\kappa_R\) interval that would obscure the static-balance geometry.
