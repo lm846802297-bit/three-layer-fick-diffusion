@@ -16,8 +16,8 @@ def mm(A, B):
                        for j in range(2)) for i in range(2))
 
 def residual(k, D1, D2, D3, z, kL, kR):
-    M = mm(mat(k, mp.mpf("0.5"), D3),
-           mm(mat(k, mp.mpf("0.5")-z, D2), mat(k, z, D1)))
+    M = mm(mat(k, mp.mpf('0.5'), D3),
+           mm(mat(k, mp.mpf('0.5')-z, D2), mat(k, z, D1)))
     y = M[0][0] + kL*M[0][1]
     p = M[1][0] + kL*M[1][1]
     return p + kR*y
@@ -31,14 +31,14 @@ for signs in product((-1,1), repeat=6):
     vals = tuple(mp.mpf(x.numerator)/x.denominator
                  for x in (D1,D2,D3,z,kL,kR))
     root = mp.findroot(lambda k: residual(k,*vals),
-                       (mp.mpf("2.418"),mp.mpf("2.420")))
+                       (mp.mpf('2.418'),mp.mpf('2.420')))
     rows.append((root**2, signs, root, kR))
 
 lo = min(rows, key=lambda x:x[0])
 hi = max(rows, key=lambda x:x[0])
-print("corners", len(rows))
-print("lambda1_min_corner", mp.nstr(lo[0],45), "signs", lo[1])
-print("lambda1_max_corner", mp.nstr(hi[0],45), "signs", hi[1])
-print("corner_spread", mp.nstr(hi[0]-lo[0],30))
-print("kappaR_at_minmax", mp.nstr(lo[3],25), mp.nstr(hi[3],25))
-print("runtime", sys.version.split()[0], platform.platform())
+print('corners', len(rows))
+print('lambda1_min_corner', mp.nstr(lo[0],45), 'signs', lo[1])
+print('lambda1_max_corner', mp.nstr(hi[0],45), 'signs', hi[1])
+print('corner_spread', mp.nstr(hi[0]-lo[0],30))
+print('kappaR_at_minmax', mp.nstr(lo[3],25), mp.nstr(hi[3],25))
+print('runtime', sys.version.split()[0], platform.platform())
