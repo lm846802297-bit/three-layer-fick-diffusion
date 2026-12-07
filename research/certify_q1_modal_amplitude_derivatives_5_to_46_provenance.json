@@ -1,0 +1,39 @@
+{
+  "artifact": "Continuous-Q1 interval enclosures for all six derivatives of left/right modal capture coefficients, modes 5--46",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch_target": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "execution": "ChatGPT Linux container",
+    "interval_precision_decimal_digits": 60,
+    "independent_precision_decimal_digits": 90,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "gpu": "not used",
+    "wall_seconds": 24.175485
+  },
+  "source_sha256": "4f15d33eb198d615a44ca2f9d67c2be61d430a6eaaedf9b0e5235101c6d737af",
+  "input_sha256": "ddde0465cab2a029b980876373faf5bf1cfbb70bc51e1423712b3e00cf697e46",
+  "native_output_sha256": "2e4cd3be16cb3eb44e56e7025aea152986560ec30414600b158fc6dba20aaa18",
+  "output_index_sha256": "fa6d8f79257718ea5e5d0084c2d1c4e68128681c62c20cb8e5531454d2ea6bb6",
+  "archived_output_chunks": [
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_05_09_output.json","mode_range":[5,9],"sha256":"8aba49af892576ddd4b478a17282581d78151bfd16287e1ab980720208e40ff3"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_10_14_output.json","mode_range":[10,14],"sha256":"68274d26ed37c3158c95f9d7d8797ac122ba1d570b3be3205935a1279ebdfe14"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_15_19_output.json","mode_range":[15,19],"sha256":"c3aa89a881d8f0f5667bfb31f69160d12241b97227aaa5fd50b37246830f7183"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_20_24_output.json","mode_range":[20,24],"sha256":"80050c9e613d3a1f430f3c8513e6c5d8d5446a6185ed055d63de9188834e2c9a"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_25_29_output.json","mode_range":[25,29],"sha256":"8b93081f9798d0770a51784427675fef1d3fcf6a6281e4f4e33e71bc8144ba65"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_30_34_output.json","mode_range":[30,34],"sha256":"d994e0cb918eb1504fe7157fd821b4b7f5645e15c56007b73349dd68ec2895b5"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_35_39_output.json","mode_range":[35,39],"sha256":"836eeefd6ddabf7f4e37bb3b2c2980bf451d3004c49e8197ad190b5340f3de88"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_40_44_output.json","mode_range":[40,44],"sha256":"d1bfa7ad093f2c8f8e8caf987ce5b0f7f57d12a03b4e0dcc07909dc307ac3cd6"},
+    {"path":"certify_q1_modal_amplitude_derivatives_modes_45_46_output.json","mode_range":[45,46],"sha256":"46395ee3051abef97d0c5681aa0e53c5bcbad1c590c6ffdc8de300725303eff1"}
+  ],
+  "interval_precision_decimal_digits": 60,
+  "independent_validation_precision_decimal_digits": 90,
+  "checked_coefficient_derivative_count": 504,
+  "checked_eigenvalue_derivative_count": 252,
+  "sturm_modes_certified": 42,
+  "root_branches_certified": 42,
+  "status": "PASS",
+  "scope": "Continuous-Q1 interval enclosures for all 504 derivatives of modes 5--46. Combined with the already archived 48 derivatives for modes 1--4, this completes the finite modal-amplitude derivative block through mode 46. It does not by itself certify the response jet, because the finite-mode time-dependent sums, normalization derivatives, moving threshold, and filtered-curvature bound still need to be assembled."
+}
