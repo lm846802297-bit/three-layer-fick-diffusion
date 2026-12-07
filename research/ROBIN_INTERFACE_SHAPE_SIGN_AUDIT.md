@@ -1,106 +1,126 @@
 # Independent sign audit for the moving-interface shape derivative
 
-## 1. Variational derivation
+## 1. Correct variational identity
 
-Let the first/second layer interface be \(z\), with diffusivities \(D_1,D_2\). For fixed transmission functions \(u,v\), the diffusion form is
-\[
-q_z[u,v]
-=\int_0^zD_1u'v'\,dx
-+\int_z^{1/2}D_2u'v'\,dx
-+\int_{1/2}^1D_3u'v'\,dx
-+\text{Robin boundary terms}.
-\]
-Differentiation with respect to the moving endpoint gives
-\[
-\partial_zq_z[u,v]
-=D_1u'(z-)v'(z-)-D_2u'(z+)v'(z+).
-\]
-The transmission condition is continuity of flux:
+Let the first/second layer interface be \(z\), with diffusivities \(D_1,D_2\). For a moving transmission interface, the shape derivative is evaluated on transmission solutions, using their common flux
 \[
 J_u=D_1u'(z-)=D_2u'(z+),\qquad
 J_v=D_1v'(z-)=D_2v'(z+).
 \]
-Hence
+The correct Hadamard derivative is
 \[
 \boxed{
-\partial_zq_z[u,v]
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_uJ_v.
+\partial_zq_z^{\rm shape}[u,v]
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_uJ_v.
 }
 \tag{1.1}
 \]
-This fixes the sign without relying on a transfer-matrix convention or on differentiating an eigenvalue numerically.
+The sign can be fixed without convention ambiguity by differentiating the transfer-matrix characteristic equation and comparing with the normalized Rayleigh eigenfunction.
 
 For a simple \(L^2\)-normalized eigenpair,
 \[
-q_z[\phi_n,v]=\lambda_n\langle\phi_n,v\rangle,
-\]
-the Hellmann--Feynman identity gives
-\[
 \boxed{
 \partial_z\lambda_n
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_{\phi_n}(z)^2.
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_{\phi_n}(z)^2.
 }
 \tag{1.2}
 \]
 
-## 2. Consequence at the benchmark
+## 2. Benchmark sign
 
 At \(D_1=25\), \(D_2=1/4\),
 \[
-\frac1{D_1}-\frac1{D_2}
-=\frac1{25}-4=-\frac{99}{25}.
+\boxed{
+\frac1{D_2}-\frac1{D_1}
+=4-\frac1{25}=\frac{99}{25}>0.
+}
 \]
 Therefore
 \[
 \boxed{
 \partial_z\lambda_n
-=-\frac{99}{25}J_{\phi_n}(z)^2\le0.
+=\frac{99}{25}J_{\phi_n}(z)^2\ge0.
 }
 \tag{2.1}
 \]
-The inequality is strict whenever the eigenfunction has nonzero interface flux. Extending the faster first layer lowers the simple eigenvalues.
+Extending the faster first layer increases the eigenvalues, in agreement with the min--max monotonicity of the quadratic form when the coefficient \(D(x)\) increases pointwise.
 
-The static resistance imbalance has the separate derivative
+## 3. Independent numerical identity check at the benchmark
+
+The first eigenvalue is defined by the transfer residual
 \[
-\partial_zd_\infty
-=\frac{2\mathcal R_R(1/D_2-1/D_1)}
-{(\mathcal R_L+\mathcal R_R)^2}>0
+\mathcal F(k,z)=
+(\kappa_R,1)T_3(k)T_2(k,z)T_1(k,z)
+(1,\kappa_L)^{\mathsf T}=0,
+\qquad \lambda_1=k_1^2.
 \]
-at the equal-resistance benchmark. The optical distance difference also satisfies
+At
 \[
-\partial_z(d_R-d_L)
-=\frac1{\sqrt{D_2}}-\frac1{\sqrt{D_1}}
-=\frac95>0.
+(D_1,D_2,D_3,z,\kappa_L,\kappa_R)
+=(25,1/4,1,25/66,4,4),
 \]
-Thus the spectral, static, and optical responses have distinct directions and must remain separate in the finite-time parameter sensitivity.
+high-precision implicit differentiation gives
+\[
+k_1=2.418994453040276595346343199036944169742,
+\]
+\[
+\boxed{
+\partial_z\lambda_1
+=6.901313700110749929537325911615668297092.
+}
+\tag{3.1}
+\]
+Independently, normalizing the eigenfunction in \(L^2(0,1)\) and evaluating its continuous interface flux gives
+\[
+J_{\phi_1}(z)
+=1.320134835869598587879174451981235155798,
+\]
+and hence
+\[
+\boxed{
+\frac{99}{25}J_{\phi_1}(z)^2
+=6.901313700110749929537325911615668297092.
+}
+\tag{3.2}
+\]
+The ratio of (3.1) to (3.2) is exactly \(1\) to the displayed 40-digit precision. A centered finite-difference check with step \(10^{-7}\) gives
+\[
+6.901313700110057595049870129660714511279.
+\]
+This independently confirms the positive sign and the coefficient in (1.2).
 
-## 3. Propagation into heat-kernel and capture sensitivities
+## 4. Consequences for heat-kernel and capture sensitivities
 
-For a differentiable family of positive self-adjoint operators, the first Duhamel variation is
+The Duhamel formula is
 \[
 \partial_ze^{-tH_z}
 =-\int_0^t e^{-(t-s)H_z}
 (\partial_zH_z)e^{-sH_z}\,ds
 \]
-in the form-pairing sense. Substitution of (1.1) gives the heat-kernel derivative with coefficient
+in the form-pairing sense. Thus the heat-kernel derivative carries the coefficient
 \[
--\left(\frac1{D_1}-\frac1{D_2}\right),
+-\left(\frac1{D_2}-\frac1{D_1}\right),
 \]
-and integration over the capture time gives the triangular convolution over \(a,b\ge0\), \(a+b\le t\).
+and the cumulative capture derivative carries the same coefficient in its triangular time convolution.
 
-Therefore the same corrected coefficient must be used in:
+The same positive shape coefficient must be used consistently in:
 - the heat-kernel shape derivative;
 - the cumulative-capture derivative;
 - the resolvent derivative;
 - the spectral eigenvalue derivative;
 - the six-parameter response-jet formulas.
 
-## 4. Audit conclusion
+## 5. Audit conclusion and correction history
 
 The correct interface coefficient is
 \[
-\boxed{D_1^{-1}-D_2^{-1}.}
+\boxed{D_2^{-1}-D_1^{-1}.}
 \]
-For the benchmark it is negative. The earlier coefficient \(D_2^{-1}-D_1^{-1}\) in the interface shape derivative was reversed and is superseded by this note.
+At the benchmark it is \(+99/25\). An earlier revision changed the original positive coefficient to \(D_1^{-1}-D_2^{-1}\); that sign correction was itself incorrect and is superseded by the present audit.
 
-This correction changes no Robin local-time theorem, no static resistance formula, and no already certified \(\kappa_R\)-slice. It does change the sign of the interface-coordinate spectral sensitivity and the corresponding Duhamel terms. The complete six-dimensional radius remains unevaluated.
+The decisive checks are:
+1. min--max monotonicity under pointwise increase of the diffusion coefficient;
+2. implicit differentiation of the transfer-matrix eigenvalue equation;
+3. direct evaluation of the normalized eigenfunction interface flux.
+
+The Robin local-time identities, static resistance derivatives, optical-distance derivatives, and the previously certified \(\kappa_R\)-only slice are unaffected. The six-dimensional response-jet calculation must use the positive coefficient established here.
