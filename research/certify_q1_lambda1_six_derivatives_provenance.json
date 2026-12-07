@@ -63,5 +63,5 @@
     "result": "The independent shape formula and implicit transfer derivative intervals overlap."
   },
   "scope": "This certifies the gradient of the principal eigenvalue only. It does not certify eigenfunction/modal-amplitude derivatives, the full response jets, filtered curvature, or the crossing count.",
-  "audit_note": "A proposed sign reversal of the diagonal diffusivity derivatives was checked and rejected: d cos(kh/sqrt(D))/dD = +(kh/sqrt(D))*sin(kh/sqrt(D))/(2D). The archived source and interval outputs retain the mathematically correct positive diagonal derivative. No numerical gradient result changed."
+  "audit_note": "Analytic derivative audit confirms the diagonal diffusivity entries are positive: d cos(q)/dD = q sin(q)/(2D) for q=kh/sqrt(D). The executed and archived source uses this correct sign. An exploratory attempted reversal was not retained; the final interval results are unchanged."
 }
