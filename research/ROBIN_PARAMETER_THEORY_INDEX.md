@@ -104,3 +104,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 26. [Six-coordinate derivatives of normalized modal capture amplitudes](ROBIN_MODAL_AMPLITUDE_SIX_PARAMETER_DERIVATIVE_THEOREM.md)  
     Gives the implicit eigenroot derivative, the moving-interface normalization derivative (whose boundary terms cancel by continuity), and explicit logarithmic formulas for all left/right modal-amplitude derivatives.
+
+27. [Q1 interval certificate for all 48 first-four modal-amplitude derivatives](certify_q1_modal_amplitude_derivatives_1_to_4_output.json)  
+    Uses seven-slot forward-mode interval dual arithmetic: six physical coordinates plus an independent spectral-root slot. Combines implicit root differentiation, layered state propagation, exact layerwise norm primitives, and quotient differentiation. All 48 intervals contain independent 50-digit benchmark derivatives.
