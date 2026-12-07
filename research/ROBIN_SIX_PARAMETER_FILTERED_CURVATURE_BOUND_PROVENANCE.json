@@ -65,7 +65,7 @@
   "related_analytic_results": [
     {
       "path": "research/ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md",
-      "git_blob_sha1": "4dd534c21f55740d5cc99673c2e8bd4f9c0938c7",
+      "git_blob_sha1": "d2bbb2ec4d4a2e127cc02186cd48f8c61bd589ec",
       "role": "Exact normal/tangent decomposition of the static-capture tie hypersurface"
     }
   ]
