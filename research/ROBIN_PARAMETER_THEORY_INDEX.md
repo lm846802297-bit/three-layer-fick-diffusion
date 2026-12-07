@@ -101,3 +101,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 25. [Q1 continuous intervals for the first four modal capture amplitudes](certify_q1_modal_amplitudes_1_to_4_output.json)  
     Propagates the continuous root intervals through the layered eigenfunction and exact layerwise (L^2)-norm integrals, then encloses all eight left/right modal coefficients by outward interval arithmetic. Parameter derivatives and spectral tails remain open.
+
+26. [Six-coordinate derivatives of normalized modal capture amplitudes](ROBIN_MODAL_AMPLITUDE_SIX_PARAMETER_DERIVATIVE_THEOREM.md)  
+    Gives the implicit eigenroot derivative, the moving-interface normalization derivative (whose boundary terms cancel by continuity), and explicit logarithmic formulas for all left/right modal-amplitude derivatives.
