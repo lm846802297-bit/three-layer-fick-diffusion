@@ -414,3 +414,5 @@
 - [Q1 前四模态捕获系数连续区间证书](certify_q1_modal_amplitudes_1_to_4_output.json)：将连续 Q1 根区间代入分层特征函数传播与解析 (L^2) 范数积分，得到左右四个模态系数的向外区间界；不含参数导数和谱尾。
 
 - [归一化模态捕获系数的六维导数定理](ROBIN_MODAL_AMPLITUDE_SIX_PARAMETER_DERIVATIVE_THEOREM.md)：给出特征根隐函数导数、移动界面归一化积分导数、左右模态系数六维对数导数公式，以及 48 个 Q1 区间量的计算步骤。
+
+- [Q1 前四模态捕获系数 48 个六维导数区间](certify_q1_modal_amplitude_derivatives_1_to_4_output.json)：采用七槽区间前向自动微分，六槽对应物理参数，第七槽独立计算 \(F_k\)；结合隐函数求导、分层特征函数传播和精确归一化积分，得到全部 \(\partial_\alpha c_{Ln},\partial_\alpha c_{Rn}\) 区间。48 个区间均包含独立基准点高精度导数。
