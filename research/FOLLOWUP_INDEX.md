@@ -394,3 +394,4 @@
 - [Exact quadratic acceptance test for the remaining interval](ROBIN_REMAINING_INTERVAL_EXACT_QUADRATIC_ACCEPTANCE.md): minimizes each local hazard-comparison polynomial exactly by clipping its rational vertex to the outward root-bracket interval. The negative-discriminant shortcut certifies a whole panel for every \(\delta\). This is an exact acceptance method, not yet a numerical interval certificate.
 
 - [六维传递矩阵导数范数显式上界](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)：给出单层传递矩阵及其扩散系数、层宽导数的闭合 Frobenius 范数界，并传播到三层乘积、六维残差导数和捕获变换。
+- [移动界面形状导数符号独立审计](ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md)：直接对扩散二次型的移动积分端点求导，得到正确系数 \(D_1^{-1}-D_2^{-1}\)，并由 Hellmann--Feynman 公式确认特征值灵敏度符号。基准点 \(D_1=25,D_2=1/4\) 时 \(\partial_z\lambda_n=-(99/25)J_n^2\le0\)。
