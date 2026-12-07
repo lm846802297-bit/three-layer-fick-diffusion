@@ -1,0 +1,41 @@
+{
+  "artifact": "Lossless archive index for panel response-jet native output",
+  "key": "panel",
+  "original_filename": "q1_response_jet_panel_data.json",
+  "original_sha256": "c13f9fbe8c90ee3bb7613e3a3a593432d4e9a6c6dfbf712a055d163d63e90cbb",
+  "original_size_bytes": 282167,
+  "compression": "gzip",
+  "compressed_sha256": "5162f025375050ed75c3961dd0e1e0d166f4c27711f6ce6e3519459f63c41300",
+  "compressed_size_bytes": 130601,
+  "total_parts": 4,
+  "parts": [
+    {
+      "path": "q1_response_jet_panel_payload_part_01.json",
+      "part_index": 1,
+      "fragment_sha256": "fb8466ffb4377b543751ebcb8a46f99f9a99672018a9d7ad4ea2123edbd6cf71",
+      "wrapper_sha256": "a4b948f35fbb1691799c4683279c67b94bf33bbaf45c2ef988c93c5d0b25d2f8",
+      "compressed_fragment_bytes": 32651
+    },
+    {
+      "path": "q1_response_jet_panel_payload_part_02.json",
+      "part_index": 2,
+      "fragment_sha256": "3e56e86b488c99a4a1552558f13c9831d2b46312b965d965271ff291e148eb2c",
+      "wrapper_sha256": "0a90f2c79edb83e9d4e5c72a2945868ebd8aff688c59410cbb32e790932ccc88",
+      "compressed_fragment_bytes": 32651
+    },
+    {
+      "path": "q1_response_jet_panel_payload_part_03.json",
+      "part_index": 3,
+      "fragment_sha256": "de3095a8c056e2819c6239daf7b8d7358326a031391c5d9b30c43def6f4d4c2f",
+      "wrapper_sha256": "14ac9f00a87d7816a9e650c8054a080c5aab19595633ec0333bc9792700660b9",
+      "compressed_fragment_bytes": 32651
+    },
+    {
+      "path": "q1_response_jet_panel_payload_part_04.json",
+      "part_index": 4,
+      "fragment_sha256": "98c6383a9cbe64b8a6761ffb85af4f7c0749ef0f7b820b4d8ebab9d344651a3f",
+      "wrapper_sha256": "313acf6b2e6d524b1e162815d70cc30c4070bafc7146fa8041a8a3348e1f4339",
+      "compressed_fragment_bytes": 32648
+    }
+  ]
+}
