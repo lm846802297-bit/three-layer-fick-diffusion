@@ -14,7 +14,7 @@
     },
     {
       "path": "research/ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md",
-      "git_blob_sha1": "f0b2bfbfcb1ad18e120e1b0ad4eb28064594a183"
+      "git_blob_sha1": "5600460ca597d325e96fe9f13a4a3edb8b6086b5"
     }
   ],
   "baseline_margin": {
@@ -46,5 +46,11 @@
     "Uniform response-jet bounds B_(i,k), B_(i,alpha,k).",
     "Evaluation of M_(1/3) and the central radius.",
     "Uniform short-time optical and moving-threshold endpoint radii."
-  ]
+  ],
+  "audit_update": {
+    "date": "2026-12-07",
+    "correction": "Transmission-shape derivative sign corrected from (1/D2-1/D1) to (1/D1-1/D2). The variational identity q'_z=D1|u'(z-)|^2-D2|u'(z+)|^2=J^2(1/D1-1/D2) fixes the sign.",
+    "benchmark_consequence": "For D1=25,D2=1/4, partial_z lambda_n=-(99/25)J_phi_n(z)^2<=0. Static resistance imbalance and optical distance derivatives remain positive as previously stated.",
+    "independent_check": "Direct differentiation of the Rayleigh quadratic form at fixed normalized eigenfunction."
+  }
 }
