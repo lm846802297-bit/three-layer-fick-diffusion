@@ -398,3 +398,5 @@
 - [Q1 精确法向坐标物理盒证书](certify_q1_normal_chart_output.json)：五个切向相对半宽均为 \(10^{-10}\)，精确法向坐标 \(\nu=d_\infty\in[-10^{-10},10^{-10}]\)。使用 64 个顶点的 Fraction 精确算术，证明映射分母为正且 \(\kappa_R\in[3.9999999931,4.0000000069]\)。仅认证物理可行性，不认证滤波曲率或穿越数。
 
 - [Q1 主特征值 64 顶点诊断](diagnose_q1_lambda1_corners_output.json)：50 位 mpmath 在法向坐标 Q1 的 64 个顶点求解第一特征值；仅作端点诊断，不构成连续盒特征值区间证书。
+
+- [Q1 连续参数盒第一特征值区间证书](certify_q1_lambda1_interval_output.json)：对完整六维 Q1 参数区间进行 60 位 mpmath.iv 传递矩阵残差、根导数和区间 Newton 认证；再用特征函数逐层正性及 Sturm 振荡定理确认该根为第一特征值，并给出 \(\partial_z\lambda_1\) 的连续区间界。
