@@ -249,3 +249,50 @@ t_*^2g_{tt}(s t_*,\theta)<-0.5339778490.
 Q1 中心紧致区域的完整响应 jet、滤波率正性、移动阈值和 \(M_{1/3}(Q1)\) 已完成认证。
 
 下一阶段将把该中心证书与短时光学区间、晚时谱尾/穿越区间的统一参数结果组合，完成全时间域的 Q1 曲率与穿越数认证。
+
+
+## 9. 晚时紧致区间与阈值邻域
+
+在中心响应 jet 证书之后，进一步完成了 Q1 晚时曲率认证：
+\[
+[0.070,0.100],\quad[0.100,0.1040],\quad[0.1040,0.10460],
+\]
+每段 64 个向外舍入区间面板，共 192 个面板。结果为
+\[
+P_L>0,\qquad P_R>0,\qquad
+g_{tt}(t,\theta)<-63.6508
+\]
+在整个晚时紧致区间成立。
+
+阈值邻域采用精确端点恒等式
+\[
+P_R(t,\theta)=\int_t^{t_*(\theta)}-P_R'(s,\theta)\,ds.
+\]
+区间计算给出 \(A_{\min}\)、\(A_{\max}\)、\(P_R''\) 上界及左侧 \(\log P_L\) 曲率上界。以
+\[
+\delta_{\max}=0.10464-0.10460=4\times10^{-5}
+\]
+代入端点不等式后，得到
+\[
+g_{tt}(t,\theta)<0,\qquad
+0.10460\le t<t_*(\theta),\quad\theta\in Q1.
+\]
+
+因此，结合中心响应 jet，已经完成
+\[
+\boxed{
+g_{tt}(t,\theta)<0,\qquad
+0.025\le t<t_*(\theta),\quad\theta\in Q1.
+}
+\]
+
+对应文件：
+- q1_late_time_curvature.py
+- q1_late_time_curvature_input.json
+- q1_late_time_curvature_output.json
+- q1_late_time_curvature_provenance.json
+- Q1_LATE_TIME_CURVATURE_AND_THRESHOLD_CERTIFICATE.md
+- q1_late_time_panel_archive_index.json
+- restore_q1_late_time_panel.py
+
+晚时 192 面板原生数据以两段无损压缩 payload 保存，恢复工具会校验原始 JSON SHA-256。
