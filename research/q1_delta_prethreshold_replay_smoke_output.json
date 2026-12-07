@@ -1,0 +1,18 @@
+{
+  "status": "PASS_Q1_PRETHRESHOLD_REPLAY_SMOKE_TEST",
+  "command": "python q1_delta_prethreshold_replay.py --start 0 --stop 2 --workers 2",
+  "panels_requested": 2,
+  "accepted": 2,
+  "failed": 0,
+  "unresolved": 0,
+  "minimum_Delta_lower": "380211890338866843056550762960788921293480667/100000000000000000000000000000000000000000",
+  "wall_seconds": 0.8389286994934082,
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "workers": 2,
+    "gpu": "not used"
+  }
+}
