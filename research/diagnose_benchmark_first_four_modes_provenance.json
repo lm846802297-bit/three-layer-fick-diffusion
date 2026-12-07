@@ -11,14 +11,15 @@
   },
   "files": {
     "research/diagnose_benchmark_first_four_modes.py": {
-      "git_blob_sha1": "30d65fc578bc733ca85539fd0fd58808f41d9685"
+      "git_blob_sha1": "ce8154542c568384300c763e1dd33e3b06af4155"
     },
     "research/diagnose_benchmark_first_four_modes_input.json": {
       "git_blob_sha1": "5bf17b7be1072c4af2637b553469553392c50cef"
     },
     "research/diagnose_benchmark_first_four_modes_output.json": {
-      "git_blob_sha1": "698223eec339f4cd539cd6d3f49a1b464c91839c"
+      "git_blob_sha1": "0ef4648172785bd3093ea549d0f4a851eac72120"
     }
   },
-  "scope": "Pointwise benchmark spectral diagnostic only. No Q1 interval enclosure, modal derivative certificate, or infinite spectral tail bound."
+  "scope": "Corrected pointwise benchmark first-four-mode spectral diagnostic only. No continuous-Q1 interval enclosure, parameter derivative certificate, or infinite spectral-tail bound.",
+  "method_correction": "An initial sparse-seed findroot scan skipped the second eigenvalue. It has been replaced by a dense characteristic-residual sign scan with step 0.001 followed by bracketed 60-digit root refinement. The corrected first four roots are now archived; in particular k2=3.97506264914715939438336807080267273245748994."
 }
