@@ -28,31 +28,31 @@ g(t)=\log\frac{P_R(t)}{P_L(t)}.
 Q1 的左右光学长度区间为
 
 \[
-\ell_X\in[0.3181818181818181818181818181,\;0.3181818181818181818181818182],
+\ell_X\in[0.3181818180825757576,\;0.3181818182810606061],
 \]
 
 \[
-\ell_T\in[0.4999999999500000000049999999,\;0.5000000000500000000050000001].
+\ell_T\in[0.4999999999750000000,\;0.5000000000250000001].
 \]
 
 光学传递系数使用 Q1 的区间特征根、界面阻抗和完整反射路径系数。主路径与全部反射路径合并后的无量纲对数 jet 满足
 
 \[
-q_2<0.0210322768254<0.022,
+q_2=0.0210322768259658764166215848252\ldots<0.022,
 \qquad
-q_3<0.0118343590503<0.013.
+q_3=0.0118343590511154735395283121183\ldots<0.013.
 \]
 
 由原点展开得到
 
 \[
-\Delta(t)>\frac{0.0743711396512374569622347885}{t^3},
+\Delta(t)>\frac{0.0743691697220919589264657952673}{t^3},
 \]
 
 以及
 
 \[
-\mathcal R(t)<-187.4659934617883149495667017.
+\mathcal R(t)<-60.2563602161869773466472680757.
 \]
 
 利用精确分解
@@ -86,7 +86,7 @@ g''(t)=-\Delta(t)+\mathcal R(t),
 同时，所有面板均满足
 
 \[
-\Delta(t)>4413.749800896\ldots>0,
+\Delta(t)>3591.8244106521615057>0,
 \]
 
 且两个对数分母的统一下界分别为
@@ -142,12 +142,17 @@ E_{\mathrm{quad}}<3.40\times10^{-16}.
 }
 \]
 
-## 5. 可复现文件
+## 5. 可复现文件与重放说明
 
 - q1_optical_constants.py：Q1 光学长度、阻抗比和半区间特征根区间。
-- q1_optical_mainpath.py：Q1 主路径与完整反射路径的光学 jet 界。
+- q1_optical_mainpath.py：使用冻结的 Q1 完整路径 \\(W_0,\\ldots,W_3\\) 外包，复核 \\(q_2,q_3\\) 与两个匹配端点的 signed first-log jet。
 - q1_optical_short_time.py：原点短时曲率证书。
 - q1_short_time_gtt_compact.py：[0.0015,0.025] 的直接区间覆盖与解析条带审计。
 - q1_short_time_gtt_output.json：合并验收结果。
 - q1_short_time_gtt_panel_data.json.gz：169 个面板的原生区间结果。
-- q1_short_time_gtt_provenance.json：源码、输入、输出 SHA-256 与运行环境。
+- q1_short_time_gtt_provenance.json：源码、输入、输出、面板数据 SHA-256 与运行环境。\n- aggregate_q1_short_time.py：169 面板原生结果聚合器。\n- q1_short_time_reconstruction_provenance.json：完整重放记录。\n- Q1_SHORT_TIME_RECONSTRUCTION_RECORD.md：恢复与验收记录。\n- SHA256SUMS_Q1_SHORT_TIME_2026-12-08.txt：本轮归档指纹清单。
+
+
+### 5.1 匹配端点与原生输出重放
+
+原点展开使用的 signed first-log jet 已改为取自 `optical_endpoint_jet_bounds_t_le_0p0015`，与 \\(t_{\\max}=3/2000\\) 的最小光学鞍点一致。当前原点输出与面板输出分别由各自的源码和输入重放生成，精确指纹见 master provenance。完整路径 \\(W_0,\\ldots,W_3\\) 在当前 `q1_optical_mainpath_input.json` 中作为已认证冻结输入；本轮复核其 \\(q_2,q_3\\) 后果及端点 jet。
