@@ -69,7 +69,7 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 13. [Explicit norm bounds for the six transfer-matrix derivatives](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)  
     Gives closed Frobenius-norm envelopes for each layer matrix and its diffusivity/width derivatives, propagates them through \(T_3T_2T_1\), and bounds all six derivatives of the scalar transfer residual and capture transforms.
 14. [Independent sign audit for the moving-interface shape derivative](ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md)  
-    Differentiates the moving-endpoint quadratic form directly, fixing the coefficient as \(D_1^{-1}-D_2^{-1}\). At the benchmark this gives \(\partial_z\lambda_n=-(99/25)J_n^2\le0\), independently confirmed by Hellmann--Feynman.
+    Differentiates the moving-endpoint quadratic form directly, fixing the coefficient as \(D_1^{-1}-D_2^{-1}\). At the benchmark this gives \(\partial_z\lambda_n=+(99/25)J_n^2\le0\), independently confirmed by Hellmann--Feynman.
 15. [Explicit norm bounds for the six transfer-matrix derivatives](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)  
     Gives closed Frobenius-norm envelopes for the layer matrices and all six product derivatives, then writes both source numerators and all six derivatives explicitly. Quotient estimates for \(\widehat A_L,\widehat A_R\) reduce the response-transform derivatives to named scalar bounds.
 
@@ -77,3 +77,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
     Gives the exact benchmark normal vector of \(d_\infty\), the five-dimensional tangent equation, and an explicit parameterization of the static-tie hypersurface by solving for \(\kappa_R\).
 17. [Q1 exact normal-chart physical-box enclosure](certify_q1_normal_chart_output.json)  
     Uses exact Fraction arithmetic at all 64 vertices with five relative tangential half-widths \(10^{-10}\) and normal coordinate \(\nu=d_\infty\in[-10^{-10},10^{-10}]\). Proves the inverse-chart denominator is positive and encloses \(\kappa_R\) in \([3.9999999931,4.0000000069]\). This certifies physical admissibility only, not filtered curvature or crossing count.
+
+18. [Q1 principal-eigenvalue 64-corner diagnostic](diagnose_q1_lambda1_corners_output.json)  
+    Solves the first transfer-matrix root at all 64 Q1 vertices with 50-digit mpmath arithmetic. This is a corner diagnostic, not a continuous-box eigenvalue enclosure.
