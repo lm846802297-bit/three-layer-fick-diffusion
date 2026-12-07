@@ -392,3 +392,5 @@
 
 
 - [Exact quadratic acceptance test for the remaining interval](ROBIN_REMAINING_INTERVAL_EXACT_QUADRATIC_ACCEPTANCE.md): minimizes each local hazard-comparison polynomial exactly by clipping its rational vertex to the outward root-bracket interval. The negative-discriminant shortcut certifies a whole panel for every \(\delta\). This is an exact acceptance method, not yet a numerical interval certificate.
+
+- [六维传递矩阵导数范数显式上界](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)：给出单层传递矩阵及其扩散系数、层宽导数的闭合 Frobenius 范数界，并传播到三层乘积、六维残差导数和捕获变换。
