@@ -1,39 +1,127 @@
 {
   "artifact": "Q1 full-box at-most-two-cumulative-capture-crossings theorem",
-  "status": "PASS_Q1_AT_MOST_TWO_CROSSINGS",
+  "status": "PASS_Q1_AT_MOST_TWO_CROSSINGS_FINAL_ACCEPTANCE",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "theory/parameter-sensitivity-theorems-2026-12-06",
   "pull_request": 9,
   "theorem": "For every theta in Q1, the cumulative-capture difference has at most two distinct positive-time zeros, including tangencies.",
-  "key_results": {
-    "delta_positive_on": "0<t<=1/4",
-    "compact_delta_panels": 960,
-    "compact_delta_min_lower": "13.0535615320362788941955787741691598858794349",
-    "P_R_negative_for": "t>=1/4",
-    "mode2_negative_lower": "0.03099733255369568975",
-    "higher_mode_tail_upper": "0.00512442795334654",
-    "spectral_margin_lower": "0.0258729046003491",
-    "threshold_bracket": [
-      "0.10460",
-      "0.10464"
-    ],
-    "log_curvature": "g_tt<0 on 0<t<t*(theta)"
+  "checks": [
+    {
+      "name": "optical_origin_delta_and_remainder",
+      "pass": true
+    },
+    {
+      "name": "optical_constants_output_input_link",
+      "pass": true
+    },
+    {
+      "name": "short_time_output_panel_link",
+      "pass": true
+    },
+    {
+      "name": "169_short_time_panels",
+      "pass": true
+    },
+    {
+      "name": "prethreshold_192_panels",
+      "pass": true
+    },
+    {
+      "name": "postthreshold_768_panels",
+      "pass": true
+    },
+    {
+      "name": "960_global_panels_and_subcover_identity",
+      "pass": true
+    },
+    {
+      "name": "960_panel_compact_lower_ledger",
+      "pass": true
+    },
+    {
+      "name": "169_panel_short_time_compact_ledger",
+      "pass": true
+    },
+    {
+      "name": "delta_summary_hash_links",
+      "pass": true
+    },
+    {
+      "name": "prethreshold_replay_provenance",
+      "pass": true
+    },
+    {
+      "name": "central_Q1_curvature",
+      "pass": true
+    },
+    {
+      "name": "late_Q1_curvature",
+      "pass": true
+    },
+    {
+      "name": "Q1_threshold_simple_root",
+      "pass": true
+    },
+    {
+      "name": "spectral_tail_P_R_sign",
+      "pass": true
+    },
+    {
+      "name": "modal_payload_sha_types",
+      "pass": true
+    },
+    {
+      "name": "spectral_edge_output_reproduces_input_and_source",
+      "pass": true
+    },
+    {
+      "name": "theorem_and_DRHR_closure_reference",
+      "pass": true
+    },
+    {
+      "name": "modal_hash_label_correction",
+      "pass": true
+    }
+  ],
+  "failed_checks": [],
+  "numerical_results": {
+    "short_time_169_panel_min_Delta_lower": "179591220532608075285630659839922061119448253/50000000000000000000000000000000000000000",
+    "prethreshold_192_panel_min_Delta_lower": "130535615320362788941955787741691598858794349/10000000000000000000000000000000000000000000",
+    "postthreshold_768_panel_min_Delta_lower": "17857443219646777298134672945045006979260389/1000000000000000000000000000000000000000000",
+    "compact_960_panel_min_Delta_lower": "130535615320362788941955787741691598858794349/10000000000000000000000000000000000000000000",
+    "spectral_mode2_magnitude_lower": "0.0309973325536956897524729141844379177465944939087181818489477376972455471108",
+    "spectral_tail_upper": "0.00512442795334653803365748491888934691620546844329377086575364413942410449373",
+    "spectral_strict_margin_lower": "0.0258729046003491517188154292655485708303890254654244109831940935578214424756"
   },
-  "curvature_refs": {
-    "response_jet_output_blob_sha1": "74de844600c51189d9bc216861607e89f0ce309c",
-    "late_time_curvature_output_blob_sha1": "79714d861305aef2e34f6f7d557a8ebd8e824b81",
-    "response_jet_report_blob_sha1": "7483cd0cd067001b0b0d2a255197b3e149fd6320",
-    "late_time_curvature_report_blob_sha1": "21d68d781d5be001f12aea08e0708b6cc3083167"
+  "native_data_sha256": {
+    "prethreshold_192_panel_data": "1093173fa733ffd01ee71ff72199ab66cb05c493cf37935c63b7c421f678d40b",
+    "postthreshold_768_panel_data": "a064d9fe5e3c16b7ce176360125f4797a6cf04df6ecadfaf19573283903f670b",
+    "compact_960_panel_data": "11eedced340e7f1710c1e22fd3ac8b99e6b521d634a2fdee117e4df7d20d7bbe",
+    "compact_lower_ledger_csv": "28dc48dab084e3f0150c48a3a6d538032c2f35d90b65d195112e74cb22a99a0b",
+    "compact_lower_ledger_gzip": "7c142a6a9eeab4b6a27f83775883de06c60b60169c507202f3dd009b859b406f",
+    "short_time_compact_ledger_csv": "b0716073d3f86da159da42f43e57ab09ced516d6bdd3aac6899614ed53047b5b",
+    "short_time_compact_ledger_gzip": "a98e6c2d3baee703b04bd9733d3dd7ab2fb0be9ad52f1a645276230e6233eee4",
+    "edge_output": "7b092ee6994417bf7194555ca2fe08fb7d3569551ecbf5c60d051004fb9a316b"
   },
-  "local_native_data": {
-    "q1_delta_global_compact_panel_data_sha256": "11eedced340e7f1710c1e22fd3ac8b99e6b521d634a2fdee117e4df7d20d7bbe",
-    "q1_delta_global_compact_output_sha256": "6373b58a7513314830749b2f760015bd0749e1ab9307d956c0510f17a9d2643b",
-    "q1_postthreshold_modal_edge_output_sha256": "b3bb70ae081c25347cefc01578b23ec62e81318c32424fd9368d29a1ac443f82",
-    "verified_short_time_replay_archive_sha256": "2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff"
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not used"
   },
-  "acceptance": {
-    "checks": 11,
-    "failed": 0,
-    "local_clean_audit": "PASS_Q1_AT_MOST_TWO_CROSSINGS_FINAL_ACCEPTANCE"
-  }
+  "source_sha256": {
+    "q1_delta_prethreshold_cover_py": "b825524616c3ec1b7aeb0a33b4411af3a479c11911726772a90ec9f696b1e075",
+    "q1_delta_prethreshold_replay_py": "90339f945c827ab501f0de4e7bb1c79af585085cb3a2ace4fbef899e22ef4904",
+    "q1_delta_postthreshold_cover_py": "5ba5db8880576f43e8d4652e3ad3b25b396db5cc47ba5227f7a69ea9442472eb",
+    "q1_postthreshold_modal_edge_sign_py": "edf409910f53f617d4a0d70dd371f4b07e2b88501d5d7ec91bea15a6171e1af8",
+    "q1_short_time_gtt_compact_py": "72dd11eff7be779876a9a2659bda9da31e14ac7e1b9c49f22d023e35eb5cc648"
+  },
+  "input_sha256": {
+    "q1_optical_constants_input": "b1f1f2e779731e8e98cc6256b973232688172d4597fe54f438a43e59baca255f",
+    "q1_short_time_gtt_input": "d61e1fd95162da67c1bdcd41a771bdb4357c326f48daa5e8fd71279c9ecb9246",
+    "q1_postthreshold_modal_edge_input": "9c13f59d3697b1e0c0f2b33f964bab5ae2b5b4d99ecb07874b45763388b6e15f",
+    "q1_response_jet_modal_archive_index": "fe81d6d9a3b5d4cc1177f77ebfe753e0015efcffc09beb96327505cfdbe55a5c",
+    "q1_curvature_certificate_refs": "be7bfb6fe1ceecd99660d291dc6ca0081c9ab8a790535543dc92afb101f5fe89"
+  },
+  "verified_replay_archive_sha256": "2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff"
 }
