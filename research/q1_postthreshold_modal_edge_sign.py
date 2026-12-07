@@ -7,6 +7,14 @@ iv=mp.iv;iv.dps=70;I=iv.mpf
 R=Path(__file__).resolve().parent
 D=json.loads((R/"q1_postthreshold_modal_edge_input.json").read_text())
 PB=json.loads((R/"q1_optical_constants_input.json").read_text())["parameter_box"]
+IDX=json.loads((R/"q1_response_jet_modal_archive_index.json").read_text())
+SRC=D["source"]
+PART=next(x for x in IDX["parts"] if x["part_index"]==1)
+assert SRC["github_blob_sha1"]=="3c01bbfaa0bc8fcf152b39aaf9cfd5a21a3104eb"
+assert SRC["wrapper_sha256"]==PART["wrapper_sha256"]
+assert SRC["compressed_fragment_sha256"]==PART["fragment_sha256"]
+assert SRC["native_modal_file_sha256"]==IDX["original_sha256"]
+assert SRC["archive_index_blob_sha1"]=="992dad5724cc90cc3f1778298faa4bad1aa510e1"
 def box(x):return I([str(x[0]),str(x[1])])
 l1=box(D["modal_intervals"]["lambda_1"]);l2=box(D["modal_intervals"]["lambda_2"])
 c2=box(D["modal_intervals"]["c_R2"]);l3=box(D["modal_intervals"]["lambda_3"])
@@ -23,9 +31,17 @@ assert ratio.b<1
 tail=3*B3+B6/(1-ratio);margin=M2-tail
 assert margin.a>0
 out={"status":"PASS_Q1_P_R_NEGATIVE_FOR_ALL_T_GE_1_OVER_4",
-"leading_mode_2_magnitude_lower":str(M2.a),"tail_total_upper":str(tail.b),
-"strict_margin_lower":str(margin.a),"tail_ratio_upper_from_m5":str(ratio.b),
-"log_B_derivative_upper":str(logder.b),
+"time_threshold":"1/4",
+"leading_mode_2_magnitude_lower":str(M2),
+"tail_n3_to_n5_upper":str(3*B3),
+"tail_n6_on_upper":str(B6/(1-ratio)),
+"tail_total_upper":str(tail),
+"strict_margin_lower":str(margin),
+"tail_ratio_upper_from_m5":str(ratio),
+"log_B_derivative_upper":str(logder),
+"source_payload":SRC,
+"source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+"archive_index_sha256":hashlib.sha256((R/"q1_response_jet_modal_archive_index.json").read_bytes()).hexdigest(),
 "input_sha256":hashlib.sha256((R/"q1_postthreshold_modal_edge_input.json").read_bytes()).hexdigest(),
 "parameter_input_sha256":hashlib.sha256((R/"q1_optical_constants_input.json").read_bytes()).hexdigest(),
 "runtime":{"python":sys.version.split()[0],"mpmath":mp.__version__,"interval_digits":iv.dps,
