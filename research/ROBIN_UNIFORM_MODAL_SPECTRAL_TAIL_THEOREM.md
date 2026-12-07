@@ -500,4 +500,9 @@ the same geometric majorant is evaluated with \(t_+=0.12\). It gives
 \tag{6.8}
 \]
 
-**Current scope.** The finite modal-amplitude and eigenvalue first-derivative intervals through mode 46, the infinite spectral tail, and the complete central response jet through fifth time derivative are now combined. The filtered rates are strictly positive on \(Q1\times[0.025,0.070]\), the moving threshold is a unique simple root on Q1, and the six-coordinate bound \(M_{1/3}(Q1)\) is certified. The remaining stage is the global Q1 time-domain curvature and crossing-count assembly, joining the central compact strip to the short-time optical and late-time spectral regions.
+**Current scope.** The finite modal-amplitude and eigenvalue first-derivative intervals through mode 46, the infinite spectral tail, the central response jet, the late compact interval, and the moving-threshold endpoint neighborhood are now combined. In particular,
+\[
+g_{tt}(t,\theta)<0,\qquad
+0.025\leq t<t_*(\theta),\quad\theta\in Q1.
+\]
+The filtered rates are strictly positive on the compact intervals, the moving threshold is a unique simple root on Q1, and the six-coordinate bound \(M_{1/3}(Q1)\) is certified. The remaining time-domain task is the uniform short-time Q1 curvature certificate on \(0<t<0.025\), followed by the global crossing-count assembly.
