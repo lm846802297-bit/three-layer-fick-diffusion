@@ -14,7 +14,11 @@
     },
     {
       "path": "research/ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md",
-      "git_blob_sha1": "5600460ca597d325e96fe9f13a4a3edb8b6086b5"
+      "git_blob_sha1": "d800c2ec96430cf33bc212cdb8aec889112cb939"
+    },
+    {
+      "path": "research/ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md",
+      "git_blob_sha1": "7bd16e89c8a44f6427de52b38b96993c89854698"
     }
   ],
   "baseline_margin": {
@@ -49,8 +53,8 @@
   ],
   "audit_update": {
     "date": "2026-12-07",
-    "correction": "Transmission-shape derivative sign corrected from (1/D2-1/D1) to (1/D1-1/D2). The variational identity q'_z=D1|u'(z-)|^2-D2|u'(z+)|^2=J^2(1/D1-1/D2) fixes the sign.",
-    "benchmark_consequence": "For D1=25,D2=1/4, partial_z lambda_n=-(99/25)J_phi_n(z)^2<=0. Static resistance imbalance and optical distance derivatives remain positive as previously stated.",
-    "independent_check": "Direct differentiation of the Rayleigh quadratic form at fixed normalized eigenfunction."
+    "interface_shape_sign": "D1^{-1}-D2^{-1}",
+    "benchmark_principal_eigenvalue_sensitivity": "-(99/25)*J_phi(z)^2",
+    "independent_check": "Direct derivative of the moving-endpoint Rayleigh quadratic form"
   }
 }
