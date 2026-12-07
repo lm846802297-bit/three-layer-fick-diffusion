@@ -95,3 +95,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 23. [Q1 continuous-box higher characteristic-root intervals](certify_q1_modes_2_to_4_intervals_output.json)  
     Proves opposite endpoint signs and a strict sign of \(F_k\) on each of three brackets, then applies eight mean-value interval-Newton intersections. Each bracket contains one unique root for every Q1 parameter; Sturm ordinal indices are not established by this certificate.
+
+24. [Q1 continuous Sturm ordinal indices for modes 2--4](certify_q1_higher_mode_sturm_indices_output.json)  
+    Uses 60-digit interval phase propagation in each layer and strict inclusion/exclusion of every zero threshold. The three root branches have exactly 1, 2, and 3 interior zeros, establishing Sturm indices 2, 3, and 4 uniformly on Q1.
