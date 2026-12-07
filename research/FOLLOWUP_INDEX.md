@@ -408,3 +408,5 @@
 - [修正后的基准前四模态谱诊断](diagnose_benchmark_first_four_modes_output.json)：使用特征残差密集扫描避免漏根，确认第二模态 \(k_2=3.9750626491\ldots\)。该结果为基准点诊断。
 
 - [Q1 连续盒高阶特征根区间](certify_q1_modes_2_to_4_intervals_output.json)：对三个固定根区间分别证明端点异号、区间内 \(F_k\) 严格定号，并进行八次均值型区间 Newton 收缩；每个区间对所有 Q1 参数各含唯一特征根。Sturm 序号尚未由本证书确定。
+
+- [Q1 高阶模态 Sturm 节点数连续认证](certify_q1_higher_mode_sturm_indices_output.json)：对第二至第四特征根分支在三个材料层进行 60 位区间相位传播，逐一严格包含或排除所有零点阈值；证明节点数分别为 1、2、3，故 Sturm 序号为 2、3、4。
