@@ -1,0 +1,28 @@
+{
+  "artifact": "Q1 continuous-box first-eigenvalue interval certificate",
+  "arithmetic": "mpmath.iv outward interval arithmetic",
+  "precision_decimal_digits": 60,
+  "uniform_root_bracket": ["2.4189", "2.4191"],
+  "F_left_lower": "0.0008971524044293686887231668009040091377953122207301705082680248764",
+  "F_right_upper": "-0.0010024258473195364773317063097748163742504271677185290225283622241",
+  "F_k_interval": [
+    "-9.5020110186079593983990750466201896626990202884254060577157593225",
+    "-9.4941027424224329427868972308602774938794342687731104661552456177"
+  ],
+  "interval_newton_iterations": 6,
+  "k1_outward_decimal": [
+    "2.41899445129658275229454493034450905198",
+    "2.41899445478397044051130109602799331340"
+  ],
+  "lambda1_outward_decimal": [
+    "5.85153415540365546521358473710570522629",
+    "5.85153417227559841200815820282715799841"
+  ],
+  "lambda1_width_upper": "1.6871942946794573465721452773e-8",
+  "scope": "Continuous Q1 eigenvalue enclosure only; no response-jet, curvature, or crossing-count certification.",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}
