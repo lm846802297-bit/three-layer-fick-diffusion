@@ -246,10 +246,10 @@ t_*^2g_{tt}(s t_*,\theta)<-0.5339778490.
 
 ## 8. 全时间域 Q1 曲率
 
-短时证书现已覆盖 \(0,0.025]\)，中心响应 jet 覆盖 \([0.025,0.070]\)，晚时证书覆盖 \([0.070,0.10460]\)，阈值端点恒等式覆盖 \([0.10460,t_*(\\theta))\)。各区间在端点连续接合，因此
+短时证书现已覆盖 \((0,0.025]\)，中心响应 jet 覆盖 \([0.025,0.070]\)，晚时证书覆盖 \([0.070,0.10460]\)，阈值端点恒等式覆盖 \([0.10460,t_*(\theta))\)。各区间在端点连续接合，因此
 
 \[
-\boxed{g_{tt}(t,\\theta)<0,\\qquad 0<t<t_*(\\theta),\\qquad\\theta\\in Q1.}
+\boxed{g_{tt}(t,\theta)<0,\qquad 0<t<t_*(\theta),\qquad\theta\in Q1.}
 \]
 
 Q1 全时间域曲率符号现已完成认证。下一阶段集中于全局穿越数论证与 PR 最终验收。短时原生数据、169 面板 ledger 和 provenance 见 Q1_SHORT_TIME_CURVATURE_CERTIFICATE.md 与 Q1_SHORT_TIME_RECONSTRUCTION_RECORD.md。
