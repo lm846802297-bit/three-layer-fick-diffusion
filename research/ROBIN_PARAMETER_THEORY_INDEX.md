@@ -80,3 +80,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 18. [Q1 principal-eigenvalue 64-corner diagnostic](diagnose_q1_lambda1_corners_output.json)  
     Solves the first transfer-matrix root at all 64 Q1 vertices with 50-digit mpmath arithmetic. This is a corner diagnostic, not a continuous-box eigenvalue enclosure.
+
+19. [Q1 continuous-box principal eigenvalue and interface sensitivity certificate](certify_q1_lambda1_interval_output.json)  
+    Uses 60-digit mpmath.iv interval evaluation of the full Q1 transfer residual, its root derivative, and six mean-value interval-Newton intersections. Layerwise positivity of the eigenfunction identifies the root as \(\lambda_1\) by Sturm oscillation; the output also encloses \(\partial_z\lambda_1\).
