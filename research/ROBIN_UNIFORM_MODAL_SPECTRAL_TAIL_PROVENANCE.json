@@ -1,7 +1,7 @@
 {
   "artifact": "Uniform modal growth and incomplete-Gamma spectral-tail theorem",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
-  "branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "branch": "research/local-parameter-stability-2026-12-06",
   "theorem_file": {
     "path": "research/ROBIN_UNIFORM_MODAL_SPECTRAL_TAIL_THEOREM.md",
     "git_blob_sha1": "e384655f6169439b70bc9d67e627a2838d218741"
