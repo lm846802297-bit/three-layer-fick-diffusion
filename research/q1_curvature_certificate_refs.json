@@ -1,0 +1,46 @@
+{
+  "artifact": "Q1 full-domain filtered-curvature certificate references",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "central_response_jet": {
+    "path": "research/q1_response_jet_output.json",
+    "blob_sha1": "74de844600c51189d9bc216861607e89f0ce309c",
+    "domain": [
+      "0.025",
+      "0.070"
+    ],
+    "gtt_upper": "-48.80450053623056470386431843063180722150",
+    "P_L_lower": "2.9442039352643726",
+    "P_R_lower": "2.7492034775798521",
+    "threshold_bracket": [
+      "0.10460",
+      "0.10464"
+    ],
+    "P_R_prime_interval": [
+      "-23.11753954824464396984838220514560284946",
+      "-23.00674625923659451386873538677365106293"
+    ]
+  },
+  "late_compact_and_threshold": {
+    "path": "research/q1_late_time_curvature_output.json",
+    "blob_sha1": "79714d861305aef2e34f6f7d557a8ebd8e824b81",
+    "domain": [
+      "0.070",
+      "0.10460"
+    ],
+    "gtt_upper": "-432.0012600216090081866224337723324134869",
+    "P_L_lower": "1.300301798866218392528950713725453385619",
+    "P_R_lower": "0.0001053778070808614479246981203649796200638",
+    "threshold_neighborhood_pass": true,
+    "threshold_curvature_upper": "-617292249.5377628779475399986877666068184"
+  },
+  "short_time": {
+    "optical_origin_output_sha256": "9fea3c8e4e9d477376ba428a5e571ac47e37d8b344aab0e7cbc6ef07eb4e836c",
+    "compact_panel_output_sha256": "0b8f647086126d05bc519888bae0ca83e0fceb4e05c58734f2a87d0aa4f8eb21",
+    "domain": [
+      "0",
+      "0.025"
+    ],
+    "all_panel_upper_bounds_negative": true
+  }
+}
