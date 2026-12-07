@@ -19,10 +19,8 @@ It is the three-layer Fick--Robin paper prepared for *Journal of Physics A: Math
 
 From this directory, with a TeX Live installation containing amsmath, amssymb, mathtools, natbib, booktabs, array, mathrsfs, hyperref, and microtype:
 
-\`\`\`sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
-\`\`\`
+    latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
+    latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
 
 The bibliography is handled by latexmk/BibTeX. The main manuscript and Supplementary Material are separate PDF targets.
 
