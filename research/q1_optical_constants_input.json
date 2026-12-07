@@ -1,0 +1,31 @@
+{
+  "artifact": "Six-dimensional Q1 optical constants input",
+  "parameter_box": {
+    "D1": ["24.9999999975", "25.0000000025"],
+    "D2": ["0.249999999975", "0.250000000025"],
+    "D3": ["0.9999999999", "1.0000000001"],
+    "z": ["0.3787878787500000000000", "0.3787878788257575757576"],
+    "kappa_L": ["3.9999999996", "4.0000000004"],
+    "kappa_R": ["3.9999999931", "4.0000000069"]
+  },
+  "lambda_brackets": {
+    "G": ["5.8515341554", "5.8515341723"],
+    "B": ["20.9567971858", "20.9567972158"],
+    "L": ["14.2330872213", "14.2330872335"]
+  },
+  "definitions": {
+    "G": "first full Robin-Robin eigenvalue",
+    "B": "first right-half Dirichlet-Robin eigenvalue",
+    "L": "first left-half Dirichlet-Robin eigenvalue",
+    "gamma_L": "kappa_L/sqrt(D1)",
+    "gamma_R": "kappa_R/sqrt(D3)",
+    "L1": "2*z/sqrt(D1)",
+    "L2": "2*(1/2-z)/sqrt(D2)",
+    "L3": "1/sqrt(D3)"
+  },
+  "reused_data": {
+    "modal_count": 46,
+    "modal_roots_recomputed": false,
+    "response_jet_recomputed": false
+  }
+}
