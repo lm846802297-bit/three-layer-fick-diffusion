@@ -92,3 +92,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 22. [Corrected benchmark first-four-mode spectrum](diagnose_benchmark_first_four_modes_output.json)  
     Uses a dense characteristic-residual scan to avoid skipped roots; identifies the second mode at \(k_2=3.9750626491\ldots\). Pointwise benchmark diagnostic only.
+
+23. [Q1 continuous-box higher characteristic-root intervals](certify_q1_modes_2_to_4_intervals_output.json)  
+    Proves opposite endpoint signs and a strict sign of \(F_k\) on each of three brackets, then applies eight mean-value interval-Newton intersections. Each bracket contains one unique root for every Q1 parameter; Sturm ordinal indices are not established by this certificate.
