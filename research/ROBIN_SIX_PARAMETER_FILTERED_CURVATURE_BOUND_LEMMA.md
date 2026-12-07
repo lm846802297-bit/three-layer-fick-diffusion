@@ -203,7 +203,7 @@ J_u(z)=D_1u'(z-)=D_2u'(z+),
 the transmission-shape derivative is
 \[
 \partial_zK_\theta(t;x,y)
-=-\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
 \int_0^t
 J_{K_\theta(t-a;x,\cdot)}(z)
 J_{K_\theta(a;\cdot,y)}(z)\,da.
@@ -220,7 +220,7 @@ K_\theta(a;x_0,\cdot),K_\theta(b;\cdot,x_i)
 where
 \[
 V_{D_j}[u,v]=\int_{I_j}u'v'\,dx,\qquad
-V_z[u,v]=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z).
+V_z[u,v]=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
 \]
 Equation (4.2) is a triangular convolution over two independent heat times; it is not a one-dimensional integral with the two heat times constrained to sum to \(t\).
 
@@ -232,7 +232,7 @@ The resolvent versions are
 \]
 \[
 \partial_zG_\theta(s;x,y)
-=-\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
 J_{G_\theta(s;x,\cdot)}(z)
 J_{G_\theta(s;\cdot,y)}(z).
 \]
