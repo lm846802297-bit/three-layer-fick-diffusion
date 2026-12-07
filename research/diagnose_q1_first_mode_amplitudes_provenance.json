@@ -1,0 +1,30 @@
+{
+  "artifact": "Q1 benchmark first-mode normalized capture amplitude and six-parameter derivative diagnostic",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "decimal_precision": 60
+  },
+  "execution_sha256": {
+    "source": "5c7471128e2a8cbdd8b92b9de36c67c84c1ec88a8bcf9a162e5142f4a7ea485c",
+    "input": "3a81ba3032c0ce9243e36c08e4cd99bcf043b3b5e833c7be317a05c7a912631c",
+    "output": "1ff3065a54f662facba73d1a7494f75db95fc9f2d72638dc47bacaf3fea1be12"
+  },
+  "archived_git_blob_sha1": {
+    "source": "8bf6b4c613cd936cb0644ec1637aaa2bcd058a51",
+    "input": "9f5e1f5308aae60618905c622e981b1a78037000",
+    "output": "81668d12fd57e981efbd3021c2d76bbddef275fe"
+  },
+  "method": "The first eigenpair is recomputed from the transfer characteristic equation for each perturbed parameter value. The L2 normalization is evaluated by exact layerwise trigonometric integrals. mpmath.diff differentiates the complete root-normalization-amplitude pipeline at the benchmark.",
+  "results": {
+    "lambda1": "5.8515341638396269304586818287419788519892449627984",
+    "norm_squared": "1.7151869086311069157346620438750965511796919364457",
+    "c_L1": "0.66167192137131063650153764102434985348983435865906",
+    "c_R1": "0.57807180336460034513275622344188380646913288146015"
+  },
+  "scope": "Benchmark point diagnostic only. These modal amplitudes and derivatives are not outward interval bounds over Q1 and do not certify the full response jet or filtered curvature."
+}
