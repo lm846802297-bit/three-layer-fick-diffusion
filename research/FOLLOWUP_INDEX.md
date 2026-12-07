@@ -395,3 +395,4 @@
 
 - [六维传递矩阵导数范数显式上界](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)：给出单层传递矩阵及其扩散系数、层宽导数的闭合 Frobenius 范数界，并传播到三层乘积、六维残差导数和捕获变换。
 - [移动界面形状导数符号独立审计](ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md)：直接对扩散二次型的移动积分端点求导，得到正确系数 \(D_1^{-1}-D_2^{-1}\)，并由 Hellmann--Feynman 公式确认特征值灵敏度符号。基准点 \(D_1=25,D_2=1/4\) 时 \(\partial_z\lambda_n=-(99/25)J_n^2\le0\)。
+- [Q1 精确法向坐标物理盒证书](certify_q1_normal_chart_output.json)：五个切向相对半宽均为 \(10^{-10}\)，精确法向坐标 \(\nu=d_\infty\in[-10^{-10},10^{-10}]\)。使用 64 个顶点的 Fraction 精确算术，证明映射分母为正且 \(\kappa_R\in[3.9999999931,4.0000000069]\)。仅认证物理可行性，不认证滤波曲率或穿越数。
