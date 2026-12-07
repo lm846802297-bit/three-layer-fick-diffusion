@@ -75,3 +75,5 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 16. [Six-parameter normal form of the static capture-balance hypersurface](ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md)  
     Gives the exact benchmark normal vector of \(d_\infty\), the five-dimensional tangent equation, and an explicit parameterization of the static-tie hypersurface by solving for \(\kappa_R\).
+17. [Q1 exact normal-chart physical-box enclosure](certify_q1_normal_chart_output.json)  
+    Uses exact Fraction arithmetic at all 64 vertices with five relative tangential half-widths \(10^{-10}\) and normal coordinate \(\nu=d_\infty\in[-10^{-10},10^{-10}]\). Proves the inverse-chart denominator is positive and encloses \(\kappa_R\) in \([3.9999999931,4.0000000069]\). This certifies physical admissibility only, not filtered curvature or crossing count.
