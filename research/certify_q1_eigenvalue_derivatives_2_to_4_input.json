@@ -1,0 +1,29 @@
+{
+  "artifact": "Q1 continuous-box eigenvalue-gradient certificate input for modes 2--4",
+  "parameter_box": {
+    "D1": "25*(1+/-1e-10)",
+    "D2": "0.25*(1+/-1e-10)",
+    "D3": "1+/-1e-10",
+    "z": "(25/66)*(1+/-1e-10)",
+    "kappa_L": "4*(1+/-1e-10)",
+    "kappa_R": "[3.9999999931,4.0000000069]"
+  },
+  "root_intervals_k": {
+    "2": [
+      "3.975062646594709968192094955934096961413360814840779616",
+      "3.975062651699608823619556327541873357777646693867526009"
+    ],
+    "3": [
+      "7.295791456336822579987464711726650325898267764463440999",
+      "7.295791462140027900250914509913620630380672357261635489"
+    ],
+    "4": [
+      "11.57613302852664988538834861193539614072950861812306993",
+      "11.57613303518600921447543209395212576008827952897555807"
+    ]
+  },
+  "acceptance": [
+    "Interval F_k excludes zero on each Q1 root interval.",
+    "All 18 independent 90-digit mpmath.diff benchmark eigenvalue derivatives lie inside their corresponding Q1 intervals."
+  ]
+}
