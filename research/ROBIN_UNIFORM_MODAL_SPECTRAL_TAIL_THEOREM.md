@@ -485,4 +485,19 @@ The same envelope bounds the undifferentiated time-derivative tails through orde
 
 The exact-rational constant checks, 60-digit outward interval tail evaluation, and independent 100-digit Decimal cross-check are archived in the certify_q1_uniform_modal_spectral_tail_constants source/input/output/provenance bundle.
 
-**Current scope.** The infinite tail after mode 46 is numerically certified. The finite modal-amplitude and eigenvalue first-derivative intervals for modes \(1,\ldots,46\) are now also archived. The next step is to assemble the finite time-dependent response jets and combine them with (6.7), before evaluating \(M_{1/3}(Q1)\).
+For the Q1 moving-threshold bracket
+\[
+t_*(Q1)\subset[0.10460,0.10464],
+\]
+the same geometric majorant is evaluated with \(t_+=0.12\). It gives
+\[
+\boxed{
+\max_{\substack{0\leq k\leq5\\i=L,R\\\alpha\in\Theta}}
+\sup_{\theta\in Q1,\,t\in[0.10460,0.10464]}
+\left|\partial_t^k\partial_\alpha R_{i,46}\right|
+<3.054\times10^{-16}<10^{-12}.
+}
+\tag{6.8}
+\]
+
+**Current scope.** The finite modal-amplitude and eigenvalue first-derivative intervals through mode 46, the infinite spectral tail, and the complete central response jet through fifth time derivative are now combined. The filtered rates are strictly positive on \(Q1\times[0.025,0.070]\), the moving threshold is a unique simple root on Q1, and the six-coordinate bound \(M_{1/3}(Q1)\) is certified. The remaining stage is the global Q1 time-domain curvature and crossing-count assembly, joining the central compact strip to the short-time optical and late-time spectral regions.
