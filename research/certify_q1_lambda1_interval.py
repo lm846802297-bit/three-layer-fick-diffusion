@@ -111,6 +111,22 @@ qmax = [root * h1 / iv.sqrt(D1),
 assert all(q.b < (iv.pi / 2).a for q in qmax)
 assert y1.a > 0 and p1.a > 0 and y2.a > 0 and p2.a > 0
 
+def norm_layer(k, h, D, y, p):
+    sd = iv.sqrt(D)
+    alpha = k / sd
+    q = alpha * h
+    b = p / (sd * k)
+    return (y * y * (h / 2 + iv.sin(2 * q) / (4 * alpha))
+            + b * b * (h / 2 - iv.sin(2 * q) / (4 * alpha))
+            + y * b * iv.sin(q) ** 2 / alpha)
+
+N1 = norm_layer(root, h1, D1, I(1), kL)
+N2 = norm_layer(root, h2, D2, y1, p1)
+N3 = norm_layer(root, h3, D3, y2, p2)
+Ntotal = N1 + N2 + N3
+J_normalized = p1 / iv.sqrt(Ntotal)
+dlambda_dz = (1 / D2 - 1 / D1) * p1 * p1 / Ntotal
+
 lam = root ** 2
 out = {
     'artifact': 'Q1 continuous-box first-eigenvalue interval certificate',
@@ -138,6 +154,17 @@ out = {
     'lambda1_interval_outward_decimal': [
         outward_decimal(lam.a, ROUND_FLOOR),
         outward_decimal(lam.b, ROUND_CEILING)],
+    'principal_eigenfunction_norm': {
+        'N1': [mp.nstr(N1.a, 35), mp.nstr(N1.b, 35)],
+        'N2': [mp.nstr(N2.a, 35), mp.nstr(N2.b, 35)],
+        'N3': [mp.nstr(N3.a, 35), mp.nstr(N3.b, 35)],
+        'Ntotal': [mp.nstr(Ntotal.a, 35), mp.nstr(Ntotal.b, 35)]
+    },
+    'principal_eigenvalue_z_sensitivity': {
+        'normalized_interface_flux': [outward_decimal(J_normalized.a, ROUND_FLOOR), outward_decimal(J_normalized.b, ROUND_CEILING)],
+        'd_lambda1_dz': [outward_decimal(dlambda_dz.a, ROUND_FLOOR), outward_decimal(dlambda_dz.b, ROUND_CEILING)],
+        'formula': '(1/D2-1/D1)*J_phi1(z)^2'
+    },
     'principal_eigenfunction_positivity': {
         'phase_upper_bounds': [outward_decimal(q.b, ROUND_CEILING) for q in qmax],
         'interface_state_at_z': {
