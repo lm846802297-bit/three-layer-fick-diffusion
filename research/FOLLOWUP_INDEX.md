@@ -410,3 +410,5 @@
 - [Q1 连续盒高阶特征根区间](certify_q1_modes_2_to_4_intervals_output.json)：对三个固定根区间分别证明端点异号、区间内 \(F_k\) 严格定号，并进行八次均值型区间 Newton 收缩；每个区间对所有 Q1 参数各含唯一特征根。Sturm 序号尚未由本证书确定。
 
 - [Q1 高阶模态 Sturm 节点数连续认证](certify_q1_higher_mode_sturm_indices_output.json)：对第二至第四特征根分支在三个材料层进行 60 位区间相位传播，逐一严格包含或排除所有零点阈值；证明节点数分别为 1、2、3，故 Sturm 序号为 2、3、4。
+
+- [Q1 前四模态捕获系数连续区间证书](certify_q1_modal_amplitudes_1_to_4_output.json)：将连续 Q1 根区间代入分层特征函数传播与解析 (L^2) 范数积分，得到左右四个模态系数的向外区间界；不含参数导数和谱尾。
