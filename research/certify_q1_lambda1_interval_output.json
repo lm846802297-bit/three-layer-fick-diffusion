@@ -1,0 +1,47 @@
+{
+  "artifact": "Q1 continuous-box principal-eigenvalue and interface-sensitivity interval certificate",
+  "arithmetic": "mpmath.iv outward interval arithmetic",
+  "precision_decimal_digits": 60,
+  "uniform_root_bracket": ["2.4189", "2.4191"],
+  "F_left_lower": "0.0008971524044293686887231668009040091377953122207301705082680248764",
+  "F_right_upper": "-0.0010024258473195364773317063097748163742504271677185290225283622241",
+  "F_k_interval": [
+    "-9.5020110186079593983990750466201896626990202884254060577157593225",
+    "-9.4941027424224329427868972308602774938794342687731104661552456177"
+  ],
+  "interval_newton_iterations": 6,
+  "k1_outward_decimal": [
+    "2.41899445129658275229454493034450905198",
+    "2.41899445478397044051130109602799331340"
+  ],
+  "lambda1_outward_decimal": [
+    "5.85153415540365546521358473710570522629",
+    "5.85153417227559841200815820282715799841"
+  ],
+  "lambda1_width_upper": "1.6871942946794573465721452773e-8",
+  "principal_eigenfunction_phase_upper_bounds": [
+    "0.18325715569294087945076233815043267257",
+    "0.58642289834202568010117779352202911101",
+    "1.20949722745246008162978542362987709656"
+  ],
+  "principal_eigenfunction_norm_total": [
+    "1.71518690027306072636588759937293757326",
+    "1.71518691698915314450586620095414604297"
+  ],
+  "normalized_interface_flux": [
+    "1.32013482951754259867443588601245761120",
+    "1.32013484222165459491778034173515919171"
+  ],
+  "d_lambda1_dz": [
+    "6.90131363299295918358538773570567160204",
+    "6.90131376722854119520083346416810108603"
+  ],
+  "shape_sensitivity_formula": "(1/D2-1/D1)*J_phi1(z)^2",
+  "principal_eigenvalue_identification": "All layer phase maxima are below pi/2 and the incoming displacement/flux are positive at each layer start; the eigenfunction is strictly positive, so Sturm oscillation identifies the enclosed root as lambda_1.",
+  "scope": "Continuous Q1 enclosure of lambda_1 and its interface-coordinate derivative only; no full response-jet, curvature, or crossing-count certification.",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}
