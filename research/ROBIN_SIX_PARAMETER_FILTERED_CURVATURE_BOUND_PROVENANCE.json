@@ -23,6 +23,18 @@
     {
       "path": "research/ROBIN_INTERFACE_SHAPE_SIGN_AUDIT.md",
       "git_blob_sha1": "d2f7e835035a9455e4bf47c6fb74b8a354bc6987"
+    },
+    {
+      "path": "research/diagnose_q1_lambda1_corners.py",
+      "git_blob_sha1": "53e33dfc2e2c42b10f37ceaf3821fdc800443325"
+    },
+    {
+      "path": "research/diagnose_q1_lambda1_corners_input.json",
+      "git_blob_sha1": "df6511d33b807c835800cee5ed28dfbd40f8282c"
+    },
+    {
+      "path": "research/diagnose_q1_lambda1_corners_output.json",
+      "git_blob_sha1": "1ff8c153c44eda570ccccbad729bb0ff1f5e080c"
     }
   ],
   "baseline_margin": {
@@ -57,7 +69,8 @@
   ],
   "audit_update": {
     "date": "2026-12-07",
-    "correction": "The prior sign reversal was itself incorrect. The correct transmission shape coefficient is (1/D2-1/D1), giving positive eigenvalue derivative at D1>D2.",
+    "correction": "The correct moving-interface shape coefficient is (1/D2-1/D1), not (1/D1-1/D2). The previous sign correction was itself incorrect.",
+    "proof": "Differentiate the transmission eigen-equation at the moving interface; continuity gives w_- - w_+ = u'_+ - u'_- and differentiated flux continuity gives D1 w'_- = D2 w'_+. Green's identity yields lambda' ||u||_2^2 = J^2(1/D2-1/D1).",
     "independent_transfer_check": {
       "lambda1": "5.851534163839626930458681828741978851989",
       "implicit_dz_lambda1": "6.901313700110749929537325911615668297092",
@@ -65,7 +78,7 @@
       "coefficient_times_flux_squared": "6.901313700110749929537325911615668297092",
       "ratio": "1"
     },
-    "monotonicity_check": "D1>D2 and increasing z increases D(x) pointwise; min-max monotonicity requires nondecreasing eigenvalues."
+    "monotonicity": "For D1>D2, increasing z increases D(x) pointwise; min-max monotonicity requires nondecreasing eigenvalues."
   },
   "latest_analytic_addition": "Explicit six-coordinate source-numerator derivatives and quotient bounds for both Laplace-domain capture transforms have been added. The D3 derivative of the right source numerator includes the inverse-matrix factor B3^2*C3.",
   "related_analytic_results": [
@@ -80,5 +93,18 @@
     "duhamel": "14b582512b0f7f6d320d7a590fa4bd29158b60cd",
     "curvature": "764ad0007fdbe60d18592d6df16d56d3354ff990",
     "spectral": "535da9ff1981c768f93f89f079b0c1987a689c00"
+  },
+  "q1_lambda1_corner_diagnostic": {
+    "source_git_blob_sha1": "53e33dfc2e2c42b10f37ceaf3821fdc800443325",
+    "input_git_blob_sha1": "df6511d33b807c835800cee5ed28dfbd40f8282c",
+    "output_git_blob_sha1": "1ff8c153c44eda570ccccbad729bb0ff1f5e080c",
+    "source_sha256": "5cb0d891e226d7c816f438b2276c29cf45f76728688fd0200a1425f65aa70a4d",
+    "input_sha256": "7eba965d672f55101b28a1f8a3f04a4b18f7d1654ec91c1da34b8fbe7a6b6a1b",
+    "output_sha256": "6c39c9268623925ddf2c50fe896db6db090ee262b78751f1fe437e85b5921268",
+    "corner_count": 64,
+    "precision_decimal_digits": 50,
+    "lambda1_min_corner": "5.85153416038143348571570216762090651762756289",
+    "lambda1_max_corner": "5.85153416729782037767526525970137291836090332",
+    "status": "diagnostic corner scan only; not a continuous-box interval enclosure"
   }
 }
