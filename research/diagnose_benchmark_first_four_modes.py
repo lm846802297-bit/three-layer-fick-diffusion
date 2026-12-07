@@ -32,9 +32,15 @@ def mode(k):
          'u_at_release':mp.nstr(u0,40),'u_at_right_wall':mp.nstr(u1,40),
          'c_L':mp.nstr(cL,40),'c_R':mp.nstr(cR,40)}
 roots=[]
-for guess in [mp.mpf('2.42'),mp.mpf('7.30'),mp.mpf('11.58'),mp.mpf('17.5'),mp.mpf('23.9')]:
- r=mp.findroot(F,(guess,guess+mp.mpf('.08')))
- if r>0 and all(abs(r-q)>mp.mpf('1e-30') for q in roots): roots.append(r)
+lastk=mp.mpf('0.01'); last=F(lastk); step=mp.mpf('0.001')
+for i in range(1,50000):
+    kk=mp.mpf(i)*step
+    val=F(kk)
+    if val*last < 0:
+        rr=mp.findroot(F,(lastk,kk))
+        if not roots or abs(rr-roots[-1]) > mp.mpf('1e-30'):
+            roots.append(rr)
+    lastk,last=kk,val
 roots=sorted(roots)
 out={'artifact':'Benchmark first four capture modes','precision_decimal_digits':60,
      'parameters':{'D1':'25','D2':'1/4','D3':'1','z':'25/66','kappa_L':'4','kappa_R':'4'},
