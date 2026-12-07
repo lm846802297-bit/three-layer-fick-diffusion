@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Uniform interval enclosure of the first eigenvalue over Q1."""
+"""Uniform interval enclosure of the first eigenvalue over Q1.
+
+The six physical parameters are enclosed using the exact Q1 normal-chart
+box. mpmath.iv evaluates the transfer residual and its k derivative.
+Uniform endpoint signs and F_k<0 give one root for every parameter vector.
+A mean-value interval-Newton map then tightens the common root enclosure.
+"""
 import json
 from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
 import mpmath as mp
@@ -90,6 +96,21 @@ for n in range(6):
         'derivative_upper': mp.nstr(fp.b, 20)
     })
 
+# Sturm oscillation: certify that the enclosed root is the principal eigenvalue.
+def state(k, h, D, y, p):
+    sd = iv.sqrt(D)
+    q = k * h / sd
+    ss, cc = iv.sin(q), iv.cos(q)
+    return y * cc + p / (sd * k) * ss, -sd * k * y * ss + p * cc
+
+y1, p1 = state(root, h1, D1, I(1), kL)
+y2, p2 = state(root, h2, D2, y1, p1)
+qmax = [root * h1 / iv.sqrt(D1),
+        root * h2 / iv.sqrt(D2),
+        root * h3 / iv.sqrt(D3)]
+assert all(q.b < (iv.pi / 2).a for q in qmax)
+assert y1.a > 0 and p1.a > 0 and y2.a > 0 and p2.a > 0
+
 lam = root ** 2
 out = {
     'artifact': 'Q1 continuous-box first-eigenvalue interval certificate',
@@ -117,17 +138,25 @@ out = {
     'lambda1_interval_outward_decimal': [
         outward_decimal(lam.a, ROUND_FLOOR),
         outward_decimal(lam.b, ROUND_CEILING)],
-    'k1_interval_internal': [mp.nstr(root.a, 55), mp.nstr(root.b, 55)],
-    'lambda1_interval_internal': [mp.nstr(lam.a, 55), mp.nstr(lam.b, 55)],
+    'principal_eigenfunction_positivity': {
+        'phase_upper_bounds': [outward_decimal(q.b, ROUND_CEILING) for q in qmax],
+        'interface_state_at_z': {
+            'u_lower': outward_decimal(y1.a, ROUND_FLOOR),
+            'p_lower': outward_decimal(p1.a, ROUND_FLOOR)},
+        'state_at_half': {
+            'u_lower': outward_decimal(y2.a, ROUND_FLOOR),
+            'p_lower': outward_decimal(p2.a, ROUND_FLOOR)},
+        'criterion': 'All three layer phase intervals lie in [0,pi/2), and incoming u,p are positive at each layer start. The eigenfunction is strictly positive on [0,1], so Sturm oscillation identifies this root as the principal eigenvalue.'
+    },
     'root_width': mp.nstr(root.delta, 15),
     'lambda_width': mp.nstr(lam.delta, 15),
     'proof_logic': [
         'F(left,Q)>0 and F(right,Q)<0 give a root for every parameter vector.',
         'F_k([left,right],Q)<0 gives uniqueness and a common initial bracket.',
-        'For each parameter vector, the mean-value theorem gives k(theta)=c-F(c,theta)/F_k(xi,theta).',
-        'Interval evaluation of F(c,Q) and F_k(root_box,Q) encloses every root; intersection is repeated six times.'
+        'The mean-value theorem and interval evaluation of F(c,Q)/F_k(root_box,Q) enclose every root.',
+        'Strict positivity of the corresponding eigenfunction identifies the root as lambda_1.'
     ],
-    'scope': 'Continuous Q1 enclosure of the first characteristic root and eigenvalue only. Does not certify response jets, curvature, or crossing count.',
+    'scope': 'Continuous Q1 enclosure of the principal eigenvalue only. Does not certify response jets, curvature, or crossing count.',
     'runtime': {
         'python': sys.version.split()[0],
         'mpmath': mp.__version__,
