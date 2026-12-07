@@ -451,28 +451,38 @@ Consequently, for every \(k=0,\ldots,5\),
 \leq
 \frac{47^{2k}e^{-a47^2}}{1-r_{47,k}}.
 \]
-Outward interval evaluation gives \(r_{47,5}<0.008422\). Combining this geometric majorant with (6.5) yields:
+Outward interval evaluation gives \(r_{47,5}<0.008422\). Since \(r_{47,k}\) increases with \(k\) for \(0\leq k\leq5\), the common ratio bound \(r_{47,k}<0.008422\) holds for all six orders. Using the original differentiated-tail factor \(1+t_+=1.07\), equation (6.5) gives the following outward-rounded bounds:
 
 | \(k\) | Uniform response-jet tail upper bound |
 |---:|---:|
-| 0 | \(6.9540\times10^{-40}\) |
-| 1 | \(3.6878\times10^{-35}\) |
-| 2 | \(1.9558\times10^{-30}\) |
-| 3 | \(1.0372\times10^{-25}\) |
-| 4 | \(5.5006\times10^{-21}\) |
-| 5 | \(2.9173\times10^{-16}\) |
+| 0 | \(6.966\times10^{-40}\) |
+| 1 | \(3.693\times10^{-35}\) |
+| 2 | \(1.958\times10^{-30}\) |
+| 3 | \(1.038\times10^{-25}\) |
+| 4 | \(5.503\times10^{-21}\) |
+| 5 | \(2.918\times10^{-16}\) |
 
-Therefore
+More explicitly,
 \[
 \boxed{
-\max_{0\leq k\leq5}
-E_{i,k,\alpha}(46;0.025,0.070)
-<2.918\times10^{-16}<10^{-12}.
+E_{i,k,\alpha}(46;t_-,t_+)
+\leq
+(1+t_+)C_{k,Q1}
+\frac{47^{2k}e^{-c_\lambda t_-47^2}}{1-0.008422}.
 }
 \tag{6.6}
 \]
+Thus
+\[
+\boxed{
+\max_{\substack{0\leq k\leq5\\i=L,R\\\alpha\in\Theta}}
+E_{i,k,\alpha}(46;0.025,0.070)
+<2.918\times10^{-16}<10^{-12}.
+}
+\tag{6.7}
+\]
 The same envelope bounds the undifferentiated time-derivative tails through order five.
 
-The exact-rational constant checks, 60-digit outward interval tail evaluation, and an independent 90-digit Decimal cross-check are archived with the accompanying input, source, output, and provenance files.
+The exact-rational constant checks, 60-digit outward interval tail evaluation, and independent 100-digit Decimal cross-check are archived in the certify_q1_uniform_modal_spectral_tail_constants source/input/output/provenance bundle.
 
-**Current scope.** Equation (6.6) certifies the infinite tail after mode 46. The finite block \(n=1,\ldots,46\), including the still-needed modes 5 through 46, must be combined with it before the complete response jet and \(M_{1/3}(Q1)\) are certified.
+**Current scope.** The infinite tail after mode 46 is numerically certified. The finite modal-amplitude and eigenvalue first-derivative intervals for modes \(1,\ldots,46\) are now also archived. The next step is to assemble the finite time-dependent response jets and combine them with (6.7), before evaluating \(M_{1/3}(Q1)\).
