@@ -1,0 +1,51 @@
+{
+  "artifact": "Q1 continuous-box higher characteristic-root interval enclosures",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 50,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "archived_git_blob_sha1": {
+    "source": "557fdfd1d71898015c9e1dc79159e4fc59d47c37",
+    "input": "964d372aabd295a974459aadd6ce673963aba0c7",
+    "output": "bbbfa1b5cbe895daa73fe2ebcfdcdc7ad4fe9c7c"
+  },
+  "method": "For each fixed k bracket, outward interval evaluation proves opposite endpoint residual signs and a strict sign for F_k throughout the bracket. Eight mean-value interval-Newton intersections enclose a unique root for every theta in Q1.",
+  "root_enclosures": {
+    "near2": {
+      "k": [
+        "3.97506264659470996819209495593409696",
+        "3.97506265169960882361955632754187336"
+      ],
+      "lambda": [
+        "15.8011230443525403287589999840",
+        "15.8011230849371349640216741522"
+      ]
+    },
+    "near3": {
+      "k": [
+        "7.29579145633682257998746471172665032",
+        "7.29579146214002790025091450991362064"
+      ],
+      "lambda": [
+        "53.2285729743573368925332877123",
+        "53.2285730590353568008673284010"
+      ]
+    },
+    "near4": {
+      "k": [
+        "11.57613302852664988538834861193539614",
+        "11.57613303518600921447543209395212577"
+      ],
+      "lambda": [
+        "134.006855894144432089366907559",
+        "134.006856048324632714054596001"
+      ]
+    }
+  },
+  "scope": "Each bracket contains exactly one characteristic root uniformly over Q1. This artifact does not prove the Sturm ordinal index of the three roots, nor modal amplitudes, response jets, curvature, or crossing count."
+}
