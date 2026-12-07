@@ -1,0 +1,18 @@
+{
+  "artifact": "Uniform modal growth and incomplete-Gamma spectral-tail theorem",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "theorem_file": {
+    "path": "research/ROBIN_UNIFORM_MODAL_SPECTRAL_TAIL_THEOREM.md",
+    "git_blob_sha1": "e384655f6169439b70bc9d67e627a2838d218741"
+  },
+  "status": "Analytic theorem archived; constants c_lambda and C_(k,Q1) have not yet been numerically outward-certified.",
+  "proved_growth_orders": {
+    "lambda_n": "Theta(n^2), uniformly on Q1",
+    "modal_amplitude": "O(n^-2), uniformly on Q1",
+    "parameter_eigenvalue_derivative": "O(n^2), uniformly on Q1",
+    "parameter_modal_amplitude_derivative": "O(n^-1), uniformly on Q1"
+  },
+  "tail_envelope": "C_(k,Q1)*(1+t_plus)/2*(c_lambda*t_minus)^(-k-1/2)*Gamma(k+1/2,c_lambda*t_minus*N^2), for N>=sqrt(k/(c_lambda*t_minus)).",
+  "scope": "Provides the analytic tail structure only. No numerical response-jet tail, M_(1/3), filtered-curvature, or crossing-count certificate."
+}
