@@ -20,7 +20,7 @@
     "theta_T": 1,
     "right_wall_log_term": "-log(1+v*e3)",
     "interface_reflections": "r12=(sqrt(D1)-sqrt(D2))/(sqrt(D1)+sqrt(D2)); r23=(sqrt(D2)-sqrt(D3))/(sqrt(D2)+sqrt(D3))",
-    "full_denominator": "n1*(1-r23*v2)*(1-((v2-r23)/(1-r23*v2))*v*e3"
+    "full_denominator": "n1*(1-r23*v2)*(1-((v2-r23)/(1-r23*v2))*v*e3)"
   },
   "quadrature": {
     "backend": "mpmath.iv",
