@@ -1,0 +1,24 @@
+{
+  "artifact": "Benchmark first four capture modes provenance",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "precision_decimal_digits": 60,
+    "platform": "Linux x86_64"
+  },
+  "files": {
+    "research/diagnose_benchmark_first_four_modes.py": {
+      "git_blob_sha1": "30d65fc578bc733ca85539fd0fd58808f41d9685"
+    },
+    "research/diagnose_benchmark_first_four_modes_input.json": {
+      "git_blob_sha1": "5bf17b7be1072c4af2637b553469553392c50cef"
+    },
+    "research/diagnose_benchmark_first_four_modes_output.json": {
+      "git_blob_sha1": "698223eec339f4cd539cd6d3f49a1b464c91839c"
+    }
+  },
+  "scope": "Pointwise benchmark spectral diagnostic only. No Q1 interval enclosure, modal derivative certificate, or infinite spectral tail bound."
+}
