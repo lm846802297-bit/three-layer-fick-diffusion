@@ -183,3 +183,92 @@ have explicit norm bounds by the quotient rule and the coercive residual estimat
 The bounds (2.1)--(3.2) are closed scalar envelopes for every matrix factor and every first parameter derivative on a prescribed compact box and finite Bromwich segment. They feed directly into the response-jet integrals in the six-parameter filtered-curvature lemma.
 
 The estimates can be conservative because they discard cancellations between transfer factors. Their role is to provide a transparent first certificate. If the resulting \(M_{1/3}\) is too large, one can tighten individual matrix products with interval arithmetic while retaining the same analytic structure.
+
+
+## 6. Explicit derivatives of both source numerators
+
+Write
+\[
+S=T_2T_1,\quad
+u_L=e_1^{\mathsf T}Sv_L,\quad
+u_R=e_1^{\mathsf T}T_3^{-1}v_R,
+\]
+with \(v_L=(1,\kappa_L)^{\mathsf T}\), \(v_R=(1,-\kappa_R)^{\mathsf T}\).
+The six derivatives are exactly
+\[
+\begin{array}{c|cc}
+\alpha&\partial_\alpha u_L&\partial_\alpha u_R\\ \hline
+D_1&e_1^{\mathsf T}T_2T_{1,D}v_L&0\\
+D_2&e_1^{\mathsf T}T_{2,D}T_1v_L&0\\
+D_3&0&-e_1^{\mathsf T}T_3^{-1}T_{3,D}T_3^{-1}v_R\\
+z&e_1^{\mathsf T}(-T_{2,h}T_1+T_2T_{1,h})v_L&0\\
+\kappa_L&e_1^{\mathsf T}T_2T_1e_2&0\\
+\kappa_R&0&-e_1^{\mathsf T}T_3^{-1}e_2 .
+\end{array}
+\tag{6.1}
+\]
+Here \(T_{j,D}\) and \(T_{j,h}\) denote the derivatives in (2.2)--(2.3). In particular, the \(z\)-derivative has opposite layer-width contributions because \(h_1=z\) and \(h_2=1/2-z\).
+
+Using the envelopes \(B_j,C_j,H_j\) of Section 3, and
+\[
+V_L=\sqrt{1+\kappa_{L,\max}^2},\qquad
+V_R=\sqrt{1+\kappa_{R,\max}^2},
+\]
+we obtain
+\[
+\boxed{
+\begin{aligned}
+|u_L|&\le B_2B_1V_L,& |u_R|&\le B_3V_R,\\
+|\partial_{D_1}u_L|&\le B_2C_1V_L,&
+|\partial_{D_2}u_L|&\le C_2B_1V_L,\\
+|\partial_z u_L|&\le(H_2B_1+B_2H_1)V_L,&
+|\partial_{\kappa_L}u_L|&\le B_2B_1,\\
+|\partial_{D_3}u_R|&\le B_3^2C_3V_R,&
+|\partial_{\kappa_R}u_R|&\le B_3.
+\end{aligned}}
+\tag{6.2}
+\]
+All other entries in the derivative table vanish. The \(B_3^2C_3\) factor in the \(D_3\) bound comes from differentiating the inverse transfer matrix; it is essential.
+
+## 7. Direct quotient bounds for the two capture transforms
+
+Let
+\[
+d_0=\frac{\kappa_{L,\min}}{U_{Q,\Omega}}
+\]
+be the coercive lower bound for \(|\mathscr D|\), and let \(D_\alpha\) be any of the upper bounds for \(|\partial_\alpha\mathscr D|\) in (3.2). Let \(U_{L,\alpha},U_{R,\alpha}\) denote the corresponding bounds in (6.2), and \(U_L=B_2B_1V_L\), \(U_R=B_3V_R\).
+
+For each parameter coordinate,
+\[
+\boxed{
+|\partial_\alpha\widehat A_L|
+\le\frac1{|s|}
+\left[
+\frac{\mathbf1_{\{\alpha=\kappa_L\}}U_R+\kappa_{L,\max}U_{R,\alpha}}{d_0}
++\frac{\kappa_{L,\max}U_RD_\alpha}{d_0^2}
+\right],
+}
+\tag{7.1}
+\]
+\[
+\boxed{
+|\partial_\alpha\widehat A_R|
+\le\frac1{|s|}
+\left[
+\frac{\mathbf1_{\{\alpha=\kappa_R\}}U_L+\kappa_{R,\max}U_{L,\alpha}}{d_0}
++\frac{\kappa_{R,\max}U_LD_\alpha}{d_0^2}
+\right].
+}
+\tag{7.2}
+\]
+These inequalities follow directly by differentiating
+\[
+\widehat A_L=\frac{\kappa_Lu_R}{s\mathscr D},
+\qquad
+\widehat A_R=\frac{\kappa_Ru_L}{s\mathscr D}
+\]
+and applying the triangle inequality.
+
+Equations (6.1)--(7.2) complete the first-derivative algebraic reduction: every numerator and denominator derivative is now explicit, and every term has a named scalar envelope. Substitution into the Bromwich L1 integrals (8.4)--(8.5) of the six-parameter curvature lemma gives the first parameter-derivative response bounds without finite differences or unevaluated product rules.
+
+The estimates are intentionally one-sided and conservative. They are a valid first enclosure, after which interval arithmetic can recover cancellations if needed.
