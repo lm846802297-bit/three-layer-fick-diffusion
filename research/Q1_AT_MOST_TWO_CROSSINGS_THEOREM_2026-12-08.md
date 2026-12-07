@@ -28,7 +28,7 @@ H'=P_L(r-\gamma),\qquad
 J=-\frac{\lambda_1a_L}{\gamma}H,\qquad
 Y'=e^{\lambda_1t}J.
 \]
-Also \(H(0)=Y(0)=0\).
+Moreover, \(H(0)=Y(0)=0\): positive optical path lengths give Gaussian short-time decay of the boundary captures and their first time derivatives, hence \(F_i(0+)=F_i'(0+)=0\).
 
 ## 2. Positive left transformed derivative
 
@@ -49,7 +49,19 @@ therefore gives \(P_L(t,\theta)>0\) for every \(t>0,\theta\in Q1\).
 
 ## 3. Reverse-hazard gap through \(t=1/4\)
 
-Set \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), and \(\Delta=h_X'-h_T'\). Min--max interlacing gives \(\lambda_{i+1}\le R_i\); the corresponding zero-inflated exponential factors have log-concave CDFs. DRHR convolution closure and the infinite weak limit give \(h_X'\le0\).
+Set \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), and \(\Delta=h_X'-h_T'\). The Q1 spectral product for \(F_X\) has factors
+\[
+K_i(s)=\frac{1+s/R_i}{1+s/\lambda_{i+1}},
+\qquad \lambda_{i+1}\le R_i.
+\]
+Each factor is the Laplace transform of a zero-inflated exponential: it has an atom \(\lambda_{i+1}/R_i\) at zero and an exponential component of rate \(\lambda_{i+1}\) with probability \(1-\lambda_{i+1}/R_i\). Its CDF is
+\[
+F_i(t)=1-\left(1-\frac{\lambda_{i+1}}{R_i}\right)e^{-\lambda_{i+1}t},
+\]
+whose logarithm is concave on \(t>0\). The DRHR class (log-concave CDFs) is closed under convolution; see Marshall and Olkin, *Life Distributions* (2007), Proposition F.9. The infinite spectral sum is the weak limit of these finite convolutions, and log-concavity of the CDF is preserved in this limit. Consequently
+\[
+h_X'(t,\theta)\le0\qquad(t>0,\theta\in Q1).
+\]
 
 The Q1 interval cover establishes
 \[
@@ -115,11 +127,14 @@ The optical-length intervals give
 \]
 so \(r(0+)=0\) uniformly on Q1.
 
-For each fixed \(\theta\), strict log-concavity makes every positive superlevel set of \(r\) on \((0,t_*)\) an interval. Since \(r\) vanishes at both ends of that positive component and is negative after \(t_*\), the equation \(r=\gamma>0\) has at most two distinct positive-time solutions. Since \(P_L>0\), \(H'=P_L(r-\gamma)\) has at most two zeros. Rolle's theorem, first using \(H(0)=0\) and then using \(Y(0)=0\), transfers this bound through \(H\), \(J\), and \(Y\) to \(\Delta_{\rm cap}\).
+For each fixed \(\theta\), strict log-concavity means \(\log r\) is strictly concave on \((0,t_*)\). Therefore every positive superlevel set of \(r\) is an interval, and the equation \(r=\gamma>0\) has at most two distinct positive-time solutions. Since \(P_L>0\), \(H'=P_L(r-\gamma)\) has at most two zeros. Two Rolle steps, first using \(H(0)=0\) and then using \(Y(0)=0\), transfer this bound through \(H\), \(J\), and \(Y\) to \(\Delta_{\rm cap}\).
 
 Thus
 \[
 \boxed{\#\{t>0:A_L(t;\theta)=A_R(t;\theta)\}\le2
 \qquad\forall\theta\in Q1.}
 \]
+
+Reference: A. W. Marshall and I. Olkin, *Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families* (Springer, 2007), Proposition F.9.
+
 \(\square\)
