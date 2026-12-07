@@ -133,3 +133,50 @@ This separates two distinct certification tasks:
 2. use the exact sign of \(d_\infty\) to determine whether the late crossing exists.
 
 The theorem supplies the exact static geometry. It does not by itself quantify the finite-time curvature radius \(M_{1/3}\), and no new six-dimensional crossing-count radius is claimed here.
+
+
+## 6. Exact nonlinear normal coordinate
+
+The static imbalance itself can be used as the normal coordinate, not merely its linearization. Let
+\[
+\nu=d_\infty\in(-1,1),
+\]
+and choose the five tangential coordinates
+\[
+\xi=(D_1,D_2,D_3,z,\kappa_L).
+\]
+Since
+\[
+\nu=\frac{\mathcal R_R-\mathcal R_L}
+{\mathcal R_R+\mathcal R_L},
+\]
+we solve exactly for the right resistance:
+\[
+\mathcal R_R=\mathcal R_L\frac{1+\nu}{1-\nu}.
+\]
+Therefore
+\[
+\boxed{
+\kappa_R(\xi,\nu)=
+\left[
+\mathcal R_L(\xi)\frac{1+\nu}{1-\nu}
+-\frac1{2D_3}
+\right]^{-1},
+}
+\tag{6.1}
+\]
+whenever the bracket is positive. This is an exact coordinate chart on every region where the right side is positive. Its inverse is precisely \(\nu=d_\infty(\theta)\).
+
+At \(\nu=0\), (6.1) reduces to the tie-surface parameterization (3.2). The crossing-count classification becomes simply
+\[
+\boxed{
+N_{\rm cross}(\xi,\nu)=
+\begin{cases}
+1,&\nu\le0,\\
+2,&\nu>0,
+\end{cases}}
+\tag{6.2}
+\]
+throughout any neighborhood where the finite-time filtered-ratio hypotheses of the local classification theorem hold.
+
+Thus the bifurcation geometry is exactly a product coordinate: five tangential physical parameters and one scalar normal coordinate equal to the static capture imbalance. This is preferable to a linearized normal coordinate because the sign classification is exact at every point in the chart.
