@@ -83,3 +83,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 19. [Q1 continuous-box principal eigenvalue and interface sensitivity certificate](certify_q1_lambda1_interval_output.json)  
     Uses 60-digit mpmath.iv interval evaluation of the full Q1 transfer residual, its root derivative, and six mean-value interval-Newton intersections. Layerwise positivity of the eigenfunction identifies the root as \(\lambda_1\) by Sturm oscillation; the output also encloses \(\partial_z\lambda_1\).
+
+20. [Q1 continuous-box six-coordinate gradient of the principal eigenvalue](certify_q1_lambda1_six_derivatives_output.json)  
+    Analytically differentiates the three transfer matrices in all six coordinates and applies interval implicit differentiation on the continuous root enclosure. All six \(\partial_\alpha\lambda_1\) intervals are strictly positive; the interface derivative is independently checked using the normalized flux shape formula.
