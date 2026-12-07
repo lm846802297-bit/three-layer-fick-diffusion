@@ -98,3 +98,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 24. [Q1 continuous Sturm ordinal indices for modes 2--4](certify_q1_higher_mode_sturm_indices_output.json)  
     Uses 60-digit interval phase propagation in each layer and strict inclusion/exclusion of every zero threshold. The three root branches have exactly 1, 2, and 3 interior zeros, establishing Sturm indices 2, 3, and 4 uniformly on Q1.
+
+25. [Q1 continuous intervals for the first four modal capture amplitudes](certify_q1_modal_amplitudes_1_to_4_output.json)  
+    Propagates the continuous root intervals through the layered eigenfunction and exact layerwise (L^2)-norm integrals, then encloses all eight left/right modal coefficients by outward interval arithmetic. Parameter derivatives and spectral tails remain open.
