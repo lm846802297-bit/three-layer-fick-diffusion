@@ -1,0 +1,31 @@
+{
+  "artifact": "Q1 uniform modal spectral-tail constants input",
+  "parameter_box": {
+    "D1": "25*(1+/-1e-10)",
+    "D2": "0.25*(1+/-1e-10)",
+    "D3": "1+/-1e-10",
+    "z": "(25/66)*(1+/-1e-10)",
+    "kappa_L": "4*(1+/-1e-10)",
+    "kappa_R": "[3.9999999931,4.0000000069]"
+  },
+  "analytic_constants": {
+    "n0": 19,
+    "c_lambda": "2.1",
+    "C_lambda": "24",
+    "C_partial_lambda": "2000",
+    "C_c": "90",
+    "C_partial_c": "1.5e11"
+  },
+  "time_interval": ["0.025", "0.070"],
+  "cutoff_N": 46,
+  "time_derivative_orders": [0, 1, 2, 3, 4, 5],
+  "parameter_coordinates": ["D1", "D2", "D3", "z", "kappa_L", "kappa_R"],
+  "geometric_ratio_upper": "0.008422",
+  "tail_tolerance": "1e-12",
+  "acceptance": [
+    "For every k=0,...,5, r_(47,k) is strictly below 0.008422.",
+    "The geometric majorant bounds the full sum over n>46.",
+    "All six time-jet tail bounds are strictly below 1e-12.",
+    "An independent 100-digit Decimal calculation agrees with the outward interval evaluation."
+  ]
+}
