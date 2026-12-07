@@ -1,0 +1,18 @@
+{
+  "artifact": "Q1 continuous-box first-eigenvalue six-coordinate gradient enclosure",
+  "root_interval": [
+    "2.41899445129658275229454493034450905198",
+    "2.41899445478397044051130109602799331340"
+  ],
+  "parameter_box": {
+    "D1": ["25*(1-1e-10)", "25*(1+1e-10)"],
+    "D2": ["0.25*(1-1e-10)", "0.25*(1+1e-10)"],
+    "D3": ["1-1e-10", "1+1e-10"],
+    "z": ["(25/66)*(1-1e-10)", "(25/66)*(1+1e-10)"],
+    "kappa_L": ["4*(1-1e-10)", "4*(1+1e-10)"],
+    "kappa_R": ["3.9999999931", "4.0000000069"]
+  },
+  "method": "Analytic differentiation of the three transfer matrices and the scalar characteristic residual, followed by interval implicit differentiation lambda_theta=-2*k*F_theta/F_k.",
+  "independent_check": "For z, compare the implicit transfer derivative with (1/D2-1/D1)*J_phi1(z)^2 using an interval L2 normalization of the eigenfunction.",
+  "scope": "First-eigenvalue gradient only; not a full response-jet or crossing certificate."
+}
