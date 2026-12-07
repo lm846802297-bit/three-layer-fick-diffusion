@@ -1,0 +1,19 @@
+{
+  "artifact": "Q1 continuous-box first-eigenvalue interval certificate",
+  "parameter_box": {
+    "D1": ["25*(1-1e-10)", "25*(1+1e-10)"],
+    "D2": ["0.25*(1-1e-10)", "0.25*(1+1e-10)"],
+    "D3": ["1-1e-10", "1+1e-10"],
+    "z": ["(25/66)*(1-1e-10)", "(25/66)*(1+1e-10)"],
+    "kappa_L": ["4*(1-1e-10)", "4*(1+1e-10)"],
+    "kappa_R": ["3.9999999931", "4.0000000069"]
+  },
+  "method": "60-digit mpmath.iv interval evaluation of the transfer residual F(k,theta), its k derivative, and a uniform mean-value interval-Newton enclosure.",
+  "acceptance": [
+    "F(2.4189,Q) is strictly positive.",
+    "F(2.4191,Q) is strictly negative.",
+    "F_k([2.4189,2.4191],Q) is strictly negative.",
+    "The common first-root enclosure is refined by six interval-Newton intersections."
+  ],
+  "scope": "Continuous Q1 enclosure of lambda_1 only; no response-jet or crossing-count certification."
+}
