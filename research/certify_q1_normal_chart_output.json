@@ -11,7 +11,7 @@
   },
   "normal_coordinate": "nu=d_infinity in [-1e-10,1e-10]",
   "corner_count": 64,
-  "corner_extrema_justification": "On Q1, partial_D1 R_L<0, partial_D2 R_L<0, partial_z R_L=1/D1-1/D2<0, partial_kappaL R_L<0; kappa_R is monotone in R_L, nu, and D3. Hence extrema occur at the 64 vertices.",
+  "corner_extrema_justification": "Monotonicity of the exact inverse chart in each of the six coordinates on Q1 puts extrema at vertices.",
   "physical_intervals": {
     "D1": ["9999999999/400000000", "10000000001/400000000"],
     "D2": ["9999999999/40000000000", "10000000001/40000000000"],
@@ -34,6 +34,9 @@
     "kappa_L_positive": true,
     "kappa_R_positive": true
   },
-  "important_scope": "This certifies only the exact coordinate-map image and physical admissibility of Q1. It does not certify filtered-ratio curvature, response jets, crossing count throughout Q1, or a six-dimensional stability radius.",
-  "runtime": {"python": "3.13.5", "platform": "Linux-6.18.64-x86_64-with-glibc2.41"}
+  "important_scope": "Physical admissibility of Q1 only; no filtered-curvature, response-jet, crossing-count, or six-dimensional stability certification.",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
 }
