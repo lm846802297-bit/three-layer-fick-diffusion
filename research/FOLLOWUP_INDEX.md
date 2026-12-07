@@ -406,3 +406,5 @@
 - [Q1 基准第一模态捕获系数及灵敏度诊断](diagnose_q1_first_mode_amplitudes_output.json)：用 60 位 mpmath、传递根重求和逐层精确三角积分归一化，得到左右第一模态系数及六个参数方向的点值导数；这是基准点诊断，不是连续 Q1 区间证书。
 
 - [修正后的基准前四模态谱诊断](diagnose_benchmark_first_four_modes_output.json)：使用特征残差密集扫描避免漏根，确认第二模态 \(k_2=3.9750626491\ldots\)。该结果为基准点诊断。
+
+- [Q1 连续盒高阶特征根区间](certify_q1_modes_2_to_4_intervals_output.json)：对三个固定根区间分别证明端点异号、区间内 \(F_k\) 严格定号，并进行八次均值型区间 Newton 收缩；每个区间对所有 Q1 参数各含唯一特征根。Sturm 序号尚未由本证书确定。
