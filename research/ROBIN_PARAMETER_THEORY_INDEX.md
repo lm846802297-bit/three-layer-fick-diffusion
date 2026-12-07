@@ -66,3 +66,5 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 11. [Coercive lower bound for the transfer residual](ROBIN_TRANSFER_RESIDUAL_COERCIVITY_BOUND.md)  
     Uses the energy identity for the left-normalized homogeneous resolvent solution to prove \(|\mathscr D|\ge\kappa_{L,\min}/U_{Q,\Omega}\). A closed scalar matrix-norm envelope then gives an explicit finite-Bromwich-segment lower bound without complex root searches or direct interval minimization of the residual.
+13. [Explicit norm bounds for the six transfer-matrix derivatives](ROBIN_TRANSFER_MATRIX_DERIVATIVE_NORM_BOUNDS.md)  
+    Gives closed Frobenius-norm envelopes for each layer matrix and its diffusivity/width derivatives, propagates them through \(T_3T_2T_1\), and bounds all six derivatives of the scalar transfer residual and capture transforms.
