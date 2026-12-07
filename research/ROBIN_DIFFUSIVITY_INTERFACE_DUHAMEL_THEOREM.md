@@ -112,19 +112,36 @@ J_{K_\theta(b;\cdot,x_i)}(z).
 
 ### Proof
 
-Let (u_z) be a transmission solution and (w=partial_z u_z) at fixed spatial coordinate. Differentiating continuity at the moving interface gives
+Let \(u_z\) be a simple eigenfunction, and set \(w=\partial_z u_z\) at fixed spatial coordinate. On each open layer,
+\[
+-(D_iw')'=\lambda' u+\lambda w.
+\]
+Differentiating continuity of \(u\) at the moving interface gives
 \[
 w(z-)-w(z+)=u'(z+)-u'(z-).
+\tag{3.4}
 \]
-Differentiating flux continuity and using the differential equation on both sides gives
+Differentiating continuity of the flux and using \(D_i u''=-\lambda u\) gives
 \[
-D_1w'(z-)-D_2w'(z+)=0.
+D_1w'(z-)=D_2w'(z+).
+\tag{3.5}
 \]
-The Green identity for the differentiated equation therefore leaves the interface contribution (J_u(z)[v'(z-)-v'(z+)]). Since (v'(z-)=J_v/D_1) and (v'(z+)=J_v/D_2), this contribution is
+Multiply the differentiated eigen-equation by \(u\), subtract \(w\) times the original eigen-equation, and integrate over the two sides. The boundary terms at the fixed Robin endpoints vanish because the Robin conditions do not depend on \(z\). The interface contribution is
 \[
-J_u(z)J_v(z)\left(\frac1{D_1}-\frac1{D_2}\right),
+J_u(z)\,[w(z-)-w(z+)]
+=J_u(z)\,[u'(z+)-u'(z-)].
 \]
-which proves (3.1). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region (a,b\ge0, a+b\le t) gives (3.3). \(\square\)
+Using flux continuity,
+\[
+u'(z+)-u'(z-)
+=J_u(z)\left(\frac1{D_2}-\frac1{D_1}\right).
+\]
+Thus
+\[
+\lambda'\int_0^1u(x)^2\,dx
+=J_u(z)^2\left(\frac1{D_2}-\frac1{D_1}\right),
+\]
+which proves (3.1) for an \(L^2\)-normalized eigenfunction. Polarization gives the bilinear form (3.1) for \(u,v\). Applying the Duhamel formula to this transmission-shape perturbation gives (3.2), and integration over the triangular time region \(a,b\ge0,\ a+b\le t\) gives (3.3). \(\square\`
 
 The same formula gives the exact simple-eigenvalue derivative
 \[
