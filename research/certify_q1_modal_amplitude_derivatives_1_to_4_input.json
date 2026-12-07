@@ -1,0 +1,20 @@
+{
+  "artifact": "Q1 continuous-box first-four modal amplitude six-coordinate derivative intervals",
+  "parameter_box": {
+    "D1": "25*(1+/-1e-10)",
+    "D2": "0.25*(1+/-1e-10)",
+    "D3": "1+/-1e-10",
+    "z": "(25/66)*(1+/-1e-10)",
+    "kappa_L": "4*(1+/-1e-10)",
+    "kappa_R": "[3.9999999931,4.0000000069]"
+  },
+  "root_intervals": {
+    "1": ["2.41899445129658275229454493034450905198", "2.41899445478397044051130109602799331340"],
+    "2": ["3.975062646594709968192094955934096961413360814840779616", "3.975062651699608823619556327541873357777646693867526009"],
+    "3": ["7.295791456336822579987464711726650325898267764463440999", "7.295791462140027900250914509913620630380672357261635489"],
+    "4": ["11.57613302852664988538834861193539614072950861812306993", "11.57613303518600921447543209395212576008827952897555807"]
+  },
+  "method": "Seven-slot forward-mode interval dual arithmetic: six physical-coordinate derivatives plus a separate k derivative. Compute F_alpha at fixed k and F_k independently, then k_alpha=-F_alpha/F_k. Repropagate the full transfer state and exact layerwise L2 norm primitives with the implicit k derivatives, then differentiate both modal coefficient quotients.",
+  "independent_validation": "All 48 intervals were checked against independent 50-digit mpmath.diff benchmark derivatives at the exact reference point.",
+  "scope": "Continuous Q1 intervals for the first four modal coefficient derivatives only; no infinite spectral tail, full response jet, curvature, or crossing-count certificate."
+}
