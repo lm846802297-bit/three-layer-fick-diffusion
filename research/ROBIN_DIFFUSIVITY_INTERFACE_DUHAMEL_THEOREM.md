@@ -350,7 +350,7 @@ so
 }
 \tag{9.3}
 \]
-Thus increasing \(z\) at the benchmark increases the static left-capture advantage and widens the short-time optical advantage of the left branch, while decreasing the spectral decay rates. These effects compete in the finite-time response. The finite-time derivative \(\partial_z\Delta(t)\) remains governed by the signed Duhamel correlation (3.3); its sign is determined by that time-dependent kernel expression.
+Thus increasing \(z\) at the benchmark increases the static left-capture advantage, widens the short-time optical advantage of the left branch, and increases the spectral decay rates. These effects are all retained in the full response sensitivity. The finite-time derivative \(\partial_z\Delta(t)\) remains governed by the signed Duhamel correlation (3.3); its sign is determined by that time-dependent kernel expression.
 
 
 ## 10. Uniform integrability of the triangular Duhamel kernels
