@@ -11,12 +11,12 @@
     "arithmetic": "mpmath.iv outward interval arithmetic"
   },
   "execution_sha256": {
-    "source": "6cc5a2009a27ae56f3899cac6ba2c73cf37c565eeeeb9fcf98c32c7643a5aef5",
+    "source": "b6d6d741356c1609213d0654b84957a0a41165d047661a7f477334182161f173",
     "input": "058ff3be5004f606ca39bd8bf4bbedcc86b07746c5dbd4467b1479fbe62e146c",
     "output": "d9f7af57cd579bc8c6efa67adf45717e88099319454b8f654f2d76d532072e4d"
   },
   "archived_git_blob_sha1": {
-    "source": "f0e4a93aa053645600278aa3731db160335d4a22",
+    "source": "be7cc5596a05c7f9f3e71dbe7704898485cf31a9",
     "input": "d1a3578a9c7bcb7bf79891291821c87b7107a7b5",
     "output": "20f31a05e772552c4bf7f104f78c8083d56e44ea"
   },
@@ -62,5 +62,6 @@
     ],
     "result": "The independent shape formula and implicit transfer derivative intervals overlap."
   },
-  "scope": "This certifies the gradient of the principal eigenvalue only. It does not certify eigenfunction/modal-amplitude derivatives, the full response jets, filtered curvature, or the crossing count."
+  "scope": "This certifies the gradient of the principal eigenvalue only. It does not certify eigenfunction/modal-amplitude derivatives, the full response jets, filtered curvature, or the crossing count.",
+  "audit_note": "A proposed sign reversal of the diagonal diffusivity derivatives was checked and rejected: d cos(kh/sqrt(D))/dD = +(kh/sqrt(D))*sin(kh/sqrt(D))/(2D). The archived source and interval outputs retain the mathematically correct positive diagonal derivative. No numerical gradient result changed."
 }
