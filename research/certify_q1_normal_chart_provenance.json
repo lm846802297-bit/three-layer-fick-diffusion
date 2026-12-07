@@ -1,0 +1,73 @@
+{
+  "artifact": "Q1 exact static-imbalance normal-chart physical-box enclosure",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution_location": "ChatGPT Linux container",
+    "os": "Linux 6.18.64 x86_64, glibc 2.41",
+    "python": "3.13.5",
+    "arithmetic": "fractions.Fraction; exact rational corner evaluation"
+  },
+  "input": {
+    "path": "research/certify_q1_normal_chart_input.json",
+    "sha256": "6fbb8d55b91190ad7c3ecac97a04e1b0b73bcf8c5ada06c63d21e0890baa7888",
+    "git_blob_sha1": "9baab1c86eccc0a6c960e55dd8fd0631319a67c8"
+  },
+  "source": {
+    "path": "research/certify_q1_normal_chart.py",
+    "git_blob_sha1": "3e85d920ae421140333193c8e9cff7c273448d96",
+    "local_sha256": "f86a5e66ac44407f220ec1ec2703ab7c7caf6a2fe9da6df0ffff3fce129880b5"
+  },
+  "native_output": {
+    "path": "research/certify_q1_normal_chart_output.json",
+    "sha256": "31a51624537e3e38cad9db1d4eebd3136d1d1a1838f43540c86acd6566b4f61e",
+    "git_blob_sha1": "f520231ad3b8c7720f08967c8732debe5b34ca9a"
+  },
+  "parameter_box": {
+    "coordinates": [
+      "D1",
+      "D2",
+      "D3",
+      "z",
+      "kappa_L",
+      "nu=d_infinity"
+    ],
+    "tangential_relative_half_width": "1e-10",
+    "normal_half_width": "1e-10",
+    "kappa_R_chart": "[R_L*(1+nu)/(1-nu)-1/(2*D3)]^(-1)",
+    "exact_corner_count": 64,
+    "physical_enclosure": {
+      "D1": [
+        "9999999999/400000000",
+        "10000000001/400000000"
+      ],
+      "D2": [
+        "9999999999/40000000000",
+        "10000000001/40000000000"
+      ],
+      "D3": [
+        "9999999999/10000000000",
+        "10000000001/10000000000"
+      ],
+      "z": [
+        "303030303/800000000",
+        "10000000001/26400000000"
+      ],
+      "kappa_L": [
+        "9999999999/2500000000",
+        "10000000001/2500000000"
+      ],
+      "kappa_R": [
+        "3.9999999931",
+        "4.0000000069"
+      ]
+    }
+  },
+  "verified": {
+    "all_corner_denominators_positive": true,
+    "all_physical_parameters_positive": true,
+    "interface_inside_open_interval": true,
+    "monotonicity_of_corner_extrema_on_Q1": true
+  },
+  "scope": "This certifies only the exact coordinate-map image and physical admissibility of Q1. It does not certify filtered-ratio curvature, response jets, crossing count throughout Q1, or a six-dimensional stability radius."
+}
