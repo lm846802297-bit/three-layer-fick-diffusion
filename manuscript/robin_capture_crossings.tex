@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-We investigate the temporal ordering of cumulative capture at the two reactive boundaries of a one-dimensional, three-layer diffusion system. For an equal-resistance benchmark with identical Robin reactivities and a source at the midpoint, we derive an exact first-mode transformation of the normalized cumulative captures. We prove that the ratio of the transformed response derivatives is strictly log-concave on its positive interval. The proof combines exponential tilting, a causal spectral convolution, analytic endpoint estimates, and outward-rounded interval certificates. Strict log-concavity yields a general two-zero bound; the equal-resistance identity and a weighted-average argument sharpen this result to exactly one simple positive-time zero of the physical capture difference. A 112-mode interval certificate locates the crossing in \(0.06411105444155<t<0.06411105444156\).
+We study the temporal ordering of cumulative capture at the two reactive boundaries of a one-dimensional, three-layer Fick--Robin system. For an equal-resistance benchmark with identical Robin reactivities and a midpoint source, an exact first-mode transformation reduces the capture comparison to the geometry of a transformed derivative-response ratio. We prove that this ratio is strictly log-concave on its positive interval and use a weighted-average identity to establish exactly one simple positive-time capture-order reversal, located in \(0.06411105444155<t<0.06411105444156\). We further prove a six-parameter robustness theorem: throughout an explicit neighbourhood of the benchmark in the three diffusivities, interface position, and two Robin reactivities, the cumulative-capture difference has at most two distinct positive-time zeros, including tangencies. The parameter-uniform proof combines continuous spectral enclosures, optical short-time estimates, interval covers, and a late-time spectral-dominance bound for the infinite modal tail.
 \end{abstract}
 
 \noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
@@ -43,6 +43,8 @@ The eventual splitting probabilities are determined by the total resistance of e
 Several complementary frameworks have been developed for diffusion in heterogeneous media and at partially reactive boundaries. Frömberg and Höfling formulate first-passage transport in partitioned spaces through generalized master equations, while Bressloff develops renewal equations and transfer-matrix methods for diffusion across semipermeable interfaces in multilayered media \citep{FroembergHoefling2021,Bressloff2023}. For partially reactive boundaries, Grebenkov derives joint distributions of multiple boundary local times and an encounter-based spectral representation using an extended Dirichlet-to-Neumann operator \citep{Grebenkov2020,Grebenkov2022}. Bressloff develops Brownian-functional propagators for partially reactive targets and renewal equations for adsorption-versus-absorption dynamics \citep{Bressloff2022Brownian,Bressloff2025}. Related finite-interval escape problems with generic boundary kinetics have also been studied for run-and-tumble particles \citep{Angelani2023}. These works address first-passage statistics, boundary-local-time distributions, generalized propagators, and transport through heterogeneous or reactive structures. Log-concavity of diffusion passage-time densities has a classical precedent in Keilson's analysis, while Saumard and Wellner review the broader convolution theory of log-concave distributions \citep{Keilson1971,SaumardWellner2014}.
 
 Here we focus on the finite-time ordering of the two cumulative captures at the outer Robin walls, with flux-continuous internal material interfaces. We derive an exact first-mode reduction and prove strict log-concavity of the derivative-response ratio \(r=G_R'/G_L'\). For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), this log-concavity result gives a two-zero bound through the first-mode transformation and two applications of Rolle's theorem. Equal branch resistances set the normalized target level to one. A weighted-average identity for \(G_R/G_L\), together with positivity of the first nonzero spectral coefficient, then proves that \(A_L-A_R\) has exactly one simple positive-time zero. The crossing is certified within \(0.06411105444155<t_{\rm cross}<0.06411105444156\).
+
+The same response-ratio structure also yields a parameter-uniform result. We enclose a six-dimensional neighbourhood of the benchmark in the physical coordinates \((D_1,D_2,D_3,z,\kappa_L,\kappa_R)\), allowing the two Robin reactivities and the interface position to vary independently. On this entire box, interval-certified curvature and endpoint-sign estimates preserve the two-zero bound. The equal-resistance point is then treated separately: its static capture masses are equal, and the weighted-average identity sharpens the bound to one simple crossing.
 
 \section{Model and benchmark}
 
@@ -109,6 +111,47 @@ The total mass decays to zero, so integration of this balance gives
 A_L(\infty)+A_R(\infty)=1.
 \]
 The two cumulative captures therefore partition the unit initial mass.
+
+\subsection{The six-parameter neighbourhood}
+
+For the robustness theorem, we allow the three diffusivities, the first interface position, and the two Robin reactivities to vary. Write
+\[
+\theta=(D_1,D_2,D_3,z,\kappa_L,\kappa_R),\qquad
+(w_1,w_2,w_3)=\left(z,\frac12-z,\frac12\right),
+\]
+with the source fixed at \(x_0=1/2\). The boundary conditions are
+\[
+D_1p_x(0,t)=\kappa_Lp(0,t),\qquad
+-D_3p_x(1,t)=\kappa_Rp(1,t),
+\]
+and the cumulative captures are
+\[
+A_L(t;\theta)=\kappa_L\int_0^t p(0,s;\theta)\,ds,\qquad
+A_R(t;\theta)=\kappa_R\int_0^t p(1,s;\theta)\,ds.
+\]
+The certified physical-coordinate enclosure is the product box
+\[
+\begin{aligned}
+D_1&\in[24.9999999975,25.0000000025],\\
+D_2&\in[0.249999999975,0.250000000025],\\
+D_3&\in[0.9999999999,1.0000000001],\\
+z&\in[0.3787878787500000000,0.3787878788257575758],\\
+\kappa_L&\in[3.9999999996,4.0000000004],\\
+\kappa_R&\in[3.9999999931,4.0000000069].
+\end{aligned}
+\tag{2.8}
+\]
+We denote this six-dimensional enclosure by \(\mathcal Q_1\). It contains the image of the Q1 normal chart used in the interval calculations. Its central point is
+\[
+\theta_0=\left(25,\frac14,1,\frac{25}{66},4,4\right),
+\]
+which is precisely the equal-resistance benchmark in \eqref{eq:benchmark}--\eqref{eq:robin}. For \(\theta\in\mathcal Q_1\), let
+\[
+a_L(\theta)=A_L(\infty;\theta),\qquad
+a_R(\theta)=A_R(\infty;\theta),\qquad
+\gamma(\theta)=\frac{a_L(\theta)}{a_R(\theta)}>0.
+\]
+The robust theorem below keeps this parameter-dependent static-mass ratio throughout the proof.
 
 \section{First-mode transformation and exact response ratio}
 
@@ -411,6 +454,60 @@ Finally,
 Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would similarly force at least three positive-time zeros of \(J\), contradicting the bound above. This proves the proposition.
 \end{proof}
 
+\begin{theorem}[Six-parameter robustness of the two-crossing bound]
+For every \(\theta\in\mathcal Q_1\), the corresponding physical cumulative-capture difference
+\[
+\Delta_{\rm cap}(t;\theta)=A_L(t;\theta)-A_R(t;\theta)
+\]
+has at most two distinct zeros on \(t>0\). The count includes tangencies.
+\end{theorem}
+\begin{proof}
+Fix \(\theta\in\mathcal Q_1\), normalize the captures by their eventual values, and define
+\[
+F_i=\frac{A_i}{a_i},\qquad
+G_i=F_i+\frac{F_i'}{\lambda_1},\qquad
+P_i=G_i',\qquad
+r=\frac{P_R}{P_L},\qquad
+\gamma=\frac{a_L}{a_R}.
+\]
+The Q1 certificates establish the uniform properties
+\[
+P_L(t,\theta)>0\quad(t>0),
+\]
+\[
+r(0+,\theta)=r(t_*(\theta),\theta)=0,\qquad
+r(t,\theta)<0\quad(t>t_*(\theta)),
+\]
+and
+\[
+\partial_t^2\log r(t,\theta)<0
+\qquad(0<t<t_*(\theta)).
+\]
+The moving threshold is a unique simple root and satisfies
+\[
+0.10460<t_*(\theta)<0.10464
+\qquad(\theta\in\mathcal Q_1).
+\]
+The optical endpoint estimate gives the first zero limit; the continuous Q1 curvature cover gives strict log-concavity; the reverse-hazard interval cover and the late-time modal estimate give the global sign of \(P_R\). The quantitative enclosures are listed in the Supplementary Material.
+
+For the fixed \(\theta\), strict log-concavity makes every positive superlevel set
+\[
+\{t\in(0,t_*):r(t,\theta)>\gamma(\theta)\}
+\]
+an interval. Since \(r\) vanishes at both ends of its positive interval and is negative afterwards, \(r(t,\theta)=\gamma(\theta)\) has at most two distinct positive-time solutions. Define
+\[
+H(t)=G_R(t)-\gamma(\theta)G_L(t),\qquad
+Y(t)=e^{\lambda_1t}\Delta_{\rm cap}(t;\theta).
+\]
+The exact first-mode identities give
+\[
+H'=P_L(r-\gamma),\qquad
+J=-\frac{\lambda_1a_L}{\gamma}H,\qquad
+Y'=e^{\lambda_1t}J.
+\]
+Thus \(H'\) has at most two positive-time zeros. Since \(H(0)=0\), Rolle's theorem gives at most two positive-time zeros of \(H\), and hence of \(J\). Since \(Y(0)=0\), a second application of Rolle's theorem gives at most two positive-time zeros of \(Y\), equivalently of \(\Delta_{\rm cap}\). The argument is uniform in the positive ratio \(\gamma(\theta)\) and does not require equal eventual capture masses.
+\end{proof}
+
 \section{Exact crossing count for the equal-resistance benchmark}
 
 Set
@@ -481,6 +578,8 @@ The decreasing branch of \(Y\) therefore crosses zero exactly once. At the cross
 \end{proof}
 
 \section{Discussion}
+
+The results separate the exact benchmark count from its parameter-uniform stability. At the central equal-resistance point, the weighted-average identity for \(G_R/G_L\) and the positive first modal coefficient give exactly one simple capture-order reversal. Across the full six-dimensional enclosure \(\mathcal Q_1\), the transformed response ratio remains strictly log-concave on its positive interval and has the endpoint sign structure required for the two-zero theorem. The resulting bound is uniform even when the two eventual capture masses differ.
 
 For this equal-resistance three-layer benchmark, strict log-concavity of \(r\) yields a general level-set bound, while the weighted-average structure of \(G_R/G_L\) and the positive first modal coefficient determine the exact physical count: one simple capture-order reversal. The crossing time is certified within an interval of width \(10^{-14}\).
 
