@@ -1,0 +1,7 @@
+{
+ "artifact":"Q1 continuous-box characteristic roots near benchmark modes 2-4",
+ "parameter_box":"Same exact Q1 physical box archived in certify_q1_normal_chart_input.json",
+ "brackets":{"root_near_mode_2":["3.9748","3.9754"],"root_near_mode_3":["7.2952","7.2965"],"root_near_mode_4":["11.575","11.5775"]},
+ "method":"50-digit mpmath.iv evaluation of the transfer residual and its k derivative; endpoint sign separation, derivative sign on each bracket, and eight mean-value interval-Newton intersections.",
+ "scope":"Uniform unique characteristic roots in the three brackets; ordinal index is not asserted."
+}
