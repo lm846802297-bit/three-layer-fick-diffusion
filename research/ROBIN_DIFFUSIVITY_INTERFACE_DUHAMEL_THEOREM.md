@@ -83,7 +83,7 @@ J_u(z)=D_1u'(z-)=D_2u'(z+).
 \[
 \boxed{
 V_z^{\rm shape}[u,v]
-=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
+=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z).
 }
 \tag{3.1}
 \]
@@ -91,7 +91,7 @@ Consequently, the heat-kernel shape derivative is
 \[
 \boxed{
 \partial_zK_\theta(t;x,y)
-=-\left(\frac1{D_2}-\frac1{D_1}\right)
+=-\left(\frac1{D_1}-\frac1{D_2}\right)
 \int_0^t
 J_{K_\theta(t-s;x,\cdot)}(z)
 J_{K_\theta(s;\cdot,y)}(z)\,ds.
@@ -102,7 +102,7 @@ The cumulative capture response satisfies
 \[
 \boxed{
 \partial_zA_i(t;\theta)
-=-\kappa_i\left(\frac1{D_2}-\frac1{D_1}\right)
+=-\kappa_i\left(\frac1{D_1}-\frac1{D_2}\right)
 \int_0^t da\int_0^{t-a}db\,
 J_{K_\theta(a;x_0,\cdot)}(z)
 J_{K_\theta(b;\cdot,x_i)}(z).
@@ -130,7 +130,7 @@ The same formula gives the exact simple-eigenvalue derivative
 \[
 \boxed{
 \partial_z\lambda_n
-=\left(\frac1{D_2}-\frac1{D_1}\right)J_{\phi_n}(z)^2.
+=\left(\frac1{D_1}-\frac1{D_2}\right)J_{\phi_n}(z)^2.
 }
 \tag{3.4}
 \]
@@ -295,17 +295,17 @@ D_1=25>D_2=\frac14,
 \]
 the transmission-shape coefficient is
 \[
-\frac1{D_2}-\frac1{D_1}=4-\frac1{25}=\frac{99}{25}>0.
+\frac1{D_1}-\frac1{D_2}=\frac1{25}-4=-\frac{99}{25}<0.
 \]
 Therefore every simple eigenvalue satisfies
 \[
 \boxed{
 \partial_z\lambda_n
-=\frac{99}{25}J_{\phi_n}(z)^2\ge0.
+=-\frac{99}{25}J_{\phi_n}(z)^2\le0.
 }
 \tag{9.1}
 \]
-The derivative is strict whenever the corresponding eigenfunction has nonzero interface flux. In particular, the principal decay rate cannot decrease when the faster first layer is extended into the slower second layer.
+The derivative is strict whenever the corresponding eigenfunction has nonzero interface flux. In particular, the principal decay rate decreases when the faster first layer is extended into the slower second layer, provided its interface flux is nonzero.
 
 The static resistance imbalance has the exact derivative
 \[
@@ -333,7 +333,7 @@ so
 }
 \tag{9.3}
 \]
-Thus increasing \(z\) at the benchmark simultaneously increases the static left-capture advantage and widens the short-time optical advantage of the left branch. The finite-time derivative \(\partial_z\Delta(t)\) remains governed by the signed Duhamel correlation (3.3); its sign is determined by that time-dependent kernel expression.
+Thus increasing \(z\) at the benchmark increases the static left-capture advantage and widens the short-time optical advantage of the left branch, while decreasing the spectral decay rates. These competing effects are retained separately in the full response sensitivity. The finite-time derivative \(\partial_z\Delta(t)\) remains governed by the signed Duhamel correlation (3.3); its sign is determined by that time-dependent kernel expression.
 
 
 ## 10. Uniform integrability of the triangular Duhamel kernels
