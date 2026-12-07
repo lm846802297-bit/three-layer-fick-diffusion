@@ -86,3 +86,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 20. [Q1 continuous-box six-coordinate gradient of the principal eigenvalue](certify_q1_lambda1_six_derivatives_output.json)  
     Analytically differentiates the three transfer matrices in all six coordinates and applies interval implicit differentiation on the continuous root enclosure. All six \(\partial_\alpha\lambda_1\) intervals are strictly positive; the interface derivative is independently checked using the normalized flux shape formula.
+
+21. [Q1 benchmark first-mode capture amplitudes and sensitivities](diagnose_q1_first_mode_amplitudes_output.json)  
+    Computes the normalized left/right first-mode capture coefficients and their six pointwise parameter derivatives using 60-digit mpmath, re-solving the transfer root and evaluating exact layerwise norm integrals. Benchmark diagnostic only, not a continuous-Q1 enclosure.
