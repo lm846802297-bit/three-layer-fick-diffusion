@@ -19,7 +19,19 @@
     "5.85153417227559841200815820282715799841"
   ],
   "lambda1_width_upper": "1.6871942946794573465721452773e-8",
-  "scope": "Continuous Q1 eigenvalue enclosure only; no response-jet, curvature, or crossing-count certification.",
+  "principal_eigenfunction_phase_upper_bounds": [
+    "0.18325715569294087945076233815043267257",
+    "0.58642289834202568010117779352202911101",
+    "1.20949722745246008162978542362987709656"
+  ],
+  "interface_state_lower_bounds": {
+    "u_at_z": "1.04352275336580706817800419261211314365",
+    "flux_at_z": "1.72891649191017775177430962244245143281",
+    "u_at_half": "1.66021338633400583571132647437674487138",
+    "flux_at_half": "0.74161035694943700741931598279430053697"
+  },
+  "principal_eigenvalue_identification": "All layer phase maxima are below pi/2 and the incoming displacement/flux are positive at each layer start; the eigenfunction is strictly positive, so Sturm oscillation identifies the enclosed root as lambda_1.",
+  "scope": "Continuous Q1 principal-eigenvalue enclosure only; no response-jet, curvature, or crossing-count certification.",
   "runtime": {
     "python": "3.13.5",
     "mpmath": "1.3.0",
