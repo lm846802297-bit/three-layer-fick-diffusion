@@ -372,7 +372,7 @@ For transmission solutions, differentiating the continuity and flux conditions a
 \[
 \boxed{
 V_z^{\rm shape}[u,v]
-=\left(\frac1{D_1}-\frac1{D_2}\right)J_u(z)J_v(z).
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_u(z)J_v(z).
 }
 \tag{9.3a}
 \]
@@ -380,7 +380,7 @@ This is the Hadamard derivative of the transmission form, evaluated on heat-kern
 \[
 \boxed{
 \partial_zK_\theta(t;x,y)
-=-\left(\frac1{D_1}-\frac1{D_2}\right)
+=-\left(\frac1{D_2}-\frac1{D_1}\right)
 \int_0^t
 J_{K_\theta(t-s;x,\cdot)}(z)
 J_{K_\theta(s;\cdot,y)}(z)\,ds.
@@ -391,7 +391,7 @@ Equivalently, the interface shape derivative of a simple eigenvalue is
 \[
 \boxed{
 \partial_z\lambda_n
-=\left(\frac1{D_1}-\frac1{D_2}\right)
+=\left(\frac1{D_2}-\frac1{D_1}\right)
 J_{\phi_n}(z)^2.
 }
 \tag{9.3b}
