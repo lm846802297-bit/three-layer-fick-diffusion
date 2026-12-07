@@ -15,10 +15,6 @@
     "input": "8043661d764cae499fedf961c509fa57e6f38683",
     "output": "1c4780094a15ace4f8909adfcc572f8802b4f115"
   },
-  "local_execution_sha256": {
-    "source": "451c1de3e4f9997929d250100845bf8649c944018c51557288a9f6a9d1dc5166",
-    "output": "29e12e1ddce9ed1c9a53d61ce5f55e5eb66196f126cc8b089f940bb9c26c70cb"
-  },
   "method": "Use the already certified continuous root intervals for modes 1-4, propagate the left-normalized eigenfunction through all three layers, evaluate each L2 norm by exact trigonometric primitives, and form the two modal capture coefficients by interval quotient.",
   "results": {
     "mode1": {
@@ -62,5 +58,6 @@
       ]
     }
   },
-  "scope": "Continuous Q1 interval enclosures of the first four modal amplitudes only. Parameter derivatives of modal amplitudes, the infinite spectral tail, full response jets, curvature, and crossing count remain open."
+  "scope": "Continuous Q1 interval enclosures of the first four modal amplitudes only. Parameter derivatives of modal amplitudes, the infinite spectral tail, full response jets, curvature, and crossing count remain open.",
+  "execution_note": "The local computation was executed from the archived algorithm. Git blob SHA-1 values above identify the committed source, input, and output. SHA-256 values for a different local text serialization are not used as source fingerprints."
 }
