@@ -89,3 +89,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 21. [Q1 benchmark first-mode capture amplitudes and sensitivities](diagnose_q1_first_mode_amplitudes_output.json)  
     Computes the normalized left/right first-mode capture coefficients and their six pointwise parameter derivatives using 60-digit mpmath, re-solving the transfer root and evaluating exact layerwise norm integrals. Benchmark diagnostic only, not a continuous-Q1 enclosure.
+
+22. [Corrected benchmark first-four-mode spectrum](diagnose_benchmark_first_four_modes_output.json)  
+    Uses a dense characteristic-residual scan to avoid skipped roots; identifies the second mode at \(k_2=3.9750626491\ldots\). Pointwise benchmark diagnostic only.
