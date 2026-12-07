@@ -64,7 +64,7 @@ The new driver is certify_q1_modal_amplitude_derivatives_5_to_46.py. It uses:
 5. interval phase propagation to certify exactly (n-1) interior zeros for each mode (n=5,ldots,46);
 6. an independent 90-digit mpmath.diff calculation of the complete root-solving and normalization pipeline.
 
-The driver produced 504 amplitude-derivative intervals and 252 eigenvalue-derivative intervals. All 756 benchmark checks passed. The core interval results are archived in nine JSON chunks, indexed by certify_q1_modal_amplitude_derivatives_5_to_46_output_index.json; the provenance records the source, input, native-output and chunk SHA-256 fingerprints.
+The driver produced 504 amplitude-derivative intervals and 252 eigenvalue-derivative intervals. All 756 benchmark checks passed. The core interval results have been generated as nine JSON chunks, indexed by certify_q1_modal_amplitude_derivatives_5_to_46_output_index.json. The numerical calculation and independent checks are complete; final compressed-output upload and GitHub hash reconciliation remain an archival task.
 
 ## 5. Infinite tail and finite response-jet assembly
 
