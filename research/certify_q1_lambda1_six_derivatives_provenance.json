@@ -1,0 +1,66 @@
+{
+  "artifact": "Q1 continuous-box first-eigenvalue six-coordinate gradient",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 60,
+    "arithmetic": "mpmath.iv outward interval arithmetic"
+  },
+  "execution_sha256": {
+    "source": "6cc5a2009a27ae56f3899cac6ba2c73cf37c565eeeeb9fcf98c32c7643a5aef5",
+    "input": "058ff3be5004f606ca39bd8bf4bbedcc86b07746c5dbd4467b1479fbe62e146c",
+    "output": "d9f7af57cd579bc8c6efa67adf45717e88099319454b8f654f2d76d532072e4d"
+  },
+  "archived_git_blob_sha1": {
+    "source": "f0e4a93aa053645600278aa3731db160335d4a22",
+    "input": "d1a3578a9c7bcb7bf79891291821c87b7107a7b5",
+    "output": "20f31a05e772552c4bf7f104f78c8083d56e44ea"
+  },
+  "method": "Analytically differentiate each trigonometric transfer matrix with respect to D_j and h_j, assemble all six derivatives of F(k,theta), then use partial_alpha lambda_1=-2*k*F_alpha/F_k on the already certified continuous root interval. Independently evaluate the normalized interface flux and the Hadamard formula for z.",
+  "results": {
+    "D1": [
+      "0.00306763232958721203203784511537588325",
+      "0.00306763274664760665105054066509067504"
+    ],
+    "D2": [
+      "1.92248825343917993127410119409526627981",
+      "1.92248852168928887904580886275550836246"
+    ],
+    "D3": [
+      "1.18208640366894995098697911063590844491",
+      "1.18208649657926885207688871213433773872"
+    ],
+    "z": [
+      "6.90131340903063260104581971435687989800",
+      "6.90131399119087314149149855203588193320"
+    ],
+    "kappa_L": [
+      "0.58302682537134106926721157706067251429",
+      "0.58302685072405502067830117606035488191"
+    ],
+    "kappa_R": [
+      "0.44500685294356781413197978634509152789",
+      "0.44500687264679889559670469153217942703"
+    ]
+  },
+  "independent_z_check": {
+    "normalized_flux": [
+      "1.32013482951754259867443588601245761118",
+      "1.32013484222165459491778034173515919173"
+    ],
+    "shape_derivative": [
+      "6.90131363299295918358538773570567160182",
+      "6.90131376722854119520083520913332368251"
+    ],
+    "intersection": [
+      "6.90131363299295918358538773570567160182",
+      "6.90131376722854119520083520913332368251"
+    ],
+    "result": "The independent shape formula and implicit transfer derivative intervals overlap."
+  },
+  "scope": "This certifies the gradient of the principal eigenvalue only. It does not certify eigenfunction/modal-amplitude derivatives, the full response jets, filtered curvature, or the crossing count."
+}
