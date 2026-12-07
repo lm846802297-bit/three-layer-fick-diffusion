@@ -4,9 +4,9 @@
   "branch": "research/local-parameter-stability-2026-12-06",
   "runtime": {
     "execution_location": "ChatGPT Linux container",
-    "os": "Linux 6.18.64 x86_64, glibc 2.41",
     "python": "3.13.5",
-    "arithmetic": "fractions.Fraction; exact rational corner evaluation"
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "arithmetic": "fractions.Fraction exact rational arithmetic"
   },
   "input": {
     "path": "research/certify_q1_normal_chart_input.json",
@@ -15,13 +15,13 @@
   },
   "source": {
     "path": "research/certify_q1_normal_chart.py",
-    "git_blob_sha1": "3e85d920ae421140333193c8e9cff7c273448d96",
-    "local_sha256": "f86a5e66ac44407f220ec1ec2703ab7c7caf6a2fe9da6df0ffff3fce129880b5"
+    "git_blob_sha1": "fd6d42927486e4f3e44f813d724c4daccd586b73",
+    "local_sha256": "ea7b1fcdf1925bcf6bc9d7a4eafacf875dc730a244a8c5fa516101f3ede0d16b"
   },
   "native_output": {
     "path": "research/certify_q1_normal_chart_output.json",
-    "sha256": "31a51624537e3e38cad9db1d4eebd3136d1d1a1838f43540c86acd6566b4f61e",
-    "git_blob_sha1": "f520231ad3b8c7720f08967c8732debe5b34ca9a"
+    "sha256": "b752f901fcc2564df179adf6d03808f76b65131182d914ed2ddcaebd0fff6460",
+    "git_blob_sha1": "3303c83ace4efada5168dbcf5b112dd2a13ef644"
   },
   "parameter_box": {
     "coordinates": [
@@ -69,5 +69,16 @@
     "interface_inside_open_interval": true,
     "monotonicity_of_corner_extrema_on_Q1": true
   },
-  "scope": "This certifies only the exact coordinate-map image and physical admissibility of Q1. It does not certify filtered-ratio curvature, response jets, crossing count throughout Q1, or a six-dimensional stability radius."
+  "scope": "This certifies only the exact coordinate-map image and physical admissibility of Q1. It does not certify filtered-ratio curvature, response jets, crossing count throughout Q1, or a six-dimensional stability radius.",
+  "reproduction": {
+    "rerun_completed": true,
+    "corner_count": 64,
+    "assertions_passed": [
+      "all 64 inverse-chart denominators positive",
+      "kappa_R extrema lie inside [4-7e-9,4+7e-9]",
+      "all physical parameters positive",
+      "z remains strictly in (0,1/2)"
+    ],
+    "note": "Corrected script assertions and output were rerun in the ChatGPT Linux container using exact Fraction arithmetic."
+  }
 }
