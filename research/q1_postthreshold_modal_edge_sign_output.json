@@ -1,0 +1,23 @@
+{
+  "status": "PASS_Q1_P_R_NEGATIVE_FOR_ALL_T_GE_1_OVER_4",
+  "time_threshold": "1/4",
+  "leading_mode_2_magnitude_lower": "0.0309973325536956897524729141844379177465944939087181818489477376972455471108",
+  "tail_n3_to_n5_upper": "0.004875569186",
+  "tail_n6_on_upper": "0.000248858767",
+  "tail_total_upper": "0.00512442795334653803365748491888934691620546844329377086575364413942410449373",
+  "strict_margin_lower": "0.0258729046003491517188154292655485708303890254654244109831940935578214424756",
+  "tail_ratio_upper_from_m5": "0.0020155419163658677",
+  "log_B_derivative_upper": "0.039894",
+  "source_payload": {
+    "path": "research/q1_response_jet_modal_payload_part_01.json",
+    "github_blob_sha1": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+    "compressed_fragment_sha256": "c90f5c347c218522f146e461eef6907cf5bacbffbe2658de2a28f34d68d311ba"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 70,
+    "platform": "ChatGPT Linux x86_64",
+    "gpu": "not used"
+  }
+}
