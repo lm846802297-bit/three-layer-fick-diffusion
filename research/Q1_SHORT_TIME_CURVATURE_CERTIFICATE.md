@@ -122,7 +122,7 @@ h_T-\alpha>58.4347,\qquad h_X+\beta>26.3747.
 E_{\mathrm{quad}}<3.40\times10^{-16}.
 \]
 
-实际区间计算采用的矩误差半径为 10^{-6}，因此上述求积误差已包含在使用的外包络内。
+实际区间计算采用的矩误差半径为 10^{-6}，覆盖上述 alias 与 Gaussian 尾误差。
 
 ## 4. 短时结论
 
@@ -155,4 +155,4 @@ E_{\mathrm{quad}}<3.40\times10^{-16}.
 
 ### 5.1 匹配端点与原生输出重放
 
-原点展开使用的 signed first-log jet 已改为取自 `optical_endpoint_jet_bounds_t_le_0p0015`，与 \\(t_{\\max}=3/2000\\) 的最小光学鞍点一致。当前原点输出与面板输出分别由各自的源码和输入重放生成，精确指纹见 master provenance。完整路径 \\(W_0,\\ldots,W_3\\) 在当前 `q1_optical_mainpath_input.json` 中作为已认证冻结输入；本轮复核其 \\(q_2,q_3\\) 后果及端点 jet。
+原点展开使用的 signed first-log jet 已改为取自 `optical_endpoint_jet_bounds_t_le_0p0015`，与 \\(t_{\\max}=3/2000\\) 的最小光学鞍点一致。当前原点输出与面板输出分别由各自的源码和输入重放生成，精确指纹见 master provenance。完整路径 \\(W_0,\\ldots,W_3\\) 在当前 `q1_optical_mainpath_input.json` 中作为此前 Q1 光学审计的冻结区间输入；本轮复核其 \\(q_2,q_3\\) 后果及匹配端点 jet。
