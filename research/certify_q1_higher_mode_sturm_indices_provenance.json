@@ -1,0 +1,49 @@
+{
+  "artifact": "Q1 continuous-box higher-mode Sturm ordinal-index certificate",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 60,
+    "arithmetic": "mpmath.iv outward interval arithmetic"
+  },
+  "execution_sha256": {
+    "source": "c7678eccccb87f786bc4f74a1c049e91d33b67d6455794ffd2b7bdf68e5b74a2",
+    "input": "dc868ce94f021bad3db0f7054513b040b57457206db4020c5734b5ad0e3e0040",
+    "output": "18c99b39405f929e6a0b6b11dfb6290bd657b64cccb1843f70bcd56af22bab44"
+  },
+  "archived_git_blob_sha1": {
+    "source": "68657ec79d26b60f988e42050a9208f24de7ee02",
+    "input": "99f7d89d2c28ba04b2c88f0668af70e6d660bb1e",
+    "output": "2837d7468b13892c860ccec8934685bfd1138ea5"
+  },
+  "results": {
+    "root_near_mode_2": {
+      "interior_zeros": 1,
+      "sturm_index": 2,
+      "zero_layer": 2
+    },
+    "root_near_mode_3": {
+      "interior_zeros": 2,
+      "sturm_index": 3,
+      "zero_layers": [
+        2,
+        3
+      ]
+    },
+    "root_near_mode_4": {
+      "interior_zeros": 3,
+      "sturm_index": 4,
+      "zero_layers": [
+        2,
+        3,
+        3
+      ]
+    }
+  },
+  "method": "Outward interval phase propagation in each layer. For each interval state (u,p), set phi=atan2(p/(k sqrt(D)),u), and phase interval [-phi, k h/sqrt(D)-phi]. Check every threshold pi/2+m*pi for strict inclusion or exclusion; also verify nonzero displacement at both interfaces. Sturm oscillation then identifies the ordinal eigenvalue index.",
+  "scope": "Certifies ordinal indices 2,3,4 for the three continuous root branches on Q1. Does not certify modal-amplitude derivatives, response jets, curvature, or crossing count."
+}
