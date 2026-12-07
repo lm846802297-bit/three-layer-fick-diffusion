@@ -107,3 +107,6 @@ The established \(\kappa_R\in[4-10^{-12},4+10^{-12}]\) computer-assisted slice c
 
 27. [Q1 interval certificate for all 48 first-four modal-amplitude derivatives](certify_q1_modal_amplitude_derivatives_1_to_4_output.json)  
     Uses seven-slot forward-mode interval dual arithmetic: six physical coordinates plus an independent spectral-root slot. Combines implicit root differentiation, layered state propagation, exact layerwise norm primitives, and quotient differentiation. All 48 intervals contain independent 50-digit benchmark derivatives.
+
+28. [Uniform modal growth and incomplete-Gamma spectral-tail theorem](ROBIN_UNIFORM_MODAL_SPECTRAL_TAIL_THEOREM.md)  
+    Establishes uniform \(\lambda_n\asymp n^2\), \(c_{in}=O(n^{-2})\), \(\partial_\alpha c_{in}=O(n^{-1})\), and \(\partial_\alpha\lambda_n=O(n^2)\). The differentiated response-jet tail on positive-time compact intervals is reduced to an incomplete-Gamma envelope; numerical constants remain to be certified.
