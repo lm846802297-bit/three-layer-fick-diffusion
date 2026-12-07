@@ -1,0 +1,23 @@
+{
+  "artifact": "Explicit Q1 differentiated modal spectral-tail constants and N=46 error certificate",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "source_sha256": "5116487b216f8fb1313036121c613e4700b0fdbe1401054a0ec3737c0c2024a2",
+  "input_sha256": "afc425c9c316487f637d141de235931a44ddca156d224c44330abc0247c46c8f",
+  "native_output_sha256": "c391fbcb7c04c656a2f9f8295cfbb241210bd43256b03d1a01cfe20a2e26d5de",
+  "checked_time_orders": 6,
+  "checked_parameter_coordinates": 6,
+  "tail_tolerance": "1e-12",
+  "status": "PASS",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "execution": "ChatGPT Linux container",
+    "interval_precision_decimal_digits": 60,
+    "independent_decimal_precision_digits": 100,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "gpu": "not used",
+    "wall_seconds": 0.006328
+  },
+  "scope": "For every Q1 parameter and t in [0.025,0.070], the differentiated modal tail after mode 46 is below 1e-12 for time derivative orders 0 through 5 and all six physical parameter coordinates. The coefficient constants are supplied by the analytic transfer/min-max estimates in ROBIN_UNIFORM_MODAL_SPECTRAL_TAIL_THEOREM.md."
+}
