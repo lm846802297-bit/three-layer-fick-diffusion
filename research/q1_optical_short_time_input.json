@@ -1,0 +1,19 @@
+{
+  "artifact": "Q1 optical-origin short-time curvature input",
+  "t_upper": "0.0015",
+  "scaling": "q_k(t) <= q_k(u_min)*(t/t_upper)^2; u^2=beta/t",
+  "origin_decomposition": "g_tt=-Delta+R; Delta=2*(beta_T-beta_X)/t^3+(b_X-b_T)/t^2",
+  "scaled_log_jets": "a=t*ell_prime, b=t^2*ell_second, c=t^3*ell_third",
+  "z_formula": "z=-t/(2 beta)+lambda*t^2/beta+t*a/beta",
+  "z_derivatives": {
+    "z_prime": "-1/(2 beta)+2 lambda*t/beta+(2a+b)/beta",
+    "z_second": "2 lambda/beta+(2a+4b+c)/(beta*t)"
+  },
+  "acceptance": {
+    "Delta_coefficient_lower": "> 0",
+    "R_upper": "< 0",
+    "gtt_upper": "< 0"
+  },
+  "t_upper_exact": "3/2000",
+  "origin_interval": "(0,3/2000]"
+}
