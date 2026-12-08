@@ -494,6 +494,22 @@ while the certified first-mode intervals give \(M_L>1.22398\). Thus \(\widehat G
 \]
 At short times \(\Delta<0\). The physical difference therefore has at least one crossing. Excluding further intermediate crossings remains the final convolution-variation problem; the exact first-mode theorem in the application manuscript already establishes one crossing independently.
 
+### Bernoulli--exponential representation of the common delay
+
+The common-delay transform factors as
+\[
+\widehat K(p)=\frac1p\prod_n\left[
+\frac{\lambda_n}{\mu_n}
++\left(1-\frac{\lambda_n}{\mu_n}\right)
+\frac{\lambda_n}{p+\lambda_n}
+\right].
+\]
+Therefore the common delay is distributed as
+\[
+T_K\overset d=\sum_n B_nE_n,
+\]
+where \(B_n\) are independent Bernoulli variables with success probability \(1-\lambda_n/\mu_n\), and \(E_n\sim\mathrm{Exp}(\lambda_n)\) independently. Since \(\lambda_n\asymp n^2\) and the ratio \(\lambda_n/\mu_n\) tends to a constant below one, the expected sum is finite and the infinite series converges almost surely. This representation gives a probabilistic construction of the common kernel and suggests a factorwise route to one-crossing preservation.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
