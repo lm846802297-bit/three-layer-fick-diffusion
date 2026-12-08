@@ -1,0 +1,42 @@
+{
+  "model": "three-layer Fick-Robin spectral-minimum common-kernel benchmark",
+  "lambda1_interval": [
+    "5.851534163839626930458681828740978851989244962798411098858636534315705",
+    "5.851534163839626930458681828742978851989244962798411098858636534315705"
+  ],
+  "lambda1_endpoint_characteristic_signs": [1, -1],
+  "lambda1_sturm_zero_counts": [0, 0],
+  "lambda2_k_interval": [
+    "3.97506264914715939438336807080267273245738993639538653606102615753647198842408060654590931",
+    "3.97506264914715939438336807080267273245758993639538653606102615753647198842408060654590931"
+  ],
+  "lambda2_interval": [
+    "15.801123064644832825147229497489063318427793343876043791762555970692695695909267724497306389791",
+    "15.801123064644832825147229497489063318429383368935702655520309317921016765002250720471864544406"
+  ],
+  "lambda2_endpoint_characteristic_signs": [-1, 1],
+  "lambda2_sturm_zero_counts": [1, 1],
+  "conditional_mu1_ell1_interval": [
+    "14.2330872274047572192700424311",
+    "14.233087227404843"
+  ],
+  "conditional_mu2_r2_interval": [
+    "103.509669390474528670700445806",
+    "103.50966939047476"
+  ],
+  "conditional_spectrum_source": "../first-factor-T1/cdf-sign-certificate-100-mode/mode_intervals_100.json",
+  "mode_time_pairs": [
+    [50, "1e-6"],
+    [75, "1e-6"],
+    [100, "1e-6"],
+    [100, "5e-7"],
+    [100, "2.5e-7"]
+  ],
+  "time_max": "0.10",
+  "provenance": {
+    "spectrum_file_sha256": "b1879ef7d8273a3c766efa680c756275e064413d4b845c58343f384921688a5d",
+    "full_robin_lambda2_root_method": "mpmath 100-digit root refinement plus 80-digit interval endpoint signs and interval Prüfer zero counts",
+    "local_execution": true,
+    "github_actions_used": false
+  }
+}
