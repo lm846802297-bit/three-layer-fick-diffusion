@@ -61,7 +61,7 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
 
-The GitHub Actions workflow builds both PDFs on manuscript-branch pushes and when a pull request is opened or reopened against main or the submission branch. Pushes provide the per-commit validation for subsequent PR updates, avoiding duplicate synchronize builds. Latest successful build: Actions #231 (run ID 48016217707), source 75103759cd04649bef4b542fc1897b985d5e5b0c; main PDF 20 pages, Supplementary Material 28 pages. Artifact SHA-256 7a2eda1623baaa80b89370eae3a6e7aa114a1a47e6d0869dab0ff55f063d1ad2. The filtered-response criterion (Proposition 2.1) and spectral-cancellation theorem compile successfully. Both PDFs were downloaded, text-extracted, and visually inspected. Full build metadata is recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
+The GitHub Actions workflow builds both PDFs on manuscript-branch pushes and when a pull request is opened or reopened against main or the submission branch. Pushes provide the per-commit validation for subsequent PR updates, avoiding duplicate synchronize builds. Latest successful build: Actions #241 (run ID 48023422011), source 7e470f2259f5a46627da167d74c5f77a88eca451; main PDF 20 pages, Supplementary Material 29 pages. Artifact SHA-256 7dd3d1da50738add551fe7477aedfb21ac9664ada87da37cbcedf8b892641fad. Both PDFs were downloaded, text-extracted, and visually inspected; all 14 main-to-supplement links resolve and S1-S18 numbering is complete. Full build metadata is recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
 
 ## Provenance policy
 
