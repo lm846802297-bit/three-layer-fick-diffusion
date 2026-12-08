@@ -757,7 +757,7 @@ There is an open neighbourhood of this critical point in which exactly one sign-
 For every prescribed cutoff \(T>0\), parameters can be chosen in this neighbourhood so that exactly two additional simple reversals occur after \(T\). When both occur, the total is exactly three.
 \end{theorem}
 
-The late upper bound follows by differentiating \(G=e^{\lambda_1t}\Delta_{\rm cap}\) twice and comparing the positive second-mode contribution with the complete higher-mode tail. The lower construction moves tangentially along the static-tie set to \(c_1<0\), then perturbs to \(d_\infty<0\). The full certificate is given in Supplementary Material II.
+The late upper bound follows by differentiating \(G=e^{\lambda_1t}\Delta_{\rm cap}\) twice and comparing the positive second-mode contribution with the complete higher-mode tail. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The certified strict concavity \(G''<0\) for \(t\ge1/2\) gives exactly two simple late zeros. The quantitative sign choices and tail margin are given in Supplementary Material II.
 
 \section{Three reversals all occurring arbitrarily late}
 \label{sec:late-triple}
@@ -784,14 +784,14 @@ For every \(T>0\), parameters arbitrarily close to this critical point can be ch
 \end{theorem}
 
 \begin{proof}[Proof mechanism]
-The map from local parameters to \((d_\infty,c_1,c_2)\) has full rank. Choose
+The map from local parameters to \((d_\infty,c_1,c_2)\) has full rank. Given a cutoff \(T>0\), choose \(T_*>\max\{T,0.3\}\), and set
 \[
-d_\infty=\alpha_0e^{-\lambda_3T},\qquad
-c_j=\alpha_je^{-(\lambda_3-\lambda_j)T},\quad j=1,2.
+d_\infty=\alpha_0e^{-\lambda_3T_*},\qquad
+c_j=\alpha_je^{-(\lambda_3-\lambda_j)T_*},\quad j=1,2.
 \]
 For bounded \(\tau\),
 \[
-e^{\lambda_3T}\Delta_{\rm cap}(T+\tau)
+e^{\lambda_3T_*}\Delta_{\rm cap}(T_*+\tau)
 \longrightarrow
 \alpha_0-\alpha_1e^{-\lambda_1\tau}
 -\alpha_2e^{-\lambda_2\tau}-c_3e^{-\lambda_3\tau}.
@@ -825,7 +825,7 @@ Let \(m\ge1\). Suppose
 \[
 a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0,\qquad a_m(\theta_*)\ne0,
 \]
-and the map \(\theta\mapsto(a_0,\ldots,a_{m-1})\) has rank \(m\) at \(\theta_*\). Under locally uniform spectral-gap and spectral-tail bounds, for every \(m\) distinct offsets \(\tau_1,\ldots,\tau_m\), parameters \(\theta_T\to\theta_*\) can be chosen so that \(F_{\theta_T}\) has \(m\) simple zeros at \(t_j=T+\tau_j+o(1)\). Conversely, if \(m\) distinct zeros escape to infinity along parameters tending to \(\theta_*\), then \(a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0\).
+and the map \(\theta\mapsto(a_0,\ldots,a_{m-1})\) has rank \(m\) at \(\theta_*\). Under locally uniform spectral-gap and spectral-tail bounds, for every \(m\) distinct offsets \(\tau_1,\ldots,\tau_m\), parameters \(\theta_T\to\theta_*\) can be chosen so that \(F_{\theta_T}\) has \(m\) simple zeros at \(t_j=T_*+\tau_j+o(1)\). Conversely, if \(m\) distinct zeros escape to infinity along parameters tending to \(\theta_*\), then \(a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0\).
 \end{theorem}
 
 The sufficient direction uses exponentially scaled low-order coefficients, the inverse-function theorem, and interpolation by a Chebyshev system of real exponentials. Uniform spectral-tail bounds give \(C^1\) convergence on bounded offset intervals. The necessity direction follows by successively applying exponentially weighted differential operators that eliminate lower modes; a surviving lower coefficient would fix the late-time sign and preclude the escaping zeros.
