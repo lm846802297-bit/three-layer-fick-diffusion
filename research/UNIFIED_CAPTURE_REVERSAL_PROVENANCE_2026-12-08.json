@@ -211,5 +211,20 @@
       "vanishing at h=0 and D=1 yields |c_n| <= C(1+n)^P h|D-1|",
       "uniform Gaussian spectral-tail bound gives common late-time final ordering"
     ]
+  },
+  "originality_emphasis": {
+    "locations": [
+      "abstract",
+      "Introduction main contributions list",
+      "Discussion mathematical contribution and conceptual synthesis"
+    ],
+    "contributions": [
+      "strict-log-concavity and Rolle zero-counting method for cumulative capture",
+      "exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition",
+      "finite and arbitrarily late physical multiple-crossing constructions",
+      "general rank-controlled spectral-cancellation theorem under explicit gap and tail assumptions",
+      "two-layer obstruction and three-layer minimum in the stated class"
+    ],
+    "status": "integrated; static structure, references, labels, and environments checked; fresh build pending"
   }
 }
