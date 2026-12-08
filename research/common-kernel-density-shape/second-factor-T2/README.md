@@ -9,16 +9,14 @@ f_1=T_1G,\qquad f_2=T_2f_1,
 with
 \[
 \lambda_1=5.85153416383962693045868182874197885\ldots,
-\quad
-\mu_1=\ell_1,
+\quad \mu_1=\ell_1,
 \]
 \[
 \lambda_2=15.8011230646448328251472294974890633184\ldots,
-\quad
-\mu_2=r_2=103.5096693904746\ldots.
+\quad \mu_2=r_2=103.5096693904746\ldots.
 \]
 
-The full Robin--Robin second eigenvalue was isolated using the transfer matrix in the resistance coordinate. Its \(k_2\) bracket has width \(2\times10^{-40}\), opposite interval characteristic signs, and Sturm zero count one at both endpoints.
+The full Robin--Robin first two eigenvalues were isolated in 80-digit interval arithmetic. The second \(k_2\) bracket has width \(2\times10^{-40}\), opposite interval characteristic signs, and Sturm zero count one at both endpoints. Reproduction: \`certify_full_lambda_modes.py\`.
 
 ## Numerical findings
 
@@ -48,6 +46,8 @@ f_1'(t_2)\simeq-0.96280696,
 \]
 The output derivative at the zero is approximately \(-1.1348\), so the observed crossing is downward.
 
+An independent Simpson quadrature check reproduces the ODE-recursion values at the T2 zero and at \(d_1\), with absolute differences below \(2.2\times10^{-13}\). Results: \`independent_check.json\`.
+
 ## Exact proof reduction
 
 Let \(c_1\) be the unique zero of \(f_1\), and let \(d_1\) be the first minimum of \(f_1\) after \(c_1\). If the following two benchmark-specific facts are certified,
@@ -71,14 +71,14 @@ keeps \(y_2\) negative after \(d_1\), so \(f_2<0\) thereafter. Thus the two disp
 S^-(T_2T_1G)=1.
 \]
 
-The finite-mode computations support both facts with substantial margins. An independent Simpson quadrature check reproduces the ODE-recursion values at the T2 zero and at \(d_1\), with absolute differences below \(2.2\\times10^{-13}\). They do not yet provide an interval certificate for \(f_1'\) on \((c_1,d_1)\) or for \(y_2(d_1)\). These are the only two numerical-analysis targets for the next stage.
+The finite-mode computations support both facts with substantial margins. They do not yet provide an interval certificate for \(f_1'\) on \((c_1,d_1)\) or for \(y_2(d_1)\). These are the only two numerical-analysis targets for the next stage.
 
 ## Reproduction
 
-Run the first-factor CDF certificate package first to generate the 100-mode interval spectrum:
+First run the first-factor CDF certificate package to generate the 100-mode interval spectrum:
 \`../first-factor-T1/cdf-sign-certificate-100-mode/run_all.sh\`.
 
-Then run:
-\`python diagnose_T2_convergence.py\`.
+Then run the T2 package:
+\`./run_all.sh\`.
 
-The calculation uses the certified 100-mode conditional eigenvalue intervals, long-double arithmetic, and sequential exponential-factor convolution. Mode truncation and time-step refinement are reported separately. This is a finite-mode diagnostic, not an infinite-spectrum proof.
+The calculation uses the certified conditional eigenvalue intervals, long-double arithmetic, sequential exponential-factor convolution, and independent Simpson quadrature. Mode truncation and time-step refinement are reported separately. This is a finite-mode diagnostic, not an infinite-spectrum proof.
