@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-We study the zero structure of the difference between the two cumulative boundary-capture probabilities in one-dimensional three-layer Fick--Robin diffusion. At an equal-resistance benchmark, an exact first-mode transformation and strict log-concavity of a derivative-response ratio prove exactly one simple reversal, with a certified crossing-time bracket. The same method gives a uniform at-most-two-zero theorem, including tangencies, on an explicit six-dimensional parameter box. The static resistance imbalance identifies the one--two crossing transition and the logarithmic escape of the late root. In other parameter regions, we certify a finite-time three-crossing benchmark and construct two distinct late-time mechanisms: one combines an early crossing with a pair of arbitrarily late crossings, while the other places all three reversals after any prescribed cutoff. A general spectral-cancellation theorem characterizes the low-order coefficient degeneracy and parameter-rank condition behind such late zeros. A uniform two-layer estimate establishes three layers as the minimum for arbitrarily late triple reversals in the fixed-midpoint, equal-Robin class.
+We develop a zero-counting theory for the difference of the two cumulative boundary-capture probabilities in one-dimensional three-layer Fick--Robin diffusion. The central contribution is a pair of complementary mechanisms that control physical capture-order reversals: strict log-concavity of a first-mode derivative-response ratio gives robust local zero bounds, while cancellation of successive low-order spectral coefficients generates multiple reversals at arbitrarily late times. At an equal-resistance benchmark, the first mechanism proves exactly one simple reversal and certifies its time in a narrow interval. It also yields a uniform at-most-two-zero theorem, including tangencies, on an explicit six-dimensional parameter box. The static resistance imbalance identifies the transition between one and two crossings and determines the logarithmic escape of the late root. Away from this local regime, we certify a finite-time three-crossing example and establish two distinct late-time constructions: one retains an early crossing and creates two arbitrarily late crossings, while the other places all three reversals beyond any prescribed cutoff. We formulate a general spectral-cancellation criterion in terms of low-mode degeneracy, parameter-map rank, spectral gaps, and uniform tail bounds. Finally, a uniform two-layer estimate proves that three layers are minimal for arbitrarily late triple reversals within the midpoint-source, equal-Robin class. The results connect exact spectral analysis, shape-constrained zero counting, parameter-space geometry, and finite-time capture allocation.
 \end{abstract}
 
 \noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
@@ -45,6 +45,26 @@ encodes their temporal ordering. A zero is a capture-order tie; a simple sign-ch
 Transfer matrices, resolvents, and Sturm--Liouville expansions provide the natural framework for diffusion in layered intervals. These methods have been developed for partitioned first-passage problems and multilayer transport, while encounter-based formulations describe partially reactive boundaries through boundary local times \citep{FroembergHoefling2021,Bressloff2023,Grebenkov2020,Grebenkov2022,Bressloff2022Brownian,Bressloff2025}. Classical log-concavity results for diffusion passage times and convolution classes provide further shape-theoretic context \citep{Keilson1971,SaumardWellner2014}. Here the target quantity is the zero structure of the difference of two cumulative boundary-capture responses.
 
 For a three-layer Fick--Robin system, the same first-mode transformation leads to two complementary mechanisms. Near an equal-resistance benchmark, an exact derivative-response ratio and its strict log-concavity control the number of crossings. At other parameter values, low-order coefficients in the physical spectral expansion can cancel, allowing several reversals to move to arbitrarily late times. These mechanisms describe distinct regions of the same parameter-dependent diffusion problem.
+
+The main mathematical contributions are as follows.
+\begin{enumerate}
+\item \textbf{A shape-theoretic zero-counting method for cumulative capture.}
+We construct an exact first-mode derivative-response ratio and prove its strict log-concavity. Combined with a two-stage Rolle reduction, this converts a functional shape constraint into a bound on the number of zeros of the physical cumulative-capture difference, with multiplicities and tangencies included.
+
+\item \textbf{A certified local theory and an exact crossing benchmark.}
+The method proves exactly one simple reversal at the equal-resistance benchmark and gives a uniform at-most-two-zero theorem on a six-dimensional continuous parameter box. The zero-frequency resistance imbalance supplies a geometric coordinate for the one--two crossing transition, while the late crossing obeys a logarithmic escape law near the static-balance surface.
+
+\item \textbf{Constructive finite and arbitrarily late multiple reversals.}
+We certify a three-crossing parameter point and give two different late-time constructions. The first preserves an early reversal and creates a pair of later reversals; the second places three physical reversals beyond any prescribed time. These constructions identify concrete low-mode cancellation patterns in the physical spectral expansion.
+
+\item \textbf{A general spectral-cancellation principle.}
+We formulate a parameter-dependent theorem relating the number of zeros that can escape to infinity to the number of consecutive low-order spectral coefficients that vanish and to the rank of their coefficient map. The result makes explicit the regularity, spectral-gap, and tail assumptions needed for the interpolation and zero-persistence argument.
+
+\item \textbf{A layer-count obstruction.}
+For the stated midpoint-source, equal-Robin, compact-positive two-layer class, we prove a uniform late-time sign bound. Together with the three-layer construction, this establishes three layers as the minimum for arbitrarily late triple reversals within that class.
+\end{enumerate}
+
+The contributions are linked by a common physical observable, \(\Delta_{\rm cap}(t)\), but rely on two different mathematical controls. The first-mode shape theory constrains crossings in a robust parameter region; spectral cancellation explains how additional crossings emerge near specially tuned parameter sets. This distinction is central to the organization of the results.
 
 We first prove exactly one simple reversal at the benchmark
 \[
@@ -856,6 +876,15 @@ Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, an
 
 The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to zero inside the compact parameter set: the static imbalance and transient coefficients vanish at the same first order in their product, while the normalized spectral tail decays uniformly. The complete estimate is supplied in Supplementary Material II.
 \section{Discussion}
+
+\subsection{Mathematical contribution and conceptual synthesis}
+\label{subsec:contribution-synthesis}
+
+The principal advance is a unified description of the zero structure of a physical cumulative observable in a layered diffusion system. The analysis supplies two complementary zero-control mechanisms. In the first, a first-mode transformation exposes a derivative-response ratio whose strict log-concavity constrains its level sets; a two-stage Rolle argument transfers this shape information to the zero count of \(\Delta_{\rm cap}\). This yields both an exact one-crossing benchmark and a continuous-parameter upper bound. In the second, the spectral expansion is used constructively: tuning the static term and successive modal coefficients creates a rescaled limiting exponential sum with prescribed simple zeros. The parameter-rank condition makes these spectral cancellations accessible through nearby physical material parameters.
+
+Several consequences follow from this synthesis. The static resistance imbalance organizes the transition between one and two crossings and sets the scale for the late-root escape. The spectral-cancellation theorem explains the number of low modes that must be tuned to place a chosen number of zeros at late times. The two-layer obstruction identifies a structural limit of the corresponding two-layer class, while the three-layer examples attain the late multiple-crossing behavior. These results turn crossing count and crossing time into analytically controlled characteristics of the transient capture process.
+
+The scope of each statement is specified by its parameter hypotheses: the six-dimensional Q1 result is an at-most-two theorem on its certified box; the finite three-crossing and late-time constructions are established at their respective parameter sets and neighbourhoods; and the layer-minimality statement applies to the compact-positive midpoint-source, equal-Robin two-layer class. The physical interpretation below identifies measurable finite-time yield and allocation observables associated with the mathematical theory.
 
 The results identify two distinct controls on cumulative capture order. Near the equal-resistance benchmark, the first-mode transformation converts the physical comparison into a level-set problem for a strictly log-concave derivative-response ratio. This gives exactly one reversal at the central point and a uniform two-zero bound throughout \(\mathcal Q_1\). The static resistance difference provides the normal coordinate for the one--two transition, and the late root escapes logarithmically as that coordinate approaches zero from the two-crossing side.
 
