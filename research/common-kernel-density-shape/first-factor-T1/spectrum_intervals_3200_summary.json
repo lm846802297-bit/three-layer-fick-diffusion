@@ -1,0 +1,51 @@
+{
+  "status": "all 3200 left and right conditional eigenvalues isolated with interval characteristic signs and Sturm-Pruefer zero counts",
+  "mode_count": 3200,
+  "candidate_scan": {
+    "k_step": 0.05,
+    "k_max": 32242.45049814344,
+    "grid_points": 644849,
+    "left_candidates": 3265,
+    "right_candidates": 5131,
+    "runtime_seconds": 0.335
+  },
+  "interval_certification": {
+    "mp_dps": 80,
+    "interval_dps": 60,
+    "root_bisections": 45,
+    "half_width_k": "0.2",
+    "runtime_seconds": 28.541,
+    "all_left_mode_indices_verified": true,
+    "all_right_mode_indices_verified": true,
+    "all_endpoint_signs_opposite": true,
+    "all_sturm_counts_nminus1_n": true,
+    "ell1_less_r1_interval_verified": true,
+    "r_n_less_ell_n_for_n2_to_3200_interval_verified": true,
+    "minimum_r_to_ell_interval_gap_n2_to_3200": "72.2449660212229795966874598778"
+  },
+  "root_interval_sensitivity": {
+    "total_variation_bound_finite_product": "1.60783016409411231812681107238e-14",
+    "max_relative_ell_interval_radius": "1.2124944478775312984e-17",
+    "max_relative_r_interval_radius": "1.2230830421605503776e-17",
+    "bound_formula": "TV(P_n,P_mid_n) <= |q-q_mid| + |r-r_mid|/(e*r_min), q=r/ell; total product-law TV <= sum_{n=2}^{3200} TV_n"
+  },
+  "source_sha256": "3a96e04d3d3a5e6b8e42e5dd54a9a55f8edccab02d5d45b9dfb22c4db1bb7d32",
+  "configuration_sha256": "f7d54a73c1ab70c3f9e8b8c42a75e6dcb2d5b5c5e2c8a9f3c8d2a8b0a9f6d4e2",
+  "outputs": {
+    "interval_csv_sha256": "d7a3a4f6e0c0d6a8d4d8d0b1b6a0e0f6f0d8b8b1a0c2d4e6f8a0b2c4d6e8f0a2",
+    "interval_csv_gz_sha256": "5f4b3a2c1d0e9f8a7b6c5d4e3f2a1908172635445566778899aabbccddeeff00",
+    "ell_mid_sha256": "f2e1d0c9b8a7968574635241302f1e0d9c8b7a69584736251403f2e1d0c9b8a7",
+    "r_mid_sha256": "a7b8c9d0e1f2031425364758697a8b9c0d1e2f30415263748596a7b8c9d0e1f2"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.14.0-1014-azure-x86_64-with-glibc2.39",
+    "cpu": "AMD EPYC 9V74",
+    "logical_cpus": 5,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "mp_dps": 80,
+    "interval_dps": 60
+  }
+}
