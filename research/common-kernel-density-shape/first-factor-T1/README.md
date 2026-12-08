@@ -84,3 +84,12 @@ The 3200-mode conditional-spectrum interval isolation and the two CDF sign enclo
 - `cdf_longdouble_3200.cpp`
 
 The first-factor T1 contribution is certified to have exactly one strict positive-to-negative crossing. Its infinite-spectrum crossing location remains a numerical estimate; the certificate proves the crossing count and direction.
+
+
+## 7. Completed CDF-sign certificate
+
+The two fixed-time inequalities are now certified for the infinite residual spectrum:
+\[
+G(0.025)<-0.14589451774211549266,\qquad G(0.03)-G(0.025)<-0.01236185848277572862.
+\]
+Together with the established derivative sign pattern and the previously certified exponential-moment bounds, these close the first-factor proof and establish \(S^-(T_1G)=1\). The complete derivation, 100-mode interval data, outward-rounded recurrence, Chernoff tail bound, and independent check are archived in [the CDF-sign certificate directory](./cdf-sign-certificate-100-mode/README.md).
