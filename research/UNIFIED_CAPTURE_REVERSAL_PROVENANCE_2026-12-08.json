@@ -264,5 +264,21 @@
     "conclusion": "F has at most two distinct positive zeros, including tangencies",
     "proof": "strict concavity bounds roots of r=1 by two; first Rolle step bounds zeros of H; integrating-factor derivative gives second Rolle step for F",
     "status_note": "general criterion; model-specific factorization and curvature hypotheses are verified in the three-layer application"
+  },
+  "supplement_structure": {
+    "status": "reorganized with guide, S1-S18 numbering, stable section labels, and explicit main-text cross-references",
+    "relation": "proof-and-certification companion to the main article; not a second independent paper",
+    "sections": {
+      "S1-S2": "half-interval spectra, Green function, Wronskian normalization, exact spectral factorization",
+      "S3-S7": "curvature identities, reverse-hazard estimates, exact-one refinement, interval arithmetic",
+      "S8": "six-dimensional Q1 robustness certificate",
+      "S9-S11": "finite-three, late-pair, and late-triple constructions",
+      "S12": "full proof of main Theorem 2.2",
+      "S13": "full two-layer obstruction and three-layer minimum proof for main Theorem 12.1",
+      "S14-S17": "physical/auxiliary zero distinction and parameter/spectral sensitivities",
+      "S18": "integrated provenance ledger"
+    },
+    "main_text_cross_references": "generic Supplementary Material references replaced by specific S-section references",
+    "latest_build_status": "pending"
   }
 }
