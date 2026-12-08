@@ -83,32 +83,32 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48023422011,
-    "workflow_run_number": 241,
-    "head_sha": "7e470f2259f5a46627da167d74c5f77a88eca451",
+    "workflow_run_id": 48037741518,
+    "workflow_run_number": 246,
+    "head_sha": "ed158637bcb8bff37adb8fb396afcca86a8ab518",
     "conclusion": "success",
-    "artifact_id": 16150387928,
-    "artifact_zip_sha256": "7dd3d1da50738add551fe7477aedfb21ac9664ada87da37cbcedf8b892641fad",
-    "main_pdf_sha256": "676a5c58bd7625dd17a0dd11dcafcf8c796bf3ec4e99193a97ff59334889b7eb",
-    "supplement_pdf_sha256": "c13de803fb9a0ee1cf5150c507430336ca10ea3721e257a3724685254f7e18e1",
+    "artifact_id": 16155494552,
+    "artifact_zip_sha256": "fc833ae0f242a06799fac11e4fb36dcb81631f20fff2e55b21f08aeddf1f99e5",
+    "main_pdf_sha256": "ff84f6467cd85eb6d789db37d2e23dd70cea2e726f885321a7400383725c0944",
+    "supplement_pdf_sha256": "67402844b6fff9386bafd95d3f0ec560e20fa39a78458cc5bac45d7c3a94ec98",
     "main_pdf_pages": 20,
-    "supplement_pdf_pages": 29,
+    "supplement_pdf_pages": 33,
     "page_size": "A4",
-    "text_extraction": "passed; no unresolved ?? markers; main cross-references render as S1-S18",
+    "text_extraction": "passed; no unresolved ?? markers in either PDF; S1-S18 headings extracted in order",
     "cross_document_links": {
       "expected": 14,
       "verified": 14,
       "unresolved": 0,
       "mechanism": "xr-hyper externaldocument; launch actions target robin_capture_crossings_supplement.pdf named section anchors",
-      "target_check": "all 14 links resolve to the matching S-section page in the companion PDF"
+      "target_check": "all 14 remote-GoTo links resolve to the matching S-section named destination in the companion PDF"
     },
     "supplement_sections": {
       "expected": 18,
       "verified": 18,
       "numbering": "S1-S18 in order"
     },
-    "visual_inspection": "passed. Main pages 1, 4, 7, 9, 11, 14-16, 19-20 and Supplementary pages 1-2, 18-21, 29 inspected. The guide, section numbering, mathematical displays, cross-reference placements, two-layer proof, physical interpretation, and references are legible with no clipping or overflow.",
-    "artifact_download": "robin-final-submission-package.zip; SHA-256 independently checked against GitHub artifact digest"
+    "visual_inspection": "passed. Supplementary pages 7-8 (X-component proof), 14-15 (Q1 moving-threshold endpoint), 18-22 (late pair and late triple), 23 (S12), 25 (S13), 27 (S15), 30 (S17), and 32-33 (S18/references) inspected; no clipping or overflow.",
+    "artifact_download": "robin-manuscript-pdfs-run246.zip; downloaded ZIP SHA-256 independently matches GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -173,7 +173,7 @@
     "normal_coordinate": "slow-layer width z_slow; partial_z_slow d_infinity = -(D2^-1-D1^-1)/(R_L+R_R) != 0 at static tie",
     "weighted_tail": "sum_{n>=3}|c_n|g_n^2 exp(-(g_n-g_2)T0) < 1.590e-5 < 3.9664 < c2*g2^2",
     "construction": "choose c1=-epsilon along tie, then d_infinity=-delta transversely; explicit sign inequalities give G(T1)<0<G(T1+L), G(infinity)=-infinity",
-    "upper_bound": "G''<0 for t>=T0 when d_infinity<0, so at most two late zeros",
+    "upper_bound": "(partial_t+lambda_1)partial_t Delta_cap<0 for t>=T0 in a sufficiently small parameter neighbourhood; Z=e^(lambda_1 t)Delta_cap' is strictly decreasing, so there are at most two distinct late zeros, and the constructed pair is simple",
     "main_result": "one persistent early crossing plus exactly two simple crossings after any prescribed cutoff"
   },
   "writing_audit": {
@@ -240,7 +240,7 @@
       "general rank-controlled spectral-cancellation theorem under explicit gap and tail assumptions",
       "two-layer obstruction and three-layer minimum in the stated class"
     ],
-    "status": "integrated; static structure, references, labels, and environments checked; fresh build pending"
+    "status": "integrated; static structure, references, labels, and environments checked; proof-integration build #246 passed"
   },
   "paper_architecture": {
     "stages": [
@@ -262,10 +262,10 @@
     "status": "frozen submission package built and inspected"
   },
   "independent_review_status": {
-    "status": "ready for independent mathematical review",
+    "status": "author-side proof integration complete; ready for independent mathematical review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "The manuscript package is frozen for review; merge to main remains gated on independent reviewer sign-off."
+    "note": "PR #12 remains open; merge to main remains gated on independent reviewer sign-off. The current PDF package is the run #246 proof-integration build."
   },
   "filtered_response_zero_count": {
     "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
@@ -302,12 +302,12 @@
       "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
       "status": "14/14 links verified against the corresponding S-section named destinations in the final companion PDF"
     },
-    "latest_ci_run": 48021573382
+    "latest_ci_run": 48037741518
   },
-  "latest_build_status": "fresh CI build pending after proof integration in S4, S8, S10 and S11",
+  "latest_build_status": "success: proof integration in S4, S8, S10 and S11 compiled, extracted, visually inspected, and cross-document links verified",
   "proof_integration_revision": {
     "date": "2026-12-08",
-    "status": "source proof integration committed; fresh CI build pending",
+    "status": "integrated, compiled and visually inspected; GitHub Actions run #246 passed",
     "manuscript_sections": {
       "S4": "analytic X-component curvature identity and score-sign deduction",
       "S8": "Q1-specific moving-threshold endpoint curvature bound, including P_R'' and log(P_L) terms",
@@ -345,6 +345,12 @@
         "-0.012390298255208309",
         "-0.012390298255208308"
       ]
-    }
+    },
+    "source_commit": "ed158637bcb8bff37adb8fb396afcca86a8ab518",
+    "build_run_id": 48037741518,
+    "build_run_number": 246,
+    "supplement_pdf_sha256": "67402844b6fff9386bafd95d3f0ec560e20fa39a78458cc5bac45d7c3a94ec98",
+    "main_pdf_sha256": "ff84f6467cd85eb6d789db37d2e23dd70cea2e726f885321a7400383725c0944",
+    "artifact_zip_sha256": "fc833ae0f242a06799fac11e4fb36dcb81631f20fff2e55b21f08aeddf1f99e5"
   }
 }

@@ -67,3 +67,48 @@ The main manuscript is the self-contained research narrative and statement of th
 This package is frozen for independent mathematical review. PR #12 remains open and is not merged to `main`. Independent reviewer sign-off remains the merge gate. The submitted Journal of Statistical Physics manuscript remains separate and unchanged.
 
 The manifest update is a post-build provenance commit only. No manuscript, supplement, bibliography, or workflow source changes after compiled commit `da03fbba74372da2bddb70ffe3fed3ececeaa476`.
+
+
+## Superseding proof-integration freeze — run #246 (2026-12-08)
+
+The earlier source freeze at commit \`da03fbba74372da2bddb70ffe3fed3ececeaa476\` and build run #244 is superseded by this proof-integration build. The main manuscript source remains unchanged; the Supplementary Material now contains the completed author-side derivations in S4, S8, S10 and S11.
+
+**Compiled source commit:** \`ed158637bcb8bff37adb8fb396afcca86a8ab518\`
+
+| Source | Git blob SHA |
+|---|---|
+| \`manuscript/robin_capture_crossings.tex\` | \`ca19be29cfc226cb64552b0800eb2c505c497b8b\` |
+| \`manuscript/robin_capture_crossings_supplement.tex\` | \`1398419578119ca06232f2f9aa03e5782b57c9c7\` |
+| \`manuscript/robin_capture_crossings.bib\` | \`966fba352d5738ea1038c97e45936e8e7234e01a\` |
+
+### Build and PDF fingerprints
+
+- GitHub Actions run: **#246**, ID \`48037741518\`
+- Conclusion: **success**
+- Artifact ID: \`16155494552\`
+- Artifact ZIP SHA-256: \`fc833ae0f242a06799fac11e4fb36dcb81631f20fff2e55b21f08aeddf1f99e5\`
+
+| Document | Pages | SHA-256 |
+|---|---:|---|
+| Main manuscript | 20 | \`ff84f6467cd85eb6d789db37d2e23dd70cea2e726f885321a7400383725c0944\` |
+| Supplementary Material | 33 | \`67402844b6fff9386bafd95d3f0ec560e20fa39a78458cc5bac45d7c3a94ec98\` |
+
+Both PDFs are A4. The 18-section S1–S18 structure is preserved.
+
+### Mathematical and document acceptance checks
+
+- [x] S4 contains the analytic identity for \(h_Xh_X''-(h_X')^2\) and the deduction \(R_X<0\).
+- [x] S8 contains the Q1-specific moving-threshold endpoint estimate, including the \(P_R''\) bound and the logarithmic-curvature bound for \(P_L\).
+- [x] S10 derives \((\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}<0\) from the weighted second-mode tail inequality and obtains the two-zero Rolle bound.
+- [x] S11 derives \(\operatorname{rank}D(d_\infty,c_1,c_2)=3\) from the Krawczyk system and writes the exact sign of the weighted three-mode operator.
+- [x] Supplementary section headings are S1–S18 in order.
+- [x] All **14/14** main-to-supplement remote-GoTo links resolve to their matching named section destinations.
+- [x] No unresolved \`??\` markers occur in either PDF.
+- [x] The revised proof pages 7–8, 14–15, 18–22 and representative later sections 23, 25, 27, 30 and 32–33 were visually inspected; no clipping or overflow was found.
+- [x] Downloaded artifact SHA-256 matches the GitHub Actions artifact digest.
+
+### Review status
+
+The author-side proof integration and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision. The Journal of Statistical Physics manuscript remains separate and unchanged.
+
+The provenance update following this freeze records the exact run #246 artifact and PDF fingerprints. It changes only research metadata; the compiled manuscript and supplement sources remain those of commit \`ed158637bcb8bff37adb8fb396afcca86a8ab518\`.
