@@ -368,6 +368,84 @@ The asymptotic argument uses the full infinite spectral sequence and is independ
 
 ## 7. The remaining bridge: Lévy-density variation to law variation
 
+## 8. The derivative kernel and a conditional single-crossing lemma
+
+Write the interpolation law as \(\bar\rho(ds)=h(s)\,ds\) on \(s>0\), and define
+\[
+g_x(t)=(e^{-x\cdot}*\bar\rho)(t)
+=\int_0^t e^{-x(t-s)}h(s)\,ds.
+\]
+The derivative kernel is
+\[
+\boxed{
+H(t,x)=\partial_tg_x(t)
+=h(t)-x\int_0^t e^{-x(t-s)}h(s)\,ds.
+}
+\tag{25}
+\]
+It satisfies
+\[
+\mathcal L_t[H(\cdot,x)](p)
+=\frac{p}{p+x}\widehat{\bar\rho}(p),
+\qquad
+\sigma(t)=-P_R\int_0^\infty\frac{\eta(dx)}xH(t,x)
+\]
+for equal branch probabilities, interpreted distributionally where needed.
+
+### Lemma 2 (one time crossing for each spectral parameter)
+
+Assume \(h\in C^1(0,\infty)\), \(h>0\), and \(h'(t)<0\). For fixed \(x>0\), define
+\[
+z_x(t)=\frac{xg_x(t)}{h(t)}.
+\]
+Then
+\[
+z_x'(t)=x(1-z_x(t))-z_x(t)\frac{h'(t)}{h(t)}.
+\]
+At any point where \(z_x(t)=1\),
+\[
+z_x'(t)=-\frac{h'(t)}{h(t)}>0.
+\]
+Since \(z_x(0+)=0\) whenever \(h(t)\) has the benchmark \(t^{-1/2}\)-type singularity, the function \(z_x\) can cross the level one at most once, and only from below to above. Therefore \(H(t,x)=h(t)[1-z_x(t)]\) has at most one sign change in \(t\), from positive to negative.
+
+### Lemma 3 (one spectral crossing for each time)
+
+Under the same assumptions, fix \(t>0\), set
+\[
+G_t(u)=\frac{h(t-u)}{h(t)},\qquad 0<u<t,
+\]
+and
+\[
+R_t(x)=\frac{xg_x(t)}{h(t)}
+=x\int_0^t e^{-xu}G_t(u)\,du.
+\]
+Because \(h\) is decreasing, \(G_t'(u)\ge0\). Integration by parts gives
+\[
+e^{xt}[R_t(x)-1]
+=-G_t(t-)+\int_0^t e^{x(t-u)}G_t'(u)\,du,
+\]
+provided the endpoint term is interpreted by a limit if \(h(0+)=\infty\). The right-hand side is nondecreasing in \(x\), since its derivative is
+\[
+\int_0^t(t-u)e^{x(t-u)}G_t'(u)\,du\ge0.
+\]
+Thus \(R_t(x)-1\), and hence \(H(t,x)\), has at most one sign change as \(x\) increases, from positive to negative.
+
+These lemmas establish a row-wise and column-wise single-crossing property for \(H\), conditional on monotone decrease of the interpolation density \(h\). They do not establish TP2 or a general \(m+1\) variation-diminishing theorem for \(H\). Single-crossing of rows and columns alone is weaker than total positivity.
+
+### Benchmark-specific unresolved checks
+
+The Weyl/Tauberian result gives
+\[
+h(t)\sim \frac{11\ell_1}{2r_1\sqrt\pi}\,t^{-1/2},
+\qquad t\downarrow0,
+\]
+so \(h\) is decreasing sufficiently close to zero if the asymptotic expansion can be differentiated with a controlled remainder. Its global monotonicity on \((0,\infty)\) has not yet been established. The next exact check is to derive a Stieltjes or spectral-integral representation for \(h\), or to certify the sign of \(h'\) on a compact interval and combine it with analytic endpoint tails.
+
+The remaining proof chain is therefore:
+1. establish global monotonicity (or a weaker unimodality property) of \(h\);
+2. determine whether the single-crossing kernel \(H(t,x)\) is sign-regular of order two or belongs to a suitable one-sign-change variation-diminishing class;
+3. if not, construct a valid spectral counterexample and replace the \(m+1\) conjecture by a bound that depends on the crossing geometry of \(H\) and \(\eta\).
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
