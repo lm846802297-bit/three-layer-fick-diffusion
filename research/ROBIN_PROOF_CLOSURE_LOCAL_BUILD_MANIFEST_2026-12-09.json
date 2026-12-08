@@ -1,29 +1,26 @@
 {
-  "artifact": "Supplementary S5 weighted-proof local rebuild provenance",
-  "built_at_utc": "2026-12-08T17:50:00Z",
+  "artifact": "Proof-closure source and exact-build status",
+  "built_at_utc": null,
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "revision/proof-closure-2026-12-08",
-    "commit": "207caa981d84dd14f943fca4fb935db0587c16a2",
+    "commit": "22a16c7055a13f9fefb1bd91eefcc256a6bcd35b",
     "manuscript_sources_unchanged_in_metadata_followup": false,
     "files": [
       {
         "path": "manuscript/robin_capture_crossings.tex",
         "git_blob_sha1": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
-        "sha256": null,
-        "bytes": 59879
+        "character_count": 59879
       },
       {
         "path": "manuscript/robin_capture_crossings_supplement.tex",
-        "git_blob_sha1": "2b416e94c27c9fc7df8534778579c5401a2d42a2",
-        "sha256": "67ab39b91c91788a829004351cee0149eea044bbfd60aa8ab4601480bfc2e225",
-        "bytes": 81277
+        "git_blob_sha1": "f54a57f799fda3cf2bc5e3558006a6c00b91d499",
+        "character_count": 90373
       },
       {
         "path": "manuscript/robin_capture_crossings.bib",
         "git_blob_sha1": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
-        "sha256": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55",
-        "bytes": 4082
+        "character_count": 4082
       }
     ]
   },
@@ -39,79 +36,26 @@
     "bibtex_invocation_note": "The system /usr/bin/bibtex symlink was broken; a local PATH shim pointed to the existing /usr/bin/bibtex.original executable. No repository source or system package was changed."
   },
   "build": {
-    "order": [
+    "result": "PENDING_EXACT_SOURCE_BUILD",
+    "required_order": [
       "robin_capture_crossings_supplement.tex",
       "robin_capture_crossings.tex"
     ],
-    "commands": [
+    "required_commands": [
       "latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex",
       "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex"
     ],
-    "result": "SUPPLEMENT_ONLY_PASS",
-    "outputs": [
-      {
-        "path": "robin_capture_crossings.pdf",
-        "status": "not rebuilt against current PR main source",
-        "prior_local_snapshot_sha256": "bceda1bf6d0b6a618c8c22e043108a37613ea5a085391abd22bf2f1abca378a3",
-        "prior_pages": 20
-      },
-      {
-        "path": "robin_capture_crossings_supplement.pdf",
-        "pages": 36,
-        "page_size": "A4",
-        "bytes": 483046,
-        "sha256": "f6b4871eb67cdfbc0a4e1e33d8d80e1e858728a652c1e0b6e48b744030ffad9b",
-        "status": "compiled from exact S5 source blob 2b416e94c27c9fc7df8534778579c5401a2d42a2"
-      }
-    ]
+    "note": "The current GitHub source has been restored to the S18/S19 proof-closure supplement and updated with the complete S5 weighted derivation. The local TeX checkout available in this runtime was an older Library snapshot (its source blob did not match the current GitHub blob), so its 32-page PDF is not an acceptance artifact for this revision. An exact-source build and PDF hash record remain pending."
   },
   "validation": {
-    "main_log": {
-      "latex_errors": 0,
-      "undefined_references": 0,
-      "undefined_citations": 0,
-      "layout_warnings": 0
-    },
-    "supplement_log": {
-      "latex_errors": 0,
-      "undefined_references": 0,
-      "undefined_citations": 0,
-      "underfull_hboxes": 3,
-      "overfull_hboxes": 5,
-      "warning_scope": "Existing warnings remain in the guide and earlier S-sections; no new warning originates in the added S5 weighted derivation."
-    },
-    "cross_references": [
-      {
-        "label": "supp:kappaR-slice",
-        "resolved_as": "S18",
-        "supplement_page": 32
-      },
-      {
-        "label": "thm:kappaR-slice-transition",
-        "resolved_as": "Theorem 8.2",
-        "main_page": 13,
-        "status": "label in current source; main PDF not rebuilt in this local pass"
-      }
-    ],
-    "text_extraction": {
-      "main_pdf_unresolved_question_mark_markers": 0,
-      "main_and_supplement_text_extracted": true,
-      "supplement_pdf_extracted": true,
-      "main_pdf_status": "not rebuilt against current PR source"
-    },
-    "visual_inspection": {
-      "supplement_pages": [
-        9,
-        10,
-        11,
-        32,
-        33,
-        34,
-        35,
-        36
-      ],
-      "result": "New S5 weighted derivation is legible and the S18 section remains correctly laid out. Main PDF visual check belongs to the prior source snapshot and is not claimed as current."
-    }
+    "source_commit": "22a16c7055a13f9fefb1bd91eefcc256a6bcd35b",
+    "source_integrity": "Git blob fingerprints recorded for main, supplement, and bibliography.",
+    "s5_derivation": "Present in exact current supplement source; includes the conditional-delay CDF, weighted identity, global psi_X' sign partition, kernel-ratio domain, integral exchange, and scalar lower bound.",
+    "supplementary_sections": "S18 is the certified kappa_R slice; S19 is the numerical verification summary.",
+    "interval_certificates": "Existing 715-panel certificate and scalar D(0.035)>16.6704063459 reused without rerunning.",
+    "exact_source_latex_compile": "PENDING",
+    "exact_source_pdf_visual_inspection": "PENDING",
+    "central_ci_pr_signal": "SUCCESS (PR-signal workflow only; it does not compile LaTeX PDFs)"
   },
   "related_certificates": {
     "q1_six_dimensional": "PR #9 original certification retained",

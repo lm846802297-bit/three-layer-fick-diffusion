@@ -64,7 +64,7 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
     latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
 
-The current Supplementary Material source (Git blob `2b416e94c27c9fc7df8534778579c5401a2d42a2`) has been rebuilt locally after completing the weighted S5 derivation. It compiles to 36 A4 pages; PDF SHA-256 `f6b4871eb67cdfbc0a4e1e33d8d80e1e858728a652c1e0b6e48b744030ffad9b`. The supplement log has no LaTeX errors or unresolved references/citations; the recorded layout warnings are confined to the guide and earlier S-sections, with none in the new S5 derivation. The main PDF has not been rebuilt against the current PR main source in this pass, so the earlier main PDF is retained only as a prior snapshot. Exact fingerprints and build environment are in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`.
+The exact current source is archived on this branch. The Supplementary Material includes the complete weighted S5 derivation, S18 (the certified one-dimensional right-wall reactivity slice), and S19 (the numerical verification summary). The local TeX checkout available in the current runtime did not match the current GitHub source blob, so its PDF output is not accepted for this revision. Exact-source compilation of the Supplementary Material and main manuscript, followed by PDF text extraction and visual inspection, remains pending. The PR-signal workflow completed successfully but does not build LaTeX PDFs. Source fingerprints and acceptance status are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`.
 
 ## Provenance policy
 
@@ -78,7 +78,7 @@ The proof-closure revision reuses the existing Q1, exact-one, and one-dimensiona
 - General spectral-cancellation theorem: C1 coefficient-map rank, local Lipschitz eigenvalue dependence, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds are explicit; necessity, sufficiency, and the P_m upper bound are proved in the Supplementary Material.
 - Two-layer obstruction: the characteristic derivative, scaled transfer matrices, modal coefficient mixed-derivative estimate, and uniform tail comparison are included in the Supplementary Material.
 - Static source checks: braces and environments are balanced, bibliography keys resolve, and the S18 cross-document label is defined.
-- Current Supplementary Material source: local LaTeX compilation PASS, 36 pages. The new S5 weighted derivation and S18 layout were visually inspected; supplement citations and references resolve. Main manuscript compilation against the current PR source remains to be run. The exact build manifest distinguishes the rebuilt supplement from the prior main-PDF snapshot.
+- Current exact-source LaTeX compilation and PDF visual inspection: pending. The previous local Library snapshot did not match the current GitHub source blob, so its PDF is excluded from acceptance. The central CI PR-signal check passed; it is not a TeX build.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
 PR #34 carries the current proof-closure revision. Earlier PRs remain untouched.
