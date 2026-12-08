@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-In a layered diffusive slab, particles released in the interior are collected by two partially reactive boundaries. The eventual capture split is determined by static transport resistances, whereas the finite-time allocation reflects the competition between diffusion through the layers and surface reaction. We determine how often the cumulative-capture ordering can reverse and how material parameters control the reversal times. We develop two complementary methods: first-mode filtering, which converts strict log-concavity of a derivative-response ratio into uniform zero-count bounds through Rolle's theorem, and spectral cancellation, which uses the rank of the low-mode coefficient map to construct arbitrarily late reversals. For a three-layer Fick--Robin model, the methods yield an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, a resistance-controlled one--two crossing transition, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes that three layers are minimal for arbitrarily late triple reversals within the midpoint-source, equal-Robin class.
+In a layered diffusive slab, particles released in the interior are collected by two partially reactive boundaries. The eventual capture split is determined by static transport resistances, whereas the finite-time allocation reflects the competition between diffusion through the layers and surface reaction. We determine how often the cumulative-capture ordering can reverse and how material parameters control the reversal times. We develop two complementary methods: first-mode filtering, which converts strict log-concavity of a derivative-response ratio into uniform zero-count bounds through Rolle's theorem, and spectral cancellation, which uses the rank of the low-mode coefficient map to construct arbitrarily late reversals. For a three-layer Fick--Robin model, the methods yield an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, a certified resistance-controlled one--two crossing transition on a one-dimensional right-wall reactivity slice, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes that three layers are minimal for arbitrarily late triple reversals within the midpoint-source, equal-Robin class.
 \end{abstract}
 
 \noindent\textbf{Keywords:} cumulative capture; capture-order reversal; layered diffusion; Robin boundary conditions; log-concavity; spectral cancellation; zero counting
@@ -52,9 +52,9 @@ A systematic theory of this zero structure must answer several connected questio
 
 We address these questions by developing two complementary mathematical methods. The first uses a first-mode transformation to express the physical zero problem through a positive ratio of filtered derivative responses. Strict log-concavity of this ratio bounds its level sets, and a two-stage Rolle argument transfers that bound to the zeros of \(\Delta_{\rm cap}\). The second method uses the discrete spectrum of the diffusion operator. When the static contribution and successive low-order modal coefficients can be independently tuned, spectral cancellation produces a rescaled limiting exponential sum. The Chebyshev property of distinct real exponentials then allows simple zeros to be prescribed at arbitrarily late times. The corresponding rank condition connects the mathematical cancellation to independent variations of physical material parameters.
 
-We apply the two methods to a three-layer Fick--Robin model with an internal point release and two reactive boundaries. The results include an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, and a transition between one and two crossings organized by the static resistance imbalance. We also establish a finite three-crossing benchmark and construct realizations with two or three reversals beyond any prescribed time. Finally, a comparison with the two-layer class proves that three layers are necessary for the arbitrarily late triple-crossing construction within the midpoint-source, equal-Robin setting. The paper thus connects measurable finite-time capture allocation to two general mathematical tools for controlling and constructing reversals.
+We apply the two methods to a three-layer Fick--Robin model with an internal point release and two reactive boundaries. The results include an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, and a certified transition between one and two crossings on an explicit one-dimensional right-wall reactivity slice, organized by the static resistance imbalance. We also establish a finite three-crossing benchmark and construct realizations with two or three reversals beyond any prescribed time. Finally, a comparison with the two-layer class proves that three layers are necessary for the arbitrarily late triple-crossing construction within the midpoint-source, equal-Robin setting. The paper thus connects measurable finite-time capture allocation to two general mathematical tools for controlling and constructing reversals.
 
-The paper is organized as follows. Section~2 presents the general filtered-response criterion and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model. Sections~4--7 develop and apply the first-mode shape method, including the exact benchmark and the static-resistance transition. Sections~8--10 give the finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 discusses the physical interpretation and extensions to other transport models.
+The paper is organized as follows. Section~2 presents the general filtered-response criterion and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model. Sections~4--7 develop the first-mode shape method and establish the exact benchmark. Section~8 gives the static-resistance transition and its certified one-dimensional realization. Sections~9--11 present the finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 discusses the physical interpretation and extensions to other transport models.
 
 \section{Mathematical framework for cumulative-capture reversals}
 \label{sec:general-spectral}
@@ -113,7 +113,7 @@ Consider a parameter-dependent spectral signal
 F_\theta(t)=a_0(\theta)+\sum_{n\ge1}a_n(\theta)e^{-\lambda_n(\theta)t},
 \qquad 0=\lambda_0<\lambda_1<\lambda_2<\cdots,
 \]
-with locally continuous spectral data, locally uniform spectral gaps, and polynomial bounds on modal coefficients and their required time derivatives. More precisely, on a parameter neighbourhood of \(\theta_*\), assume
+with locally continuous finite spectral data and locally uniform spectral gaps. More precisely, on a compact parameter neighbourhood of \(\theta_*\), assume
 \[
 \lambda_0(\theta)=0<\lambda_1(\theta)<\lambda_2(\theta)<\cdots,
 \qquad
@@ -121,7 +121,12 @@ with locally continuous spectral data, locally uniform spectral gaps, and polyno
 \qquad
 |a_n(\theta)|\le C(1+\lambda_n(\theta))^p,
 \]
-for fixed \(c,C,\gamma>0\) and \(p\ge0\), with each fixed finite set of spectral data continuous in \(\theta\). Assume also that the gaps \(\lambda_{j+1}(\theta)-\lambda_j(\theta)\), for \(0\le j\le m\), remain uniformly positive, that \(\lambda_0,\ldots,\lambda_m\) are locally Lipschitz in \(\theta\), and that the map of the first \(m\) coefficients is \(C^1\).
+for fixed \(c,C,\gamma>0\) and \(p\ge0\), with the coefficient bound uniform in \(n\) and \(\theta\). For every \(t_0>0\) and integer \(q\ge0\),
+\[
+\sum_{n\ge1}\sup_{\theta,\,t\ge t_0}
+\left|\partial_t^q\bigl(a_n(\theta)e^{-\lambda_n(\theta)t}\bigr)\right|<\infty,
+\]
+since \(\lambda_n^q(1+\lambda_n)^p e^{-t_0\lambda_n}\le C_{t_0,p,q}e^{-t_0\lambda_n/2}\le C'e^{-c t_0 n^\gamma/2}\). Thus the spectral series and every fixed finite time derivative converge locally uniformly for positive time. Assume also that the gaps \(\lambda_{j+1}(\theta)-\lambda_j(\theta)\), for \(0\le j\le m\), remain uniformly positive, that \(\lambda_0,\ldots,\lambda_m\) are locally Lipschitz in \(\theta\), and that the map of the first \(m\) coefficients is \(C^1\).
 
 \begin{theorem}[Spectral cancellation criterion for arbitrarily late zeros]
 \label{thm:general-late-zeros}
@@ -141,9 +146,10 @@ Conversely, if there are parameters \(\theta_k\to\theta_*\) and \(m\) distinct z
 \[
 a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0.
 \]
+Moreover, there exist a neighbourhood \(U\) of \(\theta_*\) and a finite \(T_0\) such that every \(F_\theta\), \(\theta\in U\), has at most \(m\) distinct zeros on \([T_0,\infty)\). The construction above therefore attains the matching local upper bound.
 \end{theorem}
 
-The coefficient map is a \(C^1\) submersion at \(\theta_*\). Hence the inverse-function theorem supplies a local parameter section on which \(a_0,\ldots,a_{m-1}\) are independent coordinates. The full necessity and sufficiency proof is given in Supplementary Section~\ref{S-supp:spectral-cancellation}.
+The coefficient map is a \(C^1\) submersion at \(\theta_*\). Hence the inverse-function theorem supplies a local parameter section on which \(a_0,\ldots,a_{m-1}\) are independent coordinates. Supplementary Section~\ref{S-supp:spectral-cancellation} proves necessity, constructs the prescribed simple zeros, and establishes the matching local upper bound.
 
 
 \section{Application: three-layer Fick--Robin diffusion model}
@@ -737,6 +743,41 @@ Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\). If the positive zeros of \(\Delta_{\rm
 The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives the stated count and simplicity.
 \end{proof}
 
+
+\begin{theorem}[Certified one--two transition on a right-wall reactivity slice]
+\label{thm:kappaR-slice-transition}
+Fix
+\[
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),\qquad
+(w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
+\qquad x_0=\frac12,\qquad \kappa_L=4,
+\]
+and vary only
+\[
+\kappa_R\in[4-10^{-12},\,4+10^{-12}].
+\]
+Every positive-time zero of \(\Delta_{\rm cap}(t;\kappa_R)\) is simple, and
+\[
+N_{\rm cross}(\kappa_R)=
+\begin{cases}
+2,&4-10^{-12}\le\kappa_R<4,\\
+1,&4\le\kappa_R\le4+10^{-12}.
+\end{cases}
+\]
+Here \(N_{\rm cross}\) counts distinct positive-time zeros. The first zero obeys
+\[
+0.064111054441320<\tau_1(\kappa_R)<0.064111054441790.
+\]
+For \(\kappa_R<4\), the second zero satisfies \(t_2>1\).
+\end{theorem}
+
+The proof combines a 715-panel interval certificate for the filtered-response ratio, a uniform simple first-crossing enclosure, and a first-mode spectral-tail estimate proving
+\(\Delta_{\rm cap}(1)<0\) and \(\Delta_{\rm cap}'(t)>0\) for \(t\ge1\). The static imbalance on this slice is
+\[
+d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
+\]
+so its zero at \(\kappa_R=4\) separates the one- and two-crossing regimes. The complete interval ledger and proof are given in Supplementary Section~\ref{S-supp:kappaR-slice}.
+
 The static-tie set \(\mathcal S=\{\theta:d_\infty(\theta)=0\}\) is a smooth codimension-one hypersurface with equation
 \begin{equation}
  \frac1{\kappa_R}
@@ -844,7 +885,7 @@ There is an open neighbourhood of this critical point in which exactly one sign-
 For every prescribed cutoff \(T>0\), parameters can be chosen in this neighbourhood so that exactly two additional simple reversals occur after \(T\). When both occur, the total is exactly three.
 \end{theorem}
 
-The late upper bound follows by differentiating \(G=e^{\lambda_1t}\Delta_{\rm cap}\) twice and comparing the positive second-mode contribution with the complete higher-mode tail. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The certified strict concavity \(G''<0\) for \(t\ge1/2\) gives exactly two simple late zeros. The quantitative sign choices and tail margin are given in Supplementary Section~\ref{S-supp:late-pair}.
+The late upper bound follows from the filtered operator \(\mathcal P_2=(\partial_t+\lambda_1)\partial_t\). The second-mode weighted tail estimate gives \(\mathcal P_2\Delta_{\rm cap}<0\) for \(t\ge1/2\), so \(Z(t)=e^{\lambda_1t}\Delta_{\rm cap}'(t)\) is strictly decreasing. Hence \(\Delta_{\rm cap}\) has at most two late zeros. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The monotonicity of \(Z\) makes the two constructed late zeros simple and excludes further late zeros. The quantitative sign choices and tail margin are given in Supplementary Section~\ref{S-supp:late-pair}.
 
 \section{Three reversals all occurring arbitrarily late}
 \label{sec:late-triple}
@@ -926,13 +967,16 @@ d_\infty=\Delta_{\rm cap}(\infty)
 =\frac{\mathcal R_R-\mathcal R_L}
 {\mathcal R_R+\mathcal R_L}.
 \]
-Within the certified six-dimensional neighbourhood \(\mathcal Q_1\), this static imbalance organizes the transition between one and two reversals. The equal-resistance benchmark has one finite-time reversal and equal eventual capture at the two faces. On the \(d_\infty>0\) side, a second, upward reversal occurs as the long-time capture approaches its positive limiting imbalance; on the \(d_\infty\leq0\) side, the late branch remains below zero and only the early reversal occurs. Near the static-balance surface, the second crossing obeys
+On the certified six-dimensional box \(\mathcal Q_1\), the static imbalance fixes the sign of the eventual capture difference, while the uniform first-mode theorem supplies the at-most-two-zero bound. The exact one--two count has been certified on the right-wall reactivity slice of Theorem~\ref{thm:kappaR-slice-transition}. There,
 \[
-t_2(s)=\frac{1}{\lambda_0}
-\log\frac{a_0}{cs}+o(1),
-\qquad d_\infty(\theta(s))=cs+O(s^2),\quad s\downarrow0.
+d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
 \]
-A small positive resistance imbalance can therefore postpone the recovery of the eventual capture advantage to a very late time. The logarithmic scale is set by the slowest relaxation rate \(\lambda_0\).
+and the second crossing exists precisely for \(\kappa_R<4\). As the static tie is approached from that side, it obeys
+\[
+t_2(\kappa_R)=\frac{1}{\lambda_{1,0}}
+\log\frac{24a_{1,0}}{4-\kappa_R}+o(1).
+\]
+Here \(a_{1,0}=c_1(\kappa_R=4)>0\) and \(\lambda_{1,0}=\lambda_1(\kappa_R=4)\). A small positive resistance imbalance therefore postpones the recovery of the eventual capture advantage to a very late time. The logarithmic scale is set by the slowest relaxation rate \(\lambda_{1,0}\).
 
 The finite three-crossing benchmark shows how transient transport contains information beyond the static resistance balance. In that example \(d_\infty<0\), yet the cumulative capture ordering reverses three times before approaching its negative long-time limit. The final split fixes the eventual winner, while the intermediate ordering is shaped by the full spectrum and by the different diffusion and reaction timescales. This distinction is central to finite-time collection: two structures with the same eventual allocation can have different histories of which face leads during operation.
 
