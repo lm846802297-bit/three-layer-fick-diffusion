@@ -278,7 +278,8 @@
       "S14-S17": "physical/auxiliary zero distinction and parameter/spectral sensitivities",
       "S18": "integrated provenance ledger"
     },
-    "main_text_cross_references": "generic Supplementary Material references replaced by specific S-section references",
+    "main_text_cross_references": "explicit literal S-section numbers are used because the main manuscript and Supplementary Material are compiled as separate LaTeX documents; this avoids unresolved cross-document \\ref placeholders",
     "latest_build_status": "pending"
-  }
+  },
+  "latest_build_status": "fresh build pending after replacing cross-document references with explicit S-section numbers"
 }
