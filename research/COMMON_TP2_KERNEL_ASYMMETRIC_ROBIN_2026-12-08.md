@@ -1,0 +1,321 @@
+# A spectral-minimum common-kernel factorization for asymmetric two-sided Robin diffusion
+
+**Status:** theorem development / exploratory research note, 2026-12-08  
+**Scope:** one-dimensional regular diffusion in natural scale, with two partially absorbing Robin boundaries  
+**Manuscript policy:** this note does not modify the frozen Journal of Statistical Physics submission or the current three-layer Fick--Robin manuscript.
+
+## 1. Main finding
+
+A common positive kernel can be constructed for the two conditional boundary-capture time distributions even when the left and right media are different and their subinterval spectra cross.
+
+The construction uses the pointwise minimum of the two conditional subinterval eigenvalue sequences. It removes the global spectral-ordering assumption that was used in the earlier one-sided delay factorization.
+
+Let
+\[
+0<y<L,
+\]
+and consider the natural-scale diffusion
+\[
+\partial_t p(x,t)=\frac{1}{m(x)}\,\partial_x^2p(x,t),
+\qquad 0<x<L,
+\]
+with \(m\in L^\infty(0,L)\) and
+\[
+0<m_-\le m(x)\le m_+<\infty.
+\]
+The backward Robin conditions are
+\[
+u'(0)=a u(0),\qquad -u'(L)=b u(L),\qquad a,b>0.
+\]
+A particle is released at \(y\). Let \(P_L,P_R\) be its eventual left and right absorption probabilities, and let \(T_L,T_R\) be the corresponding capture times conditional on the absorbing side.
+
+Define three positive Sturm--Liouville spectra:
+
+- \(\lambda_n\): full interval \([0,L]\), Robin--Robin;
+- \(\ell_n\): left interval \([0,y]\), Robin at \(0\), Dirichlet at \(y\);
+- \(r_n\): right interval \([y,L]\), Dirichlet at \(y\), Robin at \(L\).
+
+All sequences are indexed increasingly, starting at \(n=1\).
+
+The normalized conditional capture-time transforms are
+\[
+\mathbb E(e^{-pT_L}\mid L)
+=\prod_{n=1}^{\infty}
+\frac{1+p/r_n}{1+p/\lambda_n},
+\qquad
+\mathbb E(e^{-pT_R}\mid R)
+=\prod_{n=1}^{\infty}
+\frac{1+p/\ell_n}{1+p/\lambda_n}.
+\tag{1}
+\]
+These are the canonical-product representations obtained from the endpoint resolvent and the full Robin characteristic function.
+
+## 2. The spectral-minimum construction
+
+The min--max principle gives
+\[
+\boxed{\lambda_n\le \ell_n,\qquad \lambda_n\le r_n
+\quad\text{for every }n.}
+\tag{2}
+\]
+For example, a left Robin--Dirichlet eigenfunction can be extended by zero from \([0,y]\) to \([0,L]\). Since it vanishes at \(y\), the extension belongs to the full \(H^1\) form domain, has the same quadratic form and norm, and is an admissible trial subspace for the full Robin--Robin min--max problem. The right inequality follows symmetrically.
+
+Set
+\[
+\boxed{\mu_n=\min\{\ell_n,r_n\}.}
+\tag{3}
+\]
+Then \(\lambda_n\le\mu_n\le\ell_n,r_n\). The pointwise minimum of two strictly increasing sequences is itself increasing.
+
+For each \(n\), introduce independent nonnegative random variables \(Z_n,H_{L,n},H_{R,n}\) by
+\[
+\begin{aligned}
+&\Pr(Z_n=0)=\frac{\lambda_n}{\mu_n},
+&&Z_n\mid Z_n>0\sim\operatorname{Exp}(\lambda_n),\\
+&\Pr(H_{L,n}=0)=\frac{\mu_n}{r_n},
+&&H_{L,n}\mid H_{L,n}>0\sim\operatorname{Exp}(\mu_n),\\
+&\Pr(H_{R,n}=0)=\frac{\mu_n}{\ell_n},
+&&H_{R,n}\mid H_{R,n}>0\sim\operatorname{Exp}(\mu_n).
+\end{aligned}
+\tag{4}
+\]
+If the corresponding ratio is one, the variable is identically zero.
+
+Their Laplace transforms are
+\[
+\begin{aligned}
+\mathbb E(e^{-pZ_n})&=\frac{1+p/\mu_n}{1+p/\lambda_n},\\
+\mathbb E(e^{-pH_{L,n}})&=\frac{1+p/r_n}{1+p/\mu_n},\\
+\mathbb E(e^{-pH_{R,n}})&=\frac{1+p/\ell_n}{1+p/\mu_n}.
+\end{aligned}
+\tag{5}
+\]
+Because \(\lambda_n,\ell_n,r_n\asymp n^2\), all three sums
+\[
+Z=\sum_{n\ge1}Z_n,\qquad
+H_L=\sum_{n\ge1}H_{L,n},\qquad
+H_R=\sum_{n\ge1}H_{R,n}
+\tag{6}
+\]
+converge almost surely. For example,
+\[
+\mathbb E Z
+=\sum_{n\ge1}\left(\frac1{\lambda_n}-\frac1{\mu_n}\right)
+\le\sum_{n\ge1}\frac1{\lambda_n}<\infty.
+\]
+
+Combining (1) and (5) gives the distributional decompositions
+\[
+\boxed{T_L\overset d=Z+H_L,\qquad T_R\overset d=Z+H_R,}
+\tag{7}
+\]
+where the common variable \(Z\) is independent of the residual delay in each representation.
+
+Let \(K(t)=\Pr(Z\le t)\), and let \(\rho_L,\rho_R\) be the probability laws of \(H_L,H_R\). Then
+\[
+A_L(t)=P_L\int_{[0,t]}K(t-s)\,\rho_L(ds),
+\]
+\[
+A_R(t)=P_R\int_{[0,t]}K(t-s)\,\rho_R(ds).
+\]
+Consequently,
+\[
+\boxed{
+\Delta(t):=A_R(t)-A_L(t)
+= \int_{[0,t]}K(t-s)\,\sigma(ds),
+\qquad
+\sigma=P_R\rho_R-P_L\rho_L.
+}
+\tag{8}
+\]
+This is the desired common-kernel factorization. It does not require reflection symmetry or a global ordering between \(\ell_n\) and \(r_n\).
+
+## 3. Positivity, log-concavity, and TP2
+
+Each \(Z_n\) has CDF
+\[
+K_n(t)=
+\begin{cases}
+0,&t<0,\\[2mm]
+1-\left(1-\dfrac{\lambda_n}{\mu_n}\right)e^{-\lambda_n t},
+&t\ge0.
+\end{cases}
+\tag{9}
+\]
+For \(t>0\),
+\[
+(\log K_n(t))''
+=
+-\frac{\lambda_n^2(1-\lambda_n/\mu_n)e^{-\lambda_n t}}
+{\left[1-(1-\lambda_n/\mu_n)e^{-\lambda_n t}\right]^2}
+\le0.
+\tag{10}
+\]
+Thus each factor has a log-concave CDF. The class of distributions with log-concave CDF (equivalently, decreasing reversed hazard rate) is closed under convolution. Hence the CDFs of the finite sums \(Z^{(N)}=\sum_{n\le N}Z_n\) are log-concave. Passing to the almost-sure limit gives
+\[
+\boxed{K(t)\ \text{is log-concave on }\mathbb R.}
+\tag{11}
+\]
+
+A nonnegative log-concave function generates a TP2 translation kernel. Therefore
+\[
+\boxed{\mathcal K(t,s)=K(t-s)\quad\text{is TP2}.}
+\tag{12}
+\]
+The kernel is a CDF, not a probability density. The convolution in (8) is consequently a CDF--measure convolution.
+
+For an interior source, Weyl asymptotics give
+\[
+\frac{\lambda_n}{\mu_n}\longrightarrow
+\left(
+\frac{\max\{\mathcal L_L,\mathcal L_R\}}
+{\mathcal L_L+\mathcal L_R}
+\right)^2<1,
+\quad
+\mathcal L_L=\int_0^y\sqrt{m(x)}\,dx,\quad
+\mathcal L_R=\int_y^L\sqrt{m(x)}\,dx.
+\tag{13}
+\]
+Thus \(\prod_n\lambda_n/\mu_n=0\), so \(Z\) has no atom at zero and \(K(0)=0\).
+
+## 4. TP2 variation-diminishing consequence
+
+The order-two variation-diminishing theorem implies:
+
+**Theorem (one-sign-change capture bound).** If the finite signed measure \(\sigma=P_R\rho_R-P_L\rho_L\) has at most one sign change, then the physical cumulative-capture difference \(\Delta=K*\sigma\) has at most one sign change.
+
+In particular, if \(\sigma\) is nonpositive before a separating point and nonnegative after it, then \(\Delta\) cannot change sign more than once. Under strict log-concavity and a suitable nondegeneracy condition at a zero, the crossing is strict.
+
+The TP2 conclusion is an order-two result. It controls inputs with at most one sign change. A bound for inputs with two or more sign changes would require a higher-order TP property (for example TP3 for a two-sign-change input); it does not follow from TP2 alone.
+
+The common-kernel representation remains valid when \(\sigma\) has several sign changes. In that case it separates the universal positive smoothing mechanism from the model-dependent sign geometry of the residual delay laws.
+
+## 5. Application to the three-layer Fick--Robin benchmark
+
+For
+\[
+\partial_t p=\partial_x(D(x)p_x),
+\]
+introduce the resistance coordinate
+\[
+\xi(x)=\int_0^x\frac{du}{D(u)}.
+\tag{14}
+\]
+Then
+\[
+\partial_t p=\frac1{D(x(\xi))}\partial_{\xi\xi}p.
+\]
+Thus the natural-scale speed density is \(m(\xi)=D(x(\xi))\), and the Robin parameters are unchanged:
+\[
+p_\xi(0,t)=\kappa_Lp(0,t),\qquad
+-p_\xi(\Xi,t)=\kappa_Rp(\Xi,t).
+\tag{15}
+\]
+The common-kernel theorem therefore applies to piecewise-constant Fick media, including asymmetric layered media.
+
+For the current three-layer benchmark,
+\[
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),\qquad
+(w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
+\]
+the resistance-coordinate layer widths are
+\[
+\left(\frac1{66},\frac{32}{66},\frac12\right).
+\]
+The source is at \(\xi=1/2\), and the transformed speed density is
+\[
+m(\xi)=
+\begin{cases}
+25,&0<\xi<1/66,\\
+1/4,&1/66<\xi<1/2,\\
+1,&1/2<\xi<1.
+\end{cases}
+\]
+With \(\kappa_L=\kappa_R=4\), the first three transfer-matrix eigenvalues are:
+
+| \(n\) | full \(\lambda_n\) | left \(\ell_n\) | right \(r_n\) | \(\mu_n=\min(\ell_n,r_n)\) |
+|---:|---:|---:|---:|---:|
+| 1 | 5.85153416 | 14.23308723 | 20.95679720 | 14.23308723 |
+| 2 | 15.80112306 | 175.75463541 | 103.50966939 | 103.50966939 |
+| 3 | 53.22857302 | 663.96481181 | 262.19146036 | 262.19146036 |
+
+The left/right conditional spectra cross between the first and second modes:
+\[
+\ell_1<r_1,\qquad \ell_2>r_2.
+\]
+Thus neither global ordering \(\ell_n\le r_n\) nor \(r_n\le\ell_n\) holds. The pointwise-minimum construction nevertheless produces a common positive kernel and two positive residual delay laws.
+
+The optical lengths are
+\[
+\mathcal L_L=\frac7{22},\qquad
+\mathcal L_R=\frac12,\qquad
+\mathcal L_L+\mathcal L_R=\frac9{11}.
+\]
+Hence
+\[
+\frac{\lambda_n}{\mu_n}\longrightarrow
+\left(\frac{11}{18}\right)^2=\frac{121}{324}<1,
+\]
+so the common kernel has no atom at zero.
+
+### Independent numerical check
+
+The transfer-matrix spectra were compared against an independent P1 finite-element generalized eigenvalue calculation. The maximum absolute error over the first three eigenvalues of the full, left, and right problems decreased as follows:
+
+| Mesh subdivisions per unit resistance coordinate | Maximum absolute error |
+|---:|---:|
+| 1,000 | \(9.03\times10^{-3}\) |
+| 2,000 | \(2.20\times10^{-3}\) |
+| 4,000 | \(5.58\times10^{-4}\) |
+| 8,000 | \(1.39\times10^{-4}\) |
+| 16,000 | \(3.48\times10^{-5}\) |
+| 32,000 | \(8.72\times10^{-6}\) |
+
+The approximately fourfold reduction under each mesh doubling is consistent with second-order P1 eigenvalue convergence. This is an exploratory numerical cross-check, not an interval-arithmetic certificate; the common-kernel theorem itself follows analytically from the spectral products and min--max inequalities.
+
+Reproducibility files:
+- common-kernel/input.json
+- common-kernel/verify_common_kernel_spectral_min.py
+- common-kernel/results.json
+- common-kernel/SHA256SUMS.txt
+
+## 6. Relation to the two existing mathematical methods
+
+The earlier one-dimensional Robin analysis obtained a common convolution factor in regimes where the conditional spectra satisfy a global order such as
+\[
+\lambda_n\le r_n\le\ell_n.
+\]
+Then the right conditional capture time is the left conditional capture time plus an independent nonnegative delay. The present construction replaces that global ordering by the pointwise spectral meet \(\mu_n=\min(\ell_n,r_n)\). It therefore continues to work when the two conditional spectra cross.
+
+The three-layer Fick--Robin paper uses a different but complementary route:
+\[
+J=(\partial_t+\lambda_1)\Delta_{\rm cap},
+\]
+followed by a strict log-concavity analysis of a first-mode response ratio and a Rolle zero-count argument. The spectral-minimum factorization supplies a common TP2 smoothing layer beneath that analysis; it does not replace the model-specific strict-curvature proof.
+
+The third method, low-order spectral cancellation, constructs multiple late zeros by tuning the slow spectral coefficients. In the common-kernel representation, the remaining model-dependent information is carried by the signed delay measure \(\sigma\). Understanding how low-mode cancellation constrains the sign variation of \(\sigma\) is a natural next step.
+
+## 7. What is established and what remains open
+
+**Established analytically in this note**
+1. The two conditional capture-time transforms share a common product denominator.
+2. The min--max principle gives \(\lambda_n\le\ell_n,r_n\).
+3. The pointwise spectral minimum yields a common probability kernel and positive residual delay laws.
+4. The common kernel has a log-concave CDF and therefore a TP2 translation kernel.
+5. The resulting convolution is variation diminishing for one-sign-change input measures.
+6. The construction applies to asymmetric one-dimensional Fick media after the resistance-coordinate transformation.
+
+**Next proof tasks**
+1. Prove sharper conditions under which the residual measure \(\sigma=P_R\rho_R-P_L\rho_L\) has one sign change.
+2. Relate sign changes of \(\ell_n-r_n\) to sign changes of \(\sigma\), if such a bound holds.
+3. Determine whether the common kernel has TP3 or higher-order total positivity under additional spectral interlacing assumptions.
+4. Develop a certified spectral example for which the residual measure has two or more sign changes and compare its convolution output with the first-mode zero-count theorem.
+5. Decide whether this theorem belongs in a separate unified-method paper or as a methods extension to the three-layer Fick--Robin project.
+
+The current Journal of Statistical Physics submission and the current three-layer manuscript are left unchanged by this research note.
+
+## References
+
+- Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
+- Shaked, M. and Shanthikumar, J. G. (1994). *Stochastic Orders and Their Applications*. Academic Press. See the convolution closure of decreasing-reversed-hazard-rate distributions.
+- The existing one-dimensional Robin manuscript: *Crossing and Recrossing of Cumulative Capture Probabilities in One-Dimensional Robin Diffusion* (frozen submission archive).
