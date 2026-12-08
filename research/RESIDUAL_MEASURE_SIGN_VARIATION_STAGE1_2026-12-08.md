@@ -1097,6 +1097,72 @@ Reproduction package:
 - `research/common-kernel-tp3-diagnostic/results.json`
 - `research/common-kernel-tp3-diagnostic/SHA256SUMS.txt`
 
+## 15. Exact bridge to the physical cumulative-capture difference
+
+For equal branch probabilities \(P_L=P_R=P\), define the residual CDF difference
+\[
+G(t)=F_L(t)-F_R(t),\qquad F_i(t)=\rho_i([0,t]).
+\]
+Its Laplace transform is
+\[
+\widehat G(p)=\frac{\widehat\rho_L(p)-\widehat\rho_R(p)}p.
+\]
+From the logarithmic-mean interpolation identity,
+\[
+\widehat q(p)\widehat{\bar\rho}(p)
+=\frac{\widehat\rho_L(p)-\widehat\rho_R(p)}p,
+\]
+and hence
+\[
+\boxed{G=q*\bar\rho.}
+\tag{41}
+\]
+
+Let \(\kappa\) be the common-delay probability density, so that \(K(t)=\int_0^t\kappa(u)\,du\) and \(\widehat K(p)=\widehat\kappa(p)/p\). The physical cumulative-capture difference
+\[
+\Delta(t)=P(K*\rho_R)(t)-P(K*\rho_L)(t)
+\]
+therefore satisfies
+\[
+\boxed{
+\Delta(t)=-P(\kappa*G)(t)
+=-P(\kappa*q*\bar\rho)(t).
+}
+\tag{42}
+\]
+This identity removes the time derivative from the residual-measure representation and exposes the exact smoothing operator that acts on the residual CDF difference.
+
+### Lemma 4 (the residual CDF difference has at most one sign change)
+
+For the one-crossing benchmark, the residual signed measure
+\[
+\sigma=P(\rho_R-\rho_L)
+\]
+has a negative atom at zero and a continuous density that is negative near both endpoints and has at most two sign changes. Since
+\[
+G(0+)=P\left(\frac{\ell_1}{r_1}-0\right)>0,\qquad
+G(\infty)=0,\qquad
+G'(t)=-\frac1P s_\sigma(t),
+\]
+the derivative \(G'\) is positive near zero and near infinity and has at most two sign changes. Its only possible nontrivial sign pattern is \(+,-,+\). Thus \(G\) first increases, then decreases, and finally increases to zero from below. Consequently
+\[
+\boxed{S^-(G)\le1.}
+\tag{43}
+\]
+If the middle negative interval is nonempty, \(G\) has exactly one sign change from positive to negative.
+
+This is a stronger and more directly relevant input statement than \(S^-(\sigma)\le2\): the physical cumulative-capture difference is obtained by smoothing a one-sign-change function \(G\), rather than a two-sign-change measure \(\sigma\).
+
+### Remaining physical variation problem
+
+Equation (42) reduces the physical crossing question to
+\[
+S^-(\kappa*G)\stackrel{?}{\le}S^-(G)\le1.
+\]
+The common CDF kernel \(K(t-s)\) is TP2, but the convolution kernel in (42) is its density \(\kappa(t-s)\). TP2 of the CDF does not imply TP2 of its density. In fact, the finite-mode common CDF has a negative TP3 minor, so no higher-order TP assumption should be made without proof.
+
+The exact next task is to establish a one-sign-change variation-diminishing property for the specific common-delay density \(\kappa\) acting on the residual CDF difference \(G\), or to exploit the additional shape information \(G'=+,-,+\). The physical benchmark's exact one-crossing theorem remains independently established by the first-mode strict-log-concavity argument. Equation (42) provides a new route for connecting the common-kernel and residual-measure theories, but the variation-diminishing step is not yet proved.
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
