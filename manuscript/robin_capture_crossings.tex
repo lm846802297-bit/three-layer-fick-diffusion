@@ -58,20 +58,54 @@ The paper is organized as follows. Section~2 presents the general mathematical f
 \section{Mathematical framework for cumulative-capture reversals}
 \label{sec:general-spectral}
 
-The method is designed for a physical cumulative signal \(F_\theta(t)\) whose zeros encode changes in the ordering of competing capture channels. Two kinds of structure are useful. First, a filtered derivative identity can expose a positive response ratio whose level sets are constrained by log-concavity. Second, a real discrete spectral expansion can expose low-mode cancellations and determine how zeros move to late times.
+The framework is built around a physical cumulative signal \(F(t)\) whose zeros encode changes in the ordering of competing capture channels. It uses two complementary structures: a filtered-response identity that turns the physical zero problem into a level-set problem for a positive response ratio, and a real discrete spectral expansion that exposes cancellations among the slowest modes.
 
-For the first route, suppose a model admits filtered responses \(\mathscr G_L,\mathscr G_R\) with
+\begin{proposition}[Filtered-response zero-count criterion]
+\label{prop:filtered-zero-count}
+Suppose there are constants \(\lambda,c>0\), a function \(H\), and filtered responses \(P_L,r\) such that
 \[
-\mathscr G_L'(t)>0,\qquad
-\mathscr H'(t)=\mathscr G_L'(t)\,[1-r(t)],
-\qquad
-r(t)=\frac{\mathscr G_R'(t)}{\mathscr G_L'(t)}>0,
+F(0)=H(0)=0,\qquad
+(\partial_t+\lambda)F(t)=cH(t),\qquad
+H'(t)=P_L(t)[1-r(t)],
 \]
-and an integrating-factor relation connecting \(\mathscr H\) to the physical cumulative difference. If \(\log r\) is strictly concave, the superlevel set \(\{t:\log r(t)\ge0\}\) is an interval; consequently, the level equation \(r(t)=1\) has at most two positive solutions, counted with multiplicity under the corresponding nondegeneracy conditions. Repeated Rolle reduction then transfers this bound to the physical cumulative signal. The detailed factorization and curvature verification are model-dependent and are carried out for the three-layer realization in Sections~4--6.
+where \(P_L(t)>0\) for \(t>0\). Assume that for some \(t_*>0\),
+\[
+r(0+)=r(t_*)=0,\qquad
+r(t)>0\quad(0<t<t_*),\qquad
+r(t)<0\quad(t>t_*),
+\]
+and that \(\log r\) is strictly concave on \((0,t_*)\). Then \(F\) has at most two distinct positive zeros. The conclusion includes tangential zeros.
+\end{proposition}
 
-For the second route, a parameter-dependent real spectral signal is the natural setting. When consecutive low-order coefficients vanish at a critical parameter and their coefficient map has full rank, nearby parameters can make those coefficients exponentially small on a chosen late-time scale. After rescaling, the first uncancelled modes form a finite exponential sum. The Chebyshev property of distinct real exponentials then provides a mechanism for prescribing simple late zeros. The theorem below gives a precise version, including the regularity and tail assumptions required for necessity, sufficiency, and a matching local upper bound.
+\begin{proof}
+Strict concavity of \(\log r\) implies that the level equation \(r(t)=1\) has at most two solutions in \((0,t_*)\); the sign of \(r\) excludes solutions for \(t\ge t_*\). Since \(P_L>0\), \(H'\) has at most two positive zeros. Together with \(H(0)=0\), Rolle's theorem shows that \(H\) has at most two distinct positive zeros. Next,
+\[
+\frac{d}{dt}\bigl(e^{\lambda t}F(t)\bigr)
+=ce^{\lambda t}H(t).
+\]
+If \(F\) had three distinct positive zeros, the additional zero \(F(0)=0\) and Rolle's theorem would force at least three positive zeros of \(H\), a contradiction.
+\end{proof}
 
+In applications, the filtered identity is obtained by normalizing the cumulative captures by their eventual values. If \(a_L=A_L(\infty)\), \(a_R=A_R(\infty)\), \(\gamma=a_L/a_R\), and
+\[
+F(t)=A_L(t)-A_R(t),\qquad
+G_i(t)=\frac{A_i(t)}{a_i}
++\frac{1}{\lambda_1}\frac{d}{dt}\frac{A_i(t)}{a_i},
+\]
+then
+\[
+(\partial_t+\lambda_1)F
+=\lambda_1a_L\left(G_L-\frac{G_R}{\gamma}\right).
+\]
+Thus one may take
+\[
+H=G_L-\frac{G_R}{\gamma},\qquad
+P_L=G_L',\qquad
+r=\frac{G_R'}{\gamma G_L'}.
+\]
+The model-specific task is to establish \(G_L'>0\), the endpoint and sign properties of \(r\), and strict log-concavity of \(r\) on its positive interval. Sections~4--6 carry out these steps for the three-layer Fick--Robin application.
 
+The second route uses a parameter-dependent real spectral signal. When consecutive low-order coefficients vanish at a critical parameter and their coefficient map has full rank, nearby parameters can make those coefficients exponentially small on a chosen late-time scale. After rescaling, the first uncancelled modes form a finite exponential sum. The Chebyshev property of distinct real exponentials then provides a mechanism for prescribing simple late zeros. The theorem below gives a precise version, including the regularity and tail assumptions required for necessity, sufficiency, and a matching local upper bound.
 
 Consider a parameter-dependent spectral signal
 \[
