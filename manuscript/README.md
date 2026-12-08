@@ -43,7 +43,7 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
 
-The GitHub Actions workflow builds both PDFs on manuscript-branch pushes and when a pull request is opened or reopened against main or the submission branch. Pushes provide the per-commit validation for subsequent PR updates, avoiding duplicate synchronize builds. The latest successful build ID, commit, artifact hash, and page counts are recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
+The GitHub Actions workflow builds both PDFs on manuscript-branch pushes and when a pull request is opened or reopened against main or the submission branch. Pushes provide the per-commit validation for subsequent PR updates, avoiding duplicate synchronize builds. Latest successful build: Actions #228 (run ID 48014826425), source 75103759cd04649bef4b542fc1897b985d5e5b0c; main PDF 19 pages, Supplementary Material 28 pages. Artifact SHA-256 cc7b64d0daa1a63f535b93cefd005084126159b90b4d21a16a48dffb41f74aca. Both PDFs were downloaded, text-extracted, and visually inspected. Full build metadata is recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
 
 ## Provenance policy
 
