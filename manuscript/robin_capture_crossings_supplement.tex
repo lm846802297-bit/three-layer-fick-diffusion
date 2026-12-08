@@ -858,6 +858,169 @@ The Q1 modal archive contains 46 modes, 552 modal-amplitude derivative intervals
 
 The full-path optical bounds \(W_0,\ldots,W_3\) used by the short-time origin calculation are frozen outward inputs from the Q1 optical-transfer audit. The short-time replay verifies their logarithmic-jet consequences and the signed endpoint jets; the generator for those four frozen bounds is not part of the replay bundle. The exact provenance manifest identifies the source and input hashes for every replayed stage. No spectral roots or modal coefficients were recomputed for the Q1 manuscript assembly.
 
+
+\section{Finite three-crossing benchmark: interval sign partition}
+The finite-time benchmark uses
+\[
+(w_1,w_2,w_3)=(0.0868,0.4132,0.5),\quad
+(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\quad\kappa=6.5.
+\]
+Its static imbalance is \(d_\infty=-9009/106259009\). A reflected-path estimate proves the early left lead on \(0<t\le0.001\), with \(A_R/A_L<0.06\). The Sturm-indexed modal Taylor cover gives
+\[
+\begin{array}{c|c}
+\text{time interval}&\text{certified property}\\ \hline
+0<t\le0.001&\Delta_{\rm cap}>0\\
+0.000999\le t\le0.012&\Delta_{\rm cap}>0\\
+0.012\le t\le0.013&\partial_t\Delta_{\rm cap}<0\\
+0.013\le t\le0.5&\Delta_{\rm cap}<0
+\end{array}
+\]
+with roots in \((0.013569414,0.013569416)\), \((0.083737507,0.083737510)\), and \((0.596764946,0.596764949)\). For \(t\ge1\), the modal correction and spectral tail are bounded by \(6.627\times10^{-6}<|d_\infty|\). Strict margins persist in an open parameter neighbourhood.
+
+The proof note \texttt{research/EXACTLY\_THREE.md} and its root brackets are retained. The executable driver package referenced by that note is absent from the current repository snapshot; recovery is a provenance task before submission freeze.
+
+\section{Late-pair construction}
+For
+\[
+z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad h_*=\frac12-z_*,
+\quad (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),
+\]
+the critical reactivity is \(\kappa_*\simeq5.6973105367406523\), where \(d_\infty=c_1=0\) and \(c_2>0\). The interval driver isolates 120 ordered modes. It proves strict early left lead for \(0<t\le0.001\), and on the compact interval gives
+\[
+\Delta_{\rm cap}>0\ (0.000999\le t\le0.012),\quad
+\partial_t\Delta_{\rm cap}<0\ (0.012\le t\le0.013),\quad
+\Delta_{\rm cap}<0\ (0.013\le t\le0.5).
+\]
+The early root is in \(0.01266184<t_1<0.01266185\). At \(T_0=0.5\),
+\[
+\sum_{n\ge3}|c_n|(\lambda_n-\lambda_1)^2e^{-(\lambda_n-\lambda_2)T_0}
+<1.590\times10^{-5}<3.9664<c_2(\lambda_2-\lambda_1)^2.
+\]
+This controls the late-time zero count. The native source chain is \texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}; output is \texttt{late\_pair\_output.txt}.
+
+\section{Late-triple constructions and infinite spectral tails}
+The first critical point has
+\[
+D_1=4,\quad D_3=1,\quad h_*=0.20448868701134,\quad
+D_2\simeq0.6583335027765,\quad\kappa_*\simeq7.6171345835013.
+\]
+The Krawczyk system imposes
+\[
+W(\lambda_1)=0,\quad a(\lambda_1)-c(\lambda_1)=0,\quad
+a(\lambda_2)=c(\lambda_2)=0,
+\]
+with accepted radius \(10^{-58}\). It yields
+\[
+d_\infty=c_1=c_2=0,\quad
+c_3\in[-0.012390298255208309,-0.012390298255208308].
+\]
+The first 140 Sturm-indexed modes are isolated. Short-time analysis gives strict left lead on \(0<t\le0.001\), interval Taylor bounds prove positivity on \(0.000999\le t\le0.3\), and third-mode dominance proves positivity for \(t\ge0.3\). At \(t=0.3\), the third-mode weighted contribution exceeds \(1024.9390329652\), while the full higher-mode remainder is below \(0.0094421458500\).
+
+For every large \(T\), tune
+\[
+d_\infty=\alpha_0e^{-\lambda_3T},\qquad
+c_j=\alpha_je^{-(\lambda_3-\lambda_j)T},\quad j=1,2.
+\]
+The rescaled signal converges in \(C^1\) on bounded offsets to
+\[
+\alpha_0-\alpha_1e^{-\lambda_1\tau}
+-\alpha_2e^{-\lambda_2\tau}-c_3e^{-\lambda_3\tau}.
+\]
+Interpolation gives three simple zeros, while the weighted three-factor operator and its tail margin give the matching upper bound.
+
+A second realization has one half-spectrum inversion:
+\[
+h_*=0.1882760625558180681,\quad D_1=100,\quad
+D_2=0.6258043544842153332,\quad D_3=1,\quad
+\kappa_*=6.115183531694683509.
+\]
+Its 140-mode output gives
+\(c_3\in[-0.017284820280445194,-0.017284820280445193]\).
+The half-spectrum test verifies a first-mode tie, one inversion at the second mode, and normal ordering thereafter. Its third-mode weighted margin exceeds \(1152.8409079152\), against a higher-mode remainder below \(0.02405397616\).
+
+\section{General spectral-cancellation theorem}
+Let
+\[
+F_\theta(t)=\sum_{j\ge0}a_j(\theta)e^{-\lambda_j(\theta)t},
+\quad \lambda_0=0,
+\]
+with locally uniform spectral gaps, \(\lambda_j\ge cj^\gamma\), and polynomial coefficient bounds. If \(m\) zeros escape to infinity along \(\theta_k\to\theta_*\), successive exponentially weighted differential operators show that \(a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0\); otherwise the first surviving coefficient fixes the late sign after a common threshold.
+
+Conversely, if these \(m\) coefficients vanish, \(a_m(\theta_*)\ne0\), and \(\theta\mapsto(a_0,\ldots,a_{m-1})\) has rank \(m\), the inverse-function theorem permits
+\[
+a_j(\theta_T)=b_je^{-(\lambda_m^*-\lambda_j^*)T},\quad j<m.
+\]
+Then
+\[
+e^{\lambda_m^*T}F_{\theta_T}(T+\tau)
+\longrightarrow
+\sum_{j<m}b_je^{-\lambda_j^*\tau}+a_m(\theta_*)e^{-\lambda_m^*\tau}
+\]
+in \(C^1\) on bounded offset intervals. The Chebyshev property of distinct real exponentials gives interpolation at any \(m\) distinct offsets and persistence of the simple zeros.
+
+\section{Two-layer obstruction}
+For a two-layer midpoint-source model with equal positive Robin reactivities, write \(h\in[0,1/2]\) for the fast-layer width and \(D>0\) for its diffusivity relative to the other layer. On a compact positive range of material parameters,
+\[
+d_\infty=\frac{h(1-1/D)}{1+2/\kappa+h(1/D-1)}.
+\]
+Transfer-matrix and trace estimates give
+\[
+|d_\infty|\ge c_0h|D-1|,\quad
+|c_n|\le C(1+n)^Ph|D-1|,\quad \lambda_n\ge bn^2.
+\]
+Consequently
+\[
+\frac{|\Delta_{\rm cap}(t)-d_\infty|}{|d_\infty|}
+\le\frac{C}{c_0}\sum_{n\ge1}(1+n)^Pe^{-bn^2t}\to0
+\]
+uniformly. A common finite \(T_0\) therefore fixes the final ordering for all \(t\ge T_0\), precluding arbitrarily late reversals in this two-layer class.
+
+\section{Physical zeros and auxiliary filtered zeros}
+All crossing counts in the main text refer to \(\Delta_{\rm cap}=A_L-A_R\). Zeros of
+\[
+J=(\partial_t+\lambda_1)\Delta_{\rm cap},\qquad
+W=e^{\lambda_2t}(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}
+\]
+are auxiliary spectral diagnostics and are not counted as physical reversals. Archived first-inversion constructions include late zeros of these filtered quantities while \(\Delta_{\rm cap}\) remains positive.
+
+\section{Integrated provenance ledger}
+\begin{center}\small
+\begin{tabular}{p{0.21\linewidth}p{0.37\linewidth}p{0.32\linewidth}}
+\toprule Result&Native evidence&Status\\\midrule
+Exact-one benchmark&\texttt{certify\_benchmark\_comparison.py}, output, provenance, source commit \texttt{23d65c0b3d142b371def40cef8e91dfe044e2baa}&Existing archive retained\\
+Q1 at-most-two&PR~\#9, Q1 manifest, raw ledgers and hashes&192-panel native output retained; independent review replayed a two-panel smoke slice\\
+Finite three-crossing&\texttt{research/EXACTLY\_THREE.md}&Executable driver package recovery pending\\
+Late pair&\texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
+Late triple I&\texttt{late\_triple.py}, \texttt{fold.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
+Late triple II&\texttt{one\_inverse\_late\_triple.py}, \texttt{fold.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
+\bottomrule
+\end{tabular}
+\end{center}
+Late-pair hashes:
+\[
+\begin{aligned}
+H(\texttt{certify\_late\_pair.py})&=\texttt{00967a7261ad6446378550796fab6d00ae1fb1d94c517eb41f4214bc58677c9e},\\
+H(\texttt{certify\_folds.py})&=\texttt{99050e2eb04d9341cfde4d6c58bc68fc3bca9abf26e3f1c4e9c87c77bda12980},\\
+H(\texttt{upper.py})&=\texttt{0e75fea756eb799a4959042a1aa2f2a717d7f80b42467c83ad2938be52ea2205},\\
+H(\texttt{late\_pair\_output.txt})&=\texttt{34982a9c19a9122f6f54692a31f4c1bc2966bd411a4aeb48cab70f4d738572e2}.
+\end{aligned}
+\]
+Late-triple I hashes:
+\[
+\begin{aligned}
+H(\texttt{late\_triple.py})&=\texttt{46f836c523a47d8622111be1812fb8c89ad84e6036082b25f71bec48145956f1},\\
+H(\texttt{fold.py})&=\texttt{e54bd718539ebd001c45e6f4098645f023e0a19e95165103d6101be66527d018},\\
+H(\texttt{late\_triple\_output.txt})&=\texttt{6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641}.
+\end{aligned}
+\]
+Late-triple II hashes:
+\[
+\begin{aligned}
+H(\texttt{one\_inverse\_late\_triple.py})&=\texttt{86f1de961ea73289cfe391bd6df3f5bf4d7ed0bdd5b5c41557e969e0bd17a575},\\
+H(\texttt{one\_inverse\_late\_triple\_output.txt})&=\texttt{f7dd1e04c99f6a852c5d5cbc69541c6b38e602de4f9752979f5d3a9e81a0d523}.
+\end{aligned}
+\]
+The late-triple scripts record mpmath precision 88 decimal digits, interval precision 82 digits, and 140 Sturm-indexed modes. Historical hardware and package versions absent from native outputs are not inferred. The full Q1 pre-threshold 192-panel native output is retained; the independent review only ran a two-panel smoke replay. The finite-three executable package and historical runtime records are the remaining provenance tasks before submission freeze.
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
