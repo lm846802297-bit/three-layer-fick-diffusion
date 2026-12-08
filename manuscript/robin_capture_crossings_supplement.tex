@@ -974,17 +974,17 @@ c_3\in[-0.012390298255208309,-0.012390298255208308].
 \]
 The first 140 Sturm-indexed modes are isolated. Short-time analysis gives strict left lead on \(0<t\le0.001\), interval Taylor bounds prove positivity on \(0.000999\le t\le0.3\), and third-mode dominance proves positivity for \(t\ge0.3\). At \(t=0.3\), the third-mode weighted contribution exceeds \(1024.9390329652\), while the full higher-mode remainder is below \(0.0094421458500\).
 
-For every large \(T\), tune
+Given a cutoff \(T>0\), choose \(T_*>\max\{T,0.3\}\) and tune
 \[
-d_\infty=\alpha_0e^{-\lambda_3T},\qquad
-c_j=\alpha_je^{-(\lambda_3-\lambda_j)T},\quad j=1,2.
+d_\infty=\alpha_0e^{-\lambda_3T_*},\qquad
+c_j=\alpha_je^{-(\lambda_3-\lambda_j)T_*},\quad j=1,2.
 \]
-The rescaled signal converges in \(C^1\) on bounded offsets to
+For three distinct positive offsets, the rescaled signal converges in \(C^1\) on bounded offset intervals to
 \[
 \alpha_0-\alpha_1e^{-\lambda_1\tau}
 -\alpha_2e^{-\lambda_2\tau}-c_3e^{-\lambda_3\tau}.
 \]
-Interpolation gives three simple zeros, while the weighted three-factor operator and its tail margin give the matching upper bound.
+Chebyshev interpolation gives three simple zeros after \(T_*\), while the weighted three-factor operator and its tail margin give the matching upper bound.
 
 A second realization has one half-spectrum inversion:
 \[
