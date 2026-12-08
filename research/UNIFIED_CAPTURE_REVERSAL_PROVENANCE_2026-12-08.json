@@ -165,5 +165,19 @@
     "main_text_defensive_phrases": "removed; the unequal eventual capture-mass result is phrased positively",
     "supplement_scope_phrasing": "rewritten as positive statements of the certified Q1 domain and future quantitative continuation route",
     "physical_vs_auxiliary_zero_definition": "physical crossings are defined directly as zeros of Delta_cap; J and W are introduced as auxiliary spectral diagnostics"
+  },
+  "physical_application_section": {
+    "file": "manuscript/robin_capture_crossings.tex",
+    "label": "subsec:physical-implications",
+    "title": "Physical interpretation and finite-time capture design",
+    "scope": "one-dimensional layered slab with internal release and two partially absorbing collection faces",
+    "observables": {
+      "finite_time_allocation": "Phi_L=A_L/(A_L+A_R), Phi_R=A_R/(A_L+A_R)",
+      "capture_fluxes": "j_L=kappa_L p(0,t), j_R=kappa_R p(1,t)",
+      "crossing_slope": "partial_t Delta_cap=j_L-j_R",
+      "physical_time": "t_cross_phys=(L^2/D_ref)t_cross"
+    },
+    "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
+    "status": "integrated into Discussion; static structure checks pass; awaiting LaTeX build and PDF visual inspection"
   }
 }
