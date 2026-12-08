@@ -4,7 +4,7 @@
 
 Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application.
 
-The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, and transfer to other transport models. Section 2 develops the two zero-control mechanisms before Section 3 introduces the three-layer realization. The Discussion closes with model-transfer criteria.
+The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, and transfer to other transport models. Section 2 states the filtered-response zero-count criterion as a proposition and develops the general spectral-cancellation theorem before Section 3 introduces the three-layer realization. The Discussion closes with model-transfer criteria.
 
 ### Narrative sequence
 1. **Motivation and research need:** finite-time capture competition and the zero structure of cumulative outputs.
