@@ -571,6 +571,87 @@ Reproduction package:
 - `research/robin-derivative-kernel/convergence_results.json`
 - `research/robin-derivative-kernel/SHA256SUMS.txt`
 
+## 11. Finite-truncation residue formula and the spectral-overlap index
+
+For a finite truncation at \(N\), the residual-transform difference is rational:
+\[
+\widehat\sigma_N(p)
+=\frac{P_R\prod_{\delta_j>0}(1+p/\nu_j)\prod_{\delta_j<0}(1+p/\mu_j)
+-P_L\prod_{\delta_j<0}(1+p/\nu_j)\prod_{\delta_j>0}(1+p/\mu_j)}
+{\prod_{j=1}^N(1+p/\mu_j)}.
+\]
+Since \(\mu_1<\cdots<\mu_N\), its continuous density is an exponential polynomial
+\[
+s_N(t)=\sum_{k=1}^N c_k e^{-\mu_k t},
+\qquad
+c_k=\operatorname*{Res}_{p=-\mu_k}\widehat\sigma_N(p).
+\]
+
+Define the branch-specific numerator rates
+\[
+\alpha_j^R=
+\begin{cases}\nu_j,&\delta_j>0,\\\mu_j,&\delta_j<0,\end{cases}
+\qquad
+\alpha_j^L=
+\begin{cases}\nu_j,&\delta_j<0,\\\mu_j,&\delta_j>0.\end{cases}
+\]
+At a spectral-order switch, \(\nu_j<\mu_{j+1}\). Therefore both sequences \(\alpha_j^R\) and \(\alpha_j^L\) are strictly increasing.
+
+For \(\delta_k>0\), direct residue evaluation gives
+\[
+c_k=P_R\mu_k\left(1-\frac{\mu_k}{\nu_k}\right)
+\frac{\prod_{j\ne k}(1-\mu_k/\alpha_j^R)}
+{\prod_{j\ne k}(1-\mu_k/\mu_j)}.
+\tag{26}
+\]
+For \(\delta_k<0\),
+\[
+c_k=-P_L\mu_k\left(1-\frac{\mu_k}{\nu_k}\right)
+\frac{\prod_{j\ne k}(1-\mu_k/\alpha_j^L)}
+{\prod_{j\ne k}(1-\mu_k/\mu_j)}.
+\tag{27}
+\]
+Introduce the spectral-overlap counts
+\[
+d_k^R=\#\{j<k:\alpha_j^R>\mu_k\},\qquad
+d_k^L=\#\{j<k:\alpha_j^L>\mu_k\}.
+\]
+All factors with \(j>k\) are positive, while the denominator has exactly \(k-1\) negative factors. Hence
+\[
+\boxed{
+\operatorname{sgn}c_k=
+\begin{cases}
+(-1)^{d_k^R},&\delta_k>0,\\
+-(-1)^{d_k^L},&\delta_k<0.
+\end{cases}}
+\tag{28}
+\]
+The residue signs are therefore controlled by the number of earlier residual numerator rates that lie above the current common pole \(\mu_k\). This is an off-diagonal spectral-overlap invariant; it is different from the number \(m\) of sign changes of the diagonal sequence \(\ell_n-r_n\).
+
+### Benchmark consequence
+
+For the three-layer benchmark, \(\delta_1<0\) and \(\delta_n>0\) for \(2\le n\le N\). Thus
+\[
+d_1^L=0,\qquad
+d_k^R=\#\{2\le j<k:\ell_j>r_k\},\quad k\ge2.
+\]
+At \(N=20\), the diagonal spectral sequence has one sign change, but the residue coefficient sequence has seven sign changes. The first twenty residue signs are
+\[
+(-,+,+,-,-,+,+,+,+,-,-,+,+,+,-,-,-,+,+,-).
+\]
+The exponential-polynomial density itself nevertheless has only two positive zeros in this truncation:
+\[
+\boxed{
+t_1=4.7607489485\times10^{-4},\qquad
+t_2=3.4098740318\times10^{-2}.
+}
+\]
+These roots were obtained from the 80-digit residue sum. This illustrates that the raw residue-sign Descartes bound is not sharp: coefficient sign variation can be much larger than the observed time-domain sign variation.
+
+The overlap count \(d_k^R\) increases because \(\ell_j\) can overtake later right poles \(r_k\), even though the diagonal comparison \(\ell_n-r_n\) changes sign only once. Consequently, a proof of the \(m+1\) conjecture cannot rely only on the signs of the partial-fraction residues. A sharper argument must exploit quantitative cancellation among the exponential terms, or a more refined invariant of the ordered overlap geometry.
+
+The finite-\(N\) result is exact for the rational truncation. It does not establish the corresponding zero count for the infinite-spectrum residual density; the finite truncation and infinite-activity limits must be connected uniformly on compact time intervals.
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
