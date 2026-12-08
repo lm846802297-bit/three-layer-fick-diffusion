@@ -182,7 +182,12 @@
       "allocation_difference_rate": "Delta_cap'(t)=j_L(t)-j_R(t)"
     },
     "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
-    "status": "integrated into Discussion; fresh LaTeX build pending",
-    "design_objective": "joint finite-time yield C(t_op) and allocation Phi_L(t_op)"
+    "status": "integrated with finite-time yield and membrane literature context; latest build pending",
+    "design_objective": "joint finite-time yield C(t_op) and allocation Phi_L(t_op)",
+    "literature_context": {
+      "citation_key": "TranMeldonSontag2021",
+      "reference": "Tran, A. P., Meldon, J. H., and Sontag, E. D. (2021), Transient Diffusion in Bi-Layer Composites With Mass Transfer Resistance: Exact Solution and Time Lag Analysis, Frontiers in Chemical Engineering 2, 605197. DOI:10.3389/fceng.2020.605197",
+      "relevance": "related transient diffusion and time-lag analysis in bilayer composites with external mass-transfer resistance; cited as membrane-transport context, while this paper studies internal release and two-face cumulative allocation"
+    }
   }
 }
