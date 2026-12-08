@@ -40,8 +40,8 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 
 ## Review status
 
-- LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions.
-- PDF visual inspection and text extraction: passed; the physical-interpretation subsection was inspected on main-manuscript pages 15-16.
+- LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions run 48011619432 (17-page main, 28-page Supplementary Material).
+- PDF visual inspection and text extraction: passed; main-manuscript pages 15-17 and Supplementary Material pages 18-21 and 27 were inspected. The new finite-time yield/allocation section and the expanded spectral-cancellation and two-layer proofs are legible.
 - Main-manuscript citation keys: all 11 resolve in the bibliography; no duplicate bibliography keys.
 - General spectral-cancellation theorem: C1 coefficient-map rank, local Lipschitz eigenvalue dependence, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds are explicit; necessity, sufficiency, and the P_m upper bound are proved in the Supplementary Material.
 - Two-layer obstruction: the characteristic derivative, scaled transfer matrices, modal coefficient mixed-derivative estimate, and uniform tail comparison are included in the Supplementary Material.
