@@ -1,0 +1,23 @@
+{
+  "model": "three-layer Fick-Robin conditional spectra in resistance coordinate",
+  "source": "1/2",
+  "robin_left": "4",
+  "robin_right": "4",
+  "profile": [
+    {"left": "0", "right": "1/66", "m": "25"},
+    {"left": "1/66", "right": "1/2", "m": "1/4"},
+    {"left": "1/2", "right": "1", "m": "1"}
+  ],
+  "left_segments": [
+    {"m": "25", "length": "1/66"},
+    {"m": "1/4", "length": "32/66"}
+  ],
+  "right_reversed_segment": {"m": "1", "length": "1/2"},
+  "mode_count": 100,
+  "lambda_max": 1200000,
+  "root_scan_points": 800000,
+  "root_bracket_halfwidth_k": "0.2",
+  "root_bisections": 65,
+  "mp_dps": 90,
+  "interval_dps": 70
+}
