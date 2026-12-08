@@ -161,7 +161,7 @@ For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform
 - Q1 at-most-two theorem: full native 192-panel output and ledgers are retained; the independent PR audit replayed a two-panel smoke slice rather than the full panel set.
 - Finite-time three-crossing benchmark: proof note, four source files, exact input specification, native replay outputs, and current runtime are retained; local replay passed on 2026-12-08.
 - Late-pair and late-triple constructions: source/helper/output fingerprints are recorded; historical hardware and package-version records absent from the original native outputs are not reconstructed.
-- The compact-curvature persistence reduction has an unevaluated derivative bound \(M_\eta\); it is not used to enlarge the certified Q1 box.
+- The explicit Q1 box remains the continuous-box interval-certified domain; the compact-curvature persistence route is retained for a future quantitative radius extension once \(M_\eta\) is enclosed.
 
 ## Conclusion
 
