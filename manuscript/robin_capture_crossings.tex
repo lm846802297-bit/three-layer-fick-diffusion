@@ -856,9 +856,21 @@ For a finite operating horizon, the natural observable is the allocation of the 
  \qquad t>0.
  \label{eq:finite-time-allocation}
 \end{equation}
-The denominator is the total mass captured by time \(t\). Thus
-\(\Phi_L+\Phi_R=1\), and the sign of
-\(\Delta_{\rm cap}(t)\) determines which face has collected the larger share. At a capture-order reversal,
+The denominator is the total mass captured by time \(t\). The total capture yield is
+\begin{equation}
+ \mathcal C(t)=A_L(t)+A_R(t)
+ =1-\int_0^1p(x,t)\,dx,
+ \qquad t>0,
+ \label{eq:finite-time-yield}
+\end{equation}
+so that \(\Phi_L+\Phi_R=1\) and
+\[
+ \Phi_L(t)-\frac12
+ =\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)},\qquad
+ \Phi_R(t)-\frac12
+ =-\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)}.
+\]
+The pair \((\mathcal C,\Phi_L)\) therefore separates the amount already collected from its allocation between the two faces. The sign of \(\Delta_{\rm cap}(t)\) determines which face has collected the larger share. At a capture-order reversal,
 \[
  \Delta_{\rm cap}(t_{\rm cross})=0
  \quad\Longleftrightarrow\quad
@@ -903,15 +915,15 @@ determine the eventual allocation,
 \]
 The finite-time allocation \eqref{eq:finite-time-allocation} contains additional information about the transient competition between the two transport paths.
 
-For a prescribed operating time \(t_{\rm op}\), the sign and magnitude of
-\(\Delta_{\rm cap}(t_{\rm op})\), or equivalently
-\(\Phi_L(t_{\rm op})-\tfrac12\), quantify the collection advantage of one face. Layer thicknesses, diffusivities, and surface reactivities therefore provide natural design variables for adjusting the finite-time allocation. When a crossing is simple, its local response to a parameter \(\theta_j\) is governed by
+For a prescribed operating time \(t_{\rm op}\), the pair
+\(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) quantifies both
+the collected yield and its division between the two faces. Layer thicknesses, diffusivities, and surface reactivities therefore provide natural design variables for adjusting the finite-time allocation. When a crossing is simple, its local response to a parameter \(\theta_j\) is governed by
 \[
  \frac{\partial t_{\rm cross}}{\partial\theta_j}
  =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
  {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
 \]
-The parameter-sensitivity identities in the Supplementary Material give this relation explicitly for Robin reactivities, diffusivities, and interface position. In systems with several reversals, the ordered crossing times together with \(\Phi_L(t_{\rm op})\) describe the operating-window dependence more completely than a single eventual capture fraction.
+The parameter-sensitivity identities in the Supplementary Material give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
 
 The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory thus supplies a finite-time transport observable and a set of exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
 
