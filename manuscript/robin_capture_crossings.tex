@@ -843,6 +843,78 @@ The results identify two distinct controls on cumulative capture order. Near the
 Away from this local regime, the spectral expansion exposes a different mechanism. A finite three-crossing benchmark shows that three reversals can occur at moderate times. The late-pair construction combines one persistent early reversal with two late reversals, while the triple-cancellation construction makes all three reversals occur after an arbitrarily large prescribed time. In the latter case, the static term and the first two modal coefficients vanish at the critical point, leaving the third mode to control the critical late-time sign.
 
 The abstract cancellation theorem explains why the number of low-order coefficients that can be independently tuned determines how many zeros can escape to infinity. The two-layer obstruction and the three-layer construction establish a corresponding minimality result for arbitrarily late triple reversals in the specified midpoint, equal-Robin setting. Together, these results connect local response-ratio geometry, static resistance balance, and high-order spectral cancellation within one theory of cumulative capture-order reversals.
+
+\subsection{Physical interpretation and finite-time capture design}
+\label{subsec:physical-implications}
+
+A direct physical realization of the model is a layered slab in which particles are released within the material and can be collected at either of its two reactive faces. The layers represent regions with different diffusivities, while the Robin parameters describe finite surface-capture rates. The cumulative quantities \(A_L(t)\) and \(A_R(t)\) are then the amounts collected at the left and right faces by the operating time \(t\). This geometry is relevant to two-sided reactive membranes and porous catalytic layers in which both exterior faces act as partially absorbing collectors.
+
+For a finite operating horizon, the natural observable is the allocation of the captured mass,
+\begin{equation}
+ \Phi_L(t)=\frac{A_L(t)}{A_L(t)+A_R(t)},\qquad
+ \Phi_R(t)=\frac{A_R(t)}{A_L(t)+A_R(t)},
+ \qquad t>0.
+ \label{eq:finite-time-allocation}
+\end{equation}
+The denominator is the total mass captured by time \(t\). Thus
+\(\Phi_L+\Phi_R=1\), and the sign of
+\(\Delta_{\rm cap}(t)\) determines which face has collected the larger share. At a capture-order reversal,
+\[
+ \Delta_{\rm cap}(t_{\rm cross})=0
+ \quad\Longleftrightarrow\quad
+ \Phi_L(t_{\rm cross})=\Phi_R(t_{\rm cross})=\frac12.
+\]
+The instantaneous capture rates are
+\[
+ j_L(t)=\kappa_Lp(0,t),\qquad
+ j_R(t)=\kappa_Rp(1,t),
+\]
+so that
+\[
+ \Delta_{\rm cap}'(t)=j_L(t)-j_R(t).
+\]
+Consequently, at a simple downward crossing the right face is capturing particles faster at the instant when the cumulative allocations become equal. The accumulated allocation and the instantaneous capture rate therefore describe distinct aspects of the transport dynamics.
+
+The equal-resistance benchmark provides a particularly transparent example. Its eventual allocations are
+\[
+ A_L(\infty)=A_R(\infty)=\frac12,
+\]
+whereas the finite-time ordering reverses once, at the certified dimensionless time
+\[
+ 0.06411105444155<t_{\rm cross}<0.06411105444156.
+\]
+For a slab of physical thickness \(L\), with reference diffusivity \(D_{\rm ref}\), the corresponding operating time is
+\begin{equation}
+ t_{\rm cross}^{\rm phys}
+ =\frac{L^2}{D_{\rm ref}}\,t_{\rm cross}.
+ \label{eq:physical-crossing-time}
+\end{equation}
+This conversion makes the crossing time directly comparable with a measured collection or reaction time after the diffusivities and Robin rates have been calibrated. More generally, for a source at \(x_0\), the one-dimensional branch resistances
+\[
+ \mathcal R_L=\frac1{\kappa_L}+\int_0^{x_0}\frac{dx}{D(x)},
+ \qquad
+ \mathcal R_R=\frac1{\kappa_R}+\int_{x_0}^{1}\frac{dx}{D(x)}
+\]
+determine the eventual allocation,
+\[
+ A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},
+ \qquad
+ A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
+\]
+The finite-time allocation \eqref{eq:finite-time-allocation} contains additional information about the transient competition between the two transport paths.
+
+For a prescribed operating time \(t_{\rm op}\), the sign and magnitude of
+\(\Delta_{\rm cap}(t_{\rm op})\), or equivalently
+\(\Phi_L(t_{\rm op})-\tfrac12\), quantify the collection advantage of one face. Layer thicknesses, diffusivities, and surface reactivities therefore provide natural design variables for adjusting the finite-time allocation. When a crossing is simple, its local response to a parameter \(\theta_j\) is governed by
+\[
+ \frac{\partial t_{\rm cross}}{\partial\theta_j}
+ =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
+ {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
+\]
+The parameter-sensitivity identities in the Supplementary Material give this relation explicitly for Robin reactivities, diffusivities, and interface position. In systems with several reversals, the ordered crossing times together with \(\Phi_L(t_{\rm op})\) describe the operating-window dependence more completely than a single eventual capture fraction.
+
+The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory thus supplies a finite-time transport observable and a set of exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
+
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
 \end{document}
