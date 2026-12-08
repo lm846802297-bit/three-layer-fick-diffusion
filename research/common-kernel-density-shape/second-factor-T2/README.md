@@ -219,4 +219,4 @@ Independent Simpson quadrature reproduces the sequential ODE recurrence at the T
 Run the first-factor certificate package to generate the conditional spectral intervals, then run:
 \`./run_all.sh\`.
 
-The next mathematical task is the third factor \(T_3\). The proof strategy is now clear: establish a global upper bound on the logarithmic decay rate of the current negative input and compare it with \(\mu_3\), rather than requiring the entire intermediate derivative to have a prescribed sign pattern.
+The same decay-rate recursion now extends the argument to every subsequent factor and to the infinite common-kernel limit. See [the infinite spectral-factor induction theorem](../INFINITE_SPECTRAL_FACTOR_INDUCTION_2026-12-09.md).
