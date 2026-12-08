@@ -16,7 +16,7 @@
 \newcommand{\cX}{\mathcal X}
 \newcommand{\cT}{\mathcal T}
 
-\title{Exactly One Capture-Order Reversal in a Three-Layer Fick--Robin Benchmark}
+\title{Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion}
 \author{ }
 \date{}
 
@@ -24,28 +24,41 @@
 \maketitle
 
 \begin{abstract}
-We study the temporal ordering of cumulative capture at the two reactive boundaries of a one-dimensional, three-layer Fick--Robin system. For an equal-resistance benchmark with identical Robin reactivities and a midpoint source, an exact first-mode transformation reduces the capture comparison to the geometry of a transformed derivative-response ratio. We prove that this ratio is strictly log-concave on its positive interval and use a weighted-average identity to establish exactly one simple positive-time capture-order reversal, located in \(0.06411105444155<t<0.06411105444156\). We further prove a six-parameter robustness theorem: throughout an explicit neighbourhood of the benchmark in the three diffusivities, interface position, and two Robin reactivities, the cumulative-capture difference has at most two distinct positive-time zeros, including tangencies. The parameter-uniform proof combines continuous spectral enclosures, optical short-time estimates, interval covers, and a late-time spectral-dominance bound for the infinite modal tail.
+We study the zero structure of the difference between the two cumulative boundary-capture probabilities in one-dimensional three-layer Fick--Robin diffusion. At an equal-resistance benchmark, an exact first-mode transformation and strict log-concavity of a derivative-response ratio prove exactly one simple reversal, with a certified crossing-time bracket. The same method gives a uniform at-most-two-zero theorem, including tangencies, on an explicit six-dimensional parameter box. The static resistance imbalance identifies the one--two crossing transition and the logarithmic escape of the late root. In other parameter regions, we certify a finite-time three-crossing benchmark and construct two distinct late-time mechanisms: one combines an early crossing with a pair of arbitrarily late crossings, while the other places all three reversals after any prescribed cutoff. A general spectral-cancellation theorem characterizes the low-order coefficient degeneracy and parameter-rank condition behind such late zeros. A uniform two-layer estimate establishes three layers as the minimum for arbitrarily late triple reversals in the fixed-midpoint, equal-Robin class.
 \end{abstract}
 
 \noindent\textbf{Keywords:} layered diffusion; Robin boundary conditions; cumulative capture; log-concavity; spectral factorization; interval arithmetic
 
 \section{Introduction}
 
-Partially absorbing boundaries provide a natural setting for diffusion-controlled capture. In a finite interval with two reactive walls, the ordering of the instantaneous boundary fluxes can differ from the ordering of their time integrals. The cumulative captures
+Partially absorbing boundaries create a time-dependent competition between capture channels. The cumulative captures
 \[
- A_L(t)=\kappa\int_0^t p(0,s)\,ds,\qquad
- A_R(t)=\kappa\int_0^t p(1,s)\,ds
+ A_L(t)=\kappa_L\int_0^t p(0,s)\,ds,\qquad
+ A_R(t)=\kappa_R\int_0^t p(1,s)\,ds
 \]
-measure the total mass absorbed at the left and right walls by time \(t\).
+record the mass absorbed at the two reactive walls, and their difference
+\[
+ \Delta_{\rm cap}(t)=A_L(t)-A_R(t)
+\]
+encodes their temporal ordering. A zero is a capture-order tie; a simple sign-changing zero is a reversal of the leading wall.
 
-The eventual splitting probabilities are determined by the total resistance of each branch, including the Robin wall resistance. In the benchmark considered here, \(\mathcal Q_L=\mathcal Q_R=3/4\), so each wall eventually captures one half of the initial mass. The transient dynamics are governed by a different scale: the optical distances from the source to the left and right walls are \(\ell_L=w_1/\sqrt{D_1}+w_2/\sqrt{D_2}=7/22\) and \(\ell_R=w_3/\sqrt{D_3}=1/2\), respectively. The corresponding short-time boundary-flux asymptotics contain the exponential factors \(\exp[-49/(1936t)]\) and \(\exp[-1/(16t)]\). Since the left optical distance is shorter, the left-wall capture leads at early times. The positive first-mode coefficient gives \(A_L-A_R\sim-c_1e^{-\lambda_1t}<0\) at late times, so the right-wall capture eventually overtakes the left. The central question is whether this transient change in capture advantage can occur more than once.
+Transfer matrices, resolvents, and Sturm--Liouville expansions provide the natural framework for diffusion in layered intervals. These methods have been developed for partitioned first-passage problems and multilayer transport, while encounter-based formulations describe partially reactive boundaries through boundary local times \citep{FroembergHoefling2021,Bressloff2023,Grebenkov2020,Grebenkov2022,Bressloff2022Brownian,Bressloff2025}. Classical log-concavity results for diffusion passage times and convolution classes provide further shape-theoretic context \citep{Keilson1971,SaumardWellner2014}. Here the target quantity is the zero structure of the difference of two cumulative boundary-capture responses.
 
-Several complementary frameworks have been developed for diffusion in heterogeneous media and at partially reactive boundaries. Frömberg and Höfling formulate first-passage transport in partitioned spaces through generalized master equations, while Bressloff develops renewal equations and transfer-matrix methods for diffusion across semipermeable interfaces in multilayered media \citep{FroembergHoefling2021,Bressloff2023}. For partially reactive boundaries, Grebenkov derives joint distributions of multiple boundary local times and an encounter-based spectral representation using an extended Dirichlet-to-Neumann operator \citep{Grebenkov2020,Grebenkov2022}. Bressloff develops Brownian-functional propagators for partially reactive targets and renewal equations for adsorption-versus-absorption dynamics \citep{Bressloff2022Brownian,Bressloff2025}. Related finite-interval escape problems with generic boundary kinetics have also been studied for run-and-tumble particles \citep{Angelani2023}. These works address first-passage statistics, boundary-local-time distributions, generalized propagators, and transport through heterogeneous or reactive structures. Log-concavity of diffusion passage-time densities has a classical precedent in Keilson's analysis, while Saumard and Wellner review the broader convolution theory of log-concave distributions \citep{Keilson1971,SaumardWellner2014}.
+For a three-layer Fick--Robin system, the same first-mode transformation leads to two complementary mechanisms. Near an equal-resistance benchmark, an exact derivative-response ratio and its strict log-concavity control the number of crossings. At other parameter values, low-order coefficients in the physical spectral expansion can cancel, allowing several reversals to move to arbitrarily late times. These mechanisms describe distinct regions of the same parameter-dependent diffusion problem.
 
-Here we focus on the finite-time ordering of the two cumulative captures at the outer Robin walls, with flux-continuous internal material interfaces. We derive an exact first-mode reduction and prove strict log-concavity of the derivative-response ratio \(r=G_R'/G_L'\). For the benchmark \(\kappa=4\), \((w_1,w_2,w_3)=(25/66,4/33,1/2)\), and \((D_1,D_2,D_3)=(25,1/4,1)\), this log-concavity result gives a two-zero bound through the first-mode transformation and two applications of Rolle's theorem. Equal branch resistances set the normalized target level to one. A weighted-average identity for \(G_R/G_L\), together with positivity of the first nonzero spectral coefficient, then proves that \(A_L-A_R\) has exactly one simple positive-time zero. The crossing is certified within \(0.06411105444155<t_{\rm cross}<0.06411105444156\).
+We first prove exactly one simple reversal at the benchmark
+\[
+ \kappa=4,\quad
+ (w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),\quad
+ (D_1,D_2,D_3)=\left(25,\frac14,1\right),
+\]
+with
+\[
+ 0.06411105444155<t_{\rm cross}<0.06411105444156.
+\]
+The same response-ratio method gives a uniform at-most-two-zero theorem, including tangencies, on an explicit six-dimensional parameter box \(\mathcal Q_1\). We then identify the static-balance hypersurface and the logarithmic escape of the late root. Separate parameter sets yield a finite-time three-crossing benchmark, an early crossing plus an arbitrarily late pair, and three reversals all occurring after any prescribed cutoff. A general spectral-cancellation theorem explains the low-order coefficient degeneracy and parameter-rank condition behind late zeros. Finally, a uniform two-layer estimate shows that three layers are minimal for arbitrarily late triple reversals in the fixed-midpoint, equal-Robin class.
 
-The same response-ratio structure also yields a parameter-uniform result. We enclose a six-dimensional neighbourhood of the benchmark in the physical coordinates \((D_1,D_2,D_3,z,\kappa_L,\kappa_R)\), allowing the two Robin reactivities and the interface position to vary independently. On this entire box, interval-certified curvature and endpoint-sign estimates preserve the two-zero bound. The equal-resistance point is then treated separately: its static capture masses are equal, and the weighted-average identity sharpens the bound to one simple crossing.
-
+The Q1 theorem is a local robustness result around the \(\kappa=4\) benchmark; the finite-triple and late-time constructions use other certified parameter sets. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 \section{Model and benchmark}
 
 We nondimensionalize the position and time as \(x=x_{\rm phys}/L\) and \(t=t_{\rm phys}D_{\rm ref}/L^2\), where \(L\) is the interval length and \(D_{\rm ref}\) is a reference diffusivity. The dimensionless diffusivities are \(D_i/D_{\rm ref}\), and the dimensionless Robin parameter is \(\kappa_{\rm phys}L/D_{\rm ref}\).
@@ -578,10 +591,254 @@ Consequently,
 The decreasing branch of \(Y\) therefore crosses zero exactly once. At the crossing, \(Y'<0\), so the zero is simple. The 112-mode interval expansion certifies the stated bracket through opposite signs at its endpoints.
 \end{proof}
 
+
+\section{Static resistance imbalance and the one--two crossing transition}
+\label{sec:static-transition}
+
+For the general six-parameter family, let
+\[
+ \theta=(D_1,D_2,D_3,z,\kappa_L,\kappa_R),\qquad
+ (w_1,w_2,w_3)=\left(z,\frac12-z,\frac12\right).
+\]
+The total resistances to the two reactive walls are
+\[
+ \mathcal R_L=\frac1{\kappa_L}+\frac z{D_1}
+       +\frac{1/2-z}{D_2},\qquad
+ \mathcal R_R=\frac1{\kappa_R}+\frac1{2D_3}.
+\]
+The zero-frequency resolvent gives
+\begin{equation}
+ d_\infty:=\Delta_{\rm cap}(\infty)
+ =\frac{\mathcal R_R-\mathcal R_L}{\mathcal R_R+\mathcal R_L}.
+ \label{eq:static-imbalance}
+\end{equation}
+
+Define unnormalized filtered responses
+\[
+ \mathscr G_i=A_i+\frac{A_i'}{\lambda_1},\qquad
+ \mathscr H=\mathscr G_L-\mathscr G_R,\qquad
+ \mathscr r=\frac{\mathscr G_R'}{\mathscr G_L'}.
+\]
+Whenever \(\mathscr G_L'>0\),
+\[
+ \frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}\right)
+ =\lambda_1e^{\lambda_1t}\mathscr H,\qquad
+ \mathscr H'=\mathscr G_L'(1-\mathscr r).
+\]
+
+\begin{theorem}[Static-imbalance crossing classification]
+\label{thm:static-imbalance}
+Assume \(\mathscr G_L(0)=\mathscr G_R(0)=0\), \(\mathscr G_L'(t)>0\) for \(t>0\), and that \(\mathscr r(t)=1\) has at most two positive roots counted with multiplicity. Assume also that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
+\[
+ \Delta_{\rm cap}(T)<0,\qquad
+ \Delta_{\rm cap}'(t)>0\quad(t\ge T).
+\]
+If \(d_\infty\) exists, then all positive-time zeros are simple and
+\[
+ N_0(\Delta_{\rm cap})=
+ \begin{cases}
+ 1,&d_\infty\le0,\\
+ 2,&d_\infty>0,
+ \end{cases}
+\]
+where \(N_0\) counts distinct positive-time zeros.
+\end{theorem}
+
+\begin{proof}
+Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\). If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), then \(Y\), together with \(Y(0)=0\), has at least \(m+1\) zeros counted with multiplicity. Generalized Rolle gives at least \(m\) positive zeros of \(Y'\), hence of \(\mathscr H\). Since \(\mathscr H(0)=0\), a second generalized Rolle step gives at least \(m\) positive zeros of \(\mathscr H'\). Positivity of \(\mathscr G_L'\) identifies these with zeros of \(1-\mathscr r\), so \(m\le2\).
+
+The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives the stated count and simplicity.
+\end{proof}
+
+The static-tie set \(\mathcal S=\{\theta:d_\infty(\theta)=0\}\) is a smooth codimension-one hypersurface with equation
+\begin{equation}
+ \frac1{\kappa_R}
+ =\frac1{\kappa_L}+\frac z{D_1}
+  +\frac{1/2-z}{D_2}-\frac1{2D_3},
+ \label{eq:static-tie}
+\end{equation}
+whenever the right-hand side is positive. At
+\(\theta_0=(25,1/4,1,25/66,4,4)\), the normal vector in coordinate order
+\((D_1,D_2,D_3,z,\kappa_L,\kappa_R)\) is
+\begin{equation}
+ \boxed{
+ \nabla d_\infty(\theta_0)=
+ \left(\frac1{2475},\frac{128}{99},-\frac13,
+       \frac{66}{25},\frac1{24},-\frac1{24}\right).
+ }
+ \label{eq:static-tie-normal}
+\end{equation}
+Thus \(d_\infty\) is an exact nonlinear normal coordinate to the static-tie hypersurface.
+
+\begin{theorem}[Logarithmic escape of the late crossing]
+\label{thm:late-root-escape}
+Let \(\theta(s)\) cross \(\mathcal S\) transversely at \(s=0\), with
+\(d_\infty(\theta(s))=cs+O(s^2)\), \(c>0\). Suppose the one--two crossing classification holds along the path and
+\[
+ \Delta_{\rm cap}(t;\theta)
+ =d_\infty(\theta)-a_1(\theta)e^{-\lambda_1(\theta)t}
+   +O(e^{-\lambda_2(\theta)t})
+\]
+locally uniformly, with \(a_1(\theta_0)=a_0>0\),
+\(\lambda_1(\theta_0)=\lambda_0>0\), and
+\(\lambda_2(\theta_0)>\lambda_1(\theta_0)\). Then
+\[
+ \boxed{t_2(s)=\frac1{\lambda_0}\log\frac{a_0}{cs}+o(1)
+ \qquad(s\downarrow0).}
+\]
+\end{theorem}
+
+\begin{proof}
+At the late zero, the spectral expansion gives
+\[
+ d_\infty=a_1e^{-\lambda_1t_2}
+ \left[1+O(e^{-(\lambda_2-\lambda_1)t_2})\right].
+\]
+Since \(d_\infty\to0^+\), \(t_2\to\infty\). Taking logarithms and using smoothness of the simple ground-state eigenvalue and its coefficient yields the formula.
+\end{proof}
+
+The Robin local-time coupling gives a complementary directional statement: at fixed left reactivity, increasing \(\kappa_R\) strictly decreases \(\Delta_{\rm cap}(t;\kappa_R)\) for every \(t>0\). In a region with one downward early crossing and one upward late crossing, the early root moves earlier and the late root moves later as \(\kappa_R\) increases. Quantitative coupling and root-sensitivity bounds are given in Supplementary Material II.
+
+\section{A finite-time three-crossing benchmark}
+\label{sec:finite-triple}
+
+Take
+\[
+ (w_1,w_2,w_3)=(0.0868,0.4132,0.5),\quad
+ (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\quad
+ \kappa_L=\kappa_R=6.5.
+\]
+The static imbalance is
+\[
+ d_\infty=-\frac{9009}{106259009}<0.
+\]
+
+\begin{theorem}[Exactly three finite-time capture-order reversals]
+\label{thm:finite-three}
+For this benchmark, \(\Delta_{\rm cap}(t)\) has exactly three distinct positive-time zeros. All are simple and satisfy
+\[
+\begin{aligned}
+0.013569414&<t_1<0.013569416,\\
+0.083737507&<t_2<0.083737510,\\
+0.596764946&<t_3<0.596764949.
+\end{aligned}
+\]
+The same count persists in an open parameter neighbourhood.
+\end{theorem}
+
+The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion with interval Taylor enclosures on the intermediate-time domain, and the negative static limit with a uniform spectral-tail estimate at late times. The complete sign partition and numerical margins are given in Supplementary Material II. This benchmark lies outside \(\mathcal Q_1\).
+
+\section{An early crossing and an arbitrarily late pair}
+\label{sec:late-pair}
+
+Define
+\[
+ z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)}
+ \simeq0.4131082423038729,\qquad
+ h_*=\frac12-z_*\simeq0.0868917576961271,
+\]
+and take
+\[
+ (w_1,w_2,w_3)=(h_*,z_*,1/2),\quad
+ (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right).
+\]
+At \(\kappa_*\simeq5.6973105367406523\), the spectral expansion
+\[
+ \Delta_{\rm cap}(t)=d_\infty-\sum_{n\ge1}c_ne^{-\lambda_nt}
+\]
+satisfies \(d_\infty=c_1=0\) and \(c_2>0\).
+
+\begin{theorem}[One early and two arbitrarily late reversals]
+\label{thm:late-pair}
+There is an open neighbourhood of this critical point in which exactly one sign-changing zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). The early root at the critical point satisfies
+\[
+0.01266184<t_1<0.01266185.
+\]
+For every prescribed cutoff \(T>0\), parameters can be chosen in this neighbourhood so that exactly two additional simple reversals occur after \(T\). When both occur, the total is exactly three.
+\end{theorem}
+
+The late upper bound follows by differentiating \(G=e^{\lambda_1t}\Delta_{\rm cap}\) twice and comparing the positive second-mode contribution with the complete higher-mode tail. The lower construction moves tangentially along the static-tie set to \(c_1<0\), then perturbs to \(d_\infty<0\). The full certificate is given in Supplementary Material II.
+
+\section{Three reversals all occurring arbitrarily late}
+\label{sec:late-triple}
+
+One certified critical point has
+\[
+D_1=4,\quad D_3=1,\quad h_*=0.20448868701134,\quad
+D_2\simeq0.6583335027765,\quad
+\kappa_*\simeq7.6171345835013,
+\]
+with widths \((h_*,1/2-h_*,1/2)\). At this point,
+\begin{equation}
+\boxed{d_\infty=c_1=c_2=0,\qquad
+c_3\simeq-0.0123902982552083<0.}
+\label{eq:late-triple-critical}
+\end{equation}
+The critical response is positive for every \(t>0\); perturbations resolve the first three cancellations and create the late reversals.
+
+\begin{theorem}[Three simple reversals after any prescribed cutoff]
+\label{thm:late-triple}
+For every \(T>0\), parameters arbitrarily close to this critical point can be chosen so that \(\Delta_{\rm cap}\) has exactly three distinct positive-time zeros, all satisfying \(t_i>T\). Each zero is simple.
+\end{theorem}
+
+\begin{proof}[Proof mechanism]
+The map from local parameters to \((d_\infty,c_1,c_2)\) has full rank. Choose
+\[
+d_\infty=\alpha_0e^{-\lambda_3T},\qquad
+c_j=\alpha_je^{-(\lambda_3-\lambda_j)T},\quad j=1,2.
+\]
+For bounded \(\tau\),
+\[
+e^{\lambda_3T}\Delta_{\rm cap}(T+\tau)
+\longrightarrow
+\alpha_0-\alpha_1e^{-\lambda_1\tau}
+-\alpha_2e^{-\lambda_2\tau}-c_3e^{-\lambda_3\tau}.
+\]
+The three free coefficients interpolate three prescribed simple zeros. Distinct real exponentials form a Chebyshev system, and uniform \(C^1\) convergence preserves the sign changes. A three-factor weighted differential operator removes the static, first-, and second-mode terms; the certified third-mode margin over the infinite higher-mode tail gives the matching upper bound of three late zeros. The interval details are in Supplementary Material II.
+\end{proof}
+
+A second certified realization has exactly one half-spectrum inversion, with solver centre
+\[
+h_*\simeq0.1882760625558181,\quad
+D_1=100,\quad D_2\simeq0.6258043544842153,\quad
+D_3=1,\quad \kappa_*\simeq6.115183531694684.
+\]
+Its critical coefficient is \(c_3\simeq-0.0172848202804452\). The half-spectrum comparison verifies a first-mode tie, one inversion at the second mode, and normal ordering from the third mode onward.
+
+\section{General spectral cancellation and the three-layer minimum}
+\label{sec:general-spectral}
+
+Consider a parameter-dependent spectral signal
+\[
+F_\theta(t)=a_0(\theta)+\sum_{n\ge1}a_n(\theta)e^{-\lambda_n(\theta)t},
+\qquad 0=\lambda_0<\lambda_1<\lambda_2<\cdots,
+\]
+with locally uniform spectral gaps and polynomial bounds on modal coefficients and their required time derivatives.
+
+\begin{theorem}[Spectral cancellation criterion for arbitrarily late zeros]
+\label{thm:general-late-zeros}
+Let \(m\ge1\). Suppose
+\[
+a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0,\qquad a_m(\theta_*)\ne0,
+\]
+and the map \(\theta\mapsto(a_0,\ldots,a_{m-1})\) has rank \(m\) at \(\theta_*\). Under locally uniform spectral-gap and spectral-tail bounds, for every \(m\) distinct offsets \(\tau_1,\ldots,\tau_m\), parameters \(\theta_T\to\theta_*\) can be chosen so that \(F_{\theta_T}\) has \(m\) simple zeros at \(t_j=T+\tau_j+o(1)\). Conversely, if \(m\) distinct zeros escape to infinity along parameters tending to \(\theta_*\), then \(a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0\).
+\end{theorem}
+
+The sufficient direction uses exponentially scaled low-order coefficients, the inverse-function theorem, and interpolation by a Chebyshev system of real exponentials. Uniform spectral-tail bounds give \(C^1\) convergence on bounded offset intervals. The necessity direction follows by successively applying exponentially weighted differential operators that eliminate lower modes; a surviving lower coefficient would fix the late-time sign and preclude the escaping zeros.
+
+\begin{theorem}[Three layers are minimal for arbitrarily late triple reversals]
+\label{thm:three-layer-minimum}
+Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, and a compact positive range of normalized material parameters. In the two-layer family there is a common \(T_0<\infty\) such that every non-symmetric sample has its final capture ordering for all \(t\ge T_0\). Thus no sequence in this compact two-layer class can push a reversal arbitrarily late. The three-layer construction above realizes three arbitrarily late reversals, so three layers are minimal for this phenomenon within the stated class.
+\end{theorem}
+
+The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to zero inside the compact parameter set: the static imbalance and transient coefficients vanish at the same first order in their product, while the normalized spectral tail decays uniformly. The complete estimate is supplied in Supplementary Material II.
 \section{Discussion}
 
-The results separate the exact benchmark count from its parameter-uniform stability. At the central equal-resistance point, the weighted-average identity for \(G_R/G_L\) and the positive first modal coefficient give exactly one simple capture-order reversal. Across the full six-dimensional enclosure \(\mathcal Q_1\), the transformed response ratio remains strictly log-concave on its positive interval and has the endpoint sign structure required for the two-zero theorem. The resulting bound is uniform even when the two eventual capture masses differ.
+The results identify two distinct controls on cumulative capture order. Near the equal-resistance benchmark, the first-mode transformation converts the physical comparison into a level-set problem for a strictly log-concave derivative-response ratio. This gives exactly one reversal at the central point and a uniform two-zero bound throughout \(\mathcal Q_1\). The static resistance difference provides the normal coordinate for the one--two transition, and the late root escapes logarithmically as that coordinate approaches zero from the two-crossing side.
 
+Away from this local regime, the spectral expansion exposes a different mechanism. A finite three-crossing benchmark shows that three reversals can occur at moderate times. The late-pair construction combines one persistent early reversal with two late reversals, while the triple-cancellation construction makes all three reversals occur after an arbitrarily large prescribed time. In the latter case, the static term and the first two modal coefficients vanish at the critical point, leaving the third mode to control the critical late-time sign.
+
+The abstract cancellation theorem explains why the number of low-order coefficients that can be independently tuned determines how many zeros can escape to infinity. The two-layer obstruction and the three-layer construction establish a corresponding minimality result for arbitrarily late triple reversals in the specified midpoint, equal-Robin setting. Together, these results connect local response-ratio geometry, static resistance balance, and high-order spectral cancellation within one theory of cumulative capture-order reversals.
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
 \end{document}
