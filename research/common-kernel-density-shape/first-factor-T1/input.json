@@ -8,9 +8,23 @@
   "source": 0.5,
   "robin_left": 4.0,
   "robin_right": 4.0,
-  "lambda1_full_robin_robin": 5.851534163839816,
-  "spectral_mode_count": 3200,
-  "time_step": 1.5625e-7,
+  "lambda1_full_robin_robin": 5.85153416383962693045868182874197885198924496279841109885863653431570486447,
   "time_max": 0.08,
-  "spectral_scan_step_sqrt_lambda": 0.05
+  "spectral_scan_step_sqrt_lambda": 0.05,
+  "mode_time_step_pairs": [
+    [800, 0.000000625],
+    [1600, 0.0000003125],
+    [3200, 0.00000015625]
+  ],
+  "diagnostic_times": [0.02, 0.025, 0.03, 0.05, 0.08],
+  "provenance": {
+    "conditional_spectrum_certificate": "research/sturm-prufer-index/results.json",
+    "conditional_spectrum_modes_certified": 100,
+    "full_lambda1_interval": [
+      "5.851534163839626930458681828740978851989244962798411098858636534315705",
+      "5.851534163839626930458681828742978851989244962798411098858636534315705"
+    ],
+    "full_lambda1_endpoint_signs": [1, -1],
+    "full_lambda1_interval_arithmetic": "mpmath.iv, 60 decimal digits"
+  }
 }
