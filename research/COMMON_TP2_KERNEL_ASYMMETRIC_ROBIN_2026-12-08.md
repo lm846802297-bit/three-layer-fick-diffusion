@@ -400,6 +400,15 @@ Karamata's Tauberian theorem yields
 \]
 The interpolation law has no atom at zero. A PF2 absolutely continuous law has a log-concave density bounded near a finite support endpoint, which would force mass \(O(t)\) near zero. Hence \(\bar\rho\) is not PF2 for this benchmark. The direct mixture-TP2 route to the \(m+1\) time-domain law-variation bound is therefore unavailable here. A weaker derivative variation-diminishing property remains an open possibility.
 
+### Actual Robin derivative-kernel determinant diagnostic
+
+For the three-layer benchmark, the derivative kernel \(H_N(t,x)\) was computed from the finite-\(N\) spectral interpolation using 35-digit de Hoog inversion. Two fixed \(2\times2\) minors have opposite signs for every \(N=20,40,60,80,100\):
+\[
+D_-(N)\longrightarrow -45.4\ \text{(numerically)},\qquad
+D_+(N)\longrightarrow +0.01833\ \text{(numerically)}.
+\]
+The signs are stable under truncation refinement; an independent Talbot inversion at \(N=40\) reproduces the de Hoog signs. This is strong numerical evidence against TP2 and RR2 for the limiting derivative kernel in the actual Robin benchmark. It is not yet an infinite-spectrum certificate because the inverse-Laplace tail has not been bounded rigorously. See `research/robin-derivative-kernel/` for inputs, source, results, environment, and SHA-256 records.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
