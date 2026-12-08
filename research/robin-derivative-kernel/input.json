@@ -1,0 +1,15 @@
+{
+  "profile_resistance_coordinate": [
+    [0.0, 0.015151515151515152, 25.0],
+    [0.015151515151515152, 0.5, 0.25],
+    [0.5, 1.0, 1.0]
+  ],
+  "source": 0.5,
+  "robin_parameters": [4.0, 4.0],
+  "mode_counts": [20, 40, 60, 80, 100],
+  "determinant_tests": [
+    {"name":"negative_minor","times":[0.02,0.08],"spectral_parameters":[20.0,50.0]},
+    {"name":"positive_minor","times":[0.08,0.2],"spectral_parameters":[50.0,100.0]}
+  ],
+  "laplace_inversion": "mpmath de Hoog, 35 decimal digits"
+}
