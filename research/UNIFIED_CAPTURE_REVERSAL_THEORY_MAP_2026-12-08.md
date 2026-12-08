@@ -21,6 +21,8 @@ The theorem-by-theorem checklist is archived in research/UNIFIED_CAPTURE_REVERSA
 5. Structural layer threshold: uniform two-layer late-time sign bound paired with a three-layer late-triple construction.
 
 ## Paper architecture
+Section 2 now formalizes the filtered-response/Rolle mechanism as Proposition 2.1, with explicit assumptions on the integrating-factor identity, positive filtered derivative, endpoint/sign structure of the response ratio, and strict log-concavity. The proposition proves the two-zero bound directly for the physical cumulative signal.
+
 The revised manuscript follows four stages: (1) physical motivation from finite-time competition between capture channels; (2) a general mathematical framework with filtered-response/shape analysis and a rank-controlled spectral-cancellation theorem; (3) the three-layer Fick--Robin system as the principal application; and (4) a Discussion subsection specifying transfer criteria for other transport models. The two-layer obstruction is presented after the three-layer multiple-crossing constructions as the application-specific minimality result.
 
 ## Final theory-first build
