@@ -31,7 +31,8 @@ jobs:
           if pr.get("base", {}).get("ref") != "main":
               raise SystemExit("Only PRs targeting main are centrally dispatched")
           head = pr.get("head") or {}
-          head_repo = (head.get("repo") or {}).get("full_name")
+          head_repo = (head.get("repo") or {}).get("full_name") or (run.get("head_repository") or {}).get("full_name")
+          print("PR dispatch metadata: repository=" + os.environ["REPOSITORY"] + ", head_repository=" + str(head_repo) + ", base=" + str(pr.get("base", {}).get("ref")))
           if head_repo != os.environ["REPOSITORY"]:
               print("Skipping fork pull request")
               raise SystemExit(0)
