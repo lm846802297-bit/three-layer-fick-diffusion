@@ -888,7 +888,10 @@ with the three roots enclosed by
 \end{aligned}
 \] For \(t\ge1\), the modal correction and spectral tail are bounded by \(6.627\times10^{-6}<|d_\infty|\). Strict margins persist in an open parameter neighbourhood.
 
-The proof note \path{research/EXACTLY_THREE.md} and its root brackets are retained. The executable driver package referenced by that note is absent from the current repository snapshot; recovery is a provenance task before submission freeze.
+The complete executable package is present in the repository:
+\texttt{research/verify.py}, \texttt{research/upper.py}, \texttt{research/spectral.py}, and \texttt{research/times.py}. The rational driver \texttt{verify.py} reproduces the short-time transform signs. The interval driver \texttt{upper.py}, using \texttt{spectral.py} only to propose candidate brackets, isolates 120 Sturm-indexed modes and certifies all seven time slabs and the three root brackets. The optional inverse-Laplace driver \texttt{times.py} checks eight values using both de Hoog and Cohen inversion.
+
+All four sources were replayed locally on 2026-12-08 with Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, and mpmath 1.3.0, on Linux 6.18.64 x86\_64 with an Intel Xeon Platinum 8573C (5 logical CPUs, 5.8 GiB RAM). The upper driver used 76 decimal digits, 67 interval digits, 120 modes, and a 12th-order Taylor enclosure. It passed all seven slabs and reproduced the three certified brackets. The inverse-Laplace checks agreed between the two algorithms within \(10^{-29}\). Source SHA-256 values, input hash, native replay outputs, and environment record are archived in \texttt{research/EXACTLY\_THREE\_PROVENANCE\_2026-12-08.json} and the adjacent replay files.
 
 \section{Late-pair construction}
 For
@@ -1413,7 +1416,7 @@ The explicit Q1 crossing-count theorem in this paper is supported by its own con
 \toprule Result&Native evidence&Status\\\midrule
 Exact-one benchmark&\texttt{certify\_benchmark\_comparison.py}, output, provenance, source commit \texttt{23d65c0b}\hspace{0pt}\texttt{3d142b37}\hspace{0pt}\texttt{1def40ce}\hspace{0pt}\texttt{f8e91dfe}\hspace{0pt}\texttt{044e2baa}&Existing archive retained\\
 Q1 at-most-two&PR~\#9, Q1 manifest, raw ledgers and hashes&192-panel native output retained; independent review replayed a two-panel smoke slice\\
-Finite three-crossing&\texttt{research/EXACTLY\_THREE.md}&Executable driver package recovery pending\\
+Finite three-crossing&\texttt{research/EXACTLY\_THREE.md}, four source files, input and replay outputs&Local replay passed: 120 modes, seven slabs, three brackets, dual inverse-Laplace check\\
 Late pair&\texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
 Late triple I&\texttt{late\_triple.py}, \texttt{fold.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
 Late triple II&\texttt{one\_inverse\_late\_triple.py}, \texttt{fold.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
@@ -1439,7 +1442,7 @@ Late-triple II hashes:
 \item \texttt{one\_inverse\_late\_triple\_output.txt}: \texttt{f7dd1e04}\allowbreak\texttt{c99f6a85}\allowbreak\texttt{2c5d5cbc}\allowbreak\texttt{69541c6b}\allowbreak\texttt{38e602de}\allowbreak\texttt{4f975297}\allowbreak\texttt{9f5d3a9e}\allowbreak\texttt{81a0d523}.
 \end{itemize}
 
-The late-triple scripts record mpmath precision 88 decimal digits, interval precision 82 digits, and 140 Sturm-indexed modes. Historical hardware and package versions absent from native outputs are not inferred. The full Q1 pre-threshold 192-panel native output is retained; the independent review only ran a two-panel smoke replay. The finite-three executable package and historical runtime records are the remaining provenance tasks before submission freeze.
+The late-triple scripts record mpmath precision 88 decimal digits, interval precision 82 digits, and 140 Sturm-indexed modes. Historical hardware and package versions absent from native outputs are not inferred. The full Q1 pre-threshold 192-panel native output is retained; the independent review only ran a two-panel smoke replay. The finite-three executable package, input, replay outputs, and current runtime are now archived. Historical hardware/package records for the older late-pair and late-triple runs remain absent from their original native outputs.
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
