@@ -63,5 +63,27 @@
     "finite-three executable archive recovery",
     "historical runtime record recovery where available",
     "independent review"
-  ]
+  ],
+  "parameter_theory_source_branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "parameter_theory_github_blob_shas": {
+    "ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md": "fff5c67bd559d88133317f4215e2a66b46bfaf19",
+    "ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md": "ba511431e3e911841664da7445820e7b0a5f1f5f",
+    "ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md": "b8981653bd1afa5de9288294b1b6c3e1aafae48b",
+    "ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md": "af12000a3064ae71687ca715e43bf9c5652787fa",
+    "ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md": "535da9ff1981c768f93f89f079b0c1987a689c00",
+    "ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md": "8e34aa9b9ccdb31d50c1c4b95170e35d371396b9",
+    "ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md": "d154d4a316f0889dbdae87a81377fb50abd07566",
+    "ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md": "7890308f6233ae0d7e3ce423b10dada488d38815"
+  },
+  "parameter_theory_correction": {
+    "component": "partial derivative of static imbalance with respect to D2 at theta0",
+    "correct_value": "128/99",
+    "tie_chart_derivative": "1024/33",
+    "corrected_normal_form_blob_sha": "7890308f6233ae0d7e3ce423b10dada488d38815",
+    "status": "corrected in the source theory branch and used in the integrated manuscript"
+  },
+  "parameter_sensitivity_scope": {
+    "integrated": "all-order Robin local-time derivatives; two-sided Laplace-measure log-convexity; crossing-root directions and Lipschitz stability; principal eigenvalue monotonicity and concavity; spectral modal sensitivities; Duhamel diffusivity and interface-shape derivatives",
+    "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
+  }
 }
