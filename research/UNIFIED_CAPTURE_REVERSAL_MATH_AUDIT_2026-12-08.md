@@ -100,14 +100,18 @@ For any cutoff \(T\), choose \(T_1>\max(T,T_0)\), then \(\varepsilon\) small eno
 For
 \[
 F_\theta(t)=\sum_{j\ge0}a_j(\theta)e^{-\lambda_j(\theta)t},
+\qquad \lambda_0=0,
 \]
-the operators
-\[
-P_m=\prod_{j=0}^{m-1}(\partial_t+\lambda_j)
-\]
-remove the first \(m\) spectral terms. Each factor is an exponentially conjugated derivative, so repeated Rolle reductions preserve a late zero between successive zeros. Under the stated uniform gap and tail bounds, a first surviving coefficient fixes the late sign. This gives the necessity direction for escaping \(m\)-zero sequences.
+the integrated theorem now states the regularity and uniformity assumptions explicitly: continuity of each fixed finite set of spectral data, a \(C^1\) rank-\(m\) map \(\theta\mapsto(a_0,\ldots,a_{m-1})\), uniform positive gaps through \(\lambda_{m+1}-\lambda_m\), a Weyl lower bound \(\lambda_n\ge c n^\gamma\), and polynomial coefficient bounds. These hypotheses give uniform \(C^1\) control of the high-mode tail for \(t\ge t_0>0\).
 
-For sufficiency, full rank of \(\theta\mapsto(a_0,\ldots,a_{m-1})\) allows exponentially scaled coefficient targets. After the \(e^{\lambda_mT}\) rescaling, the first \(m+1\) real exponentials form a Chebyshev system. Interpolation at \(m\) distinct offsets gives simple limiting zeros, and uniform \(C^1\) tail control preserves them. The separate weighted-derivative certificate supplies the exact-three upper bound for the physical late-triple construction.
+For necessity, if the first nonzero limiting coefficient is \(a_j(\theta_*)\) with \(j<m\), apply
+\[
+P_j(\theta)=\prod_{\ell=0}^{j-1}
+(\partial_t+\lambda_\ell(\theta)).
+\]
+The first surviving term has a coefficient bounded away from zero near \(\theta_*\); the uniform gap and polynomial tail bound make all higher terms smaller after a common late-time threshold. Repeated Rolle reductions then contradict the presence of \(m\) zeros beyond that threshold.
+
+For sufficiency, the submersion theorem gives a local section on which \(a_0,\ldots,a_{m-1}\) are independent coordinates. Exponentially scaled coefficient targets make \(\theta_T-\theta_*=O(e^{-\delta T})\). After the \(e^{\lambda_m^*T}\) rescaling, the first \(m+1\) real exponentials form a Chebyshev system and the high-mode tail converges uniformly in \(C^1\) on bounded offset intervals. Interpolation at \(m\) distinct positive offsets gives simple limiting zeros, which persist in the physical signal. For the matching local upper bound, \(P_m\) removes the constant and first \(m-1\) modes; the nonzero \(a_m(\theta_*)\) term dominates the uniform tail after a common threshold. The separate weighted-three-derivative certificate supplies the exact-three upper bound for the physical late-triple construction.
 
 ## 6. Moving-interface sign
 
