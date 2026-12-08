@@ -1,0 +1,116 @@
+{
+  "status": "Sturm oscillation index certification with interval Pruefer phases; roots isolated by high-precision bisection and independently indexed by zero counts",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "parameters": {
+    "mode_count": 100,
+    "lambda_max": 1200000,
+    "root_scan_points": 800000,
+    "root_bracket_halfwidth_k": 0.2,
+    "root_bisections": 45,
+    "mp_dps": 80,
+    "interval_dps": 60
+  },
+  "input_sha256": "e1f4e5cac740d8c80d2091d4a833d350412a7baf4e16a970489e2cd2265809f9",
+  "source_sha256": "6e8b376b0269d67ac8dc637230e2bd825faaeb0155579acccb378914ce021c04",
+  "left_modes_below_lambda_max": 111,
+  "right_modes_below_lambda_max": 174,
+  "all_100_left_modes_indexed": true,
+  "all_100_right_modes_indexed": true,
+  "all_characteristic_endpoint_signs_certified": true,
+  "first_seven_spectral_ordering": [
+    {
+      "n": 1,
+      "ell_interval": [
+        "14.2330872274047572192700424311",
+        "14.233087227404843"
+      ],
+      "r_interval": [
+        "20.9567972007819979115269779703",
+        "20.956797200782102"
+      ],
+      "ordering": "ell<r"
+    },
+    {
+      "n": 2,
+      "ell_interval": [
+        "175.754635411697898565070269218",
+        "175.7546354116982"
+      ],
+      "r_interval": [
+        "103.509669390474528670700445806",
+        "103.50966939047476"
+      ],
+      "ordering": "r<ell"
+    },
+    {
+      "n": 3,
+      "ell_interval": [
+        "663.964811808337",
+        "663.964811808337585885451552432"
+      ],
+      "r_interval": [
+        "262.191460360605871829104909097",
+        "262.19146036060624"
+      ],
+      "ordering": "r<ell"
+    },
+    {
+      "n": 4,
+      "ell_interval": [
+        "1416.4441370249674",
+        "1416.44413702496825573620676565"
+      ],
+      "r_interval": [
+        "499.317425680860591924160414329",
+        "499.3174256808611"
+      ],
+      "ordering": "r<ell"
+    },
+    {
+      "n": 5,
+      "ell_interval": [
+        "1823.607953008660529029755983",
+        "1823.6079530086615"
+      ],
+      "r_interval": [
+        "815.257010595577350786633006625",
+        "815.257010595578"
+      ],
+      "ordering": "r<ell"
+    },
+    {
+      "n": 6,
+      "ell_interval": [
+        "2728.53679492422062460911774562",
+        "2728.53679492422181230455887281"
+      ],
+      "r_interval": [
+        "1210.099742447647",
+        "1210.09974244764779095316162214"
+      ],
+      "ordering": "r<ell"
+    },
+    {
+      "n": 7,
+      "ell_interval": [
+        "4188.80710004795973279593643745",
+        "4188.80710004796120438097112032"
+      ],
+      "r_interval": [
+        "1683.87498543992726697108099517",
+        "1683.8749854399282"
+      ],
+      "ordering": "r<ell"
+    }
+  ],
+  "mode_index_summary": "For every n=1,...,100, left and reversed-right bracket endpoints have Sturm zero counts [n-1,n], and their characteristic values have opposite interval-certified signs. The script writes all 100 exact k/lambda brackets and signs to results.json.",
+  "conclusion": "The 100 candidate brackets are independently mode-indexed by Sturm oscillation. Dense scanning only seeds brackets; it does not determine mode numbers."
+}
