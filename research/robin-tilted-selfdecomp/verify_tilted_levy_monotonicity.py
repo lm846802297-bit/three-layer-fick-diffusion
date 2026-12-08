@@ -77,23 +77,32 @@ for N in cfg['mode_counts']:
     vals=[finite_k_and_derivative(int(N),float(t))[1] for t in cfg['finite_check_times']]
     finite_checks.append({'N':int(N),'kprime_values':vals,'all_negative':bool(max(vals)<0)})
 
+finite_summary=[]
+for row in finite_checks:
+    finite_summary.append({'N':row['N'],'all_negative':row['all_negative'],
+                           'first_values':row['kprime_values'][:4]})
+max_rows=[z for z in rows if z['N']==Nmax]
+selected_times=[1e-8,1e-7,1e-6,1e-5,1e-4,0.001,0.01,0.1,0.2]
+selected=[min(max_rows,key=lambda z:abs(z['t']-tt)) for tt in selected_times]
+combined=[z['kprime_combined_diagnostic'] for z in rows]
 out={
  'status':'exploratory finite-spectrum plus leading-Weyl-tail diagnostic; not a rigorous all-time proof',
- 'environment':{'python':sys.version,'platform':platform.platform(),
+ 'environment':{'python':sys.version.split()[0],'platform':platform.platform(),
    'cpu':next((q.split(':',1)[1].strip() for q in Path('/proc/cpuinfo').read_text().splitlines() if q.startswith('model name')),platform.processor()),
    'logical_cpus':__import__('os').cpu_count(),'numpy':np.__version__,'scipy':scipy.__version__},
- 'input':cfg,
  'input_sha256':hashlib.sha256((ROOT/'input.json').read_bytes()).hexdigest(),
  'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
- 'ell1':ell1,'ell_first_10':ell[:10].tolist(),'r_first_10':rr[:10].tolist(),
+ 'ell1':ell1,
  'spectral_order_checks':{'ell1_lt_r1':bool(ell[0]<rr[0]),'r_n_lt_ell_n_first_N':bool(np.all(rr[1:Nmax]<ell[1:Nmax])),'r2_gt_ell1':bool(rr[1]>ell1)},
  'weyl_coefficients':{'cR':cR,'cL':cL,'optical_lengths':[Lleft,Lright]},
- 'finite_truncation_checks':finite_checks,
- 'weyl_completed_rows_Nmax':[z for z in rows if z['N']==Nmax],
- 'interpretation':'For t >= 1e-5 the finite N=100 sum gives kprime<0. At smaller t the finite truncation omits the high-mode boundary layer; adding the leading Weyl continuum tail makes the diagnostic negative throughout the sampled grid. The Weyl tail is asymptotic, not a rigorous remainder enclosure.'
+ 'finite_truncation_checks':finite_summary,
+ 'weyl_completed_N100':{'t':[z['t'] for z in selected],
+   'kprime':[z['kprime_combined_diagnostic'] for z in selected],
+   'minimum_sampled_kprime':min(combined),'maximum_sampled_kprime':max(combined)},
+ 'qualification':'The leading Weyl continuum tail is asymptotic, not an interval remainder enclosure. The sampled negativity of kprime is exploratory evidence, not a proof of kprime(t)<=0 for all t.'
 }
 (ROOT/'results.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps({'spectral_order_checks':out['spectral_order_checks'],'finite_checks':finite_checks,
- 'combined_min_kprime':min(z['kprime_combined_diagnostic'] for z in rows),
- 'combined_max_kprime':max(z['kprime_combined_diagnostic'] for z in rows),
+ 'combined_min_kprime':min(combined),
+ 'combined_max_kprime':max(combined),
  'source_sha256':out['source_sha256'],'input_sha256':out['input_sha256']},indent=2))
