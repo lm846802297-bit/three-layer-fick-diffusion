@@ -29,6 +29,9 @@
   "artifacts": [
     "manuscript/robin_capture_crossings.pdf",
     "manuscript/robin_capture_crossings_supplement.pdf",
-    "ci-output/latex-build-report.json"
+    "ci-output/latex-build-report.json",
+    "manuscript/robin_capture_crossings.tex",
+    "manuscript/robin_capture_crossings_supplement.tex",
+    "manuscript/robin_capture_crossings.bib"
   ]
 }
