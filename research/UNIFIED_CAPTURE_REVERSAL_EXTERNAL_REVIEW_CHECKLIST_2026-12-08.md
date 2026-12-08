@@ -12,6 +12,7 @@ Review purpose: verify the logical chain connecting the analytical theorems to t
 
 ## B. Local crossing-count theory
 
+- [ ] Verify the abstract filtered-response criterion, including F(0)=H(0)=0, the first-order integrating-factor identity, positivity of P_L, endpoint/sign conditions on r, and strict log-concavity.
 - [ ] Verify the first-mode transformation \(J=(\partial_t+\lambda_1)\Delta_{\rm cap}\) and the normalized derivative-response ratio.
 - [ ] Verify the strict log-concavity argument and the interval-certified curvature decomposition on \(\mathcal Q_1\).
 - [ ] Check the Rolle reduction, including multiplicity/tangency handling, and the exact-one central benchmark root bracket.
