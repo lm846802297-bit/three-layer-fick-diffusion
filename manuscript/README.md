@@ -26,6 +26,24 @@ This JPA manuscript integrates:
 
 The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 
+## Relationship between the main article and Supplementary Material
+
+The main article is the self-contained scientific narrative: motivation, general mathematical framework, statement of the principal propositions and theorems, the three-layer application, physical interpretation, and transfer criteria. It contains the arguments needed to understand the logical structure and significance of every main result.
+
+The Supplementary Material is the proof-and-certification companion. It expands technical derivations, supplies the interval and spectral certificates, records parameter-sensitivity identities, and preserves the provenance of the numerical constructions. It is not a second paper and does not introduce a separate research narrative.
+
+The Supplementary Material uses S-section numbering and begins with a roadmap:
+- S1--S2: half-interval spectra, Green function, resolvent/Wronskian normalization, exact response factorization.
+- S3--S7: curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations.
+- S8: six-dimensional Q1 robustness certificate.
+- S9--S11: finite-three, late-pair, and late-triple certificates.
+- S12: full proof of the general spectral-cancellation theorem (main Theorem 2.2).
+- S13: two-layer obstruction and three-layer minimum (main Theorem 12.1).
+- S14--S17: physical/auxiliary zero distinction, parameter sensitivity, static-tie geometry, and spectral sensitivities.
+- S18: integrated provenance ledger.
+
+The main article now points directly to the relevant S-sections instead of using generic references to the Supplementary Material.
+
 ## Submission files
 
 - robin_capture_crossings.tex: integrated main manuscript.
