@@ -177,10 +177,12 @@
       "crossing_slope": "partial_t Delta_cap=j_L-j_R",
       "physical_time": "t_cross_phys=(L^2/D_ref)t_cross",
       "total_capture_yield": "C(t)=A_L(t)+A_R(t)=1-int_0^1 p(x,t) dx",
-      "allocation_identity": "Phi_L(t)-1/2=Delta_cap(t)/(2 C(t)); Phi_R(t)-1/2=-Delta_cap(t)/(2 C(t))"
+      "allocation_identity": "Phi_L(t)-1/2=Delta_cap(t)/(2 C(t)); Phi_R(t)-1/2=-Delta_cap(t)/(2 C(t))",
+      "total_yield_rate": "C'(t)=j_L(t)+j_R(t)",
+      "allocation_difference_rate": "Delta_cap'(t)=j_L(t)-j_R(t)"
     },
     "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
-    "status": "integrated into Discussion; static structure checks pass; latest compiled artifact is prior to this yield addition",
+    "status": "integrated into Discussion; fresh LaTeX build pending",
     "design_objective": "joint finite-time yield C(t_op) and allocation Phi_L(t_op)"
   }
 }
