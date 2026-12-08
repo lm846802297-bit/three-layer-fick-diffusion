@@ -152,7 +152,28 @@
   },
   "artifacts_directory": "/mnt/data/robin-exact-build-03c161",
   "related_certificates": {
-    "q1_six_dimensional": "PR #9 original certification retained",
+    "q1_six_dimensional": {
+      "prior_pr9_review": "19/19 checks reported PASS in research/Q1_PR9_REVIEW_AUDIT_2026-12-08.md",
+      "final_acceptance_audit": "11/11 checks passed when q1_final_acceptance_audit.py was executed against the extracted companion bundle",
+      "raw_data_archive": {
+        "filename": "Q1_AT_MOST_TWO_CROSSINGS_2026-12-08_bundle.zip",
+        "size_bytes": 3026315,
+        "sha256": "e3aa87ed3af9bc39aec5e656cdb67298686a76601984243abc5805ca480146d2",
+        "file_count": 46,
+        "uncompressed_bytes": 8213849,
+        "checksum_manifest_entries": 41,
+        "checksum_manifest_result": "PASS",
+        "storage": "Persistent ChatGPT Library; not currently tracked as a GitHub blob",
+        "contents": "Historical exact source snapshots, inputs, full 169/192/768/960 panel arrays, panel slices, native outputs, certificates, and the verified short-time replay archive"
+      },
+      "short_time_replay_archive": {
+        "filename": "Q1_short_time_reconstruction_replayed_2026-12-08_verified.zip",
+        "size_bytes": 708059,
+        "sha256": "2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff",
+        "included_in_q1_bundle": true
+      },
+      "github_release_storage_followup": "If the final release requires all raw Q1 arrays inside GitHub itself, upload the verified 3 MB bundle as a release asset. The current repo carries the theorem, manifest, source references, and compact ledgers; the full raw arrays are preserved in the Library bundle."
+    },
     "kappaR_slice_provenance": "research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json",
     "local_time_root_stability": "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md"
   }
