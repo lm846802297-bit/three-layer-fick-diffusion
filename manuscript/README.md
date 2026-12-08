@@ -36,7 +36,7 @@ The GitHub Actions workflow builds both PDFs on pushes to the unified manuscript
 
 ## Provenance policy
 
-Previously certified Q1 and exact-one results are reused without recomputing spectral roots or interval panels. Late-pair and late-triple source/helper/output hashes are recorded. The finite-triple proof note is retained, while its original executable driver package still needs recovery. Historical runtime details absent from old outputs are explicitly marked as missing rather than reconstructed by inference.
+Previously certified Q1 and exact-one results are reused without recomputing spectral roots or interval panels. Late-pair and late-triple source/helper/output hashes are recorded. The finite-triple proof note, four executable source files, input specification, local replay outputs, and runtime environment are archived. Historical runtime details absent from old outputs are explicitly marked as missing rather than reconstructed by inference.
 
 ## Review status
 
@@ -45,6 +45,6 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 - Main-manuscript citation keys: all 10 resolve in the bibliography; no duplicate bibliography keys.
 - Static label/reference/environment/brace checks: passed.
 - Local compilation was not run because the ChatGPT container could not retrieve the GitHub source; the successful GitHub Actions build is the current build record.
-- Remaining submission work: recover the finite-three executable driver package and historical runtime records where available, then obtain independent review of the integrated proof chain.
+- Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
 PR #12 remains a Draft. PR #9 and PR #10 are preserved.
