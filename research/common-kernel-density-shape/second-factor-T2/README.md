@@ -71,7 +71,7 @@ keeps \(y_2\) negative after \(d_1\), so \(f_2<0\) thereafter. Thus the two disp
 S^-(T_2T_1G)=1.
 \]
 
-The finite-mode computations support both facts with substantial margins. They do not yet provide an interval certificate for \(f_1'\) on \((c_1,d_1)\) or for \(y_2(d_1)\). These are the only two numerical-analysis targets for the next stage.
+The finite-mode computations support both facts with substantial margins. An independent Simpson quadrature check reproduces the ODE-recursion values at the T2 zero and at \(d_1\), with absolute differences below \(2.2\\times10^{-13}\). They do not yet provide an interval certificate for \(f_1'\) on \((c_1,d_1)\) or for \(y_2(d_1)\). These are the only two numerical-analysis targets for the next stage.
 
 ## Reproduction
 
