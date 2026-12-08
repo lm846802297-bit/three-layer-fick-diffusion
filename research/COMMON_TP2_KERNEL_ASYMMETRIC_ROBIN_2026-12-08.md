@@ -462,6 +462,38 @@ s=(-0.0089908380,0.0427065584,0.0760922330),
 \]
 the \(3\times3\) determinant is negative for every \(N=20,40,\ldots,170\), moving from \(-0.01921585\) to \(-0.01939520\). This is strong finite-mode evidence against TP3. The limiting determinant still requires a rigorous infinite-tail enclosure; no TP3 failure theorem for \(K\) is claimed yet. Reproducibility is archived under `research/common-kernel-tp3-diagnostic/`.
 
+### Common-delay density: finite-mode log-curvature diagnostic
+
+The physical identity uses the common-delay density \(\kappa=K'\), whose transform is
+\[
+\widehat\kappa(p)=\prod_n\frac{1+p/\mu_n}{1+p/\lambda_n}.
+\]
+For the first ten benchmark modes, the finite partial-fraction density \(\kappa_{10}\) is positive and decreasing on the sampled grid, but
+\[
+(\log\kappa_{10})''=0
+\quad\text{at}\quad t\simeq0.1014619321,
+\]
+with negative curvature before and positive curvature after this point. Thus the finite density is not globally log-concave and its translation kernel is not TP2. This is a finite-mode diagnostic, not an infinite-spectrum non-PF2 theorem. Reproducibility is under `research/common-kernel-density-shape/`.
+
+### Eventual sign of the physical cumulative difference
+
+Let \(G=F_L-F_R\), \(P_L=P_R=P\), and \(\Delta=-P\kappa*G\). The first full Robin pole \(-\lambda_1\) of \(\widehat\kappa\) has positive residue \(A_1\), hence \(\kappa(t)\sim A_1e^{-\lambda_1t}\). The exponential moment of \(G\) is
+\[
+\widehat G(-\lambda_1)=
+\frac{M_L(\lambda_1)-M_R(\lambda_1)}{-\lambda_1}.
+\]
+The right conditional spectrum satisfies \(r_n\ge4\pi^2(n-\tfrac12)^2\). Consequently
+\[
+\log M_R\le
+\frac{\lambda_1}{1-\lambda_1/(9\pi^2)}
+\frac{\pi^2/2-4}{4\pi^2}<0.148342,
+\]
+while the certified first-mode intervals give \(M_L>1.22398\). Thus \(\widehat G(-\lambda_1)<0\), and
+\[
+\Delta(t)\sim-P A_1\widehat G(-\lambda_1)e^{-\lambda_1t}>0.
+\]
+At short times \(\Delta<0\). The physical difference therefore has at least one crossing. Excluding further intermediate crossings remains the final convolution-variation problem; the exact first-mode theorem in the application manuscript already establishes one crossing independently.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
