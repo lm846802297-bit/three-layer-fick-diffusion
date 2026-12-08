@@ -1,6 +1,6 @@
 # Independent review checklist: unified Fick--Robin capture-reversal paper
 
-Target manuscript: **Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion**
+Target manuscript: **Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application**
 
 Review purpose: verify the logical chain connecting the analytical theorems to the archived interval and spectral certificates. Existing certified calculations are to be inspected and selectively replayed; the review does not require repeating the full parameter scans.
 
