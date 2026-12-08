@@ -175,9 +175,12 @@
       "finite_time_allocation": "Phi_L=A_L/(A_L+A_R), Phi_R=A_R/(A_L+A_R)",
       "capture_fluxes": "j_L=kappa_L p(0,t), j_R=kappa_R p(1,t)",
       "crossing_slope": "partial_t Delta_cap=j_L-j_R",
-      "physical_time": "t_cross_phys=(L^2/D_ref)t_cross"
+      "physical_time": "t_cross_phys=(L^2/D_ref)t_cross",
+      "total_capture_yield": "C(t)=A_L(t)+A_R(t)=1-int_0^1 p(x,t) dx",
+      "allocation_identity": "Phi_L(t)-1/2=Delta_cap(t)/(2 C(t)); Phi_R(t)-1/2=-Delta_cap(t)/(2 C(t))"
     },
     "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
-    "status": "compiled and visually inspected; main PDF pages 15-16"
+    "status": "integrated into Discussion; static structure checks pass; latest compiled artifact is prior to this yield addition",
+    "design_objective": "joint finite-time yield C(t_op) and allocation Phi_L(t_op)"
   }
 }
