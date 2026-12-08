@@ -409,6 +409,15 @@ D_+(N)\longrightarrow +0.01833\ \text{(numerically)}.
 \]
 The signs are stable under truncation refinement; an independent Talbot inversion at \(N=40\) reproduces the de Hoog signs. This is strong numerical evidence against TP2 and RR2 for the limiting derivative kernel in the actual Robin benchmark. It is not yet an infinite-spectrum certificate because the inverse-Laplace tail has not been bounded rigorously. See `research/robin-derivative-kernel/` for inputs, source, results, environment, and SHA-256 records.
 
+### Finite-mode residue overlap
+
+For a finite spectral truncation, the residual signed density is an exponential polynomial \(s_N(t)=\sum_k c_ke^{-\mu_kt}\). Its exact residues are controlled by the overlap counts
+\[
+d_k^R=\#\{j<k:\alpha_j^R>\mu_k\},\qquad
+d_k^L=\#\{j<k:\alpha_j^L>\mu_k\},
+\]
+where \(\alpha_j^{R,L}\) are the branch-specific numerator rates. The coefficient signs are \((-1)^{d_k^R}\) on right-active modes and \(-(-1)^{d_k^L}\) on left-active modes. In the \(N=20\) three-layer truncation, the diagonal spectral comparison has one sign change, but the residue coefficient sequence has eight; the density itself has two positive zeros, near \(4.76075\times10^{-4}\) and \(3.40987\times10^{-2}\). This shows that off-diagonal spectral overlap, not just diagonal spectral crossing, controls the partial-fraction coefficient pattern. See `research/residue-overlap/`.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
