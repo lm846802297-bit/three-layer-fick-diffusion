@@ -93,7 +93,8 @@
     "supplement_pdf_pages": 25,
     "visual_inspection": "passed. Main manuscript pages 15-16 inspected. The physical-interpretation subsection, finite-time allocation equations, instantaneous flux identity, equal-resistance benchmark crossing, dimensional time conversion, branch-resistance allocation, and local parameter sensitivity equation are legible with no clipping or overflow. The main PDF references continue cleanly onto page 17.",
     "text_extraction": "passed; the new physical application subsection and equations are present in the compiled PDF. Static LaTeX label/reference/environment/brace and bibliography-key checks pass.",
-    "artifact_download": "robin-manuscript-physical-applications.zip; SHA-256 independently checked against the GitHub artifact digest"
+    "artifact_download": "robin-manuscript-physical-applications.zip; SHA-256 independently checked against the GitHub artifact digest",
+    "status": "fresh build pending after expanded spectral and two-layer proofs, total-yield observable, and membrane reference"
   },
   "local_build": {
     "status": "not run",
@@ -189,5 +190,27 @@
       "reference": "Tran, A. P., Meldon, J. H., and Sontag, E. D. (2021), Transient Diffusion in Bi-Layer Composites With Mass Transfer Resistance: Exact Solution and Time Lag Analysis, Frontiers in Chemical Engineering 2, 605197. DOI:10.3389/fceng.2020.605197",
       "relevance": "related transient diffusion and time-lag analysis in bilayer composites with external mass-transfer resistance; cited as membrane-transport context, while this paper studies internal release and two-face cumulative allocation"
     }
+  },
+  "spectral_cancellation_audit": {
+    "status": "expanded in main text and Supplementary Material",
+    "assumptions": [
+      "C1 rank-m coefficient map",
+      "continuity of finite spectral data",
+      "uniform positive gaps through lambda_(m+1)-lambda_m",
+      "uniform Weyl lower bound lambda_n >= c n^gamma",
+      "polynomial modal coefficient bounds"
+    ],
+    "proof": "necessity by successive weighted Rolle reductions; sufficiency by inverse-function theorem, exponentially scaled low-mode coefficients, Chebyshev interpolation, and uniform C1 spectral-tail convergence; explicit P_m upper bound"
+  },
+  "two_layer_minimality_audit": {
+    "status": "full proof integrated into Supplementary Material",
+    "core_steps": [
+      "static imbalance lower bound proportional to h|D-1|",
+      "terminal characteristic derivative F_k(k_n)=-2N_n/y_n(1)",
+      "uniform scaled transfer-matrix and eigenfunction norm bounds",
+      "polynomial mixed derivative bound for modal coefficients",
+      "vanishing at h=0 and D=1 yields |c_n| <= C(1+n)^P h|D-1|",
+      "uniform Gaussian spectral-tail bound gives common late-time final ordering"
+    ]
   }
 }
