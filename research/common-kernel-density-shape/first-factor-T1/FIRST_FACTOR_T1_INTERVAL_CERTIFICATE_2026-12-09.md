@@ -35,7 +35,7 @@ r_1\in[20.956797200782094257384607002518,
         20.956797200782198345857629032410].
 \]
 
-The exact high-precision interval table is `spectrum_intervals_3200.csv`; an outward-expanded binary64 compact table is `spectrum_intervals_3200_compact.csv.xz`. The latter is obtained by applying `nextafter` downwards to every lower endpoint and upwards to every upper endpoint.
+The root-isolation script regenerates the exact high-precision interval table `spectrum_intervals_3200.csv`; `make_compact_root_intervals.py` produces the outward-expanded binary64 compact table `spectrum_intervals_3200_compact.csv.xz`. Both generated tables and the long-double input arrays are included in the local reproducibility archive; GitHub stores the source scripts and machine-readable certificate summaries. The compact table is obtained by applying `nextafter` downwards to every lower endpoint and upwards to every upper endpoint.
 
 ## 2. Propagation of root-input uncertainty
 
