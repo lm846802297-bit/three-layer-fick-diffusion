@@ -725,7 +725,19 @@ s(t)=P_Rf_R(t)
 P_Rg(t)-P_L\left(1-\frac{\ell_1}{r_1}\right)\ell_1
 \right].
 \]
-A horizontal level of a unimodal function is crossed at most twice. Thus \(s\) has at most two sign changes. If the infinite-product law \(\rho_R\) has no atom at zero and \(f_R(t)\to0\) as \(t\downarrow0\), the atom of \(\sigma\) at zero and the initial continuous density have the same negative sign, so
+A horizontal level of a unimodal function is crossed at most twice. Thus \(s\) has at most two sign changes. The infinite product has no atom at zero because
+\[
+\sum_{n\ge2}\log(\ell_n/r_n)=\infty
+\]
+when \(\ell_n/r_n\to(\mathcal L_R/\mathcal L_L)^2>1\). Moreover, Weyl asymptotics give
+\[
+\psi_R(p)\sim(\mathcal L_R-\mathcal L_L)\sqrt p=\frac2{11}\sqrt p.
+\]
+The Chernoff bound
+\[
+\rho_R([0,t])\le \inf_{p>0}\exp\{pt-\psi_R(p)\}
+\]
+therefore yields \(\rho_R([0,t])\le \exp[-c/t+o(t^{-1})]\) for some \(c>0\). Under the unimodality already obtained from (31), this small-ball estimate forces \(f_R(t)\to0\) as \(t\downarrow0\): on the increasing side, \(t f_R(t)\le \rho_R([0,2t])\), and if the mode is at zero, \(t f_R(t)\le \rho_R([0,t])\). Hence the continuous residual density is negative near zero, matching the negative atom of \(\sigma\). Therefore
 \[
 \boxed{S^-(\sigma)\le2=m+1.}
 \tag{32}
