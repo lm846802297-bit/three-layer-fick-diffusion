@@ -7,6 +7,7 @@ on:
       - "manuscript/**"
       - ".github/workflows/central-ci-dispatch.yml"
       - ".github/workflows/latex-build.yml"
+      - ".github/workflows/central-ci-pr-dispatch.yml"
   workflow_dispatch:
     inputs:
       source_sha:
