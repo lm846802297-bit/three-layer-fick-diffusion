@@ -1,6 +1,6 @@
 {
   "status": "analytic-formula numerical counterexample; double precision",
-  "input_sha256": "f7b0cf4594f564943a19fd3a090b71574a8b9f9a0da5a51e3ae946bed57c1e7f",
+  "input_sha256": "0097cab39d6df1ee9f7c3c31ab4bc12e60b06de22fcd8d78e9b71f00cb027c6c",
   "source_sha256": "f9ee01a43e4b1450ee2ac4bf95aca663d58892d1663bd140058791039a0c64d1",
   "positive_determinant_case": {
     "rates": [
@@ -25,15 +25,21 @@
     ],
     "matrix": [
       [
-        0.34259523545863046,
-        0.31183183307344087
+        0.287919069693145,
+        0.2620653239352145
       ],
       [
-        -0.031042497519223215,
-        -0.01739602457587994
+        -0.02608829921636027,
+        -0.014619722468508317
       ]
     ],
-    "determinant": 0.003720243768979406
+    "determinant": 0.002627541692749371,
+    "normalized_weights": [
+      0.17763773092718857,
+      0.02851336016470411,
+      0.5604632544389099,
+      0.07379160036133481
+    ]
   },
   "negative_determinant_case": {
     "rates": [
@@ -54,15 +60,19 @@
     ],
     "matrix": [
       [
-        0.12177122893961584,
-        -0.06688515735614525
+        0.0891681253989135,
+        -0.048977282656942706
       ],
       [
-        0.0005535767249929477,
-        -0.06747827662654318
+        0.0004053636170107053,
+        -0.049411600404249294
       ]
     ],
-    "determinant": -0.008179886605181666
+    "determinant": -0.004386086172557932,
+    "normalized_weights": [
+      0.08155661040987237,
+      0.6507027614125422
+    ]
   },
   "conclusion": "No universal TP2 or RR2 property of H follows from positivity, monotonicity, or complete monotonicity of h. These examples are not asserted to be members of the Robin interpolation family."
 }
