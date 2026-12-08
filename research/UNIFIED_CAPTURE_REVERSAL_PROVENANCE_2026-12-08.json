@@ -93,7 +93,8 @@
     "supplement_pdf_pages": 28,
     "visual_inspection": "passed. Main pages 1-4 inspected for motivation-first introduction, method framework, theorem statement, and transition into the three-layer application. Main pages 15-19 inspected for two-layer minimality, physical yield/allocation observables, model-transfer criteria, and references. Supplement pages 18-21 inspected for the general spectral-cancellation necessity/sufficiency proof and the two-layer uniform coefficient/tail estimate. No clipping, overflow, or broken displayed equations observed in inspected pages.",
     "text_extraction": "passed; 13 main sections, theorem 2.1, theorem 12.1, transfer subsection, 36 labels, no duplicate labels, unresolved references, missing citation keys, environment mismatches, or brace imbalance. Supplement structural checks pass.",
-    "artifact_download": "robin-theory-first-application-final.zip; downloaded artifact SHA-256 matches GitHub artifact digest"
+    "artifact_download": "robin-theory-first-application-final.zip; downloaded artifact SHA-256 matches GitHub artifact digest",
+    "status": "new build pending after formalizing the filtered-response criterion as Proposition 2.1"
   },
   "local_build": {
     "status": "not run",
@@ -251,5 +252,18 @@
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
     "note": "No independent reviewer approval has been recorded yet; PR remains Draft."
+  },
+  "filtered_response_zero_count": {
+    "status": "formalized as Proposition 2.1 in the general framework section",
+    "assumptions": [
+      "F(0)=H(0)=0",
+      "(partial_t+lambda)F=cH with lambda,c>0",
+      "H'=P_L(1-r), P_L>0",
+      "r(0+)=r(t*)=0; r>0 on (0,t*); r<0 for t>t*",
+      "log r strictly concave on (0,t*)"
+    ],
+    "conclusion": "F has at most two distinct positive zeros, including tangencies",
+    "proof": "strict concavity bounds roots of r=1 by two; first Rolle step bounds zeros of H; integrating-factor derivative gives second Rolle step for F",
+    "status_note": "general criterion; model-specific factorization and curvature hypotheses are verified in the three-layer application"
   }
 }
