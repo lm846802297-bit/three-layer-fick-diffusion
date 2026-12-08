@@ -910,7 +910,51 @@ The early root is in \(0.01266184<t_1<0.01266185\). At \(T_0=0.5\),
 \sum_{n\ge3}|c_n|(\lambda_n-\lambda_1)^2e^{-(\lambda_n-\lambda_2)T_0}
 <1.590\times10^{-5}<3.9664<c_2(\lambda_2-\lambda_1)^2.
 \]
-This controls the late-time zero count. The native source chain is \texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}; output is \texttt{late\_pair\_output.txt}.
+This controls the late-time zero count. The lower construction can be made explicit. On the static-tie path \(z=z_*\), the interval endpoint checks in \texttt{certify\_late\_pair.py} show that \(c_1\) changes sign as \(\kappa\) crosses \(\kappa_*\); hence every sufficiently small value \(c_1=-\varepsilon<0\) is attained. The static imbalance has a nonzero derivative transverse to this path:
+\[
+\left.\partial_{z_{\rm slow}}d_\infty\right|_{d_\infty=0}
+=-\frac{D_2^{-1}-D_1^{-1}}{\mathcal R_L+\mathcal R_R}\ne0,
+\]
+so a further arbitrarily small displacement sets \(d_\infty=-\delta<0\) while retaining \(c_1<0\) and \(c_2>0\).
+
+To quantify the placement, write \(g_n=\lambda_n-\lambda_1\) and
+\[
+R(t)=\sum_{n\ge3}c_ne^{-g_nt},\qquad
+R_0=\sum_{n\ge3}|c_n|e^{-(g_n-g_2)T_0}.
+\]
+The certified weighted tail gives
+\[
+R_0\le\frac1{g_2^2}
+\sum_{n\ge3}|c_n|g_n^2e^{-(g_n-g_2)T_0}
+<\frac{1.590\times10^{-5}}{g_2^2}
+<4.01\times10^{-6}c_2.
+\]
+After shrinking the neighbourhood, a uniform version \(R_0^*<c_2^*\) persists. For the perturbed parameters,
+\[
+G(t)=-\delta e^{\lambda_1t}+\varepsilon-c_2e^{-g_2t}-R(t),
+\qquad
+|R(t)|\le R_0^*e^{-g_2t}\quad(t\ge T_0).
+\]
+Given \(T>0\), choose \(T_1>\max\{T,T_0\}\). First choose \(\varepsilon>0\) so small that
+\[
+\varepsilon<(c_2-R_0^*)e^{-g_2T_1}.
+\]
+Then choose \(L>0\) so that
+\[
+(c_2+R_0^*)e^{-g_2(T_1+L)}<\varepsilon/4,
+\]
+and finally choose the normal displacement \(\delta>0\) small enough that
+\[
+\delta e^{\lambda_1(T_1+L)}<\varepsilon/4
+\]
+while \(c_1\) remains negative. These choices give
+\[
+G(T_1)<0,\qquad G(T_1+L)>0,\qquad
+\lim_{t\to\infty}G(t)=-\infty.
+\]
+Thus there are two distinct zeros after \(T_1\). The same weighted tail inequality gives \(G''<0\) for all \(t\ge T_0\) when \(d_\infty<0\), so there are at most two; the two constructed roots are therefore simple and are the only late roots. The one early root persists on \(0<t\le1/2\), giving exactly three physical reversals in total.
+
+The native source chain is \texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}; output is \texttt{late\_pair\_output.txt}.
 
 \section{Late-triple constructions and infinite spectral tails}
 The first critical point has
