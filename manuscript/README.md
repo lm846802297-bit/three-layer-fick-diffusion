@@ -56,6 +56,7 @@ The main article imports supplementary labels through `\externaldocument[S-]{rob
 - ../research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json: source and output provenance ledger.
 - ../research/UNIFIED_CAPTURE_REVERSAL_MATH_AUDIT_2026-12-08.md: targeted proof-consistency audit.
 - ../research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md: theorem-by-theorem independent review checklist.
+- ../research/PR34_TARGETED_PROOF_REVIEW_2026-12-09.md: author-side audit of S10--S12 and the S18 zero-multiplicity proof.
 
 ## Build
 
