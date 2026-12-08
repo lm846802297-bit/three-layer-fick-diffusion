@@ -671,6 +671,91 @@ whereas
 Thus even the cross-block \(2\times2\) minors do not have a fixed orientation in this finite spectral approximation. A direct signed-ratio-monotonicity argument between the negative and positive spectral blocks is therefore unavailable in this benchmark. This is a finite-\(N\), high-precision inverse-Laplace diagnostic, not an infinite-spectrum certificate.
 
 
+## 12. Exponential-tilt reduction to self-decomposability in the one-crossing benchmark
+
+Assume the global one-crossing spectral pattern
+\[
+\ell_1<r_1,\qquad r_n<\ell_n\quad(n\ge2),
+\qquad r_2>\ell_1.
+\tag{29}
+\]
+Then the residual laws have the special form
+\[
+\rho_L=\frac{\ell_1}{r_1}\delta_0+
+\left(1-\frac{\ell_1}{r_1}\right)\operatorname{Exp}(\ell_1),
+\qquad
+\rho_R=\mathop{*}_{n\ge2}\gamma_n,
+\]
+where
+\[
+\widehat\gamma_n(p)=\frac{1+p/\ell_n}{1+p/r_n}.
+\]
+Write \(f_R\) for the density of \(\rho_R\). Since \(r_n>\ell_1\), the exponential moment
+\[
+M_R(\ell_1)=\int_0^\infty e^{\ell_1t}\rho_R(dt)
+=\prod_{n\ge2}\frac{1-\ell_1/\ell_n}{1-\ell_1/r_n}
+\]
+is finite. Define the exponential tilt
+\[
+\widetilde\rho_R(dt)=M_R(\ell_1)^{-1}e^{\ell_1t}\rho_R(dt).
+\]
+Its Lévy density is
+\[
+\widetilde\pi_R(t)=\frac{k(t)}{t},\qquad
+\boxed{
+k(t)=\sum_{n\ge2}
+\left(e^{-(r_n-\ell_1)t}-e^{-(\ell_n-\ell_1)t}\right).
+}
+\tag{30}
+\]
+
+A positive infinitely divisible law on \([0,\infty)\) with Lévy density \(k(t)/t\) is self-decomposable if \(k\) is nonincreasing. By Yamazato's unimodality theorem, every self-decomposable law has a unimodal density. Therefore the following is an immediate conditional result.
+
+**Theorem 3 (two-crossing bound under tilted heat-trace monotonicity).**
+Under (29), suppose
+\[
+\boxed{k'(t)\le0\quad\text{for all }t>0.}
+\tag{31}
+\]
+Then the tilted density \(\widetilde f_R(t)\), and hence \(g(t)=e^{\ell_1t}f_R(t)=M_R(\ell_1)\widetilde f_R(t)\), is unimodal. The continuous density of the residual signed measure is
+\[
+s(t)=P_Rf_R(t)
+-P_L\left(1-\frac{\ell_1}{r_1}\right)\ell_1e^{-\ell_1t}
+=e^{-\ell_1t}\left[
+P_Rg(t)-P_L\left(1-\frac{\ell_1}{r_1}\right)\ell_1
+\right].
+\]
+A horizontal level of a unimodal function is crossed at most twice. Thus \(s\) has at most two sign changes. If the infinite-product law \(\rho_R\) has no atom at zero and \(f_R(t)\to0\) as \(t\downarrow0\), the atom of \(\sigma\) at zero and the initial continuous density have the same negative sign, so
+\[
+\boxed{S^-(\sigma)\le2=m+1.}
+\tag{32}
+\]
+This proves the desired \(m+1\) bound for the one-crossing first-mode pattern, conditional only on the scalar monotonicity inequality (31) and the stated endpoint properties. It does not establish the bound for arbitrary \(m\).
+
+The monotonicity condition can be written as a shifted relative heat-trace inequality:
+\[
+k'(t)=
+-\sum_{n\ge2}(r_n-\ell_1)e^{-(r_n-\ell_1)t}
++\sum_{n\ge2}(\ell_n-\ell_1)e^{-(\ell_n-\ell_1)t}.
+\tag{33}
+\]
+Thus the remaining analytic task for the benchmark is to prove domination of the right-interval shifted heat-trace derivative over the left-interval one.
+
+### Numerical diagnostic for (31)
+
+Transfer-matrix spectra were computed through \(N=100\). For the finite sums, \(k_N'(t)<0\) at every tested time \(t\ge10^{-5}\) once \(N=80\) (and for all tested times once \(N=100\)). At smaller times, finite truncations show a positive boundary-layer artifact because they omit high modes. Adding the leading Weyl continuum tail
+\[
+r_n\sim(\pi n/\mathcal L_R)^2,\qquad
+\ell_n\sim(\pi n/\mathcal L_L)^2
+\]
+makes the sampled \(k'\) negative throughout \(10^{-8}\le t\le0.2\), with the combined diagnostic ranging from approximately \(-2.56\times10^{10}\) to \(-1.57\times10^{-6}\). This is exploratory evidence only: the leading Weyl integral is not a rigorous remainder enclosure, and (31) remains unproved.
+
+Reproduction package:
+- `research/robin-tilted-selfdecomp/input.json`
+- `research/robin-tilted-selfdecomp/verify_tilted_levy_monotonicity.py`
+- `research/robin-tilted-selfdecomp/results.json`
+- `research/robin-tilted-selfdecomp/SHA256SUMS.txt`
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
