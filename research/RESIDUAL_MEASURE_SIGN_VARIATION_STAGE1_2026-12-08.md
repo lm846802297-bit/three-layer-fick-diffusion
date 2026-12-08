@@ -294,7 +294,7 @@ q\longmapsto D(q*\bar\rho).
 \]
 Positivity of \(\bar\rho\) alone does not imply such a property. In particular, a mixture of TP2 kernels need not itself be TP2, so the interpolation mixture cannot be assumed to be a PF2 kernel without proof.
 
-### 7.1 A conditional variation-diminishing theorem
+### Conditional variation-diminishing theorem
 
 For a finite spectral truncation, the signed Lévy-density difference has finite total mass
 \[
