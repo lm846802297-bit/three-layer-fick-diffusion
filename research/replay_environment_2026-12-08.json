@@ -15,9 +15,5 @@
   "taylor_order": 12,
   "upper_real_seconds": 5.78,
   "times_real_seconds": 2.96,
-  "commands": [
-    "python verify.py",
-    "python upper.py",
-    "python times.py"
-  ]
+  "commands": ["python verify.py", "python upper.py", "python times.py"]
 }
