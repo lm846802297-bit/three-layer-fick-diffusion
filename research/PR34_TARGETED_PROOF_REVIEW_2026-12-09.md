@@ -130,3 +130,38 @@ The Q1 evidence bundle was recovered from the persistent Library archive and ind
 **Status:** Q1 theorem/manifest-to-archive mapping and archive integrity verified. The full interval panels and spectral calculations were not rerun.
 
 **Archive-location note:** the full 3 MB reproducibility bundle is currently present in the persistent ChatGPT Library and is not a tracked blob in the GitHub repository tree. The repository contains the proof, manifest, scripts, and compact ledgers; adding the full raw-data bundle to a GitHub release/archive remains a storage follow-up if a single-repository release package is required.
+
+
+## 9. S4.1: analytic X-component curvature sign
+
+The identities
+\[
+h_X'=h_X(q_X-h_X),\qquad q_X=(\log f_X)',
+\]
+differentiate to
+\[
+h_Xh_X''-(h_X')^2
+=h_X^2\{q_X'+h_X(h_X-q_X)\}.
+\]
+On \(t\ge0.0231\), the interval certificate gives \(q_X'>0\) and a negative enclosure for \(q_X(0.0231)\). The first-pair asymptotic gives \(q_X(t)\to-\eta_2<0\). Since \(q_X\) is increasing to a negative limit, it remains negative on the whole half-line. Thus the bracket is strictly positive and \(h_X''>0\); adding \(\beta>0\) preserves the strict curvature inequality used in the X-component sign argument.
+
+**Status:** differentiation and monotonic-limit inference checked; the underlying interval score certificate is reused.
+
+## 10. S8.3: moving-threshold endpoint
+
+On the full bracket \(0.10460\le t_*\le0.10464\), the interval response jet gives \(P_R'<0\), a bound on \(|P_R''|\), and positive lower/upper controls for \(P_L\) and its derivatives. With \(A=-P_R'\) and \(\delta=t_*-t\), the exact endpoint identity
+\[
+P_R(t)=\int_t^{t_*}A(s)\,ds
+\]
+implies \(A_{\min}\delta\le P_R(t)\le A_{\max}\delta\). Substitution into
+\[
+(\log P_R)''=\frac{P_R''}{P_R}
+-\left(\frac{P_R'}{P_R}\right)^2
+\]
+gives the stated \(\delta^{-1}-\delta^{-2}\) upper bound. The critical scale \(0.01430970638468\ldots\) exceeds the full bracket width \(4\times10^{-5}\), so the upper bound is increasing over the bracket and its endpoint value is the maximum. Combining the left-response curvature estimate yields the strict bound \(g_{tt}<-6.1729\times10^8\).
+
+**Status:** endpoint identity, monotonicity of the bounding expression, and final sign inference checked algebraically; interval values reused.
+
+## 11. Review closure
+
+The author-side review now covers S4.1, S5, S8.3, S10--S13, S18, the finite-three benchmark, the two-layer obstruction, and the Q1 six-dimensional theorem/archive. No additional mathematical inconsistency was identified in these targeted checks. Numerical interval certificates and modal data remain the recorded authorities; no high-cost calculation was repeated.
