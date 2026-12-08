@@ -317,6 +317,30 @@ The current Journal of Statistical Physics submission and the current three-laye
 
 ## 8. Residual Lévy-density variation and transform-space zero count
 
+### Integrated Lévy-density difference and exact law-difference identity
+
+Define
+\[
+q(t)=\int_t^\infty[\pi_R(u)-\pi_L(u)]\,du.
+\]
+Then
+\[
+q(t)=\int_0^\infty e^{-xt}x^{-1}\eta(dx),
+\]
+so the exponential sign-regular kernel gives \(S^-(q)\le m\), where \(m=S^-((\ell_n-r_n))\).
+
+Let \(\rho_s\) be the subordinator law with Laplace exponent \((1-s)\psi_L+s\psi_R\), and set \(\bar\rho=\int_0^1\rho_sds\). Since \(\psi_R-\psi_L=p\widehat q(p)\),
+\[
+\rho_R-\rho_L=-D(q*\bar\rho)
+\]
+as causal distributions. For equal branch probabilities, \(\sigma=-P_LD(q*\bar\rho)\). For a finite spectral truncation this can be rewritten as
+\[
+\rho_R-\rho_L=[(\pi_R-\pi_L)(t)dt-\Lambda\delta_0]*\bar\rho,\qquad
+\Lambda=\int_0^\infty(\pi_R-\pi_L)(t)dt.
+\]
+Consequently, if \(\bar\rho\) has a TP2 translation kernel, then \(S^-(\rho_R-\rho_L)\le m+1\). The PF2 property of \(\bar\rho\) is the remaining kernel condition; it does not follow from positivity or from TP2 of the separate common kernel. The infinite-activity limit also requires a separate weak-closure argument.
+
+
 The residual factors are infinitely divisible. With \(\mu_n=\min(\ell_n,r_n)\) and \(\nu_n=\max(\ell_n,r_n)\),
 \[
 \log\frac{1+p/\nu_n}{1+p/\mu_n}
