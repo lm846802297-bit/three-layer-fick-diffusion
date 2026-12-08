@@ -705,18 +705,18 @@ Define unnormalized filtered responses
 \[
  \mathscr G_i=A_i+\frac{A_i'}{\lambda_1},\qquad
  \mathscr H=\mathscr G_L-\mathscr G_R,\qquad
- \mathscr r=\frac{\mathscr G_R'}{\mathscr G_L'}.
+ \mathsf{r}=\frac{\mathscr G_R'}{\mathscr G_L'}.
 \]
 Whenever \(\mathscr G_L'>0\),
 \[
  \frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}\right)
  =\lambda_1e^{\lambda_1t}\mathscr H,\qquad
- \mathscr H'=\mathscr G_L'(1-\mathscr r).
+ \mathscr H'=\mathscr G_L'(1-\mathsf{r}).
 \]
 
 \begin{theorem}[Static-imbalance crossing classification]
 \label{thm:static-imbalance}
-Assume \(\mathscr G_L(0)=\mathscr G_R(0)=0\), \(\mathscr G_L'(t)>0\) for \(t>0\), and that \(\mathscr r(t)=1\) has at most two positive roots counted with multiplicity. Assume also that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
+Assume \(\mathscr G_L(0)=\mathscr G_R(0)=0\), \(\mathscr G_L'(t)>0\) for \(t>0\), and that \(\mathsf{r}(t)=1\) has at most two positive roots counted with multiplicity. Assume also that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
 \[
  \Delta_{\rm cap}(T)<0,\qquad
  \Delta_{\rm cap}'(t)>0\quad(t\ge T).
@@ -733,7 +733,7 @@ where \(N_0\) counts distinct positive-time zeros.
 \end{theorem}
 
 \begin{proof}
-Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\). If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), then \(Y\), together with \(Y(0)=0\), has at least \(m+1\) zeros counted with multiplicity. Generalized Rolle gives at least \(m\) positive zeros of \(Y'\), hence of \(\mathscr H\). Since \(\mathscr H(0)=0\), a second generalized Rolle step gives at least \(m\) positive zeros of \(\mathscr H'\). Positivity of \(\mathscr G_L'\) identifies these with zeros of \(1-\mathscr r\), so \(m\le2\).
+Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\). If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), then \(Y\), together with \(Y(0)=0\), has at least \(m+1\) zeros counted with multiplicity. Generalized Rolle gives at least \(m\) positive zeros of \(Y'\), hence of \(\mathscr H\). Since \(\mathscr H(0)=0\), a second generalized Rolle step gives at least \(m\) positive zeros of \(\mathscr H'\). Positivity of \(\mathscr G_L'\) identifies these with zeros of \(1-\mathsf{r}\), so \(m\le2\).
 
 The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives the stated count and simplicity.
 \end{proof}
