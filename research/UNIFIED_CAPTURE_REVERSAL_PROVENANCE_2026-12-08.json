@@ -1,0 +1,476 @@
+{
+  "snapshot": "2026-12-08",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "manuscript/unified-capture-reversals-2026-12-08",
+  "paper_title": "Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application",
+  "source_hashes": {
+    "certify_late_pair.py": "00967a7261ad6446378550796fab6d00ae1fb1d94c517eb41f4214bc58677c9e",
+    "certify_folds.py": "99050e2eb04d9341cfde4d6c58bc68fc3bca9abf26e3f1c4e9c87c77bda12980",
+    "upper.py": "0e75fea756eb799a4959042a1aa2f2a717d7f80b42467c83ad2938be52ea2205",
+    "late_triple.py": "46f836c523a47d8622111be1812fb8c89ad84e6036082b25f71bec48145956f1",
+    "fold.py": "e54bd718539ebd001c45e6f4098645f023e0a19e95165103d6101be66527d018",
+    "one_inverse_late_triple.py": "86f1de961ea73289cfe391bd6df3f5bf4d7ed0bdd5b5c41557e969e0bd17a575"
+  },
+  "native_output_hashes": {
+    "late_pair_output.txt": "34982a9c19a9122f6f54692a31f4c1bc2966bd411a4aeb48cab70f4d738572e2",
+    "late_triple_output.txt": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641",
+    "one_inverse_late_triple_output.txt": "f7dd1e04c99f6a852c5d5cbc69541c6b38e602de4f9752979f5d3a9e81a0d523"
+  },
+  "github_blob_shas": {
+    "certify_late_pair.py": "21c36c7b87a36d2783627f35e67abac54bce740d",
+    "certify_folds.py": "745e7d3326b234b2f95a8ce998701e80005bf701",
+    "upper.py": "ad1874226ee195f783825ff31f22bcdf53d66fcb",
+    "late_triple.py": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+    "fold.py": "6ecd42eeed5097d6221102992bd01f8306763acd",
+    "one_inverse_late_triple.py": "2b524cedfb34b45c5b90457c4ad71ccc1dd74f6c",
+    "late_pair_output.txt": "6cc7ffe7930bbe6206d4f27ab6074780dcafa862",
+    "late_triple_output.txt": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
+    "one_inverse_late_triple_output.txt": "df645599354f08bce85ff88afcedd3d183cb5270"
+  },
+  "runtime": {
+    "late_triple_I": {
+      "mpmath_decimal_digits": 88,
+      "interval_digits": 82,
+      "sturm_indexed_modes": 140,
+      "hardware": "not recorded in original native output",
+      "package_versions": "not recorded in original native output"
+    },
+    "late_triple_II": {
+      "mpmath_decimal_digits": 88,
+      "interval_digits": 82,
+      "sturm_indexed_modes": 140,
+      "hardware": "not recorded in original native output",
+      "package_versions": "not recorded in original native output"
+    },
+    "late_pair": {
+      "hardware": "not recorded in original native output",
+      "package_versions": "not recorded in original native output"
+    }
+  },
+  "prior_evidence": {
+    "exact_one_source_commit": "23d65c0b3d142b371def40cef8e91dfe044e2baa",
+    "q1_evidence_pr": 9,
+    "q1_manifest_blob_sha": "83cc9d79fe73dcfa327f0c97561e1a441faa267d",
+    "q1_full_192_panel_native_output": "retained",
+    "q1_independent_replay": "two-panel smoke replay only; full 192-panel replay not performed",
+    "finite_three_driver_archive": "recovered: research/verify.py, research/upper.py, research/spectral.py, research/times.py; local replay passed 2026-12-08"
+  },
+  "recomputation_policy": "Previously certified Q1 and exact-one results were reused without recomputing spectral roots, residues, or interval panels.",
+  "submission_gates": [
+    "independent review of the integrated proof chain",
+    "optional recovery of historical hardware/package records for the older late-pair and late-triple runs"
+  ],
+  "parameter_theory_source_branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "parameter_theory_github_blob_shas": {
+    "ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md": "fff5c67bd559d88133317f4215e2a66b46bfaf19",
+    "ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md": "ba511431e3e911841664da7445820e7b0a5f1f5f",
+    "ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md": "b8981653bd1afa5de9288294b1b6c3e1aafae48b",
+    "ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md": "af12000a3064ae71687ca715e43bf9c5652787fa",
+    "ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md": "535da9ff1981c768f93f89f079b0c1987a689c00",
+    "ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md": "8e34aa9b9ccdb31d50c1c4b95170e35d371396b9",
+    "ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md": "d154d4a316f0889dbdae87a81377fb50abd07566",
+    "ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md": "7890308f6233ae0d7e3ce423b10dada488d38815"
+  },
+  "parameter_theory_correction": {
+    "component": "partial derivative of static imbalance with respect to D2 at theta0",
+    "correct_value": "128/99",
+    "tie_chart_derivative": "1024/33",
+    "corrected_normal_form_blob_sha": "7890308f6233ae0d7e3ce423b10dada488d38815",
+    "status": "corrected in the source theory branch and used in the integrated manuscript"
+  },
+  "parameter_sensitivity_scope": {
+    "integrated": "all-order Robin local-time derivatives; two-sided Laplace-measure log-convexity; crossing-root directions and Lipschitz stability; principal eigenvalue monotonicity and concavity; spectral modal sensitivities; Duhamel diffusivity and interface-shape derivatives",
+    "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
+  },
+  "latest_build": {
+    "workflow_run_id": 48049313686,
+    "workflow_run_number": 253,
+    "head_sha": "d3579a9f444dacf859550aa9b632a74c1de6735f",
+    "conclusion": "success",
+    "artifact_id": 16161768317,
+    "artifact_zip_sha256": "f86e16931afae7a4012305f075af8c776c411912a2de5d976846a053386db27d",
+    "main_pdf_sha256": "43ccf5e8cd48c33e1271dbe8ca95668ceb5f497ac91b3c7ccd0c1c1753ccf135",
+    "supplement_pdf_sha256": "76d0f1e01482d087fbec1977a76030967a1bd3080c82c2595f683050183ecb32",
+    "main_pdf_pages": 20,
+    "supplement_pdf_pages": 31,
+    "page_size": "A4",
+    "text_extraction": "passed; no unresolved ?? markers; bibliography and final references extracted; S1-S18 headings present",
+    "cross_document_links": {
+      "expected": 14,
+      "verified": 14,
+      "unresolved": 0,
+      "mechanism": "xr-hyper externaldocument links encoded as external-file launch annotations with named-destination fragments",
+      "target_check": "all 14 links target robin_capture_crossings_supplement.pdf; all section.1 through section.18 named destinations exist in the companion PDF"
+    },
+    "supplement_sections": {
+      "expected": 18,
+      "verified": 18,
+      "numbering": "S1-S18 in order"
+    },
+    "visual_inspection": "passed. Main PDF pages 1-2 (physical problem framing, literature gap, observables and methods) and pages 16-17 (physical mechanism, static-resistance transition, finite three-crossing interpretation, late spectral cancellation and finite-time design observables) visually inspected. No clipping or formula overflow.",
+    "archive_language_audit": {
+      "status": "passed",
+      "main_pdf_hits": 0,
+      "supplement_pdf_hits": 0,
+      "main_source_hits": 0,
+      "supplement_source_hits": 0
+    },
+    "artifact_download": "robin-manuscript-pdfs-run253.zip; downloaded ZIP SHA-256 independently matches the GitHub artifact digest"
+  },
+  "local_build": {
+    "status": "not run",
+    "reason": "GitHub Actions produced the exact PR-head build; the current container was used to download, extract, text-inspect, and render the PDF pages."
+  },
+  "finite_three_replay": {
+    "provenance_file": "research/EXACTLY_THREE_PROVENANCE_2026-12-08.json",
+    "input_sha256": "ac772250431d8b8b04c44ff9bc3f9541a3322b94dcd2f38f1ef06c8a93605d75",
+    "source_sha256": {
+      "verify.py": "edcb05cba83abd76020b54bde94db3ec1308cd1a44889a56049ce35ffdbd497d",
+      "upper.py": "0e75fea756eb799a4959042a1aa2f2a717d7f80b42467c83ad2938be52ea2205",
+      "spectral.py": "24af0334ed4f5222464f535c5f260ffd3e7a310e806f45445a848dd9eb543eaf",
+      "times.py": "6a2f3417964f578e39b2171c7709e1e99419334ad8891f3518cc62640886bfcf"
+    },
+    "replay_output_sha256": {
+      "verify_replay_output_2026-12-08.txt": "aa59c5a6e58fddf2eb03c05dfcc4872aae71a8bf4b7dc4731059225f522a62d8",
+      "upper_replay_output_2026-12-08.txt": "76b54ae3e1339d0e4c20fa3e9eb6d912eeb803cedcbd4f27e4a39dd5ad9a5a7b",
+      "times_replay_output_2026-12-08.txt": "baaa7cd66b12138ef585bd63a52c914ae75cbb96ebb255d2b81f4936f088c1a3",
+      "replay_environment_2026-12-08.json": "55daf5e9af8e4f4404c8dee0ddbdb849a507493d3fc87b1112e8c3c76b767b1b"
+    },
+    "runtime": {
+      "python": "3.13.5",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "mpmath": "1.3.0",
+      "platform": "Linux 6.18.64 x86_64",
+      "cpu": "Intel Xeon Platinum 8573C",
+      "logical_cpus": 5,
+      "memory_total": "5.8 GiB",
+      "upper_seconds": 5.78,
+      "times_seconds": 2.96
+    },
+    "result": "PASS: 120 modes, seven time slabs, three certified roots, late spectral tail, and eight dual-algorithm inverse-Laplace checks"
+  },
+  "root_sensitivity_sign_audit": {
+    "source_theorem": "research/ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md, equation (5.1)",
+    "identities_at_crossing": {
+      "right": "partial_kappa_R tau = E^R[X_R] / partial_t Delta_cap(tau)",
+      "left": "partial_kappa_L tau = - E^L[X_L] / partial_t Delta_cap(tau)"
+    },
+    "sign_table": {
+      "early_downward": {
+        "partial_kappa_L": "positive",
+        "partial_kappa_R": "negative"
+      },
+      "late_upward": {
+        "partial_kappa_L": "negative",
+        "partial_kappa_R": "positive"
+      }
+    },
+    "integrated_supplement_status": "corrected and recompiled; signs visually verified on page 20",
+    "previous_artifact": "run 47995603607 was superseded because its PDF predated the final sign correction"
+  },
+  "late_pair_construction_audit": {
+    "critical_point": {
+      "kappa": "5.6973105367406523",
+      "d_infinity": "0",
+      "c1": "0",
+      "c2": "positive"
+    },
+    "tie_path": "z=z_*; interval endpoint checks establish c1 changes sign as kappa crosses kappa_*",
+    "normal_coordinate": "slow-layer width z_slow; partial_z_slow d_infinity = -(D2^-1-D1^-1)/(R_L+R_R) != 0 at static tie",
+    "weighted_tail": "sum_{n>=3}|c_n|g_n^2 exp(-(g_n-g_2)T0) < 1.590e-5 < 3.9664 < c2*g2^2",
+    "construction": "choose c1=-epsilon along tie, then d_infinity=-delta transversely; explicit sign inequalities give G(T1)<0<G(T1+L), G(infinity)=-infinity",
+    "upper_bound": "(partial_t+lambda_1)partial_t Delta_cap<0 for t>=T0 in a sufficiently small parameter neighbourhood; Z=e^(lambda_1 t)Delta_cap' is strictly decreasing, so there are at most two distinct late zeros, and the constructed pair is simple",
+    "main_result": "one persistent early crossing plus exactly two simple crossings after any prescribed cutoff"
+  },
+  "writing_audit": {
+    "main_text_defensive_phrases": "removed; the unequal eventual capture-mass result is phrased positively",
+    "supplement_scope_phrasing": "rewritten as positive statements of the certified Q1 domain and future quantitative continuation route",
+    "physical_vs_auxiliary_zero_definition": "physical crossings are defined directly as zeros of Delta_cap; J and W are introduced as auxiliary spectral diagnostics"
+  },
+  "physical_application_section": {
+    "file": "manuscript/robin_capture_crossings.tex",
+    "label": "subsec:physical-implications",
+    "title": "Physical interpretation and finite-time capture design",
+    "scope": "one-dimensional layered slab with internal release and two partially absorbing collection faces",
+    "observables": {
+      "finite_time_allocation": "Phi_L=A_L/(A_L+A_R), Phi_R=A_R/(A_L+A_R)",
+      "capture_fluxes": "j_L=kappa_L p(0,t), j_R=kappa_R p(1,t)",
+      "crossing_slope": "partial_t Delta_cap=j_L-j_R",
+      "physical_time": "t_cross_phys=(L^2/D_ref)t_cross",
+      "total_capture_yield": "C(t)=A_L(t)+A_R(t)=1-int_0^1 p(x,t) dx",
+      "allocation_identity": "Phi_L(t)-1/2=Delta_cap(t)/(2 C(t)); Phi_R(t)-1/2=-Delta_cap(t)/(2 C(t))",
+      "total_yield_rate": "C'(t)=j_L(t)+j_R(t)",
+      "allocation_difference_rate": "Delta_cap'(t)=j_L(t)-j_R(t)"
+    },
+    "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
+    "status": "compiled and visually inspected; total capture yield, allocation fractions, sum/difference flux identities, physical time conversion, branch resistances, and bilayer membrane literature context included",
+    "design_objective": "joint finite-time yield C(t_op) and allocation Phi_L(t_op)",
+    "literature_context": {
+      "citation_key": "TranMeldonSontag2021",
+      "reference": "Tran, A. P., Meldon, J. H., and Sontag, E. D. (2021), Transient Diffusion in Bi-Layer Composites With Mass Transfer Resistance: Exact Solution and Time Lag Analysis, Frontiers in Chemical Engineering 2, 605197. DOI:10.3389/fceng.2020.605197",
+      "relevance": "related transient diffusion and time-lag analysis in bilayer composites with external mass-transfer resistance; cited as membrane-transport context, while this paper studies internal release and two-face cumulative allocation"
+    }
+  },
+  "spectral_cancellation_audit": {
+    "status": "expanded and compiled; first m+1 spectral gaps, local Lipschitz continuity of lambda_0 through lambda_m, C1 rank-m coefficient map, and uniform polynomial tail assumptions stated explicitly",
+    "assumptions": [
+      "C1 rank-m coefficient map",
+      "continuity of finite spectral data",
+      "uniform positive gaps through lambda_(m+1)-lambda_m",
+      "uniform Weyl lower bound lambda_n >= c n^gamma",
+      "polynomial modal coefficient bounds"
+    ],
+    "proof": "necessity by successive weighted Rolle reductions; sufficiency by inverse-function theorem, exponentially scaled low-mode coefficients, Chebyshev interpolation, and uniform C1 spectral-tail convergence; explicit P_m upper bound"
+  },
+  "two_layer_minimality_audit": {
+    "status": "full proof integrated and compiled; characteristic derivative, scaled transfer matrices, mixed coefficient derivative, and uniform Gaussian tail inspected in PDF",
+    "core_steps": [
+      "static imbalance lower bound proportional to h|D-1|",
+      "terminal characteristic derivative F_k(k_n)=-2N_n/y_n(1)",
+      "uniform scaled transfer-matrix and eigenfunction norm bounds",
+      "polynomial mixed derivative bound for modal coefficients",
+      "vanishing at h=0 and D=1 yields |c_n| <= C(1+n)^P h|D-1|",
+      "uniform Gaussian spectral-tail bound gives common late-time final ordering"
+    ]
+  },
+  "originality_emphasis": {
+    "locations": [
+      "abstract",
+      "Introduction main contributions list",
+      "Discussion mathematical contribution and conceptual synthesis"
+    ],
+    "contributions": [
+      "strict-log-concavity and Rolle zero-counting method for cumulative capture",
+      "exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition",
+      "finite and arbitrarily late physical multiple-crossing constructions",
+      "general rank-controlled spectral-cancellation theorem under explicit gap and tail assumptions",
+      "two-layer obstruction and three-layer minimum in the stated class"
+    ],
+    "status": "integrated; proof-integration build #246 and manuscript-style cleanup build #248 passed"
+  },
+  "paper_architecture": {
+    "stages": [
+      "physical motivation and finite-time capture problem",
+      "general mathematical-physical framework: filtered-response shape method and spectral-cancellation theorem",
+      "three-layer Fick-Robin application and certified results",
+      "transfer criteria and future model extensions"
+    ],
+    "section_order": [
+      "Introduction",
+      "Mathematical framework for cumulative-capture reversals",
+      "Application: three-layer Fick-Robin diffusion model",
+      "First-mode response and curvature results",
+      "Crossing-count and static-balance theorems",
+      "Finite and late multiple-crossing constructions",
+      "Two-layer obstruction and three-layer minimum",
+      "Discussion: physical observables and transfer to other models"
+    ],
+    "status": "frozen submission package built and inspected"
+  },
+  "independent_review_status": {
+    "status": "author-side proof integration complete; ready for independent mathematical review",
+    "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
+    "pr": 12,
+    "note": "PR #12 remains open; merge to main remains gated on independent mathematical review. Current physical-framing PDF package is run #253."
+  },
+  "filtered_response_zero_count": {
+    "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
+    "assumptions": [
+      "F(0)=H(0)=0",
+      "(partial_t+lambda)F=cH with lambda,c>0",
+      "H'=P_L(1-r), P_L>0",
+      "r(0+)=r(t*)=0; r>0 on (0,t*); r<0 for t>t*",
+      "log r strictly concave on (0,t*)"
+    ],
+    "conclusion": "F has at most two distinct positive zeros, including tangencies",
+    "proof": "strict concavity bounds roots of r=1 by two; first Rolle step bounds zeros of H; integrating-factor derivative gives second Rolle step for F",
+    "status_note": "general criterion; model-specific factorization and curvature hypotheses are verified in the three-layer application"
+  },
+  "supplement_structure": {
+    "status": "S1-S18 numbering and cross-document references preserved; S18 is a concise numerical-verification summary; no repository/archive/runtime metadata appears in the manuscript or supplement",
+    "relation": "proof-and-certification companion to the main article; not a second independent paper",
+    "sections": {
+      "S1-S2": "half-interval spectra, Green function, Wronskian normalization, exact spectral factorization",
+      "S3-S7": "curvature identities, reverse-hazard estimates, exact-one refinement, interval arithmetic",
+      "S8": "six-dimensional Q1 robustness certificate",
+      "S9-S11": "finite-three, late-pair, and late-triple constructions",
+      "S12": "full proof of main Theorem 2.2",
+      "S13": "full two-layer obstruction and three-layer minimum proof for main Theorem 12.1",
+      "S14-S17": "physical/auxiliary zero distinction and parameter/spectral sensitivities",
+      "S18": "concise summary of numerical verification methods and conclusions"
+    },
+    "main_text_cross_references": "explicit literal S-section numbers are used because the main manuscript and Supplementary Material are compiled as separate LaTeX documents; this avoids unresolved cross-document \\ref placeholders",
+    "latest_build_status": "compiled, extracted, visually inspected, and cross-document links verified",
+    "cross_document_linking": {
+      "mechanism": "xr-hyper externaldocument with S- label prefix",
+      "main_preamble": "\\usepackage{xr-hyper}; \\externaldocument[S-]{robin_capture_crossings_supplement}",
+      "build_order": "Supplementary Material compiled before main manuscript so its .aux labels exist",
+      "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
+      "status": "14/14 links verified against the corresponding S-section named destinations in the final companion PDF"
+    },
+    "latest_ci_run": 48047186571
+  },
+  "latest_build_status": "success: physical problem framing, literature gap, mathematical methods and transport interpretation compiled and visually inspected",
+  "proof_integration_revision": {
+    "date": "2026-12-08",
+    "status": "integrated, compiled and visually inspected; GitHub Actions run #246 passed",
+    "manuscript_sections": {
+      "S4": "analytic X-component curvature identity and score-sign deduction",
+      "S8": "Q1-specific moving-threshold endpoint curvature bound, including P_R'' and log(P_L) terms",
+      "S10": "strict sign of (partial_t+lambda_1)partial_t Delta_cap and two-zero Rolle bound",
+      "S11": "Krawczyk-to-rank-three reduction for (d_infinity,c_1,c_2)"
+    },
+    "q1_terminal_certificate": {
+      "source_branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+      "source_commit": "bf13fbfaadc85aa3093cb33c59a486a3fab008d9",
+      "driver_sha256": "b4ca44066d6b05728b8c66e590b29ff2475f872c28010c047f99de296d28ff8e",
+      "input_sha256": "24cec324957b2b78a65604a79c0238d5ff298d42eb94a40b63d07e918c0f1ab7",
+      "native_output_sha256": "1f4e2c5cc0495ad225469677e1f2087ca7ce84d3cc3f8dbb5a63de9366ddb448",
+      "modal_data_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+      "panel_data_sha256": "c9749f485b6b9543a731e372f18b81bdf27d8d2d72e0bbc73df0fef1d0df4bf8",
+      "panels": 192,
+      "threshold_bracket": [
+        "0.10460",
+        "0.10464"
+      ],
+      "endpoint_curvature_upper": "-617292249.5377628779475399986877666068184"
+    },
+    "late_pair_filtered_bound": {
+      "source": "research/late_pair_output.txt",
+      "weighted_tail_upper": "1.590e-5",
+      "second_mode_weighted_lower": "3.9664",
+      "consequence": "(partial_t+lambda_1)partial_t Delta_cap<0 for t>=T0 in a sufficiently small parameter neighbourhood"
+    },
+    "late_triple_rank": {
+      "source": "research/late_triple.py",
+      "krawczyk_radius": "1e-58",
+      "certified_jacobian": "nonsingular",
+      "local_map": "(D2,h,kappa)->(d_infinity,c1,c2)",
+      "rank": 3,
+      "c3_interval": [
+        "-0.012390298255208309",
+        "-0.012390298255208308"
+      ]
+    },
+    "source_commit": "ed158637bcb8bff37adb8fb396afcca86a8ab518",
+    "build_run_id": 48037741518,
+    "build_run_number": 246,
+    "supplement_pdf_sha256": "67402844b6fff9386bafd95d3f0ec560e20fa39a78458cc5bac45d7c3a94ec98",
+    "main_pdf_sha256": "ff84f6467cd85eb6d789db37d2e23dd70cea2e726f885321a7400383725c0944",
+    "artifact_zip_sha256": "fc833ae0f242a06799fac11e4fb36dcb81631f20fff2e55b21f08aeddf1f99e5"
+  },
+  "manuscript_style_revision": {
+    "date": "2026-12-08",
+    "status": "completed, compiled, text-extracted and visually inspected; final LaTeX build #252 passed",
+    "changes": {
+      "S18": "replaced the source/hash/runtime inventory with a concise table of five principal results, their verification methods and conclusions",
+      "finite_three_crossing": "retained the benchmark parameters, seven-interval sign partition, three root brackets and late-time tail bound; removed the program inventory and machine/runtime replay narrative",
+      "Q1": "removed SHA-256 listings and archive/replay bookkeeping while retaining the continuous-box curvature proof and endpoint inequalities",
+      "exact_one_benchmark": "removed repository source-file inventory, source commit and replay bookkeeping from the mathematical exposition",
+      "supplement_guide": "renamed the S18 content description to numerical verification",
+      "late_pair_construction": "replaced the remaining interval-driver wording with Sturm-oscillation and interval-bracketing language; removed executable filenames and native output-chain references"
+    },
+    "archival_policy": "Detailed source files, input/output data, hashes, native outputs and runtime records remain in the research repository and are supplied as computational material; they are not reproduced in the manuscript text.",
+    "main_manuscript_unchanged": true,
+    "supplement_blob_sha": "24db59884f7aedd4d1af85c69c202069249179b6",
+    "compiled_source_commit": "cc022972cf7d2c3632a397a541451d57a709d076",
+    "build_run_id": 48047186571,
+    "build_run_number": 252,
+    "main_pdf_sha256": "b37ba666e4b8a8960cd7dd153914496e7a044b700b1d59c506354cb2a7b81cc8",
+    "supplement_pdf_sha256": "42f24aca07e1734dd8ec64fdfe4ff2c43224f8f5dadf9bfc2f7c1775f0dbe831",
+    "artifact_zip_sha256": "5d343d56c47b7dad7ff2b47500f1f29b0aa541fc91890557dcbafc5803fd92d2"
+  },
+  "literature_gap_revision": {
+    "date": "2026-12-08",
+    "status": "integrated and compiled",
+    "focus": "zero structure of the time-dependent difference of cumulative captures at two partially reactive boundaries",
+    "literature_groups": [
+      "exact transient permeation and lead/lag analysis in bilayer composites",
+      "generalized master equations and first-passage statistics in partitioned spaces",
+      "renewal and transfer-matrix formulations for multilayer diffusion",
+      "joint boundary-local-time distributions for multiple targets",
+      "competitive first-passage splitting probabilities for two targets"
+    ],
+    "new_reference": {
+      "key": "Dolgushev2025",
+      "doi": "10.1126/sciadv.adp2386",
+      "journal": "Science Advances",
+      "volume": 11,
+      "issue": 12,
+      "article": "eadp2386",
+      "crossref_status": "verified"
+    },
+    "corrected_reference": {
+      "key": "Grebenkov2020",
+      "old_doi": "10.1088/1742-5468/abbb6e4",
+      "corrected_doi": "10.1088/1742-5468/abb6e4",
+      "crossref_status": "verified"
+    },
+    "problem_statement": "determine the number and parameter dependence of positive zeros of the cumulative-capture difference, and construct multiple crossings at arbitrarily late times",
+    "methods": "first-mode filtered-response strict-log-concavity and Rolle zero counting; rank-controlled low-mode spectral cancellation with Chebyshev interpolation",
+    "main_manuscript_blob_sha": "3e164652caf8f9b553d637bc53335c9c9b5eae18",
+    "final_main_blob_sha": "3e164652caf8f9b553d637bc53335c9c9b5eae18",
+    "supplement_blob_sha": "9f9015fa20028054875440610d129486c5a8d4ea",
+    "bibliography_blob_sha": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
+    "final_abstract_blob_sha": "3e164652caf8f9b553d637bc53335c9c9b5eae18"
+  },
+  "archive_language_audit": {
+    "date": "2026-12-08",
+    "status": "passed",
+    "files": [
+      "manuscript/robin_capture_crossings.tex",
+      "manuscript/robin_capture_crossings_supplement.tex",
+      "run252 main PDF",
+      "run252 Supplementary Material PDF"
+    ],
+    "scan_terms": [
+      "GitHub",
+      "repository",
+      "commit",
+      "SHA-256",
+      "hash",
+      "native output",
+      "provenance",
+      "runtime",
+      "hardware",
+      "software version",
+      "replay",
+      "driver",
+      "source file",
+      "executable package",
+      "output.txt",
+      "program filenames"
+    ],
+    "main_source_hits": 0,
+    "supplement_source_hits": 0,
+    "main_pdf_hits": 0,
+    "supplement_pdf_hits": 0,
+    "note": "Detailed executable programs, data, hashes, native outputs and runtime records remain in the research archive, outside the paper."
+  },
+  "physical_problem_revision": {
+    "date": "2026-12-08",
+    "status": "integrated, compiled, extracted and visually inspected",
+    "abstract": "opens with two-sided capture in a layered diffusive slab and distinguishes eventual splitting from finite-time allocation",
+    "introduction": [
+      "starts from the physical geometry and competing transport/reaction timescales",
+      "connects bilayer transient diffusion, partitioned-space first passage, multilayer renewal methods, multiple boundary local times and competitive splitting probabilities",
+      "defines cumulative captures and their difference as the finite-time allocation observable",
+      "states the unresolved zero-count, parameter-dependence, arbitrarily-late construction and layer-minimality questions",
+      "introduces first-mode log-concavity/Rolle and rank-controlled spectral cancellation as the methods used to answer those questions"
+    ],
+    "discussion": [
+      "interprets a downward or upward crossing through the instantaneous boundary flux difference",
+      "explains the Q1 one--two transition using the static resistance imbalance and logarithmic late-root escape",
+      "uses the finite three-crossing example with negative static imbalance to distinguish transient history from final allocation",
+      "interprets late-pair and late-triple constructions through cancellation of low spectral modes",
+      "connects the full-rank coefficient map and two-layer obstruction to the role of three-layer architecture",
+      "relates finite-time allocation, total capture yield and operating-time design observables"
+    ],
+    "main_source_blob_sha": "31760b40609280928965603f1f709ab02ac97a5c",
+    "supplement_source_blob_sha": "9f9015fa20028054875440610d129486c5a8d4ea",
+    "bibliography_blob_sha": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
+    "main_pdf_sha256": "43ccf5e8cd48c33e1271dbe8ca95668ceb5f497ac91b3c7ccd0c1c1753ccf135",
+    "supplement_pdf_sha256": "76d0f1e01482d087fbec1977a76030967a1bd3080c82c2595f683050183ecb32"
+  }
+}
