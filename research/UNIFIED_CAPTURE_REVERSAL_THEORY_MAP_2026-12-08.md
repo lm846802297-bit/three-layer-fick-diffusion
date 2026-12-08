@@ -53,9 +53,12 @@ No Q1 or exact-one roots, residues, or panels were recomputed for manuscript ass
 - [x] Physical and auxiliary filtered zeros explicitly distinguished.
 - [x] Corrected static normal vector used.
 - [x] Explicit epsilon/normal-displacement construction proves the early-plus-two-late crossing theorem.
+- [x] General spectral-cancellation theorem includes the C1 rank condition, locally Lipschitz low eigenvalues, uniform first m+1 gaps, and polynomial spectral-tail bounds; necessity and sufficiency proofs are expanded.
+- [x] Two-layer obstruction proof includes the terminal characteristic derivative and uniform modal coefficient/tail estimates.
+- [x] Physical application section includes finite-time capture yield, allocation, flux identities, physical-time scaling, and membrane literature context.
 - [x] Robin-local-time crossing-time sensitivity signs are corrected and verified in the compiled supplement.
 - [x] GitHub Actions run 48006556104 compiled both PDFs successfully at head 68cab12f575ef0f2ba474c60bfc9c2ccbc47e49c (17-page main, 25-page Supplementary Material); artifact SHA-256 5836544b573e13b3f7818554bfd6f804d08951506219ff07a5952b55b1ff01e7. The physical-interpretation subsection was visually checked on pages 15-16.
-- [x] PDF visual inspection and text extraction; provenance hashes wrap within the page.
+- [x] PDF visual inspection and text extraction; physical application pages 15-16 and proof pages 18-21 are clean.
 - [x] Bibliography audit: all 10 main-text citation keys resolve; no duplicate bibliography keys.
 - [x] Static LaTeX checks: labels, references, environments, and braces pass.
 - [ ] Local compilation on the ChatGPT container (source retrieval was blocked by its network boundary; CI is the current build record).
