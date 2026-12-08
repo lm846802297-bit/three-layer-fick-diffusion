@@ -1,0 +1,23 @@
+{
+  "status":"exploratory finite-spectrum plus leading-Weyl-tail diagnostic; not a rigorous all-time proof",
+  "environment":{"python":"3.13.5","platform":"Linux-6.18.64-x86_64-with-glibc2.41","cpu":"AMD EPYC 9V74 80-Core Processor","logical_cpus":5,"numpy":"2.3.5","scipy":"1.17.0"},
+  "input_sha256":"84e40b1ade1163800272e9b32eb5d5434a380bb29ea372c27036635b0b1c0131",
+  "source_sha256":"0dc59dec273cdcb0c7ad08d23d93184356a6def40ef220617ffe411a775f7111",
+  "ell1":14.233087227404841,
+  "spectral_order_checks":{"ell1_lt_r1":true,"r_n_lt_ell_n_first_N":true,"r2_gt_ell1":true},
+  "weyl_coefficients":{"cR":39.47841760435743,"cL":97.48752102300509,"optical_lengths":[0.3181818181818182,0.5]},
+  "finite_truncation_checks":[
+    {"N":20,"all_negative":false,"first_values":[110792.8407,78781.8927,25293.9580,-2000.0331]},
+    {"N":40,"all_negative":false,"first_values":[304461.4904,33831.6128,-53394.5801,-25298.3755]},
+    {"N":60,"all_negative":false,"first_values":[16734.8196,-187360.4717,-72073.4775,-25684.7773]},
+    {"N":80,"all_negative":true,"first_values":[-445051.0141,-272898.8045,-72594.3551,-25684.9841]},
+    {"N":100,"all_negative":true,"first_values":[-703915.1957,-285839.9763,-72597.0516,-25684.9841]}
+  ],
+  "weyl_completed_N100":{
+    "t":[1e-8,1e-7,1e-6,1e-5,1e-4,0.001,0.01,0.1,0.2],
+    "kprime":[-25644977731.59443,-810964757.2868961,-25645439.681589834,-811153.7652046406,-25684.98413039486,-833.9029763331368,-28.303282155016134,-0.011828569033960278,-1.5713456918423077e-06],
+    "minimum_sampled_kprime":-25644979259.959732,
+    "maximum_sampled_kprime":-1.5713456918423077e-06
+  },
+  "qualification":"The leading Weyl continuum tail is asymptotic, not an interval remainder enclosure. The sampled negativity of k' is exploratory evidence, not a proof of k'(t)<=0 for all t."
+}
