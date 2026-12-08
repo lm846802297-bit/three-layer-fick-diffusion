@@ -1091,7 +1091,12 @@ Each simple zero of \(G\) therefore persists as a simple zero of the rescaled ph
 \[
 t_i=T+\tau_i+o(1).
 \]
-All offsets are positive, so these \(m\) zeros lie after the prescribed cutoff \(T\) for sufficiently large \(T\). The same weighted Rolle argument used in the necessity direction, now applied to the first \(m\) modes, supplies a common late-time upper bound of \(m\) zeros in the local parameter neighbourhood. Thus the constructed \(m\) late zeros are the only late zeros there.
+All offsets are positive, so these \(m\) zeros lie after the prescribed cutoff \(T\) for sufficiently large \(T\). For the matching upper bound, apply
+\[
+P_m(\theta)=\prod_{\ell=0}^{m-1}
+(\partial_t+\lambda_\ell(\theta)).
+\]
+This removes the constant and first \(m-1\) modes. Since \(a_m(\theta_*)\ne0\), its first surviving term has a coefficient bounded away from zero in a sufficiently small neighbourhood. The uniform gap above \(\lambda_m\) and the polynomial spectral-tail bound make the remaining tail smaller than this term after a common finite time. Hence \(P_m(\theta)F_\theta\) has a fixed sign there, and \(m+1\) distinct late zeros of \(F_\theta\) would force a zero of \(P_m(\theta)F_\theta\) by repeated Rolle reduction. Thus there are at most \(m\) late zeros in the local parameter neighbourhood, and the constructed \(m\) are the only late zeros there.
 
 \section{Two-layer obstruction}
 For a two-layer midpoint-source model with equal positive Robin reactivities, write \(h\in[0,1/2]\) for the fast-layer width and \(D>0\) for its diffusivity relative to the other layer. On a compact positive range of material parameters,
