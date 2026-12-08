@@ -48,7 +48,31 @@ The two identities
 \]
 give two generalized-Rolle reductions. If \(\mathscr G_L'>0\) and \(\mathscr r=1\) has at most two positive zeros counted with multiplicity, then the total multiplicity of positive zeros of \(\Delta_{\rm cap}\) is at most two. The short-time sign and late-time monotonicity then determine whether the count is one or two from the sign of \(d_\infty\). The hypotheses needed for this classification remain explicit in the theorem statement.
 
-## 3. Spectral cancellation
+## 3. First-mode response-ratio chain
+
+The exact-one and Q1 results use the corrected CDF transfer and the derivative-response ratio
+\[
+r(t)=\frac{G_R'(t)}{G_L'(t)}.
+\]
+The left tilted spectral product is a probability law because the half-interval min--max ordering gives \(\lambda_{i+1}\le R_i\). Each tilted factor is a zero-inflated exponential law with log-concave CDF; convolution closure therefore gives \((\log F_X)''\le0\). The corrected right-response transfer gives the exact quotient formula for \(r\).
+
+The full-domain certificate establishes the reverse-hazard gap
+\[
+\Delta_{\rm rev}=h_X'-h_T'>0
+\]
+and the final curvature term
+\[
+\mathcal R_{\rm cap}<0
+\]
+through the optical origin, optical bridges, corrected-CDF interval boxes, T-shape panels, and the late spectral comparison. Hence \(h_T'<0\), its threshold \(t_\star\) is unique, and \(r\) is strictly log-concave on its positive interval, with \(r(0+)=r(t_\star)=0\). The equation \(r=\gamma\) therefore has at most two positive roots, including multiplicity. The two first-mode Rolle identities transfer this level-set bound to the physical cumulative-capture difference.
+
+At the equal-resistance centre, the weighted-average identity for \(G_R/G_L\), together with the positive first physical spectral coefficient, sharpens the count to exactly one simple crossing. Its certified bracket remains
+\[
+0.06411105444155<t_{\rm cross}<0.06411105444156.
+\]
+The Q1 theorem uses the corresponding continuous six-parameter curvature and endpoint certificates to obtain the uniform at-most-two-zero result, including tangencies. The archived Q1 interval ledgers are reused; this audit does not claim a full replay of all 192 pre-threshold panels.
+
+## 4. Spectral cancellation
 
 For
 \[
@@ -62,7 +86,7 @@ remove the first \(m\) spectral terms. Each factor is an exponentially conjugate
 
 For sufficiency, full rank of \(\theta\mapsto(a_0,\ldots,a_{m-1})\) allows exponentially scaled coefficient targets. After the \(e^{\lambda_mT}\) rescaling, the first \(m+1\) real exponentials form a Chebyshev system. Interpolation at \(m\) distinct offsets gives simple limiting zeros, and uniform \(C^1\) tail control preserves them. The separate weighted-derivative certificate supplies the exact-three upper bound for the physical late-triple construction.
 
-## 4. Moving-interface sign
+## 5. Moving-interface sign
 
 With the common transmission flux
 \[
@@ -75,7 +99,7 @@ the independently checked shape formula is
 \]
 At the benchmark \(D_1=25,D_2=1/4\), the coefficient is \(99/25>0\). The same sign is used in the resolvent and heat-kernel Duhamel formulas. This convention uses the common flux and does not replace it by a single one-sided derivative.
 
-## 5. Two-layer obstruction
+## 6. Two-layer obstruction
 
 The two-layer estimate compares the full transient spectral correction with the static imbalance:
 \[
@@ -87,7 +111,7 @@ The two-layer estimate compares the full transient spectral correction with the 
 \]
 For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform Gaussian tail tending to zero. A common finite threshold therefore fixes the final ordering, while the three-layer construction realizes arbitrarily late triple reversals.
 
-## 6. Evidence boundary
+## 7. Evidence boundary
 
 - Exact-one benchmark: archived source, native output, and provenance are retained.
 - Q1 at-most-two theorem: full native 192-panel output and ledgers are retained; the independent PR audit replayed a two-panel smoke slice rather than the full panel set.
