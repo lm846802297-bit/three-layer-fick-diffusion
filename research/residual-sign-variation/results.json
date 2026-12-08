@@ -10,22 +10,62 @@
     "scipy": "1.17.0"
   },
   "input_sha256": "ec7862899c8d24505d2760ca6b74196c8969300aff355699193f4069c9244115",
-  "source_sha256": "a59a52a8e6d437d4ce1ddc81d9496f06c6049320932df784f89b7c4ea132fc23",
+  "source_sha256": "0e6c528885d27aec6f8051a239477e43ecd14bedb16d1b05e7a0bc9bc52566c1",
   "mode_count": 100,
   "spectra": {
-    "ell_first_10": [14.23308722740484,175.7546354116982,663.9648118083369,1416.4441370249676,1823.6079530086613,2728.536794924221,4188.80710004796,5920.088995100983,6947.46788179684,8332.664229438251],
-    "r_first_10": [20.95679720078212,103.50966939047473,262.1914603606062,499.31742568086105,815.2570105955779,1210.099742447647,1683.8749854399282,2236.5945207262143,2868.263789704774,3578.885579453344],
+    "ell_first_10": [
+      14.23308722740484,
+      175.7546354116982,
+      663.9648118083369,
+      1416.4441370249676,
+      1823.6079530086613,
+      2728.536794924221,
+      4188.80710004796,
+      5920.088995100983,
+      6947.46788179684,
+      8332.664229438251
+    ],
+    "r_first_10": [
+      20.95679720078212,
+      103.50966939047473,
+      262.1914603606062,
+      499.31742568086105,
+      815.2570105955779,
+      1210.099742447647,
+      1683.8749854399282,
+      2236.5945207262143,
+      2868.263789704774,
+      3578.885579453344
+    ],
     "spectral_sign_change_count_first_N": 1,
     "ell_over_r_weyl_limit": 2.4693877551020407
   },
   "transform_space": {
-    "eta_sign_runs": [1,-1],
+    "eta_sign_runs": [
+      -1,
+      1
+    ],
     "eta_sign_change_count": 1,
-    "log_ratio_derivative_sign_runs": [1,-1],
+    "log_ratio_derivative_sign_runs": [
+      1,
+      -1
+    ],
     "log_ratio_derivative_sign_change_count": 1,
-    "log_ratio_derivative_zero_brackets": [[7.955913799684014,7.98160459109945,7.956325129805025]],
-    "positive_roots_of_log_ratio_minus_log_PL_over_PR": [[20.004611105705454,20.069208875893043,20.06330132672904]],
-    "theorem_prediction": "The oriented interval measure eta has at most as many sign changes as the sequence ell_n-r_n. The TP-infinity kernel (p+x)^(-2) transfers this to the logarithmic derivative of the residual Laplace-transform ratio. Hence the ratio has at most m+1 monotonicity intervals and any positive horizontal level has at most m+1 intersections."
+    "log_ratio_derivative_zero_brackets": [
+      [
+        7.955913799684014,
+        7.98160459109945,
+        7.956325129805025
+      ]
+    ],
+    "positive_roots_of_log_ratio_minus_log_PL_over_PR": [
+      [
+        20.004611105705454,
+        20.069208875893043,
+        20.06330132672904
+      ]
+    ],
+    "theorem_prediction": "The oriented interval measure eta uses delta_n=sign(ell_n-r_n), has at most as many sign changes as the conditional spectral-difference sequence, and is separated at each sign-block transition. The TP-infinity kernel (p+x)^(-2) transfers this bound to the logarithmic derivative of the residual Laplace-transform ratio. Hence the ratio has at most m+1 monotonicity intervals and any positive horizontal level has at most m+1 intersections."
   },
   "residual_measure": {
     "P_L": 0.5,
@@ -37,8 +77,46 @@
     "finite_mode_assignment": "H_L uses mode 1; H_R uses modes 2,...,100"
   },
   "mesh_results": [
-    {"dt": 0.000005, "atom_rho_R_finite_N": 2.047979491100102e-39, "atom_sigma": -0.33958164243899, "density_sign_runs": [-1,1,-1], "density_sign_change_brackets": [[0.0009275,0.0009325000000000001],[0.0346425,0.034647500000000005]]},
-    {"dt": 0.0000025, "atom_rho_R_finite_N": 2.047979491100102e-39, "atom_sigma": -0.33958164243899, "density_sign_runs": [-1,1,-1], "density_sign_change_brackets": [[0.00098375,0.0009862500000000001],[0.034716250000000004,0.03471875]]}
+    {
+      "dt": 0.000005,
+      "atom_rho_R_finite_N": 2.047979491100102e-39,
+      "atom_sigma": -0.33958164243899,
+      "density_sign_runs": [
+        -1,
+        1,
+        -1
+      ],
+      "density_sign_change_brackets": [
+        [
+          0.0009275,
+          0.0009325000000000001
+        ],
+        [
+          0.0346425,
+          0.034647500000000005
+        ]
+      ]
+    },
+    {
+      "dt": 0.0000025,
+      "atom_rho_R_finite_N": 2.047979491100102e-39,
+      "atom_sigma": -0.33958164243899,
+      "density_sign_runs": [
+        -1,
+        1,
+        -1
+      ],
+      "density_sign_change_brackets": [
+        [
+          0.00098375,
+          0.0009862500000000001
+        ],
+        [
+          0.034716250000000004,
+          0.03471875
+        ]
+      ]
+    }
   ],
   "interpretation": "For this N-mode truncation, the observed spectral sign sequence has one change, while the signed residual measure has a negative atom at zero and a continuous density with sign pattern negative-positive-negative (two sign changes). This supports, but does not prove, the candidate bound S^-(sigma) <= S^-(ell-r)+1.",
   "tail_note": "Modes above N are omitted. Their contribution is nonzero; no infinite-tail sign certificate is claimed."
