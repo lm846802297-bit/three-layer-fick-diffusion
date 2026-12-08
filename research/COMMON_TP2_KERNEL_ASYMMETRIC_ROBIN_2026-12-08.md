@@ -314,6 +314,49 @@ The third method, low-order spectral cancellation, constructs multiple late zero
 
 The current Journal of Statistical Physics submission and the current three-layer manuscript are left unchanged by this research note.
 
+
+## 8. Residual Lévy-density variation and transform-space zero count
+
+The residual factors are infinitely divisible. With \(\mu_n=\min(\ell_n,r_n)\) and \(\nu_n=\max(\ell_n,r_n)\),
+\[
+\log\frac{1+p/\nu_n}{1+p/\mu_n}
+=-\int_0^\infty(1-e^{-pt})
+\frac{e^{-\mu_n t}-e^{-\nu_n t}}{t}\,dt.
+\]
+Thus the residual laws \(\rho_L,\rho_R\) are subordinator laws with Lévy densities
+\[
+\pi_L(t)=\sum_{\ell_n<r_n}\frac{e^{-\mu_n t}-e^{-\nu_n t}}{t},\qquad
+\pi_R(t)=\sum_{r_n<\ell_n}\frac{e^{-\mu_n t}-e^{-\nu_n t}}{t}.
+\]
+
+Let \(\delta_n=\operatorname{sgn}(\ell_n-r_n)\) and
+\[
+\eta(dx)=\sum_n\delta_n\mathbf1_{(\mu_n,\nu_n)}(x)\,dx.
+\]
+Monotonicity of both conditional spectra implies \(\nu_n<\mu_{n+1}\) at every sign switch. Hence \(S^-(\eta)\le S^-((\ell_n-r_n))\), and
+\[
+\pi_R(t)-\pi_L(t)=\int_0^\infty e^{-xt}\eta(dx).
+\]
+The sign-regular Laplace kernel therefore gives the rigorous Lévy-density bound
+\[
+S^-(\pi_R-\pi_L)\le S^-((\ell_n-r_n)).
+\]
+
+A second consequence concerns the residual-transform ratio
+\[
+Q(p)=\widehat\rho_R(p)/\widehat\rho_L(p).
+\]
+Its logarithmic derivative is
+\[
+\frac{d}{dp}\log Q(p)
+=-\int_0^\infty\frac{\eta(dx)}{(p+x)^2}.
+\]
+Since \((p+x)^{-2}\) is strictly totally positive of all orders, the variation-diminishing theorem implies that this logarithmic derivative has at most \(m\) sign changes, where \(m=S^-((\ell_n-r_n))\). Consequently \(Q\) has at most \(m+1\) monotonicity intervals, and the equation \(Q(p)=c\) has at most \(m+1\) distinct positive solutions for any \(c>0\). In particular, the Laplace transform of \(\sigma=P_R\rho_R-P_L\rho_L\) has at most \(m+1\) positive real zeros.
+
+This is a transform-space zero-count theorem and a Lévy-density variation theorem. It does not yet establish the desired upper bound on the time-domain sign changes of \(\sigma\). The passage from a signed Lévy-density difference to a difference of the corresponding infinitely divisible laws remains open.
+
+For the three-layer equal-resistance benchmark, the first 100 conditional modes have one spectral sign change. The finite 100-mode residual diagnostic gives a negative atom at zero and continuous density sign pattern \(-,+,-\). The 100-mode truncation has one positive transform-ratio level crossing near \(p=20.0633\), in addition to \(p=0\). These numerical observations are not an all-mode interval certificate; see research/RESIDUAL_MEASURE_SIGN_VARIATION_STAGE1_2026-12-08.md and research/residual-sign-variation/.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
