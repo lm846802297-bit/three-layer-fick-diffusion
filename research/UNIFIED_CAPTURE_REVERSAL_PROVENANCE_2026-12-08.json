@@ -304,5 +304,47 @@
     },
     "latest_ci_run": 48021573382
   },
-  "latest_build_status": "fresh build pending after replacing cross-document references with explicit S-section numbers"
+  "latest_build_status": "fresh CI build pending after proof integration in S4, S8, S10 and S11",
+  "proof_integration_revision": {
+    "date": "2026-12-08",
+    "status": "source proof integration committed; fresh CI build pending",
+    "manuscript_sections": {
+      "S4": "analytic X-component curvature identity and score-sign deduction",
+      "S8": "Q1-specific moving-threshold endpoint curvature bound, including P_R'' and log(P_L) terms",
+      "S10": "strict sign of (partial_t+lambda_1)partial_t Delta_cap and two-zero Rolle bound",
+      "S11": "Krawczyk-to-rank-three reduction for (d_infinity,c_1,c_2)"
+    },
+    "q1_terminal_certificate": {
+      "source_branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+      "source_commit": "bf13fbfaadc85aa3093cb33c59a486a3fab008d9",
+      "driver_sha256": "b4ca44066d6b05728b8c66e590b29ff2475f872c28010c047f99de296d28ff8e",
+      "input_sha256": "24cec324957b2b78a65604a79c0238d5ff298d42eb94a40b63d07e918c0f1ab7",
+      "native_output_sha256": "1f4e2c5cc0495ad225469677e1f2087ca7ce84d3cc3f8dbb5a63de9366ddb448",
+      "modal_data_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+      "panel_data_sha256": "c9749f485b6b9543a731e372f18b81bdf27d8d2d72e0bbc73df0fef1d0df4bf8",
+      "panels": 192,
+      "threshold_bracket": [
+        "0.10460",
+        "0.10464"
+      ],
+      "endpoint_curvature_upper": "-617292249.5377628779475399986877666068184"
+    },
+    "late_pair_filtered_bound": {
+      "source": "research/late_pair_output.txt",
+      "weighted_tail_upper": "1.590e-5",
+      "second_mode_weighted_lower": "3.9664",
+      "consequence": "(partial_t+lambda_1)partial_t Delta_cap<0 for t>=T0 in a sufficiently small parameter neighbourhood"
+    },
+    "late_triple_rank": {
+      "source": "research/late_triple.py",
+      "krawczyk_radius": "1e-58",
+      "certified_jacobian": "nonsingular",
+      "local_map": "(D2,h,kappa)->(d_infinity,c1,c2)",
+      "rank": 3,
+      "c3_interval": [
+        "-0.012390298255208309",
+        "-0.012390298255208308"
+      ]
+    }
+  }
 }

@@ -93,7 +93,12 @@ G(t)=e^{\lambda_1t}\Delta_{\rm cap}(t)
 =-\delta e^{\lambda_1t}+\varepsilon-c_2e^{-g_2t}-R(t),
 \quad |R(t)|\le R_0^*e^{-g_2t},\quad R_0^*<c_2^*.
 \]
-For any cutoff \(T\), choose \(T_1>\max(T,T_0)\), then \(\varepsilon\) small enough that \(G(T_1)<0\), and choose \(L,\delta\) so \(G(T_1+L)>0\). Since \(G(t)\to-\infty\), there are two late roots. The same second-mode tail inequality gives \(G''<0\) for \(t\ge T_0\) when \(d_\infty<0\), so these are the only late roots and are simple. The early crossing persists on \(0<t\le1/2\). This closes the local construction of exactly one early plus two arbitrarily late physical reversals.
+For any cutoff \(T\), choose \(T_1>\max(T,T_0)\), then \(\varepsilon\) small enough that \(G(T_1)<0\), and choose \(L,\delta\) so \(G(T_1+L)>0\). Since \(G(t)\to-\infty\), there are two late roots. The weighted second-mode tail inequality gives
+\[
+(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}<0
+\qquad(t\ge T_0)
+\]
+throughout a sufficiently small parameter neighbourhood. Hence the exponentially weighted derivative \(e^{\lambda_1t}\Delta_{\rm cap}'\) is strictly decreasing, giving the uniform two-distinct-late-zero upper bound and simplicity of the two constructed sign-changing roots. The early crossing persists on \(0<t\le1/2\). This closes the local construction of exactly one early plus two arbitrarily late physical reversals.
 
 ## 5. Spectral cancellation
 
@@ -202,3 +207,32 @@ The two observables separate total collected yield from the allocation of that y
 ## Conclusion
 
 The corrected static normal form, filtered zero-counting argument, low-mode cancellation mechanism with explicit regularity and tail hypotheses, the early-plus-late pair construction, Robin-local-time root sensitivities, transmission-shape sign, two-layer uniform coefficient estimate, and finite-time yield/allocation identities are consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
+
+
+## 10. Proof integration for the submission supplement (2026-12-08)
+
+The targeted revision integrates four proof details into the existing Supplementary Material.
+
+1. **X-component curvature.** The identity
+   \[
+   h_Xh_X''-(h_X')^2
+   =h_X^2\{q_X'+h_X(h_X-q_X)\}
+   \]
+   and the archived score bounds \(q_X'>0\), \(q_X<0\) for \(t\ge0.0231\) now give \(R_X<0\) explicitly on the final-curvature interval.
+
+2. **Q1 moving threshold.** The Q1-specific 192-panel response-jet certificate, not the older fixed-benchmark threshold record, supplies the endpoint data on \(0.10460\le t\le t_*(\theta)<0.10464\). The endpoint identity for \(P_R\), the \(P_R''\) bound, and the \(P_L\) logarithmic-curvature bound yield the uniform estimate
+   \[
+   g_{tt}<-6.1729\times10^8
+   \]
+   throughout the threshold neighbourhood. Its driver, input, native output, modal-data hash and panel archive are identified in the Q1 parameter-theory record and PR #9.
+
+3. **Late-pair upper bound.** The archived weighted inequality is converted into the strict physical-signal sign
+   \[
+   (\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}<0
+   \quad(t\ge T_0).
+   \]
+   Two Rolle reductions give at most two distinct late zeros for either sign of \(d_\infty\); the explicit lower construction gives two simple sign-changing zeros after every prescribed cutoff.
+
+4. **Late-triple rank.** The Krawczyk Jacobian for the four transfer equations is reduced by the two simple spectral roots. The resulting two tangent directions control \(c_1,c_2\) independently on the static-tie surface, while \(D_2\) supplies the nonzero normal derivative of \(d_\infty\). Thus the physical coefficient map \((d_\infty,c_1,c_2)\) has rank three, as required by the late-zero interpolation construction.
+
+The revision uses the already archived spectral roots, residues, interval panels and native outputs. It adds the missing theorem-to-certificate derivations to the existing S4, S8, S10 and S11 sections.

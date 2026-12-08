@@ -14,15 +14,15 @@ Review purpose: verify the logical chain connecting the analytical theorems to t
 
 - [ ] Verify the abstract filtered-response criterion, including F(0)=H(0)=0, the first-order integrating-factor identity, positivity of P_L, endpoint/sign conditions on r, and strict log-concavity.
 - [ ] Verify the first-mode transformation \(J=(\partial_t+\lambda_1)\Delta_{\rm cap}\) and the normalized derivative-response ratio.
-- [ ] Verify the strict log-concavity argument and the interval-certified curvature decomposition on \(\mathcal Q_1\).
+- [ ] Verify the strict log-concavity argument, the X-component identity for \(R_X<0\), and the interval-certified curvature decomposition on \(\mathcal Q_1\), including the moving-threshold endpoint inequality.
 - [ ] Check the Rolle reduction, including multiplicity/tangency handling, and the exact-one central benchmark root bracket.
 - [ ] Check the static branch-resistance imbalance, the corrected normal component \(\partial_{D_2}d_\infty=128/99\), the one--two crossing classification, and the logarithmic late-root asymptotic.
 
 ## C. Finite and late multiple crossings
 
 - [ ] Finite-three benchmark: verify the exact input hash, four source hashes, 120 Sturm-indexed modes, seven interval slabs, three root brackets, late-tail bound, and dual inverse-Laplace checks.
-- [ ] Late pair: verify the sign change of \(c_1\) along the static-tie path, the transverse control of \(d_\infty\), the weighted second-mode tail inequality, the explicit \(G(T_1)<0<G(T_1+L)\) construction, and strict concavity \(G''<0\).
-- [ ] Late triple: verify the Krawczyk critical point, \(d_\infty=c_1=c_2=0\), the sign of \(c_3\), full rank of the coefficient map, Chebyshev interpolation at positive offsets, and the weighted three-factor tail dominance.
+- [ ] Late pair: verify the sign change of \(c_1\) along the static-tie path, the transverse control of \(d_\infty\), the weighted second-mode tail inequality, the sign of \((\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}\), and the Rolle/unimodality upper bound.
+- [ ] Late triple: verify the Krawczyk critical point and Jacobian, the reduction to rank three of \(D(d_\infty,c_1,c_2)\), the sign of \(c_3\), Chebyshev interpolation at positive offsets, and the weighted three-factor tail dominance.
 
 ## D. General spectral-cancellation theorem
 
@@ -49,3 +49,8 @@ Review purpose: verify the logical chain connecting the analytical theorems to t
 ## Acceptance decision
 
 The integrated paper is ready for promotion after all theorem-level items above are resolved and the reviewer records either approval or a finite list of concrete corrections. The LaTeX build and PDF inspection are already archived in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
+
+
+## Author-side integration status (2026-12-08)
+
+The current manuscript revision now places the X-component curvature identity, the Q1 moving-threshold endpoint estimate, the second-filtered late-pair upper bound, and the late-triple rank-three reduction directly in Supplementary Sections S4, S8, S10 and S11. The checklist items above remain open for independent reviewer verification.

@@ -389,6 +389,68 @@ A_T>61.1017112.
 \]
 Since \(A_T'=-H_2<0\), \(A_T\) remains positive to the left of this endpoint, and hence \(g_T(t)>0\) for \(t<t_\star\).
 
+\subsection{Analytic sign of the X-component}
+\label{supp:x-component-sign}
+
+The last row of the curvature ledger uses the analytic inequality \(R_X<0\).
+Here is the derivative identity that supplies it. Write
+\[
+f_X=F_X',\qquad h_X=\frac{f_X}{F_X},\qquad
+q_X=(\log f_X)'.
+\]
+Since \(F_X,f_X>0\), differentiation of \(h_X=f_X/F_X\) gives
+\[
+h_X'=h_X(q_X-h_X).
+\]
+Differentiating this identity once more and cancelling the square term yields
+\[
+\boxed{
+h_Xh_X''-(h_X')^2
+=h_X^2\bigl[q_X'+h_X(h_X-q_X)\bigr].
+}
+\tag{4.1}
+\]
+
+The outward-rounded score certificates establish
+\[
+q_X'(t)>0\qquad(t\ge0.0231),
+\]
+and
+\[
+q_X(0.0231)\in
+[-45.66486751306323,-45.66486751306322].
+\]
+The first-pair spectral asymptotic gives
+\[
+\lim_{t\to\infty}q_X(t)=-\eta_2<0.
+\]
+Thus \(q_X\) is increasing to a negative limit and remains negative on
+\([0.0231,\infty)\). As \(h_X>0\), the right-hand side of (4.1) is strictly
+positive. In particular \(h_X''>0\), and adding the positive constant
+\(\beta=R_1-\lambda_2\) gives
+\[
+\begin{aligned}
+(h_X+\beta)h_X''-(h_X')^2
+&=\bigl[h_Xh_X''-(h_X')^2\bigr]+\beta h_X''\\
+&>0.
+\end{aligned}
+\]
+Consequently,
+\[
+\boxed{
+R_X(t)=-(\log(h_X(t)+\beta))''<0,
+\qquad t\ge0.0231.
+}
+\tag{4.2}
+\]
+The interval in the final row of the ledger begins at
+\(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
+that row. The score bounds are recorded in
+\texttt{ROBIN\_SCORE\_QPRIME\_LATE\_INTERVAL\_CERTIFICATE.md}; the short- and
+middle-time score estimates are recorded in
+\texttt{ROBIN\_SCORE\_THIRD\_CUMULANT\_SHORT\_TIME\_ANALYTIC.md} and
+\texttt{ROBIN\_SCORE\_QPP\_MIDDLE\_INTERVAL\_CERTIFICATE.md}.
+
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
 
@@ -753,23 +815,121 @@ For \(n\ge19\), the spectral tail bounds are
 for each of the six physical coordinates \(\alpha\). The same differentiated tail bound on the threshold bracket is below \(3.054\times10^{-16}\), both below the fixed \(10^{-12}\) tolerance.
 
 \paragraph{Late compact interval and moving threshold.}
-The interval \([0.070,0.10460]\) is covered by 192 rational panels. The late-time certificate gives
+The interval \([0.070,0.10460]\) is covered by 192 adjacent rational panels.
+The outward interval calculation gives
 \[
-P_L>0,\qquad P_R>0,\qquad g_{tt}<-63.6508.
+P_L>1.3003017988662,\qquad
+P_R>0.0001053778070,
+\]
+and
+\[
+-4.8112058205\times10^{10}
+<g_{tt}<-432.0012600216.
 \]
 The moving threshold is the unique simple root of \(P_R\) and satisfies
 \[
 0.10460<t_*(\theta)<0.10464.
 \]
-On the threshold bracket,
+
+We give the endpoint estimate explicitly. On the full threshold bracket
+\([0.10460,0.10464]\), the same interval response jet gives
 \[
-P_R'\in[-23.1175395483,-23.0067462592],
+\begin{aligned}
+P_R'&\in[-23.11753954824465,-23.00674625923659],\\
+|P_R''|&<1592.398158984460,\\
+P_L&>1.29813210168786,\\
+|P_L'|&<26.54720161764970,\qquad
+|P_L''|<738.333708710566.
+\end{aligned}
 \]
-and the exact endpoint identity
+Set
 \[
-P_R(t,\theta)=\int_t^{t_*(\theta)}-P_R'(s,\theta)\,ds
+A=-P_R',\qquad
+A_{\min}=23.00674625923659,\qquad
+A_{\max}=23.11753954824465,
 \]
-gives the uniform endpoint curvature inequality up to \(t_*(\theta)\). The resulting upper bound for \(g_{tt}\), valid throughout the threshold neighbourhood, is below \(-6.1729\times10^8\).
+\[
+H_{2,\max}=1592.398158984460,\qquad
+\delta=t_*(\theta)-t.
+\]
+Since \(P_R(t_*(\theta),\theta)=0\), the exact endpoint identity is
+\[
+P_R(t,\theta)=\int_t^{t_*(\theta)}A(s,\theta)\,ds.
+\]
+The interval bounds therefore imply
+\[
+A_{\min}\delta\le P_R(t,\theta)\le A_{\max}\delta,
+\qquad |P_R''(t,\theta)|\le H_{2,\max}.
+\]
+Using
+\[
+(\log P_R)''
+=\frac{P_R''}{P_R}
+-\left(\frac{P_R'}{P_R}\right)^2,
+\]
+we obtain
+\[
+(\log P_R)''
+\le
+\frac{H_{2,\max}}{A_{\min}\delta}
+-\frac{(A_{\min}/A_{\max})^2}{\delta^2}.
+\tag{8.1}
+\]
+For the left response, the same interval data give
+\[
+\left|(\log P_L)''\right|
+\le
+\frac{738.333708710566}{1.29813210168786}
++\left(\frac{26.54720161764970}{1.29813210168786}\right)^2
+<986.981342710632.
+\tag{8.2}
+\]
+Since \(g=\log P_R-\log P_L\), (8.1)--(8.2) yield
+\[
+g_{tt}\le
+\frac{H_{2,\max}}{A_{\min}\delta}
+-\frac{(A_{\min}/A_{\max})^2}{\delta^2}
++986.981342710632.
+\tag{8.3}
+\]
+The certified threshold width is
+\[
+0<\delta\le\delta_{\max}=0.00004.
+\]
+Moreover,
+\[
+\delta_{\mathrm{crit}}
+:=
+\frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
+>0.01430970638468,
+\]
+so \(\delta_{\max}<\delta_{\mathrm{crit}}\). The right-hand side of (8.3)
+is increasing on \(0<\delta\le\delta_{\max}\); its maximum is attained at
+\(\delta_{\max}\). Direct outward evaluation gives
+\[
+\boxed{
+g_{tt}<-617292249.5377<-6.1729\times10^8
+\qquad
+(0.10460\le t<t_*(\theta),\ \theta\in\mathcal Q_1).
+}
+\tag{8.4}
+\]
+This closes the moving-threshold endpoint continuously, including the
+logarithmic curvature of the positive left response.
+
+The 192-panel and endpoint calculations are the Q1-specific certificate
+\texttt{q1\_late\_time\_curvature.py}. Its input, native output, and
+provenance are archived with SHA-256 fingerprints
+\[
+\begin{aligned}
+\text{driver}&:\ \texttt{b4ca44066d6b05728b8c66e590b29ff2475f872c28010c047f99de296d28ff8e},\\
+\text{input}&:\ \texttt{24cec324957b2b78a65604a79c0238d5ff298d42eb94a40b63d07e918c0f1ab7},\\
+\text{native output}&:\ \texttt{1f4e2c5cc0495ad225469677e1f2087ca7ce84d3cc3f8dbb5a63de9366ddb448},\\
+\text{46-mode input data}&:\ \texttt{6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903}.
+\end{aligned}
+\]
+The archived run used Python 3.13.5, mpmath 1.3.0, 60-digit outward
+interval arithmetic, an Intel Xeon Platinum 8573C CPU, and no GPU.
 
 Together, the optical-origin, 169-panel, central, late compact, and threshold-neighbourhood pieces establish
 \[
@@ -942,45 +1102,123 @@ the critical reactivity is \(\kappa_*\simeq5.6973105367406523\), where \(d_\inft
 \partial_t\Delta_{\rm cap}<0\ (0.012\le t\le0.013),\quad
 \Delta_{\rm cap}<0\ (0.013\le t\le0.5).
 \]
-The early root is in \(0.01266184<t_1<0.01266185\). At \(T_0=0.5\),
+The early root is in \(0.01266184<t_1<0.01266185\). At \(T_0=0.5\), set \(g_n=\lambda_n-\lambda_1\) for \(n\ge2\).
+The 120-mode interval certificate and its infinite tail give
 \[
-\sum_{n\ge3}|c_n|(\lambda_n-\lambda_1)^2e^{-(\lambda_n-\lambda_2)T_0}
-<1.590\times10^{-5}<3.9664<c_2(\lambda_2-\lambda_1)^2.
+\sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
+<1.590\times10^{-5}
+<3.9664
+<c_2g_2^2.
+\tag{10.1}
 \]
-This controls the late-time zero count. The lower construction can be made explicit. On the static-tie path \(z=z_*\), the interval endpoint checks in \texttt{certify\_late\_pair.py} show that \(c_1\) changes sign as \(\kappa\) crosses \(\kappa_*\); hence every sufficiently small value \(c_1=-\varepsilon<0\) is attained. The static imbalance has a nonzero derivative transverse to this path:
+The left side is decreasing as \(T_0\) increases. The finite modal block is
+continuous in the physical parameters, and the omitted spectral tail has a
+uniform Gaussian majorant on a compact neighbourhood. Hence, after shrinking
+the parameter neighbourhood, there is a fixed \(\eta>0\) such that
+\[
+\sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
+\le(1-\eta)c_2g_2^2,\qquad c_2>0.
+\tag{10.2}
+\]
+
+This weighted estimate gives a direct sign for the second filtered derivative
+of the physical signal. Define
+\[
+\mathcal P_2\Delta_{\rm cap}
+:=(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}.
+\]
+The spectral expansion
+\[
+\Delta_{\rm cap}(t)=d_\infty-\sum_{n\ge1}c_ne^{-\lambda_nt}
+\]
+implies
+\[
+\mathcal P_2\Delta_{\rm cap}(t)
+=-\sum_{n\ge2}c_n\lambda_ng_ne^{-\lambda_nt}.
+\tag{10.3}
+\]
+For \(n\ge3\), \(g_n\ge g_2\) and
+\[
+\frac{\lambda_ng_n}{\lambda_2g_2}
+=
+\frac{g_n^2}{g_2^2}
+\frac{1+\lambda_1/g_n}{1+\lambda_1/g_2}
+\le\frac{g_n^2}{g_2^2}.
+\]
+Consequently, for every \(t\ge T_0\),
+\[
+\begin{aligned}
+\sum_{n\ge3}|c_n|\lambda_ng_ne^{-\lambda_nt}
+&\le
+\frac{\lambda_2}{g_2}e^{-\lambda_2t}
+\sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)t}\\
+&<c_2\lambda_2g_2e^{-\lambda_2t}.
+\end{aligned}
+\]
+The \(n=2\) term therefore dominates with its positive sign, and
+\[
+\boxed{
+\mathcal P_2\Delta_{\rm cap}(t)<0
+\qquad(t\ge T_0)
+}
+\tag{10.4}
+\]
+throughout the chosen parameter neighbourhood. In particular, three distinct
+zeros of \(\Delta_{\rm cap}\) in \([T_0,\infty)\) would, by Rolle's theorem
+applied first to \(\Delta_{\rm cap}\) and then to
+\(e^{\lambda_1t}\Delta_{\rm cap}'\), force a zero of
+\(\mathcal P_2\Delta_{\rm cap}\). Thus there are at most two late physical
+zeros, including tangencies, for either sign of \(d_\infty\).
+
+The lower construction is explicit. On the static-tie path \(z=z_*\), the
+interval endpoint checks in \texttt{certify\_late\_pair.py} show that \(c_1\)
+changes sign as \(\kappa\) crosses \(\kappa_*\); hence every sufficiently
+small value \(c_1=-\varepsilon<0\) is attained. The static imbalance has a
+nonzero derivative transverse to this path:
 \[
 \left.\partial_{z_{\rm slow}}d_\infty\right|_{d_\infty=0}
 =-\frac{D_2^{-1}-D_1^{-1}}{\mathcal R_L+\mathcal R_R}\ne0,
 \]
-so a further arbitrarily small displacement sets \(d_\infty=-\delta<0\) while retaining \(c_1<0\) and \(c_2>0\).
+so a further arbitrarily small displacement sets \(d_\infty=-\delta<0\)
+while retaining \(c_1<0\) and \(c_2>0\).
 
-To quantify the placement, write \(g_n=\lambda_n-\lambda_1\) and
+To place the two late zeros, write
 \[
 R(t)=\sum_{n\ge3}c_ne^{-g_nt},\qquad
 R_0=\sum_{n\ge3}|c_n|e^{-(g_n-g_2)T_0}.
 \]
-The certified weighted tail gives
+The same certificate gives
 \[
 R_0\le\frac1{g_2^2}
 \sum_{n\ge3}|c_n|g_n^2e^{-(g_n-g_2)T_0}
 <\frac{1.590\times10^{-5}}{g_2^2}
 <4.01\times10^{-6}c_2.
 \]
-After shrinking the neighbourhood, choose constants \(0<c_2^{\min}\le c_2\le c_2^{\max}\) and \(R_0^{\max}<c_2^{\min}\) such that \(R_0\le R_0^{\max}\) throughout it. For the perturbed parameters,
+After shrinking the neighbourhood, choose constants
+\(0<c_2^{\min}\le c_2\le c_2^{\max}\) and
+\(R_0^{\max}<c_2^{\min}\) such that \(R_0\le R_0^{\max}\) throughout it.
+For the perturbed parameters,
 \[
-G(t)=-\delta e^{\lambda_1t}+\varepsilon-c_2e^{-g_2t}-R(t),
-\qquad
-|R(t)|\le R_0^{\max}e^{-g_2t}\quad(t\ge T_0).
+G(t)=e^{\lambda_1t}\Delta_{\rm cap}(t)
+=-\delta e^{\lambda_1t}+\varepsilon-c_2e^{-g_2t}-R(t),
 \]
-Given \(T>0\), choose \(T_1>\max\{T,T_0\}\). First choose a tie point with \(c_1=-\varepsilon_0<0\) so small that
+and
+\[
+|R(t)|\le R_0^{\max}e^{-g_2t}\qquad(t\ge T_0).
+\]
+Given any cutoff \(T>0\), choose \(T_1>\max\{T,T_0\}\). First choose a
+tie point with \(c_1=-\varepsilon_0<0\) so small that
 \[
 2\varepsilon_0<(c_2^{\min}-R_0^{\max})e^{-g_2T_1}.
 \]
 Choose \(L>0\) so that
 \[
-(c_2^{\max}+R_0^{\max})e^{-g_2(T_1+L)}<\varepsilon_0/8.
+(c_2^{\max}+R_0^{\max})e^{-g_2(T_1+L)}
+<\varepsilon_0/8.
 \]
-Then make the normal displacement \(d_\infty=-\delta<0\) sufficiently small that the actual \(\varepsilon=-c_1\) remains in \([\varepsilon_0/2,2\varepsilon_0]\) and
+Then make the normal displacement \(d_\infty=-\delta<0\) sufficiently
+small that the actual \(\varepsilon=-c_1\) remains in
+\([\varepsilon_0/2,2\varepsilon_0]\) and
 \[
 \delta e^{\lambda_1(T_1+L)}<\varepsilon_0/8.
 \]
@@ -989,7 +1227,19 @@ These choices give
 G(T_1)<0,\qquad G(T_1+L)>0,\qquad
 \lim_{t\to\infty}G(t)=-\infty.
 \]
-Thus there are two distinct zeros after \(T_1\). The same weighted tail inequality gives \(G''<0\) for all \(t\ge T_0\) when \(d_\infty<0\), so there are at most two; the two constructed roots are therefore simple and are the only late roots. The one early root persists on \(0<t\le1/2\), giving exactly three physical reversals in total.
+Thus two distinct late sign-changing zeros occur after \(T_1\).
+
+For simplicity, let \(Z(t)=e^{\lambda_1t}\Delta_{\rm cap}'(t)\). By (10.4),
+\[
+Z'(t)=e^{\lambda_1t}\mathcal P_2\Delta_{\rm cap}(t)<0.
+\]
+Therefore \(Z\) is strictly decreasing. The two sign changes and the
+eventual negative limit force \(Z\) to take both positive and negative
+values, so it has a unique zero. The physical difference is strictly
+increasing before this critical point and strictly decreasing afterwards.
+The two constructed zeros are simple and are the only late zeros. The
+early root persists on \(0<t\le1/2\), giving exactly one early plus two
+arbitrarily late physical reversals.
 
 The native source chain is \texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}; output is \texttt{late\_pair\_output.txt}.
 
@@ -1010,19 +1260,175 @@ with accepted radius \(10^{-58}\). It yields
 d_\infty=c_1=c_2=0,\quad
 c_3\in[-0.012390298255208309,-0.012390298255208308].
 \]
-The first 140 Sturm-indexed modes are isolated. Short-time analysis gives strict left lead on \(0<t\le0.001\), interval Taylor bounds prove positivity on \(0.000999\le t\le0.3\), and third-mode dominance proves positivity for \(t\ge0.3\). At \(t=0.3\), the third-mode weighted contribution exceeds \(1024.9390329652\), while the full higher-mode remainder is below \(0.0094421458500\).
 
-Given a cutoff \(T>0\), choose \(T_*>\max\{T,0.3\}\) and tune
+\subsection{Rank of the physical low-mode coefficient map}
+
+We verify that \((d_\infty,c_1,c_2)\) are local coordinates at this point.
+Write \(B=D_2\) and let \(h\) be the left fast-layer width. The two branch
+resistances are
+\[
+\mathcal R_L=\frac1\kappa+\frac h4+\frac{1/2-h}{B},
+\qquad
+\mathcal R_R=\frac1\kappa+\frac12,
+\qquad
+d_\infty=\frac{\mathcal R_R-\mathcal R_L}
+{\mathcal R_R+\mathcal R_L}.
+\]
+On the static-tie surface,
+\[
+B=B_*(h)=\frac{1/2-h}{1/2-h/4},
+\]
+and
+\[
+\left.\partial_Bd_\infty\right|_*
+=\frac{1/2-h_*}{B_*^2(\mathcal R_L+\mathcal R_R)}>0.
+\tag{11.1}
+\]
+Thus \(B\) supplies a transverse coordinate to the tie surface, whose
+remaining coordinates are \((h,\kappa)\).
+
+Let \(a(\lambda),b(\lambda)\) be the midpoint value and inward flux of the
+left-wall-normalized solution, and \(c(\lambda),e(\lambda)\) the corresponding
+quantities for the right-wall-normalized solution. The full characteristic
+function is
+\[
+W(\lambda)=a(\lambda)e(\lambda)+b(\lambda)c(\lambda).
+\]
+The interval Krawczyk system certifies a nonsingular Jacobian for
+\[
+(h,\kappa,\lambda_1,\lambda_2)\longmapsto
+\bigl(W(\lambda_1),\,a(\lambda_1)-c(\lambda_1),\,
+a(\lambda_2),\,c(\lambda_2)\bigr).
+\tag{11.2}
+\]
+Both spectral roots used for elimination are simple:
+\(W_\lambda(\lambda_1)\ne0\) and \(c_\lambda(\lambda_2)\ne0\).
+The Schur-complement form of (11.2) therefore shows that, on the static-tie
+surface, the two reduced functions
+\[
+\chi_1=a(\lambda_1)-c(\lambda_1),
+\qquad Q=a(\lambda_R),\quad c(\lambda_R)=0,
+\]
+have linearly independent differentials with respect to \((h,\kappa)\).
+
+At the first mode, the midpoint eigenfunction is strictly positive, and its
+two wall values become equal precisely when \(\chi_1=0\). The formula
+\[
+c_1=\frac{\kappa}{\lambda_1}
+\phi_1(1/2)[\phi_1(0)-\phi_1(1)]
+\]
+then shows that \(dc_1\) is a nonzero multiple of \(d\chi_1\) on the tie
+surface.
+
+At the second mode, the common half-interval root satisfies
+\(a(\lambda_2)=c(\lambda_2)=0\), so the eigenfunction has its node at the
+source. To relate its physical midpoint amplitude to \(Q\), let
+\(\lambda_R\) be the right half-interval root \(c(\lambda_R)=0\), and let
+\(\lambda_{\rm eig}\) be the nearby full root of \(W=0\). At the critical
+point \(a=c=0\) and
+\[
+W_\lambda=a_\lambda e+b c_\lambda.
+\]
+Differentiating \(W(\lambda_{\rm eig})=0\) along the parameter family gives
+\[
+\boxed{
+d\,a(\lambda_{\rm eig})
+=\frac{b\,c_\lambda}{W_\lambda}\,dQ.
+}
+\tag{11.3}
+\]
+The prefactor is nonzero: \(b\ne0\) is the nonzero interface flux at a
+simple eigenfunction node, \(c_\lambda\ne0\) is the simplicity of the right
+half-interval root, and \(W_\lambda\ne0\) is the simplicity of the full
+eigenvalue. The second eigenfunction has opposite signs at the two walls,
+so its wall-value difference is nonzero. Hence \(dc_2\) is a nonzero
+multiple of \(dQ\). It follows that \(dc_1\) and \(dc_2\) are independent
+on the static-tie surface.
+
+Combining this tangential rank-two statement with (11.1) gives
+\[
+\boxed{
+\operatorname{rank}D_{(B,h,\kappa)}
+(d_\infty,c_1,c_2)=3.
+}
+\tag{11.4}
+\]
+The submersion theorem therefore supplies a \(C^1\) local parameter chart
+\((d_\infty,c_1,c_2)\) at the critical point.
+
+\subsection{Three prescribed late zeros and their upper bound}
+
+The first 140 Sturm-indexed modes are isolated. Short-time analysis gives
+strict left lead on \(0<t\le0.001\), interval Taylor bounds prove positivity
+on \(0.000999\le t\le0.3\), and third-mode dominance proves positivity for
+\(t\ge0.3\). At \(t=0.3\), the third-mode weighted contribution exceeds
+\(1024.9390329652\), while the full higher-mode remainder is below
+\(0.0094421458500\).
+
+Fix three distinct positive offsets \(\tau_1,\tau_2,\tau_3\). The matrix
+\[
+\left(1,\ e^{-\lambda_1\tau_i},\
+e^{-\lambda_2\tau_i}\right)_{i=1}^3
+\]
+is nonsingular because \(1,e^{-\lambda_1t},e^{-\lambda_2t}\) form a
+Chebyshev system. Thus there are unique real coefficients
+\(\alpha_0,\alpha_1,\alpha_2\) such that
+\[
+G_\infty(\tau)
+=\alpha_0-\alpha_1e^{-\lambda_1\tau}
+-\alpha_2e^{-\lambda_2\tau}
+-c_3e^{-\lambda_3\tau}
+\]
+vanishes at all three offsets. A nonzero linear combination of four
+distinct real exponentials has at most three real zeros counted with
+multiplicity, so these three prescribed zeros are simple.
+
+For any cutoff \(T>0\), choose \(T_*>\max\{T,0.3\}\) and use the local
+coordinate chart to set
 \[
 d_\infty=\alpha_0e^{-\lambda_3T_*},\qquad
 c_j=\alpha_je^{-(\lambda_3-\lambda_j)T_*},\quad j=1,2.
 \]
-For three distinct positive offsets, the rescaled signal converges in \(C^1\) on bounded offset intervals to
+The target coefficients tend exponentially to zero. The local chart gives
+parameter displacements of the same order; local Lipschitz continuity of
+the first four eigenvalues then gives
 \[
-\alpha_0-\alpha_1e^{-\lambda_1\tau}
--\alpha_2e^{-\lambda_2\tau}-c_3e^{-\lambda_3\tau}.
+T_*\bigl(\lambda_j(\theta_{T_*})-\lambda_j^*\bigr)\longrightarrow0,
+\qquad j=1,2,3.
 \]
-Chebyshev interpolation gives three simple zeros after \(T_*\), while the weighted three-factor operator and its tail margin give the matching upper bound.
+The uniform spectral-tail estimate yields \(C^1\) convergence on bounded
+offset intervals:
+\[
+e^{\lambda_3^*T_*}
+\Delta_{\rm cap}(T_*+\tau;\theta_{T_*})
+\longrightarrow G_\infty(\tau).
+\]
+Each of the three simple limiting zeros therefore persists as a simple
+physical zero at \(T_*+\tau_i+o(1)\).
+
+For the matching upper bound, put \(G=e^{\lambda_3t}\Delta_{\rm cap}\) and
+apply
+\[
+\mathcal P_3=
+(\partial_t-(\lambda_3-\lambda_2))
+(\partial_t-(\lambda_3-\lambda_1))
+(\partial_t-\lambda_3).
+\]
+This removes \(d_\infty,c_1,c_2\). The \(n=3\) term has fixed sign because
+\(c_3<0\); at \(t=0.3\) its weighted magnitude exceeds
+\(1024.9390329652\), while the complete \(n\ge4\) remainder is below
+\(0.0094421458500\). The latter bound decreases for \(t\ge0.3\), so
+\(\mathcal P_3G\) keeps that sign throughout the late half-line. Each
+factor \((\partial_t-\mu)\) is a positive integrating-factor derivative,
+\[
+(\partial_t-\mu)f
+=e^{\mu t}\frac{d}{dt}(e^{-\mu t}f).
+\]
+Three Rolle reductions therefore show that \(G\), and hence the physical
+difference, has at most three distinct zeros for \(t\ge0.3\). The early
+positivity already established on \(0<t\le0.3\) makes this a global
+upper bound. Combining it with the construction proves that all three
+physical reversals can be placed after any prescribed cutoff.
 
 A second realization has one half-spectrum inversion:
 \[
