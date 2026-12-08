@@ -10,6 +10,9 @@ The Discussion includes a compact application subsection for an internally sourc
 ## Proof-audit updates
 The general spectral-cancellation theorem now states the (C^1) rank condition, continuity of finite spectral data, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds. The Supplementary Material expands the necessity and sufficiency arguments and gives the explicit (P_m) upper-bound operator. The two-layer minimum proof now includes the terminal characteristic derivative, scaled transfer-matrix bounds, modal coefficient mixed-derivative estimate, and uniform Gaussian-tail conclusion.
 
+## Independent review package
+The theorem-by-theorem checklist is archived in research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md. It fixes the review scope across model normalization, local crossing bounds, finite/late multiple crossings, the general spectral theorem, the two-layer obstruction, and physical observables.
+
 ## Main theorem hierarchy
 1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
 2. Q1 robustness: for every \(\theta\in\mathcal Q_1\), at most two distinct positive-time zeros, tangencies included. Q1 evidence remains on PR #9 / branch theory/parameter-sensitivity-theorems-2026-12-06; 19 manifest checks pass. The independent audit replayed a two-panel smoke slice, not the complete 192-panel pre-threshold run.
