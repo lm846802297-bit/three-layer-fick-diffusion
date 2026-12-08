@@ -1119,7 +1119,16 @@ The exact signs are therefore
 \tau_2\ \text{(late upward crossing)}&<0&>0
 \end{array}}
 \]
-whenever the one--two crossing branch exists. For a two-wall perturbation
+whenever the one--two crossing branch exists. More precisely, at a physical crossing the tilted local-time means give
+\[
+\boxed{
+\partial_{\kappa_R}\tau
+=\frac{\mathbb E^R[X_R]}{\partial_t\Delta_{\rm cap}(\tau)},\qquad
+\partial_{\kappa_L}\tau
+=-\frac{\mathbb E^L[X_L]}{\partial_t\Delta_{\rm cap}(\tau)}.
+}
+\]
+For a two-wall perturbation
 \(\boldsymbol\kappa(s)=\boldsymbol\kappa_0+s(\delta_L,\delta_R)\), if
 \[
 |\partial_t\Delta_{\rm cap}(\tau(s);\boldsymbol\kappa(s))|\ge m>0,
@@ -1199,7 +1208,13 @@ The exact nonlinear normal coordinate \(\nu=d_\infty\) can be used with
 \right]^{-1},
 }
 \]
-whenever the denominator is positive. At \(\nu=0\), this parameterizes the five-dimensional static-tie hypersurface.
+whenever the denominator is positive. At \(\nu=0\), this parameterizes the five-dimensional static-tie hypersurface. At the benchmark,
+\[
+\partial_\nu\kappa_R=-24,\qquad
+\nabla_\xi\kappa_R=
+\left(\frac8{825},\frac{1024}{33},-8,\frac{1584}{25},1\right),
+\]
+in the coordinate order \((D_1,D_2,D_3,z,\kappa_L)\).
 
 If the first spectral coefficient and eigenvalue have expansions
 \[
@@ -1338,6 +1353,19 @@ For a layer diffusivity,
 \partial_\xi K_\theta(s;\xi,y)\,d\xi\,ds.
 }
 \]
+For a diffusivity direction \(v=(v_1,v_2,v_3)\), with
+\(V_v[u,w]=\sum_jv_j\int_{I_j}u'w'\,dx\), the second semigroup variation is
+\[
+\boxed{
+D_v^2e^{-tH_\theta}
+=2\int_{0<s_1<s_2<t}
+e^{-(t-s_2)H_\theta}V_v
+e^{-(s_2-s_1)H_\theta}V_v
+e^{-s_1H_\theta}\,ds_1\,ds_2,
+}
+\]
+with the form products interpreted weakly. The interface coordinate is handled by differentiating the transmission-flux formula or the transfer matrices, rather than treating the moving interface as an affine form perturbation.
+
 Integrating the boundary flux gives the corresponding exact derivatives of \(A_L,A_R\). The interface derivative is expressed through the common flux, rather than a single one-sided derivative trace.
 
 The Duhamel formulas are signed response identities. They provide exact parameter derivatives for \(D_1,D_2,D_3,z\); coordinatewise monotonicity of \(\Delta_{\rm cap}\) in these four variables is not inferred from them.
