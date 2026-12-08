@@ -85,3 +85,32 @@ The following are the next bounded review targets:
 3. Q1 six-dimensional theorem: inspect the 19-check manifest and its panel-to-theorem mapping; the original interval certificate remains the numerical authority.
 
 No current finding invalidates the integrated results reviewed in Sections S10--S12 or S18. The remaining items are separate verification tasks, not blockers to the already completed exact-source LaTeX/PDF acceptance.
+
+
+## 6. Finite three-crossing benchmark
+
+The input, four executable sources, three native outputs, and runtime record were checked against the archived provenance:
+
+- The four source Git blob IDs match the provenance: verify.py, upper.py, spectral.py, and times.py.
+- The exact input SHA-256 matches ac772250431d8b8b04c44ff9bc3f9541a3322b94dcd2f38f1ef06c8a93605d75.
+- All three native replay-output SHA-256 values and the runtime JSON SHA-256 match the provenance.
+- The exact-rational transform check contains four strictly alternating real-axis signs.
+- The spectral driver isolates 120 ordered roots; each interval bracket has a sign change and the Sturm node count identifies the corresponding eigenvalue index.
+- The seven Taylor slabs certify the signs of \(\Delta_{\rm cap}\) or its derivative on the stated intervals. The three root brackets lie in derivative-sign slabs, so each contains exactly one simple crossing.
+- The tail bound at \(t=1\), \(6.6260030693\times10^{-6}<8.4783399401\times10^{-5}=|d_\infty|\), fixes the sign for all later times.
+- The optional inverse-Laplace check evaluates four times by both de Hoog and Cohen methods for both orientations; the recorded pairs agree within \(10^{-29}\).
+
+**Status:** provenance and certificate logic checked against the exact archived source and native outputs. The 120-mode interval calculation and eight inverse-Laplace evaluations were not rerun.
+
+## 7. Two-layer obstruction
+
+The main estimates were checked algebraically:
+
+- The static resistance formula gives \(|d_\infty|\ge c_0h|D-1|\) uniformly on the compact positive parameter range.
+- The terminal characteristic derivative identity \(F_k(k_n)=-2N_n/y_n(1)\) follows from the Lagrange identity and the Robin endpoint condition.
+- Uniformly bounded transfer matrices and inverses give a uniform lower bound on the midpoint state; the right-half sinusoidal integral then supplies a uniform lower bound on \(N_n\).
+- The characteristic derivative lower bound controls implicit parameter derivatives of \(k_n\); transfer-matrix derivative bounds then give polynomial modal-coefficient derivative bounds.
+- Since every physical coefficient vanishes on both symmetry sets \(h=0\) and \(D=1\), integrating the mixed derivative gives \(|c_n|\le C(1+n)^P h|D-1|\).
+- Dividing the spectral tail by the static imbalance leaves a uniform Gaussian series, which tends to zero uniformly. This proves a common finite time after which the sign is fixed throughout the compact two-layer class.
+
+**Status:** proof structure and identities checked; no contradiction found. The uniform transfer-matrix constants and mixed modal-derivative bounds are analytically stated in the supplement; a separate interval replay of those constants was not part of this review.
