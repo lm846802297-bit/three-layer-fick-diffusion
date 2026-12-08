@@ -51,7 +51,7 @@ No Q1 or exact-one roots, residues, or panels were recomputed for manuscript ass
 - [x] Corrected static normal vector used.
 - [x] Explicit epsilon/normal-displacement construction proves the early-plus-two-late crossing theorem.
 - [x] Robin-local-time crossing-time sensitivity signs are corrected and verified in the compiled supplement.
-- [x] GitHub Actions run 48002450989 compiled both PDFs successfully at head aa090b01dddaaf97f2b25f9d164f95d7a2da9d70 (15-page main, 25-page Supplementary Material); artifact SHA-256 89ff005ff8405c42688cb880a776dfc33856a66232910fb62fb43569ab46f90e.
+- [x] GitHub Actions run 48006556104 compiled both PDFs successfully at head 68cab12f575ef0f2ba474c60bfc9c2ccbc47e49c (17-page main, 25-page Supplementary Material); artifact SHA-256 5836544b573e13b3f7818554bfd6f804d08951506219ff07a5952b55b1ff01e7. The physical-interpretation subsection was visually checked on pages 15-16.
 - [x] PDF visual inspection and text extraction; provenance hashes wrap within the page.
 - [x] Bibliography audit: all 10 main-text citation keys resolve; no duplicate bibliography keys.
 - [x] Static LaTeX checks: labels, references, environments, and braces pass.
