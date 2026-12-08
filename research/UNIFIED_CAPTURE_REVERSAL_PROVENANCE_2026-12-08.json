@@ -1,0 +1,67 @@
+{
+  "snapshot": "2026-12-08",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "manuscript/unified-capture-reversals-2026-12-08",
+  "paper_title": "Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion",
+  "source_hashes": {
+    "certify_late_pair.py": "00967a7261ad6446378550796fab6d00ae1fb1d94c517eb41f4214bc58677c9e",
+    "certify_folds.py": "99050e2eb04d9341cfde4d6c58bc68fc3bca9abf26e3f1c4e9c87c77bda12980",
+    "upper.py": "0e75fea756eb799a4959042a1aa2f2a717d7f80b42467c83ad2938be52ea2205",
+    "late_triple.py": "46f836c523a47d8622111be1812fb8c89ad84e6036082b25f71bec48145956f1",
+    "fold.py": "e54bd718539ebd001c45e6f4098645f023e0a19e95165103d6101be66527d018",
+    "one_inverse_late_triple.py": "86f1de961ea73289cfe391bd6df3f5bf4d7ed0bdd5b5c41557e969e0bd17a575"
+  },
+  "native_output_hashes": {
+    "late_pair_output.txt": "34982a9c19a9122f6f54692a31f4c1bc2966bd411a4aeb48cab70f4d738572e2",
+    "late_triple_output.txt": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641",
+    "one_inverse_late_triple_output.txt": "f7dd1e04c99f6a852c5d5cbc69541c6b38e602de4f9752979f5d3a9e81a0d523"
+  },
+  "github_blob_shas": {
+    "certify_late_pair.py": "21c36c7b87a36d2783627f35e67abac54bce740d",
+    "certify_folds.py": "745e7d3326b234b2f95a8ce998701e80005bf701",
+    "upper.py": "ad1874226ee195f783825ff31f22bcdf53d66fcb",
+    "late_triple.py": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+    "fold.py": "6ecd42eeed5097d6221102992bd01f8306763acd",
+    "one_inverse_late_triple.py": "2b524cedfb34b45c5b90457c4ad71ccc1dd74f6c",
+    "late_pair_output.txt": "6cc7ffe7930bbe6206d4f27ab6074780dcafa862",
+    "late_triple_output.txt": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
+    "one_inverse_late_triple_output.txt": "df645599354f08bce85ff88afcedd3d183cb5270"
+  },
+  "runtime": {
+    "late_triple_I": {
+      "mpmath_decimal_digits": 88,
+      "interval_digits": 82,
+      "sturm_indexed_modes": 140,
+      "hardware": "not recorded in original native output",
+      "package_versions": "not recorded in original native output"
+    },
+    "late_triple_II": {
+      "mpmath_decimal_digits": 88,
+      "interval_digits": 82,
+      "sturm_indexed_modes": 140,
+      "hardware": "not recorded in original native output",
+      "package_versions": "not recorded in original native output"
+    },
+    "late_pair": {
+      "hardware": "not recorded in original native output",
+      "package_versions": "not recorded in original native output"
+    }
+  },
+  "prior_evidence": {
+    "exact_one_source_commit": "23d65c0b3d142b371def40cef8e91dfe044e2baa",
+    "q1_evidence_pr": 9,
+    "q1_manifest_blob_sha": "83cc9d79fe73dcfa327f0c97561e1a441faa267d",
+    "q1_full_192_panel_native_output": "retained",
+    "q1_independent_replay": "two-panel smoke replay only; full 192-panel replay not performed",
+    "finite_three_driver_archive": "proof note and output intervals retained; executable package recovery pending"
+  },
+  "recomputation_policy": "Previously certified Q1 and exact-one results were reused without recomputing spectral roots, residues, or interval panels.",
+  "submission_gates": [
+    "full LaTeX compilation",
+    "PDF visual inspection",
+    "bibliography audit",
+    "finite-three executable archive recovery",
+    "historical runtime record recovery where available",
+    "independent review"
+  ]
+}
