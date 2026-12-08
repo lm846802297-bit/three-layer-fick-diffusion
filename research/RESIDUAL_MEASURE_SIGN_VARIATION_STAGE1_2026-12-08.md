@@ -891,6 +891,18 @@ Replacing the right Robin endpoint by a Dirichlet endpoint gives
 \[
 N_R(\lambda)\ge\frac{\mathcal L_R\sqrt\lambda}{\pi}-1.
 \]
+The complementary Dirichlet bracketing on the two left subintervals and Neumann comparison at the right endpoint give
+\[
+N_L(\lambda)\ge\frac{\mathcal L_L\sqrt\lambda}{\pi}-2,
+\qquad
+N_R(\lambda)\le\frac{\mathcal L_R\sqrt\lambda}{\pi}+1.
+\]
+Together these four bounds imply
+\[
+N_R(\lambda)-N_L(\lambda)
+=\frac{(\mathcal L_R-\mathcal L_L)\sqrt\lambda}{\pi}+E(\lambda),
+\qquad |E(\lambda)|\le3.
+\]
 At \(\lambda=\ell_n\), \(N_L(\ell_n)=n\), and hence
 \[
 N_R(\ell_n)\ge
