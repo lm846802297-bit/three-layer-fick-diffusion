@@ -112,3 +112,48 @@ Both PDFs are A4. The 18-section S1–S18 structure is preserved.
 The author-side proof integration and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to `main` is performed by this revision. The Journal of Statistical Physics manuscript remains separate and unchanged.
 
 The provenance update following this freeze records the exact run #246 artifact and PDF fingerprints. It changes only research metadata; the compiled manuscript and supplement sources remain those of commit `ed158637bcb8bff37adb8fb396afcca86a8ab518`.
+
+
+## Superseding concise manuscript-style build — run #248 (2026-12-08)
+
+This build supersedes the run #246 PDF package after the requested writing-style revision. The mathematical statements and certified numerical results are unchanged. The main manuscript source is unchanged; the Supplementary Material now presents S18 as a concise numerical-verification summary and keeps program inventories, hashes, and machine/runtime records in the research archive rather than in the paper.
+
+**Compiled source commit:** \`ccadba92325a3a9be85535f6093d3b9b9ec0870e\`
+
+| Source | Git blob SHA |
+|---|---|
+| \`manuscript/robin_capture_crossings.tex\` | \`ca19be29cfc226cb64552b0800eb2c505c497b8b\` |
+| \`manuscript/robin_capture_crossings_supplement.tex\` | \`cf6413d7ffe17da1cb1e2182b6f9ca7892cdfc53\` |
+| \`manuscript/robin_capture_crossings.bib\` | \`966fba352d5738ea1038c97e45936e8e7234e01a\` |
+
+### Build and PDF fingerprints
+
+- GitHub Actions run: **#248**, ID \`48041683709\`
+- Conclusion: **success**
+- Artifact ID: \`16158983454\`
+- Artifact ZIP SHA-256: \`473709bd0682ff6ebb164fed1cd97ba8430b337637c8e041473ec41fc307ab0a\`
+
+| Document | Pages | SHA-256 |
+|---|---:|---|
+| Main manuscript | 20 | \`9b0920280eac95b44a0e823778476f4f9fd74192035657be5dc54bc32638655d\` |
+| Supplementary Material | 31 | \`add761e927ec42fbac640ebfa174ea9af5aff8eade9a9cc845401e2787bcde2b\` |
+
+Both PDFs are A4. The S1–S18 structure is preserved.
+
+### Acceptance checks
+
+- [x] S18 is a concise numerical-verification summary, without source-hash lists or runtime logs.
+- [x] S9 retains the benchmark parameters, interval sign partition, all three root brackets and the late-time spectral bound.
+- [x] Repository-specific source inventories, commit hashes and machine/runtime descriptions have been removed from the mathematical exposition; the underlying files remain in the research archive.
+- [x] Main manuscript: 20 pages; Supplementary Material: 31 pages.
+- [x] All S1–S18 headings are present and ordered.
+- [x] All **14/14** main-to-supplement remote-GoTo links resolve to their matching named destinations.
+- [x] No unresolved \`??\` markers occur in either PDF.
+- [x] Supplementary page 16 (S9) and page 30 (S18) were visually inspected; no clipping or overflow was found.
+- [x] Downloaded artifact SHA-256 matches the GitHub Actions artifact digest.
+
+### Review status
+
+The writing-style revision and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision. The Journal of Statistical Physics manuscript remains separate and unchanged.
+
+The detailed source hashes, executable programs, input data, native outputs and environment records remain preserved in the repository research archive.

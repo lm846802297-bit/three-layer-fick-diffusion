@@ -83,32 +83,32 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48037741518,
-    "workflow_run_number": 246,
-    "head_sha": "ed158637bcb8bff37adb8fb396afcca86a8ab518",
+    "workflow_run_id": 48041683709,
+    "workflow_run_number": 248,
+    "head_sha": "ccadba92325a3a9be85535f6093d3b9b9ec0870e",
     "conclusion": "success",
-    "artifact_id": 16155494552,
-    "artifact_zip_sha256": "fc833ae0f242a06799fac11e4fb36dcb81631f20fff2e55b21f08aeddf1f99e5",
-    "main_pdf_sha256": "ff84f6467cd85eb6d789db37d2e23dd70cea2e726f885321a7400383725c0944",
-    "supplement_pdf_sha256": "67402844b6fff9386bafd95d3f0ec560e20fa39a78458cc5bac45d7c3a94ec98",
+    "artifact_id": 16158983454,
+    "artifact_zip_sha256": "473709bd0682ff6ebb164fed1cd97ba8430b337637c8e041473ec41fc307ab0a",
+    "main_pdf_sha256": "9b0920280eac95b44a0e823778476f4f9fd74192035657be5dc54bc32638655d",
+    "supplement_pdf_sha256": "add761e927ec42fbac640ebfa174ea9af5aff8eade9a9cc845401e2787bcde2b",
     "main_pdf_pages": 20,
-    "supplement_pdf_pages": 33,
+    "supplement_pdf_pages": 31,
     "page_size": "A4",
-    "text_extraction": "passed; no unresolved ?? markers in either PDF; S1-S18 headings extracted in order",
+    "text_extraction": "passed; no unresolved ?? markers in either PDF; all S1-S18 section headings present in order",
     "cross_document_links": {
       "expected": 14,
       "verified": 14,
       "unresolved": 0,
       "mechanism": "xr-hyper externaldocument; launch actions target robin_capture_crossings_supplement.pdf named section anchors",
-      "target_check": "all 14 remote-GoTo links resolve to the matching S-section named destination in the companion PDF"
+      "target_check": "all 14 remote-GoTo links resolve to named destinations in the companion PDF"
     },
     "supplement_sections": {
       "expected": 18,
       "verified": 18,
       "numbering": "S1-S18 in order"
     },
-    "visual_inspection": "passed. Supplementary pages 7-8 (X-component proof), 14-15 (Q1 moving-threshold endpoint), 18-22 (late pair and late triple), 23 (S12), 25 (S13), 27 (S15), 30 (S17), and 32-33 (S18/references) inspected; no clipping or overflow.",
-    "artifact_download": "robin-manuscript-pdfs-run246.zip; downloaded ZIP SHA-256 independently matches GitHub artifact digest"
+    "visual_inspection": "passed. Supplementary page 16 (finite three-crossing benchmark) and page 30 (concise S18 numerical-verification table) inspected; table and mathematical displays are legible with no clipping or overflow.",
+    "artifact_download": "robin-manuscript-pdfs-run248.zip; downloaded ZIP SHA-256 independently matches the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -240,7 +240,7 @@
       "general rank-controlled spectral-cancellation theorem under explicit gap and tail assumptions",
       "two-layer obstruction and three-layer minimum in the stated class"
     ],
-    "status": "integrated; static structure, references, labels, and environments checked; proof-integration build #246 passed"
+    "status": "integrated; proof-integration build #246 and manuscript-style cleanup build #248 passed"
   },
   "paper_architecture": {
     "stages": [
@@ -265,7 +265,7 @@
     "status": "author-side proof integration complete; ready for independent mathematical review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "PR #12 remains open; merge to main remains gated on independent reviewer sign-off. The current PDF package is the run #246 proof-integration build."
+    "note": "PR #12 remains open; merge to main remains gated on independent reviewer sign-off. The current PDF package is the run #248 manuscript-style cleanup build."
   },
   "filtered_response_zero_count": {
     "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
@@ -281,7 +281,7 @@
     "status_note": "general criterion; model-specific factorization and curvature hypotheses are verified in the three-layer application"
   },
   "supplement_structure": {
-    "status": "reorganized with guide, S1-S18 numbering, stable section labels, and explicit main-text cross-references",
+    "status": "S1-S18 numbering, stable labels and cross-document references preserved; S18 is a concise numerical-verification summary",
     "relation": "proof-and-certification companion to the main article; not a second independent paper",
     "sections": {
       "S1-S2": "half-interval spectra, Green function, Wronskian normalization, exact spectral factorization",
@@ -291,7 +291,7 @@
       "S12": "full proof of main Theorem 2.2",
       "S13": "full two-layer obstruction and three-layer minimum proof for main Theorem 12.1",
       "S14-S17": "physical/auxiliary zero distinction and parameter/spectral sensitivities",
-      "S18": "integrated provenance ledger"
+      "S18": "concise summary of numerical verification methods and conclusions"
     },
     "main_text_cross_references": "explicit literal S-section numbers are used because the main manuscript and Supplementary Material are compiled as separate LaTeX documents; this avoids unresolved cross-document \\ref placeholders",
     "latest_build_status": "compiled, extracted, visually inspected, and cross-document links verified",
@@ -302,9 +302,9 @@
       "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
       "status": "14/14 links verified against the corresponding S-section named destinations in the final companion PDF"
     },
-    "latest_ci_run": 48037741518
+    "latest_ci_run": 48041683709
   },
-  "latest_build_status": "success: proof integration in S4, S8, S10 and S11 compiled, extracted, visually inspected, and cross-document links verified",
+  "latest_build_status": "success: manuscript-style cleanup compiled, extracted and visually inspected; S1-S18 numbering and all 14 cross-document links verified",
   "proof_integration_revision": {
     "date": "2026-12-08",
     "status": "integrated, compiled and visually inspected; GitHub Actions run #246 passed",
@@ -352,5 +352,22 @@
     "supplement_pdf_sha256": "67402844b6fff9386bafd95d3f0ec560e20fa39a78458cc5bac45d7c3a94ec98",
     "main_pdf_sha256": "ff84f6467cd85eb6d789db37d2e23dd70cea2e726f885321a7400383725c0944",
     "artifact_zip_sha256": "fc833ae0f242a06799fac11e4fb36dcb81631f20fff2e55b21f08aeddf1f99e5"
+  },
+  "manuscript_style_revision": {
+    "date": "2026-12-08",
+    "status": "completed, compiled, text-extracted and visually inspected",
+    "changes": {
+      "S18": "replaced the source/hash/runtime inventory with a concise table of five principal results, their verification methods and conclusions",
+      "finite_three_crossing": "retained the benchmark parameters, seven-interval sign partition, three root brackets and late-time tail bound; removed the program inventory and machine/runtime replay narrative",
+      "Q1": "removed SHA-256 listings and archive/replay bookkeeping while retaining the continuous-box curvature proof and endpoint inequalities",
+      "exact_one_benchmark": "removed repository source-file inventory, source commit and replay bookkeeping from the mathematical exposition",
+      "supplement_guide": "renamed the S18 content description to numerical verification"
+    },
+    "archival_policy": "Detailed source files, input/output data, hashes, native outputs and runtime records remain in the research repository and are supplied as computational material; they are not reproduced in the manuscript text.",
+    "main_manuscript_unchanged": true,
+    "supplement_blob_sha": "cf6413d7ffe17da1cb1e2182b6f9ca7892cdfc53",
+    "compiled_source_commit": "ccadba92325a3a9be85535f6093d3b9b9ec0870e",
+    "build_run_id": 48041683709,
+    "build_run_number": 248
   }
 }
