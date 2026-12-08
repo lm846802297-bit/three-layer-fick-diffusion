@@ -773,3 +773,5 @@ Reproduction package:
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
 - Simon, T. (2014). Total positivity of a Cauchy kernel. *Journal of Approximation Theory* **184**, 238--253. DOI: [10.1016/j.jat.2014.05.014](https://doi.org/10.1016/j.jat.2014.05.014).
 - Nahmias, S. and Proschan, F. (1979). Sign changes in linear combinations of derivatives and convolutions of Pólya frequency functions. *International Journal of Mathematics and Mathematical Sciences* **2**(1), 91--101. DOI: [10.1155/S0161171279000090](https://doi.org/10.1155/S0161171279000090).
+- Sato, K. (1999). *Lévy Processes and Infinitely Divisible Distributions*. Cambridge University Press. See the Lévy-measure characterization of self-decomposable laws (Theorem 15.10 and Corollary 15.11).
+- Yamazato, M. (1978). Unimodality of infinitely divisible distribution functions of class L. *Annals of Probability* **6**, 523--531.
