@@ -368,47 +368,6 @@ The asymptotic argument uses the full infinite spectral sequence and is independ
 
 ## 7. The remaining bridge: Lévy-density variation to law variation
 
-The desired statement is a bound of the form
-\[
-S^-(P_R\rho_R-P_L\rho_L)\le m+1,
-\]
-or a sharp refinement under explicit spectral assumptions.
-
-Theorem 1 proves the corresponding \(m\)-variation bound for the Lévy-density difference. Equation (15) proves the same bound for its tail \(q\). Equation (19) expresses the equal-branch residual signed law as the derivative of the smoothed tail. The passage from \(q\) to \(D(q*\bar\rho)\) is the remaining nontrivial step.
-
-The finite-mode benchmark is consistent with the candidate \(m+1\) law-variation bound, but does not prove it. The next mathematical tasks are:
-
-1. Determine whether the interpolation mixture \(\bar\rho=\int_0^1\rho_sds\) is PF2/TP2 under the spectral-minimum construction, or identify a weaker derivative variation-diminishing property sufficient for (19).
-2. If the unrestricted \(m+1\) bound fails, construct a counterexample within valid Sturm--Liouville spectra and formulate the sharp replacement in terms of the tail \(q\), the interpolation mixture, or interval-overlap geometry.
-3. Extend the result from equal branch probabilities to \(P_L\ne P_R\), where the additional term \((P_R-P_L)\rho_L\) in (18) must be controlled.
-4. Obtain an all-mode certified sign pattern for the three-layer benchmark before using its two finite-mode density crossings as a theorem-level illustration.
-
-The existing JStatPhys submission and the three-layer application manuscript remain unchanged.
-
-
-
-The desired statement is a bound of the form
-\[
-S^-(P_R\rho_R-P_L\rho_L)\le m+1,
-\]
-or a sharp refinement under explicit spectral assumptions.
-
-Theorem 1 proves the corresponding \(m\)-variation bound for the Lévy-density difference. The residual laws themselves are obtained by exponentiating the Lévy exponents:
-\[
-\widehat\rho_{L,R}(p)
-=\exp\left[-\int_0^\infty(1-e^{-pt})\pi_{L,R}(t)\,dt\right].
-\]
-The passage from a signed difference of Lévy densities to a signed difference of their infinitely divisible laws is nonlinear. The variation-diminishing property of the Laplace transform does not reverse automatically, so this step requires an additional theorem.
-
-The finite-mode benchmark is consistent with the candidate \(m+1\) law-variation bound, but does not prove it. The next mathematical tasks are:
-
-1. Prove a variation-diminishing theorem for the map from an ordered signed Lévy-density difference to the difference of the corresponding subordinator laws, or identify sufficient PF/TP conditions for such a theorem.
-2. If the unrestricted \(m+1\) bound fails, construct a counterexample within valid Sturm--Liouville spectra and formulate the sharp replacement in terms of the Lévy-density variation or interval-overlap geometry.
-3. Extend the result from equal branch probabilities to \(P_L\ne P_R\), where the level \(P_L/P_R\) enters Theorem 2.
-4. Obtain an all-mode certified sign pattern for the three-layer benchmark before using it as a theorem-level illustration.
-
-The existing JStatPhys submission and the three-layer application manuscript remain unchanged.
-
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
