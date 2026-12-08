@@ -2,13 +2,41 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,mathrsfs}
 \usepackage[hidelinks]{hyperref}
-\title{Supplementary Material: Spectral Factorization, Corrected Curvature Certificates, and Exact Crossing Count}
+\title{Supplementary Material: Detailed Proofs, Spectral Analysis, and Certified Computations}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\section*{Guide to the Supplementary Material}
+This document supplies the technical proofs and certification record for the main article, \emph{Cumulative-Capture Reversals in Diffusive Transport: Theory and Three-Layer Application}. It follows the logical dependencies of the main results. The main text states the general methods and physical conclusions; this document provides detailed spectral derivations, interval enclosures, parameter estimates, and reproducibility records.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.13\linewidth}p{0.37\linewidth}p{0.40\linewidth}}
+\toprule
+Supplement & Main-text connection & Contents \\
+\midrule
+S1--S2 & Sections 2--4 & Half-interval spectra, Green function, Wronskian normalization, and exact response factorization. \\
+S3--S7 & Sections 4--6 & Curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations. \\
+S8 & Section 6 & Full six-dimensional Q1 robustness certificate. \\
+S9--S11 & Sections 9--11 & Finite three-crossing benchmark, late pair, and late triple constructions. \\
+S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation theorem. \\
+S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
+S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensitivity, static-tie geometry, and spectral sensitivities. \\
+S18 & Entire article & Integrated provenance ledger and archived numerical evidence. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Reading convention.} The labels S1, \ldots, S18 are supplementary section numbers. References from the main article identify the location of the corresponding derivation or certificate. These sections support the numbered propositions and theorems in the main article; they are not a second, independent paper.
+
+
 \section{Half-interval spectra and transfer determinants}
+\label{supp:spectral-foundation}
 
 Set \(z=q^2\), and represent each solution of
 \[
@@ -67,6 +95,7 @@ The min--max principle gives the spectral comparison needed for the left factor.
 This comparison supplies the spectral ordering required for the probability-law representation of \(X_c\).
 
 \section{Green function and exact spectral factorization of the boundary responses}
+\label{supp:green-factorization}
 
 For \(s\) in the right half-plane, let \(u_L(x,s)\) and \(u_R(x,s)\) solve
 \[
@@ -278,6 +307,7 @@ q e^{q/2}\frac{Y_L(q^2)}{W(q^2)}.
 This expression is the direct right-wall resolvent transfer used to verify the interval-moment implementation. The Wronskian denominator fixes the final logarithmic term to \(-\log(1+r_3e_3)\), ensuring agreement between the \(\theta=1\) factor and the direct resolvent. The outward-rounded contour certificates evaluate this transfer and the required moment derivatives.
 
 \section{Exact curvature identities}
+\label{supp:curvature-identities}
 
 Define \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), and set
 \[
@@ -314,6 +344,7 @@ R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
 
 \section{Corrected full-domain curvature ledger}
+\label{supp:curvature-ledger}
 
 The right-wall CDF transfer contains the logarithmic term
 \[
@@ -359,6 +390,7 @@ A_T>61.1017112.
 Since \(A_T'=-H_2<0\), \(A_T\) remains positive to the left of this endpoint, and hence \(g_T(t)>0\) for \(t<t_\star\).
 
 \section{Reverse-hazard gap}
+\label{supp:reverse-hazard}
 
 The independent certificate for \(\Delta=h_X'-h_T'\) covers the entire positive half-line as follows:
 \[
@@ -482,6 +514,7 @@ The proof follows this sequence:
 \end{enumerate}
 
 \section{Exact one-crossing refinement and first-mode tail sign}
+\label{supp:exact-one}
 
 For this benchmark, the total resistance of each branch, including its Robin wall resistance, is
 \[
@@ -579,10 +612,12 @@ The source snapshot is commit
 on branch \texttt{manuscript/completion}. We reuse the archived source and output unchanged; no spectral roots, residues, or interval panels are recomputed for this revision.
 
 \section{Interval arithmetic and moment support}
+\label{supp:interval-method}
 
 The corrected CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+ve_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
 
 \section{Six-dimensional Q1 robustness certificate}
+\label{supp:q1-certificate}
 
 \subsection{Parameter box and uniform spectral data}
 
@@ -860,6 +895,7 @@ The full-path optical bounds \(W_0,\ldots,W_3\) used by the short-time origin ca
 
 
 \section{Finite three-crossing benchmark: interval sign partition}
+\label{supp:finite-three}
 The finite-time benchmark uses
 \[
 (w_1,w_2,w_3)=(0.0868,0.4132,0.5),\quad
@@ -894,6 +930,7 @@ The complete executable package is present in the repository:
 All four sources were replayed locally on 2026-12-08 with Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, and mpmath 1.3.0, on Linux 6.18.64 x86\_64 with an Intel Xeon Platinum 8573C (5 logical CPUs, 5.8 GiB RAM). The upper driver used 76 decimal digits, 67 interval digits, 120 modes, and a 12th-order Taylor enclosure. It passed all seven slabs and reproduced the three certified brackets. The inverse-Laplace checks agreed between the two algorithms within \(10^{-29}\). Source SHA-256 values, input hash, native replay outputs, and environment record are archived in \texttt{research/EXACTLY\_THREE\_PROVENANCE\_2026-12-08.json} and the adjacent replay files.
 
 \section{Late-pair construction}
+\label{supp:late-pair}
 For
 \[
 z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad h_*=\frac12-z_*,
@@ -957,6 +994,7 @@ Thus there are two distinct zeros after \(T_1\). The same weighted tail inequali
 The native source chain is \texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}; output is \texttt{late\_pair\_output.txt}.
 
 \section{Late-triple constructions and infinite spectral tails}
+\label{supp:late-triple}
 The first critical point has
 \[
 D_1=4,\quad D_3=1,\quad h_*=0.20448868701134,\quad
@@ -999,6 +1037,7 @@ Its 140-mode output gives
 The half-spectrum test verifies a first-mode tie, one inversion at the second mode, and normal ordering thereafter. Its third-mode weighted margin exceeds \(1152.8409079152\), against a higher-mode remainder below \(0.02405397616\).
 
 \section{General spectral-cancellation theorem: proof}
+\label{supp:spectral-cancellation}
 
 Consider
 \[
@@ -1099,6 +1138,7 @@ P_m(\theta)=\prod_{\ell=0}^{m-1}
 This removes the constant and first \(m-1\) modes. Since \(a_m(\theta_*)\ne0\), its first surviving term has a coefficient bounded away from zero in a sufficiently small neighbourhood. The uniform gap above \(\lambda_m\) and the polynomial spectral-tail bound make the remaining tail smaller than this term after a common finite time. Hence \(P_m(\theta)F_\theta\) has a fixed sign there, and \(m+1\) distinct late zeros of \(F_\theta\) would force a zero of \(P_m(\theta)F_\theta\) by repeated Rolle reduction. Thus there are at most \(m\) late zeros in the local parameter neighbourhood, and the constructed \(m\) are the only late zeros there.
 
 \section{Two-layer obstruction and the three-layer minimum}
+\label{supp:two-layer}
 
 Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. Reflecting the geometry if needed, let \(h\in[0,1/2]\) be the width of the fast layer, with diffusivity \(D\) relative to the other layer, whose diffusivity is normalized to one. Let \(\kappa\) be the common Robin reactivity. The branch-resistance formula gives
 \[
@@ -1184,6 +1224,7 @@ uniformly over all non-symmetric samples, including sequences with \(h\to0\) or 
 Therefore no sequence in this compact two-layer class can move a physical capture-order reversal to arbitrarily late time. The three-layer construction in the main text produces three simple reversals after any prescribed cutoff. Three layers are consequently minimal for arbitrarily late triple reversals within the stated midpoint-source, equal-Robin, ideal-interface, compact-positive parameter class.
 
 \section{Physical zeros and auxiliary filtered zeros}
+\label{supp:physical-zeros}
 All physical crossing counts in the main text are zeros of \(\Delta_{\rm cap}=A_L-A_R\). The auxiliary functions
 \[
 J=(\partial_t+\lambda_1)\Delta_{\rm cap},\qquad
@@ -1193,6 +1234,7 @@ serve as spectral diagnostics for the physical crossing analysis. Archived first
 
 
 \section{Parameter sensitivity and crossing-time stability}
+\label{supp:sensitivity}
 \label{supp:param-sensitivity}
 
 This section records the analytic response derivatives with respect to the two Robin reactivities, the three layer diffusivities, the interface position, and the resulting simple crossing times. The formulas are exact; the separate Q1 interval certificate remains the source of the explicit six-dimensional crossing-count box.
@@ -1392,6 +1434,7 @@ The local-time derivative bound gives a root Lipschitz constant below \(0.229257
 throughout the entire \(10^{-12}\) interval. This sharpens the first-crossing location without recomputing spectral roots or interval panels.
 
 \section{Static-tie geometry and multiparameter escape}
+\label{supp:static-tie}
 \label{supp:static-normal-form}
 
 Write
@@ -1603,6 +1646,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
 
 \section{Integrated provenance ledger}
+\label{supp:provenance}
 \begin{center}\small
 \begin{tabular}{p{0.21\linewidth}p{0.37\linewidth}p{0.32\linewidth}}
 \toprule Result&Native evidence&Status\\\midrule
