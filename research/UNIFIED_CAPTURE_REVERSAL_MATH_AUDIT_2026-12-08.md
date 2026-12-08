@@ -91,10 +91,10 @@ For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform
 
 - Exact-one benchmark: archived source, native output, and provenance are retained.
 - Q1 at-most-two theorem: full native 192-panel output and ledgers are retained; the independent PR audit replayed a two-panel smoke slice rather than the full panel set.
-- Finite-time three-crossing benchmark: the proof note and certified root intervals are retained; its referenced executable driver package is absent from the current repository snapshot.
+- Finite-time three-crossing benchmark: proof note, four source files, exact input specification, native replay outputs, and current runtime are retained; local replay passed on 2026-12-08.
 - Late-pair and late-triple constructions: source/helper/output fingerprints are recorded; historical hardware and package-version records absent from the original native outputs are not reconstructed.
 - The compact-curvature persistence reduction has an unevaluated derivative bound \(M_\eta\); it is not used to enlarge the certified Q1 box.
 
 ## Conclusion
 
-The corrected static normal form, the filtered zero-counting argument, the low-mode cancellation mechanism, the transmission-shape sign, and the two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The remaining work is archive recovery and independent review, not a new numerical root calculation.
+The corrected static normal form, the filtered zero-counting argument, the low-mode cancellation mechanism, the transmission-shape sign, and the two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
