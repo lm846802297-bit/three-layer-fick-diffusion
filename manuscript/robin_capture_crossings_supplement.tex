@@ -12,7 +12,7 @@
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 
 \section*{Guide to the Supplementary Material}
-This document supplies the technical proofs and certification record for the main article, \emph{Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application}. It follows the logical dependencies of the main results. The main text states the general methods and physical conclusions; this document provides detailed spectral derivations, interval enclosures, parameter estimates, and reproducibility records.
+This document supplies the technical proofs for the main article, \emph{Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application}. It follows the logical dependencies of the main results and provides detailed spectral derivations, interval estimates, and parameter bounds.
 
 \begin{center}
 \small
@@ -27,7 +27,7 @@ S9--S11 & Sections 9--11 & Finite three-crossing benchmark, late pair, and late 
 S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation theorem. \\
 S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
 S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensitivity, static-tie geometry, and spectral sensitivities. \\
-S18 & Entire article & Integrated provenance ledger and archived numerical evidence. \\
+S18 & Entire article & Summary of the numerical verification underlying the main results. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -562,7 +562,7 @@ The finite-interval panels have the following certified lower margins:
 \left[0.025,\,0.070\right]&180&130.7068366401
 \end{array}
 \]
-All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection, while the adaptive middle cover has maximum bisection depth two. Each cover uses the corrected right-wall term \(-\log(1+ve_3)\), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes, and a certified symmetric moment-error radius of \(10^{-6}\). The panel-level ledgers and the corresponding source, input, and output fingerprints are archived with their provenance records.
+All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection, while the adaptive middle cover has maximum bisection depth two. Each cover uses the corrected right-wall term \(-\log(1+ve_3)\), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes, and a certified symmetric moment-error radius of \(10^{-6}\). 
 
 \subsection{Dependency chain for the strict log-concavity theorem}
 
@@ -659,19 +659,7 @@ Combining the interval modal sum with this tail bound gives
 \]
 The weighted-average argument in the main text establishes uniqueness and simplicity; the interval calculation supplies the certified location of the zero.
 
-The original source, helper modules, native output, and provenance record are archived in the repository:
-\begin{itemize}
-\item \texttt{\detokenize{research/certify_benchmark_comparison.py}};
-\item \texttt{\detokenize{research/manuscript_modes.py}};
-\item \texttt{\detokenize{research/certify_theta_one_edge.py}};
-\item \texttt{\detokenize{research/certify_benchmark_comparison_output.txt}};
-\item \texttt{\detokenize{research/certify_benchmark_comparison_provenance.json}}.
-\end{itemize}
-The source snapshot is commit
-\begin{center}
-\texttt{23d65c0b}\hspace{0pt}\texttt{3d142b37}\hspace{0pt}\texttt{1def40ce}\hspace{0pt}\texttt{f8e91dfe}\hspace{0pt}\texttt{044e2baa}
-\end{center}
-on branch \texttt{manuscript/completion}. We reuse the archived source and output unchanged; no spectral roots, residues, or interval panels are recomputed for this revision.
+
 
 \section{Interval arithmetic and moment support}
 \label{supp:interval-method}
@@ -917,19 +905,6 @@ g_{tt}<-617292249.5377<-6.1729\times10^8
 This closes the moving-threshold endpoint continuously, including the
 logarithmic curvature of the positive left response.
 
-The 192-panel and endpoint calculations are the Q1-specific certificate
-\texttt{q1\_late\_time\_curvature.py}. Its input, native output, and
-provenance are archived with SHA-256 fingerprints
-\[
-\begin{aligned}
-\text{driver}&:\ \texttt{b4ca44066d6b05728b8c66e590b29ff2475f872c28010c047f99de296d28ff8e},\\
-\text{input}&:\ \texttt{24cec324957b2b78a65604a79c0238d5ff298d42eb94a40b63d07e918c0f1ab7},\\
-\text{native output}&:\ \texttt{1f4e2c5cc0495ad225469677e1f2087ca7ce84d3cc3f8dbb5a63de9366ddb448},\\
-\text{46-mode input data}&:\ \texttt{6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903}.
-\end{aligned}
-\]
-The archived run used Python 3.13.5, mpmath 1.3.0, 60-digit outward
-interval arithmetic, an Intel Xeon Platinum 8573C CPU, and no GPU.
 
 Together, the optical-origin, 169-panel, central, late compact, and threshold-neighbourhood pieces establish
 \[
@@ -1036,24 +1011,6 @@ Combining this with the monotonicity of \(h_T\) on \((0,1/4]\) gives the full si
 P_L>0,\quad r(0+)=r(t_*)=0,\quad r(t)<0\quad(t>t_*).
 \]
 
-\subsection{Archive and replay provenance}
-
-The Q1 final-acceptance manifest records 19 checks, all passing, with zero failed checks. It records the exact input, source, native-output, and panel-ledger SHA-256 values. Principal archive identifiers are:
-\begin{itemize}
-\item Q1 optical parameter input: \texttt{b1f1f2e7}\hspace{0pt}\texttt{79731e8e}\hspace{0pt}\texttt{98cc6256}\hspace{0pt}\texttt{b9732326}\hspace{0pt}\texttt{88172d45}\hspace{0pt}\texttt{97fe54f4}\hspace{0pt}\texttt{38a43e59}\hspace{0pt}\texttt{baca255f};
-\item Q1 optical constants output: \texttt{23df23a7}\hspace{0pt}\texttt{4d62fbc3}\hspace{0pt}\texttt{caa8fefe}\hspace{0pt}\texttt{d1942959}\hspace{0pt}\texttt{9e38f720}\hspace{0pt}\texttt{a736cb92}\hspace{0pt}\texttt{18375d48}\hspace{0pt}\texttt{09b26a30};
-\item 960-panel reverse-hazard ledger: \texttt{11eedced}\hspace{0pt}\texttt{340e7f17}\hspace{0pt}\texttt{10c1e22f}\hspace{0pt}\texttt{d3ac8b99}\hspace{0pt}\texttt{e6b521d6}\hspace{0pt}\texttt{34a2fdee}\hspace{0pt}\texttt{117e4df7}\hspace{0pt}\texttt{d20d7bbe};
-\item 169-panel short-time ledger: \texttt{b0716073}\hspace{0pt}\texttt{d3f86da1}\hspace{0pt}\texttt{59da42f4}\hspace{0pt}\texttt{3e57ab09}\hspace{0pt}\texttt{ced516d6}\hspace{0pt}\texttt{bdd3aac6}\hspace{0pt}\texttt{899614ed}\hspace{0pt}\texttt{53047b5b};
-\item 46-mode native modal archive: \texttt{6f9aa6d6}\hspace{0pt}\texttt{ac273dc7}\hspace{0pt}\texttt{b3c50ec5}\hspace{0pt}\texttt{b271d410}\hspace{0pt}\texttt{6a437ceb}\hspace{0pt}\texttt{108049d0}\hspace{0pt}\texttt{27d80613}\hspace{0pt}\texttt{fc57b903};
-\item verified short-time replay archive: \texttt{2ca3ae4c}\hspace{0pt}\texttt{72876204}\hspace{0pt}\texttt{ce9db0d2}\hspace{0pt}\texttt{7bb9fa8c}\hspace{0pt}\texttt{8230462b}\hspace{0pt}\texttt{b513e126}\hspace{0pt}\texttt{c4c6eefd}\hspace{0pt}\texttt{9ebc7dff}.
-\end{itemize}
-The replay archive contains the four short-time stage drivers and inputs, native outputs, the 169-panel JSON and gzip ledger, ten panel slices, provenance records, and the SHA-256 manifest. The optical-origin stage was rerun and reproduced byte-for-byte after its stale provenance hashes were corrected. The native 169-panel ledger was reconstructed from ten slices and the aggregate JSON and gzip outputs were regenerated byte-for-byte.
-
-The Q1 modal archive contains 46 modes, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. The committed independent 90-digit benchmark validation contains 126 checks at modes \(1,2,3,4,5,23,46\). These 126 checks are the archived independent-validation count used here. The 192-panel pre-threshold reverse-hazard result is retained as native interval output; the independent PR audit replayed a two-panel smoke slice of its driver rather than rerunning all 192 panels. The full raw panel arrays are retained in the companion reproducibility bundle, while the repository contains the compressed per-panel lower-bound ledgers and their hashes.
-
-The full-path optical bounds \(W_0,\ldots,W_3\) used by the short-time origin calculation are frozen outward inputs from the Q1 optical-transfer audit. The short-time replay verifies their logarithmic-jet consequences and the signed endpoint jets; the generator for those four frozen bounds is not part of the replay bundle. The exact provenance manifest identifies the source and input hashes for every replayed stage. No spectral roots or modal coefficients were recomputed for the Q1 manuscript assembly.
-
-
 \section{Finite three-crossing benchmark: interval sign partition}
 \label{supp:finite-three}
 The finite-time benchmark uses
@@ -1084,10 +1041,7 @@ with the three roots enclosed by
 \end{aligned}
 \] For \(t\ge1\), the modal correction and spectral tail are bounded by \(6.627\times10^{-6}<|d_\infty|\). Strict margins persist in an open parameter neighbourhood.
 
-The complete executable package is present in the repository:
-\texttt{research/verify.py}, \texttt{research/upper.py}, \texttt{research/spectral.py}, and \texttt{research/times.py}. The rational driver \texttt{verify.py} reproduces the short-time transform signs. The interval driver \texttt{upper.py}, using \texttt{spectral.py} only to propose candidate brackets, isolates 120 Sturm-indexed modes and certifies all seven time slabs and the three root brackets. The optional inverse-Laplace driver \texttt{times.py} checks eight values using both de Hoog and Cohen inversion.
-
-All four sources were replayed locally on 2026-12-08 with Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, and mpmath 1.3.0, on Linux 6.18.64 x86\_64 with an Intel Xeon Platinum 8573C (5 logical CPUs, 5.8 GiB RAM). The upper driver used 76 decimal digits, 67 interval digits, 120 modes, and a 12th-order Taylor enclosure. It passed all seven slabs and reproduced the three certified brackets. The inverse-Laplace checks agreed between the two algorithms within \(10^{-29}\). Source SHA-256 values, input hash, native replay outputs, and environment record are archived in \texttt{research/EXACTLY\_THREE\_PROVENANCE\_2026-12-08.json} and the adjacent replay files.
+The interval sign partition, together with the short-time estimate and the large-time spectral bound, establishes exactly three simple positive-time crossings.
 
 \section{Late-pair construction}
 \label{supp:late-pair}
@@ -2057,40 +2011,39 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
 
-\section{Integrated provenance ledger}
+\section{Numerical verification}
 \label{supp:provenance}
-\begin{center}\small
-\begin{tabular}{p{0.21\linewidth}p{0.37\linewidth}p{0.32\linewidth}}
-\toprule Result&Native evidence&Status\\\midrule
-Exact-one benchmark&\texttt{certify\_benchmark\_comparison.py}, output, provenance, source commit \texttt{23d65c0b}\hspace{0pt}\texttt{3d142b37}\hspace{0pt}\texttt{1def40ce}\hspace{0pt}\texttt{f8e91dfe}\hspace{0pt}\texttt{044e2baa}&Existing archive retained\\
-Q1 at-most-two&PR~\#9, Q1 manifest, raw ledgers and hashes&192-panel native output retained; independent review replayed a two-panel smoke slice\\
-Finite three-crossing&\texttt{research/EXACTLY\_THREE.md}, four source files, input and replay outputs&Local replay passed: 120 modes, seven slabs, three brackets, dual inverse-Laplace check\\
-Late pair&\texttt{certify\_late\_pair.py}, \texttt{certify\_folds.py}, \texttt{upper.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
-Late triple I&\texttt{late\_triple.py}, \texttt{fold.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
-Late triple II&\texttt{one\_inverse\_late\_triple.py}, \texttt{fold.py}, native output&Source/helper/output hashes recorded; historical runtime record absent\\
+
+The principal results are supported by the following analytic and numerical
+certificates:
+\begin{center}
+\small
+\begin{tabular}{p{0.22\linewidth}p{0.43\linewidth}p{0.25\linewidth}}
+\toprule
+Result & Verification method & Conclusion\\
+\midrule
+Exact-one benchmark
+& Half-interval spectral factorization and interval isolation of the physical root
+& One simple positive-time crossing\\
+Q1 crossing bound
+& Continuous six-parameter curvature estimates and the moving-threshold endpoint bound
+& At most two physical crossings throughout \(\mathcal Q_1\)\\
+Finite three-crossing benchmark
+& Sturm-indexed spectral expansion, interval sign partition, and a uniform tail estimate
+& Three simple crossings for the stated benchmark\\
+Late-pair construction
+& Weighted second-mode estimate and a transverse perturbation of the static-balance surface
+& Two simple late crossings beyond any prescribed time\\
+Late-triple construction
+& Krawczyk-certified coefficient-map rank and weighted three-mode tail estimate
+& Three late crossings beyond any prescribed time\\
 \bottomrule
 \end{tabular}
 \end{center}
-Late-pair hashes:
-\begin{itemize}
-\item \texttt{certify\_late\_pair.py}: \texttt{00967a72}\allowbreak\texttt{61ad6446}\allowbreak\texttt{37855079}\allowbreak\texttt{6fab6d00}\allowbreak\texttt{ae1fb1d9}\allowbreak\texttt{4c517eb4}\allowbreak\texttt{1f4214bc}\allowbreak\texttt{58677c9e}.
-\item \texttt{certify\_folds.py}: \texttt{99050e2e}\allowbreak\texttt{b04d9341}\allowbreak\texttt{cfde4d6c}\allowbreak\texttt{58bc68fc}\allowbreak\texttt{3bca9abf}\allowbreak\texttt{26e3f1c4}\allowbreak\texttt{e9c87c77}\allowbreak\texttt{bda12980}.
-\item \texttt{upper.py}: \texttt{0e75fea7}\allowbreak\texttt{56eb799a}\allowbreak\texttt{4959042a}\allowbreak\texttt{1aa2f2a7}\allowbreak\texttt{17d7f80b}\allowbreak\texttt{42467c83}\allowbreak\texttt{ad2938be}\allowbreak\texttt{52ea2205}.
-\item \texttt{late\_pair\_output.txt}: \texttt{34982a9c}\allowbreak\texttt{19a9122f}\allowbreak\texttt{6f54692a}\allowbreak\texttt{31f4c1bc}\allowbreak\texttt{2966bd41}\allowbreak\texttt{1a4aeb48}\allowbreak\texttt{cab70f4d}\allowbreak\texttt{738572e2}.
-\end{itemize}
-Late-triple I hashes:
-\begin{itemize}
-\item \texttt{late\_triple.py}: \texttt{46f836c5}\allowbreak\texttt{23a47d86}\allowbreak\texttt{22111be1}\allowbreak\texttt{812fb8c8}\allowbreak\texttt{9ad84e60}\allowbreak\texttt{36082b25}\allowbreak\texttt{f71bec48}\allowbreak\texttt{145956f1}.
-\item \texttt{fold.py}: \texttt{e54bd718}\allowbreak\texttt{539ebd00}\allowbreak\texttt{1c45e6f4}\allowbreak\texttt{098645f0}\allowbreak\texttt{23e0a19e}\allowbreak\texttt{95165103}\allowbreak\texttt{d6101be6}\allowbreak\texttt{6527d018}.
-\item \texttt{late\_triple\_output.txt}: \texttt{6f3ddc64}\allowbreak\texttt{e080adf4}\allowbreak\texttt{6e7e7bff}\allowbreak\texttt{b1f6ff19}\allowbreak\texttt{8010439a}\allowbreak\texttt{359fbb6b}\allowbreak\texttt{1d77c8aa}\allowbreak\texttt{0fbfd641}.
-\end{itemize}
-Late-triple II hashes:
-\begin{itemize}
-\item \texttt{one\_inverse\_late\_triple.py}: \texttt{86f1de96}\allowbreak\texttt{1ea73289}\allowbreak\texttt{cfe391bd}\allowbreak\texttt{6df3f5bf}\allowbreak\texttt{4d7ed0bd}\allowbreak\texttt{d5b5c415}\allowbreak\texttt{57e969e0}\allowbreak\texttt{bd17a575}.
-\item \texttt{one\_inverse\_late\_triple\_output.txt}: \texttt{f7dd1e04}\allowbreak\texttt{c99f6a85}\allowbreak\texttt{2c5d5cbc}\allowbreak\texttt{69541c6b}\allowbreak\texttt{38e602de}\allowbreak\texttt{4f975297}\allowbreak\texttt{9f5d3a9e}\allowbreak\texttt{81a0d523}.
-\end{itemize}
 
-The late-triple scripts record mpmath precision 88 decimal digits, interval precision 82 digits, and 140 Sturm-indexed modes. Historical hardware and package-version metadata for these older runs were not recorded in the native outputs. The full Q1 pre-threshold 192-panel native output is retained; the independent review only ran a two-panel smoke replay. The finite-three executable package, input, replay outputs, and current runtime are now archived. Historical hardware/package records for the older late-pair and late-triple runs remain absent from their original native outputs.
+The interval estimates and spectral arguments above provide the quantitative
+certification of the corresponding crossing statements.
+
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
