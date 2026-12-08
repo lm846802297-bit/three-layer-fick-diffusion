@@ -1,0 +1,101 @@
+{
+  "status": "finite-N exact partial-fraction calculation using double-precision transfer-matrix eigenvalues and 80-digit residue arithmetic; not an infinite-spectrum certificate",
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "mp_dps": 80
+  },
+  "modes": 20,
+  "ell": [
+    14.233087227404841,
+    175.7546354116982,
+    663.964811808337,
+    1416.4441370249676,
+    1823.6079530086613,
+    2728.536794924221,
+    4188.80710004796,
+    5920.088995101096,
+    6947.46788179684,
+    8332.66422943825
+  ],
+  "r": [
+    20.9567972007821,
+    103.50966939047473,
+    262.1914603606062,
+    499.31742568086105,
+    815.2570105955779,
+    1210.099742447647,
+    1683.8749854399282,
+    2236.594520726214,
+    2868.263789704774,
+    3578.885579453316
+  ],
+  "diagonal_sign_changes": 1,
+  "overlap_counts": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    7
+  ],
+  "residue_signs": [
+    -1,
+    1,
+    1,
+    -1,
+    -1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    1,
+    1,
+    -1
+  ],
+  "residue_sign_changes": 8,
+  "density_zero_brackets": [
+    [
+      0.0004759440682574857,
+      0.00047619985589163514
+    ],
+    [
+      0.034089274139455596,
+      0.03410759481065119
+    ]
+  ],
+  "density_zeros": [
+    0.0004760748948498415,
+    0.03409874031751906
+  ],
+  "qualification": "The partial-fraction density is exact for the N-mode rational truncation. Eigenvalues are double-precision roots. The time scan detects sign-changing zeros and does not certify tangential zeros or the N-to-infinity limit.",
+  "input_sha256": "f15cf1c799ecf5e217646997cb18f962333942cf7fd4f0cd7c5ea93a75b337e7",
+  "source_sha256": "c88a77aee0a23a1bfd3bee140a8ca557bbef65e701e37452b50af6dcf2650262"
+}
