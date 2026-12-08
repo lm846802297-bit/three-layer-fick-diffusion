@@ -83,17 +83,17 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48002450989,
-    "workflow_run_number": 166,
-    "head_sha": "aa090b01dddaaf97f2b25f9d164f95d7a2da9d70",
+    "workflow_run_id": 48006556104,
+    "workflow_run_number": 175,
+    "head_sha": "68cab12f575ef0f2ba474c60bfc9c2ccbc47e49c",
     "conclusion": "success",
-    "artifact_id": 16142027657,
-    "artifact_sha256": "89ff005ff8405c42688cb880a776dfc33856a66232910fb62fb43569ab46f90e",
-    "main_pdf_pages": 15,
+    "artifact_id": 16144002057,
+    "artifact_sha256": "5836544b573e13b3f7818554bfd6f804d08951506219ff07a5952b55b1ff01e7",
+    "main_pdf_pages": 17,
     "supplement_pdf_pages": 25,
-    "visual_inspection": "passed. Main manuscript and Supplementary Material retain the inspected 15/25-page layouts; the final positive mathematical phrasing changes were checked in the extracted PDFs, while the key proof pages and root-sensitivity equations remain visually verified.",
-    "text_extraction": "passed; citation keys and cross-references resolve; static LaTeX checks pass; the local-time root-sensitivity formulas have the verified signs.",
-    "artifact_download": "robin-manuscript-pdfs-aa090b.zip; SHA-256 independently checked against the GitHub artifact digest"
+    "visual_inspection": "passed. Main manuscript pages 15-16 inspected. The physical-interpretation subsection, finite-time allocation equations, instantaneous flux identity, equal-resistance benchmark crossing, dimensional time conversion, branch-resistance allocation, and local parameter sensitivity equation are legible with no clipping or overflow. The main PDF references continue cleanly onto page 17.",
+    "text_extraction": "passed; the new physical application subsection and equations are present in the compiled PDF. Static LaTeX label/reference/environment/brace and bibliography-key checks pass.",
+    "artifact_download": "robin-manuscript-physical-applications.zip; SHA-256 independently checked against the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -178,6 +178,6 @@
       "physical_time": "t_cross_phys=(L^2/D_ref)t_cross"
     },
     "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
-    "status": "integrated into Discussion; static structure checks pass; awaiting LaTeX build and PDF visual inspection"
+    "status": "compiled and visually inspected; main PDF pages 15-16"
   }
 }
