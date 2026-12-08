@@ -29,7 +29,7 @@ The earlier \(64/99\) value for the \(D_2\) component is incorrect and is supers
 ## Evidence and provenance pointers
 - Exact-one: research/ROBIN_EXACT_ONE_CROSSING_REFINEMENT.md, research/certify_benchmark_comparison_output.txt, provenance file, source snapshot commit 23d65c0b3d142b371def40cef8e91dfe044e2baa.
 - Q1: PR #9, research/Q1_GLOBAL_AT_MOST_TWO_CROSSINGS_MANIFEST.json, raw panel ledgers and SHA-256 records.
-- Finite triple: research/EXACTLY_THREE.md; the referenced executable driver package is not present in the repository snapshot.
+- Finite triple: research/EXACTLY_THREE.md, verify.py, upper.py, spectral.py, times.py, and the 2026-12-08 local replay bundle; all replay checks passed.
 - Late pair: research/LATE_PAIR_COUNT.md, research/certify_late_pair.py, research/certify_folds.py, research/upper.py, research/late_pair_output.txt.
 - Late triple I: research/LATE_TRIPLE.md, research/late_triple.py, research/fold.py, research/late_triple_output.txt.
 - Late triple II: research/one_inverse_late_triple.py, research/fold.py, research/one_inverse_late_triple_output.txt.
@@ -39,7 +39,7 @@ The earlier \(64/99\) value for the \(D_2\) component is incorrect and is supers
 The supplementary parameter-sensitivity section integrates the analytic records from branch theory/parameter-sensitivity-theorems-2026-12-06: ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md; ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md; ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md; ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md; ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md; ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md; ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md; and the corrected ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md. The corrected D2 normal component is 128/99 and the corresponding tie-chart derivative is 1024/33. The larger filtered-curvature persistence radius remains unevaluated; the paper's Q1 result continues to rely on its independent continuous-box certificate.
 
 ## Reproducibility boundary
-No Q1 or exact-one roots, residues, or panels were recomputed for manuscript assembly. Late-pair/late-triple source and native-output hashes are in UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json. Historical hardware/package records absent from old outputs are marked missing, not inferred. The full finite-three executable archive and old runtime records remain provenance recovery tasks.
+No Q1 or exact-one roots, residues, or panels were recomputed for manuscript assembly. Late-pair/late-triple source and native-output hashes are in UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json. Historical hardware/package records absent from old outputs are marked missing, not inferred. The finite-three executable archive has been recovered and replayed locally; its source, input, outputs, and runtime are recorded. Historical runtime details for the older late-pair/triple runs remain absent.
 
 ## Fixed acceptance criteria
 - [x] All core physical theorems integrated into the main manuscript.
@@ -51,5 +51,5 @@ No Q1 or exact-one roots, residues, or panels were recomputed for manuscript ass
 - [x] Bibliography audit: all 10 main-text citation keys resolve; no duplicate bibliography keys.
 - [x] Static LaTeX checks: labels, references, environments, and braces pass.
 - [ ] Local compilation on the ChatGPT container (source retrieval was blocked by its network boundary; CI is the current build record).
-- [ ] Recover finite-three executable driver and historical runtime records where available.
+- [x] Recover and locally replay the finite-three executable package; archive source/input/output hashes and current runtime.
 - [ ] Independent review of integrated proof chain before merge.
