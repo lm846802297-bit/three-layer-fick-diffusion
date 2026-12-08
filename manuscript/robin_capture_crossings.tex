@@ -44,7 +44,7 @@ encodes their temporal ordering. A zero is a capture-order tie; a simple sign-ch
 
 Transfer matrices, resolvents, and Sturm--Liouville expansions provide the natural framework for diffusion in layered intervals. These methods have been developed for partitioned first-passage problems and multilayer transport, while encounter-based formulations describe partially reactive boundaries through boundary local times \citep{FroembergHoefling2021,Bressloff2023,Grebenkov2020,Grebenkov2022,Bressloff2022Brownian,Bressloff2025}. Classical log-concavity results for diffusion passage times and convolution classes provide further shape-theoretic context \citep{Keilson1971,SaumardWellner2014}. Here the target quantity is the zero structure of the difference of two cumulative boundary-capture responses.
 
-For a three-layer Fick--Robin system, the same first-mode transformation leads to two complementary mechanisms. Near an equal-resistance benchmark, an exact derivative-response ratio and its strict log-concavity control the number of crossings. At other parameter values, low-order coefficients in the physical spectral expansion can cancel, allowing several reversals to move to arbitrarily late times. These mechanisms describe distinct regions of the same parameter-dependent diffusion problem.
+The contribution developed here is the connection between the spectral structure of layered diffusion and the zero geometry of the physical cumulative-capture observable. The spectral representation supplies the exact response, while shape constraints and controlled spectral cancellations determine how many capture-order reversals can occur and when they can take place.
 
 The main mathematical contributions are as follows.
 \begin{enumerate}
@@ -66,19 +66,9 @@ For the stated midpoint-source, equal-Robin, compact-positive two-layer class, w
 
 The contributions are linked by a common physical observable, \(\Delta_{\rm cap}(t)\), but rely on two different mathematical controls. The first-mode shape theory constrains crossings in a robust parameter region; spectral cancellation explains how additional crossings emerge near specially tuned parameter sets. This distinction is central to the organization of the results.
 
-We first prove exactly one simple reversal at the benchmark
-\[
- \kappa=4,\quad
- (w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),\quad
- (D_1,D_2,D_3)=\left(25,\frac14,1\right),
-\]
-with
-\[
- 0.06411105444155<t_{\rm cross}<0.06411105444156.
-\]
-The same response-ratio method gives a uniform at-most-two-zero theorem, including tangencies, on an explicit six-dimensional parameter box \(\mathcal Q_1\). We then identify the static-balance hypersurface and the logarithmic escape of the late root. Separate parameter sets yield a finite-time three-crossing benchmark, an early crossing plus an arbitrarily late pair, and three reversals all occurring after any prescribed cutoff. A general spectral-cancellation theorem explains the low-order coefficient degeneracy and parameter-rank condition behind late zeros. Finally, a uniform two-layer estimate shows that three layers are minimal for arbitrarily late triple reversals in the fixed-midpoint, equal-Robin class.
+The paper is organized around this distinction. Section~2 specifies the layered Fick--Robin model and the equal-resistance benchmark. Sections~3--5 develop the first-mode response factorization, strict log-concavity, and the resulting zero-counting bound; Section~6 proves the exact one-crossing result. Sections~7--10 treat the static-balance transition, the finite three-crossing example, the late pair, and the late triple. Section~11 gives the general spectral-cancellation principle and the two-layer obstruction, and Section~12 discusses the mathematical synthesis and finite-time transport interpretation.
 
-The Q1 theorem is a local robustness result around the \(\kappa=4\) benchmark; the finite-triple and late-time constructions use other certified parameter sets. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
+The Q1 theorem is a local robustness result around the \(\kappa=4\) benchmark; the finite-triple and late-time constructions use their separately specified parameter sets. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 \section{Model and benchmark}
 
 We nondimensionalize the position and time as \(x=x_{\rm phys}/L\) and \(t=t_{\rm phys}D_{\rm ref}/L^2\), where \(L\) is the interval length and \(D_{\rm ref}\) is a reference diffusivity. The dimensionless diffusivities are \(D_i/D_{\rm ref}\), and the dimensionless Robin parameter is \(\kappa_{\rm phys}L/D_{\rm ref}\).
