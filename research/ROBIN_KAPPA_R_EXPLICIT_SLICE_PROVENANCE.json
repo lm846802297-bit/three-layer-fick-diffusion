@@ -20,8 +20,8 @@
   },
   "input": {
     "path": "research/certify_kappaR_explicit_slice_input.json",
-    "git_blob_sha1": "a15bc776222c14e6ed2f5e0e9e764b749ad0fe88",
-    "sha256": "b4293321f7a5a89cc206e12b4d2ad974c1f072a94ceab7f23c3fe214946fc4cf"
+    "git_blob_sha1": "48ebf27e080491debc9cd35ac25a9d1f8b704284",
+    "sha256": "2e628f5b08571e792466afe738fd2740b156d7af6487b348d46ba132a95a6947"
   },
   "sources": [
     {
@@ -95,8 +95,8 @@
     },
     {
       "path": "research/certify_kappaR_first_mode_coefficient_output.txt",
-      "git_blob_sha1": "624f3b63bca1482a72e5e89560db49d701298ccb",
-      "sha256": "1b0d2d1c79a8ec3daa056a02946172ab487376a5155ad72840c567232260d6d3"
+      "git_blob_sha1": "16954d81099bab2c2e98b02aa84b3243363807be",
+      "sha256": "16a5a27d08df339ffb04e7b10684d21abc23daa71651526f2c75cc7fcf1a326a"
     },
     {
       "path": "research/certify_kappaR_late_time_dominance_output.txt",
@@ -145,7 +145,9 @@
       "uniform first-crossing bracket",
       "first-mode late-time dominance",
       "static splitting probability sign"
-    ]
+    ],
+    "archived_in_proof_closure_branch": true,
+    "archive_file_count": 15
   },
   "research_note": {
     "path": "research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md",
@@ -158,6 +160,33 @@
       "0.064111054441790"
     ],
     "provenance": "ROBIN_LOCAL_TIME_TAYLOR_CROSSING_STABILITY_PROVENANCE.json",
-    "note": "Analytic post-processing of the archived slope and benchmark-root enclosures; no new spectral or contour computation."
+    "note": "Analytic post-processing of the archived slope and benchmark-root enclosures; no new spectral or contour computation.",
+    "theorem_git_blob_sha1": "fff5c67bd559d88133317f4215e2a66b46bfaf19",
+    "theorem_sha256": "12ed70defb4df3b5695f179e72a9b8285f4e8fad84eca5e5327e46f966788d9a",
+    "provenance_git_blob_sha1": "3d296888c9eb28d5ef392200e07506f47c085b87",
+    "provenance_sha256": "40765eea137eec057e7c16404c613c5e01b5932f0e0ea52a75dc525482515fbe"
+  },
+  "archive_snapshot": {
+    "source_branch": "research/local-parameter-stability-2026-12-06",
+    "source_branch_head": "22faaac3b26ac40a3527cfe2353d2d04c50cfa21",
+    "target_branch": "revision/proof-closure-2026-12-08",
+    "files": [
+      "research/certify_kappaR_explicit_slice_input.json",
+      "research/certify_kappaR_filtered_ratio_box.py",
+      "research/certify_kappaR_N_endpoint_signed_response.py",
+      "research/certify_kappaR_delta_point.py",
+      "research/certify_kappaR_delta_crossing_bracket.py",
+      "research/certify_kappaR_first_mode_coefficient.py",
+      "research/certify_kappaR_late_time_dominance.py",
+      "research/certify_kappaR_filtered_ratio_box_output.txt",
+      "research/certify_kappaR_N_endpoint_signed_response_output.txt",
+      "research/certify_kappaR_delta_point_output.txt",
+      "research/certify_kappaR_delta_crossing_bracket_output.txt",
+      "research/certify_kappaR_first_mode_coefficient_output.txt",
+      "research/certify_kappaR_late_time_dominance_output.txt",
+      "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md",
+      "research/ROBIN_LOCAL_TIME_TAYLOR_CROSSING_STABILITY_PROVENANCE.json"
+    ],
+    "note": "The input JSON and first-mode native output hashes are synchronized to the exact archived branch blobs; all other source and native-output hashes were already consistent."
   }
 }

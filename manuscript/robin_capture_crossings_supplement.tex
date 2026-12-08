@@ -27,12 +27,13 @@ S9--S11 & Sections 9--11 & Finite three-crossing benchmark, late pair, and late 
 S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation theorem. \\
 S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
 S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensitivity, static-tie geometry, and spectral sensitivities. \\
-S18 & Entire article & Summary of the numerical verification underlying the main results. \\
+S18 & Section 8 & Certified one-dimensional right-wall reactivity slice and one--two crossing transition. \\
+S19 & Entire article & Summary of the numerical verification underlying the main results. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent\textbf{Reading convention.} The labels S1, \ldots, S18 are supplementary section numbers. References from the main article identify the location of the corresponding derivation or certificate. These sections support the numbered propositions and theorems in the main article; they are not a second, independent paper.
+\noindent\textbf{Reading convention.} The labels S1, \ldots, S19 are supplementary section numbers. References from the main article identify the location of the corresponding derivation or certificate. These sections support the numbered propositions and theorems in the main article; they are not a second, independent paper.
 
 
 \section{Half-interval spectra and transfer determinants}
@@ -2011,6 +2012,239 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
 
+
+\section{Certified one-dimensional right-wall reactivity transition}
+\label{supp:kappaR-slice}
+
+This section supplies the interval proof for the one-dimensional transition stated in the main text. Fix
+\[
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),\qquad
+(w_1,w_2,w_3)=\left(\frac{25}{66},\frac4{33},\frac12\right),
+\qquad x_0=\frac12,\qquad \kappa_L=4,
+\]
+and vary only
+\[
+\kappa_R\in[4-10^{-12},\,4+10^{-12}].
+\]
+Write
+\[
+\Delta_{\rm cap}(t;\kappa_R)=A_L(t;\kappa_R)-A_R(t;\kappa_R).
+\]
+
+\subsection{Static imbalance and the early-time sign}
+
+The branch resistances, including the Robin wall resistances, are
+\[
+\mathcal R_L=\frac1{\kappa_L}+\frac{w_1}{D_1}+\frac{w_2}{D_2}
+=\frac34,\qquad
+\mathcal R_R=\frac1{\kappa_R}+\frac{w_3}{D_3}
+=\frac1{\kappa_R}+\frac12.
+\]
+The zero-frequency splitting probabilities give
+\[
+d_\infty(\kappa_R)
+:=\Delta_{\rm cap}(\infty;\kappa_R)
+=\frac{\mathcal R_R-\mathcal R_L}{\mathcal R_R+\mathcal R_L}
+=\boxed{\frac{4-\kappa_R}{4+5\kappa_R}}.
+\]
+The optical endpoint lengths are \(d_L=7/22\) and \(d_R=1/2\). Since \(d_L<d_R\), the short-time optical estimate gives
+\[
+\Delta_{\rm cap}(t;\kappa_R)>0
+\qquad(t\downarrow0)
+\]
+uniformly on the parameter interval.
+
+\subsection{One positive lobe of the filtered derivative ratio}
+
+Use the tilted CDFs \(F_X,F_T\), their densities \(f_X=F_X'\), \(f_T=F_T'\), and logarithmic derivatives
+\[
+h_X=(\log F_X)',\qquad h_T=(\log F_T)'
+\]
+from the reverse-hazard analysis in Sections S4--S5. Put
+\[
+a=L_1,\qquad b=R_1,\qquad c=\lambda_2,\qquad
+\alpha=c-a>0,\qquad \beta=b-c>0,
+\]
+and define
+\[
+N(t)=f_T(t)-\alpha F_T(t)=F_T(t)(h_T(t)-\alpha),
+\qquad
+D(t)=f_X(t)+\beta F_X(t)=F_X(t)(h_X(t)+\beta).
+\]
+The exact first-mode factorization is
+\[
+r_{\kappa_R}(t)=C_{\kappa_R}\frac{N(t)}{D(t)},
+\qquad C_{\kappa_R}>0.
+\]
+The denominator certificate gives \(D(t)>0\). The reused independent-wall certificate on
+\[
+(\kappa_L,\kappa_R)\in[3.99999,4.00001]^2
+\]
+establishes \(h_T'(t)<h_X'(t)\le0\) for every \(t>0\); the present one-dimensional interval lies inside this box. Hence \(h_T\) is strictly decreasing from \(+\infty\) to \(0\).
+
+The signed-response endpoint certificate gives
+\[
+N(0.106)\in
+[-0.0221786623273409555,\,-0.0221786623261300688]<0
+\]
+uniformly in \(\kappa_R\). Since \(N=F_T(h_T-\alpha)\), the strict decrease of \(h_T\) shows that \(N\) has exactly one positive zero \(t_\star<0.106\). Thus \(r_{\kappa_R}\) is positive on \((0,t_\star)\) and negative for \(t>t_\star\).
+
+For \(0<t\le0.0015\), the analytic endpoint estimates give
+\[
+h_T-h_X>\frac{0.037}{t^2}-412,\qquad
+h_T-\alpha>\frac{0.06}{t^2},\qquad
+h_T'>-\frac{0.128}{t^3}.
+\]
+Consequently,
+\[
+\begin{aligned}
+(\log r_{\kappa_R})'
+&=h_T-h_X+\frac{h_T'}{h_T-\alpha}
+-\frac{h_X'}{h_X+\beta}\\
+&>\frac{0.037}{t^2}-412-\frac{0.128}{0.06t}>0.
+\end{aligned}
+\]
+Thus \(r_{\kappa_R}\) increases strictly from zero at the origin.
+
+On \([0.0015,0.106]\), the outward-rounded contour calculation covers 715 contiguous time panels in 12 blocks, using degree-six time Taylor enclosures and the full \(\kappa_R\) interval in the transfer factors. For
+\[
+Q(t)=N'(t)D(t)-N(t)D'(t),
+\qquad
+r_{\kappa_R}'(t)=C_{\kappa_R}\frac{Q(t)}{D(t)^2},
+\]
+the certificate establishes
+\[
+\begin{array}{ll}
+Q(t)>0,&0.0015\le t\le0.030,\\
+Q'(t)<0\text{ at every zero of }Q,&0.030\le t\le0.039,\\
+Q(t)<0,&0.039\le t\le0.106.
+\end{array}
+\]
+The minimum outward-rounded shape margin is
+\[
+\boxed{M_{\min}>0.7787680745828568.}
+\]
+Together with \(N(0.106)<0\) and the monotonicity of \(h_T\), this proves that \(r_{\kappa_R}\) has exactly one positive lobe and one nondegenerate maximum.
+
+\subsection{At most two physical crossings}
+
+Define the physical first-mode filters
+\[
+G_L=A_L+\frac{A_L'}{\lambda_1},\qquad
+G_R=A_R+\frac{A_R'}{\lambda_1},
+\]
+where \(\lambda_1\) is the first full eigenvalue. The exact first-mode identity and its derivative are
+\[
+\frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}(t)\right)
+=\lambda_1e^{\lambda_1t}(G_L-G_R),
+\qquad
+(G_L-G_R)'=G_L'(1-r_{\kappa_R}).
+\]
+The denominator certificate gives \(G_L'>0\). Since \(r_{\kappa_R}\) has one positive lobe with one maximum and is negative after \(t_\star\), the equation \(r_{\kappa_R}=1\) has at most two positive-time solutions. If \(\Delta_{\rm cap}\) had \(m\) distinct positive-time zeros, then \(\Delta_{\rm cap}(0)=0\) and the first identity would give at least \(m\) positive zeros of \(G_L-G_R\) by Rolle's theorem. Since \(G_L(0)-G_R(0)=0\), the second identity would then give at least \(m\) positive solutions of \(r_{\kappa_R}=1\). Therefore
+\[
+\boxed{
+N_{\rm zero}\bigl(\Delta_{\rm cap}(\,\cdot\,;\kappa_R)\bigr)\le2
+\qquad
+(\kappa_R\in[4-10^{-12},4+10^{-12}]).
+}
+\]
+This bound counts distinct positive-time zeros, including tangencies.
+
+\subsection{The first crossing and the late-time tail}
+
+The direct cumulative-response enclosure gives
+\[
+\Delta_{\rm cap}(t)>0\quad(0.06405\le t\le0.06410),\qquad
+\Delta_{\rm cap}(t)<0\quad(0.06415\le t\le0.06420),
+\]
+and
+\[
+-0.802618<\Delta_{\rm cap}'(t;\kappa_R)<-0.802333
+\qquad(0.064\le t\le0.0642).
+\]
+Thus the first zero is simple and lies in \((0.06410,0.06415)\). The local-time sensitivity theorem sharpens the uniform enclosure to
+\[
+\boxed{
+0.064111054441320
+<\tau_1(\kappa_R)
+<0.064111054441790.
+}
+\]
+The point enclosure at \(t=0.07\) is
+\[
+-0.004674208940305
+<\Delta_{\rm cap}(0.07;\kappa_R)
+<-0.004674206015766.
+\]
+
+For the late-time estimate, the first two spectral rates and the first modal coefficient satisfy
+\[
+\begin{aligned}
+5.8515341638391819&<\lambda_1<5.8515341638400720,\\
+0.08360011800638229&<a_1<0.08360011800703829,\\
+\lambda_2&>15.80112306464437,\qquad
+R_1>20.95679720078023.
+\end{aligned}
+\]
+For \(n\ge4\), the Neumann min--max comparison gives
+\[
+\lambda_n\ge\frac{\pi^2}{4}(n-1)^2>2.4(n-1)^2,
+\]
+and the one-dimensional trace estimate gives
+\[
+|a_n|\le
+\frac{4+\kappa_R}{\lambda_n}(1+4\sqrt{\lambda_n})<15.
+\]
+The first-mode contribution to \(\Delta_{\rm cap}'(1)\) exceeds \(0.0014066551398\), while the absolute higher-mode tail is below \(0.00003292529385\). Hence
+\[
+\boxed{
+\Delta_{\rm cap}'(t;\kappa_R)>0.0013737298459
+\quad(t\ge1),\qquad
+\Delta_{\rm cap}(1;\kappa_R)<-0.0002383132619.
+}
+\]
+
+\subsection{Crossing count and logarithmic escape}
+
+If \(\kappa_R<4\), then \(d_\infty(\kappa_R)>0\). Since \(\Delta_{\rm cap}(1;\kappa_R)<0\) and \(\Delta_{\rm cap}'(t;\kappa_R)>0\) for \(t\ge1\), there is exactly one simple second crossing \(t_2>1\). Together with the first crossing and the global two-zero bound, this gives exactly two positive-time crossings.
+
+If \(\kappa_R\ge4\), then \(d_\infty(\kappa_R)\le0\). Strict late-time monotonicity excludes a late crossing. A second crossing between \(0.07\) and \(1\) would require two additional crossings to return to the negative value at \(t=1\), contradicting the global two-zero bound. Thus only the first crossing remains. We conclude
+\[
+\boxed{
+N_{\rm cross}(\kappa_R)=
+\begin{cases}
+2,&4-10^{-12}\le\kappa_R<4,\\[1mm]
+1,&4\le\kappa_R\le4+10^{-12}.
+\end{cases}}
+\]
+The first crossing has negative derivative, and the second crossing, when present, has positive derivative. All positive-time zeros are simple.
+
+As \(\kappa_R\uparrow4\) from below, the second crossing obeys
+\[
+t_2(\kappa_R)
+=\frac1{\lambda_{1,0}}
+\log\!\left(\frac{24a_{1,0}}{4-\kappa_R}\right)+o(1),
+\]
+where \(\lambda_{1,0}=\lambda_1(4)\) and \(a_{1,0}=a_1(4)\). This follows from
+\[
+d_\infty(\kappa_R)=\frac{4-\kappa_R}{24}
++O((4-\kappa_R)^2)
+\]
+and the late modal expansion
+\[
+\Delta_{\rm cap}(t;\kappa_R)
+=d_\infty(\kappa_R)-a_1(\kappa_R)e^{-\lambda_1(\kappa_R)t}
++O(e^{-\lambda_2(\kappa_R)t}).
+\]
+
+\subsection{Reproducibility record}
+
+The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the research directory:
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
+The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
+
+
 \section{Numerical verification}
 \label{supp:numerical-verification}
 
@@ -2042,7 +2276,7 @@ Late-triple construction
 \end{tabular}
 \end{center}
 
-The detailed derivations are given in Sections S1--S17.
+The detailed derivations are given in Sections S1--S18.
 
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
