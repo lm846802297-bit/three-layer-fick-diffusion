@@ -99,7 +99,28 @@ the independently checked shape formula is
 \]
 At the benchmark \(D_1=25,D_2=1/4\), the coefficient is \(99/25>0\). The same sign is used in the resolvent and heat-kernel Duhamel formulas. This convention uses the common flux and does not replace it by a single one-sided derivative.
 
-## 6. Two-layer obstruction
+## 6. Robin-local-time root sensitivities
+
+The two positive-measure identities give
+\[
+-\partial_{\kappa_R}\Delta_{\rm cap}
+=(1+\Delta_{\rm cap})\mathbb E^R[X_R],\qquad
+\partial_{\kappa_L}\Delta_{\rm cap}
+=(1-\Delta_{\rm cap})\mathbb E^L[X_L].
+\]
+At a simple physical crossing, \(\Delta_{\rm cap}(\tau)=0\), so implicit differentiation yields
+\[
+\boxed{
+\partial_{\kappa_R}\tau
+=\frac{\mathbb E^R[X_R]}{\partial_t\Delta_{\rm cap}(\tau)},\qquad
+\partial_{\kappa_L}\tau
+=-\frac{\mathbb E^L[X_L]}{\partial_t\Delta_{\rm cap}(\tau)}.
+}
+\]
+Both tilted means are strictly positive. Hence the early downward root has
+\((\partial_{\kappa_L}\tau_1,\partial_{\kappa_R}\tau_1)=(+,-)\), while the late upward root has \((\partial_{\kappa_L}\tau_2,\partial_{\kappa_R}\tau_2)=(-,+)\). This agrees with the pathwise monotonicity and the sign table in Supplementary Material II. The integrated source and current manuscript use these signs.
+
+## 7. Two-layer obstruction
 
 The two-layer estimate compares the full transient spectral correction with the static imbalance:
 \[
@@ -111,7 +132,7 @@ The two-layer estimate compares the full transient spectral correction with the 
 \]
 For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform Gaussian tail tending to zero. A common finite threshold therefore fixes the final ordering, while the three-layer construction realizes arbitrarily late triple reversals.
 
-## 7. Evidence boundary
+## 8. Evidence boundary
 
 - Exact-one benchmark: archived source, native output, and provenance are retained.
 - Q1 at-most-two theorem: full native 192-panel output and ledgers are retained; the independent PR audit replayed a two-panel smoke slice rather than the full panel set.
@@ -121,4 +142,4 @@ For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform
 
 ## Conclusion
 
-The corrected static normal form, the filtered zero-counting argument, the low-mode cancellation mechanism, the transmission-shape sign, and the two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
+The corrected static normal form, filtered zero-counting argument, low-mode cancellation mechanism, Robin-local-time root sensitivities, transmission-shape sign, and two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
