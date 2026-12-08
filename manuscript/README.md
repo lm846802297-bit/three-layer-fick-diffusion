@@ -50,6 +50,7 @@ The main article imports supplementary labels through `\externaldocument[S-]{rob
 - robin_capture_crossings.tex: integrated main manuscript.
 - robin_capture_crossings_supplement.tex: integrated Supplementary Material, including parameter sensitivity and provenance.
 - robin_capture_crossings.bib: bibliography.
+- ../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json: exact local TeX environment, source fingerprints, PDF hashes, and acceptance results.
 - ../research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md and ../research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json: the one-dimensional slice proof and exact provenance.
 - ../research/UNIFIED_CAPTURE_REVERSAL_THEORY_MAP_2026-12-08.md: authoritative theorem/evidence map.
 - ../research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json: source and output provenance ledger.
@@ -61,9 +62,9 @@ The main article imports supplementary labels through `\externaldocument[S-]{rob
 From this directory:
 
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
-    latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
+    latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
 
-The repository dispatches PDF validation to the central CI repository. No PDF build has completed for the proof-closure branch. The dispatch for the pre-archive head `51a2048dbb12d21c205329cc1f2799ade5587132` reached central run [48097735076](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48097735076), but the job timed out during TeX toolchain installation before invoking LaTeX. The earlier successful artifact from commit `c164b0b634dfa57755a03dc4ffb67d2fbc0b3019` (run 48036800134) is retained as a historical build baseline; its source differs from this proof-closure branch.
+The exact source snapshot `7bb4048a124db6537b14acd178afa13248de4ffa` has now been compiled locally. The Supplementary Material was built first, followed by the main manuscript with BibTeX. The main PDF is 20 A4 pages (SHA-256 `a0f2c46bb1d940215594c9b657c9279760d300907d0cb1f08c90f1af4db555e5`); the Supplementary Material is 34 A4 pages (SHA-256 `931c584508d77fca52db61f29426a9dcae0c513712a458072ccf84035d353f2b`). The main log has no warnings or unresolved references/citations. S18 and S19 compile cleanly; the remaining Supplementary warnings are confined to the earlier guide/S1--S17 material. Exact source, runtime, PDF, and visual-inspection records are in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`. The earlier central CI run 48097735076 stopped during TeX toolchain installation before invoking LaTeX; this local build is the completed primary build record.
 
 ## Provenance policy
 
@@ -77,11 +78,11 @@ The proof-closure revision reuses the existing Q1, exact-one, and one-dimensiona
 - General spectral-cancellation theorem: C1 coefficient-map rank, local Lipschitz eigenvalue dependence, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds are explicit; necessity, sufficiency, and the P_m upper bound are proved in the Supplementary Material.
 - Two-layer obstruction: the characteristic derivative, scaled transfer matrices, modal coefficient mixed-derivative estimate, and uniform tail comparison are included in the Supplementary Material.
 - Static source checks: braces and environments are balanced, bibliography keys resolve, and the S18 cross-document label is defined.
-- Current-source LaTeX compilation remains pending. The prior local checkout failed because the container could not resolve `github.com`; central run 48097735076 also stopped during TeX toolchain installation before invoking LaTeX. No current-source PDF is certified yet.
+- Current-source local LaTeX compilation: PASS. Main manuscript 20 pages; Supplementary Material 34 pages. All citations and cross-references resolve. S18 (pages 30--34) and the main-text Theorem 8.2/S18 reference were visually inspected. The exact build manifest records the source commit, Git blob/SHA-256 fingerprints, CPU/runtime, PDF hashes, page counts, and warning locations.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
 PR #34 carries the current proof-closure revision. Earlier PRs remain untouched.
 
 
 ## Frozen JPA submission package
-The package recorded in [JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md](../research/JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md) is an earlier frozen snapshot, not the PDF build for the proof-closure branch. Re-freeze the package only after the current source has compiled and both current PDFs have passed text extraction, cross-reference, and visual inspection.
+The package recorded in [JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md]

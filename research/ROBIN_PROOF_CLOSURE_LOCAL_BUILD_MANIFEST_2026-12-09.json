@@ -1,0 +1,131 @@
+{
+  "artifact": "Local LaTeX build provenance for the proof-closure manuscript",
+  "built_at_utc": "2026-12-08T17:28:35Z",
+  "source": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "revision/proof-closure-2026-12-08",
+    "commit": "7bb4048a124db6537b14acd178afa13248de4ffa",
+    "manuscript_sources_unchanged_in_metadata_followup": true,
+    "files": [
+      {
+        "path": "manuscript/robin_capture_crossings.tex",
+        "git_blob_sha1": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
+        "sha256": "da18593444f9eb155a1cd25a55a0dc84181f8023e84a0214ccf891073942796c",
+        "bytes": 59879
+      },
+      {
+        "path": "manuscript/robin_capture_crossings_supplement.tex",
+        "git_blob_sha1": "e3265592b6cde75c214fa4ae5855a2e796a35797",
+        "sha256": "7c8d2650ac4828016c01e8e10b2801feb957865ea5caf1e4a799f4632056368d",
+        "bytes": 86910
+      },
+      {
+        "path": "manuscript/robin_capture_crossings.bib",
+        "git_blob_sha1": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
+        "sha256": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55",
+        "bytes": 4082
+      }
+    ]
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "logical_cpus": 5,
+    "memory_bytes": 6236819456,
+    "latexmk": "4.86 (11 Dec 2024)",
+    "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "bibliography_engine": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+    "bibtex_invocation_note": "The system /usr/bin/bibtex symlink was broken; a local PATH shim pointed to the existing /usr/bin/bibtex.original executable. No repository source or system package was changed."
+  },
+  "build": {
+    "order": [
+      "robin_capture_crossings_supplement.tex",
+      "robin_capture_crossings.tex"
+    ],
+    "commands": [
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex",
+      "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex"
+    ],
+    "result": "PASS",
+    "outputs": [
+      {
+        "path": "robin_capture_crossings.pdf",
+        "pages": 20,
+        "page_size": "A4",
+        "bytes": 314765,
+        "sha256": "a0f2c46bb1d940215594c9b657c9279760d300907d0cb1f08c90f1af4db555e5"
+      },
+      {
+        "path": "robin_capture_crossings_supplement.pdf",
+        "pages": 34,
+        "page_size": "A4",
+        "bytes": 411631,
+        "sha256": "931c584508d77fca52db61f29426a9dcae0c513712a458072ccf84035d353f2b"
+      }
+    ]
+  },
+  "validation": {
+    "main_log": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "layout_warnings": 0
+    },
+    "supplement_log": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "existing_warnings": {
+        "underfull_hboxes": 3,
+        "overfull_hboxes": 5,
+        "hyperref_pdf_string_warnings": 1,
+        "scope": "All recorded layout/bookmark warnings occur in the guide or S1-S17; none occurs in the new S18 or S19."
+      }
+    },
+    "cross_references": [
+      {
+        "label": "supp:kappaR-slice",
+        "resolved_as": "S18",
+        "supplement_page": 30
+      },
+      {
+        "label": "thm:kappaR-slice-transition",
+        "resolved_as": "Theorem 8.2",
+        "main_page": 13
+      }
+    ],
+    "text_extraction": {
+      "main_pdf_unresolved_question_mark_markers": 0,
+      "main_and_supplement_text_extracted": true
+    },
+    "visual_inspection": {
+      "main_pages": [
+        13,
+        14,
+        16,
+        17
+      ],
+      "supplement_pages": [
+        2,
+        11,
+        13,
+        16,
+        18,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "result": "S18-S19 equations, interval values, tables, and page transitions are legible; no new-section overfull or underfull boxes."
+    }
+  },
+  "related_certificates": {
+    "q1_six_dimensional": "PR #9 original certification retained",
+    "kappaR_slice_provenance": "research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json",
+    "local_time_root_stability": "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md"
+  }
+}
