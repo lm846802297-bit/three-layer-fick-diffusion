@@ -753,6 +753,45 @@ k'(t)=
 \]
 Thus the remaining analytic task for the benchmark is to prove domination of the right-interval shifted heat-trace derivative over the left-interval one.
 
+### Endpoint asymptotics reduce the monotonicity proof to a compact interval
+
+The condition \(k'(t)\le0\) has the correct sign at both endpoints, as follows from the spectral asymptotics.
+
+At short times, the one-dimensional Weyl heat-trace law gives
+\[
+\sum_{n\ge2}e^{-r_nt}
+=\frac{\mathcal L_R}{2\sqrt{\pi t}}+O(1),
+\qquad
+\sum_{n\ge2}e^{-\ell_nt}
+=\frac{\mathcal L_L}{2\sqrt{\pi t}}+O(1).
+\]
+For the piecewise-constant regular Sturm--Liouville problems here, the differentiated heat-trace expansion has the corresponding leading term. Therefore
+\[
+k(t)=\frac{\mathcal L_R-\mathcal L_L}{2\sqrt{\pi}}t^{-1/2}+O(1),
+\]
+and
+\[
+\boxed{
+k'(t)=-\frac{\mathcal L_R-\mathcal L_L}{4\sqrt{\pi}}t^{-3/2}
++O(t^{-1}).
+}
+\tag{34}
+\]
+Since \(\mathcal L_R-\mathcal L_L=2/11>0\), this proves \(k'(t)<0\) for all sufficiently small \(t\), once the differentiated remainder is made explicit.
+
+At long times, the first active right mode is \(r_2\), and \(r_2<\ell_2,r_3\). Hence
+\[
+k(t)=e^{-(r_2-\ell_1)t}
+\left[1+O(e^{-\delta t})\right],
+\]
+where
+\[
+\delta=\min\{r_3-r_2,\ell_2-r_2\}>0.
+\]
+Differentiation gives \(k'(t)<0\) for all sufficiently large \(t\).
+
+Thus the global condition (31) reduces to a compact-interval problem: establish explicit short-time and long-time cutoffs from the differentiated Weyl remainder and the spectral gap, then certify \(k'<0\) on the remaining compact interval using interval-enclosed eigenvalues and a uniform high-mode tail bound.
+
 ### Numerical diagnostic for (31)
 
 Transfer-matrix spectra were computed through \(N=100\). For the finite sums, \(k_N'(t)<0\) at every tested time \(t\ge10^{-5}\) once \(N=80\) (and for all tested times once \(N=100\)). At smaller times, finite truncations show a positive boundary-layer artifact because they omit high modes. Adding the leading Weyl continuum tail
