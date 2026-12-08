@@ -23,6 +23,9 @@ The theorem-by-theorem checklist is archived in research/UNIFIED_CAPTURE_REVERSA
 ## Paper architecture
 The revised manuscript follows four stages: (1) physical motivation from finite-time competition between capture channels; (2) a general mathematical framework with filtered-response/shape analysis and a rank-controlled spectral-cancellation theorem; (3) the three-layer Fick--Robin system as the principal application; and (4) a Discussion subsection specifying transfer criteria for other transport models. The two-layer obstruction is presented after the three-layer multiple-crossing constructions as the application-specific minimality result.
 
+## Final theory-first build
+The motivation-method-application-transfer version has compiled successfully in GitHub Actions #228 (run ID 48014826425; source 75103759cd04649bef4b542fc1897b985d5e5b0c). Main manuscript: 19 pages; Supplementary Material: 28 pages. The artifact hash is cc7b64d0daa1a63f535b93cefd005084126159b90b4d21a16a48dffb41f74aca. PDF pages covering the new architecture, physical application, transfer criteria, and the general spectral/two-layer proofs have been visually inspected.
+
 ## Main theorem hierarchy
 1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
 2. Q1 robustness: for every \(\theta\in\mathcal Q_1\), at most two distinct positive-time zeros, tangencies included. Q1 evidence remains on PR #9 / branch theory/parameter-sensitivity-theorems-2026-12-06; 19 manifest checks pass. The independent audit replayed a two-panel smoke slice, not the complete 192-panel pre-threshold run.
