@@ -279,7 +279,15 @@
       "S18": "integrated provenance ledger"
     },
     "main_text_cross_references": "explicit literal S-section numbers are used because the main manuscript and Supplementary Material are compiled as separate LaTeX documents; this avoids unresolved cross-document \\ref placeholders",
-    "latest_build_status": "pending"
+    "latest_build_status": "pending",
+    "cross_document_linking": {
+      "mechanism": "xr-hyper externaldocument with S- label prefix",
+      "main_preamble": "\\usepackage{xr-hyper}; \\externaldocument[S-]{robin_capture_crossings_supplement}",
+      "build_order": "Supplementary Material compiled before main manuscript so its .aux labels exist",
+      "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
+      "status": "fresh CI validation in progress"
+    },
+    "latest_ci_run": 48021573382
   },
   "latest_build_status": "fresh build pending after replacing cross-document references with explicit S-section numbers"
 }
