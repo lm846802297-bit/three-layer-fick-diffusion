@@ -7,6 +7,9 @@ Target: Journal of Physics A: Mathematical and Theoretical.
 ## Physical interpretation
 The Discussion includes a compact application subsection for an internally sourced layered slab with two partially absorbing collection faces. It defines the finite-time allocation fractions Phi_L=A_L/(A_L+A_R), Phi_R=A_R/(A_L+A_R), and the total capture yield C=A_L+A_R=1-int p dx. The pair (C,Phi_L) separates collected yield from its two-face allocation. The total-yield derivative is C'=j_L+j_R, while the allocation-imbalance derivative is Delta_cap'=j_L-j_R, converts the certified crossing time to physical units t_cross^phys=(L^2/D_ref)t_cross, and identifies joint yield/allocation as a design observable for two-sided reactive membranes and porous catalytic layers. The discussion cites Tran, Meldon, and Sontag (2021) for transient bilayer composite diffusion with external mass-transfer resistance.
 
+## Proof-audit updates
+The general spectral-cancellation theorem now states the (C^1) rank condition, continuity of finite spectral data, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds. The Supplementary Material expands the necessity and sufficiency arguments and gives the explicit (P_m) upper-bound operator. The two-layer minimum proof now includes the terminal characteristic derivative, scaled transfer-matrix bounds, modal coefficient mixed-derivative estimate, and uniform Gaussian-tail conclusion.
+
 ## Main theorem hierarchy
 1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
 2. Q1 robustness: for every \(\theta\in\mathcal Q_1\), at most two distinct positive-time zeros, tangencies included. Q1 evidence remains on PR #9 / branch theory/parameter-sensitivity-theorems-2026-12-06; 19 manifest checks pass. The independent audit replayed a two-panel smoke slice, not the complete 192-panel pre-threshold run.
