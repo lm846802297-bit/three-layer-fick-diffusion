@@ -46,7 +46,10 @@ No Q1 or exact-one roots, residues, or panels were recomputed for manuscript ass
 - [x] Q1 and late-time certificate descriptions integrated into Supplementary Material.
 - [x] Physical and auxiliary filtered zeros explicitly distinguished.
 - [x] Corrected static normal vector used.
-- [ ] Full local LaTeX compilation and PDF visual inspection.
-- [ ] Final bibliography/citation audit.
+- [x] GitHub Actions compiled both PDFs successfully (15-page main, 24-page Supplementary Material).
+- [x] PDF visual inspection and text extraction; provenance hashes wrap within the page.
+- [x] Bibliography audit: all 10 main-text citation keys resolve; no duplicate bibliography keys.
+- [x] Static LaTeX checks: labels, references, environments, and braces pass.
+- [ ] Local compilation on the ChatGPT container (source retrieval was blocked by its network boundary; CI is the current build record).
 - [ ] Recover finite-three executable driver and historical runtime records where available.
 - [ ] Independent review of integrated proof chain before merge.
