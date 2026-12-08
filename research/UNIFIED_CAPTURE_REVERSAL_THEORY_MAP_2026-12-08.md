@@ -46,7 +46,7 @@ No Q1 or exact-one roots, residues, or panels were recomputed for manuscript ass
 - [x] Q1 and late-time certificate descriptions integrated into Supplementary Material.
 - [x] Physical and auxiliary filtered zeros explicitly distinguished.
 - [x] Corrected static normal vector used.
-- [x] GitHub Actions run 47995023880 compiled both PDFs successfully (15-page main, 24-page Supplementary Material).
+- [x] GitHub Actions run 47995603607 compiled both PDFs successfully (15-page main, 24-page Supplementary Material).
 - [x] PDF visual inspection and text extraction; provenance hashes wrap within the page.
 - [x] Bibliography audit: all 10 main-text citation keys resolve; no duplicate bibliography keys.
 - [x] Static LaTeX checks: labels, references, environments, and braces pass.
