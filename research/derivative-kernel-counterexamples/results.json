@@ -1,0 +1,68 @@
+{
+  "status": "analytic-formula numerical counterexample; double precision",
+  "input_sha256": "f7b0cf4594f564943a19fd3a090b71574a8b9f9a0da5a51e3ae946bed57c1e7f",
+  "source_sha256": "f9ee01a43e4b1450ee2ac4bf95aca663d58892d1663bd140058791039a0c64d1",
+  "positive_determinant_case": {
+    "rates": [
+      0.20258589,
+      2.56260041,
+      5.44555525,
+      8.10844001
+    ],
+    "weights": [
+      0.21137134,
+      0.03392808,
+      0.66689587,
+      0.08780471
+    ],
+    "times": [
+      0.28231779,
+      12.51375627
+    ],
+    "x_values": [
+      0.15460573,
+      0.35049031
+    ],
+    "matrix": [
+      [
+        0.34259523545863046,
+        0.31183183307344087
+      ],
+      [
+        -0.031042497519223215,
+        -0.01739602457587994
+      ]
+    ],
+    "determinant": 0.003720243768979406
+  },
+  "negative_determinant_case": {
+    "rates": [
+      0.12280066,
+      1.93741229
+    ],
+    "weights": [
+      0.11137667,
+      0.88862333
+    ],
+    "times": [
+      1.10243487,
+      2.44162388
+    ],
+    "x_values": [
+      0.17480134,
+      0.97863401
+    ],
+    "matrix": [
+      [
+        0.12177122893961584,
+        -0.06688515735614525
+      ],
+      [
+        0.0005535767249929477,
+        -0.06747827662654318
+      ]
+    ],
+    "determinant": -0.008179886605181666
+  },
+  "conclusion": "No universal TP2 or RR2 property of H follows from positivity, monotonicity, or complete monotonicity of h. These examples are not asserted to be members of the Robin interpolation family."
+}
