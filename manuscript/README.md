@@ -42,7 +42,7 @@ The Supplementary Material uses S-section numbering and begins with a roadmap:
 - S14--S17: physical/auxiliary zero distinction, parameter sensitivity, static-tie geometry, and spectral sensitivities.
 - S18: integrated provenance ledger.
 
-The main article now points directly to the relevant S-sections instead of using generic references to the Supplementary Material.
+The main article now points directly to the relevant S-sections instead of using generic references to the Supplementary Material. Because the main article and Supplementary Material are separate LaTeX documents, these are explicit S-section numbers rather than cross-document `\\ref` commands; this prevents unresolved `??` references in the main PDF.
 
 ## Submission files
 
