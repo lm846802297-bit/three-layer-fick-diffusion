@@ -635,7 +635,7 @@ For the three-layer benchmark, \(\delta_1<0\) and \(\delta_n>0\) for \(2\le n\le
 d_1^L=0,\qquad
 d_k^R=\#\{2\le j<k:\ell_j>r_k\},\quad k\ge2.
 \]
-At \(N=20\), the diagonal spectral sequence has one sign change, but the residue coefficient sequence has seven sign changes. The first twenty residue signs are
+At \(N=20\), the diagonal spectral sequence has one sign change, but the residue coefficient sequence has eight sign changes. The first twenty residue signs are
 \[
 (-,+,+,-,-,+,+,+,+,-,-,+,+,+,-,-,-,+,+,-).
 \]
@@ -651,6 +651,25 @@ These roots were obtained from the 80-digit residue sum. This illustrates that t
 The overlap count \(d_k^R\) increases because \(\ell_j\) can overtake later right poles \(r_k\), even though the diagonal comparison \(\ell_n-r_n\) changes sign only once. Consequently, a proof of the \(m+1\) conjecture cannot rely only on the signs of the partial-fraction residues. A sharper argument must exploit quantitative cancellation among the exponential terms, or a more refined invariant of the ordered overlap geometry.
 
 The finite-\(N\) result is exact for the rational truncation. It does not establish the corresponding zero count for the infinite-spectrum residual density; the finite truncation and infinite-activity limits must be connected uniformly on compact time intervals.
+
+The residue-overlap calculation is archived under `research/residue-overlap/`. For \(N=20\), the continuous density has exactly two sign-changing zeros in the scanned interval, while the coefficient sequence has eight sign changes. The latter gives a valid but much weaker exponential-polynomial Descartes bound.
+
+### Restricted signed-ratio test on the actual spectral support
+
+The negative block of \(\eta\) is \((\ell_1,r_1)\), and the first positive block is \((r_2,\ell_2)\). We tested the derivative-kernel minor using \(x_1=20\in(\ell_1,r_1)\) and \(x_2=110\in(r_2,\ell_2)\), both inside the actual support of opposite signs. At \(N=20\),
+\[
+\det[H(t_i,x_j)]_{i,j=1}^2
+=-1.8811448\times10^{-2}
+\quad\text{for }(t_1,t_2)=(0.08,0.20),
+\]
+whereas
+\[
+\det[H(t_i,x_j)]_{i,j=1}^2
+=+2.8679337\times10^{-5}
+\quad\text{for }(t_1,t_2)=(0.20,0.50).
+\]
+Thus even the cross-block \(2\times2\) minors do not have a fixed orientation in this finite spectral approximation. A direct signed-ratio-monotonicity argument between the negative and positive spectral blocks is therefore unavailable in this benchmark. This is a finite-\(N\), high-precision inverse-Laplace diagnostic, not an infinite-spectrum certificate.
+
 
 ## References
 
