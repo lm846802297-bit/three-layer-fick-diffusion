@@ -32,7 +32,7 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
 
-The GitHub Actions workflow builds both PDFs on pushes to the unified manuscript branch and on pull requests targeting main. The latest successful build ID, commit, artifact hash, and page counts are recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
+The GitHub Actions workflow builds both PDFs on manuscript-branch pushes and when a pull request is opened or reopened against main or the submission branch. Pushes provide the per-commit validation for subsequent PR updates, avoiding duplicate synchronize builds. The latest successful build ID, commit, artifact hash, and page counts are recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
 
 ## Provenance policy
 
@@ -43,6 +43,8 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 - LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions.
 - PDF visual inspection and text extraction: passed; the physical-interpretation subsection was inspected on main-manuscript pages 15-16.
 - Main-manuscript citation keys: all 11 resolve in the bibliography; no duplicate bibliography keys.
+- General spectral-cancellation theorem: C1 coefficient-map rank, local Lipschitz eigenvalue dependence, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds are explicit; necessity, sufficiency, and the P_m upper bound are proved in the Supplementary Material.
+- Two-layer obstruction: the characteristic derivative, scaled transfer matrices, modal coefficient mixed-derivative estimate, and uniform tail comparison are included in the Supplementary Material.
 - Static label/reference/environment/brace checks: passed.
 - Local compilation was not run because the ChatGPT container could not retrieve the GitHub source; the successful GitHub Actions build is the current build record.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
