@@ -1,26 +1,29 @@
 {
-  "artifact": "Proof-closure source and exact-build status",
-  "built_at_utc": null,
+  "artifact": "Exact-source local LaTeX build provenance for the proof-closure manuscript",
+  "built_at_utc": "2026-12-08T18:18:04Z",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "revision/proof-closure-2026-12-08",
-    "commit": "22a16c7055a13f9fefb1bd91eefcc256a6bcd35b",
-    "manuscript_sources_unchanged_in_metadata_followup": false,
+    "commit": "03c16183259ec39ce7ec93165914de1eadc13efe",
+    "exact_git_blob_match": true,
     "files": [
       {
         "path": "manuscript/robin_capture_crossings.tex",
         "git_blob_sha1": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
-        "character_count": 59879
+        "sha256": "da18593444f9eb155a1cd25a55a0dc84181f8023e84a0214ccf891073942796c",
+        "bytes": 59879
       },
       {
         "path": "manuscript/robin_capture_crossings_supplement.tex",
         "git_blob_sha1": "f54a57f799fda3cf2bc5e3558006a6c00b91d499",
-        "character_count": 90373
+        "sha256": "b3422c06b7148745c5ed087f1d6fbb0b18e8413d2f28f5c7121bd46ae676ca58",
+        "bytes": 90373
       },
       {
         "path": "manuscript/robin_capture_crossings.bib",
         "git_blob_sha1": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
-        "character_count": 4082
+        "sha256": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55",
+        "bytes": 4082
       }
     ]
   },
@@ -33,30 +36,112 @@
     "latexmk": "4.86 (11 Dec 2024)",
     "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
     "bibliography_engine": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
-    "bibtex_invocation_note": "The system /usr/bin/bibtex symlink was broken; a local PATH shim pointed to the existing /usr/bin/bibtex.original executable. No repository source or system package was changed."
+    "bibtex_invocation_note": "The image did not expose a working /usr/bin/bibtex command. A build-local PATH shim at /mnt/data/robin-exact-build-03c161/bin/bibtex invoked the existing /usr/bin/bibtex.original executable (BibTeX 0.99d). No system package or repository source was changed."
   },
   "build": {
-    "result": "PENDING_EXACT_SOURCE_BUILD",
-    "required_order": [
+    "result": "PASS",
+    "order": [
       "robin_capture_crossings_supplement.tex",
       "robin_capture_crossings.tex"
     ],
-    "required_commands": [
+    "commands": [
       "latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex",
       "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex"
     ],
-    "note": "The current GitHub source has been restored to the S18/S19 proof-closure supplement and updated with the complete S5 weighted derivation. The local TeX checkout available in this runtime was an older Library snapshot (its source blob did not match the current GitHub blob), so its 32-page PDF is not an acceptance artifact for this revision. An exact-source build and PDF hash record remain pending."
+    "outputs": [
+      {
+        "path": "robin_capture_crossings.pdf",
+        "pages": 20,
+        "page_size": "A4",
+        "bytes": 314765,
+        "sha256": "8e16ab149e870a60ac964acd4c754c7477d7bc26de78557cea7cd04ed4856d11"
+      },
+      {
+        "path": "robin_capture_crossings_supplement.pdf",
+        "pages": 35,
+        "page_size": "A4",
+        "bytes": 418293,
+        "sha256": "cc526a82d3c290d9ad19937a45ccde61c0f98ebb6747c9990abd5bbeecd6292d"
+      }
+    ]
   },
   "validation": {
-    "source_commit": "22a16c7055a13f9fefb1bd91eefcc256a6bcd35b",
-    "source_integrity": "Git blob fingerprints recorded for main, supplement, and bibliography.",
-    "s5_derivation": "Present in exact current supplement source; includes the conditional-delay CDF, weighted identity, global psi_X' sign partition, kernel-ratio domain, integral exchange, and scalar lower bound.",
-    "supplementary_sections": "S18 is the certified kappa_R slice; S19 is the numerical verification summary.",
-    "interval_certificates": "Existing 715-panel certificate and scalar D(0.035)>16.6704063459 reused without rerunning.",
-    "exact_source_latex_compile": "PENDING",
-    "exact_source_pdf_visual_inspection": "PENDING",
-    "central_ci_pr_signal": "SUCCESS (PR-signal workflow only; it does not compile LaTeX PDFs)"
+    "main_log": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "overfull_hboxes": 0,
+      "underfull_hboxes": 0,
+      "hyperref_warnings": 0
+    },
+    "supplement_log": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "overfull_hboxes": 5,
+      "underfull_hboxes": 3,
+      "hyperref_pdf_string_warnings": 1,
+      "warning_locations": [
+        "lines 23-24",
+        "lines 26-28",
+        "line 98",
+        "line 794",
+        "lines 890-892",
+        "line 1168",
+        "line 1316",
+        "line 1564"
+      ],
+      "warning_scope": "All warnings are in the guide or earlier S-sections; none is in the new S5 weighted derivation, S18, or S19."
+    },
+    "cross_references": [
+      {
+        "label": "thm:kappaR-slice-transition",
+        "resolved_as": "Theorem 8.2",
+        "main_pdf_page": 13
+      },
+      {
+        "label": "S-supp:kappaR-slice",
+        "resolved_as": "S18",
+        "main_pdf_page": 14,
+        "supplement_pdf_page": 32
+      }
+    ],
+    "bibliography": {
+      "engine": "BibTeX 0.99d",
+      "undefined_citations": 0,
+      "unresolved_keys": 0
+    },
+    "text_extraction": {
+      "main_pdf_extracted": true,
+      "supplement_pdf_extracted": true,
+      "main_unresolved_question_mark_markers": 0,
+      "supplement_unresolved_question_mark_markers": 0
+    },
+    "visual_inspection": {
+      "main_pages": [
+        13,
+        14,
+        17
+      ],
+      "supplement_pages": [
+        9,
+        10,
+        11,
+        32,
+        33,
+        34,
+        35
+      ],
+      "result": "S5 weighted identities, interval bounds, and scalar criterion are legible; S18 parameter interval, crossing-count theorem, late-time bounds, and S19 summary are legible. Main Theorem 8.2 and its S18 cross-reference are legible. No new-section layout warnings."
+    },
+    "reused_certificates": {
+      "q1_six_dimensional": "PR #9 original 19-check certification retained",
+      "kappaR_slice": "715-panel interval certificate reused; no spectral roots or panels recomputed",
+      "late_scalar": "D(0.035)>16.6704063459 reused",
+      "local_time_root_stability": "Existing theorem and provenance reused"
+    }
   },
+  "artifacts_directory": "/mnt/data/robin-exact-build-03c161",
   "related_certificates": {
     "q1_six_dimensional": "PR #9 original certification retained",
     "kappaR_slice_provenance": "research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json",
