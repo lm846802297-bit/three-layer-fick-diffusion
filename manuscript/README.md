@@ -14,7 +14,7 @@ This JPA manuscript integrates:
 7. the general spectral-cancellation theorem and the two-layer obstruction;
 8. Robin local-time sensitivity, root-motion, principal-eigenvalue, and Duhamel interface/diffusivity identities.
 
-The Discussion now includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines the finite-time allocation fractions, distinguishes cumulative allocation from instantaneous flux, gives the physical crossing-time conversion, and identifies measurable design observables. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
+The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 
 ## Submission files
 
