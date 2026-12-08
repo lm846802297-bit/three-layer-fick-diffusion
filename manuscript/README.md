@@ -2,7 +2,9 @@
 
 ## Paper identity
 
-Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion.
+Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application.
+
+The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, and transfer to other transport models. Section 2 develops the two zero-control mechanisms before Section 3 introduces the three-layer realization. The Discussion closes with model-transfer criteria.
 
 The abstract, Introduction, and Discussion explicitly foreground five mathematical contributions: (i) strict-log-concavity/Rolle zero counting for the physical cumulative observable; (ii) the exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition; (iii) certified finite and arbitrarily late multiple-crossing constructions; (iv) a general rank-and-spectral-gap cancellation theorem; and (v) the two-layer obstruction establishing the three-layer minimum in the stated class.
 
