@@ -863,6 +863,153 @@ Reproduction package:
 - `research/robin-tilted-selfdecomp/results.json`
 - `research/robin-tilted-selfdecomp/SHA256SUMS.txt`
 
+## 13. A complete three-region reduction for the tilted monotonicity condition
+
+The condition \(k'(t)\le0\) can be reduced to a short-time analytic bound, a compact finite-sum enclosure, and a long-time termwise bound.
+
+### 13.1 Global spectral ordering reduces to seven eigenvalue comparisons
+
+In resistance coordinate, the left conditional problem has two constant-weight pieces with optical lengths
+\[
+L_{L,1}=\frac5{66},\qquad L_{L,2}=\frac{16}{66},
+\qquad \mathcal L_L=\frac7{22},
+\]
+and the right conditional problem is a single constant-weight interval with
+\[
+\mathcal L_R=\frac12.
+\]
+For a constant-weight interval of optical length \(L\), any separated Robin/Dirichlet/Neumann eigenvalue counting function satisfies
+\[
+N_{BC}(\lambda)=\frac{L\sqrt\lambda}{\pi}+E_{BC}(\lambda),
+\qquad |E_{BC}(\lambda)|\le1.
+\]
+Dirichlet--Neumann bracketing at the left internal interface gives
+\[
+N_L(\lambda)\le\frac{\mathcal L_L\sqrt\lambda}{\pi}+2.
+\]
+Replacing the right Robin endpoint by a Dirichlet endpoint gives
+\[
+N_R(\lambda)\ge\frac{\mathcal L_R\sqrt\lambda}{\pi}-1.
+\]
+At \(\lambda=\ell_n\), \(N_L(\ell_n)=n\), and hence
+\[
+N_R(\ell_n)\ge
+\frac{\mathcal L_R}{\mathcal L_L}(n-2)-1
+=\frac{11}{7}(n-2)-1.
+\]
+For every \(n\ge8\), the right-hand side is strictly larger than \(n\). Therefore
+\[
+\boxed{r_n<\ell_n\quad\text{for every }n\ge8.}
+\tag{37}
+\]
+Consequently, the global one-crossing pattern
+\[
+\ell_1<r_1,\qquad r_n<\ell_n\ (n\ge2)
+\]
+reduces to the finite comparisons \(\ell_1<r_1\), \(r_2>\ell_1\), and \(r_n<\ell_n\) for \(2\le n\le7\). The transfer-matrix values for these seven modes satisfy all these inequalities. A formal mode-indexed interval root certificate for these finite comparisons is included in the remaining verification gate below.
+
+### 13.2 Explicit short-time negativity
+
+Let
+\[
+S_R(t)=\sum_{n\ge1}e^{-r_nt},\qquad
+S_L(t)=\sum_{n\ge1}e^{-\ell_nt},\qquad
+D(t)=S_R(t)-S_L(t).
+\]
+The counting-function estimates above imply
+\[
+N_R(\lambda)-N_L(\lambda)
+=\frac{\Delta\mathcal L}{\pi}\sqrt\lambda+E(\lambda),
+\qquad |E(\lambda)|\le3,
+\quad
+\Delta\mathcal L=\frac2{11}.
+\]
+Using
+\[
+D(t)=t\int_0^\infty e^{-\lambda t}(N_R-N_L)(\lambda)\,d\lambda
+\]
+and differentiating,
+\[
+D(t)\le\frac{\Delta\mathcal L}{2\sqrt{\pi t}}+3,
+\]
+\[
+D'(t)\le
+-\frac{\Delta\mathcal L}{4\sqrt\pi}t^{-3/2}
++\frac6{e\,t}.
+\]
+Since
+\[
+k(t)=e^{\ell_1t}\left[D(t)-e^{-r_1t}+e^{-\ell_1t}\right],
+\]
+we have
+\[
+k'(t)=e^{\ell_1t}
+\left[D'(t)+\ell_1D(t)+(r_1-\ell_1)e^{-r_1t}\right].
+\]
+Using the conservative root bounds \(\ell_1<14.234\) and \(r_1-\ell_1<6.724\), the right-hand side is strictly negative for
+\[
+\boxed{0<t\le t_0:=1.3\times10^{-4}.}
+\tag{38}
+\]
+Indeed, after multiplying the upper bound by \(t^{3/2}\) and setting \(y=\sqrt t\), it is bounded above by
+\[
+-\frac{\Delta\mathcal L}{4\sqrt\pi}
++\frac6e y
++14.234\frac{\Delta\mathcal L}{2\sqrt\pi}y^2
++(3\cdot14.234+6.724)y^3,
+\]
+which is already negative at \(y=\sqrt{1.3\times10^{-4}}\) and is increasing in \(y>0\).
+
+### 13.3 Compact-interval enclosure and tail sign
+
+The logarithmic-mean threshold theorem gives
+\[
+\tau_n=\frac{\log(b_n/a_n)}{b_n-a_n}
+=\frac1{\mathsf L(a_n,b_n)},\quad
+a_n=r_n-\ell_1,\quad b_n=\ell_n-\ell_1,
+\]
+and \(\tau_n\) is strictly decreasing. For the benchmark,
+\[
+\tau_2=0.008206791089103374,\qquad
+\tau_{100}=1.5702133953391492\times10^{-6}<t_0.
+\]
+Hence every summand with \(n\ge101\) is nonpositive throughout \(t\ge t_0\).
+
+On the compact interval
+\[
+[t_0,\tau_2]=[1.3\times10^{-4},\,0.0082067910891\ldots],
+\]
+the first 100 modes were enclosed with 80-digit root bisection and 60-digit outward interval arithmetic. The interval was divided into 2,000 subintervals. On each subinterval \(I=[u,v]\), a midpoint estimate was enlarged by the rigorous derivative bound
+\[
+\sup_{t\in I}|k_{100}''(t)|
+\le\sum_{n=2}^{100}
+\left(a_n^2e^{-a_nu}+b_n^2e^{-b_nu}\right).
+\]
+The largest resulting upper bound was
+\[
+\boxed{
+\sup_{t\in[t_0,\tau_2]}k_{100}'(t)
+\le-39.4547060659<0.
+}
+\tag{39}
+\]
+Thus, conditional on the 100 root brackets being certified as the first 100 eigenvalues and on the global spectral ordering (37) plus the first seven comparisons, the infinite tail is nonpositive and
+\[
+k'(t)\le k_{100}'(t)<0
+\quad(t_0\le t\le\tau_2).
+\]
+For \(t\ge\tau_2\), all terms are nonpositive by the termwise threshold theorem. Together with (38), this closes the analytic sign argument.
+
+### 13.4 Exact remaining verification gate
+
+The mathematical reduction is now complete. The remaining computational proof obligation is a mode-indexed Sturm/Prüfer certificate for the first 100 transfer-matrix roots, including interval enclosures of the first seven ordering comparisons. The current compact-interval calculation verifies opposite characteristic signs at the endpoints of each high-precision root bracket and encloses the finite exponential sum, but the root-index count must be certified independently. Once that is supplied, the tilted monotonicity condition \(k'(t)<0\) and the benchmark two-sign-change bound follow without a Weyl-tail approximation.
+
+Reproducibility package:
+- `research/robin-kprime-compact/input.json`
+- `research/robin-kprime-compact/interval_compact_kprime.py`
+- `research/robin-kprime-compact/results.json`
+- `research/robin-kprime-compact/SHA256SUMS.txt`
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
