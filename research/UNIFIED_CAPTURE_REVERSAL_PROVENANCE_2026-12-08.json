@@ -83,21 +83,21 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48011619432,
-    "workflow_run_number": 216,
-    "head_sha": "677b8e44bb494dae23e4a4cfefb1e069f9a4eae1",
+    "workflow_run_id": 48014826425,
+    "workflow_run_number": 228,
+    "head_sha": "75103759cd04649bef4b542fc1897b985d5e5b0c",
     "conclusion": "success",
-    "artifact_id": 16146470804,
-    "artifact_sha256": "a62f649ab8160ccde6033f849584c8e0669ccc39b0f2490057692780ad3e0122",
-    "main_pdf_pages": 17,
+    "artifact_id": 16146974007,
+    "artifact_sha256": "cc7b64d0daa1a63f535b93cefd005084126159b90b4d21a16a48dffb41f74aca",
+    "main_pdf_pages": 19,
     "supplement_pdf_pages": 28,
-    "visual_inspection": "passed. Main manuscript pages 15-16 inspected for the finite-time yield/allocation observables, flux identities, dimensional crossing-time conversion, branch-resistance allocation, and bilayer membrane citation. Supplementary Material pages 18-19 inspected for the explicit spectral-gap/Lipschitz assumptions, necessity and sufficiency proof, large-T parameter construction, and P_m upper bound; pages 20-21 inspected for the two-layer characteristic derivative and uniform modal-tail proof. No clipping or overflow observed.",
-    "text_extraction": "passed; all 11 main-text citation keys resolve, no duplicate bibliography keys, no unresolved cross-references, no duplicate labels, balanced environments and braces.",
-    "artifact_download": "robin-final-spectral-proof.zip; SHA-256 independently checked against the GitHub artifact digest"
+    "visual_inspection": "passed. Main pages 1-4 inspected for motivation-first introduction, method framework, theorem statement, and transition into the three-layer application. Main pages 15-19 inspected for two-layer minimality, physical yield/allocation observables, model-transfer criteria, and references. Supplement pages 18-21 inspected for the general spectral-cancellation necessity/sufficiency proof and the two-layer uniform coefficient/tail estimate. No clipping, overflow, or broken displayed equations observed in inspected pages.",
+    "text_extraction": "passed; 13 main sections, theorem 2.1, theorem 12.1, transfer subsection, 36 labels, no duplicate labels, unresolved references, missing citation keys, environment mismatches, or brace imbalance. Supplement structural checks pass.",
+    "artifact_download": "robin-theory-first-application-final.zip; downloaded artifact SHA-256 matches GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
-    "reason": "A direct Git clone from the ChatGPT Linux container failed because github.com could not be resolved by the container network. The GitHub Actions build completed successfully."
+    "reason": "GitHub Actions produced the exact PR-head build; the current container was used to download, extract, text-inspect, and render the PDF pages."
   },
   "finite_three_replay": {
     "provenance_file": "research/EXACTLY_THREE_PROVENANCE_2026-12-08.json",
@@ -244,6 +244,12 @@
       "Two-layer obstruction and three-layer minimum",
       "Discussion: physical observables and transfer to other models"
     ],
-    "status": "reorganized; fresh build pending"
+    "status": "compiled and visually inspected"
+  },
+  "independent_review_status": {
+    "status": "pending external sign-off",
+    "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
+    "pr": 12,
+    "note": "No independent reviewer approval has been recorded yet; PR remains Draft."
   }
 }
