@@ -149,15 +149,47 @@ Both tilted means are strictly positive. Hence the early downward root has
 
 ## 8. Two-layer obstruction
 
-The two-layer estimate compares the full transient spectral correction with the static imbalance:
+For the midpoint-source two-layer model with equal Robin reactivities,
 \[
-|d_\infty|\ge c_0h|D-1|,
-\qquad
-|c_n|\le C(1+n)^Ph|D-1|,
-\qquad
-\lambda_n\ge bn^2.
+d_\infty=
+\frac{h(1-1/D)}{1+2/\kappa+h(1/D-1)}.
 \]
-For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform Gaussian tail tending to zero. A common finite threshold therefore fixes the final ordering, while the three-layer construction realizes arbitrarily late triple reversals.
+On a compact positive range of \(D,\kappa\), this gives
+\[
+|d_\infty|\ge c_0h|D-1|.
+\]
+The integrated Supplementary Material now supplies the uniform modal-coefficient estimate needed near both symmetric limits. With the left-normalized eigenfunction \(y_n\), \(k_n=\sqrt{\lambda_n}\), and \(N_n=\int y_n^2\), the terminal characteristic derivative obeys
+\[
+F_k(k_n)=-2N_n/y_n(1).
+\]
+In the scaled state \((y,Dy'/k)\), transfer matrices and their inverses are uniformly bounded on the compact material range. The right-half sinusoidal representation gives a uniform lower bound on \(N_n\) for large modes; continuity handles the finite low modes. The characteristic derivative is consequently bounded away from zero, so implicit differentiation yields polynomial-in-\(n\) bounds for the mixed derivative of each modal coefficient. Since every coefficient vanishes at \(h=0\) and at \(D=1\), integrating the mixed derivative gives
+\[
+|c_n|\le C(1+n)^Ph|D-1|.
+\]
+Combining this with \(\lambda_n\ge bn^2\) and the static lower bound yields a parameter-uniform Gaussian tail for
+\[
+\frac{|\Delta_{\rm cap}(t)-d_\infty|}{|d_\infty|}.
+\]
+A common finite threshold therefore fixes the final ordering, including sequences approaching \(h=0\) or \(D=1\). The three-layer construction realizes arbitrarily late triple reversals, establishing the stated minimum within the compact positive two-layer class.
+
+## 9. Physical finite-time observables
+
+The physical-interpretation subsection defines
+\[
+\mathcal C(t)=A_L(t)+A_R(t)=1-\int_0^1p(x,t)\,dx,
+\qquad
+\Phi_L(t)=\frac{A_L(t)}{\mathcal C(t)}.
+\]
+Mass balance and the Robin fluxes give
+\[
+\mathcal C'(t)=j_L(t)+j_R(t),\qquad
+\Delta_{\rm cap}'(t)=j_L(t)-j_R(t),
+\]
+and hence
+\[
+\Phi_L(t)-\frac12=\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)}.
+\]
+The two observables separate total collected yield from the allocation of that yield between the faces. The physical-time conversion \(t_{\rm cross}^{\rm phys}=(L^2/D_{\rm ref})t_{\rm cross}\) follows from the manuscript's nondimensionalization. These identities are algebraic consequences of the model's mass balance and Robin boundary fluxes.
 
 ## 9. Evidence boundary
 
@@ -169,4 +201,4 @@ For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform
 
 ## Conclusion
 
-The corrected static normal form, filtered zero-counting argument, low-mode cancellation mechanism, the early-plus-late pair construction, Robin-local-time root sensitivities, transmission-shape sign, and two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
+The corrected static normal form, filtered zero-counting argument, low-mode cancellation mechanism with explicit regularity and tail hypotheses, the early-plus-late pair construction, Robin-local-time root sensitivities, transmission-shape sign, two-layer uniform coefficient estimate, and finite-time yield/allocation identities are consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
