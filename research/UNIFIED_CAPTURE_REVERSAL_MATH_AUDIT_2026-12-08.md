@@ -1,0 +1,100 @@
+# Targeted mathematical consistency audit (2026-12-08)
+
+## Scope
+
+This is a targeted algebraic and proof-structure audit of the theorem interfaces used in the integrated three-layer Fick--Robin manuscript. It checks the static-resistance geometry, the zero-counting reduction, the low-mode cancellation mechanism, and the moving-interface sign convention. It is not presented as an external referee report.
+
+## 1. Static-balance geometry
+
+With
+\[
+\mathcal R_L=\frac1{\kappa_L}+\frac z{D_1}+\frac{1/2-z}{D_2},
+\qquad
+\mathcal R_R=\frac1{\kappa_R}+\frac1{2D_3},
+\qquad
+d_\infty=\frac{\mathcal R_R-\mathcal R_L}{\mathcal R_R+\mathcal R_L},
+\]
+differentiation at the equal-resistance point \(\mathcal R_L=\mathcal R_R=3/4\) gives
+\[
+\nabla d_\infty(\theta_0)=
+\left(\frac1{2475},\frac{128}{99},-\frac13,
+\frac{66}{25},\frac1{24},-\frac1{24}\right).
+\]
+The \(D_2\) component follows from
+\[
+\partial_{D_2}\mathcal R_L=-\frac{1/2-z}{D_2^2}
+=-\frac{64}{33},
+\qquad
+\partial_{D_2}d_\infty=-\frac{\partial_{D_2}\mathcal R_L}{3/2}
+=\frac{128}{99}.
+\]
+The exact tie-chart derivative is
+\[
+\partial_{D_2}\kappa_R
+=-\kappa_R^2\partial_{D_2}
+\left(\frac1{\kappa_L}+\frac z{D_1}+\frac{1/2-z}{D_2}-\frac1{2D_3}\right)
+=\frac{1024}{33}.
+\]
+The previous \(64/99\) and \(512/33\) entries in the older normal-form note were corrected in the theory branch and superseded by these values in the manuscript.
+
+## 2. Static-imbalance zero count
+
+The two identities
+\[
+\frac{d}{dt}(e^{\lambda_1t}\Delta_{\rm cap})
+=\lambda_1e^{\lambda_1t}\mathscr H,
+\qquad
+\mathscr H'=\mathscr G_L'(1-\mathscr r)
+\]
+give two generalized-Rolle reductions. If \(\mathscr G_L'>0\) and \(\mathscr r=1\) has at most two positive zeros counted with multiplicity, then the total multiplicity of positive zeros of \(\Delta_{\rm cap}\) is at most two. The short-time sign and late-time monotonicity then determine whether the count is one or two from the sign of \(d_\infty\). The hypotheses needed for this classification remain explicit in the theorem statement.
+
+## 3. Spectral cancellation
+
+For
+\[
+F_\theta(t)=\sum_{j\ge0}a_j(\theta)e^{-\lambda_j(\theta)t},
+\]
+the operators
+\[
+P_m=\prod_{j=0}^{m-1}(\partial_t+\lambda_j)
+\]
+remove the first \(m\) spectral terms. Each factor is an exponentially conjugated derivative, so repeated Rolle reductions preserve a late zero between successive zeros. Under the stated uniform gap and tail bounds, a first surviving coefficient fixes the late sign. This gives the necessity direction for escaping \(m\)-zero sequences.
+
+For sufficiency, full rank of \(\theta\mapsto(a_0,\ldots,a_{m-1})\) allows exponentially scaled coefficient targets. After the \(e^{\lambda_mT}\) rescaling, the first \(m+1\) real exponentials form a Chebyshev system. Interpolation at \(m\) distinct offsets gives simple limiting zeros, and uniform \(C^1\) tail control preserves them. The separate weighted-derivative certificate supplies the exact-three upper bound for the physical late-triple construction.
+
+## 4. Moving-interface sign
+
+With the common transmission flux
+\[
+J_u(z)=D_1u'(z-)=D_2u'(z+),
+\]
+the independently checked shape formula is
+\[
+\partial_z\lambda_n=
+\left(\frac1{D_2}-\frac1{D_1}\right)J_{\phi_n}(z)^2.
+\]
+At the benchmark \(D_1=25,D_2=1/4\), the coefficient is \(99/25>0\). The same sign is used in the resolvent and heat-kernel Duhamel formulas. This convention uses the common flux and does not replace it by a single one-sided derivative.
+
+## 5. Two-layer obstruction
+
+The two-layer estimate compares the full transient spectral correction with the static imbalance:
+\[
+|d_\infty|\ge c_0h|D-1|,
+\qquad
+|c_n|\le C(1+n)^Ph|D-1|,
+\qquad
+\lambda_n\ge bn^2.
+\]
+For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform Gaussian tail tending to zero. A common finite threshold therefore fixes the final ordering, while the three-layer construction realizes arbitrarily late triple reversals.
+
+## 6. Evidence boundary
+
+- Exact-one benchmark: archived source, native output, and provenance are retained.
+- Q1 at-most-two theorem: full native 192-panel output and ledgers are retained; the independent PR audit replayed a two-panel smoke slice rather than the full panel set.
+- Finite-time three-crossing benchmark: the proof note and certified root intervals are retained; its referenced executable driver package is absent from the current repository snapshot.
+- Late-pair and late-triple constructions: source/helper/output fingerprints are recorded; historical hardware and package-version records absent from the original native outputs are not reconstructed.
+- The compact-curvature persistence reduction has an unevaluated derivative bound \(M_\eta\); it is not used to enlarge the certified Q1 box.
+
+## Conclusion
+
+The corrected static normal form, the filtered zero-counting argument, the low-mode cancellation mechanism, the transmission-shape sign, and the two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The remaining work is archive recovery and independent review, not a new numerical root calculation.
