@@ -84,3 +84,33 @@ A_R(t)\le \frac{3\kappa}{q_R}e^{-d_R^2/(4t)}.
 - python verify.py：上次的有理区间下界证明，与本轮证书相互核对。
 - python upper.py：本轮全时间上界和三个根的隔离区间。依赖 NumPy 2.3.5、SciPy 1.17.0（只用于提出本征值括区）、mpmath 1.3.0（区间和高精度计算）。
 - python times.py：可选的时间域数值核对，不参与证明。
+
+
+## 6. Reproducibility replay (2026-12-08)
+
+The original executable package is retained in the repository:
+- \`verify.py\`: exact-rational short-time and real Laplace-transform sign certificate;
+- \`upper.py\`: 120 Sturm-indexed modes, interval Taylor slabs, refined roots, and infinite-tail bound;
+- \`spectral.py\`: candidate eigenvalue bracket generation used by the interval driver;
+- \`times.py\`: optional inverse-Laplace cross-check using de Hoog and Cohen.
+
+All four source files were replayed locally with Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, and mpmath 1.3.0 on Linux 6.18.64 x86_64, Intel Xeon Platinum 8573C, 5 logical CPUs, and 5.8 GiB memory.
+
+The replay passed:
+- all four exact-rational transform sign checks in \`verify.py\`;
+- isolation and Sturm ordering of all 120 modes in \`upper.py\`;
+- the short-time optical/Chernoff estimate;
+- all seven interval slabs and all three refined root brackets;
+- the late-time spectral tail bound \(6.6260030693\times10^{-6}<|d_\infty|\);
+- eight inverse-Laplace evaluations in \`times.py\), with de Hoog and Cohen agreeing within \(10^{-29}\).
+
+The three brackets are unchanged:
+\[
+\begin{aligned}
+0.013569414&<t_1<0.013569416,\\
+0.083737507&<t_2<0.083737510,\\
+0.596764946&<t_3<0.596764949.
+\end{aligned}
+\]
+
+Exact Git blob IDs, SHA-256 source fingerprints, input hash, native replay outputs, and environment data are recorded in \`EXACTLY_THREE_PROVENANCE_2026-12-08.json\`. The adjacent \`verify_replay_output_2026-12-08.txt\`, \`upper_replay_output_2026-12-08.txt\`, \`times_replay_output_2026-12-08.txt\`, and \`replay_environment_2026-12-08.json\` preserve the local native outputs and runtime record.

@@ -21,13 +21,72 @@ W(\lambda_1)=0,\qquad a(\lambda_1)-c(\lambda_1)=0,\qquad a(\lambda_2)=c(\lambda_
 \]
 第一模两壁等振幅；第二模在中点有它唯一的节点。谱索引通过分层 Sturm 节点数核对；对第二模使用每个半区间的第一 Robin–Dirichlet 零点，避免把界面节点重复计算。第三模系数 \(c_3\simeq-0.0123902982552\)。
 
-### 局部坐标
+### 局部坐标与满秩证明
 
-\(d\) 对 \(B\) 的导数非零。就打平面而言，先用 \(W(\lambda_1)=0\) 和 \(c(\lambda_2)=0\) 消去两个简单根；四元雅可比非退化意味着 \(a(\lambda_1)-c(\lambda_1)\) 和 \(a(\lambda_R)\) 在 \((h,\kappa)\) 中独立，\(\lambda_R\) 为右半区间 Robin–Dirichlet 本征值。前一差值与 \(c_1\) 的微分成非零比例。第二模处，对 \(W=0\) 微分，令 \(Q=a(\lambda_R)\)，则全区间本征根处的中点值的微分为
+写 \(B=D_2\)。模型的两侧阻力为
 \[
-{\rm d}a_{\rm eig}=\frac{b\,c_\lambda}{W_\lambda}\,{\rm d}Q .
+\mathcal R_L=\frac1\kappa+\frac h4+\frac{1/2-h}{B},
+\qquad
+\mathcal R_R=\frac1\kappa+\frac12,
+\qquad
+d_\infty=\frac{\mathcal R_R-\mathcal R_L}
+{\mathcal R_R+\mathcal R_L}.
 \]
-比例非零，因为两侧节点处通量非零，两类本征根都简单；且第二模在两个壁面异号，故 \(c_2\) 的微分与 \({\rm d}a_{\rm eig}\) 成非零比例。于是 \((d,c_1,c_2)\) 是三维局部坐标。
+在静态打平面上
+\[
+B=B_*(h)=\frac{1/2-h}{1/2-h/4},
+\qquad
+\left.\partial_Bd_\infty\right|_*
+=\frac{1/2-h_*}{B_*^2(\mathcal R_L+\mathcal R_R)}>0.
+\]
+故 \(B\) 给出横向于静态打平面的独立方向。
+
+从左右 Robin 壁面分别归一化传播到源点，记左侧中点值和向内通量为 \(a(\lambda),b(\lambda)\)，右侧为 \(c(\lambda),e(\lambda)\)。全区间特征函数为
+\[
+W(\lambda)=a(\lambda)e(\lambda)+b(\lambda)c(\lambda).
+\]
+区间 Krawczyk 系统为
+\[
+\bigl(W(\lambda_1),\
+a(\lambda_1)-c(\lambda_1),\
+a(\lambda_2),\
+c(\lambda_2)\bigr)=0,
+\]
+变量为 \((h,\kappa,\lambda_1,\lambda_2)\)。半径 \(10^{-58}\) 的 Krawczyk 包含检验同时认证该系统 Jacobian 非奇异。由于 \(W_\lambda(\lambda_1)\ne0\) 且右半区间根满足 \(c_\lambda(\lambda_2)\ne0\)，消去两个简单谱根后，静态打平面上的两个约化函数
+\[
+\chi_1=a(\lambda_1)-c(\lambda_1),
+\qquad Q=a(\lambda_R),\quad c(\lambda_R)=0,
+\]
+关于 \((h,\kappa)\) 的 \(2\times2\) Jacobian 仍非奇异。
+
+第一本征函数在源点严格为正；其左右壁值相等恰对应 \(\chi_1=0\)。由
+\[
+c_1=\frac{\kappa}{\lambda_1}
+\phi_1(1/2)[\phi_1(0)-\phi_1(1)]
+\]
+可知在临界点 \(dc_1\) 与 \(d\chi_1\) 成非零比例。
+
+第二模在源点有节点，且两壁本征函数值异号。为把右半区间根 \(Q\) 与全区间第二模的源点振幅联系起来，令 \(\lambda_R\) 满足 \(c(\lambda_R)=0\)，令 \(\lambda_{\rm eig}\) 为邻近的全区间根 \(W(\lambda_{\rm eig})=0\)。在临界点 \(a=c=0\)，
+\[
+W_\lambda=a_\lambda e+b c_\lambda.
+\]
+沿参数微分全区间根条件，得到
+\[
+\boxed{
+d\,a(\lambda_{\rm eig})
+=\frac{b\,c_\lambda}{W_\lambda}\,dQ.
+}
+\]
+比例因子非零，因为界面节点处通量 \(b\ne0\)，半区间根简单 \(c_\lambda\ne0\)，全区间本征值简单 \(W_\lambda\ne0\)。而 \(c_2\) 是源点振幅乘以非零壁值差的谱系数，所以 \(dc_2\) 与 \(dQ\) 成非零比例。由此 \(dc_1,dc_2\) 在静态打平面上的限制线性独立。
+
+结合 \(\partial_Bd_\infty\ne0\)，得到
+\[
+\boxed{
+\operatorname{rank}D_{(B,h,\kappa)}
+(d_\infty,c_1,c_2)=3.
+}
+\]
+因此 \((d_\infty,c_1,c_2)\) 构成临界点附近的 \(C^1\) 局部坐标。
 
 ## 晚期下限：构造恰好三个指定的渐近交叉时刻
 

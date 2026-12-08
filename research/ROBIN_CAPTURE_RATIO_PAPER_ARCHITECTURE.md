@@ -1,3 +1,5 @@
+> **Status update (2026-12-08):** This earlier architecture note predates the completed six-dimensional Q1 extension. The current manuscript scope and evidence ledger are maintained in [Q1_RESEARCH_SYNTHESIS_AND_PAPER_MAP_2026-12-08.md](Q1_RESEARCH_SYNTHESIS_AND_PAPER_MAP_2026-12-08.md). The paper now combines the exact-one central benchmark theorem with the Q1-uniform at-most-two-crossings theorem. Numerical acceptance is recorded in Q1_GLOBAL_AT_MOST_TWO_CROSSINGS_MANIFEST.json on the theory/parameter-sensitivity-theorems-2026-12-06 branch. This note is retained as historical design context.
+
 # Paper architecture: at most two capture-order crossings in a three-layer Fick–Robin system
 
 ## 1. Paper scope and benchmark
