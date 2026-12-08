@@ -71,3 +71,16 @@ The coupling and tail inequalities are analytic. The long-double CDF arithmetic 
 ## Reproduction
 
 The calculations were run locally in the ChatGPT Linux environment, not with GitHub Actions. The frozen manuscript and submission files were not modified.
+
+
+## First-factor T1 interval certificate (2026-12-09)
+
+The 3200-mode conditional-spectrum interval isolation and the two CDF sign enclosures are complete. See:
+
+- `FIRST_FACTOR_T1_INTERVAL_CERTIFICATE_2026-12-09.md`
+- `spectrum_intervals_3200_summary.json`
+- `cdf_sign_certificate_3200.json`
+- `verify_first_factor_3200_spectrum.py`
+- `cdf_longdouble_3200.cpp`
+
+The first-factor T1 contribution is certified to have exactly one strict positive-to-negative crossing. Its infinite-spectrum crossing location remains a numerical estimate; the certificate proves the crossing count and direction.
