@@ -78,13 +78,12 @@ The sign of the third-mode term under \(\mathcal P_3\) is consistent with \(c_3<
 
 ## 5. Remaining independent-review items
 
-The following are the next bounded review targets:
+The author-side audit of the finite-three benchmark, two-layer obstruction, Q1 six-dimensional theorem, and S10--S12/S18 proof interfaces is complete at the stated level. The remaining independent-review work is:
 
-1. Finite-three benchmark: independently inspect the Sturm index ledger, seven interval slabs, root brackets, late tail, and dual inverse-Laplace checks.
-2. Two-layer obstruction: inspect the transfer-matrix characteristic derivative, the uniform lower bound on \(N_n\), and the mixed modal-coefficient derivative estimate leading to the Gaussian tail.
-3. Q1 six-dimensional theorem: inspect the 19-check manifest and its panel-to-theorem mapping; the original interval certificate remains the numerical authority.
+1. Obtain an external reviewer to inspect the integrated proof chain and the exact-source manuscript.
+2. If a single-repository release archive is required, add the 3 MB Q1 native-data bundle currently held in the persistent Library to a GitHub release or another repository-attached archive.
 
-No current finding invalidates the integrated results reviewed in Sections S10--S12 or S18. The remaining items are separate verification tasks, not blockers to the already completed exact-source LaTeX/PDF acceptance.
+The numerical and mathematical checks already completed remain closed. Reopen them only if the external review identifies a concrete issue or new evidence changes a certificate.
 
 
 ## 6. Finite three-crossing benchmark
