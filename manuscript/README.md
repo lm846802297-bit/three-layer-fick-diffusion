@@ -11,17 +11,19 @@ This JPA manuscript integrates:
 4. a finite-time three-crossing benchmark;
 5. an early crossing plus two arbitrarily late reversals;
 6. three reversals all occurring after any prescribed cutoff;
-7. the general spectral-cancellation theorem and the two-layer obstruction.
+7. the general spectral-cancellation theorem and the two-layer obstruction;
+8. Robin local-time sensitivity, root-motion, principal-eigenvalue, and Duhamel interface/diffusivity identities.
 
 The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 
 ## Submission files
 
 - robin_capture_crossings.tex: integrated main manuscript.
-- robin_capture_crossings_supplement.tex: integrated Supplementary Material.
+- robin_capture_crossings_supplement.tex: integrated Supplementary Material, including parameter sensitivity and provenance.
 - robin_capture_crossings.bib: bibliography.
 - ../research/UNIFIED_CAPTURE_REVERSAL_THEORY_MAP_2026-12-08.md: authoritative theorem/evidence map.
 - ../research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json: source and output provenance ledger.
+- ../research/UNIFIED_CAPTURE_REVERSAL_MATH_AUDIT_2026-12-08.md: targeted proof-consistency audit.
 
 ## Build
 
@@ -30,7 +32,7 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
 
-The GitHub Actions workflow builds both PDFs on pull requests targeting main.
+The GitHub Actions workflow builds both PDFs on pushes to the unified manuscript branch and on pull requests targeting main. Latest successful build: run 47993924316; main PDF 15 pages, Supplementary Material 24 pages.
 
 ## Provenance policy
 
@@ -38,4 +40,11 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 
 ## Review status
 
-This is an integrated research draft. Full LaTeX compilation, PDF visual inspection, final citation/reference audit, and provenance recovery are submission gates. PR #10 remains the earlier Q1-only draft; PR #9 remains the separate Q1 evidence PR.
+- LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions.
+- PDF visual inspection and text extraction: passed; the provenance hash layout has been made line-breakable.
+- Main-manuscript citation keys: all 10 resolve in the bibliography; no duplicate bibliography keys.
+- Static label/reference/environment/brace checks: passed.
+- Local compilation was not run because the ChatGPT container could not retrieve the GitHub source; the successful GitHub Actions build is the current build record.
+- Remaining submission work: recover the finite-three executable driver package and historical runtime records where available, then obtain independent review of the integrated proof chain.
+
+PR #12 remains a Draft. PR #9 and PR #10 are preserved.
