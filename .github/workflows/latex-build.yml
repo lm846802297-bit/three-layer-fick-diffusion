@@ -23,17 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build main manuscript
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: robin_capture_crossings.tex
-          working_directory: manuscript
-          latexmk_use_lualatex: false
-
       - name: Build supplementary material
         uses: xu-cheng/latex-action@v3
         with:
           root_file: robin_capture_crossings_supplement.tex
+          working_directory: manuscript
+          latexmk_use_lualatex: false
+
+      - name: Build main manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: robin_capture_crossings.tex
           working_directory: manuscript
           latexmk_use_lualatex: false
 
