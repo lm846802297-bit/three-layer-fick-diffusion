@@ -9,15 +9,15 @@
       "timeout_minutes": 25
     },
     {
-      "name": "Build main manuscript with BibTeX",
-      "working_directory": "manuscript",
-      "run": "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex",
-      "timeout_minutes": 15
-    },
-    {
       "name": "Build supplementary material",
       "working_directory": "manuscript",
       "run": "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings_supplement.tex",
+      "timeout_minutes": 15
+    },
+    {
+      "name": "Build main manuscript with BibTeX",
+      "working_directory": "manuscript",
+      "run": "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex",
       "timeout_minutes": 15
     },
     {
