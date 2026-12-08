@@ -36,17 +36,19 @@ The earlier \(64/99\) value for the \(D_2\) component is incorrect and is supers
 - General spectral criterion and two-layer minimum: research/LATE_CROSSING_THEOREM.md.
 
 ## Parameter-theory source records
-The supplementary parameter-sensitivity section integrates the analytic records from branch theory/parameter-sensitivity-theorems-2026-12-06: ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md; ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md; ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md; ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md; ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md; ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md; ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md; and the corrected ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md. The corrected D2 normal component is 128/99 and the corresponding tie-chart derivative is 1024/33. The larger filtered-curvature persistence radius remains unevaluated; the paper's Q1 result continues to rely on its independent continuous-box certificate.
+The supplementary parameter-sensitivity section integrates the analytic records from branch theory/parameter-sensitivity-theorems-2026-12-06: ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md; ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md; ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md; ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md; ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md; ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md; ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md; and the corrected ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md. The corrected D2 normal component is 128/99 and the corresponding tie-chart derivative is 1024/33. The explicit Q1 box remains the continuous-box certified domain; the compact-curvature persistence route is reserved for a future quantitative extension once its finite derivative bound is enclosed.
 
 ## Reproducibility boundary
-No Q1 or exact-one roots, residues, or panels were recomputed for manuscript assembly. Late-pair/late-triple source and native-output hashes are in UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json. Historical hardware/package records absent from old outputs are marked missing, not inferred. The finite-three executable archive has been recovered and replayed locally; its source, input, outputs, and runtime are recorded. Historical runtime details for the older late-pair/triple runs remain absent.
+No Q1 or exact-one roots, residues, or panels were recomputed for manuscript assembly. Late-pair/late-triple source and native-output hashes are in UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json. Historical hardware and package-version metadata for the older late-pair and late-triple runs remain unrecorded in their native outputs. The finite-three executable archive has been recovered and replayed locally; its source, input, outputs, and runtime are recorded. Historical runtime details for the older late-pair/triple runs remain absent.
 
 ## Fixed acceptance criteria
 - [x] All core physical theorems integrated into the main manuscript.
 - [x] Q1 and late-time certificate descriptions integrated into Supplementary Material.
 - [x] Physical and auxiliary filtered zeros explicitly distinguished.
 - [x] Corrected static normal vector used.
-- [x] GitHub Actions run 47997728958 compiled both PDFs successfully (15-page main, 24-page Supplementary Material).
+- [x] Explicit epsilon/normal-displacement construction proves the early-plus-two-late crossing theorem.
+- [x] Robin-local-time crossing-time sensitivity signs are corrected and verified in the compiled supplement.
+- [x] GitHub Actions run 48002450989 compiled both PDFs successfully at head aa090b01dddaaf97f2b25f9d164f95d7a2da9d70 (15-page main, 25-page Supplementary Material); artifact SHA-256 89ff005ff8405c42688cb880a776dfc33856a66232910fb62fb43569ab46f90e.
 - [x] PDF visual inspection and text extraction; provenance hashes wrap within the page.
 - [x] Bibliography audit: all 10 main-text citation keys resolve; no duplicate bibliography keys.
 - [x] Static LaTeX checks: labels, references, environments, and braces pass.
