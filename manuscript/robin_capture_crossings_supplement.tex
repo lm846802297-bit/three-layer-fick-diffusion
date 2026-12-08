@@ -554,7 +554,16 @@ Thus \(w_t(0)=0\), \(w_t(t)=1\), and
 \[
 w_t'(u)=\frac{F_X(u)f_Z(t-u)}{F_T(t)}>0.
 \]
-In particular, \(w_t\) is increasing.
+In particular, \(w_t\) is increasing. The optical endpoint asymptotics give
+\[
+F_X(u)\asymp u^{-1/2}e^{-d_X^2/(4u)},\qquad
+\psi_X(u)=O(u^{-4}),\qquad \psi_X'(u)=O(u^{-5}),
+\]
+with \(h_X(u)=O(u^{-2})\) and \(h_X'(u)=O(u^{-3})\). For each fixed \(t>0\), the factor \(f_Z(t-u)\) is bounded as \(u\downarrow0\), so
+\[
+w_t(u)=O\!\left(u^{3/2}e^{-d_X^2/(4u)}\right).
+\]
+Consequently \(w_t(u)\psi_X(u)\to0\), \(w_t(u)h_X(u)\to0\), and the weighted derivatives \(w_t\psi_X'\) and \(w_t h_X'\) are absolutely integrable at the origin. Thus the boundary terms at \(u=0\) vanish in the following integration-by-parts identities.
 
 The convolution identities give
 \[
