@@ -1,0 +1,22 @@
+{
+  "status": "independent SciPy long-double recurrence lies inside all C++ outward intervals",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 5,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "longdouble_mantissa_bits": 64
+  },
+  "independent_cdf_values": {
+    "Fgrid_0p0244925_interval": "0.9211287093468228385",
+    "Fgrid_0p02505_interval": "0.92567088865541648836",
+    "Fgrid_0p0294925_interval": "0.95348384818309412357"
+  },
+  "contained_in_cpp_intervals": {
+    "Fgrid_0p0244925_interval": true,
+    "Fgrid_0p02505_interval": true,
+    "Fgrid_0p0294925_interval": true
+  }
+}
