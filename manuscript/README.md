@@ -42,7 +42,7 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 
 - LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions.
 - PDF visual inspection and text extraction: passed; the physical-interpretation subsection was inspected on main-manuscript pages 15-16.
-- Main-manuscript citation keys: all 10 resolve in the bibliography; no duplicate bibliography keys.
+- Main-manuscript citation keys: all 11 resolve in the bibliography; no duplicate bibliography keys.
 - Static label/reference/environment/brace checks: passed.
 - Local compilation was not run because the ChatGPT container could not retrieve the GitHub source; the successful GitHub Actions build is the current build record.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
