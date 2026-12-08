@@ -85,5 +85,20 @@
   "parameter_sensitivity_scope": {
     "integrated": "all-order Robin local-time derivatives; two-sided Laplace-measure log-convexity; crossing-root directions and Lipschitz stability; principal eigenvalue monotonicity and concavity; spectral modal sensitivities; Duhamel diffusivity and interface-shape derivatives",
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
+  },
+  "latest_build": {
+    "workflow_run_id": 47993924316,
+    "head_sha": "8ff08004dea80d31b248d99cf4632fc5c7a40f85",
+    "conclusion": "success",
+    "artifact_id": 16138525821,
+    "artifact_sha256": "cb6ebba31b72658452f517d38c3b218233b6f49a175be81c6e6c6c64c0111805",
+    "main_pdf_pages": 15,
+    "supplement_pdf_pages": 24,
+    "visual_inspection": "passed",
+    "text_extraction": "no unresolved citation or reference markers found"
+  },
+  "local_build": {
+    "status": "not run",
+    "reason": "ChatGPT container could not retrieve GitHub source files; remote GitHub Actions build completed successfully"
   }
 }
