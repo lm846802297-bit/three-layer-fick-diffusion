@@ -1211,6 +1211,116 @@ A general one-sign-change variation-diminishing theorem for arbitrary positive \
 
 Reproduction package: `research/common-kernel-density-shape/`.
 
+## 17. Rigorous sign of the physical late-time tail
+
+The exact identity
+\[
+\Delta(t)=-P(\kappa*G)(t),\qquad G=F_L-F_R,
+\]
+allows the eventual physical sign to be determined from one exponential moment of \(G\).
+
+Let \(\lambda_1\) be the first full Robin--Robin eigenvalue. The first pole of
+\[
+\widehat\kappa(p)=\prod_{n\ge1}\frac{1+p/\mu_n}{1+p/\lambda_n}
+\]
+is simple at \(p=-\lambda_1\), with residue
+\[
+A_1=\lambda_1\left(1-\frac{\lambda_1}{\mu_1}\right)
+\prod_{n\ge2}
+\frac{1-\lambda_1/\mu_n}{1-\lambda_1/\lambda_n}>0.
+\]
+The next pole is at \(-\lambda_2\), so the common-delay density has the dominant tail
+\[
+\kappa(t)\sim A_1e^{-\lambda_1t}.
+\tag{45}
+\]
+
+The exponential moment of the residual CDF difference is
+\[
+\widehat G(-\lambda_1)
+=\int_0^\infty e^{\lambda_1t}G(t)\,dt
+=\frac{M_L(\lambda_1)-M_R(\lambda_1)}{-\lambda_1},
+\tag{46}
+\]
+where
+\[
+M_L(\lambda_1)=
+\frac{1-\lambda_1/r_1}{1-\lambda_1/\ell_1},
+\qquad
+M_R(\lambda_1)=
+\prod_{n\ge2}
+\frac{1-\lambda_1/\ell_n}{1-\lambda_1/r_n}.
+\]
+
+The sign \(M_L>M_R\) can be proved without evaluating the infinite product. The right conditional problem is a constant-coefficient interval of optical length \(\mathcal L_R=1/2\), Dirichlet at the source and Robin at the outer endpoint. Robin--Neumann eigenvalue monotonicity gives
+\[
+r_n\ge \left(\frac{(n-\tfrac12)\pi}{\mathcal L_R}\right)^2
+=4\pi^2(n-\tfrac12)^2.
+\]
+For \(n\ge2\), since \(\ell_n>r_n>\lambda_1\),
+\[
+\begin{aligned}
+\log M_R
+&=\sum_{n\ge2}
+\log\left[
+1+\frac{\lambda_1(1/r_n-1/\ell_n)}
+{1-\lambda_1/r_n}
+\right]\\
+&\le
+\frac{\lambda_1}{1-\lambda_1/r_2}
+\sum_{n\ge2}\frac1{r_n}\\
+&\le
+\frac{\lambda_1}{1-\lambda_1/(9\pi^2)}
+\frac{\frac{\pi^2}{2}-4}{4\pi^2}.
+\end{aligned}
+\tag{47}
+\]
+Using the certified first-mode bounds
+\[
+\lambda_1<5.852,\quad
+\ell_1<14.2331,\quad
+r_1>20.9567,\quad
+\lambda_1>5.8515,
+\]
+gives
+\[
+\boxed{\log M_R<0.148342,\qquad
+M_R<1.15991,\qquad
+M_L>1.22398.}
+\tag{48}
+\]
+Thus
+\[
+\boxed{\widehat G(-\lambda_1)<0.}
+\tag{49}
+\]
+
+Combining (45)--(49), with the exponential-moment dominated-convergence condition supplied by the same spectral gap, yields
+\[
+(\kappa*G)(t)\sim
+A_1\widehat G(-\lambda_1)e^{-\lambda_1t}<0,
+\]
+and therefore
+\[
+\boxed{\Delta(t)>0\quad\text{for all sufficiently large }t.}
+\tag{50}
+\]
+At short times \(G(t)>0\) and \(\kappa>0\), so \(\kappa*G>0\) and \(\Delta(t)<0\). Hence the physical cumulative-capture difference has at least one sign change, with its initial and final signs now established analytically.
+
+A 100-mode numerical evaluation gives
+\[
+M_L=1.22399035,\quad M_R^{(100)}=1.06840042,\quad
+\widehat G(-\lambda_1)\approx-0.02658960,
+\]
+\[
+A_1^{(100)}\approx6.31067573,\qquad
+-P A_1^{(100)}\widehat G(-\lambda_1)
+\approx+0.08389916P.
+\]
+These numerical values illustrate the rigorous sign result; the proof of (48) uses the analytic eigenvalue lower bound and certified first-mode intervals, not the truncated product.
+
+This determines the late-time sign, but does not alone exclude additional intermediate crossings. The remaining task is a one-turning variation theorem for the specific convolution \(\kappa*G\), using the one-sign-change structure of \(G\), the dominant-pole sign, and the special spectral form of \(\kappa\).
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
