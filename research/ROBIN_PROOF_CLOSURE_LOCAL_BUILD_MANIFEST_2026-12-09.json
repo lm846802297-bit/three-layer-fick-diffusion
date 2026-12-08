@@ -1,10 +1,10 @@
 {
-  "artifact": "Exact-source local LaTeX build provenance for the proof-closure manuscript",
-  "built_at_utc": "2026-12-08T18:25:58Z",
+  "artifact": "Exact-source local LaTeX build and targeted proof-review provenance",
+  "built_at_utc": "2026-12-08T18:33:10Z",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "revision/proof-closure-2026-12-08",
-    "commit": "f85ba9a91233272c2e26689955916da1f83512e4",
+    "commit": "7db0620b556d76577dcf9b38aa341c70c111f9d5",
     "exact_git_blob_match": true,
     "files": [
       {
@@ -15,9 +15,9 @@
       },
       {
         "path": "manuscript/robin_capture_crossings_supplement.tex",
-        "git_blob_sha1": "4ee99b678dbe125c08c8f83fed2bcd619c9f063f",
-        "sha256": "f43f909280d4c8cd77b2e581188d130a408cfcee6bdc6e0cbbced087d491b46a",
-        "bytes": 90953
+        "git_blob_sha1": "301bc7bf652c9e0e165e1014de9bfd3f4eac6d4a",
+        "sha256": "6c50563f638fce3354270a0897c6eed4e386adea1a92dfa1b1df7779bff2a949",
+        "bytes": 91910
       },
       {
         "path": "manuscript/robin_capture_crossings.bib",
@@ -54,14 +54,14 @@
         "pages": 20,
         "page_size": "A4",
         "bytes": 314765,
-        "sha256": "0d883af443ff4ada8efec543d73468afbddf06debfa9a462fe281518d57323e8"
+        "sha256": "d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7"
       },
       {
         "path": "robin_capture_crossings_supplement.pdf",
         "pages": 36,
         "page_size": "A4",
-        "bytes": 420132,
-        "sha256": "1ba9c9d7c478df34faa4b3bb1acb8e91db20e84b85bb843305f1bb146447b296"
+        "bytes": 421976,
+        "sha256": "10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590"
       }
     ]
   },
@@ -91,7 +91,7 @@
         "line 1325",
         "line 1573"
       ],
-      "warning_scope": "All warnings are in the guide or earlier S-sections; none is in the new S5 weighted derivation, S18, or S19."
+      "warning_scope": "All warnings are in the guide or earlier S-sections; none is in the S5 weighted derivation, the revised S18 multiplicity argument, or S19."
     },
     "cross_references": [
       {
@@ -133,7 +133,7 @@
         35,
         36
       ],
-      "result": "S5 weighted identities, optical-endpoint integrability and boundary-term justification, interval bounds, and scalar criterion are legible. S18 crossing-count proof and S19 summary are legible. Main Theorem 8.2 and its S18 cross-reference are legible. No new-section layout warnings."
+      "result": "S5 weighted identities and endpoint integrability, revised S18 multiplicity/Rolle argument, crossing classification, and S19 summary are legible. Main Theorem 8.2 and the S18 cross-reference are legible. No new-section layout warnings."
     },
     "reused_certificates": {
       "q1_six_dimensional": "PR #9 original 19-check certification retained",
@@ -141,7 +141,14 @@
       "late_scalar": "D(0.035)>16.6704063459 reused",
       "local_time_root_stability": "Existing theorem and provenance reused"
     },
-    "s5_boundary_integrability": "The optical endpoint asymptotics imply F_X(u)~u^(-1/2)exp(-d_X^2/(4u)), psi_X=O(u^-4), psi_X'=O(u^-5), h_X=O(u^-2), h_X'=O(u^-3), and w_t(u)=O(u^(3/2)exp(-d_X^2/(4u))); hence the integration-by-parts boundary terms vanish and the weighted derivatives are integrable."
+    "s5_boundary_integrability": "The optical endpoint asymptotics imply F_X(u)~u^(-1/2)exp(-d_X^2/(4u)), psi_X=O(u^-4), psi_X'=O(u^-5), h_X=O(u^-2), h_X'=O(u^-3), and w_t(u)=O(u^(3/2)exp(-d_X^2/(4u))); hence the integration-by-parts boundary terms vanish and the weighted derivatives are integrable.",
+    "targeted_independent_review": {
+      "scope": "S18 one-dimensional crossing-count theorem and its interface with the main Theorem 8.2.",
+      "finding": "The earlier S18 argument counted distinct zeros only, while the theorem also asserted simplicity. The one-lobe certificate implies that r_{kappa_R}=1 has at most two roots counted with multiplicity (two simple roots, one double root at the nondegenerate maximum, or none).",
+      "correction": "Rewrote the two-stage Rolle argument using F(0)=F'(0)=0 and H(0)=0. The result bounds the total multiplicity of all positive-time zeros of Delta_cap by two. Since the first crossing is certified simple, all positive-time zeros are simple and the kappa_R>=4 case excludes an additional tangency.",
+      "status": "Corrected and recompiled from exact GitHub source.",
+      "recomputation": "No spectral roots, residues, parameter panels, or interval certificates were recomputed."
+    }
   },
   "artifacts_directory": "/mnt/data/robin-exact-build-03c161",
   "related_certificates": {
