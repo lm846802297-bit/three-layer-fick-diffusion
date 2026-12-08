@@ -83,32 +83,32 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48043082064,
-    "workflow_run_number": 250,
-    "head_sha": "0ba4a40aa6ff9431645905e295aa19ea5ea3452f",
+    "workflow_run_id": 48047186571,
+    "workflow_run_number": 252,
+    "head_sha": "cc022972cf7d2c3632a397a541451d57a709d076",
     "conclusion": "success",
-    "artifact_id": 16160380162,
-    "artifact_zip_sha256": "55d48ee3dd1cae4c2b6216379332f0037d4ae5fa4a8b324a7dfa54ef66de42e9",
-    "main_pdf_sha256": "8a0ade68e726f3042cdd5f7b46d684ffb48285a143870f87b42fdcdf3172f0f4",
-    "supplement_pdf_sha256": "b4b16fe54d99bdc521852840d3445783e3420f0b2dff5e530b82597eae957c8d",
+    "artifact_id": 16162190443,
+    "artifact_zip_sha256": "5d343d56c47b7dad7ff2b47500f1f29b0aa541fc91890557dcbafc5803fd92d2",
+    "main_pdf_sha256": "b37ba666e4b8a8960cd7dd153914496e7a044b700b1d59c506354cb2a7b81cc8",
+    "supplement_pdf_sha256": "42f24aca07e1734dd8ec64fdfe4ff2c43224f8f5dadf9bfc2f7c1775f0dbe831",
     "main_pdf_pages": 20,
     "supplement_pdf_pages": 31,
     "page_size": "A4",
-    "text_extraction": "passed; no unresolved ?? markers in either PDF; all S1-S18 section headings present in order",
+    "text_extraction": "passed; no unresolved ?? markers or undefined citation/reference placeholders in final PDFs; S1-S18 headings present",
     "cross_document_links": {
       "expected": 14,
       "verified": 14,
       "unresolved": 0,
-      "mechanism": "xr-hyper externaldocument; launch actions target robin_capture_crossings_supplement.pdf named section anchors",
-      "target_check": "all 14 remote-GoTo links resolve to named destinations in the companion PDF"
+      "mechanism": "xr-hyper externaldocument links encoded as external-file launch annotations with named-destination fragments",
+      "target_check": "all 14 links target robin_capture_crossings_supplement.pdf and each section.N destination exists in the companion PDF name tree"
     },
     "supplement_sections": {
       "expected": 18,
       "verified": 18,
       "numbering": "S1-S18 in order"
     },
-    "visual_inspection": "passed. Supplementary page 17 (S10 late-pair proof after removal of program references) and page 30 (S18 numerical-verification summary) inspected; mathematical displays and table are legible with no clipping or overflow.",
-    "artifact_download": "robin-manuscript-pdfs-run250.zip; downloaded ZIP SHA-256 independently matches the GitHub artifact digest"
+    "visual_inspection": "passed. Main PDF pages 1-2 (revised abstract and literature-led introduction) visually inspected; Supplementary Material page 31 numerical-verification table retained and visually checked in the immediately preceding identical supplement build.",
+    "artifact_download": "robin-manuscript-pdfs-run252.zip; downloaded ZIP SHA-256 independently matches GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -265,7 +265,7 @@
     "status": "author-side proof integration complete; ready for independent mathematical review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "PR #12 remains open; merge to main remains gated on independent reviewer sign-off. The current PDF package is the run #250 manuscript-style cleanup build."
+    "note": "PR #12 remains open; merge to main remains gated on independent mathematical review. Current submission PDFs are from run #252."
   },
   "filtered_response_zero_count": {
     "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
@@ -281,7 +281,7 @@
     "status_note": "general criterion; model-specific factorization and curvature hypotheses are verified in the three-layer application"
   },
   "supplement_structure": {
-    "status": "S1-S18 numbering, stable labels and cross-document references preserved; S18 is a concise numerical-verification summary and executable-file names are kept out of the mathematical exposition",
+    "status": "S1-S18 numbering and cross-document references preserved; S18 is a concise numerical-verification summary; no repository/archive/runtime metadata appears in the manuscript or supplement",
     "relation": "proof-and-certification companion to the main article; not a second independent paper",
     "sections": {
       "S1-S2": "half-interval spectra, Green function, Wronskian normalization, exact spectral factorization",
@@ -302,9 +302,9 @@
       "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
       "status": "14/14 links verified against the corresponding S-section named destinations in the final companion PDF"
     },
-    "latest_ci_run": 48043082064
+    "latest_ci_run": 48047186571
   },
-  "latest_build_status": "success: final manuscript-style cleanup compiled and visually inspected; no repository-specific code or runtime records remain in the mathematical exposition",
+  "latest_build_status": "success: literature-led problem framing and precise cumulative-capture definitions compiled; archive-style language scan is clean across both manuscript PDFs",
   "proof_integration_revision": {
     "date": "2026-12-08",
     "status": "integrated, compiled and visually inspected; GitHub Actions run #246 passed",
@@ -355,7 +355,7 @@
   },
   "manuscript_style_revision": {
     "date": "2026-12-08",
-    "status": "completed, compiled, text-extracted and visually inspected; final LaTeX build #250 passed",
+    "status": "completed, compiled, text-extracted and visually inspected; final LaTeX build #252 passed",
     "changes": {
       "S18": "replaced the source/hash/runtime inventory with a concise table of five principal results, their verification methods and conclusions",
       "finite_three_crossing": "retained the benchmark parameters, seven-interval sign partition, three root brackets and late-time tail bound; removed the program inventory and machine/runtime replay narrative",
@@ -367,11 +367,78 @@
     "archival_policy": "Detailed source files, input/output data, hashes, native outputs and runtime records remain in the research repository and are supplied as computational material; they are not reproduced in the manuscript text.",
     "main_manuscript_unchanged": true,
     "supplement_blob_sha": "24db59884f7aedd4d1af85c69c202069249179b6",
-    "compiled_source_commit": "0ba4a40aa6ff9431645905e295aa19ea5ea3452f",
-    "build_run_id": 48043082064,
-    "build_run_number": 250,
-    "main_pdf_sha256": "8a0ade68e726f3042cdd5f7b46d684ffb48285a143870f87b42fdcdf3172f0f4",
-    "supplement_pdf_sha256": "b4b16fe54d99bdc521852840d3445783e3420f0b2dff5e530b82597eae957c8d",
-    "artifact_zip_sha256": "55d48ee3dd1cae4c2b6216379332f0037d4ae5fa4a8b324a7dfa54ef66de42e9"
+    "compiled_source_commit": "cc022972cf7d2c3632a397a541451d57a709d076",
+    "build_run_id": 48047186571,
+    "build_run_number": 252,
+    "main_pdf_sha256": "b37ba666e4b8a8960cd7dd153914496e7a044b700b1d59c506354cb2a7b81cc8",
+    "supplement_pdf_sha256": "42f24aca07e1734dd8ec64fdfe4ff2c43224f8f5dadf9bfc2f7c1775f0dbe831",
+    "artifact_zip_sha256": "5d343d56c47b7dad7ff2b47500f1f29b0aa541fc91890557dcbafc5803fd92d2"
+  },
+  "literature_gap_revision": {
+    "date": "2026-12-08",
+    "status": "integrated and compiled",
+    "focus": "zero structure of the time-dependent difference of cumulative captures at two partially reactive boundaries",
+    "literature_groups": [
+      "exact transient permeation and lead/lag analysis in bilayer composites",
+      "generalized master equations and first-passage statistics in partitioned spaces",
+      "renewal and transfer-matrix formulations for multilayer diffusion",
+      "joint boundary-local-time distributions for multiple targets",
+      "competitive first-passage splitting probabilities for two targets"
+    ],
+    "new_reference": {
+      "key": "Dolgushev2025",
+      "doi": "10.1126/sciadv.adp2386",
+      "journal": "Science Advances",
+      "volume": 11,
+      "issue": 12,
+      "article": "eadp2386",
+      "crossref_status": "verified"
+    },
+    "corrected_reference": {
+      "key": "Grebenkov2020",
+      "old_doi": "10.1088/1742-5468/abbb6e4",
+      "corrected_doi": "10.1088/1742-5468/abb6e4",
+      "crossref_status": "verified"
+    },
+    "problem_statement": "determine the number and parameter dependence of positive zeros of the cumulative-capture difference, and construct multiple crossings at arbitrarily late times",
+    "methods": "first-mode filtered-response strict-log-concavity and Rolle zero counting; rank-controlled low-mode spectral cancellation with Chebyshev interpolation",
+    "main_manuscript_blob_sha": "3e164652caf8f9b553d637bc53335c9c9b5eae18",
+    "final_main_blob_sha": "3e164652caf8f9b553d637bc53335c9c9b5eae18",
+    "supplement_blob_sha": "9f9015fa20028054875440610d129486c5a8d4ea",
+    "bibliography_blob_sha": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
+    "final_abstract_blob_sha": "3e164652caf8f9b553d637bc53335c9c9b5eae18"
+  },
+  "archive_language_audit": {
+    "date": "2026-12-08",
+    "status": "passed",
+    "files": [
+      "manuscript/robin_capture_crossings.tex",
+      "manuscript/robin_capture_crossings_supplement.tex",
+      "run252 main PDF",
+      "run252 Supplementary Material PDF"
+    ],
+    "scan_terms": [
+      "GitHub",
+      "repository",
+      "commit",
+      "SHA-256",
+      "hash",
+      "native output",
+      "provenance",
+      "runtime",
+      "hardware",
+      "software version",
+      "replay",
+      "driver",
+      "source file",
+      "executable package",
+      "output.txt",
+      "program filenames"
+    ],
+    "main_source_hits": 0,
+    "supplement_source_hits": 0,
+    "main_pdf_hits": 0,
+    "supplement_pdf_hits": 0,
+    "note": "Detailed executable programs, data, hashes, native outputs and runtime records remain in the research archive, outside the paper."
   }
 }

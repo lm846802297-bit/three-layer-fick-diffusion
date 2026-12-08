@@ -202,3 +202,50 @@ Both PDFs are A4.
 ### Review status
 
 The manuscript-style revision and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision. The Journal of Statistical Physics manuscript remains separate and unchanged.
+
+
+## Literature-led introduction and final archive-language audit — run #252 (2026-12-08)
+
+This build supersedes run #250. The abstract and Introduction now begin with the literature on transient layered diffusion, partitioned-space first-passage, multiple boundary local times, and competitive splitting probabilities. They identify the open mathematical question as the zero structure of the finite-time cumulative-capture difference, then introduce the two methods developed in the paper: first-mode filtered-response log-concavity and rank-controlled spectral cancellation.
+
+The bibliography adds Dolgushev et al. (2025), *Science Advances* **11**(12), eadp2386, DOI \`10.1126/sciadv.adp2386\`, and corrects the Grebenkov (2020) DOI to \`10.1088/1742-5468/abb6e4\`. Both records were checked against Crossref.
+
+A source and PDF text scan of the main manuscript and Supplementary Material found **zero** remaining GitHub/repository/archive/provenance/hash/runtime/driver/source-file references. The computational programs and full provenance remain in the research archive and are kept outside the manuscript.
+
+**Compiled source commit:** \`cc022972cf7d2c3632a397a541451d57a709d076\`
+
+| Source | Git blob SHA |
+|---|---|
+| \`manuscript/robin_capture_crossings.tex\` | \`3e164652caf8f9b553d637bc53335c9c9b5eae18\` |
+| \`manuscript/robin_capture_crossings_supplement.tex\` | \`9f9015fa20028054875440610d129486c5a8d4ea\` |
+| \`manuscript/robin_capture_crossings.bib\` | \`79f8f80b9cce902b437e4f0c44e92317d6c4dd3b\` |
+
+### Build and PDF fingerprints
+
+- GitHub Actions run: **#252**, ID \`48047186571\`
+- Conclusion: **success**
+- Artifact ID: \`16162190443\`
+- Artifact ZIP SHA-256: \`5d343d56c47b7dad7ff2b47500f1f29b0aa541fc91890557dcbafc5803fd92d2\`
+
+| Document | Pages | SHA-256 |
+|---|---:|---|
+| Main manuscript | 20 | \`b37ba666e4b8a8960cd7dd153914496e7a044b700b1d59c506354cb2a7b81cc8\` |
+| Supplementary Material | 31 | \`42f24aca07e1734dd8ec64fdfe4ff2c43224f8f5dadf9bfc2f7c1775f0dbe831\` |
+
+Both PDFs are A4. All S1–S18 headings are present in order.
+
+### Acceptance checks
+
+- [x] Abstract poses the cumulative-capture reversal question and identifies the zero-structure gap.
+- [x] Introduction connects prior literature to the precise unresolved problem and then develops the two methods used to solve it.
+- [x] Dolgushev et al. (2025) and the corrected Grebenkov (2020) DOI are present in the bibliography.
+- [x] No GitHub/repository/archive/provenance/hash/runtime/program-inventory text remains in the main manuscript or Supplementary Material.
+- [x] S18 remains a concise numerical-verification table.
+- [x] Main manuscript: 20 pages; Supplementary Material: 31 pages.
+- [x] All **14/14** external-document launch links target the companion PDF and their named section destinations exist in its destination name tree.
+- [x] No unresolved \`??\` markers occur in either PDF.
+- [x] The new abstract and literature-led Introduction were visually inspected.
+
+### Review status
+
+The literature framing, archive-language cleanup, and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision.
