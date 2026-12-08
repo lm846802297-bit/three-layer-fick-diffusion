@@ -83,22 +83,21 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48006556104,
-    "workflow_run_number": 175,
-    "head_sha": "68cab12f575ef0f2ba474c60bfc9c2ccbc47e49c",
+    "workflow_run_id": 48011619432,
+    "workflow_run_number": 216,
+    "head_sha": "677b8e44bb494dae23e4a4cfefb1e069f9a4eae1",
     "conclusion": "success",
-    "artifact_id": 16144002057,
-    "artifact_sha256": "5836544b573e13b3f7818554bfd6f804d08951506219ff07a5952b55b1ff01e7",
+    "artifact_id": 16146470804,
+    "artifact_sha256": "a62f649ab8160ccde6033f849584c8e0669ccc39b0f2490057692780ad3e0122",
     "main_pdf_pages": 17,
-    "supplement_pdf_pages": 25,
-    "visual_inspection": "passed. Main manuscript pages 15-16 inspected. The physical-interpretation subsection, finite-time allocation equations, instantaneous flux identity, equal-resistance benchmark crossing, dimensional time conversion, branch-resistance allocation, and local parameter sensitivity equation are legible with no clipping or overflow. The main PDF references continue cleanly onto page 17.",
-    "text_extraction": "passed; the new physical application subsection and equations are present in the compiled PDF. Static LaTeX label/reference/environment/brace and bibliography-key checks pass.",
-    "artifact_download": "robin-manuscript-physical-applications.zip; SHA-256 independently checked against the GitHub artifact digest",
-    "status": "fresh build pending after expanded spectral and two-layer proofs, total-yield observable, and membrane reference"
+    "supplement_pdf_pages": 28,
+    "visual_inspection": "passed. Main manuscript pages 15-16 inspected for the finite-time yield/allocation observables, flux identities, dimensional crossing-time conversion, branch-resistance allocation, and bilayer membrane citation. Supplementary Material pages 18-19 inspected for the explicit spectral-gap/Lipschitz assumptions, necessity and sufficiency proof, large-T parameter construction, and P_m upper bound; pages 20-21 inspected for the two-layer characteristic derivative and uniform modal-tail proof. No clipping or overflow observed.",
+    "text_extraction": "passed; all 11 main-text citation keys resolve, no duplicate bibliography keys, no unresolved cross-references, no duplicate labels, balanced environments and braces.",
+    "artifact_download": "robin-final-spectral-proof.zip; SHA-256 independently checked against the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
-    "reason": "ChatGPT container could not retrieve GitHub source files; remote GitHub Actions build completed successfully"
+    "reason": "A direct Git clone from the ChatGPT Linux container failed because github.com could not be resolved by the container network. The GitHub Actions build completed successfully."
   },
   "finite_three_replay": {
     "provenance_file": "research/EXACTLY_THREE_PROVENANCE_2026-12-08.json",
@@ -183,7 +182,7 @@
       "allocation_difference_rate": "Delta_cap'(t)=j_L(t)-j_R(t)"
     },
     "application_interpretation": "two-sided reactive membranes and porous catalytic layers",
-    "status": "integrated with finite-time yield and membrane literature context; latest build pending",
+    "status": "compiled and visually inspected; total capture yield, allocation fractions, sum/difference flux identities, physical time conversion, branch resistances, and bilayer membrane literature context included",
     "design_objective": "joint finite-time yield C(t_op) and allocation Phi_L(t_op)",
     "literature_context": {
       "citation_key": "TranMeldonSontag2021",
@@ -192,7 +191,7 @@
     }
   },
   "spectral_cancellation_audit": {
-    "status": "expanded in main text and Supplementary Material",
+    "status": "expanded and compiled; first m+1 spectral gaps, local Lipschitz continuity of lambda_0 through lambda_m, C1 rank-m coefficient map, and uniform polynomial tail assumptions stated explicitly",
     "assumptions": [
       "C1 rank-m coefficient map",
       "continuity of finite spectral data",
@@ -203,7 +202,7 @@
     "proof": "necessity by successive weighted Rolle reductions; sufficiency by inverse-function theorem, exponentially scaled low-mode coefficients, Chebyshev interpolation, and uniform C1 spectral-tail convergence; explicit P_m upper bound"
   },
   "two_layer_minimality_audit": {
-    "status": "full proof integrated into Supplementary Material",
+    "status": "full proof integrated and compiled; characteristic derivative, scaled transfer matrices, mixed coefficient derivative, and uniform Gaussian tail inspected in PDF",
     "core_steps": [
       "static imbalance lower bound proportional to h|D-1|",
       "terminal characteristic derivative F_k(k_n)=-2N_n/y_n(1)",
