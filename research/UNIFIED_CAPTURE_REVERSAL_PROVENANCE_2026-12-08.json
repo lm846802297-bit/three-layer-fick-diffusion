@@ -57,12 +57,8 @@
   },
   "recomputation_policy": "Previously certified Q1 and exact-one results were reused without recomputing spectral roots, residues, or interval panels.",
   "submission_gates": [
-    "full LaTeX compilation",
-    "PDF visual inspection",
-    "bibliography audit",
-    "finite-three executable archive recovery",
-    "historical runtime record recovery where available",
-    "independent review"
+    "independent review of the integrated proof chain",
+    "optional recovery of historical hardware/package records for the older late-pair and late-triple runs"
   ],
   "parameter_theory_source_branch": "theory/parameter-sensitivity-theorems-2026-12-06",
   "parameter_theory_github_blob_shas": {
@@ -87,15 +83,17 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 47997728958,
-    "head_sha": "6b9cc9bf3fbd9f8e638e76c55b3ad1b7a1361337",
+    "workflow_run_id": 47998897951,
+    "workflow_run_number": 135,
+    "head_sha": "9b3428228ae0c2f734e3e74a867d2d5bccf4ea26",
     "conclusion": "success",
-    "artifact_id": 16139811698,
-    "artifact_sha256": "26c7081ebe50bfef4c50dd59336a5e3940598ad86446b55032c0853818cbf5aa",
+    "artifact_id": 16140650662,
+    "artifact_sha256": "97c5e430dcf46699fece6859dd15262c0a4ffc9f7fe227d6edd0309222337601",
     "main_pdf_pages": 15,
     "supplement_pdf_pages": 24,
-    "visual_inspection": "passed on final artifact after finite-three replay integration",
-    "text_extraction": "no unresolved citation or reference markers found"
+    "visual_inspection": "passed on the artifact built from the current integrated manuscript head; inspected the static-transition and late-crossing pages, the parameter-sensitivity pages, the provenance ledger, and the bibliography. Correct Robin root-sensitivity signs verified on Supplementary Material page 20.",
+    "text_extraction": "passed; no unresolved citation or reference markers found; local-time root sensitivities agree with the analytic implicit-function identities",
+    "artifact_download": "robin-manuscript-pdfs-9b3428.zip; SHA-256 independently checked against the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -129,5 +127,24 @@
       "times_seconds": 2.96
     },
     "result": "PASS: 120 modes, seven time slabs, three certified roots, late spectral tail, and eight dual-algorithm inverse-Laplace checks"
+  },
+  "root_sensitivity_sign_audit": {
+    "source_theorem": "research/ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md, equation (5.1)",
+    "identities_at_crossing": {
+      "right": "partial_kappa_R tau = E^R[X_R] / partial_t Delta_cap(tau)",
+      "left": "partial_kappa_L tau = - E^L[X_L] / partial_t Delta_cap(tau)"
+    },
+    "sign_table": {
+      "early_downward": {
+        "partial_kappa_L": "positive",
+        "partial_kappa_R": "negative"
+      },
+      "late_upward": {
+        "partial_kappa_L": "negative",
+        "partial_kappa_R": "positive"
+      }
+    },
+    "integrated_supplement_status": "corrected and recompiled; signs visually verified on page 20",
+    "previous_artifact": "run 47995603607 was superseded because its PDF predated the final sign correction"
   }
 }
