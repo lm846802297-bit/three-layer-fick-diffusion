@@ -23,5 +23,5 @@
   "tau_strictly_decreasing_first100": true,
   "input_sha256": "a1994acd8ed47ffbbc47fdaddb1930f7902b26bf7213d3cacbb03ef074d9baa9",
   "source_sha256": "4ba8263344482371c056bfcad13a09d1d1795bc4fcc1f40153a9cd8466099cd3",
-  "qualification": "Interval arithmetic encloses the finite N=100 sum conditional on the 100 mode-indexed root brackets. Root brackets are high-precision bisection brackets with interval-verified endpoint signs; a formal global Sturm count / phase-index certificate is still required to certify that these are exactly the first 100 roots."
+  "qualification": "The 100 mode-indexed roots are now independently certified by the Sturm-Pruefer package under research/sturm-prufer-index/. The compact interval arithmetic encloses the finite N=100 sum, and the omitted n>=101 tail is termwise nonpositive on the compact interval by the logarithmic-mean threshold theorem. The root brackets used here are nested inside the 45-bisection brackets indexed by the Sturm-Pruefer certificate."
 }
