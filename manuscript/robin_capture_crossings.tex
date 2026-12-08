@@ -817,7 +817,15 @@ Consider a parameter-dependent spectral signal
 F_\theta(t)=a_0(\theta)+\sum_{n\ge1}a_n(\theta)e^{-\lambda_n(\theta)t},
 \qquad 0=\lambda_0<\lambda_1<\lambda_2<\cdots,
 \]
-with locally uniform spectral gaps and polynomial bounds on modal coefficients and their required time derivatives.
+with locally continuous spectral data, locally uniform spectral gaps, and polynomial bounds on modal coefficients and their required time derivatives. More precisely, on a parameter neighbourhood of \(\theta_*\), assume
+\[
+\lambda_0(\theta)=0<\lambda_1(\theta)<\lambda_2(\theta)<\cdots,
+\qquad
+\lambda_n(\theta)\ge c n^\gamma,
+\qquad
+|a_n(\theta)|\le C(1+\lambda_n(\theta))^p,
+\]
+for fixed \(c,C,\gamma>0\) and \(p\ge0\), with each fixed finite set of spectral data continuous in \(\theta\). Assume also that the first \(m\) nonzero spectral gaps remain uniformly positive and that the map of the first \(m\) coefficients is \(C^1\).
 
 \begin{theorem}[Spectral cancellation criterion for arbitrarily late zeros]
 \label{thm:general-late-zeros}
@@ -825,10 +833,21 @@ Let \(m\ge1\). Suppose
 \[
 a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0,\qquad a_m(\theta_*)\ne0,
 \]
-and the map \(\theta\mapsto(a_0,\ldots,a_{m-1})\) has rank \(m\) at \(\theta_*\). Under locally uniform spectral-gap and spectral-tail bounds, for every \(m\) distinct positive offsets \(\tau_1,\ldots,\tau_m\), parameters \(\theta_T\to\theta_*\) can be chosen so that \(F_{\theta_T}\) has \(m\) simple zeros at \(t_j=T+\tau_j+o(1)\). Conversely, if \(m\) distinct zeros escape to infinity along parameters tending to \(\theta_*\), then \(a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0\).
+and the map
+\[
+\theta\longmapsto(a_0(\theta),\ldots,a_{m-1}(\theta))
+\]
+has rank \(m\) at \(\theta_*\). Then, for every \(m\) distinct positive offsets \(\tau_1,\ldots,\tau_m\), parameters \(\theta_T\to\theta_*\) can be chosen so that \(F_{\theta_T}\) has \(m\) simple zeros
+\[
+t_j=T+\tau_j+o(1),\qquad j=1,\ldots,m.
+\]
+Conversely, if there are parameters \(\theta_k\to\theta_*\) and \(m\) distinct zeros of \(F_{\theta_k}\) whose smallest time tends to infinity, then
+\[
+a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0.
+\]
 \end{theorem}
 
-The sufficient direction uses exponentially scaled low-order coefficients, the inverse-function theorem, and interpolation by a Chebyshev system of real exponentials. Uniform spectral-tail bounds give \(C^1\) convergence on bounded offset intervals. The necessity direction follows by successively applying exponentially weighted differential operators that eliminate lower modes; a surviving lower coefficient would fix the late-time sign and preclude the escaping zeros.
+The coefficient map is a \(C^1\) submersion at \(\theta_*\). Hence the inverse-function theorem supplies a local parameter section on which \(a_0,\ldots,a_{m-1}\) are independent coordinates. The proof of sufficiency and necessity is given in Supplementary Material II.
 
 \begin{theorem}[Three layers are minimal for arbitrarily late triple reversals]
 \label{thm:three-layer-minimum}
