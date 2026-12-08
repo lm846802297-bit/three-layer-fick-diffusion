@@ -419,16 +419,24 @@ and
 R_t(x)=\frac{xg_x(t)}{h(t)}
 =x\int_0^t e^{-xu}G_t(u)\,du.
 \]
-Because \(h\) is decreasing, \(G_t'(u)\ge0\). Integration by parts gives
+Because \(h\) is decreasing, \(G_t'(u)\ge0\). First integrate by parts on \([0,t-\varepsilon]\):
 \[
-e^{xt}[R_t(x)-1]
-=-G_t(t-)+\int_0^t e^{x(t-u)}G_t'(u)\,du,
+R_{t,\varepsilon}(x)-1
+=-e^{-x(t-\varepsilon)}G_t(t-\varepsilon)
++\int_0^{t-\varepsilon}e^{-xu}G_t'(u)\,du.
 \]
-provided the endpoint term is interpreted by a limit if \(h(0+)=\infty\). The right-hand side is nondecreasing in \(x\), since its derivative is
+After multiplying by \(e^{xt}\), differentiate with respect to \(x\), and then let \(\varepsilon\downarrow0\). If
 \[
-\int_0^t(t-u)e^{x(t-u)}G_t'(u)\,du\ge0.
+\lim_{\varepsilon\downarrow0}
+\varepsilon e^{x\varepsilon}G_t(t-\varepsilon)=0,\qquad
+\int_0^t(t-u)e^{x(t-u)}G_t'(u)\,du<\infty,
 \]
-Thus \(R_t(x)-1\), and hence \(H(t,x)\), has at most one sign change as \(x\) increases, from positive to negative.
+the limit gives
+\[
+\frac{d}{dx}\left[e^{xt}(R_t(x)-1)\right]
+=\int_0^t(t-u)e^{x(t-u)}G_t'(u)\,du\ge0.
+\]
+The displayed integrability holds, for example, for the benchmark endpoint asymptotic \(h(s)\asymp s^{-1/2}\), provided the corresponding differentiated asymptotic is controlled. Thus \(R_t(x)-1\), and hence \(H(t,x)\), has at most one sign change as \(x\) increases, from positive to negative.
 
 These lemmas establish a row-wise and column-wise single-crossing property for \(H\), conditional on monotone decrease of the interpolation density \(h\). They do not establish TP2 or a general \(m+1\) variation-diminishing theorem for \(H\). Single-crossing of rows and columns alone is weaker than total positivity.
 
