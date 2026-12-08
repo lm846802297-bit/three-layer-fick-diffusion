@@ -1,0 +1,63 @@
+{
+  "status": "PASS: both first-factor CDF sign conditions are strictly enclosed",
+  "root_interval_source": "spectrum_intervals_3200_summary.json",
+  "root_interval_total_variation_bound": "1.60783016409411231812681107238e-14",
+  "grid": {
+    "mode_count": 3200,
+    "dt": "1.5625e-7",
+    "sum_coupling_shift": "0.0005",
+    "tail_epsilon": "0.00002",
+    "combined_shift": "0.00052"
+  },
+  "tail": {
+    "mean_upper": "7.9194e-6",
+    "variance_upper": "1.3073e-14",
+    "probability_upper": "8.9573e-5",
+    "mean_bound_formula": "1/(4*pi^2*(3200-1/2))",
+    "variance_bound_formula": "1/(24*pi^4*(3200-1/2)^3)"
+  },
+  "long_double_forward_error": {
+    "mantissa_bits": 64,
+    "unit_roundoff": "5.4210108624275221700e-20",
+    "grid_points": 512000,
+    "ops_per_factor_bound": 1024030,
+    "operation_count_forward_error_estimate": "1.776408881132e-9",
+    "adopted_conservative_absolute_error_bound": "1e-6",
+    "bound_over_operation_count_estimate": "562.93"
+  },
+  "grid_cdf_values": {
+    "Fgrid_0p02448": "0.919783681356297859639266",
+    "Fgrid_0p02552": "0.928183584705513507642598",
+    "Fgrid_0p02948": "0.952702957567287749397842",
+    "Fgrid_0p03052": "0.957587715678983385214889"
+  },
+  "F_L_intervals": {
+    "F_L_0p025": [
+      "0.7752238231823739542652220398067",
+      "0.7752238231823796672803423335735"
+    ],
+    "F_L_0p03": [
+      "0.7906641916085548851288452264947",
+      "0.7906641916085602954893228939122"
+    ],
+    "increment_0p025_to_0p03": [
+      "0.0154403684261752178485028929212",
+      "0.0154403684261863412241008541055"
+    ]
+  },
+  "F_R_bounds": {
+    "F_R_0p025_lower": "0.919693108356297859639250",
+    "F_R_0p025_upper": "0.928184584705513507658677",
+    "F_R_increment_0p025_to_0p03_lower": "0.024338226861774209"
+  },
+  "required_signs": {
+    "G_0p025_interval": [
+      "-0.152960761523139553393455",
+      "-0.144469285173918192358907"
+    ],
+    "G_0p025_strictly_negative": true,
+    "G_increment_0p025_to_0p03_upper": "-0.008897858435587868",
+    "G_increment_strictly_negative": true
+  },
+  "conclusion": "The two CDF sign conditions required by the first-factor one-crossing reduction are strictly certified with the stated root-input, grid-coupling, tail and floating-point error allowances."
+}
