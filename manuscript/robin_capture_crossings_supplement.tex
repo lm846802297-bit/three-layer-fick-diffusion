@@ -445,11 +445,11 @@ R_X(t)=-(\log(h_X(t)+\beta))''<0,
 \]
 The interval in the final row of the ledger begins at
 \(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
-that row. The score bounds are recorded in
-\texttt{ROBIN\_SCORE\_QPRIME\_LATE\_INTERVAL\_CERTIFICATE.md}; the short- and
-middle-time score estimates are recorded in
-\texttt{ROBIN\_SCORE\_THIRD\_CUMULANT\_SHORT\_TIME\_ANALYTIC.md} and
-\texttt{ROBIN\_SCORE\_QPP\_MIDDLE\_INTERVAL\_CERTIFICATE.md}.
+that row. The score bounds are retained in
+\path{research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}; the short-
+and middle-time score estimates are retained in
+\path{research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md} and
+\path{research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}.
 
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
@@ -1414,11 +1414,17 @@ apply
 (\partial_t-(\lambda_3-\lambda_1))
 (\partial_t-\lambda_3).
 \]
-This removes \(d_\infty,c_1,c_2\). The \(n=3\) term has fixed sign because
-\(c_3<0\); at \(t=0.3\) its weighted magnitude exceeds
-\(1024.9390329652\), while the complete \(n\ge4\) remainder is below
+This removes \(d_\infty,c_1,c_2\). Its exact spectral expansion is
+\[
+\mathcal P_3G(t)=
+c_3\lambda_3(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)
++\sum_{n\ge4}c_n\lambda_n(\lambda_n-\lambda_1)(\lambda_n-\lambda_2)
+e^{-(\lambda_n-\lambda_3)t}.
+\]
+The leading term is negative because \(c_3<0\). At \(t=0.3\) its magnitude
+exceeds \(1024.9390329652\), while the complete \(n\ge4\) remainder is below
 \(0.0094421458500\). The latter bound decreases for \(t\ge0.3\), so
-\(\mathcal P_3G\) keeps that sign throughout the late half-line. Each
+\(\mathcal P_3G(t)<0\) throughout the late half-line. Each
 factor \((\partial_t-\mu)\) is a positive integrating-factor derivative,
 \[
 (\partial_t-\mu)f
