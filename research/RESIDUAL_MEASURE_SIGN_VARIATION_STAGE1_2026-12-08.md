@@ -1053,6 +1053,50 @@ Sturm--Prüfer reproducibility package:
 Compact-interval package:
 - `research/robin-kprime-compact/`
 
+## 14. Finite-mode TP3 test of the common CDF kernel
+
+The physical cumulative-capture difference is \(\Delta=K*\sigma\). Since the residual signed measure now has at most two sign changes in the benchmark, a direct order-three variation-diminishing theorem for the common CDF kernel would be a natural route to transfer that bound to \(\Delta\).
+
+For a finite spectral truncation, the common CDF has Laplace transform
+\[
+\widehat K_N(p)=\frac1p\prod_{n=1}^N\frac{1+p/\mu_n}{1+p/\lambda_n}
+\]
+and partial-fraction form
+\[
+K_N(t)=1+\sum_{n=1}^N c_n e^{-\lambda_nt},\qquad t>0.
+\]
+A fixed \(3\times3\) minor was tested at
+\[
+t=(0.0693240273,\,0.0989831667,\,0.2845742056),
+\]
+\[
+s=(-0.0089908380,\,0.0427065584,\,0.0760922330).
+\]
+The same minor is negative for all truncations:
+\[
+\begin{array}{c|r}
+N&\det[K_N(t_i-s_j)]\\\hline
+20&-1.9215851\times10^{-2}\\
+40&-1.9318958\times10^{-2}\\
+60&-1.9352445\times10^{-2}\\
+80&-1.9369036\times10^{-2}\\
+100&-1.9378944\times10^{-2}\\
+120&-1.9385530\times10^{-2}\\
+140&-1.9390230\times10^{-2}\\
+160&-1.9393749\times10^{-2}\\
+170&-1.9395196\times10^{-2}
+\end{array}
+\]
+All positive arguments \(t_i-s_j\) are at least \(0.0228909\); the one negative argument gives a structural zero in the first row. The determinant converges numerically to approximately \(-1.94\times10^{-2}\).
+
+This is strong finite-mode evidence against TP3 of the common CDF kernel. Since \(K_N(t)\to K(t)\) at each positive continuity point, the limiting determinant is the limit of these finite determinants. A rigorous tail enclosure is still required to certify that the limiting determinant remains negative. Until then, no infinite-spectrum failure of TP3 is claimed.
+
+Reproduction package:
+- `research/common-kernel-tp3-diagnostic/input.json`
+- `research/common-kernel-tp3-diagnostic/check_common_kernel_tp3.py`
+- `research/common-kernel-tp3-diagnostic/results.json`
+- `research/common-kernel-tp3-diagnostic/SHA256SUMS.txt`
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
