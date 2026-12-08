@@ -4,8 +4,10 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - '.central-ci.json'
       - 'manuscript/**'
       - '.github/workflows/latex-build.yml'
+  workflow_dispatch:
 
 concurrency:
   group: latex-build-${{ github.ref }}
@@ -13,6 +15,7 @@ concurrency:
 
 jobs:
   build-manuscripts:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
