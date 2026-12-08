@@ -72,7 +72,30 @@ At the equal-resistance centre, the weighted-average identity for \(G_R/G_L\), t
 \]
 The Q1 theorem uses the corresponding continuous six-parameter curvature and endpoint certificates to obtain the uniform at-most-two-zero result, including tangencies. The archived Q1 interval ledgers are reused; this audit does not claim a full replay of all 192 pre-threshold panels.
 
-## 4. Spectral cancellation
+## 4. Early-plus-late pair construction
+
+At the certified critical point, \(d_\infty=c_1=0\), \(c_2>0\), and the static-tie path has an interval-certified sign change of \(c_1\) as \(\kappa\) crosses \(\kappa_*\). Thus arbitrarily small \(c_1=-\varepsilon<0\) are attained along the tie. The slow-layer-width coordinate is transverse to the static-balance surface:
+\[
+\left.\partial_{z_{\rm slow}}d_\infty\right|_{d_\infty=0}
+=-\frac{D_2^{-1}-D_1^{-1}}{\mathcal R_L+\mathcal R_R}\ne0.
+\]
+A further small displacement therefore sets \(d_\infty=-\delta<0\) while retaining \(c_1<0\) and \(c_2>0\).
+
+Writing \(g_n=\lambda_n-\lambda_1\), the critical weighted-tail certificate gives
+\[
+R_0:=\sum_{n\ge3}|c_n|e^{-(g_n-g_2)T_0}
+\le\frac{1.590\times10^{-5}}{g_2^2}
+<4.01\times10^{-6}c_2.
+\]
+The strict margin persists in a sufficiently small parameter neighbourhood. Hence
+\[
+G(t)=e^{\lambda_1t}\Delta_{\rm cap}(t)
+=-\delta e^{\lambda_1t}+\varepsilon-c_2e^{-g_2t}-R(t),
+\quad |R(t)|\le R_0^*e^{-g_2t},\quad R_0^*<c_2^*.
+\]
+For any cutoff \(T\), choose \(T_1>\max(T,T_0)\), then \(\varepsilon\) small enough that \(G(T_1)<0\), and choose \(L,\delta\) so \(G(T_1+L)>0\). Since \(G(t)\to-\infty\), there are two late roots. The same second-mode tail inequality gives \(G''<0\) for \(t\ge T_0\) when \(d_\infty<0\), so these are the only late roots and are simple. The early crossing persists on \(0<t\le1/2\). This closes the local construction of exactly one early plus two arbitrarily late physical reversals.
+
+## 5. Spectral cancellation
 
 For
 \[
@@ -86,7 +109,7 @@ remove the first \(m\) spectral terms. Each factor is an exponentially conjugate
 
 For sufficiency, full rank of \(\theta\mapsto(a_0,\ldots,a_{m-1})\) allows exponentially scaled coefficient targets. After the \(e^{\lambda_mT}\) rescaling, the first \(m+1\) real exponentials form a Chebyshev system. Interpolation at \(m\) distinct offsets gives simple limiting zeros, and uniform \(C^1\) tail control preserves them. The separate weighted-derivative certificate supplies the exact-three upper bound for the physical late-triple construction.
 
-## 5. Moving-interface sign
+## 6. Moving-interface sign
 
 With the common transmission flux
 \[
@@ -99,7 +122,7 @@ the independently checked shape formula is
 \]
 At the benchmark \(D_1=25,D_2=1/4\), the coefficient is \(99/25>0\). The same sign is used in the resolvent and heat-kernel Duhamel formulas. This convention uses the common flux and does not replace it by a single one-sided derivative.
 
-## 6. Robin-local-time root sensitivities
+## 7. Robin-local-time root sensitivities
 
 The two positive-measure identities give
 \[
@@ -120,7 +143,7 @@ At a simple physical crossing, \(\Delta_{\rm cap}(\tau)=0\), so implicit differe
 Both tilted means are strictly positive. Hence the early downward root has
 \((\partial_{\kappa_L}\tau_1,\partial_{\kappa_R}\tau_1)=(+,-)\), while the late upward root has \((\partial_{\kappa_L}\tau_2,\partial_{\kappa_R}\tau_2)=(-,+)\). This agrees with the pathwise monotonicity and the sign table in Supplementary Material II. The integrated source and current manuscript use these signs.
 
-## 7. Two-layer obstruction
+## 8. Two-layer obstruction
 
 The two-layer estimate compares the full transient spectral correction with the static imbalance:
 \[
@@ -132,7 +155,7 @@ The two-layer estimate compares the full transient spectral correction with the 
 \]
 For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform Gaussian tail tending to zero. A common finite threshold therefore fixes the final ordering, while the three-layer construction realizes arbitrarily late triple reversals.
 
-## 8. Evidence boundary
+## 9. Evidence boundary
 
 - Exact-one benchmark: archived source, native output, and provenance are retained.
 - Q1 at-most-two theorem: full native 192-panel output and ledgers are retained; the independent PR audit replayed a two-panel smoke slice rather than the full panel set.
@@ -142,4 +165,4 @@ For non-symmetric samples, division by \(|d_\infty|\) yields a parameter-uniform
 
 ## Conclusion
 
-The corrected static normal form, filtered zero-counting argument, low-mode cancellation mechanism, Robin-local-time root sensitivities, transmission-shape sign, and two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
+The corrected static normal form, filtered zero-counting argument, low-mode cancellation mechanism, the early-plus-late pair construction, Robin-local-time root sensitivities, transmission-shape sign, and two-layer tail comparison are algebraically consistent with the integrated manuscript statements. The finite-three archive is recovered and reproducibly replayed. The remaining review gate is independent assessment of the integrated proof chain.
