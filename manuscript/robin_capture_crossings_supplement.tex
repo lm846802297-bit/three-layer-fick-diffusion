@@ -1098,22 +1098,90 @@ P_m(\theta)=\prod_{\ell=0}^{m-1}
 \]
 This removes the constant and first \(m-1\) modes. Since \(a_m(\theta_*)\ne0\), its first surviving term has a coefficient bounded away from zero in a sufficiently small neighbourhood. The uniform gap above \(\lambda_m\) and the polynomial spectral-tail bound make the remaining tail smaller than this term after a common finite time. Hence \(P_m(\theta)F_\theta\) has a fixed sign there, and \(m+1\) distinct late zeros of \(F_\theta\) would force a zero of \(P_m(\theta)F_\theta\) by repeated Rolle reduction. Thus there are at most \(m\) late zeros in the local parameter neighbourhood, and the constructed \(m\) are the only late zeros there.
 
-\section{Two-layer obstruction}
-For a two-layer midpoint-source model with equal positive Robin reactivities, write \(h\in[0,1/2]\) for the fast-layer width and \(D>0\) for its diffusivity relative to the other layer. On a compact positive range of material parameters,
+\section{Two-layer obstruction and the three-layer minimum}
+
+Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. Reflecting the geometry if needed, let \(h\in[0,1/2]\) be the width of the fast layer, with diffusivity \(D\) relative to the other layer, whose diffusivity is normalized to one. Let \(\kappa\) be the common Robin reactivity. The branch-resistance formula gives
 \[
-d_\infty=\frac{h(1-1/D)}{1+2/\kappa+h(1/D-1)}.
+d_\infty=\Delta_{\rm cap}(\infty)
+=\frac{h(1-1/D)}
+{1+2/\kappa+h(1/D-1)}.
 \]
-Transfer-matrix and trace estimates give
+On a compact positive range of \(D\) and \(\kappa\), the denominator is bounded above and below by positive constants. Hence there is \(c_0>0\), uniform in \(h\in[0,1/2]\), such that
 \[
-|d_\infty|\ge c_0h|D-1|,\quad
-|c_n|\le C(1+n)^Ph|D-1|,\quad \lambda_n\ge bn^2.
+|d_\infty|\ge c_0h|D-1|.
 \]
-Consequently
+This estimate alone is not uniform near the symmetric limits \(h=0\) and \(D=1\); the transient coefficients must vanish at the same rate.
+
+Let \(k_n=\sqrt{\lambda_n}\), and define the left-normalized eigenfunction \(y(x,k)\) by
+\[
+y(0,k)=1,\qquad D(0)y'(0,k)=\kappa.
+\]
+Write \(q=Dy'\), \(p=q/k\), and define the terminal characteristic function
+\[
+F(k)=p(1,k)+\frac{\kappa}{k}y(1,k).
+\]
+Its positive roots are the Robin eigenfrequencies \(k_n\). Let
+\[
+N_n=\int_0^1y(x,k_n)^2\,dx.
+\]
+Differentiating the Sturm--Liouville equation with respect to \(\lambda=k^2\), integrating the Lagrange identity, and using the right Robin condition gives
+\[
+\boxed{F_k(k_n)=-\frac{2N_n}{y(1,k_n)}.}
+\]
+For completeness, with \(y_\lambda=\partial_\lambda y\) and \(q_\lambda=\partial_\lambda q\),
+\[
+(yq_\lambda-qy_\lambda)'=-y^2.
+\]
+The left-end contribution vanishes because the initial data are independent of \(\lambda\). At a Robin eigenvalue, \(q(1)=-\kappa y(1)\), so
+\[
+y(1)\,[q_\lambda(1)+\kappa y_\lambda(1)]=-N_n.
+\]
+Since \(F=(q+\kappa y)/k\), differentiation with respect to \(k\) at a root yields the displayed formula.
+
+The transfer matrices and their inverses are uniformly bounded for real \(k\) on the compact material-parameter range: their entries are bounded trigonometric functions multiplied by factors involving only \(D^{1/2}\) and \(D^{-1/2}\). Thus \(y_n(1)\) has a uniform upper bound, while invertibility of the transfer matrices gives a uniform positive lower bound on the norm of the midpoint state. On the right half-interval, write
+\[
+y_n(x)=a_n\cos(k_nx)+b_n\sin(k_nx).
+\]
+For sufficiently large \(k_n\),
+\[
+N_n\ge
+\left(\frac14-\frac1{2k_n}\right)(a_n^2+b_n^2).
+\]
+The finitely many remaining modes are controlled by continuity and simplicity of the one-dimensional Robin spectrum on the compact parameter set. Consequently \(N_n\) has a uniform positive lower bound. The identity for \(F_k(k_n)\) therefore bounds the characteristic derivative away from zero.
+
+The transfer-matrix entries and their first two derivatives with respect to \(h,D,k\) grow at most polynomially in \(k\). Implicit differentiation of \(F(k_n(h,D),h,D)=0\), using the uniform lower bound on \(|F_k(k_n)|\), gives polynomial bounds in \(n\) for the required first and mixed second parameter derivatives of \(k_n\). The same bounds hold for the normalized modal residues.
+
+With the left-normalized eigenfunction, the physical spectral coefficients are
+\[
+\Delta_{\rm cap}(t)=d_\infty-\sum_{n\ge1}c_ne^{-\lambda_nt},
+\qquad
+c_n=\frac{\kappa\,y_n(1/2)\,[1-y_n(1)]}
+{\lambda_nN_n}.
+\]
+Thus, for some \(C,P>0\) uniform on the compact parameter range,
+\[
+\left|\partial_h\partial_Dc_n(h,D,\kappa)\right|
+\le C(1+n)^P.
+\]
+At \(h=0\) the fast layer disappears and the medium is homogeneous; at \(D=1\) the two materials coincide and the medium is again homogeneous. In either case reflection symmetry about the midpoint makes every physical coefficient \(c_n\) vanish. Integrating the mixed derivative over the rectangle with corners \((0,1)\), \((h,1)\), \((0,D)\), and \((h,D)\) therefore gives
+\[
+|c_n(h,D,\kappa)|
+\le C(1+n)^P h|D-1|.
+\]
+The Weyl/min--max estimate supplies a uniform quadratic spectral lower bound
+\[
+\lambda_n\ge bn^2
+\]
+for some \(b>0\) on the compact parameter set. It follows that
 \[
 \frac{|\Delta_{\rm cap}(t)-d_\infty|}{|d_\infty|}
-\le\frac{C}{c_0}\sum_{n\ge1}(1+n)^Pe^{-bn^2t}\to0
+\le
+\frac{C}{c_0}\sum_{n\ge1}(1+n)^Pe^{-bn^2t}
+\longrightarrow0
 \]
-uniformly. A common finite \(T_0\) therefore fixes the final ordering for all \(t\ge T_0\), precluding arbitrarily late reversals in this two-layer class.
+uniformly over all non-symmetric samples, including sequences with \(h\to0\) or \(D\to1\). Choose \(T_0\) so that the right-hand side is smaller than one for \(t\ge T_0\). Then \(\Delta_{\rm cap}(t)\) has the sign of \(d_\infty\) for every \(t\ge T_0\), with the same \(T_0\) for the whole compact parameter set. At the symmetric limits \(h=0\) or \(D=1\), the two sides are identical and \(\Delta_{\rm cap}\equiv0\).
+
+Therefore no sequence in this compact two-layer class can move a physical capture-order reversal to arbitrarily late time. The three-layer construction in the main text produces three simple reversals after any prescribed cutoff. Three layers are consequently minimal for arbitrarily late triple reversals within the stated midpoint-source, equal-Robin, ideal-interface, compact-positive parameter class.
 
 \section{Physical zeros and auxiliary filtered zeros}
 All physical crossing counts in the main text are zeros of \(\Delta_{\rm cap}=A_L-A_R\). The auxiliary functions
