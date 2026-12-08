@@ -8,8 +8,11 @@
   "scipy": "1.17.0",
   "mpmath": "1.3.0",
   "longdouble_mantissa_bits": 64,
-  "interval_precision": "80 decimal digits for the first two full Robin eigenvalue brackets",
+  "full_robin_eigenvalue_interval_precision": 80,
+  "decay_rate_interval_precision": 80,
+  "interval_working_precision": 100,
   "mode_counts": [50, 75, 100],
   "time_steps": ["1e-6", "5e-7", "2.5e-7"],
-  "calculation_scope": "finite-mode convergence diagnostic and independent Simpson quadrature; no T2 interval theorem yet"
+  "calculation_scope": "T2 benchmark single-crossing theorem; finite-mode diagnostics plus an outward-interval global logarithmic-decay bound",
+  "github_actions_used": false
 }
