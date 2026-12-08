@@ -381,6 +381,25 @@ This is a transform-space zero-count theorem and a Lévy-density variation theor
 
 For the three-layer equal-resistance benchmark, the first 100 conditional modes have one spectral sign change. The finite 100-mode residual diagnostic gives a negative atom at zero and continuous density sign pattern \(-,+,-\). The 100-mode truncation has one positive transform-ratio level crossing near \(p=20.0633\), in addition to \(p=0\). These numerical observations are not an all-mode interval certificate; see research/RESIDUAL_MEASURE_SIGN_VARIATION_STAGE1_2026-12-08.md and research/residual-sign-variation/.
 
+### Failure of the interpolation PF2 condition in the benchmark
+
+For the current three-layer benchmark, only mode \(n=1\) is active in \(\rho_L\), while all modes \(n\ge2\) are active in \(\rho_R\). Therefore
+\[
+\psi_L(p)\to\log(r_1/\ell_1),\qquad
+\psi_R(p)\sim(\mathcal L_R-\mathcal L_L)\sqrt p=\frac2{11}\sqrt p.
+\]
+The logarithmic-mean interpolation law has
+\[
+\widehat{\bar\rho}(p)
+=\frac{e^{-\psi_L(p)}-e^{-\psi_R(p)}}{\psi_R(p)-\psi_L(p)}
+\sim\frac{11\ell_1}{2r_1}p^{-1/2}.
+\]
+Karamata's Tauberian theorem yields
+\[
+\bar\rho([0,t])\sim\frac{11\ell_1}{r_1\sqrt\pi}\sqrt t.
+\]
+The interpolation law has no atom at zero. A PF2 absolutely continuous law has a log-concave density bounded near a finite support endpoint, which would force mass \(O(t)\) near zero. Hence \(\bar\rho\) is not PF2 for this benchmark. The direct mixture-TP2 route to the \(m+1\) time-domain law-variation bound is therefore unavailable here. A weaker derivative variation-diminishing property remains an open possibility.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
