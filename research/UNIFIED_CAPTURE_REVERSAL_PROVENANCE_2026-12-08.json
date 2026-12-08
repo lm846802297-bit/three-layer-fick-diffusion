@@ -83,17 +83,32 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48016217707,
-    "workflow_run_number": 231,
-    "head_sha": "ee7a07c8c73c421e9018130ab5bb698ef8478ac2",
+    "workflow_run_id": 48023422011,
+    "workflow_run_number": 241,
+    "head_sha": "7e470f2259f5a46627da167d74c5f77a88eca451",
     "conclusion": "success",
-    "artifact_id": 16148656266,
-    "artifact_sha256": "7a2eda1623baaa80b89370eae3a6e7aa114a1a47e6d0869dab0ff55f063d1ad2",
+    "artifact_id": 16150387928,
+    "artifact_zip_sha256": "7dd3d1da50738add551fe7477aedfb21ac9664ada87da37cbcedf8b892641fad",
+    "main_pdf_sha256": "676a5c58bd7625dd17a0dd11dcafcf8c796bf3ec4e99193a97ff59334889b7eb",
+    "supplement_pdf_sha256": "c13de803fb9a0ee1cf5150c507430336ca10ea3721e257a3724685254f7e18e1",
     "main_pdf_pages": 20,
-    "supplement_pdf_pages": 28,
-    "visual_inspection": "passed. Main pages 1-4 inspected for the motivation-method-application sequence, Proposition 2.1 and its proof, the spectral-cancellation theorem, and the start of the three-layer application. Main pages 16-20 inspected for the two-layer minimum, finite-time physical observables, transfer criteria, and references. Supplement pages 18-21 inspected for the spectral-cancellation proof and two-layer uniform spectral-tail proof. No clipping, overflow, or broken displayed equations observed.",
-    "text_extraction": "passed; Proposition 2.1 and Theorem 2.2 appear in Section 2; 13 main sections; main 37 labels with no duplicate labels, unresolved references, missing citations, environment mismatches, or brace imbalance; supplement structural checks pass.",
-    "artifact_download": "robin-theory-final-filtered-criterion.zip; downloaded artifact SHA-256 matches GitHub artifact digest"
+    "supplement_pdf_pages": 29,
+    "page_size": "A4",
+    "text_extraction": "passed; no unresolved ?? markers; main cross-references render as S1-S18",
+    "cross_document_links": {
+      "expected": 14,
+      "verified": 14,
+      "unresolved": 0,
+      "mechanism": "xr-hyper externaldocument; launch actions target robin_capture_crossings_supplement.pdf named section anchors",
+      "target_check": "all 14 links resolve to the matching S-section page in the companion PDF"
+    },
+    "supplement_sections": {
+      "expected": 18,
+      "verified": 18,
+      "numbering": "S1-S18 in order"
+    },
+    "visual_inspection": "passed. Main pages 1, 4, 7, 9, 11, 14-16, 19-20 and Supplementary pages 1-2, 18-21, 29 inspected. The guide, section numbering, mathematical displays, cross-reference placements, two-layer proof, physical interpretation, and references are legible with no clipping or overflow.",
+    "artifact_download": "robin-final-submission-package.zip; SHA-256 independently checked against GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -244,13 +259,13 @@
       "Two-layer obstruction and three-layer minimum",
       "Discussion: physical observables and transfer to other models"
     ],
-    "status": "compiled and visually inspected after final method formalization"
+    "status": "frozen submission package built and inspected"
   },
   "independent_review_status": {
-    "status": "ready for independent review",
+    "status": "ready for independent mathematical review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "No independent reviewer approval has been recorded; PR is being moved from Draft to Ready for review. Merge to main remains gated on review."
+    "note": "The manuscript package is frozen for review; merge to main remains gated on independent reviewer sign-off."
   },
   "filtered_response_zero_count": {
     "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
@@ -279,13 +294,13 @@
       "S18": "integrated provenance ledger"
     },
     "main_text_cross_references": "explicit literal S-section numbers are used because the main manuscript and Supplementary Material are compiled as separate LaTeX documents; this avoids unresolved cross-document \\ref placeholders",
-    "latest_build_status": "pending",
+    "latest_build_status": "compiled, extracted, visually inspected, and cross-document links verified",
     "cross_document_linking": {
       "mechanism": "xr-hyper externaldocument with S- label prefix",
       "main_preamble": "\\usepackage{xr-hyper}; \\externaldocument[S-]{robin_capture_crossings_supplement}",
       "build_order": "Supplementary Material compiled before main manuscript so its .aux labels exist",
       "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
-      "status": "fresh CI validation in progress"
+      "status": "14/14 links verified against the corresponding S-section named destinations in the final companion PDF"
     },
     "latest_ci_run": 48021573382
   },
