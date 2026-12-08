@@ -142,7 +142,7 @@ a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0.
 \]
 \end{theorem}
 
-The coefficient map is a \(C^1\) submersion at \(\theta_*\). Hence the inverse-function theorem supplies a local parameter section on which \(a_0,\ldots,a_{m-1}\) are independent coordinates. The proof of sufficiency and necessity is given in Supplementary Material II.
+The coefficient map is a \(C^1\) submersion at \(\theta_*\). Hence the inverse-function theorem supplies a local parameter section on which \(a_0,\ldots,a_{m-1}\) are independent coordinates. The full necessity and sufficiency proof is given in Supplementary Section~\ref{supp:spectral-cancellation}.
 
 
 \section{Application: three-layer Fick--Robin diffusion model}
@@ -168,7 +168,7 @@ Across each internal interface, both \(p\) and the diffusive flux \(D\partial_xp
  -D_3\partial_xp(1,t)=\kappa p(1,t).
  \label{eq:robin}
 \end{equation}
-The Supplementary Material derives the Green function and boundary resolvent and establishes the Wronskian normalization underlying the spectral factorization.
+The Green-function construction, boundary resolvent, and Wronskian normalization are derived in Supplementary Sections~\ref{supp:spectral-foundation}--\ref{supp:green-factorization}.
 
 The layer resistances are equal:
 \[
@@ -348,7 +348,7 @@ These formulas give
 \mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
 =\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
-Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the corrected CDF transfer and the outward-rounded CDF-moment certificates in the Supplementary Material. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
+Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the corrected CDF transfer and the outward-rounded CDF-moment certificates in Supplementary Sections~\ref{supp:green-factorization} and~\ref{supp:interval-method}. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
 \[
  h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
 \]
@@ -491,7 +491,7 @@ For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
 \]
 \end{proposition}
 \begin{proof}
-The first inequality is established by the analytic optical-origin estimate, the three corrected CDF-moment interval covers, and the late-time scalar comparison. The second follows from the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover, together with the analytic bound for the \(X\)-component. The Supplementary Material gives the complete interval partitions and certified margins.
+The first inequality is established by the analytic optical-origin estimate, the three corrected CDF-moment interval covers, and the late-time scalar comparison. The second follows from the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover, together with the analytic bound for the \(X\)-component. The complete interval partitions and certified margins are given in Supplementary Sections~\ref{supp:curvature-ledger}--\ref{supp:interval-method}.
 \end{proof}
 
 \begin{theorem}[Strict log-concavity]
@@ -586,7 +586,7 @@ The moving threshold is a unique simple root and satisfies
 0.10460<t_*(\theta)<0.10464
 \qquad(\theta\in\mathcal Q_1).
 \]
-The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the tilted product for \(F_X\) as a zero-inflated exponential law. Its CDF is log-concave, and DRHR convolution closure \citep[Proposition~F.9]{MarshallOlkin2007} gives \(h_X'\le0\). Together with the certified gap \(\Delta_{\rm rev}=h_X'-h_T'>0\) on \(0<t\le1/4\), this yields \(h_T'<0\) and fixes the sign of \(P_R\) from the moving threshold to \(t=1/4\). The spectral-edge estimate establishes \(P_R<0\) on the remaining half-line. The optical endpoint and continuous Q1 curvature covers give the other stated properties. The quantitative enclosures are listed in the Supplementary Material.
+The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the tilted product for \(F_X\) as a zero-inflated exponential law. Its CDF is log-concave, and DRHR convolution closure \citep[Proposition~F.9]{MarshallOlkin2007} gives \(h_X'\le0\). Together with the certified gap \(\Delta_{\rm rev}=h_X'-h_T'>0\) on \(0<t\le1/4\), this yields \(h_T'<0\) and fixes the sign of \(P_R\) from the moving threshold to \(t=1/4\). The spectral-edge estimate establishes \(P_R<0\) on the remaining half-line. The optical endpoint and continuous Q1 curvature covers give the other stated properties. The quantitative enclosures are listed in Supplementary Section~\ref{supp:q1-certificate}.
 
 For the fixed \(\theta\), strict log-concavity makes every positive superlevel set
 \[
@@ -783,7 +783,7 @@ At the late zero, the spectral expansion gives
 Since \(d_\infty\to0^+\), \(t_2\to\infty\). Taking logarithms and using smoothness of the simple ground-state eigenvalue and its coefficient yields the formula.
 \end{proof}
 
-The Robin local-time coupling gives a complementary directional statement: at fixed left reactivity, increasing \(\kappa_R\) strictly decreases \(\Delta_{\rm cap}(t;\kappa_R)\) for every \(t>0\). In a region with one downward early crossing and one upward late crossing, the early root moves earlier and the late root moves later as \(\kappa_R\) increases. Quantitative coupling and root-sensitivity bounds are given in Supplementary Material II.
+The Robin local-time coupling gives a complementary directional statement: at fixed left reactivity, increasing \(\kappa_R\) strictly decreases \(\Delta_{\rm cap}(t;\kappa_R)\) for every \(t>0\). In a region with one downward early crossing and one upward late crossing, the early root moves earlier and the late root moves later as \(\kappa_R\) increases. Quantitative coupling and root-sensitivity bounds are given in Supplementary Sections~\ref{supp:sensitivity}--\ref{supp:spectral-sensitivity}.
 
 \section{A finite-time three-crossing benchmark}
 \label{sec:finite-triple}
@@ -812,7 +812,7 @@ For this benchmark, \(\Delta_{\rm cap}(t)\) has exactly three distinct positive-
 The same count persists in an open parameter neighbourhood.
 \end{theorem}
 
-The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion with interval Taylor enclosures on the intermediate-time domain, and the negative static limit with a uniform spectral-tail estimate at late times. The complete sign partition and numerical margins are given in Supplementary Material II. This benchmark lies outside \(\mathcal Q_1\).
+The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion with interval Taylor enclosures on the intermediate-time domain, and the negative static limit with a uniform spectral-tail estimate at late times. The complete sign partition and numerical margins are given in Supplementary Section~\ref{supp:finite-three}. This benchmark lies outside \(\mathcal Q_1\).
 
 \section{An early crossing and an arbitrarily late pair}
 \label{sec:late-pair}
@@ -843,7 +843,7 @@ There is an open neighbourhood of this critical point in which exactly one sign-
 For every prescribed cutoff \(T>0\), parameters can be chosen in this neighbourhood so that exactly two additional simple reversals occur after \(T\). When both occur, the total is exactly three.
 \end{theorem}
 
-The late upper bound follows by differentiating \(G=e^{\lambda_1t}\Delta_{\rm cap}\) twice and comparing the positive second-mode contribution with the complete higher-mode tail. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The certified strict concavity \(G''<0\) for \(t\ge1/2\) gives exactly two simple late zeros. The quantitative sign choices and tail margin are given in Supplementary Material II.
+The late upper bound follows by differentiating \(G=e^{\lambda_1t}\Delta_{\rm cap}\) twice and comparing the positive second-mode contribution with the complete higher-mode tail. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The certified strict concavity \(G''<0\) for \(t\ge1/2\) gives exactly two simple late zeros. The quantitative sign choices and tail margin are given in Supplementary Section~\ref{supp:late-pair}.
 
 \section{Three reversals all occurring arbitrarily late}
 \label{sec:late-triple}
@@ -882,7 +882,7 @@ e^{\lambda_3T_*}\Delta_{\rm cap}(T_*+\tau)
 \alpha_0-\alpha_1e^{-\lambda_1\tau}
 -\alpha_2e^{-\lambda_2\tau}-c_3e^{-\lambda_3\tau}.
 \]
-Choose three distinct positive offsets. The three free coefficients interpolate simple zeros at those offsets, so the corresponding physical zeros lie after the prescribed cutoff. Distinct real exponentials form a Chebyshev system, and uniform \(C^1\) convergence preserves the sign changes. A three-factor weighted differential operator removes the static, first-, and second-mode terms; the certified third-mode margin over the infinite higher-mode tail gives the matching upper bound of three late zeros. The interval details are in Supplementary Material II.
+Choose three distinct positive offsets. The three free coefficients interpolate simple zeros at those offsets, so the corresponding physical zeros lie after the prescribed cutoff. Distinct real exponentials form a Chebyshev system, and uniform \(C^1\) convergence preserves the sign changes. A three-factor weighted differential operator removes the static, first-, and second-mode terms; the certified third-mode margin over the infinite higher-mode tail gives the matching upper bound of three late zeros. The interval details are given in Supplementary Section~\ref{supp:late-triple}.
 \end{proof}
 
 A second certified realization has exactly one half-spectrum inversion, with solver centre
@@ -905,7 +905,7 @@ The three-layer application also permits a structural comparison with a two-laye
 Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, and a compact positive range of normalized material parameters. In the two-layer family there is a common \(T_0<\infty\) such that every non-symmetric sample has its final capture ordering for all \(t\ge T_0\). Thus no sequence in this compact two-layer class can push a reversal arbitrarily late. The three-layer construction above realizes three arbitrarily late reversals, so three layers are minimal for this phenomenon within the stated class.
 \end{theorem}
 
-The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to zero inside the compact parameter set: the static imbalance and transient coefficients vanish at the same first order in their product, while the normalized spectral tail decays uniformly. The complete estimate is supplied in Supplementary Material II.
+The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to zero inside the compact parameter set: the static imbalance and transient coefficients vanish at the same first order in their product, while the normalized spectral tail decays uniformly. The complete estimate is supplied in Supplementary Section~\ref{supp:two-layer}.
 
 \section{Discussion}
 
@@ -1004,7 +1004,7 @@ the collected yield and its division between the two faces. Layer thicknesses, d
  =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
  {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
 \]
-The parameter-sensitivity identities in the Supplementary Material give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
+The parameter-sensitivity identities in Supplementary Sections~\ref{supp:sensitivity}--\ref{supp:spectral-sensitivity} give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
 
 The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory thus supplies a finite-time transport observable and a set of exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
 
