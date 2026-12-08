@@ -102,7 +102,7 @@ For
 F_\theta(t)=\sum_{j\ge0}a_j(\theta)e^{-\lambda_j(\theta)t},
 \qquad \lambda_0=0,
 \]
-the integrated theorem now states the regularity and uniformity assumptions explicitly: continuity of each fixed finite set of spectral data, a \(C^1\) rank-\(m\) map \(\theta\mapsto(a_0,\ldots,a_{m-1})\), uniform positive gaps through \(\lambda_{m+1}-\lambda_m\), a Weyl lower bound \(\lambda_n\ge c n^\gamma\), and polynomial coefficient bounds. These hypotheses give uniform \(C^1\) control of the high-mode tail for \(t\ge t_0>0\).
+the integrated theorem now states the regularity and uniformity assumptions explicitly: continuity of each fixed finite set of spectral data, a \(C^1\) rank-\(m\) map \(\theta\mapsto(a_0,\ldots,a_{m-1})\), local Lipschitz continuity of \(\lambda_0,\ldots,\lambda_m\), uniform positive gaps through \(\lambda_{m+1}-\lambda_m\), a Weyl lower bound \(\lambda_n\ge c n^\gamma\), and polynomial coefficient bounds. These hypotheses give uniform \(C^1\) control of the high-mode tail for \(t\ge t_0>0\).
 
 For necessity, if the first nonzero limiting coefficient is \(a_j(\theta_*)\) with \(j<m\), apply
 \[
