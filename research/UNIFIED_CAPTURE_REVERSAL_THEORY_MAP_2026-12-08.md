@@ -1,7 +1,7 @@
 # Unified capture-reversal theory map (2026-12-08)
 
 ## Paper identity
-**Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion**
+**Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application**
 Target: Journal of Physics A: Mathematical and Theoretical.
 
 ## Physical interpretation
@@ -19,6 +19,9 @@ The theorem-by-theorem checklist is archived in research/UNIFIED_CAPTURE_REVERSA
 3. Constructive multiplicity: certified finite three-crossing point, early-plus-late pair, and three physical reversals after an arbitrary cutoff.
 4. General spectral mechanism: rank-controlled cancellation of consecutive low modes with uniform gap/tail hypotheses and Chebyshev interpolation.
 5. Structural layer threshold: uniform two-layer late-time sign bound paired with a three-layer late-triple construction.
+
+## Paper architecture
+The revised manuscript follows four stages: (1) physical motivation from finite-time competition between capture channels; (2) a general mathematical framework with filtered-response/shape analysis and a rank-controlled spectral-cancellation theorem; (3) the three-layer Fick--Robin system as the principal application; and (4) a Discussion subsection specifying transfer criteria for other transport models. The two-layer obstruction is presented after the three-layer multiple-crossing constructions as the application-specific minimality result.
 
 ## Main theorem hierarchy
 1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
