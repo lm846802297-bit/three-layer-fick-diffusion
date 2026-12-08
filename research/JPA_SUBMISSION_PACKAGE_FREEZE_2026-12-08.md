@@ -157,3 +157,48 @@ Both PDFs are A4. The S1–S18 structure is preserved.
 The writing-style revision and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision. The Journal of Statistical Physics manuscript remains separate and unchanged.
 
 The detailed source hashes, executable programs, input data, native outputs and environment records remain preserved in the repository research archive.
+
+
+## Final manuscript-style build — run #250 (2026-12-08)
+
+This build supersedes run #248 after the final removal of executable filenames and driver-style wording from the late-pair proof. The mathematical estimates and conclusions are unchanged.
+
+**Compiled source commit:** \`0ba4a40aa6ff9431645905e295aa19ea5ea3452f\`
+
+| Source | Git blob SHA |
+|---|---|
+| \`manuscript/robin_capture_crossings.tex\` | \`ca19be29cfc226cb64552b0800eb2c505c497b8b\` |
+| \`manuscript/robin_capture_crossings_supplement.tex\` | \`24db59884f7aedd4d1af85c69c202069249179b6\` |
+| \`manuscript/robin_capture_crossings.bib\` | \`966fba352d5738ea1038c97e45936e8e7234e01a\` |
+
+### Build and PDF fingerprints
+
+- GitHub Actions run: **#250**, ID \`48043082064\`
+- Conclusion: **success**
+- Artifact ID: \`16160380162\`
+- Artifact ZIP SHA-256: \`55d48ee3dd1cae4c2b6216379332f0037d4ae5fa4a8b324a7dfa54ef66de42e9\`
+
+| Document | Pages | SHA-256 |
+|---|---:|---|
+| Main manuscript | 20 | \`8a0ade68e726f3042cdd5f7b46d684ffb48285a143870f87b42fdcdf3172f0f4\` |
+| Supplementary Material | 31 | \`b4b16fe54d99bdc521852840d3445783e3420f0b2dff5e530b82597eae957c8d\` |
+
+Both PDFs are A4.
+
+### Final acceptance checks
+
+- [x] S18 is a concise numerical-verification summary.
+- [x] S9 retains the mathematical sign partition, three root brackets and late-time tail estimate.
+- [x] S10 describes spectral isolation and the weighted tail argument mathematically, without executable filenames or output-chain inventories.
+- [x] No source hashes, repository paths, machine/runtime descriptions or program filenames remain in the supplementary mathematical exposition.
+- [x] Detailed executable programs, input/output data, hashes and native logs remain preserved in the research archive.
+- [x] Main manuscript: 20 pages; Supplementary Material: 31 pages.
+- [x] All S1–S18 headings are present and ordered.
+- [x] All **14/14** main-to-supplement remote-GoTo links resolve to their named destinations.
+- [x] No unresolved \`??\` markers occur in either PDF.
+- [x] Supplementary pages 17 (S10) and 30 (S18) were visually inspected; no clipping or overflow was found.
+- [x] Downloaded artifact SHA-256 matches the GitHub Actions artifact digest.
+
+### Review status
+
+The manuscript-style revision and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision. The Journal of Statistical Physics manuscript remains separate and unchanged.

@@ -83,14 +83,14 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48041683709,
-    "workflow_run_number": 248,
-    "head_sha": "ccadba92325a3a9be85535f6093d3b9b9ec0870e",
+    "workflow_run_id": 48043082064,
+    "workflow_run_number": 250,
+    "head_sha": "0ba4a40aa6ff9431645905e295aa19ea5ea3452f",
     "conclusion": "success",
-    "artifact_id": 16158983454,
-    "artifact_zip_sha256": "473709bd0682ff6ebb164fed1cd97ba8430b337637c8e041473ec41fc307ab0a",
-    "main_pdf_sha256": "9b0920280eac95b44a0e823778476f4f9fd74192035657be5dc54bc32638655d",
-    "supplement_pdf_sha256": "add761e927ec42fbac640ebfa174ea9af5aff8eade9a9cc845401e2787bcde2b",
+    "artifact_id": 16160380162,
+    "artifact_zip_sha256": "55d48ee3dd1cae4c2b6216379332f0037d4ae5fa4a8b324a7dfa54ef66de42e9",
+    "main_pdf_sha256": "8a0ade68e726f3042cdd5f7b46d684ffb48285a143870f87b42fdcdf3172f0f4",
+    "supplement_pdf_sha256": "b4b16fe54d99bdc521852840d3445783e3420f0b2dff5e530b82597eae957c8d",
     "main_pdf_pages": 20,
     "supplement_pdf_pages": 31,
     "page_size": "A4",
@@ -107,8 +107,8 @@
       "verified": 18,
       "numbering": "S1-S18 in order"
     },
-    "visual_inspection": "passed. Supplementary page 16 (finite three-crossing benchmark) and page 30 (concise S18 numerical-verification table) inspected; table and mathematical displays are legible with no clipping or overflow.",
-    "artifact_download": "robin-manuscript-pdfs-run248.zip; downloaded ZIP SHA-256 independently matches the GitHub artifact digest"
+    "visual_inspection": "passed. Supplementary page 17 (S10 late-pair proof after removal of program references) and page 30 (S18 numerical-verification summary) inspected; mathematical displays and table are legible with no clipping or overflow.",
+    "artifact_download": "robin-manuscript-pdfs-run250.zip; downloaded ZIP SHA-256 independently matches the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -265,7 +265,7 @@
     "status": "author-side proof integration complete; ready for independent mathematical review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "PR #12 remains open; merge to main remains gated on independent reviewer sign-off. The current PDF package is the run #248 manuscript-style cleanup build."
+    "note": "PR #12 remains open; merge to main remains gated on independent reviewer sign-off. The current PDF package is the run #250 manuscript-style cleanup build."
   },
   "filtered_response_zero_count": {
     "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
@@ -281,7 +281,7 @@
     "status_note": "general criterion; model-specific factorization and curvature hypotheses are verified in the three-layer application"
   },
   "supplement_structure": {
-    "status": "S1-S18 numbering, stable labels and cross-document references preserved; S18 is a concise numerical-verification summary",
+    "status": "S1-S18 numbering, stable labels and cross-document references preserved; S18 is a concise numerical-verification summary and executable-file names are kept out of the mathematical exposition",
     "relation": "proof-and-certification companion to the main article; not a second independent paper",
     "sections": {
       "S1-S2": "half-interval spectra, Green function, Wronskian normalization, exact spectral factorization",
@@ -302,9 +302,9 @@
       "references": "Main text uses S-supp:<label> external references, rendered as S-section numbers and hyperlinks",
       "status": "14/14 links verified against the corresponding S-section named destinations in the final companion PDF"
     },
-    "latest_ci_run": 48041683709
+    "latest_ci_run": 48043082064
   },
-  "latest_build_status": "success: manuscript-style cleanup compiled, extracted and visually inspected; S1-S18 numbering and all 14 cross-document links verified",
+  "latest_build_status": "success: final manuscript-style cleanup compiled and visually inspected; no repository-specific code or runtime records remain in the mathematical exposition",
   "proof_integration_revision": {
     "date": "2026-12-08",
     "status": "integrated, compiled and visually inspected; GitHub Actions run #246 passed",
@@ -355,19 +355,23 @@
   },
   "manuscript_style_revision": {
     "date": "2026-12-08",
-    "status": "completed, compiled, text-extracted and visually inspected",
+    "status": "completed, compiled, text-extracted and visually inspected; final LaTeX build #250 passed",
     "changes": {
       "S18": "replaced the source/hash/runtime inventory with a concise table of five principal results, their verification methods and conclusions",
       "finite_three_crossing": "retained the benchmark parameters, seven-interval sign partition, three root brackets and late-time tail bound; removed the program inventory and machine/runtime replay narrative",
       "Q1": "removed SHA-256 listings and archive/replay bookkeeping while retaining the continuous-box curvature proof and endpoint inequalities",
       "exact_one_benchmark": "removed repository source-file inventory, source commit and replay bookkeeping from the mathematical exposition",
-      "supplement_guide": "renamed the S18 content description to numerical verification"
+      "supplement_guide": "renamed the S18 content description to numerical verification",
+      "late_pair_construction": "replaced the remaining interval-driver wording with Sturm-oscillation and interval-bracketing language; removed executable filenames and native output-chain references"
     },
     "archival_policy": "Detailed source files, input/output data, hashes, native outputs and runtime records remain in the research repository and are supplied as computational material; they are not reproduced in the manuscript text.",
     "main_manuscript_unchanged": true,
-    "supplement_blob_sha": "cf6413d7ffe17da1cb1e2182b6f9ca7892cdfc53",
-    "compiled_source_commit": "ccadba92325a3a9be85535f6093d3b9b9ec0870e",
-    "build_run_id": 48041683709,
-    "build_run_number": 248
+    "supplement_blob_sha": "24db59884f7aedd4d1af85c69c202069249179b6",
+    "compiled_source_commit": "0ba4a40aa6ff9431645905e295aa19ea5ea3452f",
+    "build_run_id": 48043082064,
+    "build_run_number": 250,
+    "main_pdf_sha256": "8a0ade68e726f3042cdd5f7b46d684ffb48285a143870f87b42fdcdf3172f0f4",
+    "supplement_pdf_sha256": "b4b16fe54d99bdc521852840d3445783e3420f0b2dff5e530b82597eae957c8d",
+    "artifact_zip_sha256": "55d48ee3dd1cae4c2b6216379332f0037d4ae5fa4a8b324a7dfa54ef66de42e9"
   }
 }
