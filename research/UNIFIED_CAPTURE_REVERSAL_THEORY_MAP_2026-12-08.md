@@ -4,6 +4,9 @@
 **Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion**
 Target: Journal of Physics A: Mathematical and Theoretical.
 
+## Physical interpretation
+The Discussion includes a compact application subsection for an internally sourced layered slab with two partially absorbing collection faces. It defines the finite-time allocation fractions Phi_L=A_L/(A_L+A_R) and Phi_R=A_R/(A_L+A_R), relates the crossing derivative to the difference of instantaneous capture fluxes, converts the certified crossing time to physical units t_cross^phys=(L^2/D_ref)t_cross, and identifies finite-horizon allocation as a design observable for two-sided reactive membranes and porous catalytic layers.
+
 ## Main theorem hierarchy
 1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
 2. Q1 robustness: for every \(\theta\in\mathcal Q_1\), at most two distinct positive-time zeros, tangencies included. Q1 evidence remains on PR #9 / branch theory/parameter-sensitivity-theorems-2026-12-06; 19 manifest checks pass. The independent audit replayed a two-panel smoke slice, not the complete 192-panel pre-threshold run.
