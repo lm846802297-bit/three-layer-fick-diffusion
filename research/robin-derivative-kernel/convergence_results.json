@@ -281,5 +281,7 @@
       ]
     }
   ],
-  "qualification": "The determinants are computed from finite spectral truncations N=20,40,60,80,100 and high-precision inverse Laplace transforms. Their signs are stable under truncation refinement. This is strong numerical evidence against a fixed determinant orientation for the limiting Robin derivative kernel, but not a rigorous infinite-mode enclosure."
+  "qualification": "The determinants are computed from finite spectral truncations N=20,40,60,80,100 and high-precision inverse Laplace transforms. Their signs are stable under truncation refinement. This is strong numerical evidence against a fixed determinant orientation for the limiting Robin derivative kernel, but not a rigorous infinite-mode enclosure.",
+  "input_sha256": "3c9d28185d6c1cc5ea01e9dfbd821f1dc00ec72d36ff938c7e6c77ec907c3306",
+  "source_sha256": "5c90a28fd02f4ddec1954392147a25954afc25bc71e57bb2b57c7169d32a0120"
 }
