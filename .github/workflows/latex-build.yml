@@ -6,11 +6,6 @@ on:
     paths:
       - 'manuscript/**'
       - '.github/workflows/latex-build.yml'
-  push:
-    branches: [research/robin-continuation-2026-12-02]
-    paths:
-      - 'manuscript/**'
-      - '.github/workflows/latex-build.yml'
 
 concurrency:
   group: latex-build-${{ github.ref }}
