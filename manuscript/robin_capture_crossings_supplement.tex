@@ -1036,12 +1036,12 @@ Consequently
 uniformly. A common finite \(T_0\) therefore fixes the final ordering for all \(t\ge T_0\), precluding arbitrarily late reversals in this two-layer class.
 
 \section{Physical zeros and auxiliary filtered zeros}
-All crossing counts in the main text refer to \(\Delta_{\rm cap}=A_L-A_R\). Zeros of
+All physical crossing counts in the main text are zeros of \(\Delta_{\rm cap}=A_L-A_R\). The auxiliary functions
 \[
 J=(\partial_t+\lambda_1)\Delta_{\rm cap},\qquad
 W=e^{\lambda_2t}(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}
 \]
-are auxiliary spectral diagnostics and are not counted as physical reversals. Archived first-inversion constructions include late zeros of these filtered quantities while \(\Delta_{\rm cap}\) remains positive.
+serve as spectral diagnostics for the physical crossing analysis. Archived first-inversion constructions include late zeros of these filtered quantities while \(\Delta_{\rm cap}\) remains positive.
 
 
 \section{Parameter sensitivity and crossing-time stability}
@@ -1448,11 +1448,11 @@ where \(V_v\) denotes the form perturbation associated with the bilinear form ab
 
 Integrating the boundary flux gives the corresponding exact derivatives of \(A_L,A_R\). The interface derivative is expressed through the common flux, rather than a single one-sided derivative trace.
 
-The Duhamel formulas are signed response identities. They provide exact parameter derivatives for \(D_1,D_2,D_3,z\); coordinatewise monotonicity of \(\Delta_{\rm cap}\) in these four variables is not inferred from them.
+The Duhamel formulas are signed response identities, giving exact parameter derivatives for \(D_1,D_2,D_3,z\). These derivatives provide the quantitative sensitivity description of the material and interface coordinates.
 
 \subsection{Status of the six-coordinate continuation}
 
-The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The separate compact-curvature persistence formula contains a finite derivative bound \(M_\eta\) that has not yet been numerically enclosed; no enlarged six-dimensional radius is claimed from that reduction.
+The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
 
 \section{Integrated provenance ledger}
 \begin{center}\small
@@ -1486,7 +1486,7 @@ Late-triple II hashes:
 \item \texttt{one\_inverse\_late\_triple\_output.txt}: \texttt{f7dd1e04}\allowbreak\texttt{c99f6a85}\allowbreak\texttt{2c5d5cbc}\allowbreak\texttt{69541c6b}\allowbreak\texttt{38e602de}\allowbreak\texttt{4f975297}\allowbreak\texttt{9f5d3a9e}\allowbreak\texttt{81a0d523}.
 \end{itemize}
 
-The late-triple scripts record mpmath precision 88 decimal digits, interval precision 82 digits, and 140 Sturm-indexed modes. Historical hardware and package versions absent from native outputs are not inferred. The full Q1 pre-threshold 192-panel native output is retained; the independent review only ran a two-panel smoke replay. The finite-three executable package, input, replay outputs, and current runtime are now archived. Historical hardware/package records for the older late-pair and late-triple runs remain absent from their original native outputs.
+The late-triple scripts record mpmath precision 88 decimal digits, interval precision 82 digits, and 140 Sturm-indexed modes. Historical hardware and package-version metadata for these older runs were not recorded in the native outputs. The full Q1 pre-threshold 192-panel native output is retained; the independent review only ran a two-panel smoke replay. The finite-three executable package, input, replay outputs, and current runtime are now archived. Historical hardware/package records for the older late-pair and late-triple runs remain absent from their original native outputs.
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
