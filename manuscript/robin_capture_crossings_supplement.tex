@@ -1093,7 +1093,29 @@ The same local-time representation gives dual positive-measure identities:
 +\mathbb E[\mathbf1_{\{T_R\le t\}}e^{-\kappa_LZ_L}].
 \end{aligned}}
 \]
-Thus \(1+\Delta_{\rm cap}\) and \(1-\Delta_{\rm cap}\) are Laplace transforms of finite positive measures in \(\kappa_R\) and \(\kappa_L\), respectively. Their logarithmic curvatures are tilted local-time variances:
+Thus \(1+\Delta_{\rm cap}\) and \(1-\Delta_{\rm cap}\) are Laplace transforms of finite positive measures in \(\kappa_R\) and \(\kappa_L\), respectively. Define their exponentially tilted local-time means by
+\[
+\begin{aligned}
+\mathbb E^R[X_R]
+&=\frac{
+\mathbb E[Y_R(t)e^{-\kappa_RY_R(t)}]
++\mathbb E[\mathbf1_{\{T_L\le t\}}Z_Re^{-\kappa_RZ_R}]
+}{1+\Delta_{\rm cap}(t)},\\
+\mathbb E^L[X_L]
+&=\frac{
+\mathbb E[Y_L(t)e^{-\kappa_LY_L(t)}]
++\mathbb E[\mathbf1_{\{T_R\le t\}}Z_Le^{-\kappa_LZ_L}]
+}{1-\Delta_{\rm cap}(t)}.
+\end{aligned}
+\]
+They give the exact first-derivative identities
+\[
+-\partial_{\kappa_R}\Delta_{\rm cap}
+=(1+\Delta_{\rm cap})\mathbb E^R[X_R],\qquad
+\partial_{\kappa_L}\Delta_{\rm cap}
+=(1-\Delta_{\rm cap})\mathbb E^L[X_L].
+\]
+Their logarithmic curvatures are tilted local-time variances:
 \[
 \boxed{
 \partial_{\kappa_R}^2\log(1+\Delta_{\rm cap})
@@ -1364,7 +1386,7 @@ e^{-(s_2-s_1)H_\theta}V_v
 e^{-s_1H_\theta}\,ds_1\,ds_2,
 }
 \]
-with the form products interpreted weakly. The interface coordinate is handled by differentiating the transmission-flux formula or the transfer matrices, rather than treating the moving interface as an affine form perturbation.
+where (V_v) denotes the form perturbation associated with the bilinear form above, and the products are interpreted weakly. The interface coordinate is handled by differentiating the transmission-flux formula or the transfer matrices, rather than treating the moving interface as an affine form perturbation.
 
 Integrating the boundary flux gives the corresponding exact derivatives of \(A_L,A_R\). The interface derivative is expressed through the common flux, rather than a single one-sided derivative trace.
 
