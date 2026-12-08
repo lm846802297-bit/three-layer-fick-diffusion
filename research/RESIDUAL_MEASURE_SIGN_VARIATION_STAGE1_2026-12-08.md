@@ -1163,6 +1163,54 @@ The common CDF kernel \(K(t-s)\) is TP2, but the convolution kernel in (42) is i
 
 The exact next task is to establish a one-sign-change variation-diminishing property for the specific common-delay density \(\kappa\) acting on the residual CDF difference \(G\), or to exploit the additional shape information \(G'=+,-,+\). The physical benchmark's exact one-crossing theorem remains independently established by the first-mode strict-log-concavity argument. Equation (42) provides a new route for connecting the common-kernel and residual-measure theories, but the variation-diminishing step is not yet proved.
 
+## 16. Shape of the common-delay density and the remaining convolution obstruction
+
+The exact physical identity (42) involves the common-delay density \(\kappa=K'\), not the CDF kernel \(K\). Its Laplace transform is
+\[
+\boxed{
+\widehat\kappa(p)=
+\prod_{n\ge1}\frac{1+p/\mu_n}{1+p/\lambda_n}.
+}
+\tag{44}
+\]
+For a finite truncation, write
+\[
+K_N(t)=1+\sum_{n=1}^N c_n e^{-\lambda_nt},
+\qquad
+\kappa_N(t)=\sum_{n=1}^N a_n e^{-\lambda_nt},
+\quad a_n=-\lambda_nc_n.
+\]
+The translation kernel \(\kappa_N(t-s)\) is TP2 precisely when \(\log\kappa_N\) is concave on its positive support. It is RR2 when \(\log\kappa_N\) is convex there.
+
+Using the first ten full Robin eigenvalues and the first ten spectral-minimum rates of the benchmark, the partial-fraction coefficients of \(\kappa_{10}\) have signs
+\[
+(+,+,-,+,+,+,+,-,-,-).
+\]
+The density is positive and decreasing at all twelve tested times from \(10^{-4}\) to \(1\), but its logarithmic curvature
+\[
+(\log\kappa_{10})''
+=\frac{\kappa_{10}''}{\kappa_{10}}
+-\left(\frac{\kappa_{10}'}{\kappa_{10}}\right)^2
+\]
+changes sign at
+\[
+\boxed{t_*=0.1014619320894\ldots.}
+\]
+It is negative at \(t=0.1\) and positive at \(t=0.12\), remaining positive at the later tested times. Thus this finite approximation is neither globally TP2 nor globally RR2 as a translation kernel. The density is not a PF2 kernel at this truncation.
+
+This rules out the direct argument that \(\kappa\) is globally log-concave and hence variation diminishing. It also does not establish a failure theorem for the infinite density: the sign change of the finite-\(N\) logarithmic curvature must be shown to persist under the infinite spectral limit before making that claim.
+
+The remaining physical crossing problem is now precisely
+\[
+\Delta(t)=-P(\kappa*G)(t),\qquad S^-(G)\le1.
+\]
+A general one-sign-change variation-diminishing theorem for arbitrary positive \(\kappa\) is false, and the finite common-delay density is not PF2. The next useful route is to exploit the special tail structure of \(\kappa\) and \(G\), rather than a global shape class:
+1. derive the dominant exponential tail of \(\kappa\) from the first full Robin pole \(\lambda_1\);
+2. evaluate the weighted residual-CDF moment \(\widehat G(-\lambda_1)=\int_0^\infty e^{\lambda_1t}G(t)\,dt\), which fixes the eventual sign of \(\kappa*G\);
+3. seek a monotone-ratio or one-turning-point theorem for the ratio of the positive and negative parts of \(\kappa*G\), using the actual spectral products.
+
+Reproduction package: `research/common-kernel-density-shape/`.
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
