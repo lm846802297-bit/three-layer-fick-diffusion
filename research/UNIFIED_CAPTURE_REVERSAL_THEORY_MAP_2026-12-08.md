@@ -13,6 +13,13 @@ The general spectral-cancellation theorem now states the (C^1) rank condition, c
 ## Independent review package
 The theorem-by-theorem checklist is archived in research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md. It fixes the review scope across model normalization, local crossing bounds, finite/late multiple crossings, the general spectral theorem, the two-layer obstruction, and physical observables.
 
+## Explicit originality/contribution map
+1. Shape-theoretic zero counting: exact first-mode derivative-response ratio, strict log-concavity, and two-stage Rolle reduction for the physical cumulative-capture difference.
+2. Local parameter theory: exact one-crossing benchmark, continuous six-dimensional at-most-two theorem, static-balance transition, and logarithmic late-root escape.
+3. Constructive multiplicity: certified finite three-crossing point, early-plus-late pair, and three physical reversals after an arbitrary cutoff.
+4. General spectral mechanism: rank-controlled cancellation of consecutive low modes with uniform gap/tail hypotheses and Chebyshev interpolation.
+5. Structural layer threshold: uniform two-layer late-time sign bound paired with a three-layer late-triple construction.
+
 ## Main theorem hierarchy
 1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
 2. Q1 robustness: for every \(\theta\in\mathcal Q_1\), at most two distinct positive-time zeros, tangencies included. Q1 evidence remains on PR #9 / branch theory/parameter-sensitivity-theorems-2026-12-06; 19 manifest checks pass. The independent audit replayed a two-panel smoke slice, not the complete 192-panel pre-threshold run.
