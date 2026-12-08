@@ -83,18 +83,17 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48014826425,
-    "workflow_run_number": 228,
-    "head_sha": "75103759cd04649bef4b542fc1897b985d5e5b0c",
+    "workflow_run_id": 48016217707,
+    "workflow_run_number": 231,
+    "head_sha": "ee7a07c8c73c421e9018130ab5bb698ef8478ac2",
     "conclusion": "success",
-    "artifact_id": 16146974007,
-    "artifact_sha256": "cc7b64d0daa1a63f535b93cefd005084126159b90b4d21a16a48dffb41f74aca",
-    "main_pdf_pages": 19,
+    "artifact_id": 16148656266,
+    "artifact_sha256": "7a2eda1623baaa80b89370eae3a6e7aa114a1a47e6d0869dab0ff55f063d1ad2",
+    "main_pdf_pages": 20,
     "supplement_pdf_pages": 28,
-    "visual_inspection": "passed. Main pages 1-4 inspected for motivation-first introduction, method framework, theorem statement, and transition into the three-layer application. Main pages 15-19 inspected for two-layer minimality, physical yield/allocation observables, model-transfer criteria, and references. Supplement pages 18-21 inspected for the general spectral-cancellation necessity/sufficiency proof and the two-layer uniform coefficient/tail estimate. No clipping, overflow, or broken displayed equations observed in inspected pages.",
-    "text_extraction": "passed; 13 main sections, theorem 2.1, theorem 12.1, transfer subsection, 36 labels, no duplicate labels, unresolved references, missing citation keys, environment mismatches, or brace imbalance. Supplement structural checks pass.",
-    "artifact_download": "robin-theory-first-application-final.zip; downloaded artifact SHA-256 matches GitHub artifact digest",
-    "status": "new build pending after formalizing the filtered-response criterion as Proposition 2.1"
+    "visual_inspection": "passed. Main pages 1-4 inspected for the motivation-method-application sequence, Proposition 2.1 and its proof, the spectral-cancellation theorem, and the start of the three-layer application. Main pages 16-20 inspected for the two-layer minimum, finite-time physical observables, transfer criteria, and references. Supplement pages 18-21 inspected for the spectral-cancellation proof and two-layer uniform spectral-tail proof. No clipping, overflow, or broken displayed equations observed.",
+    "text_extraction": "passed; Proposition 2.1 and Theorem 2.2 appear in Section 2; 13 main sections; main 37 labels with no duplicate labels, unresolved references, missing citations, environment mismatches, or brace imbalance; supplement structural checks pass.",
+    "artifact_download": "robin-theory-final-filtered-criterion.zip; downloaded artifact SHA-256 matches GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -245,16 +244,16 @@
       "Two-layer obstruction and three-layer minimum",
       "Discussion: physical observables and transfer to other models"
     ],
-    "status": "compiled and visually inspected"
+    "status": "compiled and visually inspected after final method formalization"
   },
   "independent_review_status": {
-    "status": "pending external sign-off",
+    "status": "ready for independent review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "No independent reviewer approval has been recorded yet; PR remains Draft."
+    "note": "No independent reviewer approval has been recorded; PR is being moved from Draft to Ready for review. Merge to main remains gated on review."
   },
   "filtered_response_zero_count": {
-    "status": "formalized as Proposition 2.1 in the general framework section",
+    "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
     "assumptions": [
       "F(0)=H(0)=0",
       "(partial_t+lambda)F=cH with lambda,c>0",
