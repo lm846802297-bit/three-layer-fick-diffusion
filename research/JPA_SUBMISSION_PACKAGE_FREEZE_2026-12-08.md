@@ -249,3 +249,55 @@ Both PDFs are A4. All S1–S18 headings are present in order.
 ### Review status
 
 The literature framing, archive-language cleanup, and build acceptance are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision.
+
+
+## Physical problem framing and transport interpretation — run #253 (2026-12-08)
+
+This build supersedes run #252 after the requested physical-physics revision. The abstract and Introduction now begin with two-sided capture in a layered diffusive slab and distinguish the eventual splitting probabilities from the finite-time cumulative allocation. The literature discussion proceeds from transient layered diffusion, partitioned-space first passage, multilayer renewal methods, and multiple-target local-time/splitting-probability studies to the specific open question of the zero structure of the cumulative-capture difference.
+
+The Discussion now explains the physical content of the mathematical results:
+- the sign and slope of the cumulative-capture difference identify the accumulated lead and the instantaneous faster collector at a reversal;
+- the static resistance imbalance determines the eventual split and organizes the one--two transition in \(\mathcal Q_1\);
+- the finite three-crossing benchmark shows that the final split does not determine the transient capture history;
+- cancellation of the static and low spectral modes explains the arbitrarily late pair and triple constructions;
+- the full-rank parameter map and two-layer obstruction connect the number of independently tunable slow modes to the three-layer minimum in the stated class;
+- the finite-time allocation and total capture yield give operating-window observables.
+
+**Compiled source commit:** \`d3579a9f444dacf859550aa9b632a74c1de6735f\`
+
+| Source | Git blob SHA |
+|---|---|
+| \`manuscript/robin_capture_crossings.tex\` | \`31760b40609280928965603f1f709ab02ac97a5c\` |
+| \`manuscript/robin_capture_crossings_supplement.tex\` | \`9f9015fa20028054875440610d129486c5a8d4ea\` |
+| \`manuscript/robin_capture_crossings.bib\` | \`79f8f80b9cce902b437e4f0c44e92317d6c4dd3b\` |
+
+### Build and PDF fingerprints
+
+- GitHub Actions run: **#253**, ID \`48049313686\`
+- Conclusion: **success**
+- Artifact ID: \`16161768317\`
+- Artifact ZIP SHA-256: \`f86e16931afae7a4012305f075af8c776c411912a2de5d976846a053386db27d\`
+
+| Document | Pages | SHA-256 |
+|---|---:|---|
+| Main manuscript | 20 | \`43ccf5e8cd48c33e1271dbe8ca95668ceb5f497ac91b3c7ccd0c1c1753ccf135\` |
+| Supplementary Material | 31 | \`76d0f1e01482d087fbec1977a76030967a1bd3080c82c2595f683050183ecb32\` |
+
+Both PDFs are A4.
+
+### Acceptance checks
+
+- [x] Abstract opens with the physical competition between two partially reactive boundaries in a layered slab.
+- [x] Introduction connects prior literature to the finite-time cumulative-allocation question, states the open zero-structure problem, and then introduces the two mathematical methods.
+- [x] Discussion explains the physical meaning of crossings, the static-resistance transition, multi-modal transient reversals, late spectral cancellation, and finite-time collection observables.
+- [x] Main and Supplementary Material contain no GitHub/repository/archive/provenance/hash/runtime/program-inventory text.
+- [x] Main manuscript: 20 pages; Supplementary Material: 31 pages.
+- [x] All S1–S18 headings are present and ordered.
+- [x] All **14/14** external-document launch links target the companion PDF and resolve to existing named destinations; all 18 section anchors are present.
+- [x] No unresolved \`??\` markers occur in either PDF.
+- [x] Main PDF pages 1–2 and 16–17 were visually inspected; equations and text have no clipping or overflow.
+- [x] Downloaded artifact SHA-256 matches the GitHub artifact digest.
+
+### Review status
+
+The physical problem framing and transport interpretation are complete. PR #12 remains open for independent mathematical review; no merge to \`main\` is performed by this revision.

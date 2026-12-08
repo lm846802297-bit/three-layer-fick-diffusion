@@ -83,32 +83,39 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48047186571,
-    "workflow_run_number": 252,
-    "head_sha": "cc022972cf7d2c3632a397a541451d57a709d076",
+    "workflow_run_id": 48049313686,
+    "workflow_run_number": 253,
+    "head_sha": "d3579a9f444dacf859550aa9b632a74c1de6735f",
     "conclusion": "success",
-    "artifact_id": 16162190443,
-    "artifact_zip_sha256": "5d343d56c47b7dad7ff2b47500f1f29b0aa541fc91890557dcbafc5803fd92d2",
-    "main_pdf_sha256": "b37ba666e4b8a8960cd7dd153914496e7a044b700b1d59c506354cb2a7b81cc8",
-    "supplement_pdf_sha256": "42f24aca07e1734dd8ec64fdfe4ff2c43224f8f5dadf9bfc2f7c1775f0dbe831",
+    "artifact_id": 16161768317,
+    "artifact_zip_sha256": "f86e16931afae7a4012305f075af8c776c411912a2de5d976846a053386db27d",
+    "main_pdf_sha256": "43ccf5e8cd48c33e1271dbe8ca95668ceb5f497ac91b3c7ccd0c1c1753ccf135",
+    "supplement_pdf_sha256": "76d0f1e01482d087fbec1977a76030967a1bd3080c82c2595f683050183ecb32",
     "main_pdf_pages": 20,
     "supplement_pdf_pages": 31,
     "page_size": "A4",
-    "text_extraction": "passed; no unresolved ?? markers or undefined citation/reference placeholders in final PDFs; S1-S18 headings present",
+    "text_extraction": "passed; no unresolved ?? markers; bibliography and final references extracted; S1-S18 headings present",
     "cross_document_links": {
       "expected": 14,
       "verified": 14,
       "unresolved": 0,
       "mechanism": "xr-hyper externaldocument links encoded as external-file launch annotations with named-destination fragments",
-      "target_check": "all 14 links target robin_capture_crossings_supplement.pdf and each section.N destination exists in the companion PDF name tree"
+      "target_check": "all 14 links target robin_capture_crossings_supplement.pdf; all section.1 through section.18 named destinations exist in the companion PDF"
     },
     "supplement_sections": {
       "expected": 18,
       "verified": 18,
       "numbering": "S1-S18 in order"
     },
-    "visual_inspection": "passed. Main PDF pages 1-2 (revised abstract and literature-led introduction) visually inspected; Supplementary Material page 31 numerical-verification table retained and visually checked in the immediately preceding identical supplement build.",
-    "artifact_download": "robin-manuscript-pdfs-run252.zip; downloaded ZIP SHA-256 independently matches GitHub artifact digest"
+    "visual_inspection": "passed. Main PDF pages 1-2 (physical problem framing, literature gap, observables and methods) and pages 16-17 (physical mechanism, static-resistance transition, finite three-crossing interpretation, late spectral cancellation and finite-time design observables) visually inspected. No clipping or formula overflow.",
+    "archive_language_audit": {
+      "status": "passed",
+      "main_pdf_hits": 0,
+      "supplement_pdf_hits": 0,
+      "main_source_hits": 0,
+      "supplement_source_hits": 0
+    },
+    "artifact_download": "robin-manuscript-pdfs-run253.zip; downloaded ZIP SHA-256 independently matches the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -265,7 +272,7 @@
     "status": "author-side proof integration complete; ready for independent mathematical review",
     "checklist": "research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md",
     "pr": 12,
-    "note": "PR #12 remains open; merge to main remains gated on independent mathematical review. Current submission PDFs are from run #252."
+    "note": "PR #12 remains open; merge to main remains gated on independent mathematical review. Current physical-framing PDF package is run #253."
   },
   "filtered_response_zero_count": {
     "status": "formalized as Proposition 2.1, successfully compiled and visually inspected",
@@ -304,7 +311,7 @@
     },
     "latest_ci_run": 48047186571
   },
-  "latest_build_status": "success: literature-led problem framing and precise cumulative-capture definitions compiled; archive-style language scan is clean across both manuscript PDFs",
+  "latest_build_status": "success: physical problem framing, literature gap, mathematical methods and transport interpretation compiled and visually inspected",
   "proof_integration_revision": {
     "date": "2026-12-08",
     "status": "integrated, compiled and visually inspected; GitHub Actions run #246 passed",
@@ -440,5 +447,30 @@
     "main_pdf_hits": 0,
     "supplement_pdf_hits": 0,
     "note": "Detailed executable programs, data, hashes, native outputs and runtime records remain in the research archive, outside the paper."
+  },
+  "physical_problem_revision": {
+    "date": "2026-12-08",
+    "status": "integrated, compiled, extracted and visually inspected",
+    "abstract": "opens with two-sided capture in a layered diffusive slab and distinguishes eventual splitting from finite-time allocation",
+    "introduction": [
+      "starts from the physical geometry and competing transport/reaction timescales",
+      "connects bilayer transient diffusion, partitioned-space first passage, multilayer renewal methods, multiple boundary local times and competitive splitting probabilities",
+      "defines cumulative captures and their difference as the finite-time allocation observable",
+      "states the unresolved zero-count, parameter-dependence, arbitrarily-late construction and layer-minimality questions",
+      "introduces first-mode log-concavity/Rolle and rank-controlled spectral cancellation as the methods used to answer those questions"
+    ],
+    "discussion": [
+      "interprets a downward or upward crossing through the instantaneous boundary flux difference",
+      "explains the Q1 one--two transition using the static resistance imbalance and logarithmic late-root escape",
+      "uses the finite three-crossing example with negative static imbalance to distinguish transient history from final allocation",
+      "interprets late-pair and late-triple constructions through cancellation of low spectral modes",
+      "connects the full-rank coefficient map and two-layer obstruction to the role of three-layer architecture",
+      "relates finite-time allocation, total capture yield and operating-time design observables"
+    ],
+    "main_source_blob_sha": "31760b40609280928965603f1f709ab02ac97a5c",
+    "supplement_source_blob_sha": "9f9015fa20028054875440610d129486c5a8d4ea",
+    "bibliography_blob_sha": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
+    "main_pdf_sha256": "43ccf5e8cd48c33e1271dbe8ca95668ceb5f497ac91b3c7ccd0c1c1753ccf135",
+    "supplement_pdf_sha256": "76d0f1e01482d087fbec1977a76030967a1bd3080c82c2595f683050183ecb32"
   }
 }
