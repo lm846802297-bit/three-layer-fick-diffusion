@@ -114,3 +114,20 @@ The main estimates were checked algebraically:
 - Dividing the spectral tail by the static imbalance leaves a uniform Gaussian series, which tends to zero uniformly. This proves a common finite time after which the sign is fixed throughout the compact two-layer class.
 
 **Status:** proof structure and identities checked; no contradiction found. The uniform transfer-matrix constants and mixed modal-derivative bounds are analytically stated in the supplement; a separate interval replay of those constants was not part of this review.
+
+
+## 8. Q1 six-dimensional theorem and archive integrity
+
+The Q1 evidence bundle was recovered from the persistent Library archive and independently checked in the local Linux environment.
+
+- Archive: Q1_AT_MOST_TWO_CROSSINGS_2026-12-08_bundle.zip; 3,026,315 bytes; SHA-256 e3aa87ed3af9bc39aec5e656cdb67298686a76601984243abc5805ca480146d2.
+- The bundle contains 46 files, including the exact historical source scripts, inputs, full 169/192/768/960 panel arrays, per-panel slices, native outputs, proof documents, and the verified short-time replay ZIP.
+- Every entry in the bundle's SHA256SUMS.txt passed sha256sum -c (41 checksum entries).
+- The nested verified short-time replay archive has SHA-256 2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff and matches the manifest's archive fingerprint.
+- The bundled q1_final_acceptance_audit.py was executed against the extracted archive. It returned PASS_Q1_AT_MOST_TWO_CROSSINGS_FINAL_ACCEPTANCE, 11/11 checks, zero failures. The exact lower bounds reproduce: 169-panel short-time minimum \(>3591.8244106521615\), and 960-panel compact minimum \(>13.0535615320362788\).
+- The separate PR #9 review record states 19/19 PASS and covers the 192-, 768-, and 960-panel ledgers, threshold/curvature certificates, and modal provenance. This 19-item audit record was inspected but not rerun.
+- The source SHA-256 values in the Q1 manifest refer to the historical run sources inside the archive. Several current branch working scripts are later/different snapshots; the exact historical sources are preserved in the bundle and all archive checksums pass. This is not a source-hash failure once the correct archive source snapshot is used.
+
+**Status:** Q1 theorem/manifest-to-archive mapping and archive integrity verified. The full interval panels and spectral calculations were not rerun.
+
+**Archive-location note:** the full 3 MB reproducibility bundle is currently present in the persistent ChatGPT Library and is not a tracked blob in the GitHub repository tree. The repository contains the proof, manifest, scripts, and compact ledgers; adding the full raw-data bundle to a GitHub release/archive remains a storage follow-up if a single-repository release package is required.
