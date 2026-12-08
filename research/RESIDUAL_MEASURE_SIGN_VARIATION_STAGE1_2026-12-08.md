@@ -1000,15 +1000,46 @@ k'(t)\le k_{100}'(t)<0
 \]
 For \(t\ge\tau_2\), all terms are nonpositive by the termwise threshold theorem. Together with (38), this closes the analytic sign argument.
 
-### 13.4 Exact remaining verification gate
+### 13.4 Sturm--Prüfer mode-index certification completed
 
-The mathematical reduction is now complete. The remaining computational proof obligation is a mode-indexed Sturm/Prüfer certificate for the first 100 transfer-matrix roots, including interval enclosures of the first seven ordering comparisons. The current compact-interval calculation verifies opposite characteristic signs at the endpoints of each high-precision root bracket and encloses the finite exponential sum, but the root-index count must be certified independently. Once that is supplied, the tilted monotonicity condition \(k'(t)<0\) and the benchmark two-sign-change bound follow without a Weyl-tail approximation.
+The first 100 left and right conditional roots have now been independently indexed by interval Prüfer zero counts. For each mode \(n=1,\ldots,100\), the lower and upper endpoints of its high-precision root bracket have zero counts
+\[
+(n-1,n)
+\]
+for both the left Robin--Dirichlet problem and the reversed-right Robin--Dirichlet problem. The characteristic function at the two bracket endpoints has opposite interval-certified signs. Sturm oscillation and simplicity of separated eigenvalues therefore identify each bracket as the \(n\)-th eigenvalue; the dense scan is only used to seed brackets.
 
-Reproducibility package:
-- `research/robin-kprime-compact/input.json`
-- `research/robin-kprime-compact/interval_compact_kprime.py`
-- `research/robin-kprime-compact/results.json`
-- `research/robin-kprime-compact/SHA256SUMS.txt`
+At \(\lambda_{\max}=1.2\times10^6\), the independent Prüfer counts are 111 left modes and 174 right modes. The first seven eigenvalue intervals give
+\[
+\ell_1<r_1,\qquad r_n<\ell_n\quad(2\le n\le7).
+\]
+Also \(r_2>\ell_1\). The counting-function argument in Section 13.1 gives \(r_n<\ell_n\) for all \(n\ge8\). Hence the global one-crossing spectral ordering
+\[
+\boxed{\ell_1<r_1,\qquad r_n<\ell_n\quad(n\ge2)}
+\]
+is now established for the benchmark.
+
+The compact-interval enclosure in Section 13.3 uses the same transfer-matrix root seeds and the same initial \(k\)-brackets, with 130 bisections instead of 45. Those brackets are nested inside the 45-bisection brackets certified here. Thus the finite-sum interval enclosure is now tied to the correct first 100 eigenvalues, and the omitted tail is termwise nonpositive.
+
+Combining the short-time analytic bound (38), the compact interval bound (39), and the long-time threshold theorem proves
+\[
+\boxed{k'(t)<0\quad\text{for every }t>0.}
+\]
+Consequently the exponentially tilted right residual law is self-decomposable and unimodal. Since the left residual law consists of one zero-inflated exponential factor, the continuous density difference is an exponential times a horizontal-level difference of a unimodal density. Its continuous part has at most two sign changes. The zero-time atom and the initial continuous density are both negative, so the full residual signed measure satisfies
+\[
+\boxed{S^-(\sigma)\le2.}
+\tag{40}
+\]
+
+This is a theorem about the residual signed measure. A separate higher-order variation argument is still required to transfer a two-sign-change input bound through the common kernel \(K\) to the physical cumulative-capture difference \(K*\sigma\); TP2 alone only supplies the order-two variation-diminishing statement. The existing first-mode/strict-log-concavity proof in the three-layer manuscript remains the route for its physical \(N_{\rm cross}\le2\) theorem.
+
+Sturm--Prüfer reproducibility package:
+- `research/sturm-prufer-index/input.json`
+- `research/sturm-prufer-index/verify_sturm_prufer_indices.py`
+- `research/sturm-prufer-index/results.json`
+- `research/sturm-prufer-index/SHA256SUMS.txt`
+
+Compact-interval package:
+- `research/robin-kprime-compact/`
 
 ## References
 
