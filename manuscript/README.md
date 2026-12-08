@@ -6,6 +6,12 @@ Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral
 
 The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, and transfer to other transport models. Section 2 develops the two zero-control mechanisms before Section 3 introduces the three-layer realization. The Discussion closes with model-transfer criteria.
 
+### Narrative sequence
+1. **Motivation and research need:** finite-time capture competition and the zero structure of cumulative outputs.
+2. **Method:** filtered-response geometry, strict log-concavity and Rolle reduction; then the general spectral-cancellation theorem.
+3. **Application:** the three-layer Fick--Robin realization, its exact and parameter-uniform results, multiple-crossing constructions, and two-layer comparison.
+4. **Transfer:** physical observables and analytical criteria for extending the framework to other transport operators.
+
 The abstract, Introduction, and Discussion explicitly foreground five mathematical contributions: (i) strict-log-concavity/Rolle zero counting for the physical cumulative observable; (ii) the exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition; (iii) certified finite and arbitrarily late multiple-crossing constructions; (iv) a general rank-and-spectral-gap cancellation theorem; and (v) the two-layer obstruction establishing the three-layer minimum in the stated class.
 
 This JPA manuscript integrates:
