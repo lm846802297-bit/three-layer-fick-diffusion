@@ -1,0 +1,48 @@
+# Unified capture-reversal theory map (2026-12-08)
+
+## Paper identity
+**Crossing Geometry and Late-Time Spectral Cancellation in Three-Layer Fick--Robin Diffusion**
+Target: Journal of Physics A: Mathematical and Theoretical.
+
+## Main theorem hierarchy
+1. Exact-one benchmark: \(\kappa=4\), widths \((25/66,4/33,1/2)\), diffusivities \((25,1/4,1)\); one simple zero in \((0.06411105444155,0.06411105444156)\).
+2. Q1 robustness: for every \(\theta\in\mathcal Q_1\), at most two distinct positive-time zeros, tangencies included. Q1 evidence remains on PR #9 / branch theory/parameter-sensitivity-theorems-2026-12-06; 19 manifest checks pass. The independent audit replayed a two-panel smoke slice, not the complete 192-panel pre-threshold run.
+3. Static imbalance: \(d_\infty=(\mathcal R_R-\mathcal R_L)/(\mathcal R_R+\mathcal R_L)\). Under the filtered-ratio and endpoint hypotheses, the count is one for \(d_\infty\le0\), two for \(d_\infty>0\); the late root escapes logarithmically.
+4. Finite triple benchmark: \(\kappa=6.5\), widths \((0.0868,0.4132,0.5)\), diffusivities \((625,100/121,1)\); three simple zeros in the archived brackets in research/EXACTLY_THREE.md.
+5. Late pair: critical \(\kappa_*\simeq5.6973105367406523\), \(d_\infty=c_1=0,c_2>0\); one early root near 0.01266184 and two additional roots can be placed after any prescribed cutoff.
+6. Late triple: critical \((D_1,D_2,D_3)=(4,D_2,1)\), \(h\simeq0.20448868701134\), \(D_2\simeq0.6583335027765\), \(\kappa\simeq7.6171345835013\); \(d_\infty=c_1=c_2=0,c_3<0\); three simple physical zeros can all be placed after any prescribed cutoff.
+7. General spectral cancellation: vanishing of the first \(m\) coefficients and rank \(m\) of the coefficient map yield \(m\) arbitrarily late simple zeros, under uniform spectral gaps and tails. The necessity direction identifies the same low-order vanishing for escaping \(m\)-zero sequences.
+8. Two-layer obstruction: on compact positive normalized two-layer parameter sets with midpoint source and equal positive Robin reactivities, a common late-time threshold fixes the final ordering. Thus three layers are minimal for arbitrarily late triple reversals in this class.
+
+## Distinction of counted quantities
+The physical crossing count always means zeros/sign changes of \(\Delta_{\rm cap}=A_L-A_R\). Zeros of \(J=(\partial_t+\lambda_1)\Delta_{\rm cap}\) or weighted \(W=e^{\lambda_2t}(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}\) are auxiliary filtered zeros and are not physical reversals.
+
+## Static-tie normal vector correction
+At \(\theta_0=(25,1/4,1,25/66,4,4)\), in coordinate order \((D_1,D_2,D_3,z,\kappa_L,\kappa_R)\),
+\[
+\nabla d_\infty(\theta_0)=
+(1/2475,128/99,-1/3,66/25,1/24,-1/24).
+\]
+The earlier \(64/99\) value for the \(D_2\) component is incorrect and is superseded here.
+
+## Evidence and provenance pointers
+- Exact-one: research/ROBIN_EXACT_ONE_CROSSING_REFINEMENT.md, research/certify_benchmark_comparison_output.txt, provenance file, source snapshot commit 23d65c0b3d142b371def40cef8e91dfe044e2baa.
+- Q1: PR #9, research/Q1_GLOBAL_AT_MOST_TWO_CROSSINGS_MANIFEST.json, raw panel ledgers and SHA-256 records.
+- Finite triple: research/EXACTLY_THREE.md; the referenced executable driver package is not present in the repository snapshot.
+- Late pair: research/LATE_PAIR_COUNT.md, research/certify_late_pair.py, research/certify_folds.py, research/upper.py, research/late_pair_output.txt.
+- Late triple I: research/LATE_TRIPLE.md, research/late_triple.py, research/fold.py, research/late_triple_output.txt.
+- Late triple II: research/one_inverse_late_triple.py, research/fold.py, research/one_inverse_late_triple_output.txt.
+- General spectral criterion and two-layer minimum: research/LATE_CROSSING_THEOREM.md.
+
+## Reproducibility boundary
+No Q1 or exact-one roots, residues, or panels were recomputed for manuscript assembly. Late-pair/late-triple source and native-output hashes are in UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json. Historical hardware/package records absent from old outputs are marked missing, not inferred. The full finite-three executable archive and old runtime records remain provenance recovery tasks.
+
+## Fixed acceptance criteria
+- [x] All core physical theorems integrated into the main manuscript.
+- [x] Q1 and late-time certificate descriptions integrated into Supplementary Material.
+- [x] Physical and auxiliary filtered zeros explicitly distinguished.
+- [x] Corrected static normal vector used.
+- [ ] Full local LaTeX compilation and PDF visual inspection.
+- [ ] Final bibliography/citation audit.
+- [ ] Recover finite-three executable driver and historical runtime records where available.
+- [ ] Independent review of integrated proof chain before merge.
