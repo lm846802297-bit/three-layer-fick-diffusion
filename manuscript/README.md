@@ -14,7 +14,7 @@ This JPA manuscript integrates:
 7. the general spectral-cancellation theorem and the two-layer obstruction;
 8. Robin local-time sensitivity, root-motion, principal-eigenvalue, and Duhamel interface/diffusivity identities.
 
-The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
+The Discussion now includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines the finite-time allocation fractions, distinguishes cumulative allocation from instantaneous flux, gives the physical crossing-time conversion, and identifies measurable design observables. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 
 ## Submission files
 
