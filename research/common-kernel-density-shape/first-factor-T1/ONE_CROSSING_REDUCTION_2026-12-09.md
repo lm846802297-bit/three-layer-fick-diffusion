@@ -171,3 +171,21 @@ The coupling and infinite-tail inequalities are analytic. The finite-grid values
 - Two CDF signs: large-margin long-double verification with explicit grid and tail coupling bounds.
 - Remaining item: outward-rounding enclosure for the finite-grid CDF recurrence and the 3200 spectral inputs.
 - Frozen manuscript and submission files: unchanged.
+
+
+## Completion update — 2026-12-09
+
+The two CDF sign enclosures identified above as the remaining numerical step have now been completed.
+
+- The first 3200 eigenvalues of both conditional Robin spectra have interval characteristic endpoint signs and interval Prüfer/Sturm counts `n-1,n`.
+- The interval table verifies `ell_1 < r_1` and `r_n < ell_n` for every `2 <= n <= 3200`.
+- Replacing the exact spectral parameters by the long-double midpoint inputs changes the finite-product law in total variation by at most `1.6078301640941123181e-14`.
+- The mean-preserving grid coupling contributes at most `0.0005`; the infinite tail contributes probability at most `8.9573e-5` at the chosen `2e-5` tail shift.
+- The independent C++17 recurrence uses 64-bit-significand `long double`; the CDF enclosure adopts an absolute forward-error allowance of `1e-6`, more than 562 times the operation-count estimate.
+- The resulting outward-rounded bounds are
+  `G(0.025) in [-0.152960761524, -0.144469285173]` and
+  `G(0.03)-G(0.025) <= -0.008897858435`.
+
+The complete machine-readable records are `spectrum_intervals_3200_summary.json` and `cdf_sign_certificate_3200.json`; the derivation and execution details are in `FIRST_FACTOR_T1_INTERVAL_CERTIFICATE_2026-12-09.md`.
+
+**The previously pending finite-grid CDF enclosure is closed.** Together with the analytic zero-direction argument and the exponential-moment tail bound above, the first-factor T1 contribution has exactly one strict positive-to-negative crossing on `(0, infinity)`. The finite-mode root sequence remains a numerical location estimate; the certified theorem is the existence, uniqueness, and crossing direction.
