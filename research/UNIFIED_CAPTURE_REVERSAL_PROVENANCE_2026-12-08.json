@@ -83,17 +83,17 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 47998897951,
-    "workflow_run_number": 135,
-    "head_sha": "9b3428228ae0c2f734e3e74a867d2d5bccf4ea26",
+    "workflow_run_id": 48001011833,
+    "workflow_run_number": 156,
+    "head_sha": "38bdee05e23e0c14f2a8417b51ecdfb739345173",
     "conclusion": "success",
-    "artifact_id": 16140650662,
-    "artifact_sha256": "97c5e430dcf46699fece6859dd15262c0a4ffc9f7fe227d6edd0309222337601",
+    "artifact_id": 16141552188,
+    "artifact_sha256": "053bb608da7e2fa4b9ef024f96799af3987c33b2a41a064d9b6e84ae435098af",
     "main_pdf_pages": 15,
-    "supplement_pdf_pages": 24,
-    "visual_inspection": "passed on the artifact built from the current integrated manuscript head; inspected the static-transition and late-crossing pages, the parameter-sensitivity pages, the provenance ledger, and the bibliography. Correct Robin root-sensitivity signs verified on Supplementary Material page 20.",
-    "text_extraction": "passed; no unresolved citation or reference markers found; local-time root sensitivities agree with the analytic implicit-function identities",
-    "artifact_download": "robin-manuscript-pdfs-9b3428.zip; SHA-256 independently checked against the GitHub artifact digest"
+    "supplement_pdf_pages": 25,
+    "visual_inspection": "passed on the integrated manuscript artifact. Inspected main manuscript pages 13-15 and Supplementary Material pages 16-17, 20, and 25; the late-pair construction, positive-offset spectral cancellation statements, root-sensitivity signs, and references are legible with no clipping or overflow.",
+    "text_extraction": "passed; citation keys and cross-references resolve; generic spectral theorem uses positive offsets; Robin root sensitivities are partial_kappa_R tau = E^R[X_R]/partial_t Delta and partial_kappa_L tau = -E^L[X_L]/partial_t Delta.",
+    "artifact_download": "robin-manuscript-pdfs-38bdee.zip; SHA-256 independently checked against GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -146,5 +146,19 @@
     },
     "integrated_supplement_status": "corrected and recompiled; signs visually verified on page 20",
     "previous_artifact": "run 47995603607 was superseded because its PDF predated the final sign correction"
+  },
+  "late_pair_construction_audit": {
+    "critical_point": {
+      "kappa": "5.6973105367406523",
+      "d_infinity": "0",
+      "c1": "0",
+      "c2": "positive"
+    },
+    "tie_path": "z=z_*; interval endpoint checks establish c1 changes sign as kappa crosses kappa_*",
+    "normal_coordinate": "slow-layer width z_slow; partial_z_slow d_infinity = -(D2^-1-D1^-1)/(R_L+R_R) != 0 at static tie",
+    "weighted_tail": "sum_{n>=3}|c_n|g_n^2 exp(-(g_n-g_2)T0) < 1.590e-5 < 3.9664 < c2*g2^2",
+    "construction": "choose c1=-epsilon along tie, then d_infinity=-delta transversely; explicit sign inequalities give G(T1)<0<G(T1+L), G(infinity)=-infinity",
+    "upper_bound": "G''<0 for t>=T0 when d_infinity<0, so at most two late zeros",
+    "main_result": "one persistent early crossing plus exactly two simple crossings after any prescribed cutoff"
   }
 }
