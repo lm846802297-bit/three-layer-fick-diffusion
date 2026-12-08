@@ -1,0 +1,19 @@
+{
+  "execution": "local ChatGPT Linux container; no GitHub Actions",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpu_count": 5,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "mpmath": "1.3.0",
+  "mp_dps": 90,
+  "interval_dps": 70,
+  "cxx_compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cxx_flags": "-O3 -std=c++17 (no fast-math)",
+  "longdouble_mantissa_bits": 64,
+  "runtime": "wall_seconds=9.61 user_seconds=11.15 system_seconds=1.52 max_rss_kb=188668",
+  "spectral_modes_interval_certified": 100,
+  "finite_residual_factors": 99,
+  "time_grid_step_interval": ["5.00000000000000000018124e-7", "5.00000000000000000018126e-7"]
+}
