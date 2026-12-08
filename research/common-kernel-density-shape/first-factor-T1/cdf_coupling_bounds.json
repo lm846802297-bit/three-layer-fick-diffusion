@@ -1,0 +1,24 @@
+{
+  "status": "analytic grid-coupling and spectral-tail bounds; finite-grid CDF values from independent 80-bit long-double recurrence; final outward-rounding enclosure pending",
+  "N": 3200,
+  "dt": 1.5625e-7,
+  "grid_sum_max_error": 0.0005,
+  "tail_epsilon": 2e-5,
+  "tail_mean_upper": 7.9194e-6,
+  "tail_variance_upper": 1.3073e-14,
+  "tail_probability_upper": 8.9573e-5,
+  "cdf_shift": 0.00052,
+  "grid_cdf_values": {
+    "Fgrid_0p02448": 0.919783681356296042679055,
+    "Fgrid_0p02552": 0.928183584705511888386653,
+    "Fgrid_0p02948": 0.952702957567286698263836,
+    "Fgrid_0p03052": 0.957587715678982444669504
+  },
+  "F_R_0p025_lower": 0.919694108917422,
+  "F_L_0p025": 0.7752238231823765,
+  "G_0p025_upper": -0.1444702857350455,
+  "F_R_increment_0p025_to_0p03_lower": 0.024340227984027,
+  "F_L_increment_0p025_to_0p03": 0.0154403684261808,
+  "G_increment_upper": -0.0088998595578462,
+  "conclusion": "The two required CDF signs have large numerical margins. The coupling and infinite-tail probability bounds are analytic; final outward-rounding enclosure of the grid recurrence and 3200 spectral roots remains."
+}
