@@ -781,7 +781,7 @@ and the minimum outward lower bound for \(\Delta_{\rm rev}\) is
 The Gaussian contour uses 193 nodes, step \(1/24\), cutoff 8, 60-digit interval arithmetic, and a symmetric moment-error radius \(10^{-6}\). The alias-plus-tail estimate is below \(3.9264673549457468564\times10^{-8}\).
 
 \paragraph{Central response jet.}
-The finite modal block contains 46 continuous-Q1 eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. The committed independent 90-digit benchmark validation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); all lie in their certified intervals. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
+The finite modal block contains 46 continuous-Q1 eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
 \[
 P_L>2.9442039352643726,\qquad
 P_R>2.7492034775798521,
@@ -1596,7 +1596,7 @@ All physical crossing counts in the main text are zeros of \(\Delta_{\rm cap}=A_
 J=(\partial_t+\lambda_1)\Delta_{\rm cap},\qquad
 W=e^{\lambda_2t}(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}
 \]
-serve as spectral diagnostics for the physical crossing analysis. Archived first-inversion constructions include late zeros of these filtered quantities while \(\Delta_{\rm cap}\) remains positive.
+serve as spectral diagnostics for the physical crossing analysis. The filtered quantities can have late zeros while \(\Delta_{\rm cap}\) remains positive; such zeros are auxiliary and do not contribute to the physical crossing count.
 
 
 \section{Parameter sensitivity and crossing-time stability}
@@ -1780,7 +1780,7 @@ then
 }
 \]
 
-For the benchmark with \(\kappa_L=4\), the archived right-reactivity slice
+For the benchmark with \(\kappa_L=4\), varying the right reactivity over
 \[
 \kappa_R\in[4-10^{-12},4+10^{-12}]
 \]
@@ -2012,7 +2012,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
 
 \section{Numerical verification}
-\label{supp:provenance}
+\label{supp:numerical-verification}
 
 The principal results are summarized by their corresponding certificates:
 \begin{center}
