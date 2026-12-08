@@ -1,10 +1,10 @@
 {
   "artifact": "Exact-source local LaTeX build provenance for the proof-closure manuscript",
-  "built_at_utc": "2026-12-08T18:18:04Z",
+  "built_at_utc": "2026-12-08T18:25:58Z",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "revision/proof-closure-2026-12-08",
-    "commit": "03c16183259ec39ce7ec93165914de1eadc13efe",
+    "commit": "f85ba9a91233272c2e26689955916da1f83512e4",
     "exact_git_blob_match": true,
     "files": [
       {
@@ -15,9 +15,9 @@
       },
       {
         "path": "manuscript/robin_capture_crossings_supplement.tex",
-        "git_blob_sha1": "f54a57f799fda3cf2bc5e3558006a6c00b91d499",
-        "sha256": "b3422c06b7148745c5ed087f1d6fbb0b18e8413d2f28f5c7121bd46ae676ca58",
-        "bytes": 90373
+        "git_blob_sha1": "4ee99b678dbe125c08c8f83fed2bcd619c9f063f",
+        "sha256": "f43f909280d4c8cd77b2e581188d130a408cfcee6bdc6e0cbbced087d491b46a",
+        "bytes": 90953
       },
       {
         "path": "manuscript/robin_capture_crossings.bib",
@@ -54,14 +54,14 @@
         "pages": 20,
         "page_size": "A4",
         "bytes": 314765,
-        "sha256": "8e16ab149e870a60ac964acd4c754c7477d7bc26de78557cea7cd04ed4856d11"
+        "sha256": "0d883af443ff4ada8efec543d73468afbddf06debfa9a462fe281518d57323e8"
       },
       {
         "path": "robin_capture_crossings_supplement.pdf",
-        "pages": 35,
+        "pages": 36,
         "page_size": "A4",
-        "bytes": 418293,
-        "sha256": "cc526a82d3c290d9ad19937a45ccde61c0f98ebb6747c9990abd5bbeecd6292d"
+        "bytes": 420132,
+        "sha256": "1ba9c9d7c478df34faa4b3bb1acb8e91db20e84b85bb843305f1bb146447b296"
       }
     ]
   },
@@ -85,11 +85,11 @@
         "lines 23-24",
         "lines 26-28",
         "line 98",
-        "line 794",
-        "lines 890-892",
-        "line 1168",
-        "line 1316",
-        "line 1564"
+        "line 803",
+        "lines 899-901",
+        "line 1177",
+        "line 1325",
+        "line 1573"
       ],
       "warning_scope": "All warnings are in the guide or earlier S-sections; none is in the new S5 weighted derivation, S18, or S19."
     },
@@ -130,16 +130,18 @@
         32,
         33,
         34,
-        35
+        35,
+        36
       ],
-      "result": "S5 weighted identities, interval bounds, and scalar criterion are legible; S18 parameter interval, crossing-count theorem, late-time bounds, and S19 summary are legible. Main Theorem 8.2 and its S18 cross-reference are legible. No new-section layout warnings."
+      "result": "S5 weighted identities, optical-endpoint integrability and boundary-term justification, interval bounds, and scalar criterion are legible. S18 crossing-count proof and S19 summary are legible. Main Theorem 8.2 and its S18 cross-reference are legible. No new-section layout warnings."
     },
     "reused_certificates": {
       "q1_six_dimensional": "PR #9 original 19-check certification retained",
-      "kappaR_slice": "715-panel interval certificate reused; no spectral roots or panels recomputed",
+      "kappaR_slice": "715-panel interval certificate reused without recomputation",
       "late_scalar": "D(0.035)>16.6704063459 reused",
       "local_time_root_stability": "Existing theorem and provenance reused"
-    }
+    },
+    "s5_boundary_integrability": "The optical endpoint asymptotics imply F_X(u)~u^(-1/2)exp(-d_X^2/(4u)), psi_X=O(u^-4), psi_X'=O(u^-5), h_X=O(u^-2), h_X'=O(u^-3), and w_t(u)=O(u^(3/2)exp(-d_X^2/(4u))); hence the integration-by-parts boundary terms vanish and the weighted derivatives are integrable."
   },
   "artifacts_directory": "/mnt/data/robin-exact-build-03c161",
   "related_certificates": {
