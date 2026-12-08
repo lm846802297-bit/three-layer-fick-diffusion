@@ -1,0 +1,37 @@
+{
+  "model": "one-dimensional three-layer Fick-Robin diffusion",
+  "source_position": "1/2",
+  "layer_widths": ["0.0868", "0.4132", "0.5"],
+  "diffusivities": ["625", "100/121", "1"],
+  "robin_reactivities": {"left": "6.5", "right": "6.5"},
+  "capture_difference": "Delta_cap = A_L - A_R",
+  "static_imbalance_exact": "-9009/106259009",
+  "optical_lengths": {"left": "0.457992", "right": "0.5"},
+  "certified_root_brackets": [
+    ["0.013569414", "0.013569416"],
+    ["0.083737507", "0.083737510"],
+    ["0.596764946", "0.596764949"]
+  ],
+  "spectral_settings": {
+    "sturm_indexed_modes": 120,
+    "mpmath_decimal_digits": 76,
+    "mpmath_interval_digits": 67,
+    "taylor_order": 12,
+    "time_slabs": [
+      ["0.000999", "0.012", "Delta", "+"],
+      ["0.012", "0.015", "Delta_prime", "-"],
+      ["0.015", "0.08", "Delta", "-"],
+      ["0.08", "0.09", "Delta_prime", "+"],
+      ["0.09", "0.55", "Delta", "+"],
+      ["0.55", "0.65", "Delta_prime", "-"],
+      ["0.65", "1", "Delta", "-"]
+    ],
+    "late_tail_cutoff": "1"
+  },
+  "inverse_laplace_crosscheck": {
+    "times": ["0.01", "0.05", "0.13", "2"],
+    "methods": ["dehoog", "cohen"],
+    "decimal_digits": 45,
+    "agreement_tolerance": "1e-29"
+  }
+}
