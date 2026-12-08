@@ -531,10 +531,17 @@ where \(f_Z\) is the positive right spectral density in the corrected transfer r
 \[
 \ell_Z(t)=(\log f_Z(t))',\qquad M_\varepsilon=-\ell_Z(\varepsilon).
 \]
-The unique minimizer \(u_\psi\) of \(\psi_X\) is enclosed by a certified sign change of its numerator and a positive derivative bound on the enclosing interval:
+The global derivative-sign partition is certified by the short-time transfer estimate and the middle- and late-time interval covers. On \(0<u\le0.0015\), the short-time representation gives \(q_X(u)>9550\) and \(q_X'(u)<0\), where \(q_X=f_X'/f_X\). Since \(\psi_X=h_Xq_X\), with \(h_X>0\) and \(h_X'<0\), this gives \(\psi_X'<0\). The outward-rounded middle-time certificate gives \(\psi_X'<0\) on \([0.0015,0.010]\). The late-time certificate gives \(\psi_X'<0\) on \([0.010,0.0144]\), a strictly increasing numerator on \([0.0144,0.0145]\), and \(\psi_X'>0\) on \([0.0145,\infty)\); the derivative of that numerator exceeds \(1.5569\times10^7\) on the transition interval. Thus \(\psi_X'\) has exactly one zero and the global sign partition is
+\[
+\psi_X'(u)<0\quad(0<u<u_\psi),\qquad
+\psi_X'(u_\psi)=0,\qquad
+\psi_X'(u)>0\quad(u>u_\psi).
+\]
+The unique minimizer is enclosed by the certified sign change:
 \[
 u_\psi\in[0.0144307,\,0.0144308].
 \]
+In particular, \(u_\psi<\varepsilon=0.035\). The underlying root/residue and Taylor-box ledgers are preserved in the research archive.
 The outward-rounded lower bound is
 \[
 \begin{aligned}
@@ -545,12 +552,132 @@ The outward-rounded lower bound is
 [\psi_X(v)-\psi_X(u_\psi)]\,dv .
 \end{aligned}
 \]
-The spectral score comparison yields
+\subsection{Weighted derivation of the scalar lower bound}
+
+For fixed \(t>0\), let \(Z_c\) have the conditional delay law
 \[
+\pi_t(dz)=\frac{F_X(t-z)f_Z(z)}{F_T(t)}\,dz,
+\qquad 0<z<t,
+\]
+and put \(U_t=t-Z_c\). Its CDF is
+\[
+w_t(u)=\mathbb P(U_t\le u)
+=\frac1{F_T(t)}\int_0^uF_X(v)f_Z(t-v)\,dv,
+\qquad 0\le u\le t.
+\]
+Thus \(w_t(0)=0\), \(w_t(t)=1\), and
+\[
+w_t'(u)=\frac{F_X(u)f_Z(t-u)}{F_T(t)}>0.
+\]
+In particular, \(w_t\) is increasing. The short-time optical asymptotics give
+\[
+F_X(u)\asymp u^{-1/2}e^{-d_X^2/(4u)},\qquad
+\psi_X(u)=O(u^{-4}),\qquad h_X(u)=O(u^{-2}),
+\]
+and, for fixed \(t>0\),
+\[
+w_t(u)=O\!\left(u^{3/2}e^{-d_X^2/(4u)}\right)
+\qquad(u\downarrow0).
+\]
+Thus the integration-by-parts boundary terms at \(u=0\) vanish, and
+\(w_t(u)\psi_X'(u)\) is absolutely integrable there.
+
+The convolution identities give
+\[
+h_T(t)=\mathbb E_{\pi_t}[h_X(U_t)],\qquad
+h_T'(t)=\mathbb E_{\pi_t}[\psi_X(U_t)]-h_T(t)^2,
+\]
+while \(h_X'(t)=\psi_X(t)-h_X(t)^2\). Integration by parts against the CDF \(w_t\) yields
+\[
+\psi_X(t)-\mathbb E_{\pi_t}[\psi_X(U_t)]
+=\int_0^tw_t(u)\psi_X'(u)\,du,
+\]
+and
+\[
+h_T(t)-h_X(t)
+=\int_0^tw_t(u)[-h_X'(u)]\,du.
+\]
+Combining these identities gives the exact weighted representation
+\[
+\boxed{
+\Delta(t)=h_X'(t)-h_T'(t)
+=\int_0^tw_t(u)B_t(u)\,du,
+}
+\]
+where
+\[
+B_t(u)=\psi_X'(u)+[h_T(t)+h_X(t)][-h_X'(u)].
+\]
+Since \(h_T,h_X>0\) and \(h_X'\le0\), we have \(B_t(u)\ge\psi_X'(u)\). The global sign partition of \(\psi_X'\) therefore gives
+\[
+B_t(u)\ge0\quad(u\ge u_\psi),\qquad
+B_t(u)\ge\psi_X'(u)\quad(0<u<u_\psi).
+\]
+
+Fix \(t\ge2\varepsilon\). Because \(u_\psi<\varepsilon\), the only potentially negative contribution is on \((0,u_\psi)\). Retaining the positive interval \([\varepsilon,2\varepsilon]\) and discarding the other nonnegative parts gives
+\[
+\begin{aligned}
+\Delta(t)\ge{}&
+\int_\varepsilon^{2\varepsilon}w_t(u)B_t(u)\,du
++\int_0^{u_\psi}w_t(u)\psi_X'(u)\,du\\
+\ge{}&w_t(\varepsilon)
+[\psi_X(2\varepsilon)-\psi_X(\varepsilon)]
++\int_0^{u_\psi}w_t(u)\psi_X'(u)\,du,
+\end{aligned}
+\]
+where the last inequality uses \(w_t(u)\ge w_t(\varepsilon)\) and
+\(\psi_X'(u)\ge0\) on \([\varepsilon,2\varepsilon]\).
+
+Exchanging the order of integration in the negative contribution gives
+\[
+\begin{aligned}
+\int_0^{u_\psi}w_t(u)\psi_X'(u)\,du
+={}&\frac1{F_T(t)}\int_0^{u_\psi}F_X(v)f_Z(t-v)\\
+&\qquad\times[\psi_X(u_\psi)-\psi_X(v)]\,dv.
+\end{aligned}
+\]
+The bracket is nonpositive because \(u_\psi\) is the global minimizer.
+
+The score bounds established above state that
+\[
+-M_\varepsilon\le\ell_Z(s)<-\rho_2,
+\qquad s\ge\varepsilon.
+\]
+For \(t\ge2\varepsilon\) and \(0\le v\le\varepsilon\),
+\[
+t-v\ge\varepsilon.
+\]
+Integrating the logarithmic score over \([t-v,t]\) therefore gives the exact-domain ratio bounds
+\[
+\boxed{
+e^{\rho_2v}\le\frac{f_Z(t-v)}{f_Z(t)}
+\le e^{M_\varepsilon v},
+\qquad t\ge2\varepsilon,\quad0\le v\le\varepsilon.
+}
+\]
+In particular,
+\[
+w_t(\varepsilon)\ge\frac{f_Z(t)}{F_T(t)}
+\int_0^\varepsilon F_X(v)e^{\rho_2v}\,dv,
+\]
+whereas the magnitude of the negative term is bounded above by
+\[
+\frac{f_Z(t)}{F_T(t)}
+\int_0^{u_\psi}F_X(v)e^{M_\varepsilon v}
+[\psi_X(v)-\psi_X(u_\psi)]\,dv.
+\]
+Substitution into the preceding weighted inequality proves
+\[
+\boxed{
 \Delta(t)\ge\frac{f_Z(t)}{F_T(t)}\mathcal D(\varepsilon),
 \qquad t\ge2\varepsilon.
+}
 \]
-At \(\varepsilon=0.035\), we certify \(\mathcal D(0.035)>16.6704063459\), which covers the entire late-time half-line.
+At \(\varepsilon=0.035\), the outward-rounded interval certificate gives
+\[
+\boxed{\mathcal D(0.035)>16.6704063459>0.}
+\]
+Hence \(\Delta(t)>0\) on the entire late-time half-line \(t\ge0.070\).
 
 The finite-interval panels have the following certified lower margins:
 \[
