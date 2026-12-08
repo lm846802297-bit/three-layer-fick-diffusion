@@ -83,17 +83,17 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 48001011833,
-    "workflow_run_number": 156,
-    "head_sha": "38bdee05e23e0c14f2a8417b51ecdfb739345173",
+    "workflow_run_id": 48002450989,
+    "workflow_run_number": 166,
+    "head_sha": "aa090b01dddaaf97f2b25f9d164f95d7a2da9d70",
     "conclusion": "success",
-    "artifact_id": 16141552188,
-    "artifact_sha256": "053bb608da7e2fa4b9ef024f96799af3987c33b2a41a064d9b6e84ae435098af",
+    "artifact_id": 16142027657,
+    "artifact_sha256": "89ff005ff8405c42688cb880a776dfc33856a66232910fb62fb43569ab46f90e",
     "main_pdf_pages": 15,
     "supplement_pdf_pages": 25,
-    "visual_inspection": "passed on the integrated manuscript artifact. Inspected main manuscript pages 13-15 and Supplementary Material pages 16-17, 20, and 25; the late-pair construction, positive-offset spectral cancellation statements, root-sensitivity signs, and references are legible with no clipping or overflow.",
-    "text_extraction": "passed; citation keys and cross-references resolve; generic spectral theorem uses positive offsets; Robin root sensitivities are partial_kappa_R tau = E^R[X_R]/partial_t Delta and partial_kappa_L tau = -E^L[X_L]/partial_t Delta.",
-    "artifact_download": "robin-manuscript-pdfs-38bdee.zip; SHA-256 independently checked against GitHub artifact digest"
+    "visual_inspection": "passed. Main manuscript and Supplementary Material retain the inspected 15/25-page layouts; the final positive mathematical phrasing changes were checked in the extracted PDFs, while the key proof pages and root-sensitivity equations remain visually verified.",
+    "text_extraction": "passed; citation keys and cross-references resolve; static LaTeX checks pass; the local-time root-sensitivity formulas have the verified signs.",
+    "artifact_download": "robin-manuscript-pdfs-aa090b.zip; SHA-256 independently checked against the GitHub artifact digest"
   },
   "local_build": {
     "status": "not run",
@@ -160,5 +160,10 @@
     "construction": "choose c1=-epsilon along tie, then d_infinity=-delta transversely; explicit sign inequalities give G(T1)<0<G(T1+L), G(infinity)=-infinity",
     "upper_bound": "G''<0 for t>=T0 when d_infinity<0, so at most two late zeros",
     "main_result": "one persistent early crossing plus exactly two simple crossings after any prescribed cutoff"
+  },
+  "writing_audit": {
+    "main_text_defensive_phrases": "removed; the unequal eventual capture-mass result is phrased positively",
+    "supplement_scope_phrasing": "rewritten as positive statements of the certified Q1 domain and future quantitative continuation route",
+    "physical_vs_auxiliary_zero_definition": "physical crossings are defined directly as zeros of Delta_cap; J and W are introduced as auxiliary spectral diagnostics"
   }
 }
