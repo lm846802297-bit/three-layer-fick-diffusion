@@ -1,0 +1,24 @@
+{
+  "model": "three-layer Fick-Robin benchmark in resistance coordinate",
+  "speed_density": [
+    {"left": 0.0, "right": 0.015151515151515152, "m": 25.0},
+    {"left": 0.015151515151515152, "right": 0.5, "m": 0.25},
+    {"left": 0.5, "right": 1.0, "m": 1.0}
+  ],
+  "source": 0.5,
+  "robin_left": 4.0,
+  "robin_right": 4.0,
+  "spectral_modes": 100,
+  "lambda_max": 1100000.0,
+  "grid_points": 500000,
+  "time_steps": [0.000005, 0.0000025],
+  "t_max": 0.08,
+  "smoothing_bins": 5,
+  "sign_tolerance": 0.000001,
+  "sample_times": [0.0001, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.03, 0.04, 0.06],
+  "optical_left": 0.3181818181818182,
+  "optical_right": 0.5,
+  "p_min": 0.00000001,
+  "p_max": 1000000.0,
+  "p_grid_points": 10000
+}
