@@ -13,6 +13,7 @@ Target: Journal of Physics A: Mathematical and Theoretical.
 6. Late triple: critical \((D_1,D_2,D_3)=(4,D_2,1)\), \(h\simeq0.20448868701134\), \(D_2\simeq0.6583335027765\), \(\kappa\simeq7.6171345835013\); \(d_\infty=c_1=c_2=0,c_3<0\); three simple physical zeros can all be placed after any prescribed cutoff.
 7. General spectral cancellation: vanishing of the first \(m\) coefficients and rank \(m\) of the coefficient map yield \(m\) arbitrarily late simple zeros, under uniform spectral gaps and tails. The necessity direction identifies the same low-order vanishing for escaping \(m\)-zero sequences.
 8. Two-layer obstruction: on compact positive normalized two-layer parameter sets with midpoint source and equal positive Robin reactivities, a common late-time threshold fixes the final ordering. Thus three layers are minimal for arbitrarily late triple reversals in this class.
+9. Parameter sensitivity: local-time representations give all-order signed derivatives and two-sided Laplace-measure log-convexity in the Robin reactivities; the early and late roots move in opposite directions. The principal eigenvalue is increasing and jointly concave in the five affine form parameters at fixed interface position. Duhamel and transmission-flux formulas give exact derivatives in the three diffusivities and interface position. Simple-root sensitivities are explicit in all six coordinates.
 
 ## Distinction of counted quantities
 The physical crossing count always means zeros/sign changes of \(\Delta_{\rm cap}=A_L-A_R\). Zeros of \(J=(\partial_t+\lambda_1)\Delta_{\rm cap}\) or weighted \(W=e^{\lambda_2t}(\partial_t+\lambda_1)\partial_t\Delta_{\rm cap}\) are auxiliary filtered zeros and are not physical reversals.
@@ -33,6 +34,9 @@ The earlier \(64/99\) value for the \(D_2\) component is incorrect and is supers
 - Late triple I: research/LATE_TRIPLE.md, research/late_triple.py, research/fold.py, research/late_triple_output.txt.
 - Late triple II: research/one_inverse_late_triple.py, research/fold.py, research/one_inverse_late_triple_output.txt.
 - General spectral criterion and two-layer minimum: research/LATE_CROSSING_THEOREM.md.
+
+## Parameter-theory source records
+The supplementary parameter-sensitivity section integrates the analytic records from branch theory/parameter-sensitivity-theorems-2026-12-06: ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md; ROBIN_REACTIVITY_MONOTONICITY_AND_ROOT_MOTION_THEOREM.md; ROBIN_TWO_SIDED_LAPLACE_MEASURE_THEOREM.md; ROBIN_PRINCIPAL_EIGENVALUE_CONCAVITY_THEOREM.md; ROBIN_SPECTRAL_CAPTURE_RESPONSE_SENSITIVITY_THEOREM.md; ROBIN_DIFFUSIVITY_INTERFACE_DUHAMEL_THEOREM.md; ROBIN_STATIC_TIE_HYPERSURFACE_AND_MULTIPARAMETER_ESCAPE_THEOREM.md; and the corrected ROBIN_STATIC_TIE_SIX_PARAMETER_NORMAL_FORM.md. The corrected D2 normal component is 128/99 and the corresponding tie-chart derivative is 1024/33. The larger filtered-curvature persistence radius remains unevaluated; the paper's Q1 result continues to rely on its independent continuous-box certificate.
 
 ## Reproducibility boundary
 No Q1 or exact-one roots, residues, or panels were recomputed for manuscript assembly. Late-pair/late-triple source and native-output hashes are in UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json. Historical hardware/package records absent from old outputs are marked missing, not inferred. The full finite-three executable archive and old runtime records remain provenance recovery tasks.
