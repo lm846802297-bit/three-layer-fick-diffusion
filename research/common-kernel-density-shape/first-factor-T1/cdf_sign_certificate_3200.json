@@ -18,12 +18,12 @@
   },
   "long_double_forward_error": {
     "mantissa_bits": 64,
-    "unit_roundoff": "5.4210108624275221700e-20",
+    "unit_roundoff": "2^-64",
     "grid_points": 512000,
     "ops_per_factor_bound": 1024030,
     "operation_count_forward_error_estimate": "1.776408881132e-9",
     "adopted_conservative_absolute_error_bound": "1e-6",
-    "bound_over_operation_count_estimate": "562.93"
+    "bound_over_operation_count_estimate": ">562"
   },
   "grid_cdf_values": {
     "Fgrid_0p02448": "0.919783681356297859639266",
@@ -39,25 +39,21 @@
     "F_L_0p03": [
       "0.7906641916085548851288452264947",
       "0.7906641916085602954893228939122"
-    ],
-    "increment_0p025_to_0p03": [
-      "0.0154403684261752178485028929212",
-      "0.0154403684261863412241008541055"
     ]
   },
   "F_R_bounds": {
-    "F_R_0p025_lower": "0.919693108356297859639250",
-    "F_R_0p025_upper": "0.928184584705513507658677",
-    "F_R_increment_0p025_to_0p03_lower": "0.024338226861774209"
+    "F_R_0p025_lower": "0.919693108356",
+    "F_R_0p025_upper": "0.928184584706",
+    "F_R_increment_0p025_to_0p03_lower": "0.024338226861"
   },
   "required_signs": {
     "G_0p025_interval": [
-      "-0.152960761523139553393455",
-      "-0.144469285173918192358907"
+      "-0.152960761524",
+      "-0.144469285173"
     ],
     "G_0p025_strictly_negative": true,
-    "G_increment_0p025_to_0p03_upper": "-0.008897858435587868",
+    "G_increment_0p025_to_0p03_upper": "-0.008897858435",
     "G_increment_strictly_negative": true
   },
-  "conclusion": "The two CDF sign conditions required by the first-factor one-crossing reduction are strictly certified with the stated root-input, grid-coupling, tail and floating-point error allowances."
+  "conclusion": "The two CDF sign conditions required by the first-factor one-crossing reduction are strictly certified with outward-rounded 12-decimal probability bounds and the stated root-input, grid-coupling, tail and floating-point error allowances."
 }
