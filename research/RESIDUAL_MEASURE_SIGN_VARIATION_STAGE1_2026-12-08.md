@@ -792,6 +792,62 @@ Differentiation gives \(k'(t)<0\) for all sufficiently large \(t\).
 
 Thus the global condition (31) reduces to a compact-interval problem: establish explicit short-time and long-time cutoffs from the differentiated Weyl remainder and the spectral gap, then certify \(k'<0\) on the remaining compact interval using interval-enclosed eigenvalues and a uniform high-mode tail bound.
 
+### Exact termwise tail-sign reduction
+
+Define
+\[
+a_n=r_n-\ell_1,\qquad b_n=\ell_n-\ell_1,\qquad 0<a_n<b_n.
+\]
+The \(n\)-th summand in \(k'(t)\) is
+\[
+\phi_n(t)=b_ne^{-b_nt}-a_ne^{-a_nt}.
+\]
+Its unique zero is
+\[
+\tau_n=\frac{\log(b_n/a_n)}{b_n-a_n}
+=\frac1{\mathsf L(a_n,b_n)},
+\]
+where
+\[
+\mathsf L(a,b)=\int_0^1a^{1-s}b^s\,ds
+\]
+is the logarithmic mean. The logarithmic mean is strictly increasing in each argument. Since both \(a_n\) and \(b_n\) are strictly increasing with \(n\), \(\tau_n\) is strictly decreasing:
+\[
+\boxed{\tau_2>\tau_3>\tau_4>\cdots.}
+\tag{35}
+\]
+Consequently,
+\[
+\boxed{k'(t)<0\quad\text{for every }t\ge\tau_2,}
+\tag{36}
+\]
+because every summand \(\phi_n(t)\le0\) there, with strict inequality for \(t>\tau_2\). This is an exact termwise theorem under the global one-crossing spectral ordering (29). It requires no heat-trace approximation.
+
+For the three-layer benchmark,
+\[
+a_2=r_2-\ell_1=89.27658216,\qquad
+b_2=\ell_2-\ell_1=161.52154818,
+\]
+and
+\[
+\boxed{\tau_2=0.008206791089103374.}
+\]
+The first 100 computed thresholds are strictly decreasing; the first values are
+\[
+0.00820679,\ 0.00239762,\ 0.00115740,\ 0.00080810,\ 0.00053981,\ldots
+\]
+The numerical sequence supports the exact monotonicity proof, while the proof itself follows solely from monotonicity of the two spectra.
+
+Thus the global monotonicity problem is reduced to the short-time interval
+\[
+\boxed{0<t<0.008206791089103374.}
+\]
+On this interval the individual low-mode summands can be positive, and the proof must use the collective high-frequency heat-trace contribution. The differentiated Weyl expansion supplies the leading negative term
+\[
+k'(t)\sim-\frac{\mathcal L_R-\mathcal L_L}{4\sqrt\pi}t^{-3/2}.
+\]
+The remaining task is to make its remainder explicit near zero and certify the intervening compact interval.
+
 ### Numerical diagnostic for (31)
 
 Transfer-matrix spectra were computed through \(N=100\). For the finite sums, \(k_N'(t)<0\) at every tested time \(t\ge10^{-5}\) once \(N=80\) (and for all tested times once \(N=100\)). At smaller times, finite truncations show a positive boundary-layer artifact because they omit high modes. Adding the leading Weyl continuum tail
