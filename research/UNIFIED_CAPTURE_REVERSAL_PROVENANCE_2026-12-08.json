@@ -87,14 +87,14 @@
     "not_claimed": "no new six-dimensional filtered-curvature persistence radius; Q1 remains supported by its existing continuous-box interval certificate"
   },
   "latest_build": {
-    "workflow_run_id": 47995603607,
-    "head_sha": "95a1f4203d2173a7317184d1134f3efc08267f27",
+    "workflow_run_id": 47997728958,
+    "head_sha": "6b9cc9bf3fbd9f8e638e76c55b3ad1b7a1361337",
     "conclusion": "success",
-    "artifact_id": 16138867007,
-    "artifact_sha256": "9807ff3445640f635672992fb6e50242091da26b6f42e142b771365d118a8f7c",
+    "artifact_id": 16139811698,
+    "artifact_sha256": "26c7081ebe50bfef4c50dd59336a5e3940598ad86446b55032c0853818cbf5aa",
     "main_pdf_pages": 15,
     "supplement_pdf_pages": 24,
-    "visual_inspection": "passed on final manuscript artifact; latest README-only commit rebuilt successfully",
+    "visual_inspection": "passed on final artifact after finite-three replay integration",
     "text_extraction": "no unresolved citation or reference markers found"
   },
   "local_build": {
