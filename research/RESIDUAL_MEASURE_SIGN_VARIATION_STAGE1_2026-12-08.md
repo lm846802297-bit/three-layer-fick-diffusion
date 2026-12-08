@@ -1321,6 +1321,66 @@ These numerical values illustrate the rigorous sign result; the proof of (48) us
 
 This determines the late-time sign, but does not alone exclude additional intermediate crossings. The remaining task is a one-turning variation theorem for the specific convolution \(\kappa*G\), using the one-sign-change structure of \(G\), the dominant-pole sign, and the special spectral form of \(\kappa\).
 
+## 18. Probabilistic factorization of the common delay and a one-crossing ratio criterion
+
+The common-delay transform admits an exact factor-by-factor probability representation:
+\[
+\widehat K(p)=\frac1p\prod_{n\ge1}
+\frac{1+p/\mu_n}{1+p/\lambda_n}
+=\frac1p\prod_{n\ge1}
+\left[
+\frac{\lambda_n}{\mu_n}
++\left(1-\frac{\lambda_n}{\mu_n}\right)
+\frac{\lambda_n}{p+\lambda_n}
+\right].
+\tag{51}
+\]
+Let \(B_n\) be independent Bernoulli variables with
+\[
+\mathbb P(B_n=0)=\frac{\lambda_n}{\mu_n},\qquad
+\mathbb P(B_n=1)=1-\frac{\lambda_n}{\mu_n},
+\]
+and let \(E_n\sim\operatorname{Exp}(\lambda_n)\), independently. Then the common delay has the distributional representation
+\[
+\boxed{T_K\overset d=\sum_{n\ge1}B_nE_n.}
+\tag{52}
+\]
+For the benchmark, \(\lambda_n/\mu_n\to(\mathcal L_R/\mathcal L)^2=0.37345679\ldots<1\), while \(\lambda_n\asymp n^2\). Hence
+\[
+\sum_n\mathbb E[B_nE_n]
+=\sum_n\frac{1-\lambda_n/\mu_n}{\lambda_n}<\infty.
+\]
+The series converges almost surely, and \(\prod_n\lambda_n/\mu_n=0\), so the common delay has no atom at zero. This gives a direct probabilistic construction of the common kernel, independent of partial fractions.
+
+### A one-crossing criterion adapted to a fixed input
+
+Suppose \(G\) has one sign change at \(c\):
+\[
+G(s)\ge0\quad(0<s<c),\qquad G(s)\le0\quad(s>c).
+\]
+For \(t>c\), split
+\[
+(\kappa*G)(t)=A(t)-B(t),
+\]
+where
+\[
+A(t)=\int_0^c\kappa(t-s)G(s)\,ds,\qquad
+B(t)=\int_c^t\kappa(t-s)|G(s)|\,ds.
+\]
+Thus the physical one-crossing question is equivalent to controlling
+\[
+R(t)=\frac{A(t)}{B(t)}.
+\]
+If \(R\) is strictly decreasing on \((c,\infty)\), then \(\kappa*G\) has at most one zero there. Together with positivity for \(t\le c\) and the negative late-time sign established in Section 17, this gives exactly one crossing.
+
+Writing \(\ell_\kappa=(\log\kappa)'\), the logarithmic derivatives of \(A\) and \(B\) are weighted averages of \(\ell_\kappa(t-s)\), with the additional moving-boundary contribution in \(B'\). This identifies the needed inequality precisely: the older positive part of \(G\) must lose relative weight against its newer negative part as \(t\) increases. Global log-concavity of \(\kappa\) is a sufficient condition, but the finite-mode diagnostic in Section 16 shows why that global condition is not available as a direct proof route.
+
+A useful refinement is to use the Bernoulli-exponential factorization (52) to split
+\[
+\kappa=\kappa_1*\kappa_{\ge2},
+\]
+where \(\kappa_1\) is the density-plus-atom law of \(B_1E_1\). One can then study the one-crossing ratio after the first exponential smoothing and use the remaining independent factors sequentially. A factorwise variation theorem for this special input class would avoid requiring the full common density to be PF2.
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
