@@ -2258,15 +2258,28 @@ where \(\lambda_1\) is the first full eigenvalue. The exact first-mode identity 
 \qquad
 (G_L-G_R)'=G_L'(1-r_{\kappa_R}).
 \]
-The denominator certificate gives \(G_L'>0\). Since \(r_{\kappa_R}\) has one positive lobe with one maximum and is negative after \(t_\star\), the equation \(r_{\kappa_R}=1\) has at most two positive-time solutions. If \(\Delta_{\rm cap}\) had \(m\) distinct positive-time zeros, then \(\Delta_{\rm cap}(0)=0\) and the first identity would give at least \(m\) positive zeros of \(G_L-G_R\) by Rolle's theorem. Since \(G_L(0)-G_R(0)=0\), the second identity would then give at least \(m\) positive solutions of \(r_{\kappa_R}=1\). Therefore
+The denominator certificate gives \(G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(r_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
+
+Set
+\[
+F(t)=e^{\lambda_1t}\Delta_{\rm cap}(t),\qquad
+H(t)=G_L(t)-G_R(t).
+\]
+The first-mode identities give
+\[
+F'(t)=\lambda_1e^{\lambda_1t}H(t),\qquad
+H'(t)=G_L'(t)(1-r_{\kappa_R}(t)).
+\]
+Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(G_L'>0\), these are zeros of \(1-r_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(r_{\kappa_R}=1\) therefore yields
 \[
 \boxed{
-N_{\rm zero}\bigl(\Delta_{\rm cap}(\,\cdot\,;\kappa_R)\bigr)\le2
+\sum_{t>0:\,\Delta_{\rm cap}(t;\kappa_R)=0}
+\operatorname{mult}_t(\Delta_{\rm cap})\le2,
 \qquad
-(\kappa_R\in[4-10^{-12},4+10^{-12}]).
+\kappa_R\in[4-10^{-12},4+10^{-12}].
 }
 \]
-This bound counts distinct positive-time zeros, including tangencies.
+The certified first crossing is simple, so this multiplicity bound excludes every additional tangency and proves that all positive-time zeros are simple.
 
 \subsection{The first crossing and the late-time tail}
 
