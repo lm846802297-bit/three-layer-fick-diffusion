@@ -55,6 +55,9 @@ The main contributions are therefore methodological and structural. We establish
 The paper is organized as follows. Section~2 presents the general mathematical framework and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model as an application. Sections~4--7 develop and apply the first-mode shape method, including the exact benchmark and the static-resistance transition. Sections~8--10 give finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 discusses the mathematical synthesis, finite-time capture observables, and extensions to other transport models.
 
 
+\section{Mathematical framework for cumulative-capture reversals}
+\label{sec:general-spectral}
+
 The method is designed for a physical cumulative signal \(F_\theta(t)\) whose zeros encode changes in the ordering of competing capture channels. Two kinds of structure are useful. First, a filtered derivative identity can expose a positive response ratio whose level sets are constrained by log-concavity. Second, a real discrete spectral expansion can expose low-mode cancellations and determine how zeros move to late times.
 
 For the first route, suppose a model admits filtered responses \(\mathscr G_L,\mathscr G_R\) with
@@ -72,8 +75,7 @@ F_\theta(t)=a_0(\theta)+\sum_{n\ge1}a_n(\theta)e^{-\lambda_n(\theta)t}.
 \]
 When consecutive low-order coefficients vanish at a critical parameter and their coefficient map has full rank, nearby parameters can make those coefficients exponentially small on a chosen late-time scale. After rescaling, the first uncancelled modes form a finite exponential sum. The Chebyshev property of distinct real exponentials then provides a mechanism for prescribing simple late zeros. The theorem below gives a precise version, including the regularity and tail assumptions required for necessity, sufficiency, and a matching local upper bound.
 
-\section{Mathematical framework for cumulative-capture reversals}
-\label{sec:general-spectral}
+
 
 Consider a parameter-dependent spectral signal
 \[
