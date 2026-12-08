@@ -418,6 +418,33 @@ d_k^L=\#\{j<k:\alpha_j^L>\mu_k\},
 \]
 where \(\alpha_j^{R,L}\) are the branch-specific numerator rates. The coefficient signs are \((-1)^{d_k^R}\) on right-active modes and \(-(-1)^{d_k^L}\) on left-active modes. In the \(N=20\) three-layer truncation, the diagonal spectral comparison has one sign change, but the residue coefficient sequence has eight; the density itself has two positive zeros, near \(4.76075\times10^{-4}\) and \(3.40987\times10^{-2}\). This shows that off-diagonal spectral overlap, not just diagonal spectral crossing, controls the partial-fraction coefficient pattern. See `research/residue-overlap/`.
 
+### Benchmark residual-measure bound from exponential tilting
+
+The global conditional spectral ordering has now been certified:
+\[
+\ell_1<r_1,\qquad r_n<\ell_n\quad(n\ge2).
+\]
+The high-mode part follows from the Sturm--Liouville counting-function comparison for \(n\ge8\); the first seven comparisons are enclosed by the interval Prüfer certificate in `research/sturm-prufer-index/`.
+
+For the tilted Lévy kernel
+\[
+k(t)=\sum_{n\ge2}\left[e^{-(r_n-\ell_1)t}-e^{-(\ell_n-\ell_1)t}\right],
+\]
+the logarithmic-mean threshold
+\[
+\tau_n=\frac{\log[(\ell_n-\ell_1)/(r_n-\ell_1)]}
+{\ell_n-r_n}
+\]
+is strictly decreasing. Thus every summand of \(k'\) is nonpositive for \(t\ge\tau_2\). The short-time counting-function estimate proves \(k'<0\) for \(0<t\le1.3\times10^{-4}\), and the 100-mode compact interval enclosure gives \(\sup k'_{100}\le-39.4547060659\) on \([1.3\times10^{-4},\tau_2]\). The omitted tail is termwise nonpositive there. Therefore \(k'(t)<0\) for all \(t>0\).
+
+Exponential tilting makes the right residual law self-decomposable; Yamazato's theorem gives a unimodal tilted density. Comparing it with the single-exponential left residual component yields
+\[
+\boxed{S^-(\sigma)\le2}
+\]
+for the full residual signed measure, including its negative atom at zero.
+
+This is a bound on the residual signed measure \(\sigma\). It does not by itself establish a two-crossing bound for the physical cumulative-capture difference \(K*\sigma\), because the common kernel's TP2 property alone only controls the corresponding one-sign-change input class. The physical two-crossing theorem in the three-layer manuscript continues to rest on its first-mode strict-log-concavity argument until a TP3 or another order-three variation theorem is established.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
