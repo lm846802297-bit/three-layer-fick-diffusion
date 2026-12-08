@@ -998,25 +998,100 @@ Its 140-mode output gives
 \(c_3\in[-0.017284820280445194,-0.017284820280445193]\).
 The half-spectrum test verifies a first-mode tie, one inversion at the second mode, and normal ordering thereafter. Its third-mode weighted margin exceeds \(1152.8409079152\), against a higher-mode remainder below \(0.02405397616\).
 
-\section{General spectral-cancellation theorem}
-Let
+\section{General spectral-cancellation theorem: proof}
+
+Consider
 \[
 F_\theta(t)=\sum_{j\ge0}a_j(\theta)e^{-\lambda_j(\theta)t},
-\quad \lambda_0=0,
+\qquad \lambda_0(\theta)=0<\lambda_1(\theta)<\cdots.
 \]
-with locally uniform spectral gaps, \(\lambda_j\ge cj^\gamma\), and polynomial coefficient bounds. If \(m\) zeros escape to infinity along \(\theta_k\to\theta_*\), successive exponentially weighted differential operators show that \(a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0\); otherwise the first surviving coefficient fixes the late sign after a common threshold.
-
-Conversely, if these \(m\) coefficients vanish, \(a_m(\theta_*)\ne0\), and \(\theta\mapsto(a_0,\ldots,a_{m-1})\) has rank \(m\), the inverse-function theorem permits
+Work in a compact parameter neighbourhood of \(\theta_*\) on which each fixed finite set of rates and coefficients is continuous, the first \(m+1\) rates have uniform positive gaps, and
 \[
-a_j(\theta_T)=b_je^{-(\lambda_m^*-\lambda_j^*)T},\quad j<m.
+\lambda_j(\theta)\ge c j^\gamma,\qquad
+|a_j(\theta)|\le C(1+\lambda_j(\theta))^p
 \]
-Then
+for fixed positive \(c,C,\gamma\) and finite \(p\). These estimates imply uniform convergence of every fixed finite time derivative of the spectral tail on \(t\ge t_0>0\). For the sufficiency direction, assume in addition that the map
+\[
+\mathcal A(\theta)=(a_0(\theta),\ldots,a_{m-1}(\theta))
+\]
+is \(C^1\) and has rank \(m\) at \(\theta_*\).
+
+\subsection{Necessity of the low-mode cancellations}
+
+Suppose there is a sequence \(\theta_k\to\theta_*\) such that \(F_{\theta_k}\) has at least \(m\) distinct zeros, all lying to the right of \(T_k\), where \(T_k\to\infty\). We show that the first \(m\) limiting coefficients vanish.
+
+If \(a_0(\theta_*)\ne0\), continuity gives a neighbourhood in which \(a_0\) has a fixed sign and is bounded away from zero. The uniform spectral-tail estimate then makes the sum of all decaying terms smaller than \(|a_0|/2\) after a common finite time. Thus \(F_\theta\) has no zeros after that time, a contradiction.
+
+Otherwise, let \(j\in\{1,\ldots,m-1\}\) be the first index with \(a_j(\theta_*)\ne0\). For each \(\theta\) define
+\[
+P_j(\theta)=\prod_{\ell=0}^{j-1}
+\bigl(\partial_t+\lambda_\ell(\theta)\bigr).
+\]
+This operator annihilates the modes \(0,\ldots,j-1\). Its first surviving term is
+\[
+a_j(\theta)
+\prod_{\ell=0}^{j-1}\bigl(\lambda_\ell(\theta)-\lambda_j(\theta)\bigr)
+e^{-\lambda_j(\theta)t}.
+\]
+The coefficient is bounded away from zero in a sufficiently small neighbourhood of \(\theta_*\), by continuity and the uniform spectral gaps. Every higher term is multiplied by a polynomial of degree \(j\) in \(\lambda_n\). The uniform polynomial coefficient bound and the Weyl lower bound imply that the ratio of the complete higher-mode tail to the first surviving term tends uniformly to zero as \(t\to\infty\). Therefore \(P_j(\theta)F_\theta(t)\) has a fixed nonzero sign for all \(t\ge T_0\), with one common \(T_0\) for \(\theta\) near \(\theta_*\).
+
+Each factor has the positive integrating-factor representation
+\[
+(\partial_t+\lambda_\ell)f
+=e^{-\lambda_\ell t}
+\frac{d}{dt}\left(e^{\lambda_\ell t}f\right).
+\]
+Repeated Rolle reduction therefore shows that \(m\) distinct zeros of \(F_\theta\) in \([T_k,\infty)\) force at least \(m-j\ge1\) zeros of \(P_j(\theta)F_\theta\) in the same interval. This contradicts its fixed sign for \(T_k\ge T_0\). Hence
+\[
+a_0(\theta_*)=\cdots=a_{m-1}(\theta_*)=0.
+\]
+
+\subsection{Construction of \(m\) simple zeros at prescribed late offsets}
+
+Let \(\lambda_j^*=\lambda_j(\theta_*)\). Since \(D\mathcal A(\theta_*)\) has rank \(m\), the submersion theorem provides a \(C^1\) local section \(\theta=\Theta(u)\) such that
+\[
+\mathcal A(\Theta(u))=u,\qquad \Theta(0)=\theta_*.
+\]
+Fix distinct positive offsets \(\tau_1,\ldots,\tau_m\). The \(m\times m\) matrix
+\[
+\bigl(e^{-\lambda_j^*\tau_i}\bigr)_
+{1\le i\le m,\ 0\le j\le m-1}
+\]
+is nonsingular because distinct real exponentials form a Chebyshev system. Therefore there are unique real numbers \(b_0,\ldots,b_{m-1}\) such that
+\[
+G(\tau_i)=0,\qquad
+G(\tau)=\sum_{j=0}^{m-1}b_je^{-\lambda_j^*\tau}
++a_m(\theta_*)e^{-\lambda_m^*\tau},
+\quad i=1,\ldots,m.
+\]
+A nonzero linear combination of \(m+1\) distinct real exponentials has at most \(m\) real zeros counted with multiplicity. Since \(G\) has the prescribed \(m\) distinct zeros, all of them are simple.
+
+For \(T>0\), set
+\[
+a_j(\theta_T)=b_je^{-(\lambda_m^*-\lambda_j^*)T},
+\qquad j=0,\ldots,m-1,
+\]
+using the local section \(\Theta\). The uniform spectral gaps imply
+\[
+\|\theta_T-\theta_*\|=O(e^{-\delta T})
+\]
+for some \(\delta>0\). Local Lipschitz continuity of the first \(m+1\) eigenvalues then gives
+\[
+T\bigl(\lambda_j(\theta_T)-\lambda_j^*\bigr)\longrightarrow0,
+\qquad 0\le j\le m.
+\]
+Consequently, on every bounded \(\tau\)-interval,
 \[
 e^{\lambda_m^*T}F_{\theta_T}(T+\tau)
-\longrightarrow
-\sum_{j<m}b_je^{-\lambda_j^*\tau}+a_m(\theta_*)e^{-\lambda_m^*\tau}
+\longrightarrow G(\tau)
 \]
-in \(C^1\) on bounded offset intervals. The Chebyshev property of distinct real exponentials gives interpolation at any \(m\) distinct positive offsets and persistence of the simple zeros.
+in \(C^1\). Indeed, the first \(m+1\) modes converge term by term, while the remaining modes vanish uniformly together with their first \(\tau\)-derivatives by the uniform spectral-tail bound and the gap above \(\lambda_m^*\).
+
+Each simple zero of \(G\) therefore persists as a simple zero of the rescaled physical signal, at
+\[
+t_i=T+\tau_i+o(1).
+\]
+All offsets are positive, so these \(m\) zeros lie after the prescribed cutoff \(T\) for sufficiently large \(T\). The same weighted Rolle argument used in the necessity direction, now applied to the first \(m\) modes, supplies a common late-time upper bound of \(m\) zeros in the local parameter neighbourhood. Thus the constructed \(m\) late zeros are the only late zeros there.
 
 \section{Two-layer obstruction}
 For a two-layer midpoint-source model with equal positive Robin reactivities, write \(h\in[0,1/2]\) for the fast-layer width and \(D>0\) for its diffusivity relative to the other layer. On a compact positive range of material parameters,
