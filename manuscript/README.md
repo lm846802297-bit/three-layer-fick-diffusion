@@ -79,3 +79,7 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
 PR #12 remains a Draft. PR #9 and PR #10 are preserved.
+
+
+## Frozen JPA submission package
+The final main manuscript and Supplementary Material PDFs are frozen together. The exact source SHAs, build ID, PDF SHA-256 hashes, page counts, and acceptance checks are recorded in [JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md](../research/JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md). The final package contains a 20-page main manuscript and a 29-page Supplementary Material PDF; all 14 cross-document links resolve to their S-section destinations.
