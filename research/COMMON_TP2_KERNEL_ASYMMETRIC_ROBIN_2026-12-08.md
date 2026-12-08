@@ -445,6 +445,23 @@ for the full residual signed measure, including its negative atom at zero.
 
 This is a bound on the residual signed measure \(\sigma\). It does not by itself establish a two-crossing bound for the physical cumulative-capture difference \(K*\sigma\), because the common kernel's TP2 property alone only controls the corresponding one-sign-change input class. The physical two-crossing theorem in the three-layer manuscript continues to rest on its first-mode strict-log-concavity argument until a TP3 or another order-three variation theorem is established.
 
+### Finite-mode TP3 diagnostic for the common CDF kernel
+
+The physical difference is \(\Delta=K*\sigma\). A TP3 common kernel would provide an order-three variation-diminishing route from the benchmark residual bound \(S^-(\sigma)\le2\) to a physical two-crossing bound.
+
+For the finite common CDF,
+\[
+\widehat K_N(p)=\frac1p\prod_{n=1}^N\frac{1+p/\mu_n}{1+p/\lambda_n},
+\qquad
+K_N(t)=1+\sum_{n=1}^Nc_ne^{-\lambda_nt}.
+\]
+At the fixed ordered points
+\[
+t=(0.0693240273,0.0989831667,0.2845742056),\quad
+s=(-0.0089908380,0.0427065584,0.0760922330),
+\]
+the \(3\times3\) determinant is negative for every \(N=20,40,\ldots,170\), moving from \(-0.01921585\) to \(-0.01939520\). This is strong finite-mode evidence against TP3. The limiting determinant still requires a rigorous infinite-tail enclosure; no TP3 failure theorem for \(K\) is claimed yet. Reproducibility is archived under `research/common-kernel-tp3-diagnostic/`.
+
 ## References
 
 - Karlin, S. (1964). *Total positivity, absorption probabilities and applications*. Transactions of the American Mathematical Society **111**, 33--107. DOI: [10.1090/S0002-9947-1964-0168010-2](https://doi.org/10.1090/S0002-9947-1964-0168010-2).
