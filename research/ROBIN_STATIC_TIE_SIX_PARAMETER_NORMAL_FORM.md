@@ -35,7 +35,7 @@ At the benchmark \(R=3/4\), direct differentiation gives
 \nabla d_\infty(\theta_0)=
 \left(
 \frac1{2475},
-\frac{64}{99},
+\frac{128}{99},
 -\frac13,
 \frac{66}{25},
 \frac1{24},
@@ -73,7 +73,7 @@ Thus the tangent space to the static-tie hypersurface at \(\theta_0\) is
 \[
 \boxed{
 \frac{\delta D_1}{2475}
-+\frac{64}{99}\delta D_2
++\frac{128}{99}\delta D_2
 -\frac13\delta D_3
 +\frac{66}{25}\delta z
 +\frac1{24}\delta\kappa_L
@@ -222,7 +222,7 @@ and, in the order \((D_1,D_2,D_3,z,\kappa_L)\),
 \nabla_\xi\kappa_R
 =
 \left(
-\frac8{825},\frac{512}{33},-8,\frac{1584}{25},1
+\frac8{825},\frac{1024}{33},-8,\frac{1584}{25},1
 \right).
 }
 \tag{7.4}
