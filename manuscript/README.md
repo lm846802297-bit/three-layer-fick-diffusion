@@ -24,6 +24,7 @@ The Discussion includes a physical interpretation and finite-time design subsect
 - ../research/UNIFIED_CAPTURE_REVERSAL_THEORY_MAP_2026-12-08.md: authoritative theorem/evidence map.
 - ../research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json: source and output provenance ledger.
 - ../research/UNIFIED_CAPTURE_REVERSAL_MATH_AUDIT_2026-12-08.md: targeted proof-consistency audit.
+- ../research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md: theorem-by-theorem independent review checklist.
 
 ## Build
 
