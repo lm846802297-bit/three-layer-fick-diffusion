@@ -213,7 +213,107 @@ Reproduction package:
 - residual-sign-variation/results.json
 - residual-sign-variation/SHA256SUMS.txt
 
-## 6. The remaining bridge: Lévy-density variation to law variation
+## 6. Exact interpolation identity for the residual law difference
+
+The Lévy-density difference can be integrated once without losing the spectral sign-variation bound. Define its tail
+\[
+q(t)=\int_t^\infty[\pi_R(u)-\pi_L(u)]\,du,\qquad t>0.
+\]
+Using
+\[
+\pi_R(t)-\pi_L(t)=\int_0^\infty e^{-xt}\eta(dx),
+\]
+Tonelli's theorem applied to the total-variation measure gives
+\[
+\boxed{
+q(t)=\int_0^\infty \frac{e^{-xt}}{x}\,\eta(dx).
+}
+\tag{14}
+\]
+For every \(t>0\), the integral is absolutely convergent under the regular Sturm--Liouville Weyl growth. The kernel \(e^{-xt}/x\) is strictly sign-regular of all orders: \(1/x\) is a positive row factor and \(e^{-xt}\) is the classical sign-regular exponential kernel. Hence
+\[
+\boxed{S^-(q)\le S^-(\eta)\le m.}
+\tag{15}
+\]
+This is a further time-domain variation result, now for the integrated Lévy-density difference.
+
+Let
+\[
+\psi_i(p)=\int_0^\infty(1-e^{-pt})\pi_i(t)\,dt,
+\qquad \widehat\rho_i(p)=e^{-\psi_i(p)},\quad i=L,R.
+\]
+The tail representation gives
+\[
+\boxed{\psi_R(p)-\psi_L(p)=p\widehat q(p).}
+\tag{16}
+\]
+For \(s\in[0,1]\), define the interpolating subordinator law \(\rho_s\) by
+\[
+\widehat\rho_s(p)
+=\exp[-(1-s)\psi_L(p)-s\psi_R(p)]
+=\widehat\rho_L(p)^{1-s}\widehat\rho_R(p)^s.
+\]
+This is a probability law because its Laplace exponent is the convex combination of two Bernstein functions. Let
+\[
+\bar\rho=\int_0^1\rho_s\,ds
+\]
+be the corresponding probability mixture. Then
+\[
+\begin{aligned}
+\widehat\rho_R(p)-\widehat\rho_L(p)
+&=e^{-\psi_R(p)}-e^{-\psi_L(p)}\\
+&=-[\psi_R(p)-\psi_L(p)]
+\int_0^1e^{-[(1-s)\psi_L(p)+s\psi_R(p)]}\,ds\\
+&=-p\widehat q(p)\widehat{\bar\rho}(p).
+\end{aligned}
+\]
+Consequently, in the sense of causal distributions on \([0,\infty)\),
+\[
+\boxed{
+\rho_R-\rho_L=-D(q*\bar\rho),
+}
+\tag{17}
+\]
+where \(D\) denotes the distributional derivative after extension by zero to negative times. In particular, for unequal branch probabilities,
+\[
+\boxed{
+\sigma=P_R\rho_R-P_L\rho_L
+=(P_R-P_L)\rho_L-P_R D(q*\bar\rho).
+}
+\tag{18}
+\]
+For the equal-resistance benchmark, \(P_L=P_R=1/2\), and therefore
+\[
+\boxed{\sigma=-\frac12D(q*\bar\rho).}
+\tag{19}
+\]
+
+Equations (15) and (19) isolate the remaining issue. The input \(q\) has at most \(m\) sign changes, while the desired residual law difference is the derivative of its smoothing by the positive probability mixture \(\bar\rho\). A sufficient route to the candidate \(m+1\) bound would be a suitable variation-diminishing or shape-preservation theorem for the operator
+\[
+q\longmapsto D(q*\bar\rho).
+\]
+Positivity of \(\bar\rho\) alone does not imply such a property. In particular, a mixture of TP2 kernels need not itself be TP2, so the interpolation mixture cannot be assumed to be a PF2 kernel without proof.
+
+## 7. The remaining bridge: Lévy-density variation to law variation
+
+The desired statement is a bound of the form
+\[
+S^-(P_R\rho_R-P_L\rho_L)\le m+1,
+\]
+or a sharp refinement under explicit spectral assumptions.
+
+Theorem 1 proves the corresponding \(m\)-variation bound for the Lévy-density difference. Equation (15) proves the same bound for its tail \(q\). Equation (19) expresses the equal-branch residual signed law as the derivative of the smoothed tail. The passage from \(q\) to \(D(q*\bar\rho)\) is the remaining nontrivial step.
+
+The finite-mode benchmark is consistent with the candidate \(m+1\) law-variation bound, but does not prove it. The next mathematical tasks are:
+
+1. Determine whether the interpolation mixture \(\bar\rho=\int_0^1\rho_sds\) is PF2/TP2 under the spectral-minimum construction, or identify a weaker derivative variation-diminishing property sufficient for (19).
+2. If the unrestricted \(m+1\) bound fails, construct a counterexample within valid Sturm--Liouville spectra and formulate the sharp replacement in terms of the tail \(q\), the interpolation mixture, or interval-overlap geometry.
+3. Extend the result from equal branch probabilities to \(P_L\ne P_R\), where the additional term \((P_R-P_L)\rho_L\) in (18) must be controlled.
+4. Obtain an all-mode certified sign pattern for the three-layer benchmark before using its two finite-mode density crossings as a theorem-level illustration.
+
+The existing JStatPhys submission and the three-layer application manuscript remain unchanged.
+
+
 
 The desired statement is a bound of the form
 \[
