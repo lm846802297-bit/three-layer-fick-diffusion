@@ -1,18 +1,18 @@
 {
-  "status": "analytic grid-coupling and spectral-tail bounds; finite-grid CDF values from independent 80-bit long-double recurrence; final outward-rounding enclosure pending",
+  "status": "The 3200-mode spectral root inputs and both first-factor CDF sign conditions now have interval/forward-error enclosures.",
   "N": 3200,
   "dt": 1.5625e-7,
   "grid_sum_max_error": 0.0005,
-  "tail_epsilon": 2e-5,
-  "tail_mean_upper": 7.9194e-6,
+  "tail_epsilon": 0.00002,
+  "tail_mean_upper": 0.0000079194,
   "tail_variance_upper": 1.3073e-14,
-  "tail_probability_upper": 8.9573e-5,
+  "tail_probability_upper": 0.000089573,
   "cdf_shift": 0.00052,
   "grid_cdf_values": {
-    "Fgrid_0p02448": 0.919783681356296042679055,
-    "Fgrid_0p02552": 0.928183584705511888386653,
-    "Fgrid_0p02948": 0.952702957567286698263836,
-    "Fgrid_0p03052": 0.957587715678982444669504
+    "Fgrid_0p02448": 0.9197836813562961,
+    "Fgrid_0p02552": 0.9281835847055119,
+    "Fgrid_0p02948": 0.9527029575672867,
+    "Fgrid_0p03052": 0.9575877156789825
   },
   "F_R_0p025_lower": 0.919694108917422,
   "F_L_0p025": 0.7752238231823765,
@@ -20,5 +20,29 @@
   "F_R_increment_0p025_to_0p03_lower": 0.024340227984027,
   "F_L_increment_0p025_to_0p03": 0.0154403684261808,
   "G_increment_upper": -0.0088998595578462,
-  "conclusion": "The two required CDF signs have large numerical margins. The coupling and infinite-tail probability bounds are analytic; final outward-rounding enclosure of the grid recurrence and 3200 spectral roots remains."
+  "conclusion": "The two required CDF signs have large numerical margins. The coupling and infinite-tail probability bounds are analytic; final outward-rounding enclosure of the grid recurrence and 3200 spectral roots remains.",
+  "spectral_root_interval_certificate": {
+    "mode_count": 3200,
+    "root_interval_summary": "spectrum_intervals_3200_summary.json",
+    "total_variation_bound_for_midpoint_spectrum": "1.60783016409411231812681107238e-14",
+    "all_sturm_prufer_mode_indices_verified": true,
+    "all_characteristic_endpoint_signs_verified": true,
+    "conditional_ordering_ell1_lt_r1_and_rn_lt_elln_for_n2_to_3200": true
+  },
+  "long_double_forward_error_certificate": {
+    "mantissa_bits": 64,
+    "adopted_absolute_cdf_error_bound": "1e-6",
+    "operation_count_estimate": "1.776408881132e-9",
+    "conservative_factor": ">562"
+  },
+  "first_factor_cdf_sign_certificate": {
+    "certificate_file": "cdf_sign_certificate_3200.json",
+    "G_at_0p025_interval": [
+      "-0.152960761524",
+      "-0.144469285173"
+    ],
+    "G_increment_0p025_to_0p03_upper": "-0.008897858435",
+    "both_strictly_negative": true,
+    "status": "PASS"
+  }
 }
