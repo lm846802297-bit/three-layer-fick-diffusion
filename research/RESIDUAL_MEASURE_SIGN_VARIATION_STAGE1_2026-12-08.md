@@ -1381,6 +1381,60 @@ A useful refinement is to use the Bernoulli-exponential factorization (52) to sp
 \]
 where \(\kappa_1\) is the density-plus-atom law of \(B_1E_1\). One can then study the one-crossing ratio after the first exponential smoothing and use the remaining independent factors sequentially. A factorwise variation theorem for this special input class would avoid requiring the full common density to be PF2.
 
+## 19. Single-factor crossing criterion and obstruction to unrestricted preservation
+
+For one spectral factor, write
+\[
+q=\frac{\lambda}{\mu}\in(0,1),\qquad
+T f(t)=qf(t)+(1-q)y(t),\qquad
+y(t)=\lambda\int_0^t e^{-\lambda(t-s)}f(s)\,ds.
+\]
+Then \(y'=\lambda(f-y)\).
+
+Assume \(f(t)>0\) for \(t<c\), \(f(t)=-u(t)<0\) for \(t>c\), with \(u>0\) on \((c,\infty)\). For \(t>c\) while \(y(t)>0\), define
+\[
+R(t)=\frac{y(t)}{u(t)},\qquad r_u(t)=-\frac{u'(t)}{u(t)}.
+\]
+A direct calculation gives
+\[
+R'=-\lambda(1+R)+Rr_u.
+\]
+The output vanishes precisely when
+\[
+R=R_*:=\frac{q}{1-q}=\frac{\lambda}{\mu-\lambda}.
+\]
+At any such zero,
+\[
+\boxed{
+R'=\frac{\lambda}{\mu-\lambda}\,[r_u(t)-\mu].
+}
+\tag{53}
+\]
+
+**Lemma 5 (single-factor one-crossing criterion).** If
+\[
+r_u(t)<\mu
+\]
+at every \(t>c\) for which \(R(t)=R_*\), then \(Tf\) has at most one sign change on \((c,\infty)\), from positive to negative. Indeed, every intersection of \(R\) with \(R_*\) is transversal and downward; a second intersection would require an upward crossing. Once \(y\le0\), both terms in \(Tf=-qu+(1-q)y\) are negative. Since \(Tf>0\) before \(c\), the whole output has at most one sign change.
+
+A convenient stronger sufficient condition is \(r_u(t)<\mu\) for all \(t>c\). This criterion is adapted to the actual residual-CDF input: for the \(n\)-th common-delay factor, \(\mu=\mu_n\), \(\lambda=\lambda_n\), and \(u=-G\) after its unique crossing.
+
+### Unrestricted one-crossing preservation is false
+
+The condition on the logarithmic decay rate cannot be dropped. Take \(\lambda=1\), \(q=1/2\), and let \(f\) be positive on \([0,1)\), followed by a sequence of narrow, deep negative pulses separated by shallow negative intervals. Then \(f\) has exactly one sign change, but
+\[
+Tf=\tfrac12 f+\tfrac12\int_0^t e^{-(t-s)}f(s)\,ds
+\]
+can alternate in sign repeatedly: a deep pulse makes the direct term negative while the exponential memory remains positive; after the pulse, the direct term becomes shallow while the memory remains positive; a later pulse repeats the effect. For example, use \(f=1\) on \([0,1)\), \(f=-100\) on each of \([1,1.001)\) and \([2,2.001)\), and \(f=-0.01\) elsewhere after \(t=1\). At \(t=0.5\), \(1.0005\), \(1.5\), \(2.0005\), and \(2.5\), the signs of \(Tf\) are respectively
+\[
+(+,-,+,-,+).
+\]
+The piecewise-constant example can be smoothed near its jump points without changing these strict signs. Thus a general positive Bernoulli--exponential factor does not preserve one-crossing inputs.
+
+### Consequence for the Robin problem
+
+The infinite Bernoulli--exponential representation remains useful, but a factor-by-factor proof requires verifying the rate condition (53) for the evolving input after every preceding factor. It is not enough to know that the original \(G\) has one sign change. The next precise task is to bound the logarithmic decay rate of the negative lobe of the successive intermediate functions, or to find a collective argument that avoids requiring each factor to preserve the entire one-crossing class.
+
 ## References
 
 - Karlin, S. (1968). *Total Positivity, Vol. I*. Stanford University Press.
