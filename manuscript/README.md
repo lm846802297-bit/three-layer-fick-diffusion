@@ -41,7 +41,7 @@ Previously certified Q1 and exact-one results are reused without recomputing spe
 ## Review status
 
 - LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions.
-- PDF visual inspection and text extraction: passed; the provenance hash layout has been made line-breakable.
+- PDF visual inspection and text extraction: passed; the physical-interpretation subsection was inspected on main-manuscript pages 15-16.
 - Main-manuscript citation keys: all 10 resolve in the bibliography; no duplicate bibliography keys.
 - Static label/reference/environment/brace checks: passed.
 - Local compilation was not run because the ChatGPT container could not retrieve the GitHub source; the successful GitHub Actions build is the current build record.
