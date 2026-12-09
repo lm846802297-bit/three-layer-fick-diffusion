@@ -39,7 +39,7 @@
     "conclusion": "Q_Z(t)<0 on [0.0015,0.010] and the first-pair dominance ratio is below one for all t>=0.012, independently rechecked with MPFI."
   },
   "S18_independent_wall": {
-    "status": "PARTIAL",
+    "status": "NUMERICAL_REPLAY_PASS_ARCHIVE_INCOMPLETE",
     "original_source_commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
     "original_certificate_git_blob_sha1": "89dcf366f05eec0d19949096f4a035fb77764327",
     "original_window_script_git_blob_sha1": "a512b68e7b8a8a487d1c803977779872ddfe46d7",
@@ -48,16 +48,35 @@
     "mpfi_root_checker_sha256": "1272c1f843949f57c2ad5eac313bfbbedcf683ae0249209c24af9c98701c9825",
     "mpfi_root_output_sha256": "da2c80f262f7ff4fba6324e152380f903032e281d02f4d140c3a0c2eb8c6ed3a",
     "verified": [
-      "left and right first half-spectrum roots at both equal-rate box corners",
-      "global lambda_1 and lambda_2 root brackets at both corners",
-      "right R_2 root brackets and rho_2=R_2-lambda_2 at both corners",
-      "spectral ordering lambda_1<L_1<lambda_2<R_1 and 85<rho_2<95 at both corners"
+      "Independent 256-bit MPFI root enclosures at both equal-rate corners for L1, R1, lambda1, lambda2, lambda3, and R2.",
+      "Full independent two-wall parameter rectangle [3.99999,4.00001]^2 enclosed by interval substitution at every wall-parameter occurrence and min-max root monotonicity.",
+      "All six compact time blocks on [0.0015,0.070], 940 time cells, each with a strict negative upper bound for h_T'-h_X'.",
+      "Positive pivot integral with lower bound 64.1548255525706.",
+      "Suffix signs f_X'<0<f_X'' on [0.035,0.070] and [0.070,0.100].",
+      "Compact delay score signs f_Z'+85f_Z<0<f_Z'+95f_Z on [0.035,0.070].",
+      "First-pair late-time contour relative remainder ratios for derivative orders 2 and 3, both below one.",
+      "Late Z contour remainder ratios for score weights 85 and 95, both below one."
     ],
-    "not_yet_verified": [
-      "six compact time-block contour bounds in the independent two-wall box",
-      "the full uniform pivot integral and late-time contour remainder with MPFI"
-    ],
-    "execution_note": "A first Python/ctypes MPFI port of the six compact contour blocks exceeded a 300-second local execution limit, including a single initial block. No PASS is claimed for those six blocks."
+    "not_yet_verified": [],
+    "execution_note": "A first Python/ctypes MPFI port of the six compact contour blocks exceeded a 300-second local execution limit, including a single initial block. No PASS is claimed for those six blocks.",
+    "analytic_short_time": {
+      "status": "RETAINED_ANALYTIC_PROOF",
+      "interval": "0<t<=0.0015",
+      "estimate": "h_X'(t)-h_T'(t)>0.067/t^3"
+    },
+    "compiled_replay": {
+      "status": "PASS",
+      "implementation": "C++17 + MPFI 1.5.4 / MPFR 4.2.2 / GMP 6.3.0",
+      "precision_bits": 256,
+      "source_sha256": "b4c41af8869fdff9bb518ecba14ca84efaa982e7f715e166f91ff86c45263b16",
+      "executable_sha256": "04abb449da1cd6f6fb789ca44e0a41e91e4301263426e4ec3e11658243ecc0ba",
+      "native_output_sha256": "ce0e3b441cc950446f438320401c97fb6cb2e2c21fd92ca1792407001981a3a6",
+      "exit_status": 0,
+      "elapsed_seconds": 43.75,
+      "max_rss_kib": 6644,
+      "numerical_archive_directory": "research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09/",
+      "archive_note": "Manifest, runtime record, README and build recipe are committed. C++ source and native stdout remain in the active container and their GitHub blob upload is pending."
+    }
   },
-  "scope": "This audit independently verifies the Q50 spectral-tail certificate and the S18 corner spectral-root data. It does not yet independently verify the six S18 compact time blocks or the complete S18 pivot/late-time contour calculation. MPFI is an independent interval library, not Arb/FLINT; the result is labelled accordingly."
+  "scope": "S5/Q50 independently PASS; S18.1 numerical replay independently PASS with 256-bit C++/MPFI. The existing uniform analytic estimate covers 0<t<=0.0015. The source and native stdout fingerprints are recorded; their GitHub archival upload remains pending. No Arb/FLINT claim is made."
 }
