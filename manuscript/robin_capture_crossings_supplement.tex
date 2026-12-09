@@ -1431,19 +1431,40 @@ W(\lambda)=a(\lambda)e(\lambda)+b(\lambda)c(\lambda).
 \]
 The interval Krawczyk system certifies a nonsingular Jacobian for
 \[
-(h,\kappa,\lambda_1,\lambda_2)\longmapsto
+\mathcal F(h,\kappa,\lambda_1,\lambda_2)
+=
 \bigl(W(\lambda_1),\,a(\lambda_1)-c(\lambda_1),\,
 a(\lambda_2),\,c(\lambda_2)\bigr).
 \tag{11.2}
 \]
+The verified box has radius \(10^{-58}\) in each of the four variables.
+In the implementation, interval automatic differentiation encloses
+\(D\mathcal F\) on this box, while a high-precision inverse of the
+midpoint Jacobian supplies the Krawczyk preconditioner. The row-sum
+bound on \(I-YD\mathcal F(X)\) is below \(10^{-3}\), and the computed
+Krawczyk image is contained in the concentric box of half the radius.
+Thus the Krawczyk image lies strictly inside the original box, proving
+existence and uniqueness of the critical solution and nonsingularity
+of its Jacobian.
+
 Both spectral roots used for elimination are simple:
 \(W_\lambda(\lambda_1)\ne0\) and \(c_\lambda(\lambda_2)\ne0\).
-The Schur-complement form of (11.2) therefore shows that, on the static-tie
-surface, the two reduced functions
+Eliminating \(\lambda_1\) through \(W(\lambda_1)=0\) and
+\(\lambda_R\) through \(c(\lambda_R)=0\), the Schur complement is the
+Jacobian of the two reduced functions
 \[
 \chi_1=a(\lambda_1)-c(\lambda_1),
-\qquad Q=a(\lambda_R),\quad c(\lambda_R)=0,
+\qquad Q=a(\lambda_R),\quad c(\lambda_R)=0.
 \]
+In particular, up to the sign from row and column permutations,
+\[
+\det D\mathcal F
+=
+W_\lambda(\lambda_1)c_\lambda(\lambda_R)
+\det D_{(h,\kappa)}(\chi_1,Q).
+\]
+Hence the certified nonsingularity of \(D\mathcal F\), together with
+the two nonzero spectral derivatives, proves that \(\chi_1,Q\)
 have linearly independent differentials with respect to \((h,\kappa)\).
 
 At the first mode, normalize the full eigenfunction by its left-wall value.
