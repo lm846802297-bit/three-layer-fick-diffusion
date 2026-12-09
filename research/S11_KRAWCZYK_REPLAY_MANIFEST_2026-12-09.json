@@ -68,7 +68,7 @@
     "all_four_component_inclusions": true,
     "status": "PASS",
     "script_git_blob_sha1": "c97b11f7d1b47ba2bbec5e441157075642a92013",
-    "summary_git_blob_sha1": "9a3aaab01718e87888cbae3bb0fc73da21935572",
+    "summary_git_blob_sha1": "52aa61b7f21d0ff09bd83e8042dfeaafd64228fe",
     "diagnostic_resource_log_sha256": "712fb2009ecd029c5ec6061496226715c0d208d89d6ec32306456e154b879f54",
     "diagnostic_resource_log_git_blob_sha1": "6e5962b1fe45c01bba5d334f394db91252edd9d4",
     "diagnostic_elapsed_seconds": 1.23,
