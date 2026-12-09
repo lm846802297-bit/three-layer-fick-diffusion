@@ -35,7 +35,7 @@ In a layered diffusive slab, particles released in the interior are collected by
 
 Consider a finite diffusive slab composed of layers with different diffusivities. Particles released at an interior point move toward two partially reactive boundaries, where they are collected at finite rates. In a two-sided membrane or a layered reactive medium, the physical output at an operating time is the amount collected at each face up to that time. Since transport through the layers and reaction at the boundaries introduce competing timescales, the face that has collected more particles can change during the evolution. The resulting physical question is: how many times can the cumulative capture advantage switch between the two boundaries, and how are these switches controlled by the material architecture and surface reactivities?
 
-Transient diffusion in layered media with partially reactive boundaries has been studied through exact solutions, spectral decompositions, and renewal formulations. Tran et al. derived transient permeation and lead--lag times for bilayer composites with mass-transfer resistance \citep{TranMeldonSontag2021}. Frömberg and Höfling developed a generalized master-equation framework for first-passage problems in partitioned spaces \citep{FroembergHoefling2021}, while Bressloff formulated renewal equations and transfer-matrix methods for single-particle diffusion in multilayered media, including escape through exterior Robin boundaries \citep{Bressloff2023}. Multiple-target studies provide a complementary perspective: Grebenkov derived joint distributions of boundary local times and related first-passage observables \citep{Grebenkov2020}, and Dolgushev et al. analyzed competitive first-passage events and splitting probabilities for two targets in non-Markovian Gaussian processes \citep{Dolgushev2025}. These works establish detailed descriptions of transient transport, boundary reactivity, and eventual target selection.
+Transient diffusion in layered media with partially reactive boundaries has been studied through exact solutions, spectral decompositions, and renewal formulations. Tran et al. derived transient permeation and lead--lag times for bilayer composites with mass-transfer resistance \citep{TranMeldonSontag2021}. Frömberg and Höfling developed a generalized master-equation framework for first-passage problems in partitioned spaces \citep{FroembergHoefling2021}, while Bressloff formulated renewal equations and transfer-matrix methods for single-particle diffusion in multilayered media, including escape through exterior Robin boundaries \citep{Bressloff2023}. Multiple-target studies provide a complementary perspective: Grebenkov derived joint distributions of boundary local times and related first-passage observables \citep{Grebenkov2020}, and Dolgushev et al. analyzed competitive first-passage events and splitting probabilities for two targets in non-Markovian Gaussian processes \citep{Dolgushev2025}. These works establish detailed descriptions of transient transport, boundary reactivity, and eventual target selection. Our interval certificates use validated numerics: interval enclosures and directed rounding turn finite spectral calculations into rigorous inequalities, following the general framework of computer-assisted proof described by Tucker and Rump~\citep{Tucker2011,Rump2010}.
 
 The finite-time allocation between the two boundaries is described by the cumulative captures
 \[
@@ -126,7 +126,7 @@ for fixed \(c,C,\gamma>0\) and \(p\ge0\), with the coefficient bound uniform in 
 \sum_{n\ge1}\sup_{\theta,\,t\ge t_0}
 \left|\partial_t^q\bigl(a_n(\theta)e^{-\lambda_n(\theta)t}\bigr)\right|<\infty,
 \]
-since \(\lambda_n^q(1+\lambda_n)^p e^{-t_0\lambda_n}\le C_{t_0,p,q}e^{-t_0\lambda_n/2}\le C'e^{-c t_0 n^\gamma/2}\). Thus the spectral series and every fixed finite time derivative converge locally uniformly for positive time. Assume also that the gaps \(\lambda_{j+1}(\theta)-\lambda_j(\theta)\), for \(0\le j\le m\), remain uniformly positive, that \(\lambda_0,\ldots,\lambda_m\) are locally Lipschitz in \(\theta\), and that the map of the first \(m\) coefficients is \(C^1\).
+since \(\lambda_n^q(1+\lambda_n)^p e^{-t_0\lambda_n}\le C_{t_0,p,q}e^{-t_0\lambda_n/2}\le C'e^{-c t_0 n^\gamma/2}\). Thus the spectral series and every fixed finite time derivative converge locally uniformly for positive time. Assume also that the gaps \(\lambda_{j+1}(\theta)-\lambda_j(\theta)\), for \(0\le j\le m\), remain uniformly positive, that \(\lambda_0,\ldots,\lambda_m\) are locally Lipschitz in \(\theta\), and that the map of the first \(m\) coefficients is \(C^1\), and that \(a_m\) is continuous at \(\theta_*\).
 
 \begin{theorem}[Spectral cancellation criterion for arbitrarily late zeros]
 \label{thm:general-late-zeros}
@@ -545,7 +545,7 @@ Let \(\gamma=A_L(\infty)/A_R(\infty)>0\) and define
 \[
  H(t)=G_R(t)-\gamma G_L(t).
 \]
-By \eqref{eq:rdef},
+The release point has positive optical distance from both Robin walls. Thus the short-time boundary fluxes obey \(A_i'(t)=O(t^{-3/2}e^{-d_i^2/(4t)})\) for some \(d_i>0\), giving \(F_i(0+)=F_i'(0+)=0\), \(G_i(0+)=0\), and \(H(0+)=0\). By \eqref{eq:rdef},
 \[
  H'(t)=G_L'(t)(r(t)-\gamma).
 \]
@@ -572,7 +572,7 @@ Fix \(\theta\in\mathcal Q_1\), normalize the captures by their eventual values, 
 F_i=\frac{A_i}{a_i},\qquad
 G_i=F_i+\frac{F_i'}{\lambda_1},\qquad
 P_i=G_i',\qquad
-r=\frac{P_R}{P_L},\qquad
+\widetilde r=\frac{P_R}{P_L},\qquad
 \gamma=\frac{a_L}{a_R}.
 \]
 The Q1 certificates establish the uniform properties
@@ -580,12 +580,12 @@ The Q1 certificates establish the uniform properties
 P_L(t,\theta)>0\quad(t>0),
 \]
 \[
-r(0+,\theta)=r(t_*(\theta),\theta)=0,\qquad
-r(t,\theta)<0\quad(t>t_*(\theta)),
+\widetilde r(0+,\theta)=\widetilde r(t_*(\theta),\theta)=0,\qquad
+\widetilde r(t,\theta)<0\quad(t>t_*(\theta)),
 \]
 and
 \[
-\partial_t^2\log r(t,\theta)<0
+\partial_t^2\log\widetilde r(t,\theta)<0
 \qquad(0<t<t_*(\theta)).
 \]
 The moving threshold is a unique simple root and satisfies
@@ -597,16 +597,16 @@ The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the til
 
 For the fixed \(\theta\), strict log-concavity makes every positive superlevel set
 \[
-\{t\in(0,t_*):r(t,\theta)>\gamma(\theta)\}
+\{t\in(0,t_*):\widetilde r(t,\theta)>\gamma(\theta)\}
 \]
-an interval. Since \(r\) vanishes at both ends of its positive interval and is negative afterwards, \(r(t,\theta)=\gamma(\theta)\) has at most two distinct positive-time solutions. Define
+an interval. Since \(r\) vanishes at both ends of its positive interval and is negative afterwards, \(\widetilde r(t,\theta)=\gamma(\theta)\) has at most two distinct positive-time solutions. Define
 \[
 H(t)=G_R(t)-\gamma(\theta)G_L(t),\qquad
 Y(t)=e^{\lambda_1t}\Delta_{\rm cap}(t;\theta).
 \]
 The exact first-mode identities give
 \[
-H'=P_L(r-\gamma),\qquad
+H'=P_L(\widetilde r-\gamma),\qquad
 J=-\frac{\lambda_1a_L}{\gamma}H,\qquad
 Y'=e^{\lambda_1t}J.
 \]
@@ -776,7 +776,7 @@ The proof combines a 715-panel interval certificate for the filtered-response ra
 \[
 d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
 \]
-so its zero at \(\kappa_R=4\) separates the one- and two-crossing regimes. The complete interval ledger and proof are given in Supplementary Section~\ref{S-supp:kappaR-slice}.
+so its zero at \(\kappa_R=4\) separates the one- and two-crossing regimes. The complete interval ledger and proof are given in Supplementary Section~\ref{S-supp:kappaR-slice}. The independent two-wall comparison on \( (\kappa_L,\kappa_R)\in[3.99999,4.00001]^2\), which supplies a uniform reverse-hazard curvature gap around the equal-resistance benchmark, is established in Supplementary Section~\ref{S-supp:two-wall-box}.
 
 The static-tie set \(\mathcal S=\{\theta:d_\infty(\theta)=0\}\) is a smooth codimension-one hypersurface with equation
 \begin{equation}
@@ -830,13 +830,13 @@ The Robin local-time coupling gives a complementary directional statement: at fi
 \section{A finite-time three-crossing benchmark}
 \label{sec:finite-triple}
 
-Take
+Take the explicit finite-time sample
 \[
  (w_1,w_2,w_3)=(0.0868,0.4132,0.5),\quad
  (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\quad
  \kappa_L=\kappa_R=6.5.
 \]
-The static imbalance is
+These widths are a nearby explicit perturbation of the critical static-tie geometry \( (h_*,z_*)\simeq(0.08689176,0.41310824)\) introduced in Section~\ref{sec:late-pair}; the chosen reactivity moves the sample away from the tie and gives the negative static imbalance below. The static imbalance is
 \[
  d_\infty=-\frac{9009}{106259009}<0.
 \]
@@ -1077,6 +1077,9 @@ The framework is not tied to the particular numerical benchmark considered here.
 The spectral-cancellation route has a broader abstract scope. It applies to parameter-dependent signals with a real discrete spectral expansion, a locally regular finite set of eigenvalues and modal coefficients, a full-rank map of the low-order coefficients, uniform spectral gaps, and a controlled high-mode tail. These ingredients occur naturally in self-adjoint diffusion and reaction--diffusion operators on bounded domains. They suggest extensions to multi-layer slabs, radially symmetric diffusion, diffusion with spatially varying material properties, and coupled diffusion systems when the relevant observable retains a real, sufficiently separated spectral representation.
 
 The physical observable can also be adapted. In a multi-surface geometry, one may compare the cumulative captures of selected boundary groups; in a reaction--diffusion system, the cumulative boundary flux can be replaced or supplemented by integrated reaction yield. The resulting zero problem is then the ordering of two cumulative output channels. For operators with drift or other non-self-adjoint effects, complex spectral values and non-orthogonal modes require a separate extension of the real-exponential cancellation argument. The present framework therefore provides a set of analytical criteria for identifying transferable models, while each new geometry or transport operator calls for its own factorization, parameter-rank analysis, and tail estimates.
+
+\section*{Data and Code Availability}
+The complete source code, input specifications, interval-arithmetic certificates, native numerical outputs, SHA-256 manifests, and build instructions are publicly archived in the authors' repository at \url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}, with the proof-closure release pinned to commit \texttt{13efaed9d6e2aa7d929340a5b112bcde4297a630}. The repository contains the exact source snapshots required to reproduce the reported MPFI and LaTeX checks.
 
 \bibliographystyle{plainnat}
 \bibliography{robin_capture_crossings}
