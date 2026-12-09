@@ -1,18 +1,99 @@
 {
-  "artifact":"Robin diffusion stage-2 physical parameter sensitivity reconstruction",
-  "date":"2026-12-10",
-  "repository":"lm846802297-bit/three-layer-fick-diffusion",
-  "reference_branch":"submission-readiness-review-2026-12-09",
-  "reference_commit":"77ee979df374568d72f193c6f15cadab4008ee85",
-  "reference_files":{
-    "research/EXACTLY_THREE.md":{"git_blob_sha1":"672e302b70606f957c98da6156cbe6bb791d13f8"},
-    "research/upper.py":{"git_blob_sha1":"ad1874226ee195f783825ff31f22bcdf53d66fcb"},
-    "research/spectral.py":{"git_blob_sha1":"edc751f81c3dfefaafba30f96753279cdfdc9add"}
+  "artifact": "Robin diffusion stage-2 physical parameter sensitivity reconstruction",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "reference_branch": "submission-readiness-review-2026-12-09",
+  "reference_commit": "77ee979df374568d72f193c6f15cadab4008ee85",
+  "reference_files": {
+    "research/EXACTLY_THREE.md": {
+      "git_blob_sha1": "672e302b70606f957c98da6156cbe6bb791d13f8"
+    },
+    "research/upper.py": {
+      "git_blob_sha1": "ad1874226ee195f783825ff31f22bcdf53d66fcb"
+    },
+    "research/spectral.py": {
+      "git_blob_sha1": "edc751f81c3dfefaafba30f96753279cdfdc9add"
+    }
   },
-  "source":{"file":"sensitivity.py","sha256":"364f45c503703159a17debebb26b47d185289bf2f0c15eed9abb57c960b21a14","method":"Independent three-layer transfer-matrix eigenproblem; analytic layerwise eigenfunction norms; exact static branch-resistance split; centered finite differences with spectrum re-solved at each perturbed parameter."},
-  "input":{"file":"stage2_input.json","sha256":"45280411158e7990798e03d9f27e3b3b6e95cb29f8f0d42435e0aafdcf33f1cf"},
-  "environment":{"os":"Linux x86_64","kernel":"6.18.64","virtualization":"KVM","cpu":"AMD EPYC 9V74 80-Core Processor","visible_cpu_count":5,"memory_total_kib":6090644,"python":"3.13.5","numpy":"2.3.5","scipy":"1.17.0","blas_threads":1,"gpu_used":false},
-  "numerical_protocol":{"spectrum_convergence_modes":[120,180,260,360],"sensitivity_modes":260,"operating_times":[0.03,0.1,0.7],"finite_time_elasticity_steps":[0.0001,0.00005],"crossing_time_elasticity_steps":[0.000005,0.0000025],"no_external_dataset":true,"random_seed":null,"root_tracking":"Each simple root tracked locally from certified benchmark brackets; spectrum re-solved at each perturbed parameter."},
-  "results":{"crossing_times":[0.013569414832057272,0.08373750805310998,0.5967649472020641],"root_capture_yields":[0.0011771135018991408,0.27190235238411953,0.9714809073960301],"root_delta_slopes":[-0.008403445207010307,0.028611266219861875,-0.0005358792743699187],"finite_time_elasticity_max_half_step_relative_difference":{"total_capture":5.560249927096955e-7,"left_share":5.773756708598175e-7},"crossing_time_elasticity_max_half_step_relative_difference":0.00016152887294747283},
-  "status":"Numerical sensitivity study complete; local finite-difference estimates, not interval-certified global parameter bounds."
+  "source": {
+    "file": "sensitivity.py",
+    "sha256": "364f45c503703159a17debebb26b47d185289bf2f0c15eed9abb57c960b21a14",
+    "method": "Independent three-layer transfer-matrix eigenproblem; analytic layerwise eigenfunction norms; exact static branch-resistance split; centered finite differences with spectrum re-solved at each perturbed parameter.",
+    "git_blob_sha1": "02c77fbf05ca3dc4261d9a5cb8739710505452df"
+  },
+  "input": {
+    "file": "stage2_input.json",
+    "sha256": "45280411158e7990798e03d9f27e3b3b6e95cb29f8f0d42435e0aafdcf33f1cf"
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "virtualization": "KVM",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_total_kib": 6090644,
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "blas_threads": 1,
+    "gpu_used": false
+  },
+  "numerical_protocol": {
+    "spectrum_convergence_modes": [
+      120,
+      180,
+      260,
+      360
+    ],
+    "sensitivity_modes": 260,
+    "operating_times": [
+      0.03,
+      0.1,
+      0.7
+    ],
+    "finite_time_elasticity_steps": [
+      0.0001,
+      0.00005
+    ],
+    "crossing_time_elasticity_steps": [
+      0.000005,
+      0.0000025
+    ],
+    "no_external_dataset": true,
+    "random_seed": null,
+    "root_tracking": "Each simple root tracked locally from certified benchmark brackets; spectrum re-solved at each perturbed parameter."
+  },
+  "results": {
+    "crossing_times": [
+      0.013569414832057272,
+      0.08373750805310998,
+      0.5967649472020641
+    ],
+    "root_capture_yields": [
+      0.0011771135018991408,
+      0.27190235238411953,
+      0.9714809073960301
+    ],
+    "root_delta_slopes": [
+      -0.008403445207010307,
+      0.028611266219861875,
+      -0.0005358792743699187
+    ],
+    "finite_time_elasticity_max_half_step_relative_difference": {
+      "total_capture": 5.560249927096955e-7,
+      "left_share": 5.773756708598175e-7
+    },
+    "crossing_time_elasticity_max_half_step_relative_difference": 0.00016152887294747283
+  },
+  "status": "Numerical sensitivity study complete; local finite-difference estimates, not interval-certified global parameter bounds.",
+  "outputs": {
+    "ROBIN_STAGE2_SENSITIVITY_AUDIT.md": "51837c02485a017c45f995c6964a4f0a10911139b940b6b7e84ed1adb3242f72",
+    "stage2_input.json": "45280411158e7990798e03d9f27e3b3b6e95cb29f8f0d42435e0aafdcf33f1cf",
+    "sensitivity_results.json": "93d0c013f98170fc379f6c184f49ade00d262e230dc8b8392483c762dea614c2",
+    "finite_time_elasticities.csv": "b609958a6b4522ca4a4ab21a2d9cc12ab2d81a93fc5fcadfac9ca2dd48d2419a",
+    "crossing_time_elasticities.csv": "66e81b4c614821a6c541745a5ec07e29c3613c9912987986dec2aa2a835b5175",
+    "elasticity_total_capture.png": "ac9cc9722a6ba7960ff0315c7dc8aef332e5f23dcbb9ad366699a5f1ad9b4ecc",
+    "elasticity_left_share.png": "f23b4ed03d89bde58c382f637ad52c2df6d7e5599502818c73573e4227644309",
+    "elasticity_crossing_times.png": "a87708c8624159ab1e6f8634cbb7191878108e47af03c9cec1696a6146c63203"
+  }
 }
