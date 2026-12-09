@@ -96,7 +96,7 @@ The critical seed itself has no positive-time crossing; it approaches equal allo
 
 ## 5. Reproducibility
 
-The script, CSV data, SVG figures, PNG previews, run output, and SHA-256 manifest are archived in this branch. Runtime: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, Linux x86_64/kernel 6.18.64, AMD EPYC 9V74, five visible CPUs, one OpenBLAS thread. No external dataset or random seed was used.
+The GitHub branch contains this report, the executable reconstruction script, the compact checkpoint CSV, and the manifest. The complete 1200-point CSV files, SVG figures, PNG previews, run output, and full SHA-256 list are included in the downloadable stage-one ZIP archive. Runtime: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, Linux x86_64/kernel 6.18.64, AMD EPYC 9V74, five visible CPUs, one OpenBLAS thread. No external dataset or random seed was used.
 
 ## 6. Next physics questions
 
