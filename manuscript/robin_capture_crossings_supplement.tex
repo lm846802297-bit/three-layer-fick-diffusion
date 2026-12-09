@@ -2150,7 +2150,7 @@ Write
 \Delta_{\rm cap}(t;\kappa_R)=A_L(t;\kappa_R)-A_R(t;\kappa_R).
 \]
 
-\subsection{Static imbalance and the early-time sign}
+\subsection*{Static imbalance and the early-time sign}
 
 The branch resistances, including the Robin wall resistances, are
 \[
@@ -2173,7 +2173,7 @@ The optical endpoint lengths are \(d_L=7/22\) and \(d_R=1/2\). Since \(d_L<d_R\)
 \]
 uniformly on the parameter interval.
 
-\subsection{One positive lobe of the filtered derivative ratio}
+\subsection*{One positive lobe of the filtered derivative ratio}
 
 Use the tilted CDFs \(F_X,F_T\), their densities \(f_X=F_X'\), \(f_T=F_T'\), and logarithmic derivatives
 \[
@@ -2245,7 +2245,7 @@ The minimum outward-rounded shape margin is
 \]
 Together with \(N(0.106)<0\) and the monotonicity of \(h_T\), this proves that \(r_{\kappa_R}\) has exactly one positive lobe and one nondegenerate maximum.
 
-\subsection{At most two physical crossings}
+\subsection*{At most two physical crossings}
 
 Define the physical first-mode filters
 \[
@@ -2282,7 +2282,7 @@ Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). S
 \]
 The certified first crossing is simple, so this multiplicity bound excludes every additional tangency and proves that all positive-time zeros are simple.
 
-\subsection{The first crossing and the late-time tail}
+\subsection*{The first crossing and the late-time tail}
 
 The direct cumulative-response enclosure gives
 \[
@@ -2336,7 +2336,7 @@ The first-mode contribution to \(\Delta_{\rm cap}'(1)\) exceeds \(0.001406655139
 }
 \]
 
-\subsection{Crossing count and logarithmic escape}
+\subsection*{Crossing count and logarithmic escape}
 
 If \(\kappa_R<4\), then \(d_\infty(\kappa_R)>0\). Since \(\Delta_{\rm cap}(1;\kappa_R)<0\) and \(\Delta_{\rm cap}'(t;\kappa_R)>0\) for \(t\ge1\), there is exactly one simple second crossing \(t_2>1\). Together with the first crossing and the global two-zero bound, this gives exactly two positive-time crossings.
 
@@ -2369,7 +2369,7 @@ and the late modal expansion
 +O(e^{-\lambda_2(\kappa_R)t}).
 \]
 
-\subsection{Reproducibility record}
+\subsection*{Reproducibility record}
 
 The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the research directory:
 \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
@@ -2497,12 +2497,12 @@ On \([0.0015,0.070]\), the two geometries were independently enclosed with 256-b
 \text{time interval}&Q_X&Q_T&
 \text{upper bound for }h_T'-h_X'\\
 \hline
-[0.0015,0.002]&91&143&-8.0431263161869994\times10^6\\
-[0.002,0.003]&65&102&-2.5979348143323893\times10^6\\
-[0.003,0.005]&41&64&-5.7497746315740279\times10^5\\
-[0.005,0.015]&22&32&-2.1453094299992514\times10^4\\
-[0.015,0.035]&9&12&-1.4625696937647290\times10^3\\
-[0.035,0.070]&7&8&-1.3791646655130733\times10^2
+\left[0.0015,0.002\right]&91&143&-8.0431263161869994\times10^6\\
+\left[0.002,0.003\right]&65&102&-2.5979348143323893\times10^6\\
+\left[0.003,0.005\right]&41&64&-5.7497746315740279\times10^5\\
+\left[0.005,0.015\right]&22&32&-2.1453094299992514\times10^4\\
+\left[0.015,0.035\right]&9&12&-1.4625696937647290\times10^3\\
+\left[0.035,0.070\right]&7&8&-1.3791646655130733\times10^2
 \end{array}
 \]
 The largest of these six upper bounds is still strictly negative. Thus
@@ -2538,7 +2538,7 @@ The same replay establishes the suffix derivative signs
 \text{time interval}&\sup f_X'&\inf f_X''\\
 \hline
 [0.035,0.070]&-97.7332515058&3759.6777215046\\
-[0.070,0.100]&-29.8944230405&1070.0846726742
+\left[0.070,0.100\right]&-29.8944230405&1070.0846726742
 \end{array}
 \]
 so \(f_X'<0<f_X''\) on \([0.035,0.100]\).
