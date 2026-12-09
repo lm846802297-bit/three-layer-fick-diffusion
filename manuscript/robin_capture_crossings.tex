@@ -75,7 +75,7 @@ r(0+)=r(t_*)=0,\qquad
 r(t)>0\quad(0<t<t_*),\qquad
 r(t)<0\quad(t>t_*),
 \]
-and that \(\log r\) is strictly concave on \((0,t_*)\). Then \(F\) has at most two distinct positive zeros. The conclusion includes tangential zeros.
+and that \(\log r\) is strictly concave on \((0,t_*)\). Then \(F\) has at most two distinct positive zeros. The bound counts distinct positive zero locations, including tangential zeros; it is not a bound on the sum of their multiplicities.
 \end{proposition}
 
 \begin{proof}
@@ -564,7 +564,7 @@ For every \(\theta\in\mathcal Q_1\), the corresponding physical cumulative-captu
 \[
 \Delta_{\rm cap}(t;\theta)=A_L(t;\theta)-A_R(t;\theta)
 \]
-has at most two distinct zeros on \(t>0\). The count includes tangencies.
+has at most two distinct zero locations on \(t>0\), counting a tangential zero as one location. No multiplicity bound is asserted here.
 \end{theorem}
 \begin{proof}
 Fix \(\theta\in\mathcal Q_1\), normalize the captures by their eventual values, and define
@@ -721,7 +721,13 @@ Whenever \(\mathscr G_L'>0\),
 
 \begin{theorem}[Static-imbalance crossing classification]
 \label{thm:static-imbalance}
-Assume \(\mathscr G_L(0)=\mathscr G_R(0)=0\), \(\mathscr G_L'(t)>0\) for \(t>0\), and that \(\mathsf{r}(t)=1\) has at most two positive roots counted with multiplicity. Assume also that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
+Assume \(\Delta_{\rm cap}\in C^2([0,\infty))\), \(\mathscr G_L,\mathscr G_R\in C^1([0,\infty))\), and
+\[
+\Delta_{\rm cap}(0)=0,\qquad
+\mathscr G_L(0)=\mathscr G_R(0)=0,\qquad
+\mathscr G_L'(t)>0\quad(t>0).
+\]
+Assume that \(\mathsf r(t)=1\) has at most two positive roots counted with multiplicity. Also assume that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
 \[
  \Delta_{\rm cap}(T)<0,\qquad
  \Delta_{\rm cap}'(t)>0\quad(t\ge T).
