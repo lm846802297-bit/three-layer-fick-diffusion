@@ -1083,6 +1083,63 @@ The parameter-sensitivity identities in Supplementary Sections~S15--S17 give thi
 The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory supplies a finite-time transport observable and exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
 
 
+\subsection{A finite-three-crossing benchmark for parameter control}
+\label{subsec:finite-three-sensitivity}
+
+We now quantify how the material parameters affect finite-time collection in the certified three-crossing example. We use
+\[
+(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
+z=0.0868,\qquad
+\kappa_L=\kappa_R=6.5,
+\]
+with the source at \(x_0=1/2\). For a positive observable \(Q\), define its logarithmic parameter elasticity by
+\[
+E_{Q,\theta_j}
+=\frac{\partial\log Q}{\partial\log\theta_j}
+=\frac{\theta_j}{Q}\frac{\partial Q}{\partial\theta_j}.
+\]
+The pair \((\mathcal C,\Phi_L)\) separates collection yield from collection allocation. Table~\ref{tab:finite-three-elasticities} reports their local elasticities at two operating times.
+
+\begin{table}[t]
+\centering
+\caption{Local logarithmic elasticities of the total captured mass \(\mathcal C\) and left allocation \(\Phi_L\) for the finite-three-crossing benchmark. The entries are centered finite-difference evaluations of the spectral response, with a relative step \(10^{-4}\).}
+\label{tab:finite-three-elasticities}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Parameter & \(E_{\mathcal C}(0.03)\) & \(E_{\Phi_L}(0.03)\) & \(E_{\mathcal C}(0.1)\) & \(E_{\Phi_L}(0.1)\)\\
+\midrule
+\(D_1\) & \(4.046\times10^{-4}\) & \(4.206\times10^{-4}\) & \(1.908\times10^{-4}\) & \(1.924\times10^{-4}\)\\
+\(D_2\) & \(1.1079\) & \(1.3991\) & \(0.3819\) & \(0.6214\)\\
+\(D_3\) & \(1.1903\) & \(-1.4522\) & \(0.3883\) & \(-0.6483\)\\
+\(z\) & \(0.3061\) & \(0.3182\) & \(0.1300\) & \(0.1322\)\\
+\(\kappa_L\) & \(0.3805\) & \(0.3955\) & \(0.2321\) & \(0.2326\)\\
+\(\kappa_R\) & \(0.3251\) & \(-0.3251\) & \(0.2002\) & \(-0.2013\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The diffusivities of the middle and right layers provide a particularly clear separation of the two design objectives. At \(t_{\rm op}=0.03\), increasing either \(D_2\) or \(D_3\) increases the total captured mass, while their effects on the left allocation have opposite signs: \(E_{\Phi_L,D_2}>0\) and \(E_{\Phi_L,D_3}<0\). The two layer diffusivities therefore act as distinct controls of collection yield and directional allocation in this benchmark. Increasing \(\kappa_L\) raises both the yield and the left allocation, whereas increasing \(\kappa_R\) raises the yield while shifting allocation to the right. These are local parameter-response results at the stated benchmark.
+
+The three certified reversals occur at
+\[
+t_1=0.0135694148321,\qquad
+t_2=0.0837375080531,\qquad
+t_3=0.5967649472021.
+\]
+The corresponding total captured fractions are approximately \(0.00118\), \(0.27190\), and \(0.97148\), respectively. Thus the same equality of cumulative collection occurs in three distinct operating regimes: the initial collection stage, the main collection stage, and the near-completion stage. At the third reversal,
+\[
+\partial_t\Delta_{\rm cap}(t_3)
+=j_L(t_3)-j_R(t_3)
+\simeq-5.3588\times10^{-4},
+\]
+which is much smaller in magnitude than the slopes at the first two reversals. The implicit-function formula consequently gives a strongly amplified local response of \(t_3\) to material perturbations. In particular, the computed logarithmic elasticities are
+\[
+E_{t_3,D_2}\simeq1.1747\times10^3,\qquad
+E_{t_3,D_3}\simeq-1.1776\times10^3.
+\]
+The sign difference shows that increasing the middle-layer diffusivity delays the third reversal, whereas increasing the right-layer diffusivity advances it, locally at this parameter point. The full six-parameter sensitivity tables, mode-convergence data, and an independent implicit-root check are provided in Supplementary Section~\ref{supp:finite-three-sensitivity}.
+
 \subsection{Transfer to other transport models}
 \label{subsec:method-transfer}
 
