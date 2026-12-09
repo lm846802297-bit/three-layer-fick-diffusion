@@ -448,10 +448,10 @@ R_X(t)=-(\log(h_X(t)+\beta))''<0,
 The interval in the final row of the ledger begins at
 \(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
 that row. The score bounds are retained in
-\path{research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}; the short-
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}{the late-time score certificate}; the short-
 and middle-time score estimates are retained in
-\path{research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md} and
-\path{research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}.
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md}{the short-time analytic certificate} and
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}{the middle-time interval certificate}.
 
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
@@ -830,6 +830,8 @@ and therefore
 \boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
 \]
 The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal Q_1\).
+
+The tilted product for \(F_X\) is the law of \(X_c=\sum_{i\ge2}B_iE_i\), where \(\mathbb P(B_i=1)=1-\eta_i/\rho_i\) and \(E_i\) is exponential with rate \(\eta_i\). The Weyl laws give \(\eta_i/\rho_i\to(\ell_T/(\ell_X+\ell_T))^2<1\), so the activation probabilities are bounded below by a positive constant for all sufficiently large \(i\). The expected tail sum is finite because \(\sum_i(1-\eta_i/\rho_i)/\eta_i<\infty\), and its tail can be smaller than any prescribed positive number with positive probability. Conditioning on such a tail event, setting finitely many Bernoulli variables to zero, and retaining one activated exponential variable shows that the convolution density is strictly positive at every \(t>0\). Consequently \(F_X'(t)>0\) for every positive time.
 
 For each \(\theta\), the exact factorization of the left transformed derivative is
 \[
@@ -1385,8 +1387,13 @@ surface, the two reduced functions
 \]
 have linearly independent differentials with respect to \((h,\kappa)\).
 
-At the first mode, the midpoint eigenfunction is strictly positive, and its
-two wall values become equal precisely when \(\chi_1=0\). The formula
+At the first mode, normalize the full eigenfunction by its left-wall value.
+Interface continuity gives the right-wall value \(u_1(1)=a(\lambda_1)/c(\lambda_1)\), so
+\[
+u_1(0)-u_1(1)=1-\frac{a(\lambda_1)}{c(\lambda_1)}
+=-\frac{\chi_1}{c(\lambda_1)}.
+\]
+The midpoint eigenfunction is strictly positive, and its two wall values become equal precisely when \(\chi_1=0\). The formula
 \[
 c_1=\frac{\kappa}{\lambda_1}
 \phi_1(1/2)[\phi_1(0)-\phi_1(1)]
@@ -1396,7 +1403,12 @@ surface.
 
 At the second mode, the common half-interval root satisfies
 \(a(\lambda_2)=c(\lambda_2)=0\), so the eigenfunction has its node at the
-source. To relate its physical midpoint amplitude to \(Q\), let
+source. For the nearby full eigenfunction, flux matching at the interface gives
+\[
+u_2(1)=-\frac{b(\lambda_{\rm eig})}{e(\lambda_{\rm eig})},
+\qquad u_2(1/2)=a(\lambda_{\rm eig}).
+\]
+To relate its physical midpoint amplitude to \(Q\), let
 \(\lambda_R\) be the right half-interval root \(c(\lambda_R)=0\), and let
 \(\lambda_{\rm eig}\) be the nearby full root of \(W=0\). At the critical
 point \(a=c=0\) and
@@ -1626,7 +1638,7 @@ This removes the constant and first \(m-1\) modes. Since \(a_m(\theta_*)\ne0\), 
 \section{Two-layer obstruction and the three-layer minimum}
 \label{supp:two-layer}
 
-Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. Reflecting the geometry if needed, let \(h\in[0,1/2]\) be the width of the fast layer, with diffusivity \(D\) relative to the other layer, whose diffusivity is normalized to one. Let \(\kappa\) be the common Robin reactivity. The branch-resistance formula gives
+Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. Reflecting the geometry if needed, let \(h\in[0,1/2]\) be the width of one layer, with diffusivity \(D\) relative to the other layer, whose diffusivity is normalized to one. Let \(\kappa\) be the common Robin reactivity. The branch-resistance formula gives
 \[
 d_\infty=\Delta_{\rm cap}(\infty)
 =\frac{h(1-1/D)}
@@ -2371,14 +2383,14 @@ and the late modal expansion
 
 \subsection*{Reproducibility record}
 
-The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the research directory:
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
+The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the public repository at the immutable proof-closure commit:
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
 The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
 
 
 
-\subsection{Uniform independent two-wall parameter box}
+\subsection{S18.1: Uniform independent two-wall parameter box}
 \label{supp:two-wall-box}
 
 Keep the layer widths, diffusivities, and release point fixed at
@@ -2598,7 +2610,7 @@ h_T'(t)<h_X'(t)
 \paragraph{Independent MPFI provenance.}
 The numerical replay is a C++17 implementation using MPFI 1.5.4,
 MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The directed-endpoint-output build completed with exit status zero in 43.50 seconds on the recorded Linux environment. The compressed C++ source and native output, build command, environment, checksums, and machine-readable manifest are archived at
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/revision/proof-closure-2026-12-08/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
 Printed lower endpoints are rounded toward \(-\infty\), and printed upper endpoints toward \(+\infty\). The verifier is an MPFI/MPFR/GMP implementation; the reported run is not an Arb/FLINT run.
 
 
