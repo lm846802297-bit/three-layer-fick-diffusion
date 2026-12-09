@@ -2630,12 +2630,130 @@ h_T'(t)-h_X'(t)<-137.9164665513<0,
 \qquad 0.0015\le t\le0.070.
 \]
 
-\paragraph{Pivot integral and suffix derivative signs.}
+\paragraph{Late-time pivot criterion.}
+Let
+\[
+q_X(t)=\frac{F_X''(t)}{F_X(t)},\qquad
+q_T(t)=\frac{F_T''(t)}{F_T(t)},\qquad
+h_W(t)=\frac{F_W'(t)}{F_W(t)}.
+\]
 Put
 \[
-m=\frac{F_X''(0.070)}{F_X(0.070)}<0,
-\qquad \varepsilon=0.035,\qquad t_0=0.070.
+\varepsilon=0.035,\qquad t_0=2\varepsilon=0.070,\qquad
+m=q_X(t_0),\qquad
+g(v)=mF_X(v)-F_X''(v),
 \]
+and write \(g_+=\max\{g,0\}\), \(g_-=\max\{-g,0\}\).
+The suffix certificates give
+\[
+f_X'(t)<0<f_X''(t),\qquad t\ge\varepsilon.
+\]
+Since \(F_X'=f_X>0\), this implies
+\[
+q_X'(t)
+=\frac{f_X''(t)F_X(t)-f_X'(t)f_X(t)}{F_X(t)^2}>0,
+\qquad t\ge\varepsilon.
+\]
+In particular \(q_X(t)\ge m\) for \(t\ge t_0\).
+
+The score certificates give
+\[
+-95<\ell_Z(s):=(\log f_Z(s))'<-85,
+\qquad s\ge\varepsilon.
+\]
+Thus, whenever \(t\ge2\varepsilon\) and \(0\le v\le\varepsilon\),
+\[
+e^{85v}
+\le \frac{f_Z(t-v)}{f_Z(t)}
+\le e^{95v}.
+\]
+Let \(v_0=0.0015\), and let \(E_0\) be an outward-rounded upper bound satisfying
+\[
+E_0\ge\int_0^{v_0}e^{95v}g_-(v)\,dv.
+\]
+Define the pivot lower bound
+\[
+\boxed{
+\mathcal P=
+-E_0+
+\int_{v_0}^{\varepsilon}
+\left[e^{85v}g_+(v)-e^{95v}g_-(v)\right]\,dv.
+}
+\]
+
+\begin{lemma}[Late-time pivot criterion]
+Assume \(F_X,F_T\) are positive on \((0,\infty)\), \(F_X(0+)=F_X'(0+)=0\), \(f_Z>0\), and
+\[
+F_T(t)=\int_0^tF_X(v)f_Z(t-v)\,dv.
+\]
+Assume also that \(h_X\) is decreasing, \(q_X\) is increasing on
+\([\varepsilon,\infty)\), and the score bounds above hold. If
+\(\mathcal P>0\), then
+\[
+q_T(t)<q_X(t)
+\quad\text{and}\quad
+h_T'(t)<h_X'(t),
+\qquad t\ge2\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+The vanishing of \(F_X\) and \(F_X'\) at the origin removes the boundary
+terms when differentiating the convolution twice. Hence
+\[
+F_T''(t)=\int_0^tF_X''(v)f_Z(t-v)\,dv
+\]
+and therefore
+\[
+F_T(t)\bigl(q_X(t)-q_T(t)\bigr)
+=
+\int_0^tF_X(v)f_Z(t-v)
+\bigl(q_X(t)-q_X(v)\bigr)\,dv.
+\]
+Fix \(t\ge2\varepsilon\). For \(\varepsilon\le v\le t\), monotonicity
+of \(q_X\) gives \(q_X(t)-q_X(v)\ge0\). For \(0<v<\varepsilon\),
+\(q_X(t)\ge q_X(t_0)=m\), and consequently
+\[
+F_X(v)\bigl(q_X(t)-q_X(v)\bigr)
+\ge mF_X(v)-F_X''(v)=g(v).
+\]
+It follows that
+\[
+F_T(t)\bigl(q_X(t)-q_T(t)\bigr)
+\ge\int_0^\varepsilon g(v)f_Z(t-v)\,dv.
+\]
+The score bounds imply
+\[
+\begin{aligned}
+\frac1{f_Z(t)}
+\int_0^\varepsilon g(v)f_Z(t-v)\,dv
+&\ge
+\int_0^\varepsilon
+\left[e^{85v}g_+(v)-e^{95v}g_-(v)\right]\,dv\\
+&\ge\mathcal P>0.
+\end{aligned}
+\]
+Thus \(q_T(t)<q_X(t)\).
+
+Finally, the conditional-delay representation gives
+\[
+h_T(t)=\mathbb E_{\pi_t}[h_X(t-Z_c)].
+\]
+Because \(Z_c\ge0\) and \(h_X\) is decreasing,
+\(h_T(t)\ge h_X(t)>0\). Therefore
+\[
+\begin{aligned}
+h_T'(t)
+&=q_T(t)-h_T(t)^2\\
+&<q_X(t)-h_X(t)^2
+=h_X'(t).
+\end{aligned}
+\]
+This proves the criterion.
+\end{proof}
+
+\paragraph{Pivot integral and suffix derivative signs.}
+The MPFI certificate evaluates the pivot lower bound above. Put
 The pivot certificate uses the positive-part integral
 \[
 \mathcal P=
