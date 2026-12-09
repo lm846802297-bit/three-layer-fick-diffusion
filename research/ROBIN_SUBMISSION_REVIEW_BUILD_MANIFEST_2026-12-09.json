@@ -4,7 +4,6 @@
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
   "source_commit": "de2a51cb28d11959df62798f096bdcaeff52952f",
-  "branch_head_at_manifest": "pending-final-head",
   "git_blob_ids": {
     "main_tex": "e4614aca2533d68355783f6b0981c36afc2db157",
     "supplement_tex": "0b3e410b9d8d027e8c3a135c9b16258159f5c482",
@@ -98,8 +97,8 @@
       "output_git_blob": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
       "reported_result": "PASS Krawczyk and nonsingular Jacobian, radius 1.0e-58",
       "method": "mpmath 88-digit point arithmetic, 82-digit interval arithmetic, interval automatic differentiation; row-sum norm of I-YJ(X) < 1e-3 and Krawczyk image contained in the half-radius box.",
-      "independent_interval_replay": "NOT PERFORMED",
-      "provenance_gap": "No dedicated S11 SHA-256 manifest/runtime record or printed interval box/Jacobian/Krawczyk image is currently archived."
+      "independent_interval_replay": "PERFORMED_AND_ARCHIVED",
+      "provenance_gap": "Closed: exact source fingerprints, local runtime logs, interval diagnostic script, Jacobian/preconditioner data, Krawczyk image displacement, and physical transverse derivative are archived."
     },
     "status": "ANALYTICALLY_CLOSED_AND_INDEPENDENT_INTERVAL_REPLAY_PASS",
     "independent_interval_replay": {
@@ -164,5 +163,25 @@
     "duration_seconds": 81.108,
     "artifact_id": 16304780826,
     "artifact_sha256": "35d221386c3be58ace6dda446bea8455b9c5749df063a50f4cb8407f5bae33c7"
-  }
+  },
+  "s12_audit": {
+    "report": "research/ROBIN_S12_SPECTRAL_CANCELLATION_AUDIT_2026-12-09.md",
+    "abstract_necessity": "PASS",
+    "prescribed_simple_late_zeros": "PASS",
+    "local_upper_bound": "PASS",
+    "uniform_spectral_tail": "PASS",
+    "physical_three_layer_growth_and_coefficient_bounds": "PASS",
+    "physical_rank_source": "S11 rank-three chart",
+    "status": "PASS"
+  },
+  "s13_audit": {
+    "report": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
+    "corrected_neumann_indexing": "PASS",
+    "uniform_eigenfunction_norm": "PASS",
+    "characteristic_transversality": "PASS",
+    "modal_residue_derivative_bound": "PASS",
+    "two_layer_uniform_tail_obstruction": "PASS",
+    "status": "PASS"
+  },
+  "branch_head_at_manifest": "archive-commit-after-manifest-update"
 }
