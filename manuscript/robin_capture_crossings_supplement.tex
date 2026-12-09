@@ -471,7 +471,7 @@ The late-time scalar comparison gives \(\mathcal D(0.035)>16.6704063459\). The c
 The right spectral kernel entering this comparison has the residue expansion
 \[
 f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad \rho_j=R_j-c.
-\] After normalization by \(M_Z\), this is the inverse-Laplace kernel associated with the right causal convolution factor \(\nu_c\). The late-time comparison uses its positivity only for \(t\ge\varepsilon\).
+\] After normalization by \(M_Z\), this is the inverse-Laplace kernel associated with the right causal convolution factor \(\nu_c\). The density \(f_Z\) is strictly positive for every \(t>0\), as follows from the positive-delay decomposition below. The late-time scalar comparison uses the logarithmic-score bounds only for \(t\ge\varepsilon\).
 To normalize the residues, define
 \[
 U_L(z)=\frac{Y_L(z)}{Y_L(0)},\qquad
@@ -484,6 +484,61 @@ and \(C_0=\bar U_R(c)/\bar U_L(c)\). The normalized transform of the right kerne
 \widehat f_Z(s)=C_0\frac{\bar U_L(c-s)}{\bar U_R(c-s)},\qquad
 \widehat f_Z(0)=1.
 \]
+The all-order half-spectrum comparison \(R_i<L_i\) for \(i\ge2\) is proved in
+Supplementary Section~\ref{supp:two-wall-box}; its phase argument applies in
+particular at the equal-wall benchmark used in this section. It gives a
+probability representation of the normalized right-delay transform:
+\[
+\widehat f_Z(s)=
+\prod_{i\ge2}\frac{1+s/L_i}{1+s/R_i}
+=
+\prod_{i\ge2}\left[
+\frac{R_i}{L_i}
++\left(1-\frac{R_i}{L_i}\right)\frac{R_i}{s+R_i}
+\right].
+\]
+Let \(B_i\) be independent Bernoulli variables with
+\(\mathbb P(B_i=1)=1-R_i/L_i\), and let \(E_i\) be independent
+exponentials of rates \(R_i\), independent of the \(B_i\). Then
+\[
+Z\overset d=\sum_{i\ge2}B_iE_i.
+\]
+The Weyl asymptotics give
+\[
+\frac{R_i}{L_i}\longrightarrow
+\left(\frac{\ell_X}{\ell_T}\right)^2
+=\left(\frac{7}{11}\right)^2<1,
+\qquad R_i\asymp i^2.
+\]
+Consequently
+\[
+\sum_{i\ge2}\mathbb E[B_iE_i]
+=\sum_{i\ge2}\frac{1-R_i/L_i}{R_i}<\infty,
+\qquad
+\sum_{i\ge2}\mathbb P(B_i=1)=\infty.
+\]
+Thus the sum defining \(Z\) is finite almost surely and contains infinitely
+many activated exponential summands almost surely.
+
+For completeness, its density is strictly positive at every positive time.
+Fix \(t>0\) and an index \(k\ge2\). Write
+\(S_k=\sum_{i\ne k}B_iE_i\). Since
+\(\mathbb E[\sum_{i>N}B_iE_i]\to0\), choose \(N>k\) so that the tail
+has positive probability of being smaller than \(t/2\), by Markov's
+inequality. The finite event \(B_i=0\) for \(2\le i\le N\), \(i\ne k\),
+has positive probability because \(R_i/L_i>0\). Independence therefore
+gives \(\mathbb P(S_k<t)>0\). On the event \(B_k=1\), convolution with
+\(E_k\) contributes the density
+\[
+\left(1-\frac{R_k}{L_k}\right)
+\mathbb E\!\left[
+R_ke^{-R_k(t-S_k)}\mathbf 1_{\{S_k<t\}}
+\right]>0.
+\]
+Hence \(f_Z(t)>0\) for all \(t>0\). This also justifies the strict
+positivity of \(w_t'(u)\) throughout \(0<u<t\) in the conditional-delay
+argument below.
+
 With \(\widetilde Y_L(q)=Y_L(q^2)\),
 \(\widetilde Y_R(q)=Y_R(q^2)\), and \(k_j=\sqrt{R_j}\), the residues are
 \[
