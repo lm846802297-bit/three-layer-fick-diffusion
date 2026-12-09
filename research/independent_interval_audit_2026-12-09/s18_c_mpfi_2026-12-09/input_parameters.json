@@ -1,0 +1,95 @@
+{
+  "artifact": "Robin diffusion S18.1 independent two-wall replay input specification",
+  "geometry": {
+    "layer_widths": [
+      "25/66",
+      "4/33",
+      "1/2"
+    ],
+    "diffusivities": [
+      "25",
+      "1/4",
+      "1"
+    ],
+    "source_position": "1/2",
+    "optical_lengths": [
+      "5/66",
+      "8/33",
+      "1/2"
+    ]
+  },
+  "robin_parameter_box": {
+    "kappa_L": [
+      "3.99999",
+      "4.00001"
+    ],
+    "kappa_R": [
+      "3.99999",
+      "4.00001"
+    ],
+    "independent_parameters": true,
+    "interval_substitution": "The same MPFI interval [3.99999,4.00001] is substituted independently at every left-wall and right-wall occurrence, enclosing the full Cartesian product."
+  },
+  "interval_arithmetic": {
+    "library": "MPFI 1.5.4",
+    "backend": "MPFR 4.2.2 / GMP 6.3.0",
+    "precision_bits": 256,
+    "endpoint_text_rounding": {
+      "lower": "MPFR_RNDD",
+      "upper": "MPFR_RNDU",
+      "significant_decimal_digits": 72
+    }
+  },
+  "time_blocks": [
+    {
+      "lo": "0.0015",
+      "hi": "0.002",
+      "step": "0.000005",
+      "Q_X": 91,
+      "Q_T": 143,
+      "cells": 100
+    },
+    {
+      "lo": "0.002",
+      "hi": "0.003",
+      "step": "0.000005",
+      "Q_X": 65,
+      "Q_T": 102,
+      "cells": 200
+    },
+    {
+      "lo": "0.003",
+      "hi": "0.005",
+      "step": "0.00001",
+      "Q_X": 41,
+      "Q_T": 64,
+      "cells": 200
+    },
+    {
+      "lo": "0.005",
+      "hi": "0.015",
+      "step": "0.00005",
+      "Q_X": 22,
+      "Q_T": 32,
+      "cells": 200
+    },
+    {
+      "lo": "0.015",
+      "hi": "0.035",
+      "step": "0.0002",
+      "Q_X": 9,
+      "Q_T": 12,
+      "cells": 100
+    },
+    {
+      "lo": "0.035",
+      "hi": "0.070",
+      "step": "0.00025",
+      "Q_X": 7,
+      "Q_T": 8,
+      "cells": 140
+    }
+  ],
+  "external_data_files": [],
+  "note": "All numerical constants are compiled into s18_mpfi_replay_directed.cpp; this JSON records the exact input specification and is not read by the executable."
+}

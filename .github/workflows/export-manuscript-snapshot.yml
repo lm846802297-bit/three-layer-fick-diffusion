@@ -1,0 +1,34 @@
+name: Export exact manuscript source snapshot
+on:
+  push:
+    branches:
+      - revision/proof-closure-2026-12-08
+    paths:
+      - "manuscript/robin_capture_crossings.tex"
+      - "manuscript/robin_capture_crossings_supplement.tex"
+      - "manuscript/robin_capture_crossings.bib"
+      - ".github/workflows/export-manuscript-snapshot.yml"
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout exact pushed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Create exact source bundle
+        run: |
+          mkdir -p source
+          cp manuscript/robin_capture_crossings.tex source/
+          cp manuscript/robin_capture_crossings_supplement.tex source/
+          cp manuscript/robin_capture_crossings.bib source/
+          (cd source && sha256sum *.tex *.bib > SHA256SUMS)
+          tar -czf robin-manuscript-source.tar.gz source
+      - name: Upload source bundle for local build
+        uses: actions/upload-artifact@v4
+        with:
+          name: robin-manuscript-source-${{ github.sha }}
+          path: robin-manuscript-source.tar.gz
+          retention-days: 7

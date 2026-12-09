@@ -1,0 +1,164 @@
+{
+  "artifact": "Robin diffusion independent interval audit",
+  "date": "2026-12-09",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch_under_review": "revision/proof-closure-2026-12-08",
+  "review_parent_commit": "bae34e5f7a9983ab56f82dfab0b6f3b1293cd170",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "visible_cpus": 5,
+    "interval_library": "MPFI 1.5.4 shared library",
+    "multiprecision_backend": "MPFR 4.2.2 with GMP 6.3.0",
+    "interval_precision_bits": 256,
+    "interval_precision_decimal_digits_approx": 77,
+    "arb_flint_python_binding": "not installed; no network access to install"
+  },
+  "Q50_spectral_tail": {
+    "status": "PASS",
+    "method": "Independent MPFI implementation of transfer matrices, root sign brackets, residues, Q50 Taylor boxes and Gaussian double-spectrum tail. mpmath 1.3.0 was used only to propose root bracket centres; every root bracket sign and all subsequent interval operations were evaluated by MPFI.",
+    "original_source_commit": "bae34e5f7a9983ab56f82dfab0b6f3b1293cd170",
+    "original_source_git_blob_sha1": "8596411ab8a86ced40d60cddf85c4d3ed10d3f8a",
+    "original_input_git_blob_sha1": "25ea1d3f2c7995d5def5017e60c053c619a53095",
+    "mpfi_source_sha256": "2d92085df623f3c981ff031a13be660b211670cf2fd100d0183e08777a7a1bf2",
+    "mpfi_library_wrapper_sha256": "8690b2227229175a32865b3cd638f4249cfc85340abd5de94891f1ba1caf2f53",
+    "native_output_sha256": "5cba45f2cf75cbea37ea4635fae81c78c99813ae99a0072bd69b8b9d48e1b4ca",
+    "results": {
+      "spectral_cutoff": 50,
+      "taylor_boxes": 300,
+      "root_bracket_radius_wave_number": "1e-25",
+      "residue_growth_B_upper": "265.424329828642755374388283352146268840087829284130384482241782181328823254",
+      "Q50_global_upper": "-5517850.25013932093245173328424134667721816079368835458885846707997524313325",
+      "gaussian_tail_error_upper": "61.579377295393",
+      "QZ_global_upper": "-5517788.6707620255398108225473995029957688641328619827524596833695110091269",
+      "first_pair_C23_lower": "448153309.56222444317243633424746800669509293772163929540510865233452708006",
+      "first_pair_lambda23_lower": "334.098883621791243400341592841783403610187665839405994651230706589940782941",
+      "E_total_at_0.012_upper": "0.762156475312609839135797561705033186508272827467005730836264704478748616480"
+    },
+    "conclusion": "Q_Z(t)<0 on [0.0015,0.010] and the first-pair dominance ratio is below one for all t>=0.012, independently rechecked with MPFI."
+  },
+  "S18_independent_wall": {
+    "status": "PASS",
+    "original_source_commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
+    "original_certificate_git_blob_sha1": "89dcf366f05eec0d19949096f4a035fb77764327",
+    "original_window_script_git_blob_sha1": "a512b68e7b8a8a487d1c803977779872ddfe46d7",
+    "original_tail_script_git_blob_sha1": "9c197c58c69ab0dcef40897d3f70708859bbb32d",
+    "original_native_output_git_blob_sha1": "c914605fa1ea2bdbcec51258e0db9c71dc2295d2",
+    "mpfi_root_checker_sha256": "1272c1f843949f57c2ad5eac313bfbbedcf683ae0249209c24af9c98701c9825",
+    "mpfi_root_output_sha256": "da2c80f262f7ff4fba6324e152380f903032e281d02f4d140c3a0c2eb8c6ed3a",
+    "verified": [
+      "Independent 256-bit MPFI root enclosures at both equal-rate corners for L1, R1, lambda1, lambda2, lambda3, and R2.",
+      "Full independent two-wall parameter rectangle [3.99999,4.00001]^2 enclosed by interval substitution at every wall-parameter occurrence and min-max root monotonicity.",
+      "All six compact time blocks on [0.0015,0.070], 940 time cells, each with a strict negative upper bound for h_T'-h_X'.",
+      "Positive pivot integral with lower bound 64.1548255525706.",
+      "Suffix signs f_X'<0<f_X'' on [0.035,0.070] and [0.070,0.100].",
+      "Compact delay score signs f_Z'+85f_Z<0<f_Z'+95f_Z on [0.035,0.070].",
+      "First-pair late-time contour relative remainder ratios for derivative orders 2 and 3, both below one.",
+      "Late Z contour remainder ratios for score weights 85 and 95, both below one."
+    ],
+    "not_yet_verified": [],
+    "execution_note": "The initial Python/ctypes implementation timed out; it has been superseded by the compiled C++17/MPFI replay. The directed-endpoint-output build completed with exit status 0 and all S18.1 numerical assertions passed.",
+    "analytic_short_time": {
+      "status": "RETAINED_ANALYTIC_PROOF",
+      "interval": "0<t<=0.0015",
+      "estimate": "h_X'(t)-h_T'(t)>0.067/t^3"
+    },
+    "compiled_replay": {
+      "status": "PASS",
+      "implementation": "C++17 + MPFI 1.5.4 / MPFR 4.2.2 / GMP 6.3.0",
+      "precision_bits": 256,
+      "source_sha256": "d616e60786a86d4f32bce02f048a91f256344ab93c6fb389dba6bb4fb5e09ccb",
+      "source_xz_sha256": "8cb0b8dfb5e528cc8d07fc340a66aee58b9eab99368c06fa3c4c51673f06eb1a",
+      "executable_sha256": "1533d9951025fc41a45b0d7a607f307f96db4da57e264f43f0034d7b6d188814",
+      "native_output_sha256": "95a966086cb859ad0b3a9556cc7b677f47cd1058822570dbacdbb3eb659b2761",
+      "native_output_xz_sha256": "4f196cb99270d8090e68ad52be4f66fdd249d75d659699e2354beeff1f8f338e",
+      "input_spec_sha256": "1861f3f752d588e65cc2e17fd1cb49b4c3816342b3e971d0cbfecab3974331ed",
+      "runtime_sha256": "2a3cecca16f4f9990ba643d7a86a3fb17252ec40df51929fc3b725ae5752f830",
+      "exit_status": 0,
+      "elapsed_seconds": 43.5,
+      "user_seconds": 43.42,
+      "max_rss_kib": 6636,
+      "endpoint_serialization": {
+        "lower": "MPFR_RNDD",
+        "upper": "MPFR_RNDU",
+        "decimal_digits": 72
+      },
+      "archive_directory": "research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09/",
+      "archive_note": "The complete C++ source is stored as a verified XZ stream reconstructed from 16 GitHub binary chunks under source_xz/. The native MPFI output is committed as native_output.txt.xz. input_parameters.json, runtime.txt, runtime_environment.txt, SHA256SUMS, build_and_run.sh and manifest.json are committed. The build script reconstructs, compiles, reruns, and compares native stdout byte-for-byte.",
+      "clean_replay": {
+        "status": "PASS",
+        "source_commit": "b8194bc1cdacf3de44e0643b6b82cd9613780a83",
+        "source_sha256": "d616e60786a86d4f32bce02f048a91f256344ab93c6fb389dba6bb4fb5e09ccb",
+        "executable_sha256": "135f852e9bd4de2aacce8083a3b77fe5c6331fa74c5a2073aa8616490161b153",
+        "native_output_sha256": "95a966086cb859ad0b3a9556cc7b677f47cd1058822570dbacdbb3eb659b2761",
+        "byte_for_byte_match_with_committed_native_output": true,
+        "exit_status": 0,
+        "compile_elapsed_seconds": 4.34,
+        "run_elapsed_seconds": 43.5,
+        "run_user_seconds": 43.39,
+        "max_rss_kib": 6656,
+        "environment": "Debian GNU/Linux 13, Linux 6.18.64 x86_64, AMD EPYC 9V74, g++ 14.2.0, MPFI 1.5.4, MPFR 4.2.2, GMP 6.3.0."
+      }
+    }
+  },
+  "scope": "S5/Q50 spectral-tail certificate: independent 256-bit MPFI PASS. S18.1 two-wall numerical replay: independent C++17/MPFI 256-bit PASS, including all six compact blocks, pivot, suffix signs, compact Z scores and late contour remainders; clean recompilation reproduces the archived native output byte-for-byte. The existing uniform analytic estimate covers 0<t<=0.0015. The 20-page main manuscript and 40-page supplementary material have been rebuilt from exact GitHub source blobs with zero LaTeX errors or unresolved references/citations. No Arb/FLINT claim is made.",
+  "latex_build": {
+    "status": "PASS",
+    "source_commit": "b8194bc1cdacf3de44e0643b6b82cd9613780a83",
+    "source_git_blob_ids": {
+      "main_tex": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
+      "supplement_tex": "52e84e456841b8c3bc55d59441f5015803fc2ae9",
+      "bibliography": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b"
+    },
+    "source_sha256": {
+      "main_tex": "da18593444f9eb155a1cd25a55a0dc84181f8023e84a0214ccf891073942796c",
+      "supplement_tex": "26031b30225f23727d0e230e79c77482e15a3209b74396cfe3e9dfa8ee46d16f",
+      "bibliography": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55"
+    },
+    "engine": "pdfTeX / TeX Live 2025-dev, latexmk 4.86, BibTeX 0.99d",
+    "main_pdf": {
+      "pages": 20,
+      "bytes": 314765,
+      "sha256": "390c48e843fa4aa7a4ef008bbae2e070542eed87698aa39c0973116ca5b139fb"
+    },
+    "supplement_pdf": {
+      "pages": 40,
+      "bytes": 456615,
+      "sha256": "7ba2783f84cc5fe93d4ad3c3a24b90f95c4d92418687b96cf843ee5fcae1cf17"
+    },
+    "errors": 0,
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "multiply_defined_labels": 0,
+    "main_overfull_hboxes": 0,
+    "main_underfull_hboxes": 0,
+    "supplement_overfull_hboxes": 5,
+    "supplement_underfull_hboxes": 3,
+    "supplement_hyperref_pdf_string_warnings": 1,
+    "warning_scope": "All warnings are in the guide or earlier supplementary sections; none occurs in S18.1 or S19.",
+    "extracted_pdf_unresolved_markers": 0,
+    "visually_inspected_pages": {
+      "main": [
+        13,
+        14
+      ],
+      "supplement": [
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    "provenance_file": "research/ROBIN_FINAL_S18_1_BUILD_MANIFEST_2026-12-09.json"
+  },
+  "repository_status": {
+    "pr": 34,
+    "state": "open",
+    "branch": "revision/proof-closure-2026-12-08",
+    "head_sha": "22cccc58d27b040ea54d8dd97ee41b9ecb31c9d9",
+    "merged": false,
+    "main_unchanged": true,
+    "note": "No merge to main has been performed."
+  }
+}

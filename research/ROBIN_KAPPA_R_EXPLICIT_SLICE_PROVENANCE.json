@@ -1,0 +1,192 @@
+{
+  "artifact": "Explicit local kappa_R slice stability certificate",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "base_commit": "2628eb4bb66d9144ff5d1bc3dfb3926e5d7365c8",
+  "environment": {
+    "execution_location": "ChatGPT Linux container",
+    "os": "Linux 6.18.64 x86_64, glibc 2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_backend": "mpmath.iv",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "logical_cpus": 5,
+    "memory_kb": 6090644,
+    "interval_precision_digits": {
+      "filtered_ratio": 40,
+      "endpoint": 55,
+      "late_tail": 60
+    }
+  },
+  "input": {
+    "path": "research/certify_kappaR_explicit_slice_input.json",
+    "git_blob_sha1": "48ebf27e080491debc9cd35ac25a9d1f8b704284",
+    "sha256": "2e628f5b08571e792466afe738fd2740b156d7af6487b348d46ba132a95a6947"
+  },
+  "sources": [
+    {
+      "path": "research/certify_kappaR_filtered_ratio_box.py",
+      "git_blob_sha1": "07638e8ed949b1636ed4c6f681e0163e351d6e46",
+      "sha256": "0375aadb58682383f6fe1099b232c62a6b48018a4dd53f3a5eb082342285badd"
+    },
+    {
+      "path": "research/certify_kappaR_N_endpoint_signed_response.py",
+      "git_blob_sha1": "833f5e8dc132898955b1e264e7252e72effffb17",
+      "sha256": "4921d772a07ac97ad0ccdb9602fd040088560b279589f366b2d8a94059cca568"
+    },
+    {
+      "path": "research/certify_kappaR_delta_point.py",
+      "git_blob_sha1": "5650ea40f3e6cf2b625825b44cdf7ef617d99850",
+      "sha256": "164e0bcacaa5c7d391c0be3c1a89f9d0abeb677b16efcdd28f448a4197f8ebc3"
+    },
+    {
+      "path": "research/certify_kappaR_delta_crossing_bracket.py",
+      "git_blob_sha1": "066e87bd61acb0704a139039ee6b7f4a4c3244ec",
+      "sha256": "48df5ae3ec1d51beb1b396c804fbc8e87b949fcb980cf6781b281b63ccafaeb4"
+    },
+    {
+      "path": "research/certify_kappaR_first_mode_coefficient.py",
+      "git_blob_sha1": "547dd290775f6168a5d768a2765bdd485518bb72",
+      "sha256": "349783ee8c38407f67a42ba638c9adb591e0082658bf4d60218b026cf08ea3e0"
+    },
+    {
+      "path": "research/certify_kappaR_late_time_dominance.py",
+      "git_blob_sha1": "7a7670aef629789ef8e19ecc399d1220d90872c7",
+      "sha256": "af659ebb9f972db1eb0dd1b9584be79f422c37069611421c4f2b70ddba2ca990"
+    }
+  ],
+  "reused_certificates": [
+    {
+      "commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
+      "path": "research/REVERSED_HAZARD_UNIFORM_WALL_BOX.md",
+      "git_blob_sha1": "89dcf366f05eec0d19949096f4a035fb77764327"
+    },
+    {
+      "commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
+      "path": "research/REVERSED_HAZARD_SIGNED_PARAMETER_RESPONSE.md",
+      "git_blob_sha1": "6078abc638aa698cb2eecd5b7e5e01266f5e625a"
+    },
+    {
+      "commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
+      "path": "research/STATIC_TIE_PHYSICAL_RATIO_PEAK.md",
+      "git_blob_sha1": "9ada061277c95a3ea287f285a3aff4a398d73690"
+    }
+  ],
+  "native_outputs": [
+    {
+      "path": "research/certify_kappaR_filtered_ratio_box_output.txt",
+      "git_blob_sha1": "892c6e72b0e21e9798a8b01a8a4e812959a78d47",
+      "sha256": "c71a959b9b593dcebd2a417e318a8c18c482176ab8e1bd95e3091fe3aee0c131"
+    },
+    {
+      "path": "research/certify_kappaR_N_endpoint_signed_response_output.txt",
+      "git_blob_sha1": "f5ff08fd79e91e6445eef93d150f85fc77abe4f4",
+      "sha256": "90ec2f31e6e5ed81b1280a61a273bc331d89449ffb4879a16688240ecec599a8"
+    },
+    {
+      "path": "research/certify_kappaR_delta_point_output.txt",
+      "git_blob_sha1": "3bc6d6ad1d2a884b249740c035fe5e45e35f01ec",
+      "sha256": "34dfe5ad70bca7546d922181df8b627b0e42d2883c57fa50d5ee11c48439dbcc"
+    },
+    {
+      "path": "research/certify_kappaR_delta_crossing_bracket_output.txt",
+      "git_blob_sha1": "005198506aecea93be50f140f2f3ba326ce262e7",
+      "sha256": "e801dce79266c9b8d53c8d78e4e029938db9f26f54196348717f6b058b380e51"
+    },
+    {
+      "path": "research/certify_kappaR_first_mode_coefficient_output.txt",
+      "git_blob_sha1": "16954d81099bab2c2e98b02aa84b3243363807be",
+      "sha256": "16a5a27d08df339ffb04e7b10684d21abc23daa71651526f2c75cc7fcf1a326a"
+    },
+    {
+      "path": "research/certify_kappaR_late_time_dominance_output.txt",
+      "git_blob_sha1": "07956f8602ff3419e3e5da3011a945c0787dc1c2",
+      "sha256": "1c44207c36801fdf7ce25e154e2f1bdff30217286427c56904a09a79f539e24f"
+    }
+  ],
+  "certified_results": {
+    "filtered_ratio_time_panels": 715,
+    "filtered_ratio_minimum_shape_margin": "0.778768074582856834475840235938158644140096687",
+    "N_at_0_106": [
+      "-0.0221786623273409554132469193793106854489854083243032962350335",
+      "-0.0221786623261300688954629435560608807162072717591641093765885"
+    ],
+    "Delta_at_0_07": [
+      "-0.00467420894030490305437019519694640579651775479320273614576939",
+      "-0.00467420601576654829899715545827615674994953494924395812866735"
+    ],
+    "first_crossing_bracket": [
+      "0.06410",
+      "0.06415"
+    ],
+    "Delta_prime_on_crossing_window": [
+      "-0.802618",
+      "-0.802333"
+    ],
+    "a1": [
+      "0.0836001180063822999578715026537909470558804550541983748263531",
+      "0.0836001180070382827796915660081347685016947015773919595384785"
+    ],
+    "Delta_prime_for_t_ge_1_lower_margin": "0.0013737298459671044547410085742774338716258258953423945500717875451",
+    "Delta_at_1_upper_bound": "-0.00023831326197431296627000705409666837000424189789582685747524290851",
+    "twenty_four_a1": [
+      "2.0064028321531751989889160636909827293220181562983758008418663123",
+      "2.0064028321689187867125975841952344440406728378574070289234841928"
+    ]
+  },
+  "reproducibility": {
+    "all_six_repository_sources_run_locally": true,
+    "filtered_ratio_blocks_passed": 12,
+    "total_filtered_ratio_panels": 715,
+    "new_parameter_grid": false,
+    "repeated_112_mode_scan": false,
+    "independent_physical_checks": [
+      "early optical ordering",
+      "uniform first-crossing bracket",
+      "first-mode late-time dominance",
+      "static splitting probability sign"
+    ],
+    "archived_in_proof_closure_branch": true,
+    "archive_file_count": 15
+  },
+  "research_note": {
+    "path": "research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md",
+    "git_blob_sha1": "b1a59278ff79694137429471a7fc66eb36967d77"
+  },
+  "derived_analytic_corollary": {
+    "path": "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md",
+    "sharpened_first_crossing_bracket": [
+      "0.064111054441320",
+      "0.064111054441790"
+    ],
+    "provenance": "ROBIN_LOCAL_TIME_TAYLOR_CROSSING_STABILITY_PROVENANCE.json",
+    "note": "Analytic post-processing of the archived slope and benchmark-root enclosures; no new spectral or contour computation.",
+    "theorem_git_blob_sha1": "fff5c67bd559d88133317f4215e2a66b46bfaf19",
+    "theorem_sha256": "12ed70defb4df3b5695f179e72a9b8285f4e8fad84eca5e5327e46f966788d9a",
+    "provenance_git_blob_sha1": "3d296888c9eb28d5ef392200e07506f47c085b87",
+    "provenance_sha256": "40765eea137eec057e7c16404c613c5e01b5932f0e0ea52a75dc525482515fbe"
+  },
+  "archive_snapshot": {
+    "source_branch": "research/local-parameter-stability-2026-12-06",
+    "source_branch_head": "22faaac3b26ac40a3527cfe2353d2d04c50cfa21",
+    "target_branch": "revision/proof-closure-2026-12-08",
+    "files": [
+      "research/certify_kappaR_explicit_slice_input.json",
+      "research/certify_kappaR_filtered_ratio_box.py",
+      "research/certify_kappaR_N_endpoint_signed_response.py",
+      "research/certify_kappaR_delta_point.py",
+      "research/certify_kappaR_delta_crossing_bracket.py",
+      "research/certify_kappaR_first_mode_coefficient.py",
+      "research/certify_kappaR_late_time_dominance.py",
+      "research/certify_kappaR_filtered_ratio_box_output.txt",
+      "research/certify_kappaR_N_endpoint_signed_response_output.txt",
+      "research/certify_kappaR_delta_point_output.txt",
+      "research/certify_kappaR_delta_crossing_bracket_output.txt",
+      "research/certify_kappaR_first_mode_coefficient_output.txt",
+      "research/certify_kappaR_late_time_dominance_output.txt",
+      "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md",
+      "research/ROBIN_LOCAL_TIME_TAYLOR_CROSSING_STABILITY_PROVENANCE.json"
+    ],
+    "note": "The input JSON and first-mode native output hashes are synchronized to the exact archived branch blobs; all other source and native-output hashes were already consistent."
+  }
+}

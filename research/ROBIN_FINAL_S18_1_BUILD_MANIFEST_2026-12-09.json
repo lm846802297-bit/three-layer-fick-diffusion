@@ -1,0 +1,107 @@
+{
+  "artifact": "Robin diffusion S18.1 clean MPFI replay and final LaTeX build",
+  "date": "2026-12-09",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "revision/proof-closure-2026-12-08",
+  "source_commit": "b8194bc1cdacf3de44e0643b6b82cd9613780a83",
+  "source_git_blob_ids": {
+    "main_tex": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
+    "supplement_tex": "52e84e456841b8c3bc55d59441f5015803fc2ae9",
+    "bibliography": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b"
+  },
+  "source_sha256": {
+    "main_tex": "da18593444f9eb155a1cd25a55a0dc84181f8023e84a0214ccf891073942796c",
+    "supplement_tex": "26031b30225f23727d0e230e79c77482e15a3209b74396cfe3e9dfa8ee46d16f",
+    "bibliography": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55"
+  },
+  "mpfi_replay": {
+    "status": "PASS",
+    "implementation": "C++17, MPFI 1.5.4, MPFR 4.2.2, GMP 6.3.0",
+    "precision_bits": 256,
+    "parameter_rectangle": "[3.99999,4.00001]^2 with independent wall parameters",
+    "source_sha256": "d616e60786a86d4f32bce02f048a91f256344ab93c6fb389dba6bb4fb5e09ccb",
+    "executable_sha256": "135f852e9bd4de2aacce8083a3b77fe5c6331fa74c5a2073aa8616490161b153",
+    "native_output_sha256": "95a966086cb859ad0b3a9556cc7b677f47cd1058822570dbacdbb3eb659b2761",
+    "native_output_matches_archived_output_byte_for_byte": true,
+    "last_output_line": "S18_NUMERICAL_PASS",
+    "compile_command": "g++ -O3 -march=native -std=c++17 s18_mpfi_replay_directed_corrected.cpp -o s18_mpfi_replay_directed_rebuilt -L/usr/lib/x86_64-linux-gnu -Wl,-l:libmpfi.so.0 -Wl,-l:libmpfr.so.6 -lgmp",
+    "compile_elapsed_seconds": 4.34,
+    "run_elapsed_seconds": 43.5,
+    "run_user_seconds": 43.39,
+    "run_max_rss_kib": 6656,
+    "exit_status": 0,
+    "checks": "Six compact blocks (940 cells), positive pivot, suffix derivative signs, compact Z score signs, first-pair and late-Z contour remainders.",
+    "endpoint_serialization": {
+      "lower": "MPFR_RNDD",
+      "upper": "MPFR_RNDU",
+      "decimal_digits": 72
+    }
+  },
+  "latex_build": {
+    "status": "PASS",
+    "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "latexmk": "4.86",
+    "bibtex": "0.99d via /usr/bin/bibtex.original local PATH shim",
+    "commands": [
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex",
+      "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex"
+    ],
+    "main_pdf": {
+      "pages": 20,
+      "page_size": "595.276 x 841.89 pts (A4)",
+      "bytes": 314765,
+      "sha256": "390c48e843fa4aa7a4ef008bbae2e070542eed87698aa39c0973116ca5b139fb"
+    },
+    "supplement_pdf": {
+      "pages": 40,
+      "page_size": "595.276 x 841.89 pts (A4)",
+      "bytes": 456615,
+      "sha256": "7ba2783f84cc5fe93d4ad3c3a24b90f95c4d92418687b96cf843ee5fcae1cf17"
+    },
+    "main_build_elapsed": "0:02.56",
+    "supplement_build_elapsed": "0:01.46",
+    "validation": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "multiply_defined_labels": 0,
+      "main_overfull_hboxes": 0,
+      "main_underfull_hboxes": 0,
+      "supplement_overfull_hboxes": 5,
+      "supplement_underfull_hboxes": 3,
+      "supplement_hyperref_pdf_string_warnings": 1,
+      "warning_scope": "All existing warnings are in the guide or earlier S-sections; none occurs in S18.1 or S19.",
+      "extracted_pdf_unresolved_markers": 0,
+      "visual_inspection": {
+        "supplement_pages": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "main_pages": [
+          13,
+          14
+        ],
+        "result": "S18.1 formulas, tables, conclusion, provenance paragraph and S19 summary are legible; main theorem and cross-references are legible."
+      }
+    }
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "Linux 6.18.64 x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpus": 5,
+    "compiler": "g++ 14.2.0",
+    "mpfi": "1.5.4",
+    "mpfr": "4.2.2",
+    "gmp": "6.3.0"
+  },
+  "repository_status": {
+    "pr": 34,
+    "state": "open",
+    "head_sha": "b8194bc1cdacf3de44e0643b6b82cd9613780a83",
+    "merged": false,
+    "main_unchanged": true
+  }
+}

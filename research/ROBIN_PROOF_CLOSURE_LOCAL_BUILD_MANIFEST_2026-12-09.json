@@ -1,0 +1,180 @@
+{
+  "artifact": "Exact-source local LaTeX build and targeted proof-review provenance",
+  "built_at_utc": "2026-12-08T18:33:10Z",
+  "source": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "revision/proof-closure-2026-12-08",
+    "commit": "7db0620b556d76577dcf9b38aa341c70c111f9d5",
+    "exact_git_blob_match": true,
+    "files": [
+      {
+        "path": "manuscript/robin_capture_crossings.tex",
+        "git_blob_sha1": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
+        "sha256": "da18593444f9eb155a1cd25a55a0dc84181f8023e84a0214ccf891073942796c",
+        "bytes": 59881
+      },
+      {
+        "path": "manuscript/robin_capture_crossings_supplement.tex",
+        "git_blob_sha1": "301bc7bf652c9e0e165e1014de9bfd3f4eac6d4a",
+        "sha256": "6c50563f638fce3354270a0897c6eed4e386adea1a92dfa1b1df7779bff2a949",
+        "bytes": 91910
+      },
+      {
+        "path": "manuscript/robin_capture_crossings.bib",
+        "git_blob_sha1": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b",
+        "sha256": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55",
+        "bytes": 4082
+      }
+    ]
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "cpu": "Intel Xeon Platinum 8573C",
+    "logical_cpus": 5,
+    "memory_bytes": 6236819456,
+    "latexmk": "4.86 (11 Dec 2024)",
+    "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "bibliography_engine": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+    "bibtex_invocation_note": "The image did not expose a working /usr/bin/bibtex command. A build-local PATH shim at /mnt/data/robin-exact-build-03c161/bin/bibtex invoked the existing /usr/bin/bibtex.original executable (BibTeX 0.99d). No system package or repository source was changed."
+  },
+  "build": {
+    "result": "PASS",
+    "order": [
+      "robin_capture_crossings_supplement.tex",
+      "robin_capture_crossings.tex"
+    ],
+    "commands": [
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex",
+      "latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex"
+    ],
+    "outputs": [
+      {
+        "path": "robin_capture_crossings.pdf",
+        "pages": 20,
+        "page_size": "A4",
+        "bytes": 314765,
+        "sha256": "d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7"
+      },
+      {
+        "path": "robin_capture_crossings_supplement.pdf",
+        "pages": 36,
+        "page_size": "A4",
+        "bytes": 421976,
+        "sha256": "10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590"
+      }
+    ]
+  },
+  "validation": {
+    "main_log": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "overfull_hboxes": 0,
+      "underfull_hboxes": 0,
+      "hyperref_warnings": 0
+    },
+    "supplement_log": {
+      "latex_errors": 0,
+      "undefined_references": 0,
+      "undefined_citations": 0,
+      "overfull_hboxes": 5,
+      "underfull_hboxes": 3,
+      "hyperref_pdf_string_warnings": 1,
+      "warning_locations": [
+        "lines 23-24",
+        "lines 26-28",
+        "line 98",
+        "line 803",
+        "lines 899-901",
+        "line 1177",
+        "line 1325",
+        "line 1573"
+      ],
+      "warning_scope": "All warnings are in the guide or earlier S-sections; none is in the S5 weighted derivation, the revised S18 multiplicity argument, or S19."
+    },
+    "cross_references": [
+      {
+        "label": "thm:kappaR-slice-transition",
+        "resolved_as": "Theorem 8.2",
+        "main_pdf_page": 13
+      },
+      {
+        "label": "S-supp:kappaR-slice",
+        "resolved_as": "S18",
+        "main_pdf_page": 14,
+        "supplement_pdf_page": 32
+      }
+    ],
+    "bibliography": {
+      "engine": "BibTeX 0.99d",
+      "undefined_citations": 0,
+      "unresolved_keys": 0
+    },
+    "text_extraction": {
+      "main_pdf_extracted": true,
+      "supplement_pdf_extracted": true,
+      "main_unresolved_question_mark_markers": 0,
+      "supplement_unresolved_question_mark_markers": 0
+    },
+    "visual_inspection": {
+      "main_pages": [
+        13,
+        14,
+        17
+      ],
+      "supplement_pages": [
+        9,
+        10,
+        11,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "result": "S5 weighted identities and endpoint integrability, revised S18 multiplicity/Rolle argument, crossing classification, and S19 summary are legible. Main Theorem 8.2 and the S18 cross-reference are legible. No new-section layout warnings."
+    },
+    "reused_certificates": {
+      "q1_six_dimensional": "PR #9 original 19-check certification retained",
+      "kappaR_slice": "715-panel interval certificate reused without recomputation",
+      "late_scalar": "D(0.035)>16.6704063459 reused",
+      "local_time_root_stability": "Existing theorem and provenance reused"
+    },
+    "s5_boundary_integrability": "The optical endpoint asymptotics imply F_X(u)~u^(-1/2)exp(-d_X^2/(4u)), psi_X=O(u^-4), psi_X'=O(u^-5), h_X=O(u^-2), h_X'=O(u^-3), and w_t(u)=O(u^(3/2)exp(-d_X^2/(4u))); hence the integration-by-parts boundary terms vanish and the weighted derivatives are integrable.",
+    "targeted_independent_review": {
+      "scope": "S18 one-dimensional crossing-count theorem and its interface with the main Theorem 8.2.",
+      "finding": "The earlier S18 argument counted distinct zeros only, while the theorem also asserted simplicity. The one-lobe certificate implies that r_{kappa_R}=1 has at most two roots counted with multiplicity (two simple roots, one double root at the nondegenerate maximum, or none).",
+      "correction": "Rewrote the two-stage Rolle argument using F(0)=F'(0)=0 and H(0)=0. The result bounds the total multiplicity of all positive-time zeros of Delta_cap by two. Since the first crossing is certified simple, all positive-time zeros are simple and the kappa_R>=4 case excludes an additional tangency.",
+      "status": "Corrected and recompiled from exact GitHub source.",
+      "recomputation": "No spectral roots, residues, parameter panels, or interval certificates were recomputed."
+    }
+  },
+  "artifacts_directory": "/mnt/data/robin-exact-build-03c161",
+  "related_certificates": {
+    "q1_six_dimensional": {
+      "prior_pr9_review": "19/19 checks reported PASS in research/Q1_PR9_REVIEW_AUDIT_2026-12-08.md",
+      "final_acceptance_audit": "11/11 checks passed when q1_final_acceptance_audit.py was executed against the extracted companion bundle",
+      "raw_data_archive": {
+        "filename": "Q1_AT_MOST_TWO_CROSSINGS_2026-12-08_bundle.zip",
+        "size_bytes": 3026315,
+        "sha256": "e3aa87ed3af9bc39aec5e656cdb67298686a76601984243abc5805ca480146d2",
+        "file_count": 46,
+        "uncompressed_bytes": 8213849,
+        "checksum_manifest_entries": 41,
+        "checksum_manifest_result": "PASS",
+        "storage": "Persistent ChatGPT Library; not currently tracked as a GitHub blob",
+        "contents": "Historical exact source snapshots, inputs, full 169/192/768/960 panel arrays, panel slices, native outputs, certificates, and the verified short-time replay archive"
+      },
+      "short_time_replay_archive": {
+        "filename": "Q1_short_time_reconstruction_replayed_2026-12-08_verified.zip",
+        "size_bytes": 708059,
+        "sha256": "2ca3ae4c72876204ce9db0d27bb9fa8c8230462bb513e126c4c6eefd9ebc7dff",
+        "included_in_q1_bundle": true
+      },
+      "github_release_storage_followup": "If the final release requires all raw Q1 arrays inside GitHub itself, upload the verified 3 MB bundle as a release asset. The current repo carries the theorem, manifest, source references, and compact ledgers; the full raw arrays are preserved in the Library bundle."
+    },
+    "kappaR_slice_provenance": "research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json",
+    "local_time_root_stability": "research/ROBIN_LOCAL_TIME_TAYLOR_AND_CROSSING_STABILITY_THEOREM.md"
+  }
+}

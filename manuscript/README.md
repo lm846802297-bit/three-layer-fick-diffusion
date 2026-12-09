@@ -40,46 +40,50 @@ The Supplementary Material uses S-section numbering and begins with a roadmap:
 - S12: full proof of the general spectral-cancellation theorem (main Theorem 2.2).
 - S13: two-layer obstruction and three-layer minimum (main Theorem 12.1).
 - S14--S17: physical/auxiliary zero distinction, parameter sensitivity, static-tie geometry, and spectral sensitivities.
-- S18: integrated provenance ledger.
+- S18: certified one-dimensional right-wall reactivity slice and one--two crossing transition.
+- S19: numerical verification summary and certificate index.
 
-The main article now points directly to the relevant S-sections instead of using generic references to the Supplementary Material. Because the main article and Supplementary Material are separate LaTeX documents, these are explicit S-section numbers rather than cross-document `\\ref` commands; this prevents unresolved `??` references in the main PDF.
+The main article imports supplementary labels through `\externaldocument[S-]{robin_capture_crossings_supplement}`. Compile the Supplementary Material first so its `.aux` file exists, then compile the main article. The one-dimensional right-wall reactivity proof is included as S18; its exact input, six source programs, six native outputs, and provenance are archived under `research/`.
 
 ## Submission files
 
 - robin_capture_crossings.tex: integrated main manuscript.
 - robin_capture_crossings_supplement.tex: integrated Supplementary Material, including parameter sensitivity and provenance.
 - robin_capture_crossings.bib: bibliography.
+- ../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json: exact local TeX environment, source fingerprints, PDF hashes, and acceptance results.
+- ../research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md and ../research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json: the one-dimensional slice proof and exact provenance.
 - ../research/UNIFIED_CAPTURE_REVERSAL_THEORY_MAP_2026-12-08.md: authoritative theorem/evidence map.
 - ../research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json: source and output provenance ledger.
 - ../research/UNIFIED_CAPTURE_REVERSAL_MATH_AUDIT_2026-12-08.md: targeted proof-consistency audit.
 - ../research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md: theorem-by-theorem independent review checklist.
+- ../research/PR34_TARGETED_PROOF_REVIEW_2026-12-09.md: author-side audit of S10--S12 and the S18 zero-multiplicity proof.
 
 ## Build
 
 From this directory:
 
-    latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
+    latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
 
-The GitHub Actions workflow builds both PDFs on manuscript-branch pushes and when a pull request is opened or reopened against main or the submission branch. Pushes provide the per-commit validation for subsequent PR updates, avoiding duplicate synchronize builds. Latest successful build: Actions #241 (run ID 48023422011), source 7e470f2259f5a46627da167d74c5f77a88eca451; main PDF 20 pages, Supplementary Material 29 pages. Artifact SHA-256 7dd3d1da50738add551fe7477aedfb21ac9664ada87da37cbcedf8b892641fad. Both PDFs were downloaded, text-extracted, and visually inspected; all 14 main-to-supplement links resolve and S1-S18 numbering is complete. Full build metadata is recorded in research/UNIFIED_CAPTURE_REVERSAL_PROVENANCE_2026-12-08.json.
+The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`.
 
 ## Provenance policy
 
-Previously certified Q1 and exact-one results are reused without recomputing spectral roots or interval panels. Late-pair and late-triple source/helper/output hashes are recorded. The finite-triple proof note, four executable source files, input specification, local replay outputs, and runtime environment are archived. Historical runtime details absent from old outputs are explicitly marked as missing rather than reconstructed by inference.
+The proof-closure revision reuses the existing Q1, exact-one, and one-dimensional slice certificates without rerunning their interval panels. The \\(\\kappa_R\\) slice is archived with its exact input JSON, six source programs, six native outputs, and reconciled SHA-1/SHA-256 fingerprints. The local-time Taylor/root-stability theorem and its provenance are included alongside the slice archive. Reused certificates remain pinned to their original commits and blob hashes.
 
 ## Review status
 
-- LaTeX builds for the main manuscript and Supplementary Material: passed in GitHub Actions run 48011619432 (17-page main, 28-page Supplementary Material).
-- PDF visual inspection and text extraction: passed; main-manuscript pages 15-17 and Supplementary Material pages 18-21 and 27 were inspected. The new finite-time yield/allocation section and the expanded spectral-cancellation and two-layer proofs are legible.
-- Main-manuscript citation keys: all 11 resolve in the bibliography; no duplicate bibliography keys.
+- Historical PDF build: GitHub Actions run 48036800134 on source commit `c164b0b634dfa57755a03dc4ffb67d2fbc0b3019` succeeded; it predates the current proof-closure source.
+- Historical PDF visual inspection and text extraction passed for the earlier artifact. That inspection is a layout baseline only, not acceptance of the current proof-closure PDFs.
+- Main and Supplementary citation keys: all resolve in the bibliography; no duplicate bibliography keys.
 - General spectral-cancellation theorem: C1 coefficient-map rank, local Lipschitz eigenvalue dependence, uniform gaps through the first uncancelled mode, and polynomial spectral-tail bounds are explicit; necessity, sufficiency, and the P_m upper bound are proved in the Supplementary Material.
 - Two-layer obstruction: the characteristic derivative, scaled transfer matrices, modal coefficient mixed-derivative estimate, and uniform tail comparison are included in the Supplementary Material.
-- Static label/reference/environment/brace checks: passed.
-- Local compilation was not run because the ChatGPT container could not retrieve the GitHub source; the successful GitHub Actions build is the current build record.
+- Static source checks: braces and environments are balanced, bibliography keys resolve, and the S18 cross-document label is defined.
+- Exact-source local LaTeX compilation: PASS. Main manuscript 20 pages; Supplementary Material 36 pages. All three Git blob fingerprints match the PR source commit. Both documents have zero LaTeX errors and zero unresolved references/citations. The S18 proof now bounds total zero multiplicity, closing the simplicity/tangency step. S5, S18--S19, and main Theorem 8.2 were visually inspected. The exact build manifest records source hashes, environment, PDF hashes, page counts, and warning locations.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
-PR #12 remains a Draft. PR #9 and PR #10 are preserved.
+PR #34 carries the current proof-closure revision. Earlier PRs remain untouched.
 
 
 ## Frozen JPA submission package
-The final main manuscript and Supplementary Material PDFs are frozen together. The exact source SHAs, build ID, PDF SHA-256 hashes, page counts, and acceptance checks are recorded in [JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md](../research/JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md). The final package contains a 20-page main manuscript and a 29-page Supplementary Material PDF; all 14 cross-document links resolve to their S-section destinations.
+The package recorded in [JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md]

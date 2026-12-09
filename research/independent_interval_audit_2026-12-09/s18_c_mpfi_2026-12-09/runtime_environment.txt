@@ -1,0 +1,17 @@
+OS: Debian GNU/Linux 13.3 (trixie)
+Kernel: Linux 6.18.64 x86_64
+CPU: AMD EPYC 9V74 80-Core Processor; 5 CPUs visible to the process
+Compiler: g++ (Debian 14.2.0-19) 14.2.0
+MPFI: 1.5.4
+MPFR: 4.2.2
+GMP: 6.3.0
+Precision: 256 bits
+Compile command:
+g++ -O3 -march=native -std=c++17 s18_mpfi_replay_directed.cpp -o s18_mpfi_replay_directed -L/usr/lib/x86_64-linux-gnu -Wl,-l:libmpfi.so.0 -Wl,-l:libmpfr.so.6 -lgmp
+Run command:
+/usr/bin/time -v ./s18_mpfi_replay_directed
+Exit status: 0
+Elapsed wall time: 43.50 seconds
+User CPU time: 43.42 seconds
+Maximum resident set size: 6636 KiB
+Endpoint serialization: mpfr_get_str with RNDD for lower endpoints and RNDU for upper endpoints, 72 significant decimal digits.
