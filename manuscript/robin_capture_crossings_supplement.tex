@@ -466,7 +466,7 @@ The independent certificate for \(\Delta=h_X'-h_T'\) covers the entire positive 
 \left[0.070,\infty\right) & \text{late scalar comparison}
 \end{array}
 \]
-The late-time scalar comparison gives \(\mathcal D(0.035)>16.6704063459\). The corrected CDF-transfer audit reuses the existing interval spectral certificates and requires no new spectral roots or residues.
+The late-time scalar comparison gives \(\mathcal D(0.035)>16.6704063459\). The CDF-transfer certificate reuses the existing interval spectral certificates and requires no new spectral roots or residues.
 
 The right spectral kernel entering this comparison has the residue expansion
 \[
@@ -744,7 +744,7 @@ All 561 panels pass, with no unresolved boxes. The first and third covers requir
 The proof follows this sequence:
 \begin{enumerate}
 \item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by DRHR convolution closure, and hence \(h_X'\le0\).
-\item The analytic-origin estimate and three corrected interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
+\item The analytic-origin estimate and three interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
 \item The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
 \item The identity \((\log r)''=-\Delta+\mathcal R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
 \item Strict log-concavity limits the equation \(r=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
@@ -2365,29 +2365,29 @@ Together with \(N(0.106)<0\) and the monotonicity of \(h_T\), this proves that \
 
 Define the physical first-mode filters
 \[
-G_L=A_L+\frac{A_L'}{\lambda_1},\qquad
-G_R=A_R+\frac{A_R'}{\lambda_1},
+\mathscr G_L=A_L+\frac{A_L'}{\lambda_1},\qquad
+\mathscr G_R=A_R+\frac{A_R'}{\lambda_1},
 \]
 where \(\lambda_1\) is the first full eigenvalue. The exact first-mode identity and its derivative are
 \[
 \frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}(t)\right)
-=\lambda_1e^{\lambda_1t}(G_L-G_R),
+=\lambda_1e^{\lambda_1t}(\mathscr G_L-\mathscr G_R),
 \qquad
-(G_L-G_R)'=G_L'(1-r_{\kappa_R}).
+(\mathscr G_L-\mathscr G_R)'=\mathscr G_L'(1-r_{\kappa_R}).
 \]
-The denominator certificate gives \(G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(r_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
+The denominator certificate gives \(\mathscr G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(r_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
 
 Set
 \[
 F(t)=e^{\lambda_1t}\Delta_{\rm cap}(t),\qquad
-H(t)=G_L(t)-G_R(t).
+H(t)=\mathscr G_L(t)-\mathscr G_R(t).
 \]
 The first-mode identities give
 \[
 F'(t)=\lambda_1e^{\lambda_1t}H(t),\qquad
-H'(t)=G_L'(t)(1-r_{\kappa_R}(t)).
+H'(t)=\mathscr G_L'(t)(1-r_{\kappa_R}(t)).
 \]
-Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(G_L'>0\), these are zeros of \(1-r_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(r_{\kappa_R}=1\) therefore yields
+Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(\mathscr G_L'>0\), these are zeros of \(1-r_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(r_{\kappa_R}=1\) therefore yields
 \[
 \boxed{
 \sum_{t>0:\,\Delta_{\rm cap}(t;\kappa_R)=0}
