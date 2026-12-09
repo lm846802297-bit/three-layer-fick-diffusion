@@ -3,14 +3,14 @@
   "date": "2026-12-09",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
-  "source_commit": "66d6b37829e8fadeca0143e798920176db43321e",
+  "source_commit": "9d18e0d63215d8e5b31cf498dfbdbba882ba03b6",
   "manuscript_git_blob_ids": {
-    "main_tex": "fbabf20198892e34ac1dbe32599afbcfd83ed6bc",
+    "main_tex": "d9de91d44e2e3ad85a366f7b7e9adf906d768fbc",
     "supplement_tex": "2104c399b4935fc46cead5bf106c8ccb091e01dd",
     "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
   },
   "source_sha256": {
-    "robin_capture_crossings.tex": "1ec9f89b9db2f5336354d0e6b0eb309245b71fab5d808835d1e804eda00b98d6",
+    "robin_capture_crossings.tex": "a6af52cbbddda1ffde9f64b4716d1370d199758ae29cd5fc15eb0eaa0d4677ce",
     "robin_capture_crossings_supplement.tex": "343f270fff4c0b9b7e14010538d09749660dabe2b21829076351fb6e8af1f819",
     "robin_capture_crossings.bib": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
   },
@@ -18,17 +18,17 @@
     "engine": "pdfTeX 3.141592653-2.6-1.40.26; TeX Live 2025/dev/Debian",
     "latexmk": "4.86",
     "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim",
-    "main_pdf": {"pages": 21, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 333283, "sha256": "8125baf7bccba3c8a0232ee329e043dd3916c7b5cef456e20f000152a491d723"},
-    "supplement_pdf": {"pages": 40, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 444557, "sha256": "b64eab1f390a1a8fb81bfca5d9bdaa9c70e24f60ef2037d3f3019cb7abad68d3"},
+    "main_pdf": {"pages": 20, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 333067, "sha256": "256b0835f739557d463791ff578cb73a2f7ca358be6354619648ee2de3e19522"},
+    "supplement_pdf": {"pages": 40, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 444557, "sha256": "19eeb8d0cf06a74ffa0734b83e0e588da92285c824de87898ec6a2a9fa5f2d33"},
     "validation": {
       "main_latex_errors": 0, "main_undefined_refs": 0, "main_undefined_citations": 0,
       "supplement_latex_errors": 0, "supplement_undefined_refs": 0, "supplement_undefined_citations": 0,
       "main_warnings": 0,
       "supplement_overfull_hboxes": 5, "supplement_underfull_hboxes": 3, "supplement_hyperref_pdf_string_warnings": 1,
-      "supplement_warning_scope": "Warnings are confined to the guide and earlier sections; none occurs in newly revised S8.1, S11.1, S13, S18.1, or S19.",
+      "supplement_warning_scope": "Warnings are confined to the guide and earlier sections; none occurs in revised S8.1, S11.1, S13, S18.1, or S19.",
       "all_pdf_fonts_embedded": true,
-      "visual_pages_inspected": ["main:13-14", "main:20-21", "supplement:14", "supplement:21", "supplement:25", "supplement:36-40"],
-      "pdf_text_extraction": "No unresolved ?? markers; S9 denominator is 106259009; S18.1 is numbered with the S prefix."
+      "visual_pages_inspected": ["main:13-14", "supplement:14", "supplement:21-22", "supplement:25", "supplement:36-40"],
+      "pdf_text_extraction": "No unresolved ?? markers; S9 denominator 106259009; S18.1 numbering has S prefix; main cross-reference resolves."
     }
   },
   "changes": [
@@ -44,7 +44,7 @@
   ],
   "review_reconciliation": {
     "S9_exact_imbalance": "Already correct in current source: -9009/106259009; retained.",
-    "font_rendering": "All fonts embedded; inspected pages render correctly. Some text extraction glyph mapping is unreliable.",
-    "Arb_FLINT": "No Arb/FLINT claim; existing S18.1 certificate remains MPFI/MPFR/GMP."
+    "font_rendering": "All fonts embedded; inspected symbol-heavy pages render correctly. Text extraction may mis-map some glyphs.",
+    "Arb_FLINT": "No Arb/FLINT claim; S18.1 remains MPFI/MPFR/GMP."
   }
 }
