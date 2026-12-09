@@ -1,31 +1,56 @@
 {
-  "artifact":"Robin diffusion HF and Duhamel physical response",
-  "date":"2026-12-10",
-  "repository":"lm846802297-bit/three-layer-fick-diffusion",
-  "branch":"physical-sensitivity-reconstruction-2026-12-10",
-  "source_reference_commit":"77ee979df374568d72f193c6f15cadab4008ee85",
-  "latest_paper_edit_commit":"05ca766b13ef70a50d2826dddfb82faf3c492331",
-  "paper_source_blobs":{
-    "manuscript/robin_capture_crossings.tex":"fe6b313c269608364173c9524c9e0628795502e0",
-    "manuscript/robin_capture_crossings_supplement.tex":"ed22641fade3a2b14f4becf2c4974096617d8377"
+  "artifact": "Robin diffusion Hellmann-Feynman and Duhamel response",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "physical-sensitivity-reconstruction-2026-12-10",
+  "latest_paper_edit_commit": "d0ee57b39ebe1e0a1378485d8dbadecfc839c49d",
+  "paper_source_blobs": {
+    "manuscript/robin_capture_crossings.tex": "4c4426029513080c7e798c2dd0b51289434f68ed",
+    "manuscript/robin_capture_crossings_supplement.tex": "ed22641fade3a2b14f4becf2c4974096617d8377"
   },
-  "research_source_blobs":{
-    "research/physical-sensitivity/HF_DUHAMEL_AUDIT.md":"231bddea5e3e1687f2155e9a241f15cfe5b629fc",
-    "research/physical-sensitivity/hf_duhamel_input.json":"c9e703c7c0e791f2ad6a0c98a6667be2c8d4689a",
-    "research/physical-sensitivity/spectral_model.py":"f1134af0d4efca50e9cf448ee684e13b3a98171c",
-    "research/physical-sensitivity/hf_duhamel_check.py":"0d718a2b13a2efb72f76dcad72ac1868a0761ed6",
-    "research/physical-sensitivity/hf_eigenvalue_elasticities.csv":"d2e4b5c618aaddc257fdf8bf102cd5ab3b2a2872"
+  "research_source_blobs": {
+    "research/physical-sensitivity/HF_DUHAMEL_AUDIT.md": "231bddea5e3e1687f2155e9a241f15cfe5b629fc",
+    "research/physical-sensitivity/hf_duhamel_input.json": "c9e703c7c0e791f2ad6a0c98a6667be2c8d4689a",
+    "research/physical-sensitivity/spectral_model.py": "f1134af0d4efca50e9cf448ee684e13b3a98171c",
+    "research/physical-sensitivity/hf_duhamel_check.py": "0d718a2b13a2efb72f76dcad72ac1868a0761ed6",
+    "research/physical-sensitivity/hf_eigenvalue_elasticities.csv": "d2e4b5c618aaddc257fdf8bf102cd5ab3b2a2872"
   },
-  "local_native_output_sha256":{
-    "spectral_model.py":"16e10cb46c2d43769bfb74beacb88938f3e348fbecebb5a13129fc0abf4a3a61",
-    "hf_duhamel_check.py":"3f8f75b318a66b1885e20527ce3da2257c1841955a8de544756a0fb5f596ebd2",
-    "hf_duhamel_results.json":"3d0880379564250d1a76742b5341f2865b824101485b30bb4294b6ae80656c86",
-    "hf_eigenvalue_elasticities.csv":"7f6c51325ab25c4fca278efc2e909c00da3d84537fc86e091ccd7de3a106548f",
-    "HF_DUHAMEL_AUDIT.md":"b024071a105a04312da96cd9dcd7ee6eb1d64b1e8981d5fca626581a63e77622",
-    "hf_duhamel_input.json":"8b7ec2d672d4d6b49fe0105a89bdced79ffbea2fb6e61917d9851eefdd6b3e0a"
+  "local_execution_sha256": {
+    "spectral_model.py": "b71824ecb02311c87a5d5a970f949b6f645e4b0a3334496f19d5c1495d7d9d27",
+    "hf_duhamel_check.py": "320c83a24e7a664327d9a758acc79cc286ccd7421f6b01fa5b5b2e70193cb92f",
+    "hf_duhamel_results.json": "7d748843f698e60062f371d7ee3041efc5b1fbb3336e3933d58f10b3c3393c2d",
+    "hf_eigenvalue_elasticities.csv": "d1de9d7ec9f8cc6fe5032313f2ad93cb20dc85e3006eeeb69db18966e85bea6b",
+    "HF_DUHAMEL_AUDIT.md": "b024071a105a04312da96cd9dcd7ee6eb1d64b1e8981d5fca626581a63e77622",
+    "hf_duhamel_input.json": "8b7ec2d672d4d6b49fe0105a89bdced79ffbea2fb6e61917d9851eefdd6b3e0a",
+    "hf_duhamel_appendix_test.tex": "7496bb030b1b14f360d813e4712630e2cb7d003511c892ff51bca5ef31826ad9",
+    "hf_duhamel_appendix_test.pdf": "6ac90fba844beb01aacdf4fa4f572acb846a9b0688bda36bcbe05016e135d92e"
   },
-  "numerical_protocol":{"mode_count":500,"quadrature_points_per_layer":512,"finite_difference_relative_step":0.00002,"operating_times":[0.03,0.1,0.7],"runtime_seconds":9.257536172866821},
-  "environment":{"os":"Linux x86_64","kernel":"6.18.64","python":"3.13.5","numpy":"2.3.5","scipy":"1.17.0","visible_cpu_count":5,"gpu_used":false},
-  "scope":"HF derivatives verified against finite differences for first 20 modes for all six parameters. Duhamel finite-mode checks included in paper for D2 and kappa_L. No interval certification is claimed for these response derivatives.",
-  "paper_status":"TeX sources updated on the research branch; local full-document rebuild not yet performed."
+  "protocol": {
+    "mode_count": 500,
+    "quadrature_points_per_layer": 512,
+    "finite_difference_relative_step": 0.00002,
+    "operating_times": [
+      0.03,
+      0.1,
+      0.7
+    ],
+    "runtime_seconds": 9.257536172866821
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "visible_cpu_count": 5,
+    "gpu_used": false
+  },
+  "acceptance": {
+    "HF_derivatives_all_six_parameters_checked_against_finite_differences": true,
+    "maximum_HF_relative_error_first20_modes": 1.830944617989483e-7,
+    "Duhamel_finite_time_check_for_D2_and_kappa_L": true,
+    "TeX_formula_excerpt_compiles": true,
+    "full_main_and_supplement_build": "PENDING"
+  },
+  "note": "The GitHub source blobs and local execution SHA-256 values are recorded separately. The local native result JSON is preserved in the accompanying local artifact bundle."
 }
