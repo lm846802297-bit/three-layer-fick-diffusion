@@ -2683,6 +2683,7 @@ Define the pivot lower bound
 \]
 
 \begin{lemma}[Late-time pivot criterion]
+\label{lem:late-time-pivot}
 Assume \(F_X,F_T\) are positive on \((0,\infty)\), \(F_X(0+)=F_X'(0+)=0\), \(f_Z>0\), and
 \[
 F_T(t)=\int_0^tF_X(v)f_Z(t-v)\,dv.
@@ -2754,7 +2755,7 @@ This proves the criterion.
 \end{proof}
 
 \paragraph{Pivot integral and suffix derivative signs.}
-The MPFI certificate evaluates the explicitly defined pivot lower bound
+By Lemma~\ref{lem:late-time-pivot}, the MPFI certificate needs only to establish positivity of the explicitly defined pivot lower bound
 \[
 \mathcal P=
 -E_0+
