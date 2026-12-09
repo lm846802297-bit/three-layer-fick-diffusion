@@ -83,7 +83,7 @@ def roots_near(spec, centers):
 base=np.array([625.0,100.0/121.0,1.0,0.0868,6.5,6.5])
 param_names=['D1','D2','D3','z','kappa_L','kappa_R']
 root_centers=np.array([0.013569415,0.0837375085,0.5967649475])
-# Sensitivity calculations: centered relative perturbations.
+# Sensitivity calculations: centered relative perturbation +/- 1e-4, repeat at 5e-5.
 N=260
 start=time.time()
 base_spec=spectrum(base,N=N)
@@ -104,6 +104,7 @@ for hrel in [1e-4,5e-5,5e-6,2.5e-6]:
         dp=base[j]*hrel
         pp=base.copy(); pm=base.copy(); pp[j]+=dp; pm[j]-=dp
         sp=spectrum(pp,N=N); sm=spectrum(pm,N=N)
+        # logarithmic elasticity of positive observables C and Phi
         vals=[]
         for t in ops:
             op=obs(sp,t); om=obs(sm,t); ob=base_obs[t]
@@ -118,6 +119,7 @@ for hrel in [1e-4,5e-5,5e-6,2.5e-6]:
                     'crossing_time_derivative_logparam':((rp-rm)/(2*hrel)).tolist()}
     sensitivity[str(hrel)]=rows
 
+# Base output and consistency diagnostics.
 result={
  'benchmark':'finite_three_crossings',
  'parameters':dict(zip(param_names,base.tolist())),
