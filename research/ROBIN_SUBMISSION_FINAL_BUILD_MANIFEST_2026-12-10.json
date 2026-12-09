@@ -1,0 +1,154 @@
+{
+  "artifact": "Robin diffusion final submission build manifest",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "submission-readiness-review-2026-12-09",
+  "source_commit": "feae4e6998e3a811bf138c8ddfcdb223e611783b",
+  "source_files": {
+    "manuscript/robin_capture_crossings.tex": {
+      "git_blob_sha1": "e4614aca2533d68355783f6b0981c36afc2db157",
+      "sha256": "3b134ab657749bb8782e3b7a271f1aee070f8feeb564bc3c5ad3de2d52f595af"
+    },
+    "manuscript/robin_capture_crossings_supplement.tex": {
+      "git_blob_sha1": "b18f7b8fc2923f054503641bd71132c7ff0accaf",
+      "sha256": "21b3cfc7713c84bd939124dbf9abf0075021945ccd3d77fdd5fb5cfd6ab7fb44"
+    },
+    "manuscript/robin_capture_crossings.bib": {
+      "git_blob_sha1": "5037e3871e86fdc6222b7cda90af17fe15bb0e42",
+      "sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+    }
+  },
+  "source_provenance": {
+    "method": "Exact PR-branch source bytes were restored from the GitHub source snapshot and the final S19 wording correction was applied locally. The resulting local Git blob IDs match the three files at source_commit.",
+    "sha256sums_file_sha256": "47fc1da318c7bdde800e613e2d869990b8af5ce0a9a841aa6f049501b8582d96",
+    "final_freeze_archive": {
+      "filename": "robin_submission_freeze_2026-12-10.zip",
+      "sha256": "09d3f3d3bdeefa06df57eca933a2e6f7333886edc1286400dc9bd1c04862087b",
+      "contents": [
+        "exact main TeX source",
+        "exact supplementary TeX source",
+        "bibliography",
+        "SHA256SUMS",
+        "main and supplementary PDFs",
+        "build stdout logs",
+        "build resource logs",
+        "README with build instructions"
+      ]
+    }
+  },
+  "build_environment": {
+    "execution": "local ChatGPT Linux container",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_total_kib": 6090644,
+    "python": "3.13.5",
+    "engine": "pdfTeX 1.40.26",
+    "distribution": "TeX Live 2025/dev/Debian",
+    "latexmk": "4.86",
+    "bibtex": "0.99d",
+    "bibtex_executable": "/usr/bin/bibtex.original exposed as bibtex in PATH"
+  },
+  "build_procedure": {
+    "order": [
+      "Build robin_capture_crossings_supplement.tex first",
+      "Build robin_capture_crossings.tex second in the same working directory so xr-hyper resolves the supplementary labels"
+    ],
+    "commands": [
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings_supplement.tex",
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex"
+    ],
+    "supplement": {
+      "exit_status": 0,
+      "user_cpu_seconds": 1.33,
+      "system_cpu_seconds": 0.36,
+      "elapsed_seconds": 1.7,
+      "maximum_resident_set_kib": 55040,
+      "stdout_sha256": "95358a2a8c2144bb3da131fce7056ebcca5b45f1917795b781c505d0ff223950",
+      "resource_log_sha256": "41c2d439a6bcfc54a2ee7909ad6933939155b9837242c6ca0fd9934d6970e8a6"
+    },
+    "main": {
+      "exit_status": 0,
+      "user_cpu_seconds": 1.52,
+      "system_cpu_seconds": 0.15,
+      "elapsed_seconds": 1.68,
+      "maximum_resident_set_kib": 56448,
+      "stdout_sha256": "dc402632685ddb8b056e499a16a7358a1c65fcab306dfa0c5ab2e40d88fed057",
+      "resource_log_sha256": "1c2e43089d55f21dd71ddeab796de77128994f384066473548df57184aed791e"
+    }
+  },
+  "build_results": {
+    "main_pdf": {
+      "filename": "robin_capture_crossings.pdf",
+      "pages": 21,
+      "page_size": "A4",
+      "bytes": 333979,
+      "sha256": "ff6fcf5437090d323de54fad01119aedb4b95b0018a74d4fa96494b6df5586e7"
+    },
+    "supplement_pdf": {
+      "filename": "robin_capture_crossings_supplement.pdf",
+      "pages": 47,
+      "page_size": "A4",
+      "bytes": 482681,
+      "sha256": "8822c15577d45636b4e5787234875c42ba993343ad202622695e53c430f9707c"
+    },
+    "main_latex_errors": 0,
+    "main_undefined_references": 0,
+    "main_undefined_citations": 0,
+    "supplement_latex_errors": 0,
+    "supplement_undefined_references": 0,
+    "supplement_undefined_citations": 0,
+    "all_pdf_fonts_embedded": true,
+    "pdf_text_validation": "PASS: required theorem and S19 entries present; no unresolved placeholders",
+    "visual_inspection_pages": [
+      "supplement:21",
+      "supplement:23",
+      "supplement:24",
+      "supplement:26",
+      "supplement:28",
+      "supplement:46",
+      "supplement:47"
+    ],
+    "warnings": {
+      "main": {
+        "overfull_hboxes": 0,
+        "underfull_hboxes": 0,
+        "hyperref_pdf_string": 0
+      },
+      "supplement": {
+        "overfull_hboxes": 5,
+        "underfull_hboxes": 3,
+        "hyperref_pdf_string": 1,
+        "hyperref_warning": "Token not allowed in a PDF string (Unicode)"
+      }
+    }
+  },
+  "prior_central_build": {
+    "repository": "lm846802297-bit/high-energy-theory-research",
+    "run_id": 48342363722,
+    "run_number": 161,
+    "source_commit": "de2a51cb28d11959df62798f096bdcaeff52952f",
+    "conclusion": "success",
+    "applicability": "Historical build of the preceding 46-page supplement source snapshot; not the final 47-page source_commit recorded in this manifest."
+  },
+  "pr_signal": {
+    "run_id": 48346393608,
+    "run_number": 115,
+    "source_commit": "024fab67354f4c4bea2bbb3ecdb97d73e8aa6931",
+    "conclusion": "success",
+    "purpose": "Metadata-only PR signal; not a TeX compilation."
+  },
+  "final_acceptance": {
+    "exact_source_git_blobs_verified": true,
+    "local_main_build_pass": true,
+    "local_supplement_build_pass": true,
+    "all_references_resolved": true,
+    "all_citations_resolved": true,
+    "fonts_embedded": true,
+    "final_pdf_hashes_recorded": true,
+    "s11_s12_s13_proof_audits_archived": true,
+    "status": "PASS"
+  }
+}
