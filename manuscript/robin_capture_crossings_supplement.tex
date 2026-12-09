@@ -1452,12 +1452,19 @@ Interface continuity gives the right-wall value \(u_1(1)=a(\lambda_1)/c(\lambda_
 u_1(0)-u_1(1)=1-\frac{a(\lambda_1)}{c(\lambda_1)}
 =-\frac{\chi_1}{c(\lambda_1)}.
 \]
-The midpoint eigenfunction is strictly positive, and its two wall values become equal precisely when \(\chi_1=0\). The formula
+The midpoint eigenfunction is strictly positive, and its two wall values become equal precisely when \(\chi_1=0\). For the left-wall-normalized eigenfunction \(u_1\), let
+\(N_1=\int_0^1u_1(x)^2\,dx\). The spectral coefficient is
 \[
-c_1=\frac{\kappa}{\lambda_1}
-\phi_1(1/2)[\phi_1(0)-\phi_1(1)]
+c_1=\frac{\kappa}{\lambda_1N_1}
+u_1(1/2)[u_1(0)-u_1(1)].
 \]
-then shows that \(dc_1\) is a nonzero multiple of \(d\chi_1\) on the tie
+Since \(u_1(0)=1\), \(u_1(1)=a(\lambda_1)/c(\lambda_1)\), and
+\(u_1(1/2)=a(\lambda_1)=c(\lambda_1)>0\) at the critical point,
+differentiation gives
+\[
+dc_1=-\frac{\kappa}{\lambda_1N_1}\,d\chi_1.
+\]
+Thus \(dc_1\) is a nonzero multiple of \(d\chi_1\) on the tie
 surface.
 
 At the second mode, the common half-interval root satisfies
@@ -1485,10 +1492,24 @@ d\,a(\lambda_{\rm eig})
 The prefactor is nonzero: \(b\ne0\) is the nonzero interface flux at a
 simple eigenfunction node, \(c_\lambda\ne0\) is the simplicity of the right
 half-interval root, and \(W_\lambda\ne0\) is the simplicity of the full
-eigenvalue. The second eigenfunction has opposite signs at the two walls,
-so its wall-value difference is nonzero. Hence \(dc_2\) is a nonzero
-multiple of \(dQ\). It follows that \(dc_1\) and \(dc_2\) are independent
-on the static-tie surface.
+eigenvalue. For the left-wall-normalized second eigenfunction \(u_2\), put
+\(N_2=\int_0^1u_2(x)^2\,dx\). Its coefficient is
+\[
+c_2=\frac{\kappa}{\lambda_2N_2}
+u_2(1/2)[u_2(0)-u_2(1)].
+\]
+At the critical point \(u_2(1/2)=a(\lambda_2)=0\),
+\(u_2(0)=1\), and \(u_2(1)=-b/e\). Therefore
+\[
+dc_2=
+\frac{\kappa}{\lambda_2N_2}
+\left(1+\frac be\right)
+\frac{b\,c_\lambda}{W_\lambda}\,dQ.
+\]
+The wall values have opposite signs, so \(1+b/e\ne0\); also
+\(b\ne0\), \(c_\lambda\ne0\), and \(W_\lambda\ne0\). Thus the
+displayed proportionality factor is nonzero. It follows that
+\(dc_1\) and \(dc_2\) are independent on the static-tie surface.
 
 Combining this tangential rank-two statement with (11.1) gives
 \[
