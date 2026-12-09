@@ -528,11 +528,11 @@ Fix \(t>0\) and an index \(k\ge2\). Write
 \(\mathbb E[\sum_{i>N}B_iE_i]\to0\), choose \(N>k\) so that the tail
 has positive probability of being smaller than \(t/2\), by Markov's
 inequality. The finite event \(B_i=0\) for \(2\le i\le N\), \(i\ne k\),
-has positive probability because \(R_i/L_i>0\). Independence therefore
+has positive probability because \(\rho_i/\sigma_i>0\). Independence therefore
 gives \(\mathbb P(S_k<t)>0\). On the event \(B_k=1\), convolution with
 \(E_k\) contributes the density
 \[
-\left(1-\frac{R_k}{L_k}\right)
+\left(1-\frac{\rho_k}{\sigma_k}\right)
 \mathbb E\!\left[
 \rho_ke^{-\rho_k(t-S_k)}\mathbf 1_{\{S_k<t\}}
 \right]>0.
