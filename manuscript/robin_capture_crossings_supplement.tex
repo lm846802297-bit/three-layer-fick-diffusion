@@ -2275,11 +2275,60 @@ N(0.106)\in
 \]
 uniformly in \(\kappa_R\). Since \(N=F_T(h_T-\alpha)\), the strict decrease of \(h_T\) shows that \(N\) has exactly one positive zero \(t_\star<0.106\). Thus \(r_{\kappa_R}\) is positive on \((0,t_\star)\) and negative for \(t>t_\star\).
 
-For \(0<t\le0.0015\), the analytic endpoint estimates give
+For \(0<t\le0.0015\), we derive the endpoint estimates from the uniform saddle bounds in Supplementary Section~\ref{supp:two-wall-box}. For \(W\in\{X,T\}\), write
 \[
-h_T-h_X>\frac{0.037}{t^2}-412,\qquad
-h_T-\alpha>\frac{0.06}{t^2},\qquad
-h_T'>-\frac{0.128}{t^3}.
+F_W(t)=C_We^{ct-d_W^2/(4t)}t^{-1/2}J_W(t),
+\qquad d_X=\frac7{22},\quad d_T=\frac12,
+\]
+and put \(j_W=J_W'/J_W\), \(x_W=d_W/(2t)\). The certified estimates are
+\[
+|j_W|<\frac{40}{x_Wt}=\frac{80}{d_W},
+\qquad
+\left|\frac{J_W''}{J_W}\right|<\frac{270}{x_Wt^2}.
+\]
+Differentiating the saddle representation gives
+\[
+h_W=c+\frac{d_W^2}{4t^2}-\frac1{2t}+j_W,
+\qquad
+h_W'=-\frac{d_W^2}{2t^3}+\frac1{2t^2}
++\left(\frac{J_W''}{J_W}-j_W^2\right).
+\]
+Since
+\[
+\frac{d_T^2-d_X^2}{4}
+=\frac{9}{242}>0.037,\qquad
+\frac{80}{d_T}+\frac{80}{d_X}<412,
+\]
+we obtain
+\[
+h_T-h_X>\frac{0.037}{t^2}-412.
+\]
+Moreover \(c-\alpha=a>0\), so
+\[
+h_T-\alpha
+>a+\frac1{16t^2}-\frac1{2t}-160
+>\frac{0.06}{t^2},
+\]
+where the last inequality follows from
+\[
+\frac{0.0025}{t^2}-\frac1{2t}-160>0
+\qquad(0<t\le0.0015).
+\]
+Finally, \(x_T=1/(4t)\) gives
+\[
+\left|\frac{J_T''}{J_T}-j_T^2\right|
+<\frac{1080}{t}+25600.
+\]
+Consequently
+\[
+h_T'>
+-\frac1{8t^3}+\frac1{2t^2}-\frac{1080}{t}-25600
+>-\frac{0.128}{t^3},
+\]
+because
+\[
+0.003+0.5t-1080t^2-25600t^3>0
+\qquad(0<t\le0.0015).
 \]
 Consequently,
 \[
