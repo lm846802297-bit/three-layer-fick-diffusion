@@ -1,50 +1,72 @@
 {
-  "artifact": "Robin diffusion submission-readiness revision and clean LaTeX build",
+  "artifact": "Robin diffusion proof-review revision build",
   "date": "2026-12-09",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
-  "source_commit": "9d18e0d63215d8e5b31cf498dfbdbba882ba03b6",
-  "manuscript_git_blob_ids": {
-    "main_tex": "d9de91d44e2e3ad85a366f7b7e9adf906d768fbc",
-    "supplement_tex": "2104c399b4935fc46cead5bf106c8ccb091e01dd",
+  "source_commit": "959ceed59ce3b241ceafbb461485c32debba4d79",
+  "git_blob_ids": {
+    "main_tex": "e44e904a74335f5d20d1a6cf8e4623d629b6dd4d",
+    "supplement_tex": "fcc0e132b91d4f856069b53a743df5f0d45607ba",
     "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
   },
   "source_sha256": {
-    "robin_capture_crossings.tex": "a6af52cbbddda1ffde9f64b4716d1370d199758ae29cd5fc15eb0eaa0d4677ce",
-    "robin_capture_crossings_supplement.tex": "343f270fff4c0b9b7e14010538d09749660dabe2b21829076351fb6e8af1f819",
-    "robin_capture_crossings.bib": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+    "main_tex": "97c15d5c8aab636683ef352c884801c9c54a0837487ebbbd57332b56de9f2326",
+    "supplement_tex": "5f761ccd9a5dbf51b6c0e95aeccd9538e9ce2cfcb6bf93195fbeea30ba9c6f50",
+    "bibliography": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
   },
-  "build": {
-    "engine": "pdfTeX 3.141592653-2.6-1.40.26; TeX Live 2025/dev/Debian",
+  "build_environment": {
+    "engine": "pdfTeX 3.141592653-2.6-1.40.26",
+    "distribution": "TeX Live 2025/dev/Debian",
     "latexmk": "4.86",
-    "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim",
-    "main_pdf": {"pages": 20, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 333067, "sha256": "256b0835f739557d463791ff578cb73a2f7ca358be6354619648ee2de3e19522"},
-    "supplement_pdf": {"pages": 40, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 444557, "sha256": "19eeb8d0cf06a74ffa0734b83e0e588da92285c824de87898ec6a2a9fa5f2d33"},
-    "validation": {
-      "main_latex_errors": 0, "main_undefined_refs": 0, "main_undefined_citations": 0,
-      "supplement_latex_errors": 0, "supplement_undefined_refs": 0, "supplement_undefined_citations": 0,
-      "main_warnings": 0,
-      "supplement_overfull_hboxes": 5, "supplement_underfull_hboxes": 3, "supplement_hyperref_pdf_string_warnings": 1,
-      "supplement_warning_scope": "Warnings are confined to the guide and earlier sections; none occurs in revised S8.1, S11.1, S13, S18.1, or S19.",
-      "all_pdf_fonts_embedded": true,
-      "visual_pages_inspected": ["main:13-14", "supplement:14", "supplement:21-22", "supplement:25", "supplement:36-40"],
-      "pdf_text_extraction": "No unresolved ?? markers; S9 denominator 106259009; S18.1 numbering has S prefix; main cross-reference resolves."
-    }
+    "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim"
   },
-  "changes": [
-    "Theorem 2.2 explicitly assumes continuity of a_m at theta_*",
-    "Proposition 6.2 derives H(0+) = 0 from positive optical distance short-time flux",
-    "Q1 unnormalised response ratio renamed widetilde r",
-    "Main Section 8 cross-references Supplementary S18.1",
-    "S8.1 includes strict positivity argument for F_X prime",
-    "S11.1 includes explicit first- and second-mode interface matching identities",
-    "S13 uses neutral one-layer terminology",
-    "Internal research paths use immutable public commit URLs",
-    "Added Data and Code Availability and validated-numerics references"
+  "build_results": {
+    "main_pdf": {
+      "pages": 21,
+      "page_size": "A4",
+      "bytes": 333866,
+      "sha256": "3fa5d33b296323b4a2d62853c68045e5c59276fce05096dd793fe832bf4e7443"
+    },
+    "supplement_pdf": {
+      "pages": 40,
+      "page_size": "A4",
+      "bytes": 450305,
+      "sha256": "035db4b7ebeec59050dc2ce6c20d5596693f1ae476a0d561c61e294d8ac71038"
+    },
+    "main_latex_errors": 0,
+    "main_undefined_references": 0,
+    "main_undefined_citations": 0,
+    "supplement_latex_errors": 0,
+    "supplement_undefined_references": 0,
+    "supplement_undefined_citations": 0,
+    "supplement_warnings": {
+      "overfull_hboxes": 5,
+      "underfull_hboxes": 3,
+      "hyperref_pdf_string": 1,
+      "locations": "Guide and earlier sections; no new warnings in revised S5, S8.1, S11.1, S13, S18, or S18.1."
+    },
+    "all_fonts_embedded": true,
+    "visual_pages_inspected": [
+      "main:3-4",
+      "supplement:8-10",
+      "supplement:34-36",
+      "supplement:39"
+    ]
+  },
+  "mathematical_changes": [
+    "S5 strict positivity of f_Z(t) for all t>0 from the shifted-rate Bernoulli-exponential representation Z=sum B_i E_i; rates rho_i=R_i-lambda_2 and sigma_i=L_i-lambda_2; R_i<L_i from S18.1; second Borel-Cantelli.",
+    "Proposition 2.1 and Theorem 6.3 explicitly count distinct zero locations, not total multiplicity.",
+    "Theorem 8.1 states Delta_cap(0)=0 and regularity assumptions; proof records the double zero at the origin before generalized Rolle.",
+    "S18 short-time bounds derived from the uniform saddle estimates in S18.1.",
+    "S2.2 U_T(q) uses mathsf Y_L(q^2)/mathsf W(q^2).",
+    "Residual v in right-wall reflection factor replaced by r_3.",
+    "S8.3 delta_crit includes the factor 2 at the stationary point.",
+    "Internal correction-history language removed."
   ],
-  "review_reconciliation": {
-    "S9_exact_imbalance": "Already correct in current source: -9009/106259009; retained.",
-    "font_rendering": "All fonts embedded; inspected symbol-heavy pages render correctly. Text extraction may mis-map some glyphs.",
-    "Arb_FLINT": "No Arb/FLINT claim; S18.1 remains MPFI/MPFR/GMP."
-  }
+  "open_major_issue": {
+    "status": "OPEN",
+    "item": "S18.1 pivot criterion",
+    "detail": "S18.1 still invokes a pivot criterion after the positive pivot integral and late-time score bounds, but the manuscript has no formal lemma and analytical derivation connecting those bounds to h_T'(t)<h_X'(t) for t>=0.070. No substitute proof is asserted. This remains a blocking mathematical acceptance item."
+  },
+  "scope": "Textual and analytical proof-interface revisions only. No new spectral roots, residues, parameter scans, or MPFI numerical certificates were computed."
 }
