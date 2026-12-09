@@ -1,0 +1,108 @@
+{
+  "artifact": "Robin diffusion S11 independent interval Krawczyk replay",
+  "date": "2026-12-09",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "submission-readiness-review-2026-12-09",
+  "source_commit": "808d64a07d6f11fb2b1599dcf64a2a41e35ffc73",
+  "source_files": {
+    "research/late_triple.py": {
+      "git_blob_sha1": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+      "sha256": "46f836c523a47d8622111be1812fb8c89ad84e6036082b25f71bec48145956f1"
+    },
+    "research/fold.py": {
+      "git_blob_sha1": "6ecd42eeed5097d6221102992bd01f8306763acd",
+      "sha256": "e54bd718539ebd001c45e6f4098645f023e0a19e95165103d6101be66527d018"
+    },
+    "research/late_triple_output.txt": {
+      "git_blob_sha1": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
+      "sha256": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641"
+    }
+  },
+  "input_data": {
+    "external_datasets": [],
+    "description": "No external data files. Model equations, benchmark parameters, root initial guesses, and tolerances are embedded in the pinned source. Deterministic run; no random seed."
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "python": "3.13.5",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_total_kib": 6090644,
+    "virtualization": "KVM",
+    "packages": {
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "blas_threads": 1
+  },
+  "replay": {
+    "command": "OPENBLAS_NUM_THREADS=1 python late_triple.py",
+    "shell_capture_command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -v python late_triple.py > s11_replay_stdout.txt 2> s11_replay_stderr.txt",
+    "exit_status": 0,
+    "elapsed_seconds": 5.58,
+    "user_cpu_seconds": 5.16,
+    "system_cpu_seconds": 0.41,
+    "maximum_resident_set_kib": 126600,
+    "stdout": {
+      "path": "research/S11_KRAWCZYK_REPLAY_OUTPUT_2026-12-09.txt",
+      "sha256": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641",
+      "matches_archived_late_triple_output": true
+    },
+    "stderr_resource_log": {
+      "path": "research/S11_KRAWCZYK_REPLAY_RESOURCE_LOG_2026-12-09.txt",
+      "sha256": "397e7fcf48bc42d2267de8ec5c09bbfde19622ed832c6e6ce9b2f0bb5db47c4e"
+    }
+  },
+  "interval_diagnostics": {
+    "script": {
+      "path": "research/S11_KRAWCZYK_DIAGNOSTICS_2026-12-09.py",
+      "sha256": "1a19ad682bfc4cc6f81d49e414e57868616465e1a93c083841d387e2f36c85ab"
+    },
+    "output": {
+      "path": "research/S11_KRAWCZYK_DIAGNOSTICS_OUTPUT_2026-12-09.txt",
+      "sha256": "000b9ebeeb8749aa36023f8e94a7452413a0bdb0311922bd4045fcde33318f39"
+    },
+    "command": "OPENBLAS_NUM_THREADS=1 python S11_KRAWCZYK_DIAGNOSTICS_2026-12-09.py",
+    "point_precision_decimal_digits": 88,
+    "interval_precision_decimal_digits": 82,
+    "box_radius": "1e-58",
+    "variables": ["h", "kappa", "lambda_1", "lambda_2"],
+    "det_point_jacobian": "0.0196287090326447567002697431217228752866098877744349869000882",
+    "condition_number_2_norm": "2469.6858366317861703262612282368151002590652711544",
+    "condition_number_infinity_norm": "1565.7019416186936878545493634772828393826142826056",
+    "max_row_sum_bound_for_I_minus_YJX": "<1.788e-42",
+    "required_row_sum_bound": "<1e-3",
+    "krawczyk_half_box_radius": "5e-59",
+    "max_component_displacement_from_center": "<3.611e-80",
+    "all_four_component_inclusions": true,
+    "interval_matrix_and_krawczyk_image": "Recorded in S11_KRAWCZYK_DIAGNOSTICS_OUTPUT_2026-12-09.txt"
+  },
+  "physical_rank_bridge": {
+    "static_tie_surface": "B_*(h)=(1/2-h)/(1/2-h/4)",
+    "interval_d_dinfty_dB": [
+      "0.5400427409358710923309150477019885489613020313770807131415076432253166282920586",
+      "0.54004274093587109233091504770198854896130203137708071314303005563537137899369612"
+    ],
+    "W_lambda_lambda1_interval": [
+      "-4.98717049239317146617655829523685102000146052494368955684568399287708248840431555687061",
+      "-4.98717049239317146617655829523685102000146052494368955683022215575910046705176121585228"
+    ],
+    "c_lambda_lambda2_interval": [
+      "-0.10398355513538349420066336114869106503423964224374558909627178180102718402908652139996",
+      "-0.10398355513538349420066336114869106503423964224374558909626751445778026633105336588058"
+    ],
+    "reduced_jacobian_determinant_70_digit_check": "0.037850608024184753244052762413078886",
+    "conclusion": "The Krawczyk nonsingularity, Schur complement, nonzero modal prefactors, and positive transverse B derivative establish rank D_(B,h,kappa)(d_infty,c1,c2)=3."
+  },
+  "acceptance": {
+    "source_git_blob_ids_match": true,
+    "original_replay_exit_status_zero": true,
+    "stdout_matches_archived_output": true,
+    "interval_row_sum_bound_pass": true,
+    "krawczyk_image_inside_half_radius_box": true,
+    "all_four_components_pass": true,
+    "status": "PASS"
+  }
+}
