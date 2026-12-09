@@ -182,5 +182,27 @@
     "modal_residue_derivative_bound": "PASS",
     "two_layer_uniform_tail_obstruction": "PASS",
     "status": "PASS"
+  },
+  "research_reports": {
+    "s11_physical_rank_audit": {
+      "path": "research/ROBIN_S11_PHYSICAL_RANK_AUDIT_2026-12-09.md",
+      "git_blob_sha1": "48d599ccf5d4eefe8cefa848e1b4f59eb0f89ffe"
+    },
+    "s11_interval_replay": {
+      "path": "research/S11_KRAWCZYK_REPLAY_2026-12-09.md",
+      "git_blob_sha1": "efa1138c2ce11f93f7d633a08f456d83e9e5cb64"
+    },
+    "s11_interval_replay_manifest": {
+      "path": "research/S11_KRAWCZYK_REPLAY_MANIFEST_2026-12-09.json",
+      "git_blob_sha1": "54824df08463dd97d0f52aabe18368263398153c"
+    },
+    "s12_spectral_cancellation_audit": {
+      "path": "research/ROBIN_S12_SPECTRAL_CANCELLATION_AUDIT_2026-12-09.md",
+      "git_blob_sha1": "f056070c341dd1df0eaeb87527524e3323c25550"
+    },
+    "s13_uniform_mode_audit": {
+      "path": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
+      "git_blob_sha1": "f3a1fa283650cd35a40e6501f34bd6f26a09bf66"
+    }
   }
 }
