@@ -1,0 +1,81 @@
+{
+  "artifact": "S11 independent interval Krawczyk replay",
+  "date": "2026-12-09",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "submission-readiness-review-2026-12-09",
+  "source_snapshot_commit": "e4c7fceb14af0e4652f067902af658a3539b95cb",
+  "source_git_blobs": {
+    "research/late_triple.py": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+    "research/fold.py": "6ecd42eeed5097d6221102992bd01f8306763acd",
+    "research/late_triple_output.txt": "2d544f0be17a0d046a0f27dabc6693f49e71e204"
+  },
+  "source_sha256": {
+    "research/late_triple.py": "46f836c523a47d8622111be1812fb8c89ad84e6036082b25f71bec48145956f1",
+    "research/fold.py": "e54bd718539ebd001c45e6f4098645f023e0a19e95165103d6101be66527d018",
+    "research/late_triple_output.txt": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641"
+  },
+  "inputs": {
+    "external_data": [],
+    "random_seed": null,
+    "description": "No external dataset; equations, parameters, root guesses, and tolerances are embedded in pinned source."
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "virtualization": "KVM",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpus": 5,
+    "memory_total_kib": 6090644,
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "openblas_threads": 1,
+    "gpu_used": false
+  },
+  "replay": {
+    "command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -v python late_triple.py",
+    "exit_status": 0,
+    "user_cpu_seconds": 5.24,
+    "system_cpu_seconds": 0.38,
+    "elapsed_seconds": 5.64,
+    "maximum_resident_set_kib": 126736,
+    "stdout_sha256": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641",
+    "stdout_matches_archived_output_byte_for_byte": true,
+    "resource_log_sha256": "c8e9a0bd8d44a4b0238ee5cdb3bafa22fcca678d6ddd66ee25e2c35c16e29f2b"
+  },
+  "interval_diagnostics": {
+    "script_sha256": "b9b207a0e3b4e498973c45cfe35057b46956d1970e14c8e99f32c0f81af6d9b9",
+    "output_sha256": "a58799088bb06ed91e24a9127929b119c99715172a430afc4ee7a6808a7f3e2b",
+    "point_precision_decimal_digits": 88,
+    "interval_precision_decimal_digits": 82,
+    "box_radius": "1e-58",
+    "variables": ["h", "kappa", "lambda_1", "lambda_2"],
+    "det_point_jacobian": "0.01962870903264475670026974312172287528660988777443498690008816164777608",
+    "condition_number_2": "2469.6858366317861703262612282368151002590664857735",
+    "condition_number_infinity": "1565.7019416186936878545493634772828393826150758283",
+    "maximum_row_sum_bound": "<1.787331e-42",
+    "required_row_sum_bound": "<1e-3",
+    "half_radius": "5e-59",
+    "maximum_absolute_krawczyk_displacement": "<3.610703e-80",
+    "all_four_component_inclusions": true,
+    "status": "PASS"
+  },
+  "physical_rank_bridge": {
+    "W_lambda_lambda1_is_negative": true,
+    "c_lambda_lambda2_is_negative": true,
+    "d_dinfinity_dB_interval_positive": true,
+    "reduced_jacobian_determinant_70_digit_crosscheck": "0.037850608024184753244052762413078886",
+    "status": "PASS"
+  },
+  "acceptance": {
+    "source_blob_hashes_match": true,
+    "fresh_run_exit_status_zero": true,
+    "fresh_stdout_matches_archived_output": true,
+    "interval_jacobian_evaluated": true,
+    "contraction_bound_pass": true,
+    "krawczyk_image_inside_half_radius_box": true,
+    "physical_transverse_derivative_positive": true,
+    "status": "PASS"
+  }
+}
