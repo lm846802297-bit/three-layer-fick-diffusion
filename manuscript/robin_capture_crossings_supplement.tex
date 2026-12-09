@@ -1697,7 +1697,14 @@ This removes the constant and first \(m-1\) modes. Since \(a_m(\theta_*)\ne0\), 
 \section{Two-layer obstruction and the three-layer minimum}
 \label{supp:two-layer}
 
-Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. Reflecting the geometry if needed, let \(h\in[0,1/2]\) be the width of one layer, with diffusivity \(D\) relative to the other layer, whose diffusivity is normalized to one. Let \(\kappa\) be the common Robin reactivity. The branch-resistance formula gives
+Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. After reflection if needed, the diffusivity is \(D\) on \(0\le x\le h\) and is \(1\) on \(h\le x\le1\), where \(h\in[0,1/2]\); in particular, the entire right half \(1/2\le x\le1\) has diffusivity \(1\). Let \(\kappa\) be the common Robin reactivity. Throughout this section assume
+\[
+D\in[D_-,D_+],\qquad
+\kappa\in[\kappa_-,\kappa_+],
+\qquad 0<D_-<D_+<\infty,\quad
+0<\kappa_-<\kappa_+<\infty.
+\]
+The branch-resistance formula gives
 \[
 d_\infty=\Delta_{\rm cap}(\infty)
 =\frac{h(1-1/D)}
@@ -1735,18 +1742,117 @@ y(1)\,[q_\lambda(1)+\kappa y_\lambda(1)]=-N_n.
 \]
 Since \(F=(q+\kappa y)/k\), differentiation with respect to \(k\) at a root yields the displayed formula.
 
-In the scaled state vector \((y,q/k)^{\mathsf T}\), the layer transfer matrices and their inverses are uniformly bounded for real \(k\) on the compact material-parameter range: their entries are bounded trigonometric functions multiplied only by \(D^{1/2}\) and \(D^{-1/2}\). Thus \(y_n(1)\) has a uniform upper bound, while invertibility of the transfer matrices gives a uniform positive lower bound on the norm of the midpoint state. On the right half-interval, write
+\begin{lemma}[Uniform eigenfunction norm and characteristic transversality]
+\label{supp:two-layer-norm}
+On the compact parameter set
 \[
-y_n(x)=a_n\cos(k_nx)+b_n\sin(k_nx).
+\mathcal K=[0,1/2]\times[D_-,D_+]\times[\kappa_-,\kappa_+],
 \]
-For sufficiently large \(k_n\),
+there are constants \(N_*>0\), \(Y^*<\infty\), and \(k_*>0\), depending
+only on \(D_\pm,\kappa_\pm\), such that for every eigenmode and every
+parameter triple in \(\mathcal K\),
 \[
-N_n\ge
-\left(\frac14-\frac1{2k_n}\right)(a_n^2+b_n^2).
+N_n=\int_0^1y_n(x)^2\,dx\ge N_*,
+\qquad |y_n(1)|\le Y^*,
+\qquad k_n\ge k_*.
 \]
-The finitely many remaining modes are controlled by continuity and simplicity of the one-dimensional Robin spectrum on the compact parameter set. Consequently \(N_n\) has a uniform positive lower bound. The identity for \(F_k(k_n)\) therefore bounds the characteristic derivative away from zero.
+Consequently
+\[
+|F_k(k_n)|=\frac{2N_n}{|y_n(1)|}
+\ge \frac{2N_*}{Y^*}>0
+\]
+uniformly in \(n\) and in the parameters.
+\end{lemma}
 
-The transfer-matrix entries and their first two derivatives with respect to \(h,D,k\) grow at most polynomially in \(k\). Implicit differentiation of \(F(k_n(h,D),h,D)=0\), using the uniform lower bound on \(|F_k(k_n)|\), gives polynomial bounds in \(n\) for the required first and mixed second parameter derivatives of \(k_n\). The same bounds hold for the normalized modal residues.
+\begin{proof}
+In the scaled state variables \(U=(y,p)^{\mathsf T}\), \(p=Dy'/k\),
+propagation through a constant-diffusivity layer of width \(w\) is
+\[
+U_{\rm out}=T_D(w,k)U_{\rm in},\qquad
+T_D(w,k)=
+\begin{pmatrix}
+\cos(kw/\sqrt D)&D^{-1/2}\sin(kw/\sqrt D)\\
+-D^{1/2}\sin(kw/\sqrt D)&\cos(kw/\sqrt D)
+\end{pmatrix}.
+\]
+Every such matrix has determinant one. Since \(D\in[D_-,D_+]\),
+both \(T_D\) and \(T_D^{-1}\) have operator norms bounded by a constant
+\(M=M(D_-,D_+)\), uniformly in \(w\in[0,1]\) and real \(k\).
+The left-half transfer matrix is the product of at most two such
+matrices, so its inverse has norm at most \(M^2\). At the source,
+\[
+U(0)=\left(1,\frac{\kappa}{k_n}\right)^{\mathsf T},
+\qquad \|U(0)\|\ge1.
+\]
+It follows that the midpoint state \(U(1/2)=(a_n,b_n)^{\mathsf T}\)
+satisfies
+\[
+a_n^2+b_n^2\ge M^{-4}.
+\]
+
+On the right half \(D=1\), and therefore, with \(s=x-1/2\),
+\[
+y_n(1/2+s)=a_n\cos(k_ns)+b_n\sin(k_ns),
+\qquad 0\le s\le1/2.
+\]
+The smallest eigenvalue of the \(2\times2\) Gram matrix of
+\(\cos(ks)\) and \(\sin(ks)\) on this interval is
+\[
+\frac14-\frac{|\sin(k/2)|}{2k}
+\ge \frac14-\frac1{2k}.
+\]
+Hence, for \(k_n\ge4\),
+\[
+N_n\ge\int_{1/2}^1y_n(x)^2\,dx
+\ge\frac18(a_n^2+b_n^2)
+\ge\frac1{8M^4}.
+\]
+
+It remains to control the finitely many low modes uniformly. The
+quadratic-form comparison with the Neumann Laplacian gives
+\(\lambda_n\ge D_-\pi^2n^2\) for \(n\ge1\), so only a fixed finite
+number of indices can have \(k_n<4\). For each such index, the simple
+Robin eigenvalue and its left-normalized eigenfunction depend
+continuously on \((h,D,\kappa)\in\mathcal K\). The function \(N_n\)
+is continuous and strictly positive on this compact set. Its minimum
+over the finite set of low indices and \(\mathcal K\) is therefore
+strictly positive. Combining this minimum with \(1/(8M^4)\) gives
+\(N_*>0\).
+
+The same compactness argument and the positive Robin form give
+\(\lambda_1\ge\lambda_*>0\), hence \(k_n\ge k_*=\sqrt{\lambda_*}\).
+The full-interval transfer matrix is a product of at most three
+uniformly bounded scaled layer matrices. Since
+\(\|(1,\kappa/k_n)\|\le
+\sqrt{1+(\kappa_+/k_*)^2}\), it follows that
+\[
+|y_n(1)|\le
+M^3\sqrt{1+(\kappa_+/k_*)^2}=:Y^*.
+\]
+The asserted uniform bound on \(|F_k(k_n)|\) now follows from the
+Lagrange identity in (13.1).
+\end{proof}
+
+The same transfer representation also supplies the parameter-derivative
+bounds needed below. For every fixed derivative order at most two in
+\((h,D)\), derivatives of the layer matrices are bounded by
+\(C(1+k)^r\), with \(C,r\) depending only on \(D_\pm,\kappa_\pm\)
+and the derivative order. The transversality bound
+\(|F_k(k_n)|\ge2N_*/Y^*\) and implicit differentiation of
+\(F(k_n(h,D,\kappa),h,D,\kappa)=0\) therefore give polynomial-in-\(n\)
+bounds for the first and second parameter derivatives of \(k_n\).
+Differentiating the transfer representation for \(y_n(1/2)\) and
+\(y_n(1)\), and differentiating the piecewise integral defining \(N_n\)
+with the Leibniz rule at \(x=h\), gives polynomial bounds for the
+corresponding derivatives of these quantities. Since
+\(\lambda_n=k_n^2\ge\lambda_*>0\) and \(N_n\ge N_*\), the quotient rule
+applied to the modal-residue formula below yields constants \(C,P>0\)
+such that
+\[
+\left|\partial_h\partial_Dc_n(h,D,\kappa)\right|
+\le C(1+n)^P
+\]
+uniformly on \(\mathcal K\).
 
 With the left-normalized eigenfunction, the physical spectral coefficients are
 \[
