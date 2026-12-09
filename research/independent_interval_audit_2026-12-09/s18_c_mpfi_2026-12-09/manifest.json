@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "revision/proof-closure-2026-12-08",
-  "implementation": "Independent C++17 implementation using MPFI 1.5.4, MPFR 4.2.2, GMP 6.3.0; 256-bit interval arithmetic.",
+  "implementation": "C++17 with MPFI 1.5.4, MPFR 4.2.2, GMP 6.3.0; 256-bit interval arithmetic.",
   "parameter_box": {
     "kappa_L": [
       "3.99999",
@@ -15,12 +15,154 @@
     ],
     "independent": true
   },
-  "source_sha256": "b4c41af8869fdff9bb518ecba14ca84efaa982e7f715e166f91ff86c45263b16",
-  "executable_sha256": "04abb449da1cd6f6fb789ca44e0a41e91e4301263426e4ec3e11658243ecc0ba",
-  "native_output_sha256": "ce0e3b441cc950446f438320401c97fb6cb2e2c21fd92ca1792407001981a3a6",
-  "exit_status": 0,
-  "runtime_seconds": 43.75,
-  "max_rss_kib": 6644,
+  "source": {
+    "filename": "s18_mpfi_replay_directed.cpp",
+    "sha256": "d616e60786a86d4f32bce02f048a91f256344ab93c6fb389dba6bb4fb5e09ccb",
+    "xz_sha256": "8cb0b8dfb5e528cc8d07fc340a66aee58b9eab99368c06fa3c4c51673f06eb1a",
+    "parts": [
+      {
+        "name": "part00.bin",
+        "size": 1125,
+        "sha256": "ea5dae262ae1c05e02fbacd3bb8a31e1c60e935f2d3cbc9e49fee7baf1e95999",
+        "blob": "0601fd3aedd38e27a6eff5c9b5c2889717d13585"
+      },
+      {
+        "name": "part01_00.bin",
+        "size": 225,
+        "sha256": "c3ec72f2899078205866a6313b64d9b1e54dfd3af218d862f0504199ae9690c4",
+        "blob": "db526efbc1ec5ffcdc5276f849dbd8efe27b8d80"
+      },
+      {
+        "name": "part01_01.bin",
+        "size": 225,
+        "sha256": "bc314f7e04086985c49358e60826ba36d400768143fee5f1d5d0bf3cca00c69a",
+        "blob": "a5856db971286942aa18d66e652482a52d4cc989"
+      },
+      {
+        "name": "part01_02.bin",
+        "size": 225,
+        "sha256": "74b06cc004acb340d00757f2212535852d549ff8aba9230aa615298ba7c3ae2c",
+        "blob": "6fce2608ff55103c86be85886cfe2df977380356"
+      },
+      {
+        "name": "part01_03.bin",
+        "size": 225,
+        "sha256": "60a2d45f7786036ed9c38633021a6e7cb4df7eb2b032d6253ac27548c211831f",
+        "blob": "bbcc2746f8de07e5e89ecf4aed183aaa4868d3d4"
+      },
+      {
+        "name": "part01_04.bin",
+        "size": 225,
+        "sha256": "c580dba8d5980196e28b895b25235c99f80b371ef54f6d94939f09f8ce240adc",
+        "blob": "ca782162477b72e0a219f2ff3efb03a7fed83d18"
+      },
+      {
+        "name": "part02.bin",
+        "size": 1125,
+        "sha256": "fe895c5f2e0b5ba424484b2b0bb87e13a0a0479c806191d8cc9ab2e1657fed1b",
+        "blob": "eb712c0aaedcf5c6eabb04ea8a2aba836bbd932d"
+      },
+      {
+        "name": "part03_00.bin",
+        "size": 225,
+        "sha256": "e7d403474a05af92de5ecafb5114df9169aa3fb72d24d4ca865bfec4fbd150a2",
+        "blob": "345b233d611818a303f7e5c5ead29a94ad69e9c9"
+      },
+      {
+        "name": "part03_01.bin",
+        "size": 225,
+        "sha256": "0292c9824cb5496250d1df09d5daabeb0bae587c8a573c609352a01c0ea0d6b3",
+        "blob": "17cfa849f6810da7dcdea725777d766983be1cfa"
+      },
+      {
+        "name": "part03_02.bin",
+        "size": 225,
+        "sha256": "9337156e61e7849defe71973f45d1a94a8a63783658e6c9ed7a93c287ccf93d9",
+        "blob": "7f951867f7f8747c02695656cb4891f0ef9affe4"
+      },
+      {
+        "name": "part03_03.bin",
+        "size": 225,
+        "sha256": "1b39a6a4988fb11bc9011a13de2ad1304d4d25f2c3d2d380fd28bc3dca9b5b4c",
+        "blob": "79cec550181bf522eb870b832eef33e8d49959d1"
+      },
+      {
+        "name": "part03_04.bin",
+        "size": 225,
+        "sha256": "01322c7c566576a8a0545e8a0cfe4632b84a0c9d7cb35ee7c7462b4c7ffc7edd",
+        "blob": "31003173e0991dd06ef1333f921f20ee023046bc"
+      },
+      {
+        "name": "part04.bin",
+        "size": 1125,
+        "sha256": "dcf947bbbe42b326c0e9fe2d048a13912120e43e277f0f061f931693614d86a9",
+        "blob": "10c14bfeda897774a46deedf45a2c49d99a0a6c2"
+      },
+      {
+        "name": "part05.bin",
+        "size": 1125,
+        "sha256": "efce9b153875e2d2114c144c8436311ef7b6c1f61ff90f4b780cac9f051bfb9c",
+        "blob": "799856ac721a172929249a20678788bde230b17d"
+      },
+      {
+        "name": "part06.bin",
+        "size": 1125,
+        "sha256": "b77eef83934eb1b05fc77dab2d0382ed80bfe4da98312d1d98597a9e4caeb87b",
+        "blob": "225a4e4877381a0ffde3e5af59bd82b66111f915"
+      },
+      {
+        "name": "part07.bin",
+        "size": 53,
+        "sha256": "0298a575a744b3dd5b0c1e80af438f76f397711dcb5c1f83f9aabccbb06da1b3",
+        "blob": "8dae7f5a3e33e24610006ac100f58d08c5b923f6"
+      }
+    ]
+  },
+  "executable": {
+    "filename": "s18_mpfi_replay_directed",
+    "sha256": "1533d9951025fc41a45b0d7a607f307f96db4da57e264f43f0034d7b6d188814",
+    "archived_in_local_package": true,
+    "github_archive": "Reproducibly rebuilt from the verified source chunks."
+  },
+  "native_output": {
+    "filename": "native_output.txt",
+    "sha256": "95a966086cb859ad0b3a9556cc7b677f47cd1058822570dbacdbb3eb659b2761",
+    "xz_sha256": "4f196cb99270d8090e68ad52be4f66fdd249d75d659699e2354beeff1f8f338e",
+    "github_blob_sha": "f7365b2282eb1938b1a7cd0627291af62ede590b",
+    "last_line": "S18_NUMERICAL_PASS"
+  },
+  "supersedes_previous_serialization": {
+    "source_sha256": "b4c41af8869fdff9bb518ecba14ca84efaa982e7f715e166f91ff86c45263b16",
+    "native_output_sha256": "ce0e3b441cc950446f438320401c97fb6cb2e2c21fd92ca1792407001981a3a6",
+    "reason": "The earlier source printed MPFI interval endpoints using nearest rounding. The corrected source serializes lower endpoints with RNDD and upper endpoints with RNDU. Internal interval computations and sign assertions are unchanged."
+  },
+  "endpoint_serialization": {
+    "lower_endpoint_rounding": "MPFR_RNDD",
+    "upper_endpoint_rounding": "MPFR_RNDU",
+    "decimal_digits": 72,
+    "outward_rounded": true
+  },
+  "input_specification_sha256": "1861f3f752d588e65cc2e17fd1cb49b4c3816342b3e971d0cbfecab3974331ed",
+  "runtime_sha256": "2a3cecca16f4f9990ba643d7a86a3fb17252ec40df51929fc3b725ae5752f830",
+  "environment": {
+    "os": "Debian GNU/Linux 13.3 (trixie)",
+    "kernel": "Linux 6.18.64 x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpus": 5,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "mpfi": "1.5.4",
+    "mpfr": "4.2.2",
+    "gmp": "6.3.0",
+    "precision_bits": 256
+  },
+  "execution": {
+    "compile_command": "g++ -O3 -march=native -std=c++17 s18_mpfi_replay_directed.cpp -o s18_mpfi_replay_directed -L/usr/lib/x86_64-linux-gnu -Wl,-l:libmpfi.so.0 -Wl,-l:libmpfr.so.6 -lgmp",
+    "run_command": "/usr/bin/time -v ./s18_mpfi_replay_directed",
+    "exit_status": 0,
+    "elapsed_seconds": 43.5,
+    "user_seconds": 43.42,
+    "max_rss_kib": 6636
+  },
   "compact_blocks": [
     {
       "time": [
@@ -29,6 +171,8 @@
       ],
       "step": "0.000005",
       "cells": 100,
+      "Q_X": 91,
+      "Q_T": 143,
       "max_upper": "-8.04312631618699941505041429057622174603661512194309830642707026731008424e6"
     },
     {
@@ -38,7 +182,9 @@
       ],
       "step": "0.000005",
       "cells": 200,
-      "max_upper": "-2.59793481433238939227372701413111934540997011053495977150953577426081183e6"
+      "Q_X": 65,
+      "Q_T": 102,
+      "max_upper": "-2.59793481433238939227372701413111934540997011053495977150953577426081182e6"
     },
     {
       "time": [
@@ -47,7 +193,9 @@
       ],
       "step": "0.00001",
       "cells": 200,
-      "max_upper": "-5.74977463157402799910894318832095055654975324931100336476639329193282346e5"
+      "Q_X": 41,
+      "Q_T": 64,
+      "max_upper": "-5.74977463157402799910894318832095055654975324931100336476639329193282345e5"
     },
     {
       "time": [
@@ -56,7 +204,9 @@
       ],
       "step": "0.00005",
       "cells": 200,
-      "max_upper": "-2.14530942999925141356296050196104378384108001361993487594779062973948051e4"
+      "Q_X": 22,
+      "Q_T": 32,
+      "max_upper": "-2.14530942999925141356296050196104378384108001361993487594779062973948050e4"
     },
     {
       "time": [
@@ -65,7 +215,9 @@
       ],
       "step": "0.0002",
       "cells": 100,
-      "max_upper": "-1.46256969376472905324857085253161013209676294764135011697579063286054082e3"
+      "Q_X": 9,
+      "Q_T": 12,
+      "max_upper": "-1.46256969376472905324857085253161013209676294764135011697579063286054081e3"
     },
     {
       "time": [
@@ -74,36 +226,75 @@
       ],
       "step": "0.00025",
       "cells": 140,
-      "max_upper": "-1.37916466551307331837188446835383844457540345421142349154986767710193334e2"
+      "Q_X": 7,
+      "Q_T": 8,
+      "max_upper": "-1.37916466551307331837188446835383844457540345421142349154986767710193333e2"
     }
   ],
-  "pivot_lower": "64.154825552570612076528949582421352081261477775328340475870395295162",
+  "pivot": {
+    "lower": "6.41548255525706120765289495824213520812614777753283404758703929458951609e1",
+    "upper": "6.41548255525706120765289495824213520812614777753283404758703929458951610e1"
+  },
   "suffix_signs": {
-    "fX_prime_upper_035_070": "-97.7332515058176924",
-    "fX_second_lower_035_070": "3759.6777215046212",
-    "fX_prime_upper_070_100": "-29.8944230405204426",
-    "fX_second_lower_070_100": "1070.0846726742712"
+    "fX_prime_upper_035_070": "-9.77332515058176924098730621954918857536137538341566921290768229099118100e1",
+    "fX_second_lower_035_070": "3.75967772150462120511158519104384967708596375763425265097673864057122909e3",
+    "fX_prime_upper_070_100": "-2.98944230405242425981795726020089155657040898434642253238898214555927253e1",
+    "fX_second_lower_070_100": "1.07008467267427122484575298020373196065546579684753987409834208724062620e3"
   },
   "compact_Z": {
-    "score85_upper": "-0.792763960412901880468888841856108544286273164486541440621727740674488926",
-    "score95_lower": "2.27425549237920223555581045885053295133570644015913120335906401282074547"
+    "cells": 175,
+    "score85_upper": "-7.92763960412901880468888841856108544286273164486541440621727740674488926e-1",
+    "score95_lower": "2.27425549237920223555581045885053295133570644015913120335906401282074546e0"
   },
   "late_tail": {
     "rho2": [
-      "87.7084935409074549974829969692482255913031648175914808137667592119772604",
-      "87.7085991107341424769871077595961679271884685409805351182383830035917682"
+      "8.77084935409074549974829969692482255913031648175914808137667592119772603e1",
+      "8.77085991107341424769871075959616792718846854098053511823838300359176823e1"
     ],
     "first_pair_j2": [
-      "0.05862985476095870652117194027714671443918147214241271660602886122987870943",
-      "0.0591661541910006877575178956741903565391097400756725103684488084072418267"
+      "5.86298547609587065211719402771467144391847214241271660602886122987870943e-2",
+      "5.91661541910006877575178956741903565391097400756725103684488084072418268e-2"
     ],
     "first_pair_j3": [
-      "0.849405092556320647036188552410341102830567877145315313070676795759168449",
-      "0.851504962623691294258709766698134044245205631035711955810629475652260188"
+      "8.49405092556320647036188552410341102830567877145315313070676795759168449e-1",
+      "8.51504962623691294258709766698134044245205631035711955810629475652260188e-1"
     ],
-    "Z85_upper": "0.052171962201449059481662622726858275783053205470105649500860023533452978",
-    "Z95_upper": "0.018870843709114917386340485537073360496023396463689351361571545268330084"
+    "Z85": [
+      "5.17250165400814661629846818298043135306356489802179444653341339385017864e-2",
+      "5.21719622014490594816626227268582757830532054701056495008600235334529781e-2"
+    ],
+    "Z95": [
+      "1.87123678467952514101229104645008005617711450359328294624392797810832470e-2",
+      "1.88708437091149173863404855370733604960233962964689351361571545268330084e-2"
+    ]
+  },
+  "root_enclosures": {
+    "a": [
+      "1.42330644337199770062476644724226371357494282135859709953883956056878040e1",
+      "1.42331100210866640972120840238410925753408602663293940844506256928609327e1"
+    ],
+    "b": [
+      "2.09567785546001315942879709806580713694299724701893568474493692965396495e1",
+      "2.095681584693144639058383564134?"
+    ],
+    "lambda1": [
+      "5.85152388349364273645543302414930036124362699429764261887196002659925627e0",
+      "5.85154444416765960332115568270327747240996496524234476628014770407882237e0"
+    ],
+    "lambda2": [
+      "1.58011027508880345389448537185615217861566843127482105926187621418299505e1",
+      "1.58011433783963016051693456550222984277857134381139944717966760568542649e1"
+    ],
+    "lambda3": [
+      "5.32285496657905356189219240189039096906909576477331194164166831812531563e1",
+      "5.32285963675771768470612331314421519070015236332805430652770260483695967e1"
+    ]
   },
   "status": "PASS",
-  "note": "MPFI run, not Arb/FLINT. Existing analytic short-time estimate on (0,0.0015] retained."
+  "analytic_short_time": {
+    "status": "RETAINED_ANALYTIC_PROOF",
+    "interval": "0<t<=0.0015",
+    "estimate": "h_X'(t)-h_T'(t)>0.067/t^3"
+  },
+  "note": "MPFI/MPFR/GMP run, not Arb/FLINT. Existing parameter-uniform analytic short-time estimate is retained."
 }
