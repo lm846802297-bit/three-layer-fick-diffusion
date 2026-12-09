@@ -57,11 +57,11 @@ Thus (k_ngeq4) implies (N_ngeq1/(8M^4)).
 
 4. **Low modes.** Form comparison with the Neumann Laplacian gives
 [
-lambda_ngeq D_-pi^2n^2.
+lambda_ngeq D_-pi^2(n-1)^2,\qquad n\ge2.
 ]
 Only a fixed finite number of modes can have (k_n<4). For each of them, the simple eigenvalue and left-normalized eigenfunction depend continuously on the compact parameter set; (N_n) is strictly positive. The finite minimum is therefore positive.
 
-5. **Endpoint eigenfunction bound.** The same Neumann comparison gives (k_ngeq k_*=pisqrt{D_-}). The full transfer is a product of at most three matrices, hence
+5. **Endpoint eigenfunction bound.** Combining the first-mode Robin bound with Neumann comparison for n\ge2 gives (k_ngeq k_*=\min\{\sqrt{\lambda_*},\pi\sqrt{D_-}\}). The full transfer is a product of at most three matrices, hence
 [
 |y_n(1)|leq
 M^3sqrt{1+(kappa_+/k_*)^2}=:Y^*.
