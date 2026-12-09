@@ -109,7 +109,7 @@ h:\;&[-1.280712328260\times10^{-81},\ 1.136580715755\times10^{-81}],\\
 \end{aligned}
 \]
 
-The allowed half-radius is \(5\times10^{-59}\). All four components are strictly inside it. The point Jacobian, inverse preconditioner, full interval Jacobian, residual, Newton correction, row-sum enclosures for I-YJ(X), and componentwise Krawczyk image displacement intervals are preserved in the diagnostics summary file.
+The allowed half-radius is \(5\times10^{-59}\). All four components are strictly inside it. The point Jacobian, inverse preconditioner, full interval Jacobian, residual, row-sum enclosures for I-YJ(X), and componentwise Krawczyk image displacement intervals are preserved in the diagnostics summary file. The executable diagnostic script additionally prints the Newton correction and Krawczyk image.
 
 ## 5. Spectral derivatives and physical transverse direction
 
