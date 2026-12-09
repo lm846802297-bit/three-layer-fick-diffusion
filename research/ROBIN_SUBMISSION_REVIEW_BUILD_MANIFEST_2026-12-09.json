@@ -1,37 +1,40 @@
 {
-  "artifact": "Robin diffusion proof-review revision and clean LaTeX build",
+  "artifact": "Robin diffusion S13 uniform two-layer modal estimate audit and clean build",
   "date": "2026-12-09",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
-  "source_commit": "c794520faf5876c68e5c609aa757a8b8cad50b75",
+  "source_commit": "4ed1d20ff157a0d8be8116ee461de389a288a34f",
   "git_blob_ids": {
     "main_tex": "e4614aca2533d68355783f6b0981c36afc2db157",
-    "supplement_tex": "7ee349162b433e1c6c91aea363bc30351cf99253",
+    "supplement_tex": "bb40654fad42c6322a4a4e9173817b0357e0f28a",
     "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
   },
   "source_sha256": {
     "main_tex": "3b134ab657749bb8782e3b7a271f1aee070f8feeb564bc3c5ad3de2d52f595af",
-    "supplement_tex": "9f2c8095d55fb95c003b2b0be73b329603a7d36617c529dbfba5ebcd75edaf22",
+    "supplement_tex": "7e70120160590b7e7c76252a0aa213797a3b116e45dd43981e314e2ee5bfd8ca",
     "bibliography": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
   },
   "build_environment": {
     "engine": "pdfTeX 3.141592653-2.6-1.40.26",
     "distribution": "TeX Live 2025/dev/Debian",
     "latexmk": "4.86",
-    "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim"
+    "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim",
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "visible_cpus": 5
   },
   "build_results": {
     "main_pdf": {
       "pages": 21,
       "page_size": "A4",
-      "bytes": 390650,
-      "sha256": "6f8e49aecc2c0cc80b796161582888325bf28485660d88a6974d7af10b66dab1"
+      "bytes": 333979,
+      "sha256": "d7d3e9b8af5af74df358e1bc6ccf8bb52ab90d6b905165514dd39f080679221d"
     },
     "supplement_pdf": {
-      "pages": 41,
+      "pages": 43,
       "page_size": "A4",
-      "bytes": 522205,
-      "sha256": "4735b7ddb4d2eed5af2f50b932f74b3cb6d02c5d66f5ea6da1f82f3dd2d28e5a"
+      "bytes": 464158,
+      "sha256": "f567963bd65f3cd1bf9dbc50b45986e6fbfb21069af0f1ee9db1ab09bdcb5ae7"
     },
     "main_latex_errors": 0,
     "main_undefined_references": 0,
@@ -39,36 +42,24 @@
     "supplement_latex_errors": 0,
     "supplement_undefined_references": 0,
     "supplement_undefined_citations": 0,
-    "main_warnings": 0,
-    "supplement_warnings": {
-      "overfull_hboxes": 5,
-      "underfull_hboxes": 3,
-      "hyperref_pdf_string": 1,
-      "locations": "Guide and earlier sections; none in the new S18.1 pivot lemma."
-    },
-    "all_fonts_embedded": true,
+    "final_build_warnings": 0,
+    "all_pdf_fonts_embedded": true,
     "visual_pages_inspected": [
-      "supplement:39",
-      "supplement:40"
+      "supplement:25",
+      "supplement:26",
+      "supplement:27",
+      "supplement:28"
     ]
   },
-  "mathematical_changes": [
-    "S5 strict positivity f_Z(t)>0 for every t>0 proved from the correctly shifted Bernoulli-exponential representation with rates rho_i=R_i-lambda_2 and sigma_i=L_i-lambda_2; all-order R_i<L_i comes from S18.1.",
-    "S5 density proof uses finite expectation, divergent activation probabilities, second Borel-Cantelli, and a one-exponential convolution lower bound.",
-    "Proposition 2.1 and Theorem 6.3 explicitly count distinct zero locations rather than total multiplicity.",
-    "Theorem 8.1 states Delta_cap(0)=0 and analyticity/regularity needed for generalized Rolle with multiplicities; proof makes the double zero at the origin explicit.",
-    "S18 short-time estimates are derived from the uniform saddle bounds.",
-    "S18.1 now contains Lemma S18.1 (Late-time pivot criterion), proving P>0 implies q_T<q_X and then h_T'<h_X' for t>=0.070.",
-    "The pivot proof uses q_X=F_X''/F_X, monotonicity from f_X'<0<f_X'', the conditional-delay convolution identity, and score bounds -95<ell_Z<-85.",
-    "The MPFI pivot lower bound remains P>64.1548255525; no numerical recalculation was performed.",
-    "S2.2 U_T(q) uses mathsf Y_L(q^2)/mathsf W(q^2); residual v reflection factor replaced by r_3; S8.3 stationary delta_crit includes factor 2.",
-    "Theorem 2.2 continuity assumption wording polished; two-layer S13 wording uses neutral 'layer of width h'.",
-    "Internal correction-history wording removed."
-  ],
-  "open_major_issue": null,
-  "remaining_review_items": [
-    "Final editorial review of the changed pages.",
-    "Zenodo DOI registration if required by the target journal."
-  ],
-  "scope": "Analytical proof closure and text corrections only. No new spectral roots, residues, parameter scans, or MPFI numerical certificates were computed."
+  "s13_audit": {
+    "report": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
+    "uniform_eigenfunction_norm": "PASS: N_n >= N_* > 0 uniformly in n and parameters",
+    "characteristic_transversality": "PASS: |F_k(k_n)| >= 2 N_*/Y_* > 0",
+    "spectral_growth": "PASS: b n^2 <= lambda_n <= B n^2 uniformly",
+    "modal_residue_derivatives": "PASS: |partial_h partial_D c_n| <= C(1+n)^P",
+    "symmetric_boundary_vanishing": "PASS: parity gives c_n=0 mode by mode at h=0 or D=1",
+    "static_imbalance": "PASS: explicit c_0=1/(D_+ S_+); compact diffusivity interval explicitly contains D=1",
+    "two_layer_obstruction": "PASS: uniform normalized transient tail tends to zero and gives common T_0"
+  },
+  "scope": "Analytical S13 proof strengthening and clean LaTeX validation only. No new spectral roots, residues, parameter scans, or MPFI certificates were computed."
 }
