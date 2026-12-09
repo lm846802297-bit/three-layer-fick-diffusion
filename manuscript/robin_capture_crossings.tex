@@ -744,7 +744,15 @@ where \(N_0\) counts distinct positive-time zeros.
 \end{theorem}
 
 \begin{proof}
-Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\). If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), then \(Y\), together with \(Y(0)=0\), has at least \(m+1\) zeros counted with multiplicity. Generalized Rolle gives at least \(m\) positive zeros of \(Y'\), hence of \(\mathscr H\). Since \(\mathscr H(0)=0\), a second generalized Rolle step gives at least \(m\) positive zeros of \(\mathscr H'\). Positivity of \(\mathscr G_L'\) identifies these with zeros of \(1-\mathsf{r}\), so \(m\le2\).
+Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\) and \(\mathscr H=\mathscr G_L-\mathscr G_R\). The first-mode identity gives
+\[
+Y'(t)=\lambda_1e^{\lambda_1t}\mathscr H(t).
+\]
+Since \(\Delta_{\rm cap}(0)=0\) and \(\mathscr H(0)=0\), one has \(Y(0)=Y'(0)=0\); thus \(Y\) has a zero of multiplicity at least two at the origin. If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(Y'\), and hence \(\mathscr H\), has at least \(m\) positive zeros. Applying generalized Rolle to these zeros together with \(\mathscr H(0)=0\) gives at least \(m\) positive zeros of \(\mathscr H'\). Since
+\[
+\mathscr H'=\mathscr G_L'(1-\mathsf r),\qquad \mathscr G_L'>0,
+\]
+these are zeros of \(1-\mathsf r\), counted with multiplicity. The assumed multiplicity bound therefore gives \(m\le2\).
 
 The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives the stated count and simplicity.
 \end{proof}
