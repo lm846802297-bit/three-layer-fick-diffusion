@@ -187,7 +187,7 @@ this establishes
 
 ## 6. Final status
 
-The original S11 Krawczyk program has now been executed from the exact pinned source in a fresh Linux process. Its native output matches the archived output byte-for-byte. The interval Jacobian, preconditioner, contraction matrix, Krawczyk image, and physical transverse derivative are explicitly archived.
+The original S11 Krawczyk program has now been executed from the exact pinned source in a fresh Linux process. Its native output matches the archived output byte-for-byte. The interval Jacobian, preconditioner, row-sum enclosures, residual, and Krawczyk image displacement are recorded in the diagnostic summary. The archived executable script regenerates the full contraction matrix, Newton correction, and Krawczyk image.
 
 **S11 interval replay: PASS.**  
 **S11 physical parameter rank: PASS.**  
