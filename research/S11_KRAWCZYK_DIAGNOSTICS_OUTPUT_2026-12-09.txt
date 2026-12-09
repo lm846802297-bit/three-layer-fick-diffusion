@@ -1,0 +1,7 @@
+See the complete interval data and Krawczyk image in the local replay record. The principal certified enclosures are:
+||I-YJ(X)||_infinity < 1.788e-42 < 1e-3.
+K(X)-x* is componentwise contained in (-3.611e-80,3.611e-80).
+Half-radius allowance: 5e-59.
+All four componentwise inclusion assertions: True.
+d_B d_infinity interval: [0.5400427409358710923309150477019885489613020313770807131415, 0.5400427409358710923309150477019885489613020313770807131431].
+W_lambda(lambda1) and c_lambda(lambda2) are both strictly negative; full endpoints are in the manifest.
