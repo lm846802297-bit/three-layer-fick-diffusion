@@ -3345,6 +3345,88 @@ Two-layer obstruction
 
 The detailed derivations and certificates are given in Sections S1--S18.1.
 
+\subsection{Finite-three benchmark: numerical physical sensitivities}
+\label{supp:finite-three-sensitivity}
+
+This section records the numerical parameter-response data underlying Section~\ref{subsec:finite-three-sensitivity}. The benchmark is
+\[
+(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
+z=0.0868,\qquad \kappa_L=\kappa_R=6.5,
+\]
+with \(x_0=1/2\). The eigenproblem is solved by the three-layer transfer matrix with left normalization \(y_n(0)=1\), \(D_1y_n'(0)=\kappa_L\). The piecewise \(L^2\) norm is evaluated analytically in each layer. We reconstruct
+\[
+A_L(t)=A_L(\infty)-\sum_{n=1}^{N}a_{Ln}e^{-\lambda_nt},\qquad
+A_R(t)=A_R(\infty)-\sum_{n=1}^{N}a_{Rn}e^{-\lambda_nt},
+\]
+and insert the exact static limits from the branch resistances,
+\[
+A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},\qquad
+A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
+\]
+At each perturbed parameter value the spectrum is recomputed. The finite-time elasticities use centered relative steps \(10^{-4}\) and \(5\times10^{-5}\); crossing-time elasticities use \(5\times10^{-6}\) and \(2.5\times10^{-6}\). The sensitivity calculation uses 260 modes, while the base-observable convergence check uses 120, 180, 260, and 360 modes.
+
+\paragraph{Finite-time collection observables.}
+The base values are
+\[
+\begin{array}{c|rrrrrr}
+t & A_L & A_R & \mathcal C & \Phi_L & j_L & j_R\\ \hline
+0.03 & 0.0157274430 & 0.0163475996 & 0.0320750426 & 0.490332724 & 1.58420880 & 1.62776333\\
+0.10 & 0.1710503371 & 0.1706471743 & 0.3416975114 & 0.500589941 & 2.06518445 & 2.04451357\\
+0.70 & 0.4925550894 & 0.4925957258 & 0.9851508152 & 0.499979376 & 0.046797064 & 0.047076144
+\end{array}
+\]
+
+For \(Q\in\{\mathcal C,\Phi_L\}\), define \(E_{Q,\theta_j}=\partial\log Q/\partial\log\theta_j\). The centered-difference results with relative step \(10^{-4}\) are
+\[
+\begin{array}{c|rrr|rrr}
+ & \multicolumn{3}{c|}{E_{\mathcal C,\theta_j}}&
+ \multicolumn{3}{c}{E_{\Phi_L,\theta_j}}\\
+\theta_j & t=0.03&t=0.10&t=0.70&t=0.03&t=0.10&t=0.70\\ \hline
+D_1 & 0.00040463&0.00019082&0.00001206&0.00042059&0.00019238&0.00010706\\
+D_2 & 1.107903&0.381870&0.018176&1.399074&0.621394&0.384542\\
+D_3 & 1.190275&0.388334&0.019546&-1.452180&-0.648314&-0.385082\\
+z & 0.306138&0.130022&0.008291&0.318210&0.132172&0.080692\\
+\kappa_L & 0.380484&0.232130&0.014584&0.395487&0.232639&0.118847\\
+\kappa_R & 0.325112&0.200205&0.014384&-0.325112&-0.201286&-0.118610
+\end{array}
+\]
+The largest relative difference between the \(10^{-4}\) and \(5\times10^{-5}\) estimates is \(5.56\times10^{-7}\) for \(E_{\mathcal C}\) and \(5.78\times10^{-7}\) for \(E_{\Phi_L}\), across the reported entries.
+
+\paragraph{Crossing-time sensitivities.}
+The three roots and their physical crossing slopes are
+\[
+\begin{array}{c|rrr}
+i&t_i&\mathcal C(t_i)&\partial_t\Delta_{\rm cap}(t_i)\\ \hline
+1&0.0135694148321&0.001177114&-0.008403445\\
+2&0.0837375080531&0.271902352& 0.028611266\\
+3&0.5967649472021&0.971480907&-0.000535879
+\end{array}
+\]
+For \(E_{t_i,\theta_j}=\partial\log t_i/\partial\log\theta_j\), the smaller centered relative step \(2.5\times10^{-6}\) gives
+\[
+\begin{array}{c|rrr}
+\theta_j&E_{t_1,\theta_j}&E_{t_2,\theta_j}&E_{t_3,\theta_j}\\ \hline
+D_1&0.00923962&-0.02412833&0.32773025\\
+D_2&26.39543781&-77.89870247&1174.72509805\\
+D_3&-28.08953237&81.25512837&-1177.58242581\\
+z&7.14833150&-16.56889050&246.55797178\\
+\kappa_L&4.68676467&-29.07545551&364.55643185\\
+\kappa_R&-4.00191130&24.74315883&-363.02692680
+\end{array}
+\]
+The large third-crossing elasticities accompany its small crossing slope. They quantify local conditioning of the third crossing at this benchmark.
+
+\paragraph{Implicit-function cross-check.}
+The root-tracking estimates were checked against
+\[
+E_{t_i,\theta_j}
+=-\frac{\partial_{\log\theta_j}\Delta_{\rm cap}(t_i)}
+{t_i\,\partial_t\Delta_{\rm cap}(t_i)}.
+\]
+The numerator was evaluated by centered parameter perturbations at the unperturbed root; the denominator used the base modal flux difference \(j_L-j_R\). Across the 18 parameter--root pairs, the maximum relative difference between the implicit-function and perturbed-root estimates is \(1.46\times10^{-4}\). The finite-time observable elasticities were also repeated at half the parameter step, and the base observables were checked under increasing mode counts.
+
+These calculations provide local numerical parameter sensitivities for the finite-three benchmark. They evaluate the response identities in Sections~\ref{supp:parameter-sensitivity} and~\ref{supp:spectral-sensitivity} at one parameter point; the tabulated finite differences are numerical benchmark data rather than interval-certified bounds over a parameter region. The source code, inputs, numerical outputs, and SHA-256 ledger are archived in the repository's \texttt{research/physical-sensitivity/} directory.
+
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
