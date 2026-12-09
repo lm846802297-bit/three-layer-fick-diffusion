@@ -1833,38 +1833,77 @@ The asserted uniform bound on \(|F_k(k_n)|\) now follows from the
 Lagrange identity in (13.1).
 \end{proof}
 
-The same transfer representation also supplies the parameter-derivative
-bounds needed below. For every fixed derivative order at most two in
-\((h,D)\), derivatives of the layer matrices are bounded by
-\(C(1+k)^r\), with \(C,r\) depending only on \(D_\pm,\kappa_\pm\)
-and the derivative order. The transversality bound
-\(|F_k(k_n)|\ge2N_*/Y^*\) and implicit differentiation of
-\(F(k_n(h,D,\kappa),h,D,\kappa)=0\) therefore give polynomial-in-\(n\)
-bounds for the first and second parameter derivatives of \(k_n\).
-Differentiating the transfer representation for \(y_n(1/2)\) and
-\(y_n(1)\), and differentiating the piecewise integral defining \(N_n\)
-with the Leibniz rule at \(x=h\), gives polynomial bounds for the
-corresponding derivatives of these quantities. Since
-\(\lambda_n=k_n^2\ge\lambda_*>0\) and \(N_n\ge N_*\), the quotient rule
-applied to the modal-residue formula below yields constants \(C,P>0\)
-such that
+For an explicit uniform matrix bound, the Frobenius norm gives
 \[
-\left|\partial_h\partial_Dc_n(h,D,\kappa)\right|
-\le C(1+n)^P
+\|T_D(w,k)\|_2\le
+\sqrt{2+D+D^{-1}}
+\le M,\qquad
+M:=\sqrt{2+D_++D_-^{-1}},
 \]
-uniformly on \(\mathcal K\).
+and \(M\ge2\). The same bound applies to the inverse. The
+min--max principle, applied to the Robin form and the Neumann
+eigenfunctions, gives the two-sided uniform growth estimate
+\[
+b n^2\le\lambda_n(h,D,\kappa)\le B n^2
+\]
+for constants \(b,B>0\) depending only on \(D_\pm,\kappa_\pm\).
+The lower bound follows from
+\(D(x)\ge D_-\) and the Neumann eigenvalues; the upper bound follows
+from the trace inequality
+\[
+|u(0)|^2+|u(1)|^2
+\le \eta\|u'\|_{L^2}^2+C_\eta\|u\|_{L^2}^2
+\]
+with fixed \(\eta>0\), followed by min--max. In particular,
+\(k_n\asymp n\) uniformly.
 
-With the left-normalized eigenfunction, the physical spectral coefficients are
+The parameter-derivative estimate can now be made explicit at the
+level needed for the residue. The left-half transfer matrix is
 \[
-\Delta_{\rm cap}(t)=d_\infty-\sum_{n\ge1}c_ne^{-\lambda_nt},
-\qquad
-c_n=\frac{\kappa\,y_n(1/2)\,[1-y_n(1)]}
-{\lambda_nN_n}.
+M_L(k,h,D)=T_1(1/2-h,k)\,T_D(h,k),
 \]
-Thus, for some \(C,P>0\) uniform on the compact parameter range,
+and the full transfer matrix is
+\[
+M(k,h,D)=T_1(1/2,k)\,M_L(k,h,D).
+\]
+Every fixed mixed derivative of these matrices with respect to
+\(k,h,D\) is bounded by \(C(1+k)^r\); differentiating a phase
+\(kw/\sqrt D\) only introduces a fixed power of \(k\), while
+\(D\) stays in \([D_-,D_+]\). The same is true of the characteristic
+function \(F\) and all derivatives entering its second implicit
+derivative. Writing \(\alpha,\beta\in\{h,D\}\), one has
+\[
+\partial_\alpha k_n=-\frac{F_\alpha}{F_k},
+\qquad
+\partial_{\alpha\beta}k_n
+=-\frac{
+F_{\alpha\beta}
++F_{k\alpha}\partial_\beta k_n
++F_{k\beta}\partial_\alpha k_n
++F_{kk}\partial_\alpha k_n\partial_\beta k_n
+}{F_k},
+\]
+with all derivatives evaluated at \(k=k_n\). The uniform lower
+bound on \(|F_k|\), together with \(k_n\asymp n\), therefore gives
+polynomial-in-\(n\) bounds for these derivatives. The same transfer
+formulas give polynomial bounds for the corresponding derivatives
+of \(y_n(1/2)\) and \(y_n(1)\). Finally,
+\[
+N_n=\int_0^h y_{D,n}(x)^2\,dx+
+\int_h^1 y_{1,n}(x)^2\,dx
+\]
+has the same bounds after differentiating under the integral and
+including the two endpoint terms at \(x=h\) by the Leibniz rule.
+Since \(N_n\ge N_*\) and \(\lambda_n\ge b>0\), the quotient rule
+applied to
+\[
+c_n=\frac{\kappa\,y_n(1/2)\,[1-y_n(1)]}{\lambda_nN_n}
+\]
+proves that there are \(C,P>0\), depending only on
+\(D_\pm,\kappa_\pm\), for which
 \[
 \left|\partial_h\partial_Dc_n(h,D,\kappa)\right|
-\le C(1+n)^P.
+\le C(1+n)^P,\qquad (h,D,\kappa)\in\mathcal K.
 \]
 At \(h=0\) the layer of width \(h\) disappears and the medium is homogeneous; at \(D=1\) the two materials coincide and the medium is again homogeneous. In either case reflection symmetry about the midpoint makes every physical coefficient \(c_n\) vanish. Integrating the mixed derivative over the rectangle with corners \((0,1)\), \((h,1)\), \((0,D)\), and \((h,D)\) therefore gives
 \[
