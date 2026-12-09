@@ -4,12 +4,12 @@
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
   "source_commit": "9e358ef2aca5f3afce7e32ebdcfc2f7e7cb3e697",
-  "branch_head_at_manifest": "7a18a5d66e73c6d2f38cbf1f397c1afa6b2181e4",
+  "branch_head_at_manifest": "785d412e1f3206cc4eeab7685e70525e22127b71",
   "git_blob_ids": {
     "main_tex": "e4614aca2533d68355783f6b0981c36afc2db157",
     "supplement_tex": "745fe4f42136c9911db6aaef5184dc54cece06d8",
     "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42",
-    "s11_audit_report": ""
+    "s11_audit_report": "5fbb645bd7cfbd18633c072a78dd2c59a7ae73eb"
   },
   "source_sha256": {
     "main_tex": "3b134ab657749bb8782e3b7a271f1aee070f8feeb564bc3c5ad3de2d52f595af",
