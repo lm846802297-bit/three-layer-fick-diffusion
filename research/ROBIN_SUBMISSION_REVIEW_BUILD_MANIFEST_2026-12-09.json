@@ -1,40 +1,43 @@
 {
-  "artifact": "Robin diffusion S13 uniform two-layer modal estimate audit and clean build",
+  "artifact": "Robin diffusion S11 physical-rank audit, S13 spectral-index correction, and clean build",
   "date": "2026-12-09",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
-  "source_commit": "4ed1d20ff157a0d8be8116ee461de389a288a34f",
+  "source_commit": "9e358ef2aca5f3afce7e32ebdcfc2f7e7cb3e697",
+  "branch_head_at_manifest": "7a18a5d66e73c6d2f38cbf1f397c1afa6b2181e4",
   "git_blob_ids": {
     "main_tex": "e4614aca2533d68355783f6b0981c36afc2db157",
-    "supplement_tex": "bb40654fad42c6322a4a4e9173817b0357e0f28a",
-    "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
+    "supplement_tex": "745fe4f42136c9911db6aaef5184dc54cece06d8",
+    "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42",
+    "s11_audit_report": ""
   },
   "source_sha256": {
     "main_tex": "3b134ab657749bb8782e3b7a271f1aee070f8feeb564bc3c5ad3de2d52f595af",
-    "supplement_tex": "7e70120160590b7e7c76252a0aa213797a3b116e45dd43981e314e2ee5bfd8ca",
+    "supplement_tex": "1dfd7c4589b01d4fd6ba93e488e4936fb16888c12fa6b141c989af21ac2e9398",
     "bibliography": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
   },
   "build_environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "visible_cpus": 5,
+    "python": "3.13.5",
     "engine": "pdfTeX 3.141592653-2.6-1.40.26",
     "distribution": "TeX Live 2025/dev/Debian",
     "latexmk": "4.86",
-    "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim",
-    "os": "Linux x86_64",
-    "kernel": "6.18.64",
-    "visible_cpus": 5
+    "bibtex": "0.99d via local PATH shim to /usr/bin/bibtex.original"
   },
   "build_results": {
     "main_pdf": {
       "pages": 21,
       "page_size": "A4",
       "bytes": 333979,
-      "sha256": "d7d3e9b8af5af74df358e1bc6ccf8bb52ab90d6b905165514dd39f080679221d"
+      "sha256": "7e4177f8dde76f1de7185823c1ccf2e4a078ba698429f287d6220aedfbe8a15c"
     },
     "supplement_pdf": {
       "pages": 43,
       "page_size": "A4",
-      "bytes": 464158,
-      "sha256": "f567963bd65f3cd1bf9dbc50b45986e6fbfb21069af0f1ee9db1ab09bdcb5ae7"
+      "bytes": 466972,
+      "sha256": "dbcf49f1dd7bd3c43c01ec56a3cfb83a6abb30b6c70eef06738f7a70895eb3ea"
     },
     "main_latex_errors": 0,
     "main_undefined_references": 0,
@@ -43,31 +46,67 @@
     "supplement_undefined_references": 0,
     "supplement_undefined_citations": 0,
     "all_pdf_fonts_embedded": true,
-    "visual_pages_inspected": [
-      "supplement:25",
-      "supplement:26",
-      "supplement:27",
-      "supplement:28"
-    ],
     "warnings": {
       "main": 0,
       "supplement": {
         "overfull_hboxes": 5,
         "underfull_hboxes": 3,
         "hyperref_pdf_string": 1,
-        "locations": "Guide and earlier sections; none in S13 pages 25-28."
+        "locations": "Earlier/guide and existing sections; no warning on the revised S11.1 or S13 proof pages."
       }
-    }
+    },
+    "visual_pages_inspected": [
+      "supplement:21",
+      "supplement:22",
+      "supplement:27",
+      "supplement:28"
+    ]
   },
-  "s13_audit": {
-    "report": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
-    "uniform_eigenfunction_norm": "PASS: N_n >= N_* > 0 uniformly in n and parameters",
-    "characteristic_transversality": "PASS: |F_k(k_n)| >= 2 N_*/Y_* > 0",
-    "spectral_growth": "PASS: b n^2 <= lambda_n <= B n^2 uniformly",
-    "modal_residue_derivatives": "PASS: |partial_h partial_D c_n| <= C(1+n)^P",
-    "symmetric_boundary_vanishing": "PASS: parity gives c_n=0 mode by mode at h=0 or D=1",
-    "static_imbalance": "PASS: explicit c_0=1/(D_+ S_+); compact diffusivity interval explicitly contains D=1",
-    "two_layer_obstruction": "PASS: uniform normalized transient tail tends to zero and gives common T_0"
+  "s11_audit": {
+    "report": "research/ROBIN_S11_PHYSICAL_RANK_AUDIT_2026-12-09.md",
+    "analytic_schur_complement": "PASS",
+    "coefficient_differentials": "PASS: explicit left-normalized formulas for dc1 and dc2, with L2 norm factors",
+    "independent_high_precision_spot_check": {
+      "precision_decimal_digits": 70,
+      "h": "0.204488687011462240070726768671145288173364292299126428810626",
+      "kappa": "7.61713458350127622529840621826964626925503588674211003380784",
+      "B": "0.658333502776262939855125779869962533349232234513823961154201",
+      "lambda1": "7.18405163448158062834312718062427163927733700002095093344483",
+      "lambda2": "26.0376613378845944323033701350739150295659907961102626970729",
+      "det_full_jacobian": "0.019628709032644756700269743121722875286609903284679",
+      "condition_number": "2469.68583663178617032626122824",
+      "reduced_jacobian": [
+        [
+          "-0.46483439317934147756604936032515437",
+          "0.031657237930128816195009045156796956"
+        ],
+        [
+          "-2.3508598460453621988849565638028642",
+          "0.078675592854312480291375699545841004"
+        ]
+      ],
+      "det_reduced_jacobian": "0.037850608024184753244052762413078886"
+    },
+    "existing_interval_certificate": {
+      "source": "research/late_triple.py",
+      "source_git_blob": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+      "dependency": "research/fold.py",
+      "dependency_git_blob": "6ecd42eeed5097d6221102992bd01f8306763acd",
+      "output": "research/late_triple_output.txt",
+      "output_git_blob": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
+      "reported_result": "PASS Krawczyk and nonsingular Jacobian, radius 1.0e-58",
+      "method": "mpmath 88-digit point arithmetic, 82-digit interval arithmetic, interval automatic differentiation; row-sum norm of I-YJ(X) < 1e-3 and Krawczyk image contained in the half-radius box.",
+      "independent_interval_replay": "NOT PERFORMED",
+      "provenance_gap": "No dedicated S11 SHA-256 manifest/runtime record or printed interval box/Jacobian/Krawczyk image is currently archived."
+    },
+    "status": "ANALYTICALLY_CLOSED_AND_HIGH_PRECISION_CROSSCHECKED; INTERVAL_ARCHIVE_REPLAY_PENDING"
   },
-  "scope": "Analytical S13 proof strengthening and clean LaTeX validation only. No new spectral roots, residues, parameter scans, or MPFI certificates were computed."
+  "s13_correction": {
+    "status": "CORRECTED",
+    "issue": "Neumann eigenvalues on [0,1] are pi^2(n-1)^2 for n>=1, not pi^2 n^2.",
+    "first_mode_lower_bound": "lambda_1 >= 0.5 min(D_-,kappa_-)",
+    "n_ge_2_lower_bound": "lambda_n >= D_- pi^2 (n-1)^2",
+    "uniform_constants": "k_* = min(sqrt(lambda_*),pi sqrt(D_-)); b=min(lambda_*,D_- pi^2/4), so lambda_n >= b n^2."
+  },
+  "scope": "S11 analytical Schur-complement audit, high-precision non-interval spot check, S13 min-max indexing correction, and clean LaTeX build. No new modal scan, spectral root isolation, residue calculation, or interval Krawczyk replay."
 }
