@@ -45,8 +45,8 @@
     "resource_log_sha256": "c8e9a0bd8d44a4b0238ee5cdb3bafa22fcca678d6ddd66ee25e2c35c16e29f2b"
   },
   "interval_diagnostics": {
-    "script_sha256": "b9b207a0e3b4e498973c45cfe35057b46956d1970e14c8e99f32c0f81af6d9b9",
-    "output_sha256": "a58799088bb06ed91e24a9127929b119c99715172a430afc4ee7a6808a7f3e2b",
+    "script_sha256": "0ac845b341338008992cf013001c9a54c80c168aec7ecf448cc8b2816c85b0ee",
+    "summary_sha256": "2949a24c1a8fca4776a853cdf9b123c9fa20216b2fbcb6cee7cd68302b5f9787",
     "point_precision_decimal_digits": 88,
     "interval_precision_decimal_digits": 82,
     "box_radius": "1e-58",
