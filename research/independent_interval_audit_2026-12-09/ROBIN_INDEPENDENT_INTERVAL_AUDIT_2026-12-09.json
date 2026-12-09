@@ -39,7 +39,7 @@
     "conclusion": "Q_Z(t)<0 on [0.0015,0.010] and the first-pair dominance ratio is below one for all t>=0.012, independently rechecked with MPFI."
   },
   "S18_independent_wall": {
-    "status": "NUMERICAL_REPLAY_PASS_ARCHIVE_INCOMPLETE",
+    "status": "PASS",
     "original_source_commit": "7d89cbc8ea1d78e18eb04c80cbc24e3fdac3d496",
     "original_certificate_git_blob_sha1": "89dcf366f05eec0d19949096f4a035fb77764327",
     "original_window_script_git_blob_sha1": "a512b68e7b8a8a487d1c803977779872ddfe46d7",
@@ -58,7 +58,7 @@
       "Late Z contour remainder ratios for score weights 85 and 95, both below one."
     ],
     "not_yet_verified": [],
-    "execution_note": "A first Python/ctypes MPFI port of the six compact contour blocks exceeded a 300-second local execution limit, including a single initial block. No PASS is claimed for those six blocks.",
+    "execution_note": "The initial Python/ctypes implementation timed out; it has been superseded by the compiled C++17/MPFI replay. The directed-endpoint-output build completed with exit status 0 and all S18.1 numerical assertions passed.",
     "analytic_short_time": {
       "status": "RETAINED_ANALYTIC_PROOF",
       "interval": "0<t<=0.0015",
@@ -68,15 +68,25 @@
       "status": "PASS",
       "implementation": "C++17 + MPFI 1.5.4 / MPFR 4.2.2 / GMP 6.3.0",
       "precision_bits": 256,
-      "source_sha256": "b4c41af8869fdff9bb518ecba14ca84efaa982e7f715e166f91ff86c45263b16",
-      "executable_sha256": "04abb449da1cd6f6fb789ca44e0a41e91e4301263426e4ec3e11658243ecc0ba",
-      "native_output_sha256": "ce0e3b441cc950446f438320401c97fb6cb2e2c21fd92ca1792407001981a3a6",
+      "source_sha256": "d616e60786a86d4f32bce02f048a91f256344ab93c6fb389dba6bb4fb5e09ccb",
+      "source_xz_sha256": "8cb0b8dfb5e528cc8d07fc340a66aee58b9eab99368c06fa3c4c51673f06eb1a",
+      "executable_sha256": "1533d9951025fc41a45b0d7a607f307f96db4da57e264f43f0034d7b6d188814",
+      "native_output_sha256": "95a966086cb859ad0b3a9556cc7b677f47cd1058822570dbacdbb3eb659b2761",
+      "native_output_xz_sha256": "4f196cb99270d8090e68ad52be4f66fdd249d75d659699e2354beeff1f8f338e",
+      "input_spec_sha256": "1861f3f752d588e65cc2e17fd1cb49b4c3816342b3e971d0cbfecab3974331ed",
+      "runtime_sha256": "2a3cecca16f4f9990ba643d7a86a3fb17252ec40df51929fc3b725ae5752f830",
       "exit_status": 0,
-      "elapsed_seconds": 43.75,
-      "max_rss_kib": 6644,
-      "numerical_archive_directory": "research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09/",
-      "archive_note": "Manifest, runtime record, README and build recipe are committed. C++ source and native stdout remain in the active container and their GitHub blob upload is pending."
+      "elapsed_seconds": 43.5,
+      "user_seconds": 43.42,
+      "max_rss_kib": 6636,
+      "endpoint_serialization": {
+        "lower": "MPFR_RNDD",
+        "upper": "MPFR_RNDU",
+        "decimal_digits": 72
+      },
+      "archive_directory": "research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09/",
+      "archive_note": "The complete C++ source is stored as a verified XZ stream reconstructed from 16 GitHub binary chunks under source_xz/. The native MPFI output is committed as native_output.txt.xz. input_parameters.json, runtime.txt, runtime_environment.txt, SHA256SUMS, build_and_run.sh and manifest.json are committed. The build script reconstructs, compiles, reruns, and compares native stdout byte-for-byte."
     }
   },
-  "scope": "S5/Q50 independently PASS; S18.1 numerical replay independently PASS with 256-bit C++/MPFI. The existing uniform analytic estimate covers 0<t<=0.0015. The source and native stdout fingerprints are recorded; their GitHub archival upload remains pending. No Arb/FLINT claim is made."
+  "scope": "S5/Q50 spectral-tail certificate: independent 256-bit MPFI PASS. S18.1 two-wall numerical replay: independent C++17/MPFI 256-bit PASS for the six compact blocks, pivot, suffix signs, compact Z scores and late contour remainders. The existing uniform analytic estimate covers 0<t<=0.0015. Source and native output are archived in the repository. No Arb/FLINT claim is made."
 }
