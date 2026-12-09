@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - revision/proof-closure-2026-12-08
+      - submission-readiness-review-2026-12-09
     paths:
       - "manuscript/robin_capture_crossings.tex"
       - "manuscript/robin_capture_crossings_supplement.tex"
