@@ -42,14 +42,22 @@
     "supplement_latex_errors": 0,
     "supplement_undefined_references": 0,
     "supplement_undefined_citations": 0,
-    "final_build_warnings": 0,
     "all_pdf_fonts_embedded": true,
     "visual_pages_inspected": [
       "supplement:25",
       "supplement:26",
       "supplement:27",
       "supplement:28"
-    ]
+    ],
+    "warnings": {
+      "main": 0,
+      "supplement": {
+        "overfull_hboxes": 5,
+        "underfull_hboxes": 3,
+        "hyperref_pdf_string": 1,
+        "locations": "Guide and earlier sections; none in S13 pages 25-28."
+      }
+    }
   },
   "s13_audit": {
     "report": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
