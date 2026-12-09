@@ -48,7 +48,6 @@
   },
   "interval_diagnostics": {
     "script_sha256": "0ac845b341338008992cf013001c9a54c80c168aec7ecf448cc8b2816c85b0ee",
-    "summary_sha256": "2949a24c1a8fca4776a853cdf9b123c9fa20216b2fbcb6cee7cd68302b5f9787",
     "point_precision_decimal_digits": 88,
     "interval_precision_decimal_digits": 82,
     "box_radius": "1e-58",
@@ -68,7 +67,7 @@
     "all_four_component_inclusions": true,
     "status": "PASS",
     "script_git_blob_sha1": "c97b11f7d1b47ba2bbec5e441157075642a92013",
-    "summary_git_blob_sha1": "0710603257f776edfedfff4013a7eb68b6772472"
+    "summary_git_blob_sha1": "9a3aaab01718e87888cbae3bb0fc73da21935572"
   },
   "physical_rank_bridge": {
     "W_lambda_lambda1_is_negative": true,
