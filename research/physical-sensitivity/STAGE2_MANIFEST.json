@@ -27,12 +27,12 @@
   },
   "numerical_protocol": {
     "crossing_time_elasticity_steps": [
-      5e-06,
-      2.5e-06
+      0.000005,
+      0.0000025
     ],
     "finite_time_elasticity_steps": [
       0.0001,
-      5e-05
+      0.00005
     ],
     "no_external_dataset": true,
     "operating_times": [
@@ -52,12 +52,12 @@
   },
   "outputs": {
     "ROBIN_STAGE2_SENSITIVITY_AUDIT.md": {
-      "bytes": 4194,
-      "sha256": "51837c02485a017c45f995c6964a4f0a10911139b940b6b7e84ed1adb3242f72"
+      "bytes": 4392,
+      "sha256": "7cfee0b42fe8d774525b2ad9ce7a8daf3c4d201912cc7bd20ec81835389077a0"
     },
     "SHA256SUMS": {
-      "bytes": 918,
-      "sha256": "b7b96332c9151559402da84065526171bcbd22c247382c0a32ff0471ac826546"
+      "bytes": 1119,
+      "sha256": "b30af16bba5d4d510dceca8c845e8d144b9d1c2af5fabc5c7b3167efa797880f"
     },
     "crossing_time_elasticities.csv": {
       "bytes": 1294,
@@ -82,6 +82,18 @@
     "sensitivity_results.json": {
       "bytes": 30692,
       "sha256": "93d0c013f98170fc379f6c184f49ade00d262e230dc8b8392483c762dea614c2"
+    },
+    "implicit_crossing_check.csv": {
+      "bytes": 1699,
+      "sha256": "e3ce731f45958dd276cd8793220d98407584ec58b68fde6910cf69adc0d2fed7"
+    },
+    "implicit_crossing_check.py": {
+      "bytes": 1336,
+      "sha256": "43eb4e0a583239d5a0ad8ac09c2472f82434c27b921421bfb9115802f7fb2fc9"
+    },
+    "implicit_crossing_check_output.txt": {
+      "bytes": 9765,
+      "sha256": "a43ad3f9f37610a53b6f6d2a650c9748fd5b76a4c17ef740e93029dfeaf07acd"
     }
   },
   "reference_branch": "submission-readiness-review-2026-12-09",
@@ -106,8 +118,8 @@
       0.5967649472020641
     ],
     "finite_time_elasticity_max_half_step_relative_difference": {
-      "left_share": 5.773756708598175e-07,
-      "total_capture": 5.560249927096955e-07
+      "left_share": 5.773756708598175e-7,
+      "total_capture": 5.560249927096955e-7
     },
     "root_capture_yields": [
       0.0011771135018991408,
