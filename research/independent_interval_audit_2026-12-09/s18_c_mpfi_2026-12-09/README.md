@@ -1,6 +1,6 @@
 # S18.1 independent C++/MPFI replay
 
-Status: **PASS** — 256-bit MPFI.
+Status: **numerical replay PASS** — 256-bit MPFI.
 
 - Parameter rectangle: (kappa_L,kappa_R) in [3.99999,4.00001]^2, with independent interval substitution at every occurrence.
 - Six compact time blocks: all 940 cells have strictly negative upper bounds for h_T' - h_X'.
@@ -11,4 +11,4 @@ Status: **PASS** — 256-bit MPFI.
 - Existing analytic short-time estimate on (0,0.0015] is retained.
 - Program exit status 0; elapsed time 43.75 s; maximum RSS 6644 KiB.
 
-The full source, native output, environment record and machine-readable manifest are in this directory. MPFI/MPFR/GMP was used; this is not an Arb/FLINT run.
+The machine-readable manifest, runtime record and build recipe are archived here. The 27.7 KB C++ source and 4.45 KB native stdout were generated and run in the active Linux container; their upload as GitHub blobs remains a separate archival action. The exact local SHA-256 fingerprints are in manifest.json. MPFI/MPFR/GMP was used; this is not an Arb/FLINT run.
