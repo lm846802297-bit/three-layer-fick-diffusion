@@ -20,8 +20,8 @@ cat \
   source_xz/part07.bin > s18_mpfi_replay_directed.cpp.xz
 xz -dc s18_mpfi_replay_directed.cpp.xz > s18_mpfi_replay_directed.cpp
 xz -dc native_output.txt.xz > native_output.txt
-sha256sum -c SHA256SUMS
 g++ -O3 -march=native -std=c++17 s18_mpfi_replay_directed.cpp -o s18_mpfi_replay_directed -L/usr/lib/x86_64-linux-gnu -Wl,-l:libmpfi.so.0 -Wl,-l:libmpfr.so.6 -lgmp
+sha256sum -c SHA256SUMS
 /usr/bin/time -v ./s18_mpfi_replay_directed > replay_output.txt 2> replay_time.txt
 cmp native_output.txt replay_output.txt
 test "$(tail -n 1 replay_output.txt)" = "S18_NUMERICAL_PASS"
