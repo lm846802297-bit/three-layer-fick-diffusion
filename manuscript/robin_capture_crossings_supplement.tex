@@ -3427,6 +3427,132 @@ The numerator was evaluated by centered parameter perturbations at the unperturb
 
 These calculations provide local numerical parameter sensitivities for the finite-three benchmark. They evaluate the response identities in Sections~\ref{supp:param-sensitivity} and~\ref{supp:spectral-sensitivity} at one parameter point; the tabulated finite differences are numerical benchmark data rather than interval-certified bounds over a parameter region. The source code, inputs, numerical outputs, and SHA-256 ledger are archived in the repository's \texttt{research/physical-sensitivity/} directory.
 
+
+\subsection{Hellmann--Feynman and Duhamel response formulas}
+\label{supp:hf-duhamel-response}
+
+The finite-time sensitivities in Section~\ref{supp:finite-three-sensitivity} can be separated into changes of the relaxation spectrum and changes of the modal capture weights. Let \(\phi_n\) be real \(L^2(0,1)\)-normalized eigenfunctions,
+\[
+\int_0^1\phi_n(x)^2\,dx=1,\qquad
+-(D\phi_n')'=\lambda_n\phi_n,
+\]
+with continuous eigenfunction and flux across each internal interface. Write
+\[
+q_n(z)=D_1\phi_n'(z^-)=D_2\phi_n'(z^+).
+\]
+For fixed interfaces, the quadratic-form Hellmann--Feynman identities are
+\[
+\boxed{
+\frac{\partial\lambda_n}{\partial D_i}
+=\int_{I_i}|\phi_n'(x)|^2\,dx,\quad
+\frac{\partial\lambda_n}{\partial\kappa_L}=|\phi_n(0)|^2,\quad
+\frac{\partial\lambda_n}{\partial\kappa_R}=|\phi_n(1)|^2.
+}
+\tag{S19.1}
+\]
+For the moving interface \(z\) between the first and second layers, the corresponding transmission shape derivative is
+\[
+\boxed{
+\frac{\partial\lambda_n}{\partial z}
+=q_n(z)^2\left(\frac1{D_2}-\frac1{D_1}\right).
+}
+\tag{S19.2}
+\]
+The signs and magnitudes follow directly from the energy density on the two sides of the moving interface. In particular, for \(D_1>D_2\), increasing the width of the first layer raises the eigenvalues.
+
+For the finite-three-crossing benchmark, the first three eigenvalue elasticities
+\[
+E_{\lambda_n,\theta_j}
+=\frac{\theta_j}{\lambda_n}
+\frac{\partial\lambda_n}{\partial\theta_j}
+\]
+are
+\[
+\begin{array}{c|rrr}
+\theta_j&E_{\lambda_1,\theta_j}&E_{\lambda_2,\theta_j}&E_{\lambda_3,\theta_j}\\ \hline
+D_1&1.84041\times10^{-4}&1.57894\times10^{-4}&7.19130\times10^{-5}\\
+D_2&0.263937&0.291361&0.323820\\
+D_3&0.289020&0.312352&0.379357\\
+z&0.126927&0.074483&0.007017\\
+\kappa_L&0.222101&0.250143&0.185030\\
+\kappa_R&0.224758&0.145987&0.111721
+\end{array}
+\tag{S19.3}
+\]
+The first-layer diffusivity has a very small effect on the first three relaxation rates in this benchmark. The middle- and right-layer diffusivities have substantially larger effects, and their relative influence grows across the first three modes. The interface-position elasticity decreases across these modes, so moving this interface predominantly shifts the slowest part of the spectrum. The values in (S19.3) were obtained from the quadratic-form identities and checked against centered finite differences of independently re-solved eigenvalues. Across the first twenty modes, the maximum relative discrepancy is \(1.84\times10^{-7}\) for \(D_1\), \(7.10\times10^{-10}\) for \(D_2\), \(3.36\times10^{-10}\) for \(D_3\), \(1.71\times10^{-9}\) for \(z\), \(4.63\times10^{-8}\) for \(\kappa_L\), and \(8.71\times10^{-10}\) for \(\kappa_R\).
+
+The response of the cumulative capture observables follows from Duhamel's formula. Let
+\[
+\mathcal A_\theta u=-(D_\theta u')'
+\]
+denote the positive Robin diffusion operator, defined through its quadratic form, and let \(G_\theta(t)=e^{-t\mathcal A_\theta}\). For a unit point source at \(x_0\), the left cumulative capture is
+\[
+A_L(t)=\kappa_L\int_0^t
+[G_\theta(s)\delta_{x_0}](0)\,ds.
+\]
+Differentiating the semigroup gives
+\[
+\partial_{\theta_j}G_\theta(s)
+=-\int_0^s
+G_\theta(s-u)(\partial_{\theta_j}\mathcal A_\theta)
+G_\theta(u)\,du,
+\]
+where the operator derivative is understood in the quadratic-form sense. Consequently,
+\[
+\begin{aligned}
+\partial_{\theta_j}A_L(t)
+={}&\mathbf 1_{\{\theta_j=\kappa_L\}}
+\int_0^t[G_\theta(s)\delta_{x_0}](0)\,ds\\
+&-\kappa_L\int_0^t ds\int_0^s du\,
+[G_\theta(s-u)(\partial_{\theta_j}\mathcal A_\theta)
+G_\theta(u)\delta_{x_0}](0).
+\end{aligned}
+\tag{S19.4}
+\]
+The right-capture formula is obtained by replacing \(0,\kappa_L\) with \(1,\kappa_R\). Thus Duhamel's identity propagates the same operator perturbation through the full transient capture history, rather than only through an individual eigenvalue.
+
+In the eigenbasis, define
+\[
+V_{mn}^{(j)}
+=\partial_{\theta_j}\mathfrak a_\theta[\phi_m,\phi_n],
+\qquad
+K_{mn}(t)=\int_0^t ds\int_0^s du\,
+e^{-\lambda_m(s-u)-\lambda_nu}.
+\]
+Then
+\[
+\begin{aligned}
+\partial_{\theta_j}A_L(t)
+={}&\mathbf 1_{\{\theta_j=\kappa_L\}}
+\sum_n\phi_n(0)\phi_n(x_0)
+\frac{1-e^{-\lambda_nt}}{\lambda_n}\\
+&-\kappa_L\sum_{m,n}
+\phi_m(0)V_{mn}^{(j)}\phi_n(x_0)K_{mn}(t).
+\end{aligned}
+\tag{S19.5}
+\]
+For a fixed layer diffusivity,
+\[
+V_{mn}^{(D_i)}
+=\int_{I_i}\phi_m'(x)\phi_n'(x)\,dx,
+\]
+and for the Robin parameters,
+\[
+V_{mn}^{(\kappa_L)}=\phi_m(0)\phi_n(0),\qquad
+V_{mn}^{(\kappa_R)}=\phi_m(1)\phi_n(1).
+\]
+The corresponding interface form derivative is the bilinear transmission shape derivative. Equations (S19.4)--(S19.5), together with
+\[
+\partial_{\theta_j}\mathcal C
+=\partial_{\theta_j}A_L+\partial_{\theta_j}A_R,\qquad
+\partial_{\theta_j}\Phi_L
+=\frac{\mathcal C\,\partial_{\theta_j}A_L
+-A_L\,\partial_{\theta_j}\mathcal C}{\mathcal C^2},
+\]
+give the analytic response of the two principal finite-time observables.
+
+As a numerical Duhamel check, the finite-mode double sum was evaluated with 500 modes and 512-point Gauss--Legendre quadrature in each layer, and compared with centered finite differences in which the spectrum was independently recomputed at each perturbed parameter. For the middle-layer diffusivity \(D_2\), the maximum relative discrepancy over \(t=0.03,0.1,0.7\) is \(7.0\times10^{-4}\) for \(\partial_{D_2}\mathcal C\) and \(1.64\times10^{-3}\) for \(\partial_{D_2}\Phi_L\). For the left Robin rate \(\kappa_L\), the corresponding discrepancies are \(4.1\times10^{-3}\) and \(4.93\times10^{-4}\). These checks independently connect the operator-level Duhamel formula to the finite-time capture observables used in the main text. The eigenvalue derivatives in (S19.1)--(S19.3) were checked separately for all six parameters as described above.
+
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
