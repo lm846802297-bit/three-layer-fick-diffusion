@@ -1,17 +1,17 @@
 {
-  "artifact": "Robin diffusion proof-review revision build",
+  "artifact": "Robin diffusion proof-review revision and clean LaTeX build",
   "date": "2026-12-09",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "submission-readiness-review-2026-12-09",
-  "source_commit": "959ceed59ce3b241ceafbb461485c32debba4d79",
+  "source_commit": "7b946458c4e7ccea75441620bd03bf36c73474a6",
   "git_blob_ids": {
-    "main_tex": "e44e904a74335f5d20d1a6cf8e4623d629b6dd4d",
-    "supplement_tex": "fcc0e132b91d4f856069b53a743df5f0d45607ba",
+    "main_tex": "cf60595c7bcc9230d768b65003270f476e5759a3",
+    "supplement_tex": "dd4f87e2fae92392fbcb818fd790074390f65cc8",
     "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
   },
   "source_sha256": {
-    "main_tex": "97c15d5c8aab636683ef352c884801c9c54a0837487ebbbd57332b56de9f2326",
-    "supplement_tex": "5f761ccd9a5dbf51b6c0e95aeccd9538e9ce2cfcb6bf93195fbeea30ba9c6f50",
+    "main_tex": "76f3caa096c2191ad5afff15adf9c5ded0392fd5f1eec724cf50106a8821f040",
+    "supplement_tex": "90a0b9222860dbd48a8edc290d6571c8c5c31ab2cc267ef787b5f79fb7120285",
     "bibliography": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
   },
   "build_environment": {
@@ -24,14 +24,14 @@
     "main_pdf": {
       "pages": 21,
       "page_size": "A4",
-      "bytes": 333866,
-      "sha256": "3fa5d33b296323b4a2d62853c68045e5c59276fce05096dd793fe832bf4e7443"
+      "bytes": 390575,
+      "sha256": "992fc21503645af53c8d71877c87a25758a0c602247d7ea186b5cd8a723fe4ca"
     },
     "supplement_pdf": {
-      "pages": 40,
+      "pages": 41,
       "page_size": "A4",
-      "bytes": 450305,
-      "sha256": "035db4b7ebeec59050dc2ce6c20d5596693f1ae476a0d561c61e294d8ac71038"
+      "bytes": 522196,
+      "sha256": "65edd35c75dd54aae00f79e75cfe5e7d06003b1d0bfc5a7d1807ca50492d53dd"
     },
     "main_latex_errors": 0,
     "main_undefined_references": 0,
@@ -39,34 +39,35 @@
     "supplement_latex_errors": 0,
     "supplement_undefined_references": 0,
     "supplement_undefined_citations": 0,
+    "main_warnings": 0,
     "supplement_warnings": {
       "overfull_hboxes": 5,
       "underfull_hboxes": 3,
       "hyperref_pdf_string": 1,
-      "locations": "Guide and earlier sections; no new warnings in revised S5, S8.1, S11.1, S13, S18, or S18.1."
+      "locations": "Guide and earlier sections; no warnings in the new S18.1 pivot lemma."
     },
     "all_fonts_embedded": true,
     "visual_pages_inspected": [
-      "main:3-4",
-      "supplement:8-10",
-      "supplement:34-36",
-      "supplement:39"
+      "supplement:39",
+      "supplement:40"
     ]
   },
   "mathematical_changes": [
-    "S5 strict positivity of f_Z(t) for all t>0 from the shifted-rate Bernoulli-exponential representation Z=sum B_i E_i; rates rho_i=R_i-lambda_2 and sigma_i=L_i-lambda_2; R_i<L_i from S18.1; second Borel-Cantelli.",
-    "Proposition 2.1 and Theorem 6.3 explicitly count distinct zero locations, not total multiplicity.",
-    "Theorem 8.1 states Delta_cap(0)=0 and regularity assumptions; proof records the double zero at the origin before generalized Rolle.",
-    "S18 short-time bounds derived from the uniform saddle estimates in S18.1.",
-    "S2.2 U_T(q) uses mathsf Y_L(q^2)/mathsf W(q^2).",
-    "Residual v in right-wall reflection factor replaced by r_3.",
-    "S8.3 delta_crit includes the factor 2 at the stationary point.",
-    "Internal correction-history language removed."
+    "S5 strict positivity f_Z(t)>0 for every t>0 proved from the correctly shifted Bernoulli-exponential representation with rates rho_i=R_i-lambda_2 and sigma_i=L_i-lambda_2; all-order R_i<L_i comes from S18.1.",
+    "S5 density proof uses finite expectation, divergent activation probabilities, second Borel-Cantelli, and a one-exponential convolution lower bound.",
+    "Proposition 2.1 and Theorem 6.3 explicitly count distinct zero locations rather than total multiplicity.",
+    "Theorem 8.1 states Delta_cap(0)=0 and analyticity/regularity needed for generalized Rolle with multiplicities; proof makes the double zero at the origin explicit.",
+    "S18 short-time estimates are derived from the uniform saddle bounds.",
+    "S18.1 now contains Lemma S18.1 (Late-time pivot criterion), proving P>0 implies q_T<q_X and then h_T'<h_X' for t>=0.070.",
+    "The pivot proof uses q_X=F_X''/F_X, monotonicity from f_X'<0<f_X'', the conditional-delay convolution identity, and the score bounds -95<ell_Z<-85.",
+    "The MPFI pivot lower bound remains P>64.1548255525; no numerical recalculation was performed.",
+    "S2.2 U_T(q) uses mathsf Y_L(q^2)/mathsf W(q^2); v reflection-factor remnants replaced by r_3; S8.3 stationary delta_crit includes factor 2.",
+    "Internal correction-history wording removed."
   ],
-  "open_major_issue": {
-    "status": "OPEN",
-    "item": "S18.1 pivot criterion",
-    "detail": "S18.1 still invokes a pivot criterion after the positive pivot integral and late-time score bounds, but the manuscript has no formal lemma and analytical derivation connecting those bounds to h_T'(t)<h_X'(t) for t>=0.070. No substitute proof is asserted. This remains a blocking mathematical acceptance item."
-  },
-  "scope": "Textual and analytical proof-interface revisions only. No new spectral roots, residues, parameter scans, or MPFI numerical certificates were computed."
+  "open_major_issue": null,
+  "remaining_review_items": [
+    "Check the final bibliography and exact manuscript-source snapshot in PR review.",
+    "Decide whether to deposit the source and numerical archive to Zenodo for a DOI, according to target-journal requirements."
+  ],
+  "scope": "Analytical proof closure and text corrections only. No new spectral roots, residues, parameter scans, or MPFI numerical certificates were computed."
 }
