@@ -28,12 +28,13 @@ S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation t
 S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
 S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensitivity, static-tie geometry, and spectral sensitivities. \\
 S18 & Section 8 & Certified one-dimensional right-wall reactivity slice and one--two crossing transition. \\
+S18.1 & Section 8 & Uniform extension to an independent two-wall Robin parameter rectangle. \\
 S19 & Entire article & Summary of the numerical verification underlying the main results. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent\textbf{Reading convention.} The labels S1, \ldots, S19 are supplementary section numbers. References from the main article identify the location of the corresponding derivation or certificate. These sections support the numbered propositions and theorems in the main article; they are not a second, independent paper.
+\noindent\textbf{Reading convention.} The labels S1, \ldots, S19 are supplementary section numbers; S18.1 is the two-wall parameter-box subsection of S18. References from the main article identify the location of the corresponding derivation or certificate. These sections support the numbered propositions and theorems in the main article; they are not a second, independent paper.
 
 
 \section{Half-interval spectra and transfer determinants}
@@ -2376,6 +2377,231 @@ The interval calculation uses 40-digit arithmetic for the filtered-ratio shape c
 The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
 
 
+
+\subsection{Uniform independent two-wall parameter box}
+\label{supp:two-wall-box}
+
+Keep the layer widths, diffusivities, and release point fixed at
+\[
+(w_1,w_2,w_3)=\left(\frac{25}{66},\frac{4}{33},\frac12\right),
+\qquad
+(D_1,D_2,D_3)=\left(25,\frac14,1\right),
+\qquad x_0=\frac12.
+\]
+The corresponding optical lengths are \(5/66,8/33,1/2\). Let the two reactive-wall parameters vary independently over
+\[
+\boxed{
+(\kappa_L,\kappa_R)\in[3.99999,4.00001]^2.
+}
+\]
+For each pair, let \(F_X,F_T\) be the two tilted suffix CDFs, set
+\[
+h_X=(\log F_X)',\qquad h_T=(\log F_T)',
+\]
+and use \(c=\lambda_2\), \(a=L_1\), and \(b=R_1\) for that geometry. We prove
+\[
+\boxed{h_T'(t)<h_X'(t)\qquad(t>0)}
+\]
+uniformly over the full product rectangle.
+
+\paragraph{Uniform spectral ordering and the positive-delay decomposition.}
+For \(i\ge2\), let \(L_i\) and \(R_i\) denote the left and right half-interval eigenvalues. The right Robin phase equation gives
+\[
+(2i-1)\pi<\sqrt{R_i}<2i\pi.
+\]
+The unwrapped left phase can be written
+\[
+\theta_L(k)=\frac{8k}{33}
++\operatorname{arg}_{\rm lift}\!\left(\cos v+10\,\mathrm i\sin v\right),
+\qquad
+v=\frac{5k}{66}-\arctan\!\left(\frac{\kappa_L}{5k}\right).
+\]
+The scalar product of \((\cos v,\sin v)\) and
+\((\cos v,10\sin v)\) is strictly positive, so the lifted argument differs from \(v\) by less than \(\pi/2\) in absolute value. It follows that, for \(i\ge3\),
+\[
+\theta_L(\sqrt{R_i})
+<
+\frac{7i\pi}{11}+\frac{\pi}{2}
+<
+\left(i-\frac12\right)\pi.
+\]
+The left phase is strictly increasing and its \(i\)-th crossing is
+\((i-\tfrac12)\pi\). For \(i=2\), the interval phase enclosure at
+\(\sqrt{110}\) gives \(\theta_L(\sqrt{110})<3\pi/2\), while
+\(\sqrt{R_2}<\sqrt{110}\). Thus
+\[
+R_i<L_i,\qquad i\ge2.
+\]
+The first-mode enclosures retain
+\[
+\lambda_1<a<c<b<\lambda_3.
+\]
+
+For each \(i\ge2\), the first left mode and the first \(i\) right modes give an \((i+1)\)-dimensional trial space for the full operator. The min--max principle therefore yields
+\[
+\boxed{\lambda_{i+1}\le R_i,\qquad i\ge2.}
+\]
+Consequently, each factor in the delay quotient has the probability-mixture representation
+\[
+\frac{1+s/R_i}{1+s/\lambda_{i+1}}
+=
+\frac{\lambda_{i+1}}{R_i}
++
+\left(1-\frac{\lambda_{i+1}}{R_i}\right)
+\frac{\lambda_{i+1}}{s+\lambda_{i+1}}.
+\]
+It is the Laplace transform of \(B_iE_i\), where
+\[
+\mathbb P(B_i=1)=1-\frac{\lambda_{i+1}}{R_i},
+\qquad E_i\sim{\rm Exp}(\lambda_{i+1}),
+\]
+with independent factors. Each atom--exponential mixture has a log-concave CDF
+\(1-qe^{-\omega t}\) on \(t\ge0\). The convex generalized-inverse representation and the Prékopa marginal theorem preserve log-concavity under summation; quadratic eigenvalue growth permits passage to the infinite sum. Hence \(F_X\) is log-concave and \(h_X\) is decreasing. The ordered delay factors give an independent nonnegative \(Z\) with
+\[
+T\overset d=X+Z.
+\]
+Conditioning on \(Z\) then gives \(h_T(t)\ge h_X(t)\), the reverse-hazard ordering used in the pivot estimate.
+
+\paragraph{Uniform short-time estimate.}
+The saddle representation
+\[
+F_W(t)=C_W e^{ct-d_W^2/(4t)}t^{-1/2}J_W(t),
+\qquad d_X=\frac7{22},\quad d_T=\frac12,
+\]
+has a normalized analytic transfer factor satisfying
+\[
+\left|\frac{A(q)}{A_\infty}-1\right|
+<
+\frac{8}{\operatorname{Re}q},
+\qquad \operatorname{Re}q\ge50,
+\]
+uniformly over the two-wall rectangle. The Gaussian and Cauchy derivative estimates give
+\[
+\left|\frac{J_W'}{J_W}\right|<\frac{40}{xt},
+\qquad
+\left|\frac{J_W''}{J_W}\right|<\frac{270}{xt^2},
+\qquad x=\frac{d_W}{2t}>100.
+\]
+The common \(1/(2t^2)\) terms cancel in the difference of logarithmic curvatures. The resulting endpoint estimate is
+\[
+\boxed{
+h_X'(t)-h_T'(t)>\frac{0.067}{t^3},
+\qquad 0<t\le0.0015.
+}
+\]
+
+\paragraph{Six compact time blocks.}
+On \([0.0015,0.070]\), the two geometries were independently enclosed with 256-bit MPFI arithmetic. Each time cell uses a fifth-degree Taylor enclosure, a fixed contour for each geometry, and the full interval \([3.99999,4.00001]\) at every occurrence of each wall parameter. The table reports the maximum outward upper bound for \(h_T'-h_X'\) over all cells in the indicated block:
+\[
+\begin{array}{c|c|c|r}
+\text{time interval}&Q_X&Q_T&
+\text{upper bound for }h_T'-h_X'\\
+\hline
+[0.0015,0.002]&91&143&-8.043126316186999\times10^6\\
+[0.002,0.003]&65&102&-2.597934814332389\times10^6\\
+[0.003,0.005]&41&64&-5.749774631574028\times10^5\\
+[0.005,0.015]&22&32&-2.145309429999251\times10^4\\
+[0.015,0.035]&9&12&-1.462569693764729\times10^3\\
+[0.035,0.070]&7&8&-1.379164665513073\times10^2
+\end{array}
+\]
+The largest of these six upper bounds is still strictly negative. Thus
+\[
+h_T'(t)-h_X'(t)<-137.9164665513<0,
+\qquad 0.0015\le t\le0.070.
+\]
+
+\paragraph{Pivot integral and suffix derivative signs.}
+Put
+\[
+m=\frac{F_X''(0.070)}{F_X(0.070)}<0,
+\qquad \varepsilon=0.035,\qquad t_0=0.070.
+\]
+The pivot certificate uses the positive-part integral
+\[
+\mathcal P=
+-E_0+
+\int_{0.0015}^{0.035}
+\left[
+e^{85v}\bigl(mF_X(v)-F_X''(v)\bigr)_+
+-
+e^{95v}\bigl(F_X''(v)-mF_X(v)\bigr)_+
+\right]\,dv,
+\]
+where \(E_0\) is the outward upper bound for the omitted origin slice. The three interval subintegrals and the origin bound give
+\[
+\boxed{\mathcal P_{\rm MPFI}>64.1548255525>0.}
+\]
+The same replay establishes the suffix derivative signs
+\[
+\begin{array}{c|c|c}
+\text{time interval}&\sup f_X'&\inf f_X''\\
+\hline
+[0.035,0.070]&-97.7332515058&3759.6777215046\\
+[0.070,0.100]&-29.8944230405&1070.0846726743
+\end{array}
+\]
+so \(f_X'<0<f_X''\) on \([0.035,0.100]\).
+
+For the delay density, the compact contour calculation directly encloses the score combinations:
+\[
+\sup_{[0.035,0.070]}(f_Z'+85f_Z)
+<
+-0.7927639604,
+\qquad
+\inf_{[0.035,0.070]}(f_Z'+95f_Z)
+>
+2.2742554923.
+\]
+These inequalities are applied to the combinations themselves.
+
+\paragraph{Late-time contour remainders.}
+The second right-half eigenvalue gives the remaining delay pole rate
+\[
+\rho_2=R_2-\lambda_2
+\in
+[87.70849354090745,\;87.70859911073415]
+\subset(85,95).
+\]
+The shifted first-pair contour has relative remainder ratios
+\[
+\mathcal E_2\in[0.05862985,0.05916616],
+\qquad
+\mathcal E_3\in[0.84940509,0.85150497],
+\]
+for the first and second density derivatives of \(X\), respectively. The late \(Z\)-contour gives
+\[
+\mathcal R_{85}<0.052172,
+\qquad
+\mathcal R_{95}<0.018871.
+\]
+All four ratios are strictly below one. They close the first-pole estimates for
+\(f_X'<0<f_X''\) on \([0.100,\infty)\) and the score signs
+\[
+f_Z'+85f_Z<0<f_Z'+95f_Z,
+\qquad t\ge0.070.
+\]
+Together with the compact score enclosure, these bounds give the parameter-uniform late-time hypotheses of the pivot criterion. Since \(\mathcal P>0\), that criterion yields
+\[
+h_T'(t)<h_X'(t),\qquad t\ge0.070.
+\]
+
+Combining the analytic origin estimate, the six compact time blocks, and the positive pivot integral proves
+\[
+\boxed{
+h_T'(t)<h_X'(t)
+\quad\text{for every }t>0,\qquad
+(\kappa_L,\kappa_R)\in[3.99999,4.00001]^2.
+}
+\]
+
+\paragraph{Independent MPFI provenance.}
+The numerical replay is a C++17 implementation using MPFI 1.5.4,
+MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The run completed with exit status zero in 43.75 seconds on the recorded Linux environment. The exact source, input, build command, environment, native output, and SHA-256 manifest are archived at
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/revision/proof-closure-2026-12-08/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
+The verifier is an MPFI/MPFR/GMP implementation; the reported run is not an Arb/FLINT run.
+
+
 \section{Numerical verification}
 \label{supp:numerical-verification}
 
@@ -2403,11 +2629,14 @@ Late-pair construction
 Late-triple construction
 & Krawczyk rank certificate and weighted three-mode tail
 & Three late crossings beyond any prescribed time\\
+Independent two-wall box
+& 256-bit C++/MPFI interval replay and uniform analytic endpoint estimate
+& \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The detailed derivations are given in Sections S1--S18.
+The detailed derivations and certificates are given in Sections S1--S18.1.
 
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
