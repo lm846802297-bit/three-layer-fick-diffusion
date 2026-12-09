@@ -1,0 +1,10 @@
+{
+  "benchmark":"finite_three_crossings",
+  "D1":625.0,"D2":0.8264462809917356,"D3":1.0,
+  "z":0.0868,"kappa_L":6.5,"kappa_R":6.5,
+  "source_location":0.5,"mode_count":500,
+  "gauss_legendre_points_per_layer":512,
+  "finite_difference_relative_step":0.00002,
+  "operating_times":[0.03,0.1,0.7],
+  "random_seed":null,"external_data":false
+}
