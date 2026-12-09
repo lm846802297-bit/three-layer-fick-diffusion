@@ -3,8 +3,8 @@
 **Date:** 2026-12-09  
 **Repository:** lm846802297-bit/three-layer-fick-diffusion  
 **Branch:** submission-readiness-review-2026-12-09  
-**Supplement source blob after revision:** 6a1e9c582693995d5d9e5aafd86d4f302edb321a  
-**Revision commit:** ecc814e45119064cdb1694f1ab634592d71687f2  
+**Supplement source blob after revision:** 0b3e410b9d8d027e8c3a135c9b16258159f5c482  
+**Revision commit:** de2a51cb28d11959df62798f096bdcaeff52952f  
 **Scope:** analytical audit of necessity, prescribed-zero construction, local upper bound, and verification of the abstract spectral hypotheses for the three-layer physical family. No new spectral scan or numerical root calculation was performed.
 
 ## 1. Normalized theorem
@@ -171,6 +171,7 @@ The sign changes in the last two coordinates preserve the rank-three result prov
 - Eigenvalue/coefficient regularity and finite spectral gaps: **verified locally**.
 - Physical rank condition: **inherited from S11**.
 - New numerical calculation: **none**.
-- Supplementary LaTeX/CI check: **Central CI PR Signal run #93, success**.
+- Supplementary cross-reference audit: the external main-text theorem label was replaced by a stable textual reference to Section 2.
+- Final build: **Central CI run #161, success**; 21-page main manuscript, 46-page supplement, zero unresolved references/citations, PDF text validation passed.
 
-The revised supplement is in the existing PR branch. main remains unchanged. The next independent task is a final consistency pass across the main-text theorem statement and the S12/S11/S13 cross-references; no further S12 numerical scan is required.
+The revised supplement is in the existing PR branch. main remains unchanged. The S12 theorem hypotheses, physical coefficient map, and final cross-references are aligned; no further S12 numerical scan is required.
