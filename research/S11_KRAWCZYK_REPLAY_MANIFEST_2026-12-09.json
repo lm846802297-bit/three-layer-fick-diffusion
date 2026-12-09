@@ -42,7 +42,9 @@
     "maximum_resident_set_kib": 126736,
     "stdout_sha256": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641",
     "stdout_matches_archived_output_byte_for_byte": true,
-    "resource_log_sha256": "c8e9a0bd8d44a4b0238ee5cdb3bafa22fcca678d6ddd66ee25e2c35c16e29f2b"
+    "resource_log_sha256": "c8e9a0bd8d44a4b0238ee5cdb3bafa22fcca678d6ddd66ee25e2c35c16e29f2b",
+    "resource_log_git_blob_sha1": "6657e9ae99a3c23675362a7200579f1d0206ac80",
+    "stdout_git_blob_sha1": "2d544f0be17a0d046a0f27dabc6693f49e71e204"
   },
   "interval_diagnostics": {
     "script_sha256": "0ac845b341338008992cf013001c9a54c80c168aec7ecf448cc8b2816c85b0ee",
@@ -50,7 +52,12 @@
     "point_precision_decimal_digits": 88,
     "interval_precision_decimal_digits": 82,
     "box_radius": "1e-58",
-    "variables": ["h", "kappa", "lambda_1", "lambda_2"],
+    "variables": [
+      "h",
+      "kappa",
+      "lambda_1",
+      "lambda_2"
+    ],
     "det_point_jacobian": "0.01962870903264475670026974312172287528660988777443498690008816164777608",
     "condition_number_2": "2469.6858366317861703262612282368151002590664857735",
     "condition_number_infinity": "1565.7019416186936878545493634772828393826150758283",
@@ -59,7 +66,9 @@
     "half_radius": "5e-59",
     "maximum_absolute_krawczyk_displacement": "<3.610703e-80",
     "all_four_component_inclusions": true,
-    "status": "PASS"
+    "status": "PASS",
+    "script_git_blob_sha1": "c97b11f7d1b47ba2bbec5e441157075642a92013",
+    "summary_git_blob_sha1": "0710603257f776edfedfff4013a7eb68b6772472"
   },
   "physical_rank_bridge": {
     "W_lambda_lambda1_is_negative": true,
