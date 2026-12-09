@@ -85,8 +85,80 @@
         "decimal_digits": 72
       },
       "archive_directory": "research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09/",
-      "archive_note": "The complete C++ source is stored as a verified XZ stream reconstructed from 16 GitHub binary chunks under source_xz/. The native MPFI output is committed as native_output.txt.xz. input_parameters.json, runtime.txt, runtime_environment.txt, SHA256SUMS, build_and_run.sh and manifest.json are committed. The build script reconstructs, compiles, reruns, and compares native stdout byte-for-byte."
+      "archive_note": "The complete C++ source is stored as a verified XZ stream reconstructed from 16 GitHub binary chunks under source_xz/. The native MPFI output is committed as native_output.txt.xz. input_parameters.json, runtime.txt, runtime_environment.txt, SHA256SUMS, build_and_run.sh and manifest.json are committed. The build script reconstructs, compiles, reruns, and compares native stdout byte-for-byte.",
+      "clean_replay": {
+        "status": "PASS",
+        "source_commit": "b8194bc1cdacf3de44e0643b6b82cd9613780a83",
+        "source_sha256": "d616e60786a86d4f32bce02f048a91f256344ab93c6fb389dba6bb4fb5e09ccb",
+        "executable_sha256": "135f852e9bd4de2aacce8083a3b77fe5c6331fa74c5a2073aa8616490161b153",
+        "native_output_sha256": "95a966086cb859ad0b3a9556cc7b677f47cd1058822570dbacdbb3eb659b2761",
+        "byte_for_byte_match_with_committed_native_output": true,
+        "exit_status": 0,
+        "compile_elapsed_seconds": 4.34,
+        "run_elapsed_seconds": 43.5,
+        "run_user_seconds": 43.39,
+        "max_rss_kib": 6656,
+        "environment": "Debian GNU/Linux 13, Linux 6.18.64 x86_64, AMD EPYC 9V74, g++ 14.2.0, MPFI 1.5.4, MPFR 4.2.2, GMP 6.3.0."
+      }
     }
   },
-  "scope": "S5/Q50 spectral-tail certificate: independent 256-bit MPFI PASS. S18.1 two-wall numerical replay: independent C++17/MPFI 256-bit PASS for the six compact blocks, pivot, suffix signs, compact Z scores and late contour remainders. The existing uniform analytic estimate covers 0<t<=0.0015. Source and native output are archived in the repository. No Arb/FLINT claim is made."
+  "scope": "S5/Q50 spectral-tail certificate: independent 256-bit MPFI PASS. S18.1 two-wall numerical replay: independent C++17/MPFI 256-bit PASS, including all six compact blocks, pivot, suffix signs, compact Z scores and late contour remainders; clean recompilation reproduces the archived native output byte-for-byte. The existing uniform analytic estimate covers 0<t<=0.0015. The 20-page main manuscript and 40-page supplementary material have been rebuilt from exact GitHub source blobs with zero LaTeX errors or unresolved references/citations. No Arb/FLINT claim is made.",
+  "latex_build": {
+    "status": "PASS",
+    "source_commit": "b8194bc1cdacf3de44e0643b6b82cd9613780a83",
+    "source_git_blob_ids": {
+      "main_tex": "3f43d6e43ec834cf7e4df64397ebee3c1643d116",
+      "supplement_tex": "52e84e456841b8c3bc55d59441f5015803fc2ae9",
+      "bibliography": "79f8f80b9cce902b437e4f0c44e92317d6c4dd3b"
+    },
+    "source_sha256": {
+      "main_tex": "da18593444f9eb155a1cd25a55a0dc84181f8023e84a0214ccf891073942796c",
+      "supplement_tex": "26031b30225f23727d0e230e79c77482e15a3209b74396cfe3e9dfa8ee46d16f",
+      "bibliography": "13f2f589f0364497ffc92601b046ec3bca07c102a7e6a395d744dd8e3018cb55"
+    },
+    "engine": "pdfTeX / TeX Live 2025-dev, latexmk 4.86, BibTeX 0.99d",
+    "main_pdf": {
+      "pages": 20,
+      "bytes": 314765,
+      "sha256": "390c48e843fa4aa7a4ef008bbae2e070542eed87698aa39c0973116ca5b139fb"
+    },
+    "supplement_pdf": {
+      "pages": 40,
+      "bytes": 456615,
+      "sha256": "7ba2783f84cc5fe93d4ad3c3a24b90f95c4d92418687b96cf843ee5fcae1cf17"
+    },
+    "errors": 0,
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "multiply_defined_labels": 0,
+    "main_overfull_hboxes": 0,
+    "main_underfull_hboxes": 0,
+    "supplement_overfull_hboxes": 5,
+    "supplement_underfull_hboxes": 3,
+    "supplement_hyperref_pdf_string_warnings": 1,
+    "warning_scope": "All warnings are in the guide or earlier supplementary sections; none occurs in S18.1 or S19.",
+    "extracted_pdf_unresolved_markers": 0,
+    "visually_inspected_pages": {
+      "main": [
+        13,
+        14
+      ],
+      "supplement": [
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    "provenance_file": "research/ROBIN_FINAL_S18_1_BUILD_MANIFEST_2026-12-09.json"
+  },
+  "repository_status": {
+    "pr": 34,
+    "state": "open",
+    "branch": "revision/proof-closure-2026-12-08",
+    "head_sha": "22cccc58d27b040ea54d8dd97ee41b9ecb31c9d9",
+    "merged": false,
+    "main_unchanged": true,
+    "note": "No merge to main has been performed."
+  }
 }
