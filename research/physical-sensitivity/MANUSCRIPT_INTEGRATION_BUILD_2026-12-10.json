@@ -1,0 +1,73 @@
+{
+  "artifact": "Robin diffusion manuscript integration build after physical parameter sensitivity insertion",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "submission-readiness-review-2026-12-09",
+  "source_commit": "2fceb849dff8c91e417f07e6fb8928bbc3d39b05",
+  "paper_changes": {
+    "main": "Added subsection 13.3, A finite-three-crossing benchmark for parameter control, with a six-parameter finite-time elasticity table, three crossing-stage yields, and the third-crossing diffusivity sensitivity.",
+    "supplement": "Added S19.1 with complete finite-time and crossing-time sensitivity tables, spectral reconstruction method, convergence protocol, and independent implicit-function check."
+  },
+  "source_files": {
+    "robin_capture_crossings.tex": {
+      "bytes": 66034,
+      "sha256": "3ad7094fa67bd7154f517a837d57a49a15f14ae86ca9b7ac23c05d1af818f0d3",
+      "git_blob_sha1": "57af4d74b88444428ca25093325525a1b5278159"
+    },
+    "robin_capture_crossings_supplement.tex": {
+      "bytes": 126672,
+      "sha256": "3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49",
+      "git_blob_sha1": "094f582d74bebee9a08a33b0b71fe5805869a599"
+    },
+    "robin_capture_crossings.bib": {
+      "bytes": 4557,
+      "sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e",
+      "git_blob_sha1": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
+    }
+  },
+  "build_environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "pdftex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "latexmk": "4.86",
+    "bibtex": "/usr/bin/bibtex.original (temporary PATH shim)",
+    "build_order": [
+      "robin_capture_crossings_supplement.tex",
+      "robin_capture_crossings.tex"
+    ]
+  },
+  "build_results": {
+    "main_pages": 22,
+    "supplement_pages": 48,
+    "latex_errors": 0,
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "all_pdf_fonts_embedded": true,
+    "main_overfull_hboxes": 0,
+    "supplement_overfull_hboxes": 5,
+    "supplement_underfull_hboxes": 3,
+    "supplement_hyperref_pdf_string_warning": 1
+  },
+  "artifacts": {
+    "robin_capture_crossings.pdf": {
+      "bytes": 357975,
+      "sha256": "6839080d96bff8d47f7edd4c7ce8ad094aee9944672240522fdfdb70e3ed529f"
+    },
+    "robin_capture_crossings_supplement.pdf": {
+      "bytes": 501764,
+      "sha256": "8fe042b30e72a0de5b3be3ac55c6c7bb09b869c6176a64deb4a54b98b021c458"
+    },
+    "main_build.log": {
+      "bytes": 7624,
+      "sha256": "8a8e6961c68c56b41843a865aa82c67ebfa3146c99e2ad0ec926e158775f47fb"
+    },
+    "supplement_build.log": {
+      "bytes": 9369,
+      "sha256": "6266667be97b6fcc05b358be9b598b4441c6159ec88d14741d6bc94a259e63e4"
+    }
+  },
+  "status": "LOCAL BUILD PASS; exact source Git blob IDs match the manuscript files archived on the PR branch."
+}
