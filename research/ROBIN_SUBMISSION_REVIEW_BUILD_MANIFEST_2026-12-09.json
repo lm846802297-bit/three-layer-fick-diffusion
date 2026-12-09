@@ -98,7 +98,7 @@
       "reported_result": "PASS Krawczyk and nonsingular Jacobian, radius 1.0e-58",
       "method": "mpmath 88-digit point arithmetic, 82-digit interval arithmetic, interval automatic differentiation; row-sum norm of I-YJ(X) < 1e-3 and Krawczyk image contained in the half-radius box.",
       "independent_interval_replay": "PERFORMED_AND_ARCHIVED",
-      "provenance_gap": "Closed: exact source fingerprints, local runtime logs, interval diagnostic script, Jacobian/preconditioner data, Krawczyk image displacement, and physical transverse derivative are archived."
+      "provenance_gap": "Closed: exact source fingerprints, runtime logs, interval diagnostic script, interval Jacobian and preconditioner data, Krawczyk displacement intervals, and physical transverse derivative are archived."
     },
     "status": "ANALYTICALLY_CLOSED_AND_INDEPENDENT_INTERVAL_REPLAY_PASS",
     "independent_interval_replay": {
@@ -182,6 +182,5 @@
     "modal_residue_derivative_bound": "PASS",
     "two_layer_uniform_tail_obstruction": "PASS",
     "status": "PASS"
-  },
-  "branch_head_at_manifest": "archive-commit-after-manifest-update"
+  }
 }
