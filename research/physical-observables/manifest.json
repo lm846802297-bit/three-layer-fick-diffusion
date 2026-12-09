@@ -63,8 +63,8 @@
   },
   "downloadable_archive": {
     "filename": "robin_physical_observables_stage1_2026-12-10.zip",
-    "sha256": "bb6552fa5ddf947368b322fcd7e11e043df158f2719d417ca632d11b277af8d2",
-    "contents": "Report, portable Python script, run output, full 500-mode CSV time series, compact summary CSV, SVG figures, PNG previews, and manifest."
+    "sha256": "65121394069e95071854738767a43615f12491d8bf8f0fedce8c30e58ddc1759",
+    "contents": "Complete package: report, portable Python script, run output, full 500-mode CSV time series, compact summary CSV, SVG figures, PNG previews, generated manifest, and SHA256SUMS."
   },
   "github_archived_files": [
     "research/physical-observables/PHYSICAL_OBSERVABLES_RECONSTRUCTION_2026-12-10.md",
