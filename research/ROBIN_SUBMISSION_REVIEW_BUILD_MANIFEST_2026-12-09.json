@@ -1,0 +1,50 @@
+{
+  "artifact": "Robin diffusion submission-readiness revision and clean LaTeX build",
+  "date": "2026-12-09",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "submission-readiness-review-2026-12-09",
+  "source_commit": "66d6b37829e8fadeca0143e798920176db43321e",
+  "manuscript_git_blob_ids": {
+    "main_tex": "fbabf20198892e34ac1dbe32599afbcfd83ed6bc",
+    "supplement_tex": "2104c399b4935fc46cead5bf106c8ccb091e01dd",
+    "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
+  },
+  "source_sha256": {
+    "robin_capture_crossings.tex": "1ec9f89b9db2f5336354d0e6b0eb309245b71fab5d808835d1e804eda00b98d6",
+    "robin_capture_crossings_supplement.tex": "343f270fff4c0b9b7e14010538d09749660dabe2b21829076351fb6e8af1f819",
+    "robin_capture_crossings.bib": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+  },
+  "build": {
+    "engine": "pdfTeX 3.141592653-2.6-1.40.26; TeX Live 2025/dev/Debian",
+    "latexmk": "4.86",
+    "bibtex": "0.99d via /usr/bin/bibtex.original PATH shim",
+    "main_pdf": {"pages": 21, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 333283, "sha256": "8125baf7bccba3c8a0232ee329e043dd3916c7b5cef456e20f000152a491d723"},
+    "supplement_pdf": {"pages": 40, "page_size": "595.276 x 841.89 pts (A4)", "bytes": 444557, "sha256": "b64eab1f390a1a8fb81bfca5d9bdaa9c70e24f60ef2037d3f3019cb7abad68d3"},
+    "validation": {
+      "main_latex_errors": 0, "main_undefined_refs": 0, "main_undefined_citations": 0,
+      "supplement_latex_errors": 0, "supplement_undefined_refs": 0, "supplement_undefined_citations": 0,
+      "main_warnings": 0,
+      "supplement_overfull_hboxes": 5, "supplement_underfull_hboxes": 3, "supplement_hyperref_pdf_string_warnings": 1,
+      "supplement_warning_scope": "Warnings are confined to the guide and earlier sections; none occurs in newly revised S8.1, S11.1, S13, S18.1, or S19.",
+      "all_pdf_fonts_embedded": true,
+      "visual_pages_inspected": ["main:13-14", "main:20-21", "supplement:14", "supplement:21", "supplement:25", "supplement:36-40"],
+      "pdf_text_extraction": "No unresolved ?? markers; S9 denominator is 106259009; S18.1 is numbered with the S prefix."
+    }
+  },
+  "changes": [
+    "Theorem 2.2 explicitly assumes continuity of a_m at theta_*",
+    "Proposition 6.2 derives H(0+) = 0 from positive optical distance short-time flux",
+    "Q1 unnormalised response ratio renamed widetilde r",
+    "Main Section 8 cross-references Supplementary S18.1",
+    "S8.1 includes strict positivity argument for F_X prime",
+    "S11.1 includes explicit first- and second-mode interface matching identities",
+    "S13 uses neutral one-layer terminology",
+    "Internal research paths use immutable public commit URLs",
+    "Added Data and Code Availability and validated-numerics references"
+  ],
+  "review_reconciliation": {
+    "S9_exact_imbalance": "Already correct in current source: -9009/106259009; retained.",
+    "font_rendering": "All fonts embedded; inspected pages render correctly. Some text extraction glyph mapping is unreliable.",
+    "Arb_FLINT": "No Arb/FLINT claim; existing S18.1 certificate remains MPFI/MPFR/GMP."
+  }
+}
