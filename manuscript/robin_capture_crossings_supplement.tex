@@ -2753,19 +2753,16 @@ This proves the criterion.
 \end{proof}
 
 \paragraph{Pivot integral and suffix derivative signs.}
-The MPFI certificate evaluates the pivot lower bound above. Put
-The pivot certificate uses the positive-part integral
+The MPFI certificate evaluates the explicitly defined pivot lower bound
 \[
 \mathcal P=
 -E_0+
 \int_{0.0015}^{0.035}
 \left[
-e^{85v}\bigl(mF_X(v)-F_X''(v)\bigr)_+
--
-e^{95v}\bigl(F_X''(v)-mF_X(v)\bigr)_+
-\right]\,dv,
+e^{85v}g_+(v)-e^{95v}g_-(v)
+\right]\,dv.
 \]
-where \(E_0\) is the outward upper bound for the omitted origin slice. The three interval subintegrals and the origin bound give
+The three interval subintegrals and the origin bound give
 \[
 \boxed{\mathcal P_{\rm MPFI}>64.1548255525>0.}
 \]
