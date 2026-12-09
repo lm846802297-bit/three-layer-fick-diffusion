@@ -29,6 +29,7 @@ for i in range(4):
     row_sums.append(sum(abs(r) for r in ri))
     assert row_sums[-1] < I.mpf('1e-3')
     assert abs(ki-mid[i]) < I.mpf(M.nstr(eps/2, 85))
+
 def ivs(x):
     return '[' + M.nstr(M.mpf(x.a), 78) + ', ' + M.nstr(M.mpf(x.b), 78) + ']'
 def mtx(name, mat):
