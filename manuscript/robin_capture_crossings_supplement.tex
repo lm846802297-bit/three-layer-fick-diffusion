@@ -1820,8 +1820,17 @@ N_n\ge\int_{1/2}^1y_n(x)^2\,dx
 
 It remains to control the finitely many low modes uniformly. The
 quadratic-form comparison with the Neumann Laplacian gives
-\(\lambda_n\ge D_-\pi^2n^2\) for \(n\ge1\), so only a fixed finite
-number of indices can have \(k_n<4\). For each such index, the simple
+\(\lambda_n\ge D_-\pi^2(n-1)^2\) for \(n\ge2\). For the first
+mode, the Robin quadratic form gives a separate uniform positive lower
+bound: since
+\[
+\|u\|_{L^2}^2\le2|u(0)|^2+2\|u'\|_{L^2}^2,
+\]
+we have
+\[
+\lambda_1\ge\lambda_*:=\tfrac12\min\{D_-,\kappa_-\}>0.
+\]
+Thus only a fixed finite number of indices can have \(k_n<4\). For each such index, the simple
 Robin eigenvalue and its left-normalized eigenfunction depend
 continuously on \((h,D,\kappa)\in\mathcal K\). The function \(N_n\)
 is continuous and strictly positive on this compact set. Its minimum
@@ -1829,8 +1838,12 @@ over the finite set of low indices and \(\mathcal K\) is therefore
 strictly positive. Combining this minimum with \(1/(8M^4)\) gives
 \(N_*>0\).
 
-The same Neumann comparison already gives
-\(k_n\ge k_*:=\pi\sqrt{D_-}\). The full-interval transfer matrix is
+Combining the first-mode bound with Neumann comparison for
+\(n\ge2\) gives
+\[
+k_n\ge k_*:=\min\{\sqrt{\lambda_*},\pi\sqrt{D_-}\}>0.
+\]
+The full-interval transfer matrix is
 a product of at most three uniformly bounded scaled layer matrices.
 Since
 \(\|(1,\kappa/k_n)\|\le
@@ -1854,11 +1867,14 @@ and \(M\ge2\). The same bound applies to the inverse. The
 min--max principle, applied to the Robin form and the Neumann
 eigenfunctions, gives the two-sided uniform growth estimate
 \[
-b n^2\le\lambda_n(h,D,\kappa)\le B n^2
+b n^2\le\lambda_n(h,D,\kappa)\le B n^2,\qquad
+b:=\min\left\{\lambda_*,\frac{D_-\pi^2}{4}\right\}>0
 \]
 for constants \(b,B>0\) depending only on \(D_\pm,\kappa_\pm\).
-The lower bound follows from
-\(D(x)\ge D_-\) and the Neumann eigenvalues; the upper bound follows
+For \(n=1\) the lower bound is the Robin-form estimate above; for
+\(n\ge2\) it follows from
+\(\lambda_n\ge D_-\pi^2(n-1)^2\ge D_-\pi^2n^2/4\).
+The upper bound follows
 from the trace inequality
 \[
 |u(0)|^2+|u(1)|^2
