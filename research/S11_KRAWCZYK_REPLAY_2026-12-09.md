@@ -47,12 +47,15 @@ The run reproduced all six native checks: Krawczyk inclusion, 140-mode isolation
 - Python: 3.13.5.
 - mpmath: 1.3.0; NumPy: 2.3.5; SciPy: 1.17.0.
 - CPU-only execution; OPENBLAS_NUM_THREADS=1.
-- User CPU time: 5.24 s; system CPU time: 0.38 s; elapsed time: 5.64 s.
+- User CPU time: 4.83 s; system CPU time: 0.37 s; elapsed time: 5.21 s.
 - Maximum resident set: 126,736 KiB.
 - No external input dataset and no random seed; model parameters and initial root guesses are embedded in the pinned source.
 
-The resource log SHA-256 is
-c8e9a0bd8d44a4b0238ee5cdb3bafa22fcca678d6ddd66ee25e2c35c16e29f2b.
+The replay resource log SHA-256 is
+2fa39e786d8a2ce3380ae136e41dee9367527621507dbba3af6fa3051a17ad68.
+
+The independent interval-diagnostic script was also executed with the same 88/82-digit settings. It exited with status 0 in 1.23 s (1.04 s user CPU, 0.18 s system CPU; maximum resident set 125,712 KiB). Its resource-log SHA-256 is
+712fb2009ecd029c5ec6061496226715c0d208d89d6ec32306456e154b879f54.
 
 ## 4. Four-dimensional Krawczyk certificate
 
