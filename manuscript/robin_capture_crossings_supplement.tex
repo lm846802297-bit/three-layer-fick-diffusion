@@ -236,7 +236,7 @@ Let \(\nu_{\rm ker}\) be the causal inverse-Laplace distribution with transform 
 \nu_c(dt)=\frac{e^{ct}}{M_Z}\,\nu_{\rm ker}(dt),
 \qquad M_Z=\widehat\nu(-c).
 \] The product defining \(M_Z\) converges by the Weyl asymptotics.
-We incorporate the right factor through causal convolution. The corrected CDF transfer and its outward-rounded certificates establish positivity of the resulting normalized response \(F_T\). Define
+We incorporate the right factor through causal convolution. The exact CDF transfer and its outward-rounded certificates establish positivity of the resulting normalized response \(F_T\). Define
 \[
 F_T=F_X*\nu_c.
 \]
@@ -250,7 +250,7 @@ and hence
 \mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
 =\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
-This identifies \(F_T\) with the normalized right-response function used in the main text. The corrected CDF transfer and its outward-rounded certificates establish \(F_T(t)>0\) for \(t>0\) and verify the derivative combinations entering \(h_T\). Moreover, for \(s>c\), every factor in \(K(s-c)\) and \(\widehat\nu(s-c)\) is positive. The transform identity for \(F_T\) then gives \(M_Z>0\).
+This identifies \(F_T\) with the normalized right-response function used in the main text. The exact CDF transfer and its outward-rounded certificates establish \(F_T(t)>0\) for \(t>0\) and verify the derivative combinations entering \(h_T\). Moreover, for \(s>c\), every factor in \(K(s-c)\) and \(\widehat\nu(s-c)\) is positive. The transform identity for \(F_T\) then gives \(M_Z>0\).
 
 \subsection{Hyperbolic transfer used by the CDF-moment certificates}
 
@@ -303,7 +303,7 @@ Equivalently, in terms of the characteristic functions from the transfer-matrix 
 \boxed{
 U_T(q)=
 \frac34\frac{q^2+\lambda_1}{q^2+L_1}\,
-q e^{q/2}\frac{Y_L(q^2)}{W(q^2)}.
+q e^{q/2}\frac{\mathsf Y_L(q^2)}{\mathsf W(q^2)}.
 }
 \]
 This expression is the direct right-wall resolvent transfer used to verify the interval-moment implementation. The Wronskian denominator fixes the final logarithmic term to \(-\log(1+r_3e_3)\), ensuring agreement between the \(\theta=1\) factor and the direct resolvent. The outward-rounded contour certificates evaluate this transfer and the required moment derivatives.
@@ -345,14 +345,14 @@ Thus \(A_T>0\), \(H_2>0\), and \(\Xi_T>0\) imply
 R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
 
-\section{Corrected full-domain curvature ledger}
+\section{Full-domain curvature ledger}
 \label{supp:curvature-ledger}
 
 The right-wall CDF transfer contains the logarithmic term
 \[
--\log(1+ve_3).
+-\log(1+r_3e_3).
 \]
-We checked the corrected interval support against the exact hyperbolic right-wall resolvent at four points. Independent de Hoog and Cohen inverse-Laplace inversions reproduce the threshold:
+We checked the interval support against the exact hyperbolic right-wall resolvent at four points. Independent de Hoog and Cohen inverse-Laplace inversions reproduce the threshold:
 \[
 t_\star=0.104621244272626653168192274368849325977121\ldots,
 \qquad
@@ -366,10 +366,10 @@ The following adjacent intervals cover the final-curvature component.
 \toprule
 Interval & Method & Certified bound\\
 \midrule
-\((0,1/6400]\) & Corrected all-order optical-origin estimate & \(\mathcal R<-798.56\)\\
+\((0,1/6400]\) & All-order optical-origin estimate & \(\mathcal R<-798.56\)\\
 \([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathcal R<-256.1658530\)\\
 \([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathcal R<-445.3382252\)\\
-\([1/256,1225/20449]\) & 778-box corrected-CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
+\([1/256,1225/20449]\) & 778-box CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
 \([1225/20449,t_\star)\) & 450-panel T-shape cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
 \bottomrule
 \end{tabular}
@@ -583,7 +583,7 @@ f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad
 \rho_j=R_j-c,\qquad
 \rho_2=R_2-c,
 \]
-where \(f_Z\) is the positive right spectral density in the corrected transfer representation. Put
+where \(f_Z\) is the positive right spectral density in the exact transfer representation. Put
 \[
 \ell_Z(t)=(\log f_Z(t))',\qquad M_\varepsilon=-\ell_Z(\varepsilon).
 \]
@@ -737,7 +737,7 @@ The finite-interval panels have the following certified lower margins:
 \left[0.025,\,0.070\right]&180&130.7068366401
 \end{array}
 \]
-All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection, while the adaptive middle cover has maximum bisection depth two. Each cover uses the corrected right-wall term \(-\log(1+ve_3)\), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes, and a certified symmetric moment-error radius of \(10^{-6}\). 
+All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection, while the adaptive middle cover has maximum bisection depth two. Each cover uses the right-wall term \(-\log(1+r_3e_3)\), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes, and a certified symmetric moment-error radius of \(10^{-6}\). 
 
 \subsection{Dependency chain for the strict log-concavity theorem}
 
@@ -839,7 +839,7 @@ The weighted-average argument in the main text establishes uniqueness and simpli
 \section{Interval arithmetic and moment support}
 \label{supp:interval-method}
 
-The corrected CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+ve_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
+The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
 
 \section{Six-dimensional Q1 robustness certificate}
 \label{supp:q1-certificate}
@@ -1065,7 +1065,7 @@ Moreover,
 \[
 \delta_{\mathrm{crit}}
 :=
-\frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
+2\frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
 >0.01430970638468,
 \]
 so \(\delta_{\max}<\delta_{\mathrm{crit}}\). The right-hand side of (8.3)
@@ -2013,7 +2013,7 @@ The full six-coordinate gradient is
 \partial_{\kappa_R}d_\infty&=-\frac{2\mathcal R_L}{\kappa_R^2S^2}.
 \end{aligned}}
 \]
-At the equal-resistance benchmark, this gives the corrected normal vector
+At the equal-resistance benchmark, this gives the verified normal vector
 \[
 \boxed{
 \nabla d_\infty(\theta_0)=
