@@ -60,5 +60,16 @@
     "csv_and_svg_archives_generated": true,
     "interval_certification_of_new_observable_values": false,
     "existing_crossing_proof_records_reused_without_recomputation": true
-  }
+  },
+  "downloadable_archive": {
+    "filename": "robin_physical_observables_stage1_2026-12-10.zip",
+    "sha256": "bb6552fa5ddf947368b322fcd7e11e043df158f2719d417ca632d11b277af8d2",
+    "contents": "Report, portable Python script, run output, full 500-mode CSV time series, compact summary CSV, SVG figures, PNG previews, and manifest."
+  },
+  "github_archived_files": [
+    "research/physical-observables/PHYSICAL_OBSERVABLES_RECONSTRUCTION_2026-12-10.md",
+    "research/physical-observables/robin_observables.py",
+    "research/physical-observables/physical_observables_summary.csv",
+    "research/physical-observables/manifest.json"
+  ]
 }
