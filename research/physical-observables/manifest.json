@@ -1,0 +1,64 @@
+{
+  "artifact": "Robin diffusion physical observables reconstruction",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "physical-observables-reconstruction-2026-12-10",
+  "source_branch": "submission-readiness-review-2026-12-09",
+  "source_commit_base": "77ee979df374568d72f193c6f15cadab4008ee85",
+  "input_source_git_blobs": {
+    "manuscript/robin_capture_crossings.tex": "e4614aca2533d68355783f6b0981c36afc2db157",
+    "research/EXACTLY_THREE.md": "672e302b70606f957c98da6156cbe6bb791d13f8",
+    "research/upper.py": "ad1874226ee195f783825ff31f22bcdf53d66fcb",
+    "research/spectral.py": "edc751f81c3dfefaafba30f96753279cdfdc9add",
+    "research/LATE_TRIPLE.md": "64cd60517b2b7d2915f92a63c3a6e6618ec18544",
+    "research/late_triple.py": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+    "research/fold.py": "6ecd42eeed5097d6221102992bd01f8306763acd"
+  },
+  "method": {
+    "eigenproblem": "Exact constant-layer transfer matrix for state (y,D y')",
+    "root_finding": "Dense scan in k=sqrt(lambda), sign-change brackets, SciPy brentq refinement",
+    "eigenfunction_norm": "Analytic integral on each constant-diffusivity layer",
+    "modes_per_benchmark": 500,
+    "time_domain": "[0.01, 2.0]",
+    "independent_truncation_check": "40-mode vs 500-mode comparison at t=0.01,0.02,0.05,0.1,0.5,1.0; maximum absolute differences round to 0 at double precision",
+    "late_triple_exact_cancellations": "The certified c1=c2=0 conditions were imposed exactly in the difference series; the two individual first-mode capture coefficients were symmetrized and the second-mode coefficients set to zero."
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpus": 5,
+    "memory_total_kib": 6090644,
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "openblas_threads": 1,
+    "gpu_used": false,
+    "external_datasets": [],
+    "random_seed": null
+  },
+  "sha256": {
+    "robin_observables.py": "556bce2803b6e3c202927094ef92b6368031b11296dc1d0848577038d366ffd1",
+    "PHYSICAL_OBSERVABLES_RECONSTRUCTION_2026-12-10.md": "68acad4810b8287be539b145368687e74780b5f2e39ea78e946d3d47f013159a",
+    "equal_resistance_one_crossing.csv": "26f168d0ac097f2705d33d6db44e120e9437f43ffb2523d4fd6e40dc692fe1c9",
+    "finite_three_crossings.csv": "876840c3a6d612a4af96063273b567b1b8409818381f99a2df7efd6bb86e07c1",
+    "late_triple_critical.csv": "c995329126559e078b5235b18c9f2146be45a88a195a4a8e8ad89b538385e7c3",
+    "physical_observables_summary.csv": "676beae7fa4ae420a99a4197d12a80fb853a42a7445249d340ffb366d28a0ee7",
+    "equal_resistance_one_crossing.svg": "cbfdaa765b689150a307387f210f17d9a7bd9470c2a7b027d59fb205cbdd56b1",
+    "finite_three_crossings.svg": "be2bd25742377aca4fdd68a6a3c8899e705015da0da2595ccd781ffb762ec72c",
+    "late_triple_critical.svg": "5af34f7a93297ff931bfba807b0d018a78328028b25d6fc0714060029115feca",
+    "equal_resistance_one_crossing.png": "ea296ca79168416bb102c9ce54e306b45201983a1c45644ad67d3c3850402366",
+    "finite_three_crossings.png": "931b65907d73cb2ef1e697b71b9e2f6391e6b32f4fd9555d18a3a83d975abf7d",
+    "late_triple_critical.png": "4e968d33e98c6a490204f190bf91cdb747cfe53276088f7393a0bb099b5504c2"
+  },
+  "acceptance": {
+    "three_existing_benchmarks_reconstructed": true,
+    "500_modes_per_benchmark": true,
+    "sampled_40_vs_500_mode_comparison_passed": true,
+    "cumulative_capture_total_yield_allocation_and_flux_outputs_generated": true,
+    "csv_and_svg_archives_generated": true,
+    "interval_certification_of_new_observable_values": false,
+    "existing_crossing_proof_records_reused_without_recomputation": true
+  }
+}
