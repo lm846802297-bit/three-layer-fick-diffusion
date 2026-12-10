@@ -1,0 +1,12 @@
+lock_version: 1
+central_repository: lm846802297-bit/high-energy-theory-research
+standards_release: null
+source_commit: "67e50b699859523b55ec512814e01118eeefee7d"
+adopted_at: "2026-12-10"
+adoption_pr: "https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/37"
+adopted_profiles:
+  - calculation-result-archive
+local_extensions:
+  - path: research/ARCHIVAL_PROFILE.md
+    scope: Project-local archive directory mapping, historical generated-freeze-bundle classification, and migration rules for the three-layer Fick diffusion research repository.
+deviations: []
