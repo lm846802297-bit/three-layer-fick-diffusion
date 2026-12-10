@@ -1,17 +1,20 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "status": "LOCAL_EXACT_SOURCE_BUILD_PASSED",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
-    "branch": "manuscript/stage5-pareto-integration-2026-12-10",
-    "commit": "04235295f47d149cd82b6cfdabf805775cc372e6",
+    "branch": "fix/stage5-manuscript-proof-and-provenance-2026-12-10",
+    "commit": "00e6e6a3a808c5453986c565468d5bd8edb74178",
     "base_pr": 35,
-    "base_commit": "e51382f96f8eb6b44032b49009b52cc1b181dd9d",
-    "main_tex_git_blob": "581f9c1ffe3492ce2e447e746a7acc8d403961f8",
-    "main_tex_sha256": "fb5b3794a03b3576774902994ebd2db595f02284efa3341728819d330a0749cf",
+    "base_commit": "7f21fe91832ed71da94fc122004ff445a4cc29a6",
+    "main_tex_git_blob": "1674df92271e6daed4d297eb1eb96efed107f2fe",
+    "main_tex_sha256": "73e2b97ba0afb4dd6908abe86a59ad0518729cf1e2689374e8d4d7efc187b42c",
     "supplement_tex_sha256": "3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49",
     "bibliography_sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e",
-    "stage5_data_commit": "7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa"
+    "stage5_data_commit": "7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa",
+    "stage5_archive_restoration_commit": "2a3620d687a689556b78e0d7ae98808e84b90e8d",
+    "original_archive_sha256": "dcefe422657770659ffb689ceffc39d2cebbbcd60fdc99168fa436cb5da3a034",
+    "v2_archive_sha256": "d1f09d85e8e2150508c9aa4ec46c2dcb0dbbbb368ccb1a4df6dec05705067160"
   },
   "local_build": {
     "status": "passed",
@@ -36,22 +39,24 @@
       {
         "file": "robin_capture_crossings.pdf",
         "pages": 25,
-        "sha256": "5fbb3c1f5fd3da62113b00fd6630fac40bee6f40e218b17532947234806c386e"
+        "bytes": 380145,
+        "sha256": "8e4c8b5387a1736a5787b734b1f18d51d4b0d3b418be151db47ea2ad6719bfee"
       },
       {
         "file": "robin_capture_crossings_supplement.pdf",
         "pages": 48,
-        "sha256": "27fc9841648e700a8c25e5a2a9dc42bfefeb2792fcc04ca0dd9a11e4d257ee1b"
+        "bytes": 501764,
+        "sha256": "8bb0733a0f9b100e4c75251291b5706523ce6e78fbb9f26623ec0cb5e0fc7f9b"
       }
     ],
     "logs": [
       {
         "file": "robin_capture_crossings.log",
-        "sha256": "e0477c8156782e8e7a1b43039348dcf603a1aeb4025d9aff8e8881615510a5b1"
+        "sha256": "30296d4294c3216f902b8ed383a1568cdc087e9c51044e225cd74717515fcb62"
       },
       {
         "file": "robin_capture_crossings_supplement.log",
-        "sha256": "36e5f2d1e92dc0b8e073e0c978afa2e5518f9b9008b3ec53f00ec7f9bae4b11a"
+        "sha256": "3e38603e5b5b803f59ecfd736fbf85192ec8fb8fc93d1b6430048c83322b8f95"
       }
     ],
     "checks": {
@@ -66,10 +71,7 @@
       "visually_inspected_main_pages": [
         20,
         21,
-        22,
-        23,
-        24,
-        25
+        22
       ],
       "stage5_pages_have_clipping": false,
       "stage5_tables_overflow": false
@@ -77,26 +79,15 @@
   },
   "central_ci_pre_correction": {
     "repository": "lm846802297-bit/high-energy-theory-research",
-    "run_id": 48553038866,
-    "url": "https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48553038866",
+    "run_id": 48567997850,
+    "url": "https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48567997850",
     "conclusion": "success",
-    "source_commit": "4a117d91c3d8c7df9cfd5de95cd4a4ac95bfd4a7",
-    "outputs": [
-      {
-        "file": "robin_capture_crossings.pdf",
-        "pages": 24,
-        "sha256": "aba46e2e8c56641ebc38a0bdbe89aa0699c1ac050e50b407f32209b7c2d28664"
-      },
-      {
-        "file": "robin_capture_crossings_supplement.pdf",
-        "pages": 48,
-        "sha256": "4dc47f89f83b581c6ead5539d20f48c89b2f08c3c6ca691e6efdf1d9c6d571ce"
-      }
-    ],
-    "artifact_sha256": "a59a7ff3ba65f792134ba614f30b70bfad3b8d386dc6b70717f58a988079e340"
+    "source_commit": "7f21fe91832ed71da94fc122004ff445a4cc29a6",
+    "central_commit": "67e50b699859523b55ec512814e01118eeefee7d",
+    "note": "This successful run predates the strictness, Pareto projection, threshold precision, and archive citation corrections in the current source."
   },
   "current_central_ci": {
-    "status": "pending_after_pr35_merge",
-    "reason": "PR #40 is stacked on PR #35 and targets submission-readiness-review-2026-12-09. The repository's Central CI PR-signal workflow is configured for PRs targeting main. A fresh central run should be triggered after PR #35 merges and PR #40 is retargeted to main."
+    "status": "pending_after_pr43_merge",
+    "reason": "PR #43 is stacked on PR #35. The current source has passed exact-source local compilation. After PR #43 merges into the PR #35 branch, the updated PR #35 head should receive a fresh Central CI run; the prior successful run is not treated as validation of this corrected source."
   }
 }
