@@ -563,12 +563,12 @@ The sign alternation at these simple roots gives
 \]
 Combining these signs with \(C_0>0\) and the signs of the remaining factors in the residue formula gives \(A_2,A_3>0\). This finite spectral ordering is sufficient for the late-time estimate.
 
-An independent spectral-curvature certificate locates the unique zero
+Set \(\varepsilon=0.035\). An independent spectral-curvature certificate locates the unique zero
 \(z_*\in(0.01102,0.01103)\) of the curvature numerator
 \[
 Q_Z(t)=f_Z(t)f_Z''(t)-(f_Z'(t))^2,
 \]
-with \(Q_Z(t)>0\) for \(t>z_*\). The sign partition uses the short-time reflection bound on \((0,0.0015]\), the Q50 Taylor-box and Gaussian-tail cover on \([0.0015,0.010]\), the Q30 \(C^1\) single-crossing certificate on \([0.010,0.012]\), and first-pair spectral domination on \([0.012,\infty)\). Because \(\varepsilon>z_*\) and \(f_Z>0\) for \(t\ge\varepsilon\), we obtain
+with \(Q_Z(t)>0\) for \(t>z_*\). The sign partition uses the short-time reflection bound on \((0,0.0015]\), the Taylor enclosure and Gaussian-tail cover on \([0.0015,0.010]\), the Q30 \(C^1\) single-crossing certificate on \([0.010,0.012]\), and first-pair spectral domination on \([0.012,\infty)\). Because \(\varepsilon>z_*\) and \(f_Z>0\) for \(t\ge\varepsilon\), we obtain
 \[
 \ell_Z'(t)=(\log f_Z(t))''=\frac{Q_Z(t)}{f_Z(t)^2}>0,
 \qquad t\ge\varepsilon.
@@ -594,7 +594,7 @@ where \(f_Z\) is the positive right spectral density in the exact transfer repre
 The global sign partition of \(\psi_X'\) is certified by the short-time transfer estimate and the middle- and late-time interval covers. On \(0<u\le0.0015\), the short-time representation gives \(q_X(u)>9550\) and \(q_X'(u)<0\), where \(q_X=f_X'/f_X\). Since \(\psi_X=h_Xq_X\), with \(h_X>0\) and \(h_X'<0\), this gives \(\psi_X'<0\). The outward-rounded middle-time certificate gives \(\psi_X'<0\) on \([0.0015,0.010]\). The late-time certificate gives \(\psi_X'<0\) on \([0.010,0.0144]\), a strictly increasing numerator on \([0.0144,0.0145]\), and \(\psi_X'>0\) on \([0.0145,\infty)\); the derivative of that numerator exceeds \(1.5569\times10^7\) on the transition interval. Thus \(\psi_X'\) has exactly one zero. Its location is enclosed by
 \[
 u_\psi\in[0.0144307,\,0.0144308],
-\qquad u_\psi<\varepsilon=0.035.
+\qquad u_\psi<\varepsilon.
 \]
 
 \subsection{Weighted derivation of the scalar lower bound}
@@ -981,7 +981,7 @@ For \(n\ge19\), the spectral tail bounds are
 |c_{in}|\le90n^{-2},\qquad
 |\partial_\alpha c_{in}|\le1.5\times10^{11}n^{-1},
 \]
-for each of the six physical coordinates \(\alpha\). The same differentiated tail bound on the threshold bracket is below \(3.054\times10^{-16}\), both below the fixed \(10^{-12}\) tolerance.
+for \(i\in\{L,R\}\) and each of the six physical coordinates \(\alpha\). The same differentiated tail bound on the threshold bracket is below \(3.054\times10^{-16}\), both below the fixed \(10^{-12}\) tolerance.
 
 \paragraph{Late compact interval and moving threshold.}
 The interval \([0.070,0.10460]\) is covered by 192 adjacent rational panels.
@@ -2032,7 +2032,7 @@ N_n=\int_0^1y(x,k_n)^2\,dx.
 \]
 Differentiating the Sturm--Liouville equation with respect to \(\lambda=k^2\), integrating the Lagrange identity, and using the right Robin condition gives
 \[
-\boxed{F_k(k_n)=-\frac{2N_n}{y(1,k_n)}.}
+\boxed{F_k(k_n)=-\frac{2N_n}{y(1,k_n)}.}\label{eq:S13-lagrange}
 \]
 For completeness, with \(y_\lambda=\partial_\lambda y\) and \(q_\lambda=\partial_\lambda q\),
 \[
@@ -2144,8 +2144,8 @@ Since
 |y_n(1)|\le
 M^3\sqrt{1+(\kappa_+/k_*)^2}=:Y^*.
 \]
-The asserted uniform bound on \(|F_k(k_n)|\) now follows from the
-Lagrange identity in (13.1).
+The asserted uniform bound on \(|F_k(k_n)|\) now follows from
+the Lagrange identity in Eq.~\eqref{eq:S13-lagrange}.
 \end{proof}
 
 For an explicit uniform matrix bound, the Frobenius norm gives
@@ -2665,7 +2665,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 \subsection{Status of the six-coordinate continuation}
 
-The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
+The explicit \(\mathcal Q_1\) crossing-count theorem in this paper is supported by its continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for subsequent continuation studies. The parameter domain established here remains the interval-certified set \(\mathcal Q_1\).
 
 
 \section{Certified one-dimensional right-wall reactivity transition}
@@ -2912,18 +2912,30 @@ and the one-dimensional trace estimate gives
 |a_n|\le
 \frac{4+\kappa_R}{\lambda_n}(1+4\sqrt{\lambda_n})<15.
 \]
-The first-mode contribution to \(\Delta_{\rm cap}'(1)\) exceeds \(0.0014066551398\), while the absolute higher-mode tail is below \(0.00003292529385\). Hence
+The first-mode contribution to \(\Delta_{\rm cap}'(1)\) exceeds \(0.0014066551398\), while the absolute higher-mode tail at \(t=1\) is below \(0.00003292529385\). Thus
+\[
+\Delta_{\rm cap}'(1;\kappa_R)>0.0013737298459.
+\]
+For \(t\ge1\), the spectral expansion gives
+\[
+e^{\lambda_1(t-1)}\Delta_{\rm cap}'(t;\kappa_R)
+=\lambda_1a_1e^{-\lambda_1}
++\sum_{n\ge2}\lambda_na_ne^{-\lambda_n}
+e^{-(\lambda_n-\lambda_1)(t-1)}.
+\]
+Since \(\lambda_n>\lambda_1\) for \(n\ge2\), the absolute value of the higher-mode sum is bounded by its \(t=1\) bound. Consequently,
 \[
 \boxed{
-\Delta_{\rm cap}'(t;\kappa_R)>0.0013737298459
-\quad(t\ge1),\qquad
+e^{\lambda_1(t-1)}\Delta_{\rm cap}'(t;\kappa_R)>0.0013737298459,
+\qquad
 \Delta_{\rm cap}(1;\kappa_R)<-0.0002383132619.
 }
 \]
+In particular, \(\Delta_{\rm cap}'(t;\kappa_R)>0\) for every \(t\ge1\).
 
 \subsection*{Crossing count and logarithmic escape}
 
-If \(\kappa_R<4\), then \(d_\infty(\kappa_R)>0\). Since \(\Delta_{\rm cap}(1;\kappa_R)<0\) and \(\Delta_{\rm cap}'(t;\kappa_R)>0\) for \(t\ge1\), there is exactly one simple second crossing \(t_2>1\). Together with the first crossing and the global two-zero bound, this gives exactly two positive-time crossings.
+If \(\kappa_R<4\), then \(d_\infty(\kappa_R)>0\). Since \(\Delta_{\rm cap}(1;\kappa_R)<0\) and the scaled estimate above gives \(\Delta_{\rm cap}'(t;\kappa_R)>0\) for \(t\ge1\), there is exactly one simple second crossing \(t_2>1\). Together with the first crossing and the global two-zero bound, this gives exactly two positive-time crossings.
 
 If \(\kappa_R\ge4\), then \(d_\infty(\kappa_R)\le0\). Strict late-time monotonicity excludes a late crossing. A second crossing between \(0.07\) and \(1\) would require two additional crossings to return to the negative value at \(t=1\), contradicting the global two-zero bound. Thus only the first crossing remains. We conclude
 \[
@@ -3337,7 +3349,13 @@ Three-layer spectral hypotheses
 & Uniform quadratic eigenvalue growth, bounded modal residues, and finite-mode regularity
 & S12 assumptions verified\\
 Two-layer obstruction
-& 256-bit C++/MPFI interval replay and uniform analytic endpoint estimate
+& Analytic spectral ordering, positive-delay decomposition, and uniform endpoint estimates
+& Excludes arbitrarily late triple reversals in the stated two-layer class\\
+One-dimensional right-wall transition (S18)
+& 60-digit interval spectral bounds, 715 time panels, and late-time modal-tail enclosure
+& Certified one--two crossing transition for the stated right-wall reactivity slice\\
+Independent two-wall box (S18.1)
+& 256-bit C++/MPFI interval replay with six compact time blocks and a late-time pivot estimate
 & \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
 \bottomrule
 \end{tabular}
