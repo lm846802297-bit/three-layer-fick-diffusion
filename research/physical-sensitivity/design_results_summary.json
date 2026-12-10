@@ -1,0 +1,20 @@
+{
+ "benchmark":{"D1":625,"D2":0.8264462809917356,"D3":1,"z":0.0868,"kappa_L":6.5,"kappa_R":6.5},
+ "operation_time":0.1,
+ "base":{"C":0.3416975114452297,"Phi_L":0.5005899411013727},
+ "design_box":{"kappa_L":[3.25,13],"kappa_R":[3.25,13],"bulk_parameters_fixed":true},
+ "grid":{"points":961,"modes":100,"pareto_points":31,"pareto_boundary":"kappa_L=13"},
+ "frontier_endpoints":[{"kappa_L":13,"kappa_R":13,"C":0.43286760929309775,"Phi_L":0.5093352063990098},{"kappa_L":13,"kappa_R":3.25,"C":0.34184076161724813,"Phi_L":0.6460668722555546}],
+ "capture_floor_designs":[
+  {"C_min":0.36,"kappa_L":13,"kappa_R":4.18584055991763,"C":0.36,"Phi_L":0.613308499074287},
+  {"C_min":0.38,"kappa_L":13,"kappa_R":5.533735583028455,"C":0.38,"Phi_L":0.5808348689470986},
+  {"C_min":0.4,"kappa_L":13,"kappa_R":7.4144098474775815,"C":0.4,"Phi_L":0.5515871209032147},
+  {"C_min":0.42,"kappa_L":13,"kappa_R":10.248459863651632,"C":0.42,"Phi_L":0.5250992518078087},
+  {"C_min":0.43,"kappa_L":13,"kappa_R":12.295076125081687,"C":0.43,"Phi_L":0.512767856760709}
+ ],
+ "validation":{"mode_counts":[100,160,240,360],"displayed_digits_stable":true},
+ "robustness_at_Cmin_0.4":{"one_at_a_time_relative_perturbation":"plus/minus 1 percent across all six physical parameters","max_abs_delta_C":0.0018208845606748625,"max_abs_delta_Phi_L":0.003257750415834648,"most_sensitive_C_parameter":"D2","most_sensitive_Phi_parameter":"D3"},
+ "environment":{"python":"3.13.5","numpy":"2.3.5","scipy":"1.17.0","platform":"Linux x86_64, kernel 6.18.64","visible_cpu_count":5},
+ "runtime_seconds":13.926796197891235,
+ "scope":"31x31 grid Pareto classification plus continuous scalar capture-floor solves along the observed kappa_L=13 boundary; not a global six-parameter optimum."
+}
