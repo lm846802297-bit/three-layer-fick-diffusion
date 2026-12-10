@@ -176,6 +176,34 @@ Across each internal interface, both \(p\) and the diffusive flux \(D\partial_xp
  -D_3\partial_xp(1,t)=\kappa p(1,t).
  \label{eq:robin}
 \end{equation}
+Figure~\ref{fig:geometry} shows the layer geometry and the point-release location.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,>=Latex]
+  \fill[gray!10] (0,0) rectangle (4.55,1.25);
+  \fill[gray!22] (4.55,0) rectangle (6,1.25);
+  \fill[gray!34] (6,0) rectangle (12,1.25);
+  \draw[thick] (0,0) rectangle (12,1.25);
+  \draw[thick] (4.55,0)--(4.55,1.25);
+  \draw[thick] (6,0)--(6,1.25);
+  \fill (6,0.625) circle (2.5pt);
+  \node at (2.275,0.625) {\(D_1\)};
+  \node at (5.275,0.625) {\(D_2\)};
+  \node at (9,0.625) {\(D_3\)};
+  \node[below=7pt] at (2.275,0) {\(w_1=25/66\)};
+  \node[below=7pt] at (5.275,0) {\(w_2=4/33\)};
+  \node[below=7pt] at (9,0) {\(w_3=1/2\)};
+  \draw[->,thick] (-0.9,0.625)--(-0.05,0.625);
+  \draw[->,thick] (12.05,0.625)--(12.9,0.625);
+  \node[above] at (0,1.25) {\(\kappa_L\)};
+  \node[above] at (12,1.25) {\(\kappa_R\)};
+  \node[above=5pt] at (6,1.25) {\(x_0=1/2\)};
+  \node[below=24pt] at (0,0) {\(x=0\)};
+  \node[below=24pt] at (12,0) {\(x=1\)};
+\end{tikzpicture}
+\caption{Three-layer Fick--Robin slab with an interior point release at the second--third interface. The layer widths are \(25/66\), \(4/33\), and \(1/2\); the two exterior faces have Robin reactivities \(\kappa_L\) and \(\kappa_R\).}
+\label{fig:geometry}
+\end{figure}
 The Green-function construction, boundary resolvent, and Wronskian normalization are derived in Supplementary Sections~\ref{S-supp:spectral-foundation}--\ref{S-supp:green-factorization}.
 
 The layer resistances are equal:
@@ -503,7 +531,7 @@ The first inequality is established by the analytic optical-origin estimate, the
 \end{proof}
 
 \begin{theorem}[Strict log-concavity]
-For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-response ratio \(r=G_R'/G_L'\) is positive on \((0,t_\star)\) and satisfies
+For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-response ratio \(\rho=G_R'/G_L'\) is positive on \((0,t_\star)\) and satisfies
 \[
  \boxed{(\log\rho(t))''<0\qquad(0<t<t_\star).}
 \]
@@ -673,6 +701,13 @@ The decreasing branch of \(Y\) therefore crosses zero exactly once. At the cross
 \end{proof}
 
 
+\begin{figure}[t]
+\centering
+\includegraphics[trim=420bp 280bp 20bp 20bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/equal_resistance_one_crossing.png}
+\caption{Cumulative-capture difference for the equal-resistance benchmark. The sign change occurs in the certified interval \(0.06411105444155<t_{\rm cross}<0.06411105444156\).}
+\label{fig:one-crossing-profile}
+\end{figure}
+
 \section{Static resistance imbalance and the one--two crossing transition}
 \label{sec:static-transition}
 
@@ -779,7 +814,26 @@ The proof combines a 715-panel interval certificate for the filtered-response ra
 \[
 d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
 \]
-so its zero at \(\kappa_R=4\) separates the one- and two-crossing regimes. The complete interval ledger and proof are given in Supplementary Section~\ref{S-supp:kappaR-slice}. The independent two-wall comparison on \( (\kappa_L,\kappa_R)\in[3.99999,4.00001]^2\), which supplies a uniform reverse-hazard curvature gap around the equal-resistance benchmark, is established in Supplementary Section~\ref{S-supp:two-wall-box}.
+so its zero at \(\kappa_R=4\) separates the one- and two-crossing regimes.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=3.2cm,y=1.2cm,>=Latex]
+  \draw[->] (-1.2,0.65)--(1.25,0.65) node[right] {\(\xi=(\kappa_R-4)/10^{-12}\)};
+  \draw[->] (-1.2,0.65)--(-1.2,2.35) node[above] {\(N_{\rm cross}\)};
+  \draw[thick] (-1.0,2.0)--(0,2.0);
+  \draw[thick] (0,1.0)--(1.0,1.0);
+  \draw[dashed] (0,0.78)--(0,2.25);
+  \fill (-1.0,2.0) circle (2pt);
+  \fill (0,1.0) circle (2pt);
+  \fill (1.0,1.0) circle (2pt);
+  \node[left] at (-1.2,2.0) {\(2\)};
+  \node[left] at (-1.2,1.0) {\(1\)};
+  \node[above] at (-0.5,2.0) {two crossings};
+  \node[below] at (0.5,1.0) {one crossing};
+\end{tikzpicture}
+\caption{Certified one--two crossing transition on the slice \(\kappa_R\in[4-10^{-12},4+10^{-12}]\), with the remaining material parameters fixed at the equal-resistance benchmark.}
+\label{fig:kappaR-transition}
+\end{figure} The complete interval ledger and proof are given in Supplementary Section~\ref{S-supp:kappaR-slice}. The independent two-wall comparison on \( (\kappa_L,\kappa_R)\in[3.99999,4.00001]^2\), which supplies a uniform reverse-hazard curvature gap around the equal-resistance benchmark, is established in Supplementary Section~\ref{S-supp:two-wall-box}.
 
 The static-tie set \(\mathcal S=\{\theta:d_\infty(\theta)=0\}\) is a smooth codimension-one hypersurface with equation
 \begin{equation}
@@ -859,6 +913,13 @@ For this benchmark, \(\Delta_{\rm cap}(t)\) has exactly three distinct positive-
 
 The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion with interval Taylor enclosures on the intermediate-time domain, and the negative static limit with a uniform spectral-tail estimate at late times. The complete sign partition and numerical margins are given in Supplementary Section~\ref{S-supp:finite-three}. This benchmark lies outside \(\mathcal B_6\).
 
+\begin{figure}[t]
+\centering
+\includegraphics[trim=420bp 280bp 20bp 20bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/finite_three_crossings.png}
+\caption{Cumulative-capture difference for the finite three-crossing benchmark. The three roots lie in the certified intervals stated in Theorem~\ref{thm:finite-three}.}
+\label{fig:finite-three-profile}
+\end{figure}
+
 \section{An early crossing and an arbitrarily late pair}
 \label{sec:late-pair}
 
@@ -881,11 +942,11 @@ satisfies \(d_\infty=c_1=0\) and \(c_2>0\).
 
 \begin{theorem}[One early and two arbitrarily late reversals]
 \label{thm:late-pair}
-There is an open neighbourhood of this critical point in which exactly one sign-changing zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). The early root at the critical point satisfies
+There is a local chart neighbourhood \(U_0\) of this critical point in which exactly one sign-changing zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). For every prescribed \(\varepsilon>0\) with \(B_\varepsilon(\theta_*)\subset U_0\), and every cutoff \(T>0\), parameters \(\theta_{T,\varepsilon}\in B_\varepsilon(\theta_*)\) can be chosen so that exactly two additional simple reversals occur after \(T\). The early root at the critical point satisfies
 \[
 0.01266184<t_1<0.01266185.
 \]
-For every prescribed cutoff \(T>0\), parameters can be chosen in this neighbourhood so that exactly two additional simple reversals occur after \(T\). When both occur, the total is exactly three.
+When both late reversals occur, the total number of reversals is exactly three.
 \end{theorem}
 
 The late upper bound follows from the filtered operator \(\mathcal P_2=(\partial_t+\lambda_1)\partial_t\). The second-mode weighted tail estimate gives \(\mathcal P_2\Delta_{\rm cap}<0\) for \(t\ge1/2\), so \(Z(t)=e^{\lambda_1t}\Delta_{\rm cap}'(t)\) is strictly decreasing. Hence \(\Delta_{\rm cap}\) has at most two late zeros. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The monotonicity of \(Z\) makes the two constructed late zeros simple and excludes further late zeros. The quantitative sign choices and tail margin are given in Supplementary Section~\ref{S-supp:late-pair}.
@@ -896,12 +957,12 @@ The late upper bound follows from the filtered operator \(\mathcal P_2=(\partial
 One certified critical point has
 \[
 \begin{aligned}
-D_1&=4,\quad D_3=1,\quad h_*=0.20448868701134,\\
+D_1&=4,\quad D_3=1,\quad w_{1,\mathrm{LT}}=0.20448868701134,\\
 D_2&\simeq0.6583335027765,\quad
 \kappa_*\simeq7.6171345835013.
 \end{aligned}
 \]
-with widths \((h_*,1/2-h_*,1/2)\). At this point,
+with widths \((w_{1,\mathrm{LT}},1/2-w_{1,\mathrm{LT}},1/2)\). At this point,
 \begin{equation}
 \boxed{d_\infty=c_1=c_2=0,\qquad
 c_3\simeq-0.0123902982552083<0.}
@@ -1045,7 +1106,11 @@ For a slab of physical thickness \(L\), with reference diffusivity \(D_{\rm ref}
  =\frac{L^2}{D_{\rm ref}}\,t_{\rm cross}.
  \label{eq:physical-crossing-time}
 \end{equation}
-This conversion makes the crossing time directly comparable with a measured collection or reaction time after the diffusivities and Robin rates have been characterized. More generally, for a source at \(x_0\), the one-dimensional branch resistances
+For a representative PEM fuel-cell catalyst layer, measured thicknesses range from \(6\) to \(29\,\mu\mathrm m\), and the effective gas diffusivity is \(D_{\rm eff}=1.47\times10^{-7}\,\mathrm{m^2\,s^{-1}}\) \citep{Shen2011CatalystLayer}. Taking these as representative values of \(L\) and \(D_{\rm ref}\), the equal-resistance benchmark crossing corresponds to
+\[
+t_{\rm cross}^{\rm phys}\simeq16\text{--}367\,\mu\mathrm s.
+\]
+This places the predicted allocation reversal on a directly measurable sub-millisecond transport timescale. This conversion makes the crossing time directly comparable with a measured collection or reaction time after the diffusivities and Robin rates have been characterized. More generally, for a source at \(x_0\), the one-dimensional branch resistances
 \[
  \mathcal R_L=\frac1{\kappa_L}+\int_0^{x_0}\frac{dx}{D(x)},
  \qquad
@@ -1067,14 +1132,14 @@ the collected yield and its division between the two faces. Layer thicknesses, d
  =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
  {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
 \]
-The parameter-sensitivity identities in Supplementary Sections~S15--S17 give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
+The parameter-sensitivity identities in Supplementary Sections~\ref{S-supp:param-sensitivity}--\ref{S-supp:spectral-sensitivity} give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
 
 The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory supplies a finite-time transport observable and exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
 
 
 
-\subsubsection{Operation-time Pareto design in the fixed three-layer benchmark}
-\label{subsubsec:operation-time-pareto}
+\subsection{Operation-time Pareto design in the fixed three-layer benchmark}
+\label{subsec:operation-time-pareto}
 
 We now make the finite-time design statement quantitative for the same
 three-layer geometry used in the finite-three-crossing benchmark.  We fix
@@ -1172,36 +1237,40 @@ positive probability.  Hence \(A_R\) and \(\mathcal C\) increase strictly with
 increases and \(A_L\) is nonincreasing, \(\Phi_L\) decreases strictly
 with \(\kappa_R\).
 
-\begin{theorem}[All-time Pareto frontier for the fixed benchmark]
+\begin{theorem}[All-time Pareto frontier for a fixed layered medium]
 \label{thm:operation-time-pareto}
-For every \(t>0\), the complete Pareto frontier for simultaneous
-maximization of \(\bigl(\mathcal C(t),\Phi_L(t)\bigr)\) over
-\([3.25,13]^2\) is
+Fix a positive piecewise-constant diffusivity \(D(x)\) on \([0,1]\), an interior source \(x_0\in(0,1)\), and positive Robin-rate intervals
+\[
+\kappa_L\in[\kappa_{L,-},\kappa_{L,+}],\qquad
+\kappa_R\in[\kappa_{R,-},\kappa_{R,+}],
+\]
+with \(\kappa_{L,-}<\kappa_{L,+}\) and \(\kappa_{R,-}<\kappa_{R,+}\). For every \(t>0\), the complete Pareto frontier for simultaneous maximization of \(\bigl(\mathcal C(t),\Phi_L(t)\bigr)\) is
 \[
 \boxed{
 \mathcal P(t)=
 \left\{(\kappa_L,\kappa_R):
-\kappa_L=13,\quad 3.25\leq\kappa_R\leq13
+\kappa_L=\kappa_{L,+},\quad
+\kappa_{R,-}\leq\kappa_R\leq\kappa_{R,+}
 \right\}.}
 \]
-Every point with \(\kappa_L<13\) is strictly dominated by its projection
-onto \(\kappa_L=13\).  Along that edge, increasing \(\kappa_R\) strictly
-increases total capture and strictly decreases the left share, so distinct
-edge points are mutually non-dominating.
+Every point with \(\kappa_L<\kappa_{L,+}\) is strictly dominated by its projection onto \(\kappa_L=\kappa_{L,+}\). Along that edge, increasing \(\kappa_R\) strictly increases total capture and strictly decreases the left share, so distinct edge points are mutually non-dominating.
 \end{theorem}
 
 \begin{proof}
-Fix \(t>0\).  If \(\kappa_L<13\), the strict monotonicity just established
-shows that replacing \(\kappa_L\) by \(13\) at fixed \(\kappa_R\) strictly
-increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).  Hence no such point is
-Pareto-optimal.  On the edge \(\kappa_L=13\), any increase of \(\kappa_R\)
-strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\).
-Therefore no two distinct points on this edge dominate one another.  Nor
-can an interior point dominate an edge point: if it did, its projection to
-\(\kappa_L=13\) would strictly improve both objectives and would also
-dominate that edge point, contradicting the strict trade-off along the edge.
-The entire edge, and only this edge, is the Pareto frontier.
+Fix \(t>0\). If \(\kappa_L<\kappa_{L,+}\), the strict monotonicity established by the common-path local-time coupling shows that replacing \(\kappa_L\) by \(\kappa_{L,+}\) at fixed \(\kappa_R\) strictly increases both \(\mathcal C(t)\) and \(\Phi_L(t)\). Hence no such point is Pareto-optimal. On the edge \(\kappa_L=\kappa_{L,+}\), any increase of \(\kappa_R\) strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\). Therefore no two distinct points on this edge dominate one another. Nor can an interior point dominate an edge point: its projection to \(\kappa_L=\kappa_{L,+}\) would strictly improve both objectives and would also dominate that edge point, contradicting the strict trade-off along the edge. The entire edge, and only this edge, is the Pareto frontier.
 \end{proof}
+
+For the fixed three-layer benchmark, the admissible rectangle is
+\([\kappa_L,\kappa_R]\in[3.25,13]^2\), so the theorem gives
+\(\kappa_L=13\) and \(3.25\leq\kappa_R\leq13\) as the all-time frontier.
+Figure~\ref{fig:pareto-frontier} displays the archived operation-time
+frontier and the corresponding constrained-design trajectories.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{stage5-operation-time-pareto.pdf}
+\caption{Finite-time Pareto frontier and constrained operation-time designs for the fixed three-layer benchmark. The plotted data and plotting source are archived in the Stage 5 research record.}
+\label{fig:pareto-frontier}
+\end{figure}
 
 This is an all-positive-time statement for the fixed material profile and
 the stated Robin-rate rectangle.  The five operation times below provide
@@ -1384,6 +1453,37 @@ The framework is not tied to the particular numerical benchmark considered here.
 The spectral-cancellation route has a broader abstract scope. It applies to parameter-dependent signals with a real discrete spectral expansion, a locally regular finite set of eigenvalues and modal coefficients, a full-rank map of the low-order coefficients, uniform spectral gaps, and a controlled high-mode tail. These ingredients occur naturally in self-adjoint diffusion and reaction--diffusion operators on bounded domains. They suggest extensions to multi-layer slabs, radially symmetric diffusion, diffusion with spatially varying material properties, and coupled diffusion systems when the relevant observable retains a real, sufficiently separated spectral representation.
 
 The physical observable can also be adapted. In a multi-surface geometry, one may compare the cumulative captures of selected boundary groups; in a reaction--diffusion system, the cumulative boundary flux can be replaced or supplemented by integrated reaction yield. The resulting zero problem is then the ordering of two cumulative output channels. For operators with drift or other non-self-adjoint effects, complex spectral values and non-orthogonal modes require a separate extension of the real-exponential cancellation argument. The present framework therefore provides a set of analytical criteria for identifying transferable models, while each new geometry or transport operator calls for its own factorization, parameter-rank analysis, and tail estimates.
+
+\section{Conclusions}
+The finite-time ordering of cumulative captures is governed by the zeros of
+\(\Delta_{\rm cap}(t)=A_L(t)-A_R(t)\). The first-mode transformation reduces
+this zero problem to the level sets of a normalized derivative-response
+ratio, and strict log-concavity supplies a uniform multiplicity bound through
+generalized Rolle arguments. The complementary spectral-cancellation method
+uses the rank of the low-mode coefficient map to construct reversals at
+arbitrarily late times. In the three-layer Fick--Robin realization, these
+methods give the exactly-one benchmark, the six-dimensional two-zero
+certificate, the resistance-controlled one--two transition, the finite
+three-crossing example, and the late-pair and late-triple constructions.
+The two-layer obstruction identifies the layer-count threshold for the
+arbitrarily late triple construction in the stated symmetry class.
+
+The finite-time design result connects these reversal mechanisms to two
+measurable outputs: total captured yield and its directional allocation.
+The Pareto frontier is the upper-left Robin-rate edge for any fixed layered
+medium, while the three-layer benchmark supplies explicit yield-floor and
+allocation-floor designs. Since
+\[
+\Phi_L(t)-\frac12
+=\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)},
+\]
+each capture-order reversal is exactly a crossing of the 50\% left-share
+threshold.
+
+A natural next problem is to determine whether an \(N\)-layer
+Fick--Robin system admits a universal upper bound, depending only on \(N\),
+for the number of finite-time cumulative-capture reversals, and to identify
+the parameter-rank conditions that make such bounds sharp.
 
 \section*{Data and Code Availability}
 The source code, input data, interval-arithmetic certificates, native numerical
