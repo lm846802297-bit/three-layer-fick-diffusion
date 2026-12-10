@@ -218,7 +218,7 @@ The min--max comparison \(\lambda_{i+1}\le R_i\) shows that
 \[
 K(s)=\prod_{i\ge2}\frac{1+s/R_i}{1+s/\lambda_{i+1}}
 \]
-the Laplace transform of a probability measure \(\mu_X\) on \([0,\infty)\). For \(c=\lambda_2\), define the exponentially tilted measure
+is the Laplace transform of a probability measure \(\mu_X\) on \([0,\infty)\). For \(c=\lambda_2\), define the exponentially tilted measure
 \[
 \mu_{X,c}(dt)=\frac{e^{ct}}{M_X}\,\mu_X(dt),
 \qquad M_X=K(-c).
@@ -280,14 +280,14 @@ U_X(q)=
 {(1+\frac45h)(1+R_1h^2)N(q)},
 \]
 \[
-\ell_Z(q)=
+\Lambda_Z(q)=
 \log\frac{1+\frac45h}{1+4h}
 +\log\frac{1+R_1h^2}{1+L_1h^2}
 +\log n_1+\log(1+r_2)-\log(1+r_3e_3).
 \]
 For the interval-moment continuation, set
 \[
-\mathcal U_\theta(q)=U_X(q)e^{\theta\ell_Z(q)},
+\mathcal U_\theta(q)=U_X(q)e^{\theta\Lambda_Z(q)},
 \qquad 0\le\theta\le1.
 \]
 The endpoints have direct response interpretations: \(\mathcal U_0=U_X\) and \(\mathcal U_1=U_T\). We continue the logarithm branches from positive real \(q\) along the inversion contour.
@@ -411,7 +411,7 @@ Differentiating this identity once more and cancelling the square term yields
 h_Xh_X''-(h_X')^2
 =h_X^2\bigl[q_X'+h_X(h_X-q_X)\bigr].
 }
-\tag{4.1}
+\tag{S4.1}
 \]
 
 The outward-rounded score certificates establish
@@ -444,7 +444,7 @@ Consequently,
 R_X(t)=-(\log(h_X(t)+\beta))''<0,
 \qquad t\ge0.0231.
 }
-\tag{4.2}
+\tag{S4.2}
 \]
 The interval in the final row of the ledger begins at
 \(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
@@ -550,6 +550,9 @@ A_j=-2C_0k_j
 \frac{\widetilde Y_L(k_j)}{\widetilde Y_R'(k_j)}
 \frac{1-R_j/R_1}{1-R_j/L_1}.
 \]
+The normalization factors in \(C_0\) cancel the factor
+\(Y_R(0)/Y_L(0)\) arising from the unnormalized residue quotient.
+Thus this residue formula does not require \(Y_L(0)=Y_R(0)\).
 The certified finite-root enclosures give
 \[
 R_2<L_2<R_3<L_3.
@@ -564,11 +567,16 @@ The sign alternation at these simple roots gives
 Combining these signs with \(C_0>0\) and the signs of the remaining factors in the residue formula gives \(A_2,A_3>0\). This finite spectral ordering is sufficient for the late-time estimate.
 
 An independent spectral-curvature certificate locates the unique zero
-\(z_*\in(0.01102,0.01103)\) of the curvature numerator
+\(t_Z^*\in(0.01102,0.01103)\) of the curvature numerator
 \[
 Q_Z(t)=f_Z(t)f_Z''(t)-(f_Z'(t))^2,
 \]
-with \(Q_Z(t)>0\) for \(t>z_*\). The sign partition uses the short-time reflection bound on \((0,0.0015]\), the Q50 Taylor-box and Gaussian-tail cover on \([0.0015,0.010]\), the Q30 \(C^1\) single-crossing certificate on \([0.010,0.012]\), and first-pair spectral domination on \([0.012,\infty)\). Because \(\varepsilon>z_*\) and \(f_Z>0\) for \(t\ge\varepsilon\), we obtain
+with \(Q_Z(t)>0\) for \(t>t_Z^*\). Set \(\varepsilon=0.035\), so
+\(\varepsilon>t_Z^*\). The sign partition uses the short-time reflection
+bound on \((0,0.0015]\), a Taylor enclosure with a Gaussian-tail bound on
+\([0.0015,0.010]\), a \(C^1\) interval sign certificate on
+\([0.010,0.012]\), and first-pair spectral domination on
+\([0.012,\infty)\). Since \(f_Z>0\) for \(t\ge\varepsilon\), we obtain
 \[
 \ell_Z'(t)=(\log f_Z(t))''=\frac{Q_Z(t)}{f_Z(t)^2}>0,
 \qquad t\ge\varepsilon.
@@ -972,7 +980,7 @@ P_R>2.7492034775798521,
 \]
 The differentiated infinite spectral tail after mode 46 is below \(2.918\times10^{-16}\) on this interval.
 
-For \(n\ge19\), the spectral tail bounds are
+For each boundary index \(i\in\{L,R\}\) and \(n\ge19\), the spectral tail bounds are
 \[
 2.1n^2\le\lambda_n\le24n^2,\qquad
 |\partial_\alpha\lambda_n|\le2000n^2,
@@ -981,7 +989,8 @@ For \(n\ge19\), the spectral tail bounds are
 |c_{in}|\le90n^{-2},\qquad
 |\partial_\alpha c_{in}|\le1.5\times10^{11}n^{-1},
 \]
-for each of the six physical coordinates \(\alpha\). The same differentiated tail bound on the threshold bracket is below \(3.054\times10^{-16}\), both below the fixed \(10^{-12}\) tolerance.
+where \(i\in\{L,R\}\) indexes the two boundary-response coefficients and
+\(\alpha\) ranges over the six physical coordinates. The same differentiated tail bound on the threshold bracket is below \(3.054\times10^{-16}\), both below the fixed \(10^{-12}\) tolerance.
 
 \paragraph{Late compact interval and moving threshold.}
 The interval \([0.070,0.10460]\) is covered by 192 adjacent rational panels.
@@ -1042,7 +1051,7 @@ we obtain
 \le
 \frac{H_{2,\max}}{A_{\min}\delta}
 -\frac{(A_{\min}/A_{\max})^2}{\delta^2}.
-\tag{8.1}
+\tag{S8.1}
 \]
 For the left response, the same interval data give
 \[
@@ -1051,7 +1060,7 @@ For the left response, the same interval data give
 \frac{738.333708710566}{1.29813210168786}
 +\left(\frac{26.54720161764970}{1.29813210168786}\right)^2
 <986.981342710632.
-\tag{8.2}
+\tag{S8.2}
 \]
 Since \(g=\log P_R-\log P_L\), (8.1)--(8.2) yield
 \[
@@ -1059,7 +1068,7 @@ g_{tt}\le
 \frac{H_{2,\max}}{A_{\min}\delta}
 -\frac{(A_{\min}/A_{\max})^2}{\delta^2}
 +986.981342710632.
-\tag{8.3}
+\tag{S8.3}
 \]
 The certified threshold width is
 \[
@@ -1081,7 +1090,7 @@ g_{tt}<-617292249.5377<-6.1729\times10^8
 \qquad
 (0.10460\le t<t_*(\theta),\ \theta\in\mathcal Q_1).
 }
-\tag{8.4}
+\tag{S8.4}
 \]
 This closes the moving-threshold endpoint continuously, including the
 logarithmic curvature of the positive left response.
@@ -1228,7 +1237,7 @@ The interval sign partition, together with the short-time estimate and the large
 \label{supp:late-pair}
 For
 \[
-z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad h_*=\frac12-z_*,
+w_{2,*}=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad w_{1,*}=\frac12-w_{2,*},
 \quad (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),
 \]
 the critical reactivity is \(\kappa_*\simeq5.6973105367406523\), where \(d_\infty=c_1=0\) and \(c_2>0\). The first 120 eigenvalues are isolated by Sturm oscillation and interval bracketing. A reflected-path estimate proves the strict early left lead for \(0<t\le0.001\), while the compact-interval enclosure gives
@@ -1244,7 +1253,7 @@ The corresponding spectral estimate, including its infinite tail, gives
 <1.590\times10^{-5}
 <3.9664
 <c_2g_2^2.
-\tag{10.1}
+\tag{S10.1}
 \]
 The left side is decreasing as \(T_0\) increases. The finite modal block is
 continuous in the physical parameters, and the omitted spectral tail has a
@@ -1253,7 +1262,7 @@ the parameter neighbourhood, there is a fixed \(\eta>0\) such that
 \[
 \sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
 \le(1-\eta)c_2g_2^2,\qquad c_2>0.
-\tag{10.2}
+\tag{S10.2}
 \]
 
 This weighted estimate gives a direct sign for the second filtered derivative
@@ -1270,7 +1279,7 @@ implies
 \[
 \mathcal P_2\Delta_{\rm cap}(t)
 =-\sum_{n\ge2}c_n\lambda_ng_ne^{-\lambda_nt}.
-\tag{10.3}
+\tag{S10.3}
 \]
 For \(n\ge3\), \(g_n\ge g_2\) and
 \[
@@ -1296,7 +1305,7 @@ The \(n=2\) term therefore dominates with its positive sign, and
 \mathcal P_2\Delta_{\rm cap}(t)<0
 \qquad(t\ge T_0)
 }
-\tag{10.4}
+\tag{S10.4}
 \]
 throughout the chosen parameter neighbourhood. In particular, three distinct
 zeros of \(\Delta_{\rm cap}\) in \([T_0,\infty)\) would, by Rolle's theorem
@@ -1305,7 +1314,7 @@ applied first to \(\Delta_{\rm cap}\) and then to
 \(\mathcal P_2\Delta_{\rm cap}\). Thus there are at most two late physical
 zeros, including tangencies, for either sign of \(d_\infty\).
 
-The lower construction is explicit. On the static-tie path \(z=z_*\), the
+The lower construction is explicit. On the static-tie path \(z=w_{2,*}\), the
 interval endpoint estimates show that \(c_1\) changes sign as \(\kappa\)
 crosses \(\kappa_*\); hence every sufficiently small value
 \(c_1=-\varepsilon<0\) is attained. The static imbalance has a
@@ -1382,7 +1391,7 @@ arbitrarily late physical reversals.
 \label{supp:late-triple}
 The first critical point has
 \[
-D_1=4,\quad D_3=1,\quad h_*=0.20448868701134,\quad
+D_1=4,\quad D_3=1,\quad w_{1,*}=0.20448868701134,\quad
 D_2\simeq0.6583335027765,\quad\kappa_*\simeq7.6171345835013.
 \]
 The Krawczyk system (Krawczyk, 1969) imposes
@@ -1416,8 +1425,8 @@ B=B_*(h)=\frac{1/2-h}{1/2-h/4},
 and
 \[
 \left.\partial_Bd_\infty\right|_*
-=\frac{1/2-h_*}{B_*^2(\mathcal R_L+\mathcal R_R)}>0.
-\tag{11.1}
+=\frac{1/2-w_{1,*}}{B_*^2(\mathcal R_L+\mathcal R_R)}>0.
+\tag{S11.1}
 \]
 Thus \(B\) supplies a transverse coordinate to the tie surface, whose
 remaining coordinates are \((h,\kappa)\).
@@ -1435,7 +1444,7 @@ The interval Krawczyk system certifies a nonsingular Jacobian for
 =
 \bigl(W(\lambda_1),\,a(\lambda_1)-c(\lambda_1),\,
 a(\lambda_2),\,c(\lambda_2)\bigr).
-\tag{11.2}
+\tag{S11.2}
 \]
 The verified box has radius \(10^{-58}\) in each of the four variables.
 In the implementation, interval automatic differentiation encloses
@@ -1508,7 +1517,7 @@ Differentiating \(W(\lambda_{\rm eig})=0\) along the parameter family gives
 d\,a(\lambda_{\rm eig})
 =\frac{b\,c_\lambda}{W_\lambda}\,dQ.
 }
-\tag{11.3}
+\tag{S11.3}
 \]
 The prefactor is nonzero: \(b\ne0\) is the nonzero interface flux at a
 simple eigenfunction node, \(c_\lambda\ne0\) is the simplicity of the right
@@ -1538,7 +1547,7 @@ Combining this tangential rank-two statement with (11.1) gives
 \operatorname{rank}D_{(B,h,\kappa)}
 (d_\infty,c_1,c_2)=3.
 }
-\tag{11.4}
+\tag{S11.4}
 \]
 The submersion theorem therefore supplies a \(C^1\) local parameter chart
 \((d_\infty,c_1,c_2)\) at the critical point.
@@ -1626,7 +1635,7 @@ physical reversals can be placed after any prescribed cutoff.
 A second realization has one half-spectrum inversion:
 \[
 \begin{aligned}
-h_*&=0.1882760625558180681,\qquad D_1=100,\\
+w_{1,*}&=0.1882760625558180681,\qquad D_1=100,\\
 D_2&=0.6258043544842153332,\qquad D_3=1,\\
 \kappa_*&=6.115183531694683509.
 \end{aligned}
@@ -2033,6 +2042,7 @@ N_n=\int_0^1y(x,k_n)^2\,dx.
 Differentiating the Sturm--Liouville equation with respect to \(\lambda=k^2\), integrating the Lagrange identity, and using the right Robin condition gives
 \[
 \boxed{F_k(k_n)=-\frac{2N_n}{y(1,k_n)}.}
+\tag{S13.1}\label{eq:s13-lagrange}
 \]
 For completeness, with \(y_\lambda=\partial_\lambda y\) and \(q_\lambda=\partial_\lambda q\),
 \[
@@ -2145,7 +2155,7 @@ Since
 M^3\sqrt{1+(\kappa_+/k_*)^2}=:Y^*.
 \]
 The asserted uniform bound on \(|F_k(k_n)|\) now follows from the
-Lagrange identity in (13.1).
+the Lagrange identity in Eq.~(S13.1).
 \end{proof}
 
 For an explicit uniform matrix bound, the Frobenius norm gives
@@ -2665,7 +2675,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 \subsection{Status of the six-coordinate continuation}
 
-The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box interval certificate. The response-derivative identities above provide the analytic sensitivity layer for further parameter continuation. The compact-curvature persistence formula provides an analytic route to quantitative continuation once its finite derivative bound \(M_\eta\) is enclosed. The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter set.
+The explicit six-coordinate crossing-count theorem in this paper is supported by its continuous-box interval certificate. The response-derivative identities above provide the local parameter sensitivities used in the six-coordinate analysis.
 
 
 \section{Certified one-dimensional right-wall reactivity transition}
@@ -2744,23 +2754,23 @@ N(0.106)\in
 \]
 uniformly in \(\kappa_R\). Since \(N=F_T(h_T-\alpha)\), the strict decrease of \(h_T\) shows that \(N\) has exactly one positive zero \(t_\star<0.106\). Thus \(r_{\kappa_R}\) is positive on \((0,t_\star)\) and negative for \(t>t_\star\).
 
-For \(0<t\le0.0015\), we derive the endpoint estimates from the uniform saddle bounds in Supplementary Section~\ref{supp:two-wall-box}. For \(W\in\{X,T\}\), write
+For \(0<t\le0.0015\), we derive the endpoint estimates from the uniform saddle bounds in Supplementary Section~\ref{supp:two-wall-box}. For \(\alpha\in\{X,T\}\), write
 \[
-F_W(t)=C_We^{ct-d_W^2/(4t)}t^{-1/2}J_W(t),
+F_\alpha(t)=C_\alphae^{ct-d_\alpha^2/(4t)}t^{-1/2}J_W(t),
 \qquad d_X=\frac7{22},\quad d_T=\frac12,
 \]
-and put \(j_W=J_W'/J_W\), \(x_W=d_W/(2t)\). The certified estimates are
+and put \(j_\alpha=J_W'/J_W\), \(x_\alpha=d_\alpha/(2t)\). The certified estimates are
 \[
-|j_W|<\frac{40}{x_Wt}=\frac{80}{d_W},
+|j_\alpha|<\frac{40}{x_\alphat}=\frac{80}{d_\alpha},
 \qquad
-\left|\frac{J_W''}{J_W}\right|<\frac{270}{x_Wt^2}.
+\left|\frac{J_W''}{J_W}\right|<\frac{270}{x_\alphat^2}.
 \]
 Differentiating the saddle representation gives
 \[
-h_W=c+\frac{d_W^2}{4t^2}-\frac1{2t}+j_W,
+h_W=c+\frac{d_\alpha^2}{4t^2}-\frac1{2t}+j_\alpha,
 \qquad
-h_W'=-\frac{d_W^2}{2t^3}+\frac1{2t^2}
-+\left(\frac{J_W''}{J_W}-j_W^2\right).
+h_W'=-\frac{d_\alpha^2}{2t^3}+\frac1{2t^2}
++\left(\frac{J_W''}{J_W}-j_\alpha^2\right).
 \]
 Since
 \[
@@ -2912,14 +2922,26 @@ and the one-dimensional trace estimate gives
 |a_n|\le
 \frac{4+\kappa_R}{\lambda_n}(1+4\sqrt{\lambda_n})<15.
 \]
-The first-mode contribution to \(\Delta_{\rm cap}'(1)\) exceeds \(0.0014066551398\), while the absolute higher-mode tail is below \(0.00003292529385\). Hence
+The first-mode contribution to \(\Delta_{\rm cap}'(1)\) exceeds
+\(0.0014066551398\), while the absolute higher-mode tail at \(t=1\) is
+below \(0.00003292529385\).  For \(t\ge1\), factor out
+\(e^{-\lambda_1(t-1)}\).  Since every higher spectral rate satisfies
+\(\lambda_n>\lambda_1\), the absolute higher-mode contribution relative
+to the first mode is no larger than its bound at \(t=1\).  Therefore
 \[
 \boxed{
-\Delta_{\rm cap}'(t;\kappa_R)>0.0013737298459
-\quad(t\ge1),\qquad
-\Delta_{\rm cap}(1;\kappa_R)<-0.0002383132619.
+e^{\lambda_1(t-1)}
+\Delta_{\rm cap}'(t;\kappa_R)>0.0013737298459,
+\qquad t\ge1.
 }
 \]
+In particular, \(\Delta_{\rm cap}'(t;\kappa_R)>0\) for every \(t\ge1\),
+while the pointwise enclosure at \(t=1\) is
+\[
+\boxed{
+\Delta_{\rm cap}(1;\kappa_R)<-0.0002383132619.
+\]
+}
 
 \subsection*{Crossing count and logarithmic escape}
 
@@ -3050,7 +3072,7 @@ Conditioning on \(Z\) then gives \(h_T(t)\ge h_X(t)\), the reverse-hazard orderi
 \paragraph{Uniform short-time estimate.}
 The saddle representation
 \[
-F_W(t)=C_W e^{ct-d_W^2/(4t)}t^{-1/2}J_W(t),
+F_\alpha(t)=C_\alpha e^{ct-d_\alpha^2/(4t)}t^{-1/2}J_W(t),
 \qquad d_X=\frac7{22},\quad d_T=\frac12,
 \]
 has a normalized analytic transfer factor satisfying
@@ -3065,7 +3087,7 @@ uniformly over the two-wall rectangle. The Gaussian and Cauchy derivative estima
 \left|\frac{J_W'}{J_W}\right|<\frac{40}{xt},
 \qquad
 \left|\frac{J_W''}{J_W}\right|<\frac{270}{xt^2},
-\qquad x=\frac{d_W}{2t}>100.
+\qquad x=\frac{d_\alpha}{2t}>100.
 \]
 The common \(1/(2t^2)\) terms cancel in the difference of logarithmic curvatures. The resulting endpoint estimate is
 \[
@@ -3101,7 +3123,7 @@ Let
 \[
 \chi_X(t)=\frac{F_X''(t)}{F_X(t)},\qquad
 \chi_T(t)=\frac{F_T''(t)}{F_T(t)},\qquad
-h_W(t)=\frac{F_W'(t)}{F_W(t)}.
+h_W(t)=\frac{F_\alpha'(t)}{F_\alpha(t)}.
 \]
 Put
 \[
@@ -3344,7 +3366,7 @@ One-dimensional right-wall slice (S18)
 & Exactly one or two simple crossings according to the sign of the static imbalance\\
 Independent two-wall rectangle (S18.1)
 & 256-bit C++/MPFI interval replay over the full independent reactivity box
-& \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
+& \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\\
 \bottomrule
 \end{tabular}
 \end{center}

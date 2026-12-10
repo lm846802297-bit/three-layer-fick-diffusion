@@ -12,7 +12,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\Rcap}{\mathcal R}
+\newcommand{\Rcap}{\mathscr R}
 \newcommand{\Drev}{\Delta_{\rm rev}}
 \newcommand{\Dcap}{\Delta_{\rm cap}}
 \newcommand{\cX}{\mathcal X}
@@ -185,16 +185,16 @@ The layer resistances are equal:
 \]
 Including the Robin wall resistance, the two branch resistances are
 \[
- \mathcal Q_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
+ \mathcal R_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
  =\frac34,\qquad
- \mathcal Q_R=\frac1\kappa+\frac{w_3}{D_3}
+ \mathcal R_R=\frac1\kappa+\frac{w_3}{D_3}
  =\frac34.
 \]
 Evaluating the boundary resolvent at zero Laplace frequency gives
 \[
- A_L(\infty)=\frac{\mathcal Q_R}{\mathcal Q_L+\mathcal Q_R}
+ A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R}
  =\frac12,\qquad
- A_R(\infty)=\frac{\mathcal Q_L}{\mathcal Q_L+\mathcal Q_R}
+ A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}
  =\frac12.
 \]
 Thus the normalized target level is exactly \(\gamma=1\), and
@@ -283,6 +283,18 @@ The derivative-response ratio is
  r(t)=\frac{G_R'(t)}{G_L'(t)}.
  \label{eq:rdef}
 \end{equation}
+For unequal eventual capture masses, the normalized convention of
+Section~2 uses \(r_{\rm norm}=G_R'/(\gamma G_L')\).  The present
+equal-resistance benchmark has \(\gamma=1\), so the two conventions
+coincide.  In the robust parameter-box proof below, we retain the
+unnormalized ratio \(\widetilde r=G_R'/G_L'\) and compare it with the
+level \(\gamma\).
+For unequal eventual capture masses, the normalized convention of
+Section~2 uses \(r_{\rm norm}=G_R'/(\gamma G_L')\).  The present
+equal-resistance benchmark has \(\gamma=1\), so the two conventions
+coincide.  In the robust parameter-box proof below, we retain the
+unnormalized ratio \(\widetilde r=G_R'/G_L'\) and compare it with the
+level \(\gamma\).
 
 To construct the spectral factorization, let \(\lambda_n\) denote the eigenvalues of the full Sturm--Liouville operator
 \[
@@ -494,7 +506,7 @@ Consequently, \(R_T=-\Xi_T/g_T^2<0\). The analytic estimate for the \(X\)-compon
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
 \[
 \Delta(t)>0\quad(t>0),\qquad
-\mathcal R(t)<0\quad(0<t<t_\star).
+\mathscr R(t)<0\quad(0<t<t_\star).
 \]
 \end{proposition}
 \begin{proof}
@@ -511,9 +523,9 @@ In particular, \(r\) has a unique strict maximum on this interval.
 \begin{proof}
 The exact factorization yields
 \[
-(\log r)''=-\Delta+\mathcal R.
+(\log r)''=-\Delta+\mathscr R.
 \]
-The full-half-line certificate gives \(\Delta(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathcal R(t)<0\) for \(0<t<t_\star\). Therefore \((\log r)''<0\) throughout the positive interval. Since \(r(0+)=r(t_\star)=0\) and \(r\) is positive between these endpoints, it has a unique strict maximum.
+The full-half-line certificate gives \(\Delta(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathscr R(t)<0\) for \(0<t<t_\star\). Therefore \((\log r)''<0\) throughout the positive interval. Since \(r(0+)=r(t_\star)=0\) and \(r\) is positive between these endpoints, it has a unique strict maximum.
 \end{proof}
 
 \section{Level-set bound and first-mode Rolle reduction}
@@ -851,7 +863,7 @@ Take the explicit finite-time sample
  (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\quad
  \kappa_L=\kappa_R=6.5.
 \]
-These widths are a nearby explicit perturbation of the critical static-tie geometry \( (h_*,z_*)\simeq(0.08689176,0.41310824)\) introduced in Section~\ref{sec:late-pair}; the chosen reactivity moves the sample away from the tie and gives the negative static imbalance below. The static imbalance is
+These widths are a nearby explicit perturbation of the critical static-tie geometry \( (w_{1,*},w_{2,*})\simeq(0.08689176,0.41310824)\) introduced in Section~\ref{sec:late-pair}; the chosen reactivity moves the sample away from the tie and gives the negative static imbalance below. The static imbalance is
 \[
  d_\infty=-\frac{9009}{106259009}<0.
 \]
@@ -876,13 +888,13 @@ The proof combines a short-time reflected-path estimate, a Sturm-indexed modal e
 
 Define
 \[
- z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)}
+ w_{2,*}=\frac{1-0.04^2}{2(1.1^2-0.04^2)}
  \simeq0.4131082423038729,\qquad
- h_*=\frac12-z_*\simeq0.0868917576961271,
+ w_{1,*}=\frac12-w_{2,*}\simeq0.0868917576961271,
 \]
 and take
 \[
- (w_1,w_2,w_3)=(h_*,z_*,1/2),\quad
+ (w_1,w_2,w_3)=(w_{1,*},w_{2,*},1/2),\quad
  (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right).
 \]
 At \(\kappa_*\simeq5.6973105367406523\), the spectral expansion
@@ -908,12 +920,12 @@ The late upper bound follows from the filtered operator \(\mathcal P_2=(\partial
 One certified critical point has
 \[
 \begin{aligned}
-D_1&=4,\quad D_3=1,\quad h_*=0.20448868701134,\\
+D_1&=4,\quad D_3=1,\quad w_{1,*}=0.20448868701134,\\
 D_2&\simeq0.6583335027765,\quad
 \kappa_*\simeq7.6171345835013.
 \end{aligned}
 \]
-with widths \((h_*,1/2-h_*,1/2)\). At this point,
+with widths \((w_{1,*},1/2-w_{1,*},1/2)\). At this point,
 \begin{equation}
 \boxed{d_\infty=c_1=c_2=0,\qquad
 c_3\simeq-0.0123902982552083<0.}
@@ -945,7 +957,7 @@ Choose three distinct positive offsets. The three free coefficients interpolate 
 A second certified realization has exactly one half-spectrum inversion, with solver centre
 \[
 \begin{aligned}
-h_*&\simeq0.1882760625558181,\qquad D_1=100,\\
+w_{1,*}&\simeq0.1882760625558181,\qquad D_1=100,\\
 D_2&\simeq0.6258043544842153,\qquad D_3=1,\\
 \kappa_*&\simeq6.115183531694684.
 \end{aligned}
@@ -1058,7 +1070,7 @@ positive probability.  Hence \(A_R\) and \(\mathcal C\) increase strictly with
 increases and \(A_L\) is nonincreasing, \(\Phi_L\) decreases strictly
 with \(\kappa_R\).
 
-\begin{theorem}[All-time Pareto frontier for the fixed benchmark]
+\begin{theorem}[All-time Pareto frontier for two-sided Robin capture]
 \label{thm:operation-time-pareto}
 Let
 \[
@@ -1408,7 +1420,14 @@ The spectral-cancellation route has a broader abstract scope. It applies to para
 The physical observable can also be adapted. In a multi-surface geometry, one may compare the cumulative captures of selected boundary groups; in a reaction--diffusion system, the cumulative boundary flux can be replaced or supplemented by integrated reaction yield. The resulting zero problem is then the ordering of two cumulative output channels. For operators with drift or other non-self-adjoint effects, complex spectral values and non-orthogonal modes require a separate extension of the real-exponential cancellation argument. The present framework therefore provides a set of analytical criteria for identifying transferable models, while each new geometry or transport operator calls for its own factorization, parameter-rank analysis, and tail estimates.
 
 \section*{Data and Code Availability}
-The complete source code, input specifications, interval-arithmetic certificates, native numerical outputs, SHA-256 manifests, and build instructions are publicly archived in the authors' repository at \url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}, with the proof-closure release pinned to commit \texttt{13efaed9d6e2aa7d929340a5b112bcde4297a630}. The repository contains the exact source snapshots required to reproduce the reported MPFI and LaTeX checks. The operation-time Pareto design source, native outputs, independent spatial checks, environment record, and SHA-256 inventory are additionally pinned to commit \texttt{7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa}.
+The source code, input specifications, interval-arithmetic certificates,
+native numerical outputs, independent spatial-validation records, and
+build instructions are publicly available in the
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion}{project repository}.
+The operation-time design data and reproduction materials are collected in
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/main/research/stage5-operation-time}{the research archive}.
+File-level checksums, source versions, and build provenance are maintained
+in the repository manifests.
 
 \setlength{\bibsep}{0pt}
 \small
