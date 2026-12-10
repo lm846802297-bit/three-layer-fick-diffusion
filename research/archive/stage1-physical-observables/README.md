@@ -1,12 +1,12 @@
 # Stage 1 — Physical observables
 
-- **Archive state:** `PARTIALLY_ARCHIVED`
+- **Archive state:** `GITHUB_ARCHIVED_VERIFIED`
 - **Bundle type:** generated research freeze bundle (not an original third-party archive)
 - **Original ZIP filename:** `robin_physical_observables_stage1_2026-12-10.zip`
 - **Original ZIP size:** 848614 bytes
 - **Original ZIP SHA-256:** `65121394069e95071854738767a43615f12491d8bf8f0fedce8c30e58ddc1759`
 - **Local extracted file count:** 16
-- **Local extracted bytes:** 1567614
+- **Archive member bytes:** 1567614
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage1_physical_observables`
 - **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
@@ -20,11 +20,4 @@ The source ZIP was checked with `unzip -t`; all entries passed. The extracted fi
 
 ## GitHub migration status
 
-The stage metadata is being committed to this migration branch. The original ZIP and all extracted file bytes have not yet been transferred into the GitHub repository. Therefore the stage remains `PARTIALLY_ARCHIVED`. Do not treat this README or the local inventory as proof of remote archival.
-
-## Required remaining checks
-
-- [ ] Commit the original generated ZIP to this stage directory.
-- [ ] Commit every file under `extracted/`, preserving relative paths and bytes.
-- [ ] Commit stage-local `SHA256SUMS` and complete `MANIFEST.json`.
-- [ ] Read the ZIP and every extracted file back from GitHub and verify SHA-256.
+The [original ZIP](source-bundle.zip) and all 16 [extracted files](extracted/) were fetched back from GitHub and matched by SHA-256 at payload commit `a91ab1676d425ac0b972b36e24520cc18532224a`. See [MANIFEST.json](MANIFEST.json) for the per-file records.

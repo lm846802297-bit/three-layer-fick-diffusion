@@ -9,7 +9,7 @@
   "stage": {
     "id": "stage1-physical-observables",
     "title": "Stage 1 — Physical observables",
-    "status": "PARTIALLY_ARCHIVED",
+    "status": "GITHUB_ARCHIVED_VERIFIED",
     "completed_at": "2026-12-10",
     "readme": "README.md"
   },
@@ -23,8 +23,8 @@
     "sha256": "65121394069e95071854738767a43615f12491d8bf8f0fedce8c30e58ddc1759",
     "archive_entry_count": 16,
     "regular_file_count": 16,
-    "repository_path": null,
-    "remote_readback_verified": false
+    "repository_path": "research/archive/stage1-physical-observables/source-bundle.zip",
+    "remote_readback_verified": true
   },
   "extraction": {
     "destination": "extracted/",
@@ -40,12 +40,93 @@
     "archive_paths_match_extracted_paths": true,
     "zip_integrity_test": "PASS"
   },
-  "files": [],
+  "files": [
+    {
+      "path": "extracted/MANIFEST_SHA256.txt",
+      "bytes": 90,
+      "sha256": "202a46b3383250f4d1b62ed34e45b463c893ca37ec93f9857887bba579bdd4be"
+    },
+    {
+      "path": "extracted/PHYSICAL_OBSERVABLES_RECONSTRUCTION_2026-12-10.md",
+      "bytes": 8263,
+      "sha256": "68acad4810b8287be539b145368687e74780b5f2e39ea78e946d3d47f013159a"
+    },
+    {
+      "path": "extracted/SHA256SUMS",
+      "bytes": 1425,
+      "sha256": "d4c2f6aee07093b05a8478473280fafc186805634541cdeecb322467bd8fab4b"
+    },
+    {
+      "path": "extracted/generated/equal_resistance_one_crossing.csv",
+      "bytes": 222714,
+      "sha256": "26f168d0ac097f2705d33d6db44e120e9437f43ffb2523d4fd6e40dc692fe1c9"
+    },
+    {
+      "path": "extracted/generated/equal_resistance_one_crossing.png",
+      "bytes": 190404,
+      "sha256": "ea296ca79168416bb102c9ce54e306b45201983a1c45644ad67d3c3850402366"
+    },
+    {
+      "path": "extracted/generated/equal_resistance_one_crossing.svg",
+      "bytes": 97859,
+      "sha256": "cbfdaa765b689150a307387f210f17d9a7bd9470c2a7b027d59fb205cbdd56b1"
+    },
+    {
+      "path": "extracted/generated/finite_three_crossings.csv",
+      "bytes": 223174,
+      "sha256": "876840c3a6d612a4af96063273b567b1b8409818381f99a2df7efd6bb86e07c1"
+    },
+    {
+      "path": "extracted/generated/finite_three_crossings.png",
+      "bytes": 198184,
+      "sha256": "931b65907d73cb2ef1e697b71b9e2f6391e6b32f4fd9555d18a3a83d975abf7d"
+    },
+    {
+      "path": "extracted/generated/finite_three_crossings.svg",
+      "bytes": 103239,
+      "sha256": "be2bd25742377aca4fdd68a6a3c8899e705015da0da2595ccd781ffb762ec72c"
+    },
+    {
+      "path": "extracted/generated/late_triple_critical.csv",
+      "bytes": 221747,
+      "sha256": "c995329126559e078b5235b18c9f2146be45a88a195a4a8e8ad89b538385e7c3"
+    },
+    {
+      "path": "extracted/generated/late_triple_critical.png",
+      "bytes": 173339,
+      "sha256": "4e968d33e98c6a490204f190bf91cdb747cfe53276088f7393a0bb099b5504c2"
+    },
+    {
+      "path": "extracted/generated/late_triple_critical.svg",
+      "bytes": 94134,
+      "sha256": "5af34f7a93297ff931bfba807b0d018a78328028b25d6fc0714060029115feca"
+    },
+    {
+      "path": "extracted/generated/manifest.json",
+      "bytes": 15140,
+      "sha256": "fb2d588d7bd67a3ee03e62a8e314c29f162ffeb4cd39f3fd3732afc71b745c82"
+    },
+    {
+      "path": "extracted/generated/physical_observables_summary.csv",
+      "bytes": 4487,
+      "sha256": "676beae7fa4ae420a99a4197d12a80fb853a42a7445249d340ffb366d28a0ee7"
+    },
+    {
+      "path": "extracted/robin_observables.py",
+      "bytes": 6820,
+      "sha256": "556bce2803b6e3c202927094ef92b6368031b11296dc1d0848577038d366ffd1"
+    },
+    {
+      "path": "extracted/run_output.txt",
+      "bytes": 6595,
+      "sha256": "a3956e62a4d54c547d4c0e3aab28a8f6ea19350cd3400094828f875d22d8df05"
+    }
+  ],
   "files_inventory": {
     "local_inventory_id": "LOCAL_SHA256SUMS_STAGE1",
     "local_sha256_list_available": true,
-    "remote_file_contents_committed": false,
-    "remote_readback_verified": false,
+    "remote_file_contents_committed": true,
+    "remote_readback_verified": true,
     "remote_checksum_path": "research/archive/stage1-physical-observables/SHA256SUMS",
     "checksum_inventory_committed": true
   },
@@ -102,44 +183,41 @@
       },
       {
         "name": "GitHub full tree upload",
-        "status": "PENDING"
+        "status": "PASS"
       },
       {
         "name": "GitHub remote read-back SHA-256",
-        "status": "PENDING"
+        "status": "PASS"
       }
     ],
     "convergence_and_error_analysis": [],
     "independent_physical_validation": [],
-    "failed_or_unrun_checks": [
-      "GitHub original ZIP upload",
-      "GitHub extracted tree upload",
-      "GitHub remote read-back hash verification"
-    ]
+    "failed_or_unrun_checks": []
   },
   "github_archive": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "archive-historical-stages-2026-12-10",
-    "commit": "pending-final-migration-commit",
-    "original_archive_path": null,
+    "commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+    "original_archive_path": "research/archive/stage1-physical-observables/source-bundle.zip",
     "extracted_root": "research/archive/stage1-physical-observables/extracted/",
-    "remote_tree_inventory_checked": false,
-    "remote_readback_checked": false,
-    "remote_readback_date": null,
-    "remote_file_count": 0,
-    "remote_total_bytes": 0,
-    "all_sha256_match": false,
-    "verification_record": null,
+    "remote_tree_inventory_checked": true,
+    "remote_readback_checked": true,
+    "remote_readback_date": "2026-12-10T06:35:48.506283+00:00",
+    "remote_file_count": 17,
+    "remote_total_bytes": 2416228,
+    "all_sha256_match": true,
+    "verification_record": {
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+      "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
+      "files_verified": 17,
+      "all_hashes_match": true,
+      "verified_at": "2026-12-10T06:35:48.506283+00:00"
+    },
     "checksum_inventory_readback_verified": true
   },
   "archive_status": {
-    "value": "PARTIALLY_ARCHIVED",
-    "missing_items": [
-      "original ZIP in GitHub",
-      "all extracted files in GitHub",
-      "stage-local SHA256SUMS and full file inventory",
-      "GitHub remote read-back SHA-256 verification"
-    ],
+    "value": "GITHUB_ARCHIVED_VERIFIED",
+    "missing_items": [],
     "exception": null
   }
 }

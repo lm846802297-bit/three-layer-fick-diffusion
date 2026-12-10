@@ -1,12 +1,12 @@
 # Stage 3B — Full manuscript freeze
 
-- **Archive state:** `PARTIALLY_ARCHIVED`
+- **Archive state:** `GITHUB_ARCHIVED_VERIFIED`
 - **Bundle type:** generated research freeze bundle (not an original third-party archive)
 - **Original ZIP filename:** `robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip`
 - **Original ZIP size:** 1776120 bytes
 - **Original ZIP SHA-256:** `4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482`
 - **Local extracted file count:** 18
-- **Local extracted bytes:** 2185039
+- **Archive member bytes:** 2053086
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage3_full_manuscript_freeze`
 - **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
@@ -20,11 +20,6 @@ The source ZIP was checked with `unzip -t`; all entries passed. The extracted fi
 
 ## GitHub migration status
 
-The stage metadata is being committed to this migration branch. The original ZIP and all extracted file bytes have not yet been transferred into the GitHub repository. Therefore the stage remains `PARTIALLY_ARCHIVED`. Do not treat this README or the local inventory as proof of remote archival.
+The [original ZIP](source-bundle.zip) and all 18 [extracted files](extracted/) were fetched back from GitHub and matched by SHA-256 at payload commit `a91ab1676d425ac0b972b36e24520cc18532224a`. See [MANIFEST.json](MANIFEST.json) for the per-file records.
 
-## Required remaining checks
-
-- [ ] Commit the original generated ZIP to this stage directory.
-- [ ] Commit every file under `extracted/`, preserving relative paths and bytes.
-- [ ] Commit stage-local `SHA256SUMS` and complete `MANIFEST.json`.
-- [ ] Read the ZIP and every extracted file back from GitHub and verify SHA-256.
+The earlier draft inventory is preserved as [SHA256SUMS.pre-migration](SHA256SUMS.pre-migration). Two PDF hashes and the byte count were corrected using the unchanged ZIP and its internal SHA256SUMS.

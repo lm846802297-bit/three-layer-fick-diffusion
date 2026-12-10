@@ -9,7 +9,7 @@
   "stage": {
     "id": "stage3-manuscript-freeze",
     "title": "Stage 3B — Full manuscript freeze",
-    "status": "PARTIALLY_ARCHIVED",
+    "status": "GITHUB_ARCHIVED_VERIFIED",
     "completed_at": "2026-12-10",
     "readme": "README.md"
   },
@@ -23,8 +23,8 @@
     "sha256": "4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482",
     "archive_entry_count": 18,
     "regular_file_count": 18,
-    "repository_path": null,
-    "remote_readback_verified": false,
+    "repository_path": "research/archive/stage3-manuscript-freeze/source-bundle.zip",
+    "remote_readback_verified": true,
     "zip_integrity_test": "PASS"
   },
   "extraction": {
@@ -41,12 +41,103 @@
     "archive_paths_match_extracted_paths": true,
     "zip_integrity_test": "PASS"
   },
-  "files": [],
+  "files": [
+    {
+      "path": "extracted/BUILD_MANIFEST.json",
+      "bytes": 3724,
+      "sha256": "85d590fbc93ba0a49059d05d2d7b3862884424fdf4a8980fcaeb53e314c9f139"
+    },
+    {
+      "path": "extracted/README.md",
+      "bytes": 2039,
+      "sha256": "841e511f903a17d76c08187e7d9040835e95243239b48e40d2f681b9145643a8"
+    },
+    {
+      "path": "extracted/SHA256SUMS",
+      "bytes": 1657,
+      "sha256": "a59f4055c256e7603cd3de4272f2ffe0bea004ad632ae69161b7fe1f0a265a0c"
+    },
+    {
+      "path": "extracted/build-logs/bibtex-build.log",
+      "bytes": 190,
+      "sha256": "bd9cb0a81a14fda14780abe76eb01c43d282845253a207a36327de3298c30d9b"
+    },
+    {
+      "path": "extracted/build-logs/main-build.log",
+      "bytes": 17279,
+      "sha256": "a5cde82dbb9156af2f61128d3ac500b19be545c641962445c6154b58b523258a"
+    },
+    {
+      "path": "extracted/build-logs/main-pass1.log",
+      "bytes": 9629,
+      "sha256": "b7659d20aac809c859c628946cbe4e850f270805dea42d98d73402e604f26494"
+    },
+    {
+      "path": "extracted/build-logs/supplement-build.log",
+      "bytes": 19660,
+      "sha256": "7643aade97c6addb0405a7ad4a96054c6c4ccdb9b490c315209b458edc7a5276"
+    },
+    {
+      "path": "extracted/robin_capture_crossings.pdf",
+      "bytes": 358727,
+      "sha256": "04eb1c728b78bb7661840e1b131dcb195d3cd1feff59b7a89361a0e1b379e72b"
+    },
+    {
+      "path": "extracted/robin_capture_crossings_supplement.pdf",
+      "bytes": 510422,
+      "sha256": "745fe3e8b0fa7ea97bc21432ae1a7eef6ffa3247a881bf45fec053435a6660fb"
+    },
+    {
+      "path": "extracted/source-export-artifact.zip",
+      "bytes": 66728,
+      "sha256": "a7bd4a57ffdbe52d77070254d87fb6e45fe88509f4cecfe896f3730ca398453f"
+    },
+    {
+      "path": "extracted/source/UPSTREAM_SOURCE_SHA256SUMS",
+      "bytes": 293,
+      "sha256": "b142d4a0092c67d7c50b784efeeac1b6a3efbb19cd46ff1ba377ff1f031637de"
+    },
+    {
+      "path": "extracted/source/robin_capture_crossings.bib",
+      "bytes": 4557,
+      "sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+    },
+    {
+      "path": "extracted/source/robin_capture_crossings.tex",
+      "bytes": 66776,
+      "sha256": "e8f32ae9c3cf68ef5fd7641e73123e2b8b8549fd96a94465576c43973029716c"
+    },
+    {
+      "path": "extracted/source/robin_capture_crossings_supplement.tex",
+      "bytes": 132451,
+      "sha256": "d687039f9708f3ab4eba36206a2309ccfadab93f802f8dc0fa17560047e12d82"
+    },
+    {
+      "path": "extracted/visual-checks/main-20.png",
+      "bytes": 243311,
+      "sha256": "b396cff05014b3bfb59a596b98d51d9c4d78d92ff87172dfe108478dddcb7421"
+    },
+    {
+      "path": "extracted/visual-checks/main-21.png",
+      "bytes": 325097,
+      "sha256": "88547d24fd75f7dfbeb80b590bca4359f89c1b4d985fa55362584250587c4a7c"
+    },
+    {
+      "path": "extracted/visual-checks/main-22.png",
+      "bytes": 138181,
+      "sha256": "091d04211b277e7726b6cd7447828331838cdcadab3a83408e87e48b0227dd3b"
+    },
+    {
+      "path": "extracted/visual-checks/supplement-page-50.png",
+      "bytes": 152365,
+      "sha256": "5f0ae864efadd047d1ccb18c77f8b3edebdcb34982b1635c7e0060b045a3f89b"
+    }
+  ],
   "files_inventory": {
     "local_inventory_id": "LOCAL_SHA256SUMS_STAGE3_MANUSCRIPT",
     "local_sha256_list_available": true,
-    "remote_file_contents_committed": false,
-    "remote_readback_verified": false,
+    "remote_file_contents_committed": true,
+    "remote_readback_verified": true,
     "remote_checksum_path": "research/archive/stage3-manuscript-freeze/SHA256SUMS",
     "checksum_inventory_committed": true
   },
@@ -103,11 +194,11 @@
       },
       {
         "name": "GitHub full tree upload",
-        "status": "PENDING"
+        "status": "PASS"
       },
       {
         "name": "GitHub remote read-back SHA-256",
-        "status": "PENDING"
+        "status": "PASS"
       },
       {
         "name": "Uploaded handoff bundle recheck on 2026-12-10",
@@ -117,35 +208,50 @@
     ],
     "convergence_and_error_analysis": [],
     "independent_physical_validation": [],
-    "failed_or_unrun_checks": [
-      "GitHub original ZIP upload",
-      "GitHub extracted tree upload",
-      "GitHub remote read-back hash verification"
-    ]
+    "failed_or_unrun_checks": []
   },
   "github_archive": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "archive-historical-stages-2026-12-10",
-    "commit": "pending-final-migration-commit",
-    "original_archive_path": null,
+    "commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+    "original_archive_path": "research/archive/stage3-manuscript-freeze/source-bundle.zip",
     "extracted_root": "research/archive/stage3-manuscript-freeze/extracted/",
-    "remote_tree_inventory_checked": false,
-    "remote_readback_checked": false,
-    "remote_readback_date": null,
-    "remote_file_count": 0,
-    "remote_total_bytes": 0,
-    "all_sha256_match": false,
-    "verification_record": null,
+    "remote_tree_inventory_checked": true,
+    "remote_readback_checked": true,
+    "remote_readback_date": "2026-12-10T06:35:48.506283+00:00",
+    "remote_file_count": 19,
+    "remote_total_bytes": 3829206,
+    "all_sha256_match": true,
+    "verification_record": {
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+      "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
+      "files_verified": 19,
+      "all_hashes_match": true,
+      "verified_at": "2026-12-10T06:35:48.506283+00:00"
+    },
     "checksum_inventory_readback_verified": true
   },
   "archive_status": {
-    "value": "PARTIALLY_ARCHIVED",
-    "missing_items": [
-      "original ZIP in GitHub",
-      "all extracted files in GitHub",
-      "stage-local SHA256SUMS and full file inventory",
-      "GitHub remote read-back SHA-256 verification"
-    ],
+    "value": "GITHUB_ARCHIVED_VERIFIED",
+    "missing_items": [],
     "exception": null
+  },
+  "inventory_reconciliation": {
+    "stage": "stage3-manuscript-freeze",
+    "initial_inventory_extracted_bytes": 2185039,
+    "verified_extracted_bytes": 2053086,
+    "previous_inventory": "research/archive/stage3-manuscript-freeze/SHA256SUMS.pre-migration",
+    "changed_entries": [
+      {
+        "path": "robin_capture_crossings.pdf",
+        "previous_sha256": "275c0f55909a41aeeecc90b73e6fa200a129495d0e267eb57248ce9f95efb148",
+        "zip_member_sha256": "04eb1c728b78bb7661840e1b131dcb195d3cd1feff59b7a89361a0e1b379e72b"
+      },
+      {
+        "path": "robin_capture_crossings_supplement.pdf",
+        "previous_sha256": "c571e163e23a0891ede3a9717d15dfbceb61bb565029bfc03908f0a33b34f5cf",
+        "zip_member_sha256": "745fe3e8b0fa7ea97bc21432ae1a7eef6ffa3247a881bf45fec053435a6660fb"
+      }
+    ]
   }
 }

@@ -9,7 +9,7 @@
   "stage": {
     "id": "stage4-pareto-design",
     "title": "Stage 4 — Pareto material design",
-    "status": "PARTIALLY_ARCHIVED",
+    "status": "GITHUB_ARCHIVED_VERIFIED",
     "completed_at": "2026-12-10",
     "readme": "README.md"
   },
@@ -23,8 +23,8 @@
     "sha256": "4e6dd0eb48e09001e3a7f1469f4e66b3db8d2f331b0c6976e4dc10842c4a9c34",
     "archive_entry_count": 27,
     "regular_file_count": 27,
-    "repository_path": null,
-    "remote_readback_verified": false
+    "repository_path": "research/archive/stage4-pareto-design/source-bundle.zip",
+    "remote_readback_verified": true
   },
   "extraction": {
     "destination": "extracted/",
@@ -40,12 +40,148 @@
     "archive_paths_match_extracted_paths": true,
     "zip_integrity_test": "PASS"
   },
-  "files": [],
+  "files": [
+    {
+      "path": "extracted/final-freeze/BUILD_MANIFEST.json",
+      "bytes": 6442,
+      "sha256": "0b84c7bc1d17fec0b0075a778b77909f5e901ef12696404f1bd149598e55b96c"
+    },
+    {
+      "path": "extracted/final-freeze/README.md",
+      "bytes": 451,
+      "sha256": "db6857a17dd67691929921854e0d9e07a31d9c38370e1e6763af6c572e19cf17"
+    },
+    {
+      "path": "extracted/final-freeze/SHA256SUMS",
+      "bytes": 2478,
+      "sha256": "9e15dc5e5376ccb385e218e9da5a16ad813374208fff387d0a1072955eb5683d"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/bibtex.log",
+      "bytes": 190,
+      "sha256": "bd9cb0a81a14fda14780abe76eb01c43d282845253a207a36327de3298c30d9b"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/main-build.log",
+      "bytes": 17289,
+      "sha256": "2c2d89e3e7eb7658706cac1ee75750c1e2c0a1b05ae54e96156c1b6954029239"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/main-pass1.log",
+      "bytes": 9731,
+      "sha256": "a2f588104a4288176b322dcf00fbed5ab4fe927c715b429ba29a9f52a3c48c4f"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/main.txt",
+      "bytes": 80194,
+      "sha256": "0e35834fd28b26c4c02109650559101778b4b6f8e548fdf0b513a00c3dfd27d1"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/robin_capture_crossings.log",
+      "bytes": 23407,
+      "sha256": "d267c3a6dfdbca4a75e0692fa2684fdffd67eee4b2a77968b32c34e096beec4f"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/robin_capture_crossings_supplement.log",
+      "bytes": 19986,
+      "sha256": "b561230c441ab9907c2ccae4afd2d5cb7605790315ee9dae06a766282f0c1a7a"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/supp.txt",
+      "bytes": 176189,
+      "sha256": "20927bbdac6b0ceff89e2d5d116019be79b4346ba319de4df987c84c74dc0038"
+    },
+    {
+      "path": "extracted/final-freeze/build-logs/supplement-build.log",
+      "bytes": 19767,
+      "sha256": "56af4e712971a654e3b42467e56577bc2b42118ae2d4435f22b8b6a2c47e1cbb"
+    },
+    {
+      "path": "extracted/final-freeze/data/ROBIN_STAGE4_PARETO_AUDIT.md",
+      "bytes": 3469,
+      "sha256": "2733975b5f036e9b386c084c6112f5776de3803a9d3e66cd7870efbf6f289556"
+    },
+    {
+      "path": "extracted/final-freeze/data/SHA256SUMS_STAGE4_RESEARCH",
+      "bytes": 897,
+      "sha256": "1452e007aa6f21bf15cfa64b005ccb40322288370368790f8bb527ab4388f274"
+    },
+    {
+      "path": "extracted/final-freeze/data/analytic_model.py",
+      "bytes": 1517,
+      "sha256": "817f58c747fa27574391e218ac9d3f037a66b7118bd83f7f18ef6f01dd7ee0f8"
+    },
+    {
+      "path": "extracted/final-freeze/data/capture_floor_designs.csv",
+      "bytes": 566,
+      "sha256": "28dc196b2d87a3462a77d6a95b78fa8a4f003c53533d50ca19e76742c7ba1e8f"
+    },
+    {
+      "path": "extracted/final-freeze/data/design_results.json",
+      "bytes": 16243,
+      "sha256": "9e45406a3c2993c28aa0ee8b097a2b9290c0fb36a8b567c8c26b82bf3d56ba1f"
+    },
+    {
+      "path": "extracted/final-freeze/data/finalize_design.py",
+      "bytes": 3430,
+      "sha256": "689ba63ca64e72e3ab0d54b34a2f5bbba28bc67e264c1b4e3d82e398dfb5947d"
+    },
+    {
+      "path": "extracted/final-freeze/data/pareto_frontier.csv",
+      "bytes": 2863,
+      "sha256": "b7f7ebec41db905ed70d488e1859a9af3563c8d0d091b8dafcf129f466995553"
+    },
+    {
+      "path": "extracted/final-freeze/data/robin_capture_pareto.pdf",
+      "bytes": 44817,
+      "sha256": "c6d5c8e1adee2a6206fedac782d0d1283ec7b94d652120a8811fb2865746d8c7"
+    },
+    {
+      "path": "extracted/final-freeze/data/robin_capture_pareto.png",
+      "bytes": 95839,
+      "sha256": "b90e139fcfc0bd177df8479551e7a11a5edaaabd3ae0ec99c2c3f36a9b210a9d"
+    },
+    {
+      "path": "extracted/final-freeze/robin_capture_crossings.pdf",
+      "bytes": 364378,
+      "sha256": "cddd7371000d099d979c6dada027f0815d49d38155255cbc7bb554b61e75ff01"
+    },
+    {
+      "path": "extracted/final-freeze/robin_capture_crossings_supplement.pdf",
+      "bytes": 516199,
+      "sha256": "8507f10a1cf8d7d73a952c39e083d8f477ec6016729b9507654072396e57ccbb"
+    },
+    {
+      "path": "extracted/final-freeze/source/robin_capture_crossings.bib",
+      "bytes": 4557,
+      "sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+    },
+    {
+      "path": "extracted/final-freeze/source/robin_capture_crossings.tex",
+      "bytes": 69944,
+      "sha256": "2f0337674ee61a6bda6b54812a7692bc8ea0b49b6b1a35e988dfed3d785cdb17"
+    },
+    {
+      "path": "extracted/final-freeze/source/robin_capture_crossings_supplement.tex",
+      "bytes": 135595,
+      "sha256": "0217ac50b8339d1ffff74335027eacaec04151b172df24739eec9171565cbc49"
+    },
+    {
+      "path": "extracted/final-freeze/visual-checks/main-design.png",
+      "bytes": 366599,
+      "sha256": "c8d6a556aa504bb2fd33a398ea85ce7e6cb9b3acc00a7d9bb574105d52202b1c"
+    },
+    {
+      "path": "extracted/final-freeze/visual-checks/supp-design.png",
+      "bytes": 226457,
+      "sha256": "bc30162188067deb033bad80b8d5a1021a3d5826f2363c2b1e92c1a2e83a80d0"
+    }
+  ],
   "files_inventory": {
     "local_inventory_id": "LOCAL_SHA256SUMS_STAGE4",
     "local_sha256_list_available": true,
-    "remote_file_contents_committed": false,
-    "remote_readback_verified": false,
+    "remote_file_contents_committed": true,
+    "remote_readback_verified": true,
     "remote_checksum_path": "research/archive/stage4-pareto-design/SHA256SUMS",
     "checksum_inventory_committed": true
   },
@@ -102,44 +238,41 @@
       },
       {
         "name": "GitHub full tree upload",
-        "status": "PENDING"
+        "status": "PASS"
       },
       {
         "name": "GitHub remote read-back SHA-256",
-        "status": "PENDING"
+        "status": "PASS"
       }
     ],
     "convergence_and_error_analysis": [],
     "independent_physical_validation": [],
-    "failed_or_unrun_checks": [
-      "GitHub original ZIP upload",
-      "GitHub extracted tree upload",
-      "GitHub remote read-back hash verification"
-    ]
+    "failed_or_unrun_checks": []
   },
   "github_archive": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "archive-historical-stages-2026-12-10",
-    "commit": "pending-final-migration-commit",
-    "original_archive_path": null,
+    "commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+    "original_archive_path": "research/archive/stage4-pareto-design/source-bundle.zip",
     "extracted_root": "research/archive/stage4-pareto-design/extracted/",
-    "remote_tree_inventory_checked": false,
-    "remote_readback_checked": false,
-    "remote_readback_date": null,
-    "remote_file_count": 0,
-    "remote_total_bytes": 0,
-    "all_sha256_match": false,
-    "verification_record": null,
+    "remote_tree_inventory_checked": true,
+    "remote_readback_checked": true,
+    "remote_readback_date": "2026-12-10T06:35:48.506283+00:00",
+    "remote_file_count": 28,
+    "remote_total_bytes": 3893294,
+    "all_sha256_match": true,
+    "verification_record": {
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+      "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
+      "files_verified": 28,
+      "all_hashes_match": true,
+      "verified_at": "2026-12-10T06:35:48.506283+00:00"
+    },
     "checksum_inventory_readback_verified": true
   },
   "archive_status": {
-    "value": "PARTIALLY_ARCHIVED",
-    "missing_items": [
-      "original ZIP in GitHub",
-      "all extracted files in GitHub",
-      "stage-local SHA256SUMS and full file inventory",
-      "GitHub remote read-back SHA-256 verification"
-    ],
+    "value": "GITHUB_ARCHIVED_VERIFIED",
+    "missing_items": [],
     "exception": null
   }
 }

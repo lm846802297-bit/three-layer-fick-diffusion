@@ -10,7 +10,7 @@
     "profile": "calculation-result-archive"
   },
   "created_at": "2026-12-10",
-  "overall_archive_status": "PARTIALLY_ARCHIVED",
+  "overall_archive_status": "GITHUB_ARCHIVED_VERIFIED",
   "totals": {
     "stage_count": 5,
     "original_generated_zip_count": 5,
@@ -34,12 +34,9 @@
       "files": 16,
       "extracted_bytes": 1567614,
       "sha256sums": "research/archive/stage1-physical-observables/SHA256SUMS",
-      "status": "PARTIALLY_ARCHIVED",
-      "missing": [
-        "original ZIP bytes in GitHub",
-        "16 extracted file contents in GitHub",
-        "remote read-back SHA-256 verification"
-      ]
+      "status": "GITHUB_ARCHIVED_VERIFIED",
+      "missing": [],
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a"
     },
     {
       "id": "stage2-parameter-sensitivity",
@@ -50,12 +47,9 @@
       "files": 14,
       "extracted_bytes": 291620,
       "sha256sums": "research/archive/stage2-parameter-sensitivity/SHA256SUMS",
-      "status": "PARTIALLY_ARCHIVED",
-      "missing": [
-        "original ZIP bytes in GitHub",
-        "14 extracted file contents in GitHub",
-        "remote read-back SHA-256 verification"
-      ]
+      "status": "GITHUB_ARCHIVED_VERIFIED",
+      "missing": [],
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a"
     },
     {
       "id": "stage3-hf-duhamel",
@@ -66,12 +60,9 @@
       "files": 10,
       "extracted_bytes": 172489,
       "sha256sums": "research/archive/stage3-hf-duhamel/SHA256SUMS",
-      "status": "PARTIALLY_ARCHIVED",
-      "missing": [
-        "original ZIP bytes in GitHub",
-        "10 extracted file contents in GitHub",
-        "remote read-back SHA-256 verification"
-      ]
+      "status": "GITHUB_ARCHIVED_VERIFIED",
+      "missing": [],
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a"
     },
     {
       "id": "stage3-manuscript-freeze",
@@ -80,14 +71,11 @@
       "zip_bytes": 1776120,
       "zip_sha256": "4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482",
       "files": 18,
-      "extracted_bytes": 2185039,
+      "extracted_bytes": 2053086,
       "sha256sums": "research/archive/stage3-manuscript-freeze/SHA256SUMS",
-      "status": "PARTIALLY_ARCHIVED",
-      "missing": [
-        "original ZIP bytes in GitHub",
-        "18 extracted file contents in GitHub",
-        "remote read-back SHA-256 verification"
-      ]
+      "status": "GITHUB_ARCHIVED_VERIFIED",
+      "missing": [],
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a"
     },
     {
       "id": "stage4-pareto-design",
@@ -98,12 +86,9 @@
       "files": 27,
       "extracted_bytes": 2209494,
       "sha256sums": "research/archive/stage4-pareto-design/SHA256SUMS",
-      "status": "PARTIALLY_ARCHIVED",
-      "missing": [
-        "original ZIP bytes in GitHub",
-        "27 extracted file contents in GitHub",
-        "remote read-back SHA-256 verification"
-      ]
+      "status": "GITHUB_ARCHIVED_VERIFIED",
+      "missing": [],
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a"
     }
   ],
   "repository_files_committed": [
@@ -128,8 +113,8 @@
   ],
   "verification": {
     "stage_readmes_manifest_and_checksums_remote_readback": "PASS (18 files fetched from GitHub; all five MANIFEST files parsed as JSON; all expected paths found in remote tree)",
-    "original_zip_remote_hashes_verified": false,
-    "extracted_file_remote_hashes_verified": false,
+    "original_zip_remote_hashes_verified": true,
+    "extracted_file_remote_hashes_verified": true,
     "current_runtime_zip_recheck": {
       "status": "PASS",
       "verified_at": "2026-12-10",
@@ -141,9 +126,33 @@
       "per_stage_extracted_bytes": "stage3 manuscript freeze corrected to 2,053,086; total corrected to 6,294,303",
       "remote_payload_upload": "NOT COMPLETED",
       "remote_readback": "NOT COMPLETED"
-    }
+    },
+    "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+    "verified_at": "2026-12-10T06:35:48.506283+00:00",
+    "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
+    "remote_objects_verified": 90
   },
-  "next_action": "Transfer original ZIP binaries and all 85 extracted files to GitHub; then perform complete remote read-back SHA-256 verification.",
+  "next_action": "Review PR #38; no merge performed.",
   "submission_pr_35_merged": false,
-  "next_required_action": "Use the authenticated local uploader on a machine with GitHub push credentials to transfer the five ZIP payloads and 85 extracted files; then perform git fetch/git show SHA-256 remote read-back. Current ChatGPT runtime has no GitHub push credential or binary upload connector."
+  "next_required_action": "No outstanding archive transfer or remote hash verification; PR #38 remains unmerged.",
+  "inventory_reconciliation": [
+    {
+      "stage": "stage3-manuscript-freeze",
+      "initial_inventory_extracted_bytes": 2185039,
+      "verified_extracted_bytes": 2053086,
+      "previous_inventory": "research/archive/stage3-manuscript-freeze/SHA256SUMS.pre-migration",
+      "changed_entries": [
+        {
+          "path": "robin_capture_crossings.pdf",
+          "previous_sha256": "275c0f55909a41aeeecc90b73e6fa200a129495d0e267eb57248ce9f95efb148",
+          "zip_member_sha256": "04eb1c728b78bb7661840e1b131dcb195d3cd1feff59b7a89361a0e1b379e72b"
+        },
+        {
+          "path": "robin_capture_crossings_supplement.pdf",
+          "previous_sha256": "c571e163e23a0891ede3a9717d15dfbceb61bb565029bfc03908f0a33b34f5cf",
+          "zip_member_sha256": "745fe3e8b0fa7ea97bc21432ae1a7eef6ffa3247a881bf45fec053435a6660fb"
+        }
+      ]
+    }
+  ]
 }
