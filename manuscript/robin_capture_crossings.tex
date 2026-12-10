@@ -67,28 +67,25 @@ The framework is built around a physical cumulative signal \(F(t)\) whose zeros 
 
 \begin{proposition}[Filtered-response zero-count criterion]
 \label{prop:filtered-zero-count}
-Suppose there are constants \(\lambda,c>0\), a function \(H\), and filtered responses \(P_L,r\) such that
+Suppose there are constants \(\lambda,c>0\), a function \(F\), a filtered response \(H\), and a normalized derivative-response ratio \(\rho\) such that
 \[
 F(0)=H(0)=0,\qquad
 (\partial_t+\lambda)F(t)=cH(t),\qquad
-H'(t)=P_L(t)[1-r(t)],
+H'(t)=P_L(t)[1-\rho(t)],
 \]
-where \(P_L(t)>0\) for \(t>0\). Assume that for some \(t_*>0\),
+where \(P_L(t)>0\) for \(t>0\). Assume that for some \(t_\star>0\),
 \[
-r(0+)=r(t_*)=0,\qquad
-r(t)>0\quad(0<t<t_*),\qquad
-r(t)<0\quad(t>t_*),
+\rho(0+)=\rho(t_\star)=0,\qquad
+\rho(t)>0\quad(0<t<t_\star),\qquad
+\rho(t)<0\quad(t>t_\star),
 \]
-and that \(\log r\) is strictly concave on \((0,t_*)\). Then \(F\) has at most two distinct positive zeros. The bound counts distinct positive zero locations, including tangential zeros; it is not a bound on the sum of their multiplicities.
+and that \((\log\rho)''<0\) on \((0,t_\star)\). Then the total multiplicity of the positive zeros of \(F\) is at most two.
 \end{proposition}
 
 \begin{proof}
-Strict concavity of \(\log r\) implies that the level equation \(r(t)=1\) has at most two solutions in \((0,t_*)\); the sign of \(r\) excludes solutions for \(t\ge t_*\). Since \(P_L>0\), \(H'\) has at most two positive zeros. Together with \(H(0)=0\), Rolle's theorem shows that \(H\) has at most two distinct positive zeros. Next,
-\[
-\frac{d}{dt}\bigl(e^{\lambda t}F(t)\bigr)
-=ce^{\lambda t}H(t).
-\]
-If \(F\) had three distinct positive zeros, the additional zero \(F(0)=0\) and Rolle's theorem would force at least three positive zeros of \(H\), a contradiction.
+The strict curvature condition implies that the level equation \(\rho(t)=1\) has at most two roots counted with multiplicity. Since \(P_L>0\), the same multiplicity bound holds for the positive zeros of \(H'\).
+
+Set \(Y(t)=e^{\lambda t}F(t)\). Then \(Y'=ce^{\lambda t}H\), and \(F(0)=H(0)=0\) gives a zero of multiplicity at least two for \(Y\) at the origin. If the positive zeros of \(F\) had total multiplicity \(m\ge3\), choose a finite collection with total multiplicity \(m\). Generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(H\) has at least \(m\) positive zeros. A second application of generalized Rolle, using \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). This contradicts the two-root multiplicity bound. Hence the total multiplicity is at most two.
 \end{proof}
 
 In applications, the filtered identity is obtained by normalizing the cumulative captures by their eventual values. If \(a_L=A_L(\infty)\), \(a_R=A_R(\infty)\), \(\gamma=a_L/a_R\), and
@@ -106,7 +103,7 @@ Thus one may take
 \[
 H=G_L-\frac{G_R}{\gamma},\qquad
 P_L=G_L',\qquad
-r=\frac{G_R'}{\gamma G_L'}.
+\rho=\frac{G_R'}{\gamma G_L'}
 \]
 The model-specific task is to establish \(G_L'>0\), the endpoint and sign properties of \(r\), and strict log-concavity of \(r\) on its positive interval. Sections~4--6 carry out these steps for the three-layer Fick--Robin application.
 
@@ -189,16 +186,16 @@ The layer resistances are equal:
 \]
 Including the Robin wall resistance, the two branch resistances are
 \[
- \mathcal Q_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
+ \mathcal R_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
  =\frac34,\qquad
- \mathcal Q_R=\frac1\kappa+\frac{w_3}{D_3}
+ \mathcal R_R=\frac1\kappa+\frac{w_3}{D_3}
  =\frac34.
 \]
 Evaluating the boundary resolvent at zero Laplace frequency gives
 \[
- A_L(\infty)=\frac{\mathcal Q_R}{\mathcal Q_L+\mathcal Q_R}
+ A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R}
  =\frac12,\qquad
- A_R(\infty)=\frac{\mathcal Q_L}{\mathcal Q_L+\mathcal Q_R}
+ A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}
  =\frac12.
 \]
 Thus the normalized target level is exactly \(\gamma=1\), and
@@ -226,8 +223,8 @@ The two cumulative captures therefore partition the unit initial mass.
 
 For the robustness theorem, we allow the three diffusivities, the first interface position, and the two Robin reactivities to vary. Write
 \[
-\theta=(D_1,D_2,D_3,z,\kappa_L,\kappa_R),\qquad
-(w_1,w_2,w_3)=\left(z,\frac12-z,\frac12\right),
+\theta=(D_1,D_2,D_3,w_1,\kappa_L,\kappa_R),\qquad
+(w_1,w_2,w_3)=\left(w_1,\frac12-w_1,\frac12\right),
 \]
 with the source fixed at \(x_0=1/2\). The boundary conditions are
 \[
@@ -245,16 +242,16 @@ The certified physical-coordinate enclosure is the product box
 D_1&\in[24.9999999975,25.0000000025],\\
 D_2&\in[0.249999999975,0.250000000025],\\
 D_3&\in[0.9999999999,1.0000000001],\\
-z&\in[0.3787878787500000000,0.3787878788257575758],\\
+w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_L&\in[3.9999999996,4.0000000004],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-We denote this six-dimensional enclosure by \(\mathcal Q_1\). It contains the image of the Q1 normal chart used in the interval calculations. Its central point is
+We denote this six-dimensional enclosure by \(\mathcal B_6\). It contains the image of the physical-coordinate interval box used in the interval calculations. Its central point is
 \[
 \theta_0=\left(25,\frac14,1,\frac{25}{66},4,4\right),
 \]
-which is precisely the equal-resistance benchmark in \eqref{eq:benchmark}--\eqref{eq:robin}. For \(\theta\in\mathcal Q_1\), let
+which is precisely the equal-resistance benchmark in \eqref{eq:benchmark}--\eqref{eq:robin}. For \(\theta\in\mathcal B_6\), let
 \[
 a_L(\theta)=A_L(\infty;\theta),\qquad
 a_R(\theta)=A_R(\infty;\theta),\qquad
@@ -284,7 +281,7 @@ The first-mode transformation then gives
 \end{equation}
 The derivative-response ratio is
 \begin{equation}
- r(t)=\frac{G_R'(t)}{G_L'(t)}.
+ \rho(t)=\frac{G_R'(t)}{G_L'(t)}.
  \label{eq:rdef}
 \end{equation}
 
@@ -340,7 +337,7 @@ F_i(t)=1-\left(1-\frac{\eta_i}{\rho_i}\right)e^{-\eta_i t},
 =-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
 {\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
 \]
-Each factor therefore has a log-concave CDF. By the DRHR convolution-closure theorem \citep[Corollary~1.B.33]{ShakedShanthikumar1994}, the CDF of every finite convolution is also log-concave. These finite convolutions converge weakly to the tilted law defining \(F_X\), and their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Taking the limit in the log-concavity inequality proves the result.
+Each factor therefore has a log-concave CDF. By the convolution closure of distributions with log-concave CDFs \citep[Corollary~1.B.33]{ShakedShanthikumar1994}, the CDF of every finite convolution is also log-concave. These finite convolutions converge weakly to the tilted law defining \(F_X\), and their CDFs converge at every \(t>0\), where the limiting CDF is continuous. Taking the limit in the log-concavity inequality proves the result.
 \end{proof}
 
 The exponential tilt of the probability measure with Laplace transform \(K\) has normalizing constant \(M_X=K(-c)\). The resulting CDF therefore has Laplace transform
@@ -376,7 +373,7 @@ and the transformed response derivatives satisfy
 Consequently,
 \begin{equation}
  \boxed{
- r(t)=\frac{bM_Z}{a}\frac{F_T(t)}{F_X(t)}
+ \rho(t)=\frac{bM_Z}{a\gamma}\frac{F_T(t)}{F_X(t)}
  \frac{h_T(t)-\alpha}{h_X(t)+\beta}
  =\frac{bM_Z}{a}
  \frac{F_T'(t)-\alpha F_T(t)}
@@ -413,7 +410,7 @@ where
 \]
 The reverse-hazard quotient in \eqref{eq:exact-r} tends to a finite positive limit, whereas \(F_T/F_X\to0\). It follows that
 \begin{equation}
- \lim_{t\downarrow0}r(t)=0.
+ \lim_{t\downarrow0}\rho(t)=0.
  \label{eq:rzero}
 \end{equation}
 
@@ -421,7 +418,7 @@ The reverse-hazard quotient in \eqref{eq:exact-r} tends to a finite positive lim
 
 Differentiating \eqref{eq:exact-r} yields
 \begin{equation}
- (\log r)''=-\Drev+\Rcap,
+ (\log\rho)''=-\Drev+\Rcap,
  \qquad \Drev=h_X'-h_T',
  \label{eq:curvdecomp}
 \end{equation}
@@ -455,9 +452,9 @@ Time interval & Method & Certified result\\
 \midrule
 \(0<t\le1/6400\) & Optical-origin estimate & \(\Rcap<-798.56\)\\
 \([1/6400,49/30976]\) & Optical bridge & \(\Rcap<-256.1658530\)\\
-\([49/30976,1/256]\) & Mixed optical bridge & \(\Rcap<-445.3382252\)\\
-\([1/256,1225/20449]\) & 778 CDF boxes & \(\Rcap\le-224.7363716441\ldots\)\\
-\([1225/20449,0.10462125]\) & 450 T-shape panels & \(H_2>2432.01686,\ \Xi_T>518.16577\)\\
+\([49/30976,1/256]\) & short-time optical/interval overlap & \(\Rcap<-445.3382252\)\\
+\([1/256,1225/20449]\) & 778 interval boxes for the CDF-moment expressions & \(\Rcap\le-224.7363716441\ldots\)\\
+\([1225/20449,0.10462125]\) & 450 time panels for the transformed-response curvature & \(H_2>2432.01686,\ \Xi_T>518.16577\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -502,121 +499,108 @@ For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
 \]
 \end{proposition}
 \begin{proof}
-The first inequality is established by the analytic optical-origin estimate, the three CDF-moment interval covers, and the late-time scalar comparison. The second follows from the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover, together with the analytic bound for the \(X\)-component. The complete interval partitions and certified margins are given in Supplementary Sections~\ref{S-supp:curvature-ledger}--\ref{S-supp:interval-method}.
+The first inequality is established by the analytic optical-origin estimate, the three CDF-moment interval covers, and the late-time scalar comparison. The second follows from the optical-origin estimate, the two short-time optical/interval overlap estimates, the 778-box interval cover of the total-curvature numerator, and the 450-panel transformed-response curvature cover, together with the analytic bound for the \(X\)-component. The complete interval partitions and certified margins are given in Supplementary Sections~\ref{S-supp:curvature-ledger}--\ref{S-supp:interval-method}.
 \end{proof}
 
 \begin{theorem}[Strict log-concavity]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the derivative-response ratio \(r=G_R'/G_L'\) is positive on \((0,t_\star)\) and satisfies
 \[
- \boxed{(\log r(t))''<0\qquad(0<t<t_\star).}
+ \boxed{(\log\rho(t))''<0\qquad(0<t<t_\star).}
 \]
 In particular, \(r\) has a unique strict maximum on this interval.
 \end{theorem}
 \begin{proof}
 The exact factorization yields
 \[
-(\log r)''=-\Delta+\mathcal R.
+(\log\rho)''=-\Delta+\mathcal R.
 \]
-The full-half-line certificate gives \(\Delta(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathcal R(t)<0\) for \(0<t<t_\star\). Therefore \((\log r)''<0\) throughout the positive interval. Since \(r(0+)=r(t_\star)=0\) and \(r\) is positive between these endpoints, it has a unique strict maximum.
+The full-half-line certificate gives \(\Delta(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathcal R(t)<0\) for \(0<t<t_\star\). Therefore \((\log\rho)''<0\) throughout the positive interval. Since \(\rho(0+)=\rho(t_\star)=0\) and \(r\) is positive between these endpoints, it has a unique strict maximum.
 \end{proof}
 
 \section{Level-set bound and first-mode Rolle reduction}
 
-\begin{lemma}
-Let \(r\) be positive and strictly log-concave on \((0,t_\star)\), with
-\(r(0+)=r(t_\star)=0\), and \(r(t)<0\) for \(t>t_\star\). Then, for every \(\gamma>0\), the equation \(r(t)=\gamma\) has at most two distinct solutions on \((0,\infty)\).
+\begin{lemma}[Two-root multiplicity bound for the normalized response ratio]
+\label{lem:response-ratio-two-roots}
+Let \(\rho\) be positive and satisfy \((\log\rho)''<0\) on \((0,t_\star)\), with
+\(\rho(0+)=\rho(t_\star)=0\), and \(\rho(t)<0\) for \(t>t_\star\). Then the total multiplicity of the positive roots of \(\rho(t)=1\) is at most two.
 \end{lemma}
 \begin{proof}
-Set \(f(t)=\log r(t)\) on \((0,t_\star)\). Suppose that \(r(t)=\gamma\) has three distinct solutions \(t_1<t_2<t_3\). Then \(f(t_j)=\log\gamma\) for \(j=1,2,3\), and strict concavity gives
-\[
-f(t_2)>
-\frac{t_3-t_2}{t_3-t_1}f(t_1)
-+\frac{t_2-t_1}{t_3-t_1}f(t_3)
-=\log\gamma,
-\]
-a contradiction. For \(t\ge t_\star\), \(r(t)\le0<\gamma\), so no additional solutions occur. Hence the equation has at most two positive-time solutions.
+Strict concavity gives at most two distinct roots on the positive lobe. If a root is multiple, then \((\log\rho)'=0\) there and the strict curvature makes it a nondegenerate double root. The derivative of \(\log\rho\) is strictly decreasing, so such a maximum is the only root. Otherwise all roots are simple. The negative tail excludes further roots.
 \end{proof}
 
 \begin{proposition}[General two-zero bound]
-For the three-layer benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the physical cumulative-capture difference
+\label{prop:general-two-zero}
+For the three-layer benchmark \eqref{eq:benchmark}--\eqref{eq:robin}, the total multiplicity of the positive zeros of the physical cumulative-capture difference
 \[
- \Dcap(t)=A_L(t)-A_R(t)
+\Delta_{\rm cap}(t)=A_L(t)-A_R(t)
 \]
-has at most two distinct zeros for \(t>0\). Hence the cumulative-capture ordering of the two walls can reverse at most twice.
+is at most two. Hence the cumulative-capture ordering of the two walls can reverse at most twice.
 \end{proposition}
 \begin{proof}
-Let \(\gamma=A_L(\infty)/A_R(\infty)>0\) and define
+Let \(a_i=A_i(\infty)\), \(\gamma=a_L/a_R>0\), and
 \[
- H(t)=G_R(t)-\gamma G_L(t).
+H(t)=G_L(t)-\frac{G_R(t)}{\gamma},\qquad
+Y(t)=e^{\lambda_1t}\Delta_{\rm cap}(t).
 \]
-The release point has positive optical distance from both Robin walls. Thus the short-time boundary fluxes obey \(A_i'(t)=O(t^{-3/2}e^{-d_i^2/(4t)})\) for some \(d_i>0\), giving \(F_i(0+)=F_i'(0+)=0\), \(G_i(0+)=0\), and \(H(0+)=0\). By \eqref{eq:rdef},
+The release point has positive optical distance from both Robin walls. Thus the short-time boundary fluxes obey \(A_i'(t)=O(t^{-3/2}e^{-d_i^2/(4t)})\) for some \(d_i>0\), giving \(F_i(0+)=F_i'(0+)=0\), \(G_i(0+)=0\), and \(H(0+)=0\). By the first-mode identity,
 \[
- H'(t)=G_L'(t)(r(t)-\gamma).
+Y'=\lambda_1a_Le^{\lambda_1t}H,\qquad
+H'=G_L'(1-\rho).
 \]
-Because \(G_L'>0\), the preceding lemma implies that \(H'\) has at most two distinct positive-time zeros. Since \(H(0)=0\), three distinct positive-time zeros of \(H\) would, by Rolle's theorem, force at least three positive-time zeros of \(H'\). This contradiction shows that \(H\), and therefore \(J\) by \eqref{eq:firstmode}, has at most two positive-time zeros.
-
-Finally,
-\[
- \frac{d}{dt}\left(e^{\lambda_1t}\Dcap(t)\right)
- =e^{\lambda_1t}J(t).
-\]
-Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would similarly force at least three positive-time zeros of \(J\), contradicting the bound above. This proves the proposition.
+Also \(Y(0)=Y'(0)=0\), so \(Y\) has a zero of multiplicity at least two at the origin. If the positive zeros of \(\Delta_{\rm cap}\) had total multiplicity \(m\ge3\), choose a finite collection with total multiplicity \(m\). Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity; one is at the origin, leaving at least \(m\) positive zeros of \(H\). Applying generalized Rolle to these zeros together with \(H(0)=0\) gives at least \(m\) positive zeros of \(H'\). Since \(G_L'>0\), these are roots of \(\rho=1\), contradicting Lemma~\ref{lem:response-ratio-two-roots}. Thus \(m\le2\).
 \end{proof}
 
-\begin{theorem}[Six-parameter robustness of the two-crossing bound]
-For every \(\theta\in\mathcal Q_1\), the corresponding physical cumulative-capture difference
+\begin{theorem}[Six-dimensional robustness of the two-crossing bound]
+\label{thm:six-dimensional-two-zero}
+For every \(\theta\in\mathcal B_6\), the total multiplicity of the positive zeros of
 \[
 \Delta_{\rm cap}(t;\theta)=A_L(t;\theta)-A_R(t;\theta)
 \]
-has at most two distinct zero locations on \(t>0\), counting a tangential zero as one location. No multiplicity bound is asserted here.
+is at most two. The coordinatewise relative half-widths of \(\mathcal B_6\) are \(10^{-10}\) for \(D_1,D_2,D_3,w_1,\kappa_L\) and \(1.725\times10^{-9}\) for \(\kappa_R\).
 \end{theorem}
 \begin{proof}
-Fix \(\theta\in\mathcal Q_1\), normalize the captures by their eventual values, and define
+Fix \(\theta\in\mathcal B_6\), normalize the captures by their eventual values, and define
 \[
 F_i=\frac{A_i}{a_i},\qquad
 G_i=F_i+\frac{F_i'}{\lambda_1},\qquad
 P_i=G_i',\qquad
-\widetilde r=\frac{P_R}{P_L},\qquad
-\gamma=\frac{a_L}{a_R}.
+\gamma=\frac{a_L}{a_R},\qquad
+\rho=\frac{P_R}{\gamma P_L}.
 \]
-The Q1 certificates establish the uniform properties
+The interval certificates establish, uniformly on \(\mathcal B_6\),
 \[
 P_L(t,\theta)>0\quad(t>0),
 \]
 \[
-\widetilde r(0+,\theta)=\widetilde r(t_*(\theta),\theta)=0,\qquad
-\widetilde r(t,\theta)<0\quad(t>t_*(\theta)),
+\rho(0+,\theta)=\rho(t_*(\theta),\theta)=0,\qquad
+\rho(t,\theta)<0\quad(t>t_*(\theta)),
 \]
 and
 \[
-\partial_t^2\log\widetilde r(t,\theta)<0
+\partial_t^2\log\rho(t,\theta)<0
 \qquad(0<t<t_*(\theta)).
 \]
 The moving threshold is a unique simple root and satisfies
 \[
 0.10460<t_*(\theta)<0.10464
-\qquad(\theta\in\mathcal Q_1).
+\qquad(\theta\in\mathcal B_6).
 \]
-The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the tilted product for \(F_X\) as a zero-inflated exponential law. Its CDF is log-concave, and DRHR convolution closure \citep[Proposition~F.9]{MarshallOlkin2007} gives \(h_X'\le0\). Together with the certified gap \(\Delta_{\rm rev}=h_X'-h_T'>0\) on \(0<t\le1/4\), this yields \(h_T'<0\) and fixes the sign of \(P_R\) from the moving threshold to \(t=1/4\). The spectral-edge estimate establishes \(P_R<0\) on the remaining half-line. The optical endpoint and continuous Q1 curvature covers give the other stated properties. The quantitative enclosures are listed in Supplementary Section~\ref{S-supp:q1-certificate}.
+The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the tilted product for \(F_X\) as a zero-inflated exponential law. Its CDF is log-concave, and convolution closure of the class of distributions with log-concave CDFs \citep[Proposition~F.9]{MarshallOlkin2007} gives \(h_X'\le0\). Together with the certified gap \(\Delta_{\rm rev}=h_X'-h_T'>0\) on \(0<t\le1/4\), this yields \(h_T'<0\) and fixes the sign of \(P_R\) from the moving threshold to \(t=1/4\). The spectral-edge estimate establishes \(P_R<0\) on the remaining half-line. The optical-endpoint estimates and the continuous curvature cover over \(\mathcal B_6\) give the other stated properties. The quantitative enclosures are listed in Supplementary Section~\ref{S-supp:six-dimensional-box}.
 
-For the fixed \(\theta\), strict log-concavity makes every positive superlevel set
+By Lemma~\ref{lem:response-ratio-two-roots}, the equation \(\rho(t,\theta)=1\) has total multiplicity at most two. Put
 \[
-\{t\in(0,t_*):\widetilde r(t,\theta)>\gamma(\theta)\}
-\]
-an interval. Since \(\widetilde r\) vanishes at both ends of its positive interval and is negative afterwards, \(\widetilde r(t,\theta)=\gamma(\theta)\) has at most two distinct positive-time solutions. Define
-\[
-H(t)=G_R(t)-\gamma(\theta)G_L(t),\qquad
+H(t)=G_L(t)-\frac{G_R(t)}{\gamma},\qquad
 Y(t)=e^{\lambda_1t}\Delta_{\rm cap}(t;\theta).
 \]
 The exact first-mode identities give
 \[
-H'=P_L(\widetilde r-\gamma),\qquad
-J=-\frac{\lambda_1a_L}{\gamma}H,\qquad
+H'=P_L(1-\rho),\qquad
+J=\lambda_1a_LH,\qquad
 Y'=e^{\lambda_1t}J.
 \]
 The source has a strictly positive optical distance to both walls, so
-\(F_i(0+)=F_i'(0+)=0\) and consequently \(H(0)=Y(0)=0\).
-Thus \(H'\) has at most two positive-time zeros. Since \(H(0)=0\), Rolle's theorem gives at most two positive-time zeros of \(H\), and hence of \(J\). Since \(Y(0)=0\), a second application of Rolle's theorem gives at most two positive-time zeros of \(Y\), equivalently of \(\Delta_{\rm cap}\). The argument is uniform in the positive ratio \(\gamma(\theta)\), allowing unequal eventual capture masses.
+\(F_i(0+)=F_i'(0+)=0\) and consequently \(H(0)=Y(0)=Y'(0)=0\).
+If the positive zeros of \(\Delta_{\rm cap}\) had total multiplicity \(m\ge3\), choose a finite collection with total multiplicity \(m\). Generalized Rolle, applied first to the double zero of \(Y\) at the origin and these positive zeros, gives at least \(m\) positive zeros of \(J\), hence of \(H\). A second application, using \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(P_L>0\), these are roots of \(\rho=1\), contradicting the multiplicity bound. Therefore \(m\le2\).
 \end{proof}
 
 \section{Exact crossing count for the equal-resistance benchmark}
@@ -631,14 +615,14 @@ Positivity of the heat kernel gives \(F_L,F_R,F_L',F_R'>0\) for \(t>0\), and hen
  \frac{\displaystyle\int_0^t r(u)G_L'(u)\,du}
       {\displaystyle\int_0^t G_L'(u)\,du},
  \qquad
- S'(t)=\frac{G_L'(t)}{G_L(t)}[r(t)-S(t)].
+ S'(t)=\frac{G_L'(t)}{G_L(t)}[\rho(t)-S(t)].
 \]
 Thus \(S\) is the weighted average of \(r\) over the interval \((0,t)\). In particular, \(S(0+)=0\), and \(S(\infty)=1\) because \(G_L,G_R\to1\).
 
 Because \(r\) is strictly log-concave and vanishes at both endpoints of \((0,t_\star)\), it has a unique maximizer \(t_m\in(0,t_\star)\). Accordingly, \(r'>0\) on \((0,t_m)\) and \(r'<0\) on \((t_m,t_\star)\).
 Define
 \[
- B(t)=G_L(t)[r(t)-S(t)]=G_L(t)r(t)-G_R(t).
+ B(t)=G_L(t)[\rho(t)-S(t)]=G_L(t)\rho(t)-G_R(t).
 \]
 Differentiating \(B\) and using \(G_R'=rG_L'\) yields
 \[
@@ -648,7 +632,7 @@ Since \(B(0+)=0\), the derivative identity shows that \(B\) increases strictly o
 \[
  B(t_\star)=-G_L(t_\star)S(t_\star)<0.
 \]
-Therefore \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\). For \(t\ge t_\star\), \(r(t)<0<S(t)\), which gives \(S'(t)<0\). Thus \(S\) increases strictly on \((0,t_S)\) and decreases strictly for \(t>t_S\). Because \(S\) decreases strictly to the limit \(1\), it satisfies \(S(t)>1\) for every finite \(t\ge t_S\). In particular, \(S(t_S)>1\). Since \(S(0+)=0\) and \(S\) increases strictly on \((0,t_S)\), it crosses the level \(1\) exactly once, from below, at a point \(t_0\in(0,t_S)\).
+Therefore \(B\) has exactly one zero \(t_S\in(t_m,t_\star)\). For \(t\ge t_\star\), \(\rho(t)<0<S(t)\), which gives \(S'(t)<0\). Thus \(S\) increases strictly on \((0,t_S)\) and decreases strictly for \(t>t_S\). Because \(S\) decreases strictly to the limit \(1\), it satisfies \(S(t)>1\) for every finite \(t\ge t_S\). In particular, \(S(t_S)>1\). Since \(S(0+)=0\) and \(S\) increases strictly on \((0,t_S)\), it crosses the level \(1\) exactly once, from below, at a point \(t_0\in(0,t_S)\).
 
 \begin{theorem}[Exactly one simple capture-order reversal]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
@@ -694,13 +678,13 @@ The decreasing branch of \(Y\) therefore crosses zero exactly once. At the cross
 
 For the general six-parameter family, let
 \[
- \theta=(D_1,D_2,D_3,z,\kappa_L,\kappa_R),\qquad
- (w_1,w_2,w_3)=\left(z,\frac12-z,\frac12\right).
+ \theta=(D_1,D_2,D_3,w_1,\kappa_L,\kappa_R),\qquad
+ (w_1,w_2,w_3)=\left(w_1,\frac12-w_1,\frac12\right).
 \]
 The total resistances to the two reactive walls are
 \[
- \mathcal R_L=\frac1{\kappa_L}+\frac z{D_1}
-       +\frac{1/2-z}{D_2},\qquad
+ \mathcal R_L=\frac1{\kappa_L}+\frac{w_1}{D_1}
+       +\frac{1/2-w_1}{D_2},\qquad
  \mathcal R_R=\frac1{\kappa_R}+\frac1{2D_3}.
 \]
 The zero-frequency resolvent gives
@@ -710,17 +694,18 @@ The zero-frequency resolvent gives
  \label{eq:static-imbalance}
 \end{equation}
 
-Define unnormalized filtered responses
+Define the unnormalized filtered responses
 \[
  \mathscr G_i=A_i+\frac{A_i'}{\lambda_1},\qquad
  \mathscr H=\mathscr G_L-\mathscr G_R,\qquad
- \mathsf{r}=\frac{\mathscr G_R'}{\mathscr G_L'}.
+ \rho=\frac{\mathscr G_R'}{\mathscr G_L'}.
 \]
-Whenever \(\mathscr G_L'>0\),
+If \(a_i=A_i(\infty)\), \(\gamma=a_L/a_R\), and \(G_i=\mathscr G_i/a_i\), then
+\(\rho=G_R'/(\gamma G_L')\), so this is the same normalized response ratio used in Sections~2 and~6. Whenever \(\mathscr G_L'>0\),
 \[
  \frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}\right)
  =\lambda_1e^{\lambda_1t}\mathscr H,\qquad
- \mathscr H'=\mathscr G_L'(1-\mathsf{r}).
+ \mathscr H'=\mathscr G_L'(1-\rho).
 \]
 
 \begin{theorem}[Static-imbalance crossing classification]
@@ -731,7 +716,7 @@ Assume \(\Delta_{\rm cap},\mathscr G_L,\mathscr G_R\) are real analytic on \((0,
 \mathscr G_L(0)=\mathscr G_R(0)=0,\qquad
 \mathscr G_L'(t)>0\quad(t>0).
 \]
-Assume that \(\mathsf r(t)=1\) has at most two positive roots counted with multiplicity. Also assume that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
+Assume that \(\mathsf \rho(t)=1\) has at most two positive roots counted with multiplicity. Also assume that \(\Delta_{\rm cap}(t)>0\) for all sufficiently small \(t>0\), and that some \(T<\infty\) satisfies
 \[
  \Delta_{\rm cap}(T)<0,\qquad
  \Delta_{\rm cap}'(t)>0\quad(t\ge T).
@@ -754,9 +739,9 @@ Y'(t)=\lambda_1e^{\lambda_1t}\mathscr H(t).
 \]
 Since \(\Delta_{\rm cap}(0)=0\) and \(\mathscr H(0)=0\), one has \(Y(0)=Y'(0)=0\); thus \(Y\) has a zero of multiplicity at least two at the origin. If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity at least three, choose a finite collection of them whose total multiplicity is \(m\ge3\). Generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(Y'\), and hence \(\mathscr H\), has at least \(m\) positive zeros. Applying generalized Rolle to these zeros together with \(\mathscr H(0)=0\) gives at least \(m\) positive zeros of \(\mathscr H'\). Since
 \[
-\mathscr H'=\mathscr G_L'(1-\mathsf r),\qquad \mathscr G_L'>0,
+\mathscr H'=\mathscr G_L'(1-\rho),\qquad \mathscr G_L'>0,
 \]
-these are zeros of \(1-\mathsf r\), counted with multiplicity. The assumed multiplicity bound therefore rules out every such finite collection, and the total multiplicity of the positive zeros of \(\Delta_{\rm cap}\) is at most two.
+these are zeros of \(1-\rho\), counted with multiplicity. The assumed multiplicity bound therefore rules out every such finite collection, and the total multiplicity of the positive zeros of \(\Delta_{\rm cap}\) is at most two.
 
 The short-time sign and \(\Delta_{\rm cap}(T)<0\) give a sign change from positive to negative on \((0,T)\). Since \(\Delta_{\rm cap}\) is real analytic for positive time, the sum of the multiplicities of its zeros in \((0,T)\) is odd. The total-multiplicity bound therefore forces exactly one zero in \((0,T)\), and that zero is simple. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. This gives the stated count and simplicity.
 \end{proof}
@@ -799,13 +784,13 @@ so its zero at \(\kappa_R=4\) separates the one- and two-crossing regimes. The c
 The static-tie set \(\mathcal S=\{\theta:d_\infty(\theta)=0\}\) is a smooth codimension-one hypersurface with equation
 \begin{equation}
  \frac1{\kappa_R}
- =\frac1{\kappa_L}+\frac z{D_1}
-  +\frac{1/2-z}{D_2}-\frac1{2D_3},
+ =\frac1{\kappa_L}+\frac{w_1}{D_1}
+  +\frac{1/2-w_1}{D_2}-\frac1{2D_3},
  \label{eq:static-tie}
 \end{equation}
 whenever the right-hand side is positive. At
 \(\theta_0=(25,1/4,1,25/66,4,4)\), the normal vector in coordinate order
-\((D_1,D_2,D_3,z,\kappa_L,\kappa_R)\) is
+\((D_1,D_2,D_3,w_1,\kappa_L,\kappa_R)\) is
 \begin{equation}
  \boxed{
  \nabla d_\infty(\theta_0)=
@@ -854,7 +839,7 @@ Take the explicit finite-time sample
  (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\quad
  \kappa_L=\kappa_R=6.5.
 \]
-These widths are a nearby explicit perturbation of the critical static-tie geometry \( (h_*,z_*)\simeq(0.08689176,0.41310824)\) introduced in Section~\ref{sec:late-pair}; the chosen reactivity moves the sample away from the tie and gives the negative static imbalance below. The static imbalance is
+These widths are a nearby explicit perturbation of the critical static-tie geometry \( (w_{1,*},w_{2,*})\simeq(0.08689176,0.41310824)\) introduced in Section~\ref{sec:late-pair}; the chosen reactivity moves the sample away from the tie and gives the negative static imbalance below. The static imbalance is
 \[
  d_\infty=-\frac{9009}{106259009}<0.
 \]
@@ -869,23 +854,23 @@ For this benchmark, \(\Delta_{\rm cap}(t)\) has exactly three distinct positive-
 0.596764946&<t_3<0.596764949.
 \end{aligned}
 \]
-The same count persists in an open parameter neighbourhood.
+
 \end{theorem}
 
-The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion with interval Taylor enclosures on the intermediate-time domain, and the negative static limit with a uniform spectral-tail estimate at late times. The complete sign partition and numerical margins are given in Supplementary Section~\ref{S-supp:finite-three}. This benchmark lies outside \(\mathcal Q_1\).
+The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion with interval Taylor enclosures on the intermediate-time domain, and the negative static limit with a uniform spectral-tail estimate at late times. The complete sign partition and numerical margins are given in Supplementary Section~\ref{S-supp:finite-three}. This benchmark lies outside \(\mathcal B_6\).
 
 \section{An early crossing and an arbitrarily late pair}
 \label{sec:late-pair}
 
 Define
 \[
- z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)}
+ w_{2,*}=\frac{1-0.04^2}{2(1.1^2-0.04^2)}
  \simeq0.4131082423038729,\qquad
- h_*=\frac12-z_*\simeq0.0868917576961271,
+ w_{1,*}=\frac12-w_{2,*}\simeq0.0868917576961271,
 \]
 and take
 \[
- (w_1,w_2,w_3)=(h_*,z_*,1/2),\quad
+ (w_1,w_2,w_3)=(w_{1,*},w_{2,*},1/2),\quad
  (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right).
 \]
 At \(\kappa_*\simeq5.6973105367406523\), the spectral expansion
@@ -985,7 +970,7 @@ d_\infty=\Delta_{\rm cap}(\infty)
 =\frac{\mathcal R_R-\mathcal R_L}
 {\mathcal R_R+\mathcal R_L}.
 \]
-On the certified six-dimensional box \(\mathcal Q_1\), the static imbalance fixes the sign of the eventual capture difference, while the uniform first-mode theorem supplies the at-most-two-zero bound. The exact one--two count has been certified on the right-wall reactivity slice of Theorem~\ref{thm:kappaR-slice-transition}. There,
+On the certified six-dimensional box \(\mathcal B_6\), the static imbalance fixes the sign of the eventual capture difference, while the uniform first-mode theorem supplies the at-most-two-zero bound. The exact one--two count has been certified on the right-wall reactivity slice of Theorem~\ref{thm:kappaR-slice-transition}. There,
 \[
 d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
 \]
@@ -1000,7 +985,7 @@ The finite three-crossing benchmark shows how transient transport contains infor
 
 The late-pair and late-triple constructions identify how this transient structure can be controlled. In the late-pair construction, the static term and the first modal contribution are tuned near cancellation, allowing the next spectral contribution to produce two additional reversals at arbitrarily late times. In the late-triple construction, the static term and the first two modal coefficients vanish at the critical parameter; the third mode then determines the leading late-time behaviour. The full-rank coefficient map shows that layer widths, diffusivities, and boundary reactivities provide independent controls of these slow contributions. The two-layer obstruction and three-layer construction establish that, within the midpoint-source, equal-Robin class, a third layer is required to realize three reversals beyond any prescribed time.
 
-These physical mechanisms are controlled by the two mathematical methods developed in this work. First-mode filtering and strict log-concavity constrain how often the transient capture advantage can change in the parameter region \(\mathcal Q_1\). Spectral cancellation and the Chebyshev structure of real exponential sums construct multiple reversals on arbitrarily long time scales. Together they connect the global zero count to the shape of the transient response and to the independently tunable slow modes of the diffusion operator.
+These physical mechanisms are controlled by the two mathematical methods developed in this work. First-mode filtering and strict log-concavity constrain how often the transient capture advantage can change in the parameter region \(\mathcal B_6\). Spectral cancellation and the Chebyshev structure of real exponential sums construct multiple reversals on arbitrarily long time scales. Together they connect the global zero count to the shape of the transient response and to the independently tunable slow modes of the diffusion operator.
 
 \subsection{Finite-time observables and transport design}
 \label{subsec:physical-implications}
@@ -1095,7 +1080,7 @@ We now make the finite-time design statement quantitative for the same
 three-layer geometry used in the finite-three-crossing benchmark.  We fix
 \[
 (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
-z=0.0868,\qquad x_0=\frac12,
+w_1=0.0868,\qquad x_0=\frac12,
 \]
 and vary the two Robin rates independently over
 \[
@@ -1340,7 +1325,7 @@ for the numerical certificates and reproduction materials.
 We now quantify how the material parameters affect finite-time collection in the certified three-crossing example. We use
 \[
 (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
-z=0.0868,\qquad
+w_1=0.0868,\qquad
 \kappa_L=\kappa_R=6.5,
 \]
 with the source at \(x_0=1/2\). For a positive observable \(Q\), define its logarithmic parameter elasticity by
