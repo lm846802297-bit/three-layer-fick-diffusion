@@ -1,0 +1,37 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+CHECK OneCrossing | 5EB5923AE4ADAAD1CFA2A604125AD059E28DECF7657F5FAC2401F8619425AD53
+'FickRobin.unique_reversal_from_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.r_peak_of_log_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.benchmark_bracket_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.benchmark_equal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.equal_resistances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.one_simple_capture_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.one_upcrossing_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.ratio_peak_of_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK TwoZeroBound | 04B9B03345B2437A7E2543C7C1B93F0AC4A3F3DA0D6CBF2E22272CDD96D26D84
+'FickRobin.strict_log_concave_of_negative_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.negative_first_mode_gives_negative_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.physical_two_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.log_concave_no_three_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.no_three_zeros_by_rolle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK EndpointCertificate | DADDAAB9E61CA13D39E8E05BDD96B5C4A7FEAD96FE9F3068859DD0B60421D42F
+'FickRobin.bracket_signs_from_rational_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.bracket_signs_from_spectral_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.modal_term_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.gaussian_ratio_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.tail_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.tail_radius_lt_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.finite_sum_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.signs_of_enclosed_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK FinalExact | EA97501D5055D3950F1ECC847B456EB57F77587BED832469CBEBE348F2738281
+'FickRobin.unique_simple_reversal_from_first_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK CaptureManuscript20261208 | E00453DA593EFFD64305CB02647BEF3B4A8B8A3F1FD37F040304B2762EA6C472
+'FickRobin.filtered_response_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.uniform_filtered_two_zero_of_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.benchmark_static_resistances' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK SpectralKernel | 4682D40AB012DB71B18CC047972FBFB3352CD1218D7C8F68E84C4CBE21EEE0CF
+'FickRobin.exponential_evaluation_trivial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.ordered_rolle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FickRobin.exponential_sum_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all modules rebuilt
