@@ -748,13 +748,13 @@ Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\) and \(\mathscr H=\mathscr G_L-\mathscr 
 \[
 Y'(t)=\lambda_1e^{\lambda_1t}\mathscr H(t).
 \]
-Since \(\Delta_{\rm cap}(0)=0\) and \(\mathscr H(0)=0\), one has \(Y(0)=Y'(0)=0\); thus \(Y\) has a zero of multiplicity at least two at the origin. If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(Y'\), and hence \(\mathscr H\), has at least \(m\) positive zeros. Applying generalized Rolle to these zeros together with \(\mathscr H(0)=0\) gives at least \(m\) positive zeros of \(\mathscr H'\). Since
+Since \(\Delta_{\rm cap}(0)=0\) and \(\mathscr H(0)=0\), one has \(Y(0)=Y'(0)=0\); thus \(Y\) has a zero of multiplicity at least two at the origin. If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity at least three, choose a finite collection of them whose total multiplicity is \(m\ge3\). Generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(Y'\), and hence \(\mathscr H\), has at least \(m\) positive zeros. Applying generalized Rolle to these zeros together with \(\mathscr H(0)=0\) gives at least \(m\) positive zeros of \(\mathscr H'\). Since
 \[
 \mathscr H'=\mathscr G_L'(1-\mathsf r),\qquad \mathscr G_L'>0,
 \]
-these are zeros of \(1-\mathsf r\), counted with multiplicity. The assumed multiplicity bound therefore gives \(m\le2\).
+these are zeros of \(1-\mathsf r\), counted with multiplicity. The assumed multiplicity bound therefore rules out every such finite collection, and the total multiplicity of the positive zeros of \(\Delta_{\rm cap}\) is at most two.
 
-The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives the stated count and simplicity.
+The short-time sign and \(\Delta_{\rm cap}(T)<0\) give a sign change from positive to negative on \((0,T)\). Since \(\Delta_{\rm cap}\) is real analytic for positive time, the sum of the multiplicities of its zeros in \((0,T)\) is odd. The total-multiplicity bound therefore forces exactly one zero in \((0,T)\), and that zero is simple. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. This gives the stated count and simplicity.
 \end{proof}
 
 
@@ -1323,28 +1323,12 @@ truncation from 128 to 256 modes leaves the five reported optimal
 independent spatial checks validate the representative numerical designs;
 the all-time frontier itself follows from the pathwise coupling theorem.
 
-The native Pareto tables, constrained-design outputs, source programs,
-validation records, and checksums are archived at commit
-\texttt{7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa} in the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa/research/stage5-operation-time}{Stage~5 research archive}.
-The recovered 55\% left-share reproduction package is pinned to the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/commit/2a3620d687a689556b78e0d7ae98808e84b90e8d}{archive-restoration commit}.
-The \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle.zip}{original archive}
-is preserved, and the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle-v2.zip}{corrected v2 archive}
-is the canonical reproduction reference.  Their SHA-256 values are:
-\[
-\texttt{dcefe422657770659ffb689ceffc39d2}\\
-\texttt{cebbbcd60fdc99168fa436cb5da3a034},
-\]
-and
-\[
-\texttt{d1f09d85e8e2150508c9aa4ec46c2dcb}\\
-\texttt{0dbbbb368ccb1a4df6dec05705067160}.
-\]
-The v2 package preserves all computational scripts, inputs, native results,
-and validation data byte-for-byte; the original archive is retained for
-historical provenance.
+The numerical design tables and the source code, input data, native
+outputs, and independent validation records supporting them are publicly
+available in the project repository:
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion}{Robin diffusion data and code repository}.
+The repository includes immutable source snapshots and SHA-256 manifests
+for the numerical certificates and reproduction materials.
 
 \subsection{A finite-three-crossing benchmark for parameter control}
 \label{subsec:finite-three-sensitivity}
@@ -1413,7 +1397,12 @@ The spectral-cancellation route has a broader abstract scope. It applies to para
 The physical observable can also be adapted. In a multi-surface geometry, one may compare the cumulative captures of selected boundary groups; in a reaction--diffusion system, the cumulative boundary flux can be replaced or supplemented by integrated reaction yield. The resulting zero problem is then the ordering of two cumulative output channels. For operators with drift or other non-self-adjoint effects, complex spectral values and non-orthogonal modes require a separate extension of the real-exponential cancellation argument. The present framework therefore provides a set of analytical criteria for identifying transferable models, while each new geometry or transport operator calls for its own factorization, parameter-rank analysis, and tail estimates.
 
 \section*{Data and Code Availability}
-The complete source code, input specifications, interval-arithmetic certificates, native numerical outputs, SHA-256 manifests, and build instructions are publicly archived in the authors' repository at \url{https://github.com/lm846802297-bit/three-layer-fick-diffusion}, with the proof-closure release pinned to commit \texttt{13efaed9d6e2aa7d929340a5b112bcde4297a630}. The repository contains the exact source snapshots required to reproduce the reported MPFI and LaTeX checks. The operation-time Pareto design source, native outputs, independent spatial checks, environment record, and SHA-256 inventory are additionally pinned to commit \texttt{7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa}.
+The source code, input data, interval-arithmetic certificates, native numerical
+outputs, independent validation records, and build instructions supporting
+this article are publicly available in the
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion}{project repository}.
+Immutable source snapshots and SHA-256 manifests are retained with the
+corresponding research records.
 
 \setlength{\bibsep}{0pt}
 \small
