@@ -1,0 +1,142 @@
+{
+  "manifest_version": "1.0.0",
+  "archive_id": "robin-stage4-pareto-design-2026-12-10",
+  "project": {
+    "name": "Three-Layer Fick Diffusion",
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "canonical_branch_or_commit": "main@71780687cc8a4f3ae32050d8945c642828945626"
+  },
+  "stage": {
+    "id": "stage4-pareto-design",
+    "title": "Stage 4 — Pareto material design",
+    "status": "PARTIALLY_ARCHIVED",
+    "completed_at": "2026-12-10",
+    "readme": "README.md"
+  },
+  "source_archive": {
+    "filename": "robin_stage4_pareto_full_freeze_2026-12-10.zip",
+    "kind": "generated_freeze_bundle",
+    "source_or_provider": "Local research freeze bundle recovered from the active research workspace",
+    "source_revision_or_delivery_id": null,
+    "format": "zip",
+    "bytes": 1683800,
+    "sha256": "4e6dd0eb48e09001e3a7f1469f4e66b3db8d2f331b0c6976e4dc10842c4a9c34",
+    "archive_entry_count": 27,
+    "regular_file_count": 27,
+    "repository_path": null,
+    "remote_readback_verified": false
+  },
+  "extraction": {
+    "destination": "extracted/",
+    "tool": "unzip",
+    "tool_version": "Info-ZIP (local environment)",
+    "command": "unzip -q robin_stage4_pareto_full_freeze_2026-12-10.zip -d stage4-pareto-design",
+    "completed_at": "2026-12-10",
+    "regular_file_count": 27,
+    "total_extracted_bytes": 2209494,
+    "preserve_paths": true,
+    "preserve_file_bytes": true,
+    "local_root": "/mnt/data/robin_github_unpacked/stage4_pareto_full_freeze",
+    "archive_paths_match_extracted_paths": true,
+    "zip_integrity_test": "PASS"
+  },
+  "files": [],
+  "files_inventory": {
+    "local_inventory_id": "LOCAL_SHA256SUMS_STAGE4",
+    "local_sha256_list_available": true,
+    "remote_file_contents_committed": false,
+    "remote_readback_verified": false
+  },
+  "excluded_entries": [],
+  "source_fingerprints": {
+    "source_commit": "71780687cc8a4f3ae32050d8945c642828945626",
+    "source_files": []
+  },
+  "execution_environment": {
+    "os": "Linux x86_64",
+    "kernel_or_build": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_bytes": 6247069696,
+    "runtime": "Python 3.13.5 (inventory audit); unzip (archive integrity check)",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "hardware_accelerators_used": []
+  },
+  "calculation": {
+    "commands": [
+      "unzip -t <archive>",
+      "find <extraction-root> -type f",
+      "sha256sum <all extracted files>"
+    ],
+    "parameters": {},
+    "units_and_conventions": {},
+    "numerical_settings": {},
+    "random_seeds": {},
+    "acceptance_criteria": [
+      "ZIP integrity passes",
+      "archive file count equals extracted file count",
+      "archive relative paths equal extracted relative paths",
+      "every extracted file has SHA-256"
+    ]
+  },
+  "outputs": [],
+  "validation": {
+    "checks": [
+      {
+        "name": "ZIP integrity",
+        "status": "PASS"
+      },
+      {
+        "name": "archive/extraction count and path match",
+        "status": "PASS"
+      },
+      {
+        "name": "local per-file SHA-256 inventory",
+        "status": "PASS"
+      },
+      {
+        "name": "GitHub full tree upload",
+        "status": "PENDING"
+      },
+      {
+        "name": "GitHub remote read-back SHA-256",
+        "status": "PENDING"
+      }
+    ],
+    "convergence_and_error_analysis": [],
+    "independent_physical_validation": [],
+    "failed_or_unrun_checks": [
+      "GitHub original ZIP upload",
+      "GitHub extracted tree upload",
+      "GitHub remote read-back hash verification"
+    ]
+  },
+  "github_archive": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "archive-historical-stages-2026-12-10",
+    "commit": null,
+    "original_archive_path": null,
+    "extracted_root": "research/archive/stage4-pareto-design/extracted/",
+    "remote_tree_inventory_checked": false,
+    "remote_readback_checked": false,
+    "remote_readback_date": null,
+    "remote_file_count": 0,
+    "remote_total_bytes": 0,
+    "all_sha256_match": false,
+    "verification_record": null
+  },
+  "archive_status": {
+    "value": "PARTIALLY_ARCHIVED",
+    "missing_items": [
+      "original ZIP in GitHub",
+      "all extracted files in GitHub",
+      "stage-local SHA256SUMS and full file inventory",
+      "GitHub remote read-back SHA-256 verification"
+    ],
+    "exception": null
+  }
+}
