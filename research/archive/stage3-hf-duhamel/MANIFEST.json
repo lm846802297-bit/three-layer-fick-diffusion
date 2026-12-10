@@ -45,7 +45,9 @@
     "local_inventory_id": "LOCAL_SHA256SUMS_STAGE3_HF",
     "local_sha256_list_available": true,
     "remote_file_contents_committed": false,
-    "remote_readback_verified": false
+    "remote_readback_verified": false,
+    "remote_checksum_path": "research/archive/stage3-hf-duhamel/SHA256SUMS",
+    "checksum_inventory_committed": true
   },
   "excluded_entries": [],
   "source_fingerprints": {
@@ -118,7 +120,7 @@
   "github_archive": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "archive-historical-stages-2026-12-10",
-    "commit": null,
+    "commit": "pending-final-migration-commit",
     "original_archive_path": null,
     "extracted_root": "research/archive/stage3-hf-duhamel/extracted/",
     "remote_tree_inventory_checked": false,
@@ -127,7 +129,8 @@
     "remote_file_count": 0,
     "remote_total_bytes": 0,
     "all_sha256_match": false,
-    "verification_record": null
+    "verification_record": null,
+    "checksum_inventory_readback_verified": true
   },
   "archive_status": {
     "value": "PARTIALLY_ARCHIVED",
