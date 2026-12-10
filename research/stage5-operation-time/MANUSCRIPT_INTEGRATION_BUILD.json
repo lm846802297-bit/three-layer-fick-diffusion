@@ -1,14 +1,14 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "status": "LOCAL_EXACT_SOURCE_BUILD_PASSED",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "manuscript/stage5-pareto-integration-2026-12-10",
-    "commit": "f250555965638c703f71d53d757fa744fb0dc217",
+    "commit": "04235295f47d149cd82b6cfdabf805775cc372e6",
     "base_pr": 35,
     "base_commit": "e51382f96f8eb6b44032b49009b52cc1b181dd9d",
-    "main_tex_git_blob": "c3fcca884fb022d6772a9d5cc683ccf04e9811ca",
-    "main_tex_sha256": "80d6804fd15a8feb30b83fc2f9bf70b53a373f3b87c55f308851597be88f3541",
+    "main_tex_git_blob": "581f9c1ffe3492ce2e447e746a7acc8d403961f8",
+    "main_tex_sha256": "ec9bf7c03cb2ff7491a3c4895e475fdd8801d7cd270584a53f1aa9e1c7513760",
     "supplement_tex_sha256": "3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49",
     "bibliography_sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e",
     "stage5_data_commit": "7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa"
@@ -34,23 +34,23 @@
     "outputs": [
       {
         "file": "robin_capture_crossings.pdf",
-        "pages": 24,
-        "sha256": "7c48b944ca769a83d435fccbbd6818fb8ff7e2df7bef7cfa775961bece8d6fb6"
+        "pages": 25,
+        "sha256": "c0d374625e685e295adc151cd261a1566dc6fd1f17cbbb12deed6eabc9278634"
       },
       {
         "file": "robin_capture_crossings_supplement.pdf",
         "pages": 48,
-        "sha256": "ac70c34147f07f6f2f1aac33a42f67ddbf5063d3017f4e53d6c9538d963ca5f4"
+        "sha256": "f9ceee7b3190147bf27dec404daf534b5c17457169eaaa841a810a0975e53238"
       }
     ],
     "logs": [
       {
         "file": "robin_capture_crossings.log",
-        "sha256": "8bafcbd5a3060291b5697df6e5c71bb2f0b2f587ba3387c7939ab4ba3e56dbbc"
+        "sha256": "aee13f0ae124de3cd0fa1ec4191a7726df7ad98a69e8ef6a72f2b6bbf1733c45"
       },
       {
         "file": "robin_capture_crossings_supplement.log",
-        "sha256": "ca3cc4614b614667eee43013af8c1213b2c178230e103834f7e089ec71a0dd79"
+        "sha256": "8347cfa506fcc91a830f331ed1b1f3da928479ff1d418f021a4b74a3748f06fb"
       }
     ],
     "checks": {
@@ -66,7 +66,9 @@
         20,
         21,
         22,
-        23
+        23,
+        24,
+        25
       ],
       "stage5_pages_have_clipping": false,
       "stage5_tables_overflow": false

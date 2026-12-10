@@ -70,22 +70,23 @@ The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was 
 
 ### Stage 5 integrated manuscript build (corrected source, 2026-12-10)
 
-Current exact source commit: `f250555965638c703f71d53d757fa744fb0dc217` (main TeX blob `c3fcca884fb022d6772a9d5cc683ccf04e9811ca`).
+Current exact source commit: `04235295f47d149cd82b6cfdabf805775cc372e6` (main TeX blob `581f9c1ffe3492ce2e447e746a7acc8d403961f8`).
 
 Local exact-source build:
 - Debian GNU/Linux 13 (trixie); Linux 6.18.64; x86_64; AMD EPYC 9V74; five visible CPUs; 6,090,644 kB visible memory.
 - latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX 0.99d-x4.02.
-- Main manuscript: 24 A4 pages; SHA-256 `7c48b944ca769a83d435fccbbd6818fb8ff7e2df7bef7cfa775961bece8d6fb6`.
-- Supplementary Material: 48 A4 pages; SHA-256 `ac70c34147f07f6f2f1aac33a42f67ddbf5063d3017f4e53d6c9538d963ca5f4`.
-- Exact TeX SHA-256: main `80d6804fd15a8feb30b83fc2f9bf70b53a373f3b87c55f308851597be88f3541`; supplement `3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49`; bibliography `ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e`.
-- Final main log has no layout warnings; final supplementary log retains eight underfull/overfull box warnings and one existing hyperref bookmark warning.
+- Main manuscript: 25 A4 pages; SHA-256 `c0d374625e685e295adc151cd261a1566dc6fd1f17cbbb12deed6eabc9278634`.
+- Supplementary Material: 48 A4 pages; SHA-256 `f9ceee7b3190147bf27dec404daf534b5c17457169eaaa841a810a0975e53238`.
+- Main TeX SHA-256: `ec9bf7c03cb2ff7491a3c4895e475fdd8801d7cd270584a53f1aa9e1c7513760`; supplement TeX SHA-256: `3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49`; bibliography SHA-256: `ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e`.
+- Main final log SHA-256: `aee13f0ae124de3cd0fa1ec4191a7726df7ad98a69e8ef6a72f2b6bbf1733c45`; supplementary final log SHA-256: `8347cfa506fcc91a830f331ed1b1f3da928479ff1d418f021a4b74a3748f06fb`.
 - Both PDFs have zero unresolved citations/references and zero unresolved text markers; all fonts are embedded.
-- Main manuscript pages 20--23 were rendered and visually inspected. The coupling argument, theorem, endpoint classification, and both design tables have no clipping or overflow.
+- Main final log has zero layout warnings. Supplementary Material retains eight underfull/overfull box warnings and one existing hyperref bookmark warning.
+- Main manuscript pages 20--25 were rendered and visually inspected. The local-time setup, theorem, endpoint classification, both design tables, and references are legible; no clipping or table overflow was found.
 
 Central CI provenance:
-- The latest independent Central CI before the coupling-proof correction is run [48553038866](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48553038866), which built earlier source commit `4a117d91c3d8c7df9cfd5de95cd4a4ac95bfd4a7`.
+- The latest independent Central CI before the coupling-proof correction is run [48553038866](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48553038866), which successfully built earlier source commit `4a117d91c3d8c7df9cfd5de95cd4a4ac95bfd4a7`.
 - That pre-correction run produced a 24-page main PDF (SHA-256 `aba46e2e8c56641ebc38a0bdbe89aa0699c1ac050e50b407f32209b7c2d28664`) and a 48-page supplement (SHA-256 `4dc47f89f83b581c6ead5539d20f48c89b2f08c3c6ca691e6efdf1d9c6d571ce`).
-- The current PR #40 is stacked on PR #35 rather than targeting `main`; the repository's Central CI PR-signal workflow is configured only for PRs targeting `main`. Therefore this corrected source has a successful local exact-source build; a fresh Central CI run is deferred until PR #35 is merged and PR #40 targets `main`.
+- The current PR #40 is stacked on PR #35 rather than targeting `main`; the repository's Central CI PR-signal workflow is configured only for PRs targeting `main`. Therefore the corrected source has a successful local exact-source build; a fresh Central CI run is deferred until PR #35 is merged and PR #40 targets `main`.
 
 The current local hashes, logs, environment, and exact source lineage are recorded in `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`.
 
