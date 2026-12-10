@@ -2,59 +2,48 @@
 
 ## Source lineage
 
-- Base manuscript PR: #35 (submission-readiness-review-2026-12-09).
-- Exact base commit: e51382f96f8eb6b44032b49009b52cc1b181dd9d.
-- Base main-manuscript Git blob: 57af4d74b88444428ca25093325525a1b5278159.
-- Stage 5 research/data commit: 7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa.
-- Integrated main-manuscript Git blob: 6ec61c5a2029b079153a43e870ee37c5c2eb3ed3.
-- Integrated branch commit built and checked: 4c7ba8cf861d171d39adf6979851d4e8bad263fe.
+- Base manuscript PR: #35 (`submission-readiness-review-2026-12-09`).
+- Exact base commit: `e51382f96f8eb6b44032b49009b52cc1b181dd9d`.
+- Stage 5 research/data commit: `7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa`.
+- Corrected manuscript integration commit: `f250555965638c703f71d53d757fa744fb0dc217`.
+- Main TeX Git blob: `c3fcca884fb022d6772a9d5cc683ccf04e9811ca`.
+- Main TeX SHA-256: `80d6804fd15a8feb30b83fc2f9bf70b53a373f3b87c55f308851597be88f3541`.
 
-## Integrated content
+## Corrections made after review
 
-The Stage 5 result is inserted as a subsubsection of Section 13, under the existing Finite-time observables and transport design discussion. The insertion adds:
-- the all-positive-time Pareto frontier theorem for the fixed three-layer geometry and Robin-rate rectangle;
-- the 40% total-capture-floor problem and its two active-constraint transition times;
-- the 55% left-share-floor problem and five operation-time design points;
-- the independent spatial-validation summary;
-- the exact Stage 5 data/provenance commit reference.
+1. Expanded the all-time Pareto proof: fixed the reflecting diffusion through its Neumann Dirichlet form; normalized endpoint local times by Revuz measures `delta_0` and `delta_1`; defined independent unit-exponential thresholds and Robin killing clocks; stated pathwise outcome monotonicity; and supplied positive-probability strictness events.
+2. Corrected the capture-floor endpoint classification: the floor is active at both endpoints `t_1` and `t_2`, and is strictly slack only for `t > t_2`.
+3. Reconciled provenance: removed unreliable local PDF byte counts, recorded current PDF hashes, and distinguished the pre-correction Central CI run from the current local build.
 
-The abstract and Introduction now mention the Pareto-design result. The manuscript structure and existing theorem sections are retained.
+## Static checks
 
-## Static source checks
-
-- 44 unique label declarations; no duplicate labels.
-- All begin/end environment counts balance.
+- 44 unique labels; no duplicates.
+- All TeX environments balanced.
 - Unescaped brace balance is zero.
-- New theorem and table labels are present.
-- Stage 5 values and validation metrics are taken from the archived native outputs and validation records.
+- The theorem and table labels resolve.
+- Stage 5 numerical entries remain tied to the archived native results; no Stage 5 calculations were rerun.
 
-## Build status: PASSED
+## Current local exact-source build: PASSED
 
-The exact integrated source was built locally and independently by Central CI.
+- Environment: Debian GNU/Linux 13 (trixie); Linux 6.18.64; x86_64; AMD EPYC 9V74; five visible CPUs; 6,090,644 kB visible memory.
+- Toolchain: latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX 0.99d-x4.02.
+- Commands: `latexmk -C robin_capture_crossings.tex robin_capture_crossings_supplement.tex`; then `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings_supplement.tex`; then `latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex`.
+- Main PDF: 24 A4 pages; SHA-256 `7c48b944ca769a83d435fccbbd6818fb8ff7e2df7bef7cfa775961bece8d6fb6`.
+- Supplement PDF: 48 A4 pages; SHA-256 `ac70c34147f07f6f2f1aac33a42f67ddbf5063d3017f4e53d6c9538d963ca5f4`.
+- Main log SHA-256: `8bafcbd5a3060291b5697df6e5c71bb2f0b2f587ba3387c7939ab4ba3e56dbbc`.
+- Supplement log SHA-256: `ca3cc4614b614667eee43013af8c1213b2c178230e103834f7e089ec71a0dd79`.
+- Main TeX SHA-256: `80d6804fd15a8feb30b83fc2f9bf70b53a373f3b87c55f308851597be88f3541`.
+- Supplement TeX SHA-256: `3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49`.
+- Bibliography SHA-256: `ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e`.
+- Final main log: zero unresolved references/citations and zero layout warnings.
+- Final supplementary log: zero unresolved references/citations; eight underfull/overfull box warnings and one existing hyperref bookmark warning.
+- Extracted PDF text: zero `??` or `[?]` markers. All fonts embedded.
+- Main manuscript pages 20--23 visually inspected; no clipping or table overflow.
 
-### Local build
+## Central CI status
 
-- Environment: Debian GNU/Linux 13.3; Linux 6.18.64; x86_64; AMD EPYC 9V74; five visible CPUs; 6,090,644 kB visible memory.
-- Toolchain: latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX-compatible bibtex8 0.99d-x4.02.
-- Main PDF: 24 A4 pages, 373,837 bytes, SHA-256 fd8f6837437baf6f38cab1e9c0b8e3b06330d52cf5d94847e1678240aaac5a75.
-- Supplement PDF: 48 A4 pages, 501,764 bytes, SHA-256 b4ca85d19e984df9ca534b7d6e56a7ea8d50a689a45a99e5d4b76517c611bfcd.
+- Pre-correction Central CI run [48553038866](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48553038866) successfully built source commit `4a117d91c3d8c7df9cfd5de95cd4a4ac95bfd4a7` before the local-time proof expansion and endpoint correction.
+- The current corrected commit is `f250555965638c703f71d53d757fa744fb0dc217`. A new Central CI run has not been triggered because PR #40 targets PR #35's branch, while the Central CI PR-signal workflow is configured for PRs targeting `main`.
+- After PR #35 is merged and PR #40 is retargeted to `main`, the corrected exact source should receive a fresh Central CI run before merge.
 
-### Independent Central CI
-
-- Run 48550364552 (success), exact source commit 4c7ba8cf861d171d39adf6979851d4e8bad263fe.
-- Environment: Python 3.12.3; Linux 7.0.0-1020-azure; x86_64; latexmk 4.83; pdfTeX 1.40.25 (TeX Live 2023/Debian); BibTeX 0.99d.
-- Main PDF: 24 pages, 373,827 bytes, SHA-256 4982a56dfffe697e69aaa59c81171e2bb5fea8f712de70669590380ceee447b0.
-- Supplement PDF: 48 pages, 501,755 bytes, SHA-256 3114780539d4cd142bacb5560e730845060def6e34a823b0cb3ffa10058bcd8a.
-- Artifact ZIP SHA-256: f97d726fc64eb381a514979e114445fd41ba426a998fb60e1c993c7c96089465.
-
-### Acceptance checks
-
-- Both build systems exit successfully.
-- Final-pass main and supplementary logs have zero unresolved references/citations.
-- Extracted main and supplementary PDF text contains zero ?? and zero [?] markers.
-- All fonts are embedded in both PDFs.
-- Main manuscript final log has no layout warnings.
-- The unchanged Supplementary Material retains eight existing small underfull/overfull box warnings and one hyperref bookmark-string warning; these are outside the inserted Stage 5 section.
-- Main manuscript pages 20--22 were rendered and visually inspected. The Pareto theorem, transition-time equations, and both design tables are legible, with no clipping or table overflow.
-
-The machine-readable record is MANUSCRIPT_INTEGRATION_BUILD.json.
+The machine-readable record is `MANUSCRIPT_INTEGRATION_BUILD.json`.

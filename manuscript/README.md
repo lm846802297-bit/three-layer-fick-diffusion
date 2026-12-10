@@ -65,27 +65,29 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
     latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
 
-The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`. The Stage 5-integrated source was subsequently rebuilt locally and independently through Central CI; exact source, environment, page counts, PDF hashes, and validation results are recorded in ../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json.
+The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`. The Stage 5-integrated source was rebuilt locally after the coupling-proof and endpoint corrections. The exact current-source build record is ../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json; the earlier Central CI run is retained separately as a pre-correction build reference.
 
 
-### Stage 5 integrated manuscript build (2026-12-10)
+### Stage 5 integrated manuscript build (corrected source, 2026-12-10)
 
-The exact integrated source commit is `4c7ba8cf861d171d39adf6979851d4e8bad263fe`. The main manuscript builds to **24 A4 pages** and the Supplementary Material to **48 A4 pages**.
+Current exact source commit: `f250555965638c703f71d53d757fa744fb0dc217` (main TeX blob `c3fcca884fb022d6772a9d5cc683ccf04e9811ca`).
 
-Independent local build:
-- Debian GNU/Linux 13.3, Linux 6.18.64, x86_64, AMD EPYC 9V74, five visible CPUs, 6.09 GB visible memory.
-- latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX-compatible bibtex8 0.99d-x4.02.
-- Main PDF SHA-256: `fd8f6837437baf6f38cab1e9c0b8e3b06330d52cf5d94847e1678240aaac5a75`.
-- Supplement PDF SHA-256: `b4ca85d19e984df9ca534b7d6e56a7ea8d50a689a45a99e5d4b76517c611bfcd`.
+Local exact-source build:
+- Debian GNU/Linux 13 (trixie); Linux 6.18.64; x86_64; AMD EPYC 9V74; five visible CPUs; 6,090,644 kB visible memory.
+- latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX 0.99d-x4.02.
+- Main manuscript: 24 A4 pages; SHA-256 `7c48b944ca769a83d435fccbbd6818fb8ff7e2df7bef7cfa775961bece8d6fb6`.
+- Supplementary Material: 48 A4 pages; SHA-256 `ac70c34147f07f6f2f1aac33a42f67ddbf5063d3017f4e53d6c9538d963ca5f4`.
+- Exact TeX SHA-256: main `80d6804fd15a8feb30b83fc2f9bf70b53a373f3b87c55f308851597be88f3541`; supplement `3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49`; bibliography `ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e`.
+- Final main log has no layout warnings; final supplementary log retains eight underfull/overfull box warnings and one existing hyperref bookmark warning.
+- Both PDFs have zero unresolved citations/references and zero unresolved text markers; all fonts are embedded.
+- Main manuscript pages 20--23 were rendered and visually inspected. The coupling argument, theorem, endpoint classification, and both design tables have no clipping or overflow.
 
-Independent Central CI:
-- Run [48550364552](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48550364552): success on the exact same source commit.
-- Main PDF: 24 pages, SHA-256 `4982a56dfffe697e69aaa59c81171e2bb5fea8f712de70669590380ceee447b0`.
-- Supplement PDF: 48 pages, SHA-256 `3114780539d4cd142bacb5560e730845060def6e34a823b0cb3ffa10058bcd8a`.
+Central CI provenance:
+- The latest independent Central CI before the coupling-proof correction is run [48553038866](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48553038866), which built earlier source commit `4a117d91c3d8c7df9cfd5de95cd4a4ac95bfd4a7`.
+- That pre-correction run produced a 24-page main PDF (SHA-256 `aba46e2e8c56641ebc38a0bdbe89aa0699c1ac050e50b407f32209b7c2d28664`) and a 48-page supplement (SHA-256 `4dc47f89f83b581c6ead5539d20f48c89b2f08c3c6ca691e6efdf1d9c6d571ce`).
+- The current PR #40 is stacked on PR #35 rather than targeting `main`; the repository's Central CI PR-signal workflow is configured only for PRs targeting `main`. Therefore this corrected source has a successful local exact-source build; a fresh Central CI run is deferred until PR #35 is merged and PR #40 targets `main`.
 
-Both builds have zero final-pass unresolved references/citations and zero unresolved markers in extracted PDF text. All PDF fonts are embedded. The Stage 5 manuscript pages 20--21 (theorem and design tables) were rendered and visually inspected; no clipping or table overflow was found. The main manuscript has no final-pass layout warnings. The unchanged Supplementary Material retains its existing small layout warnings and one hyperref bookmark-string warning, outside the newly inserted Stage 5 section.
-
-The complete machine-readable build record is `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`.
+The current local hashes, logs, environment, and exact source lineage are recorded in `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`.
 
 ## Provenance policy
 
