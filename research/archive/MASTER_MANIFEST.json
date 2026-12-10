@@ -121,20 +121,23 @@
       "handoff_bundle_sha256": "b41064b683591263c091ce5f255512238094a294c4711771692b489a0e9e31e2",
       "handoff_bundle_bytes": 4672441,
       "per_stage_zip_integrity": "5/5 PASS",
-      "per_stage_zip_sha256": "5/5 MATCH",
+      "per_stage_zip_sha256": "5/5 MATCH from uploaded local handoff",
+      "remote_zip_readback_sha256": "5/5 MATCH from GitHub base64 read-back",
       "per_stage_file_counts": "85/85",
-      "per_stage_extracted_bytes": "stage3 manuscript freeze corrected to 2,053,086; total corrected to 6,294,303",
-      "remote_payload_upload": "NOT COMPLETED",
-      "remote_readback": "NOT COMPLETED"
+      "per_stage_checksum_records": "85/85",
+      "per_stage_extracted_bytes": "6,294,303",
+      "remote_payload_upload": "COMPLETED",
+      "remote_readback": "COMPLETED (90 objects recorded at payload verification commit)"
     },
     "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
     "verified_at": "2026-12-10T06:35:48.506283+00:00",
-    "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
-    "remote_objects_verified": 90
+    "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons; current runtime re-read of all five source ZIPs and SHA256SUMS inventories.",
+    "remote_objects_verified": 90,
+    "final_verification_commit": "c279eae582ec02d306d8a999b554be5099824ea5"
   },
-  "next_action": "Review PR #38; no merge performed.",
+  "next_action": "Review and merge PR #38; no archive payload transfer or hash verification remains outstanding.",
   "submission_pr_35_merged": false,
-  "next_required_action": "No outstanding archive transfer or remote hash verification; PR #38 remains unmerged.",
+  "next_required_action": "No outstanding archive transfer or remote hash verification for these five stages.",
   "inventory_reconciliation": [
     {
       "stage": "stage3-manuscript-freeze",
