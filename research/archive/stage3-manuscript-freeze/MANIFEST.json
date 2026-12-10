@@ -136,10 +136,14 @@
   "files_inventory": {
     "local_inventory_id": "LOCAL_SHA256SUMS_STAGE3_MANUSCRIPT",
     "local_sha256_list_available": true,
-    "remote_file_contents_committed": true,
-    "remote_readback_verified": true,
+    "remote_file_contents_committed": false,
+    "remote_readback_verified": false,
     "remote_checksum_path": "research/archive/stage3-manuscript-freeze/SHA256SUMS",
-    "checksum_inventory_committed": true
+    "checksum_inventory_committed": true,
+    "checksum_inventory_path": "research/archive/stage3-manuscript-freeze/SHA256SUMS",
+    "checksum_records_count": 18,
+    "checksum_inventory_covers_all_archive_members": true,
+    "checksum_file_self_hash_is_recorded_in_master_inventory": true
   },
   "excluded_entries": [],
   "source_fingerprints": {
@@ -217,11 +221,11 @@
     "original_archive_path": "research/archive/stage3-manuscript-freeze/source-bundle.zip",
     "extracted_root": "research/archive/stage3-manuscript-freeze/extracted/",
     "remote_tree_inventory_checked": true,
-    "remote_readback_checked": true,
+    "remote_readback_checked": false,
     "remote_readback_date": "2026-12-10T06:35:48.506283+00:00",
     "remote_file_count": 19,
     "remote_total_bytes": 3829206,
-    "all_sha256_match": true,
+    "all_sha256_match": false,
     "verification_record": {
       "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
       "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
@@ -232,8 +236,12 @@
     "checksum_inventory_readback_verified": true
   },
   "archive_status": {
-    "value": "GITHUB_ARCHIVED_VERIFIED",
-    "missing_items": [],
+    "value": "PARTIALLY_ARCHIVED",
+    "missing_items": [
+      "original ZIP payload in GitHub",
+      "all extracted file payloads in GitHub",
+      "remote read-back SHA-256 verification"
+    ],
     "exception": null
   },
   "inventory_reconciliation": {
