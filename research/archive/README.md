@@ -26,4 +26,4 @@ This directory tracks the 2026-12-10 historical research-stage migration under t
 
 ## GitHub verification
 
-All five original ZIPs and their 85 extracted files were independently fetched from GitHub and verified by SHA-256 at `a91ab1676d425ac0b972b36e24520cc18532224a`. Stage 3B reconciles two PDF entries against the unchanged ZIP; the earlier inventory is preserved in that stage. PR #38 remains unmerged.
+All five original ZIPs and their 85 extracted files were independently fetched from GitHub and verified by SHA-256 at `a91ab1676d425ac0b972b36e24520cc18532224a`. Stage 3B reconciles two PDF entries against the unchanged ZIP; the earlier inventory is preserved in that stage. PR #38 was merged into `main` at `a762a8bb42c16d83bd59501a6407cf4d5309e94b` on 2026-12-10.

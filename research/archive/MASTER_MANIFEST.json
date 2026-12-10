@@ -135,9 +135,9 @@
     "remote_objects_verified": 90,
     "final_verification_commit": "c279eae582ec02d306d8a999b554be5099824ea5"
   },
-  "next_action": "Review and merge PR #38; no archive payload transfer or hash verification remains outstanding.",
-  "submission_pr_35_merged": false,
-  "next_required_action": "No outstanding archive transfer or remote hash verification for these five stages.",
+  "next_action": "Historical archive PR #38 merged into main at a762a8bb42c16d83bd59501a6407cf4d5309e94b; no outstanding archive transfer or verification.",
+  "submission_pr_35_merged": true,
+  "next_required_action": "No outstanding archive action. Preserve the original five ZIPs, 85 extracted files, and their verification records.",
   "inventory_reconciliation": [
     {
       "stage": "stage3-manuscript-freeze",
@@ -157,5 +157,7 @@
         }
       ]
     }
-  ]
+  ],
+  "merged_to_main_commit": "a762a8bb42c16d83bd59501a6407cf4d5309e94b",
+  "merged_at": "2026-12-10T16:15:44Z"
 }
