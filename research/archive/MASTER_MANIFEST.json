@@ -1,0 +1,120 @@
+{
+  "manifest_version": "1.0.0",
+  "project": "Three-Layer Fick Diffusion",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "migration_branch": "archive-historical-stages-2026-12-10",
+  "base_commit": "71780687cc8a4f3ae32050d8945c642828945626",
+  "central_archive_standard": {
+    "repository": "lm846802297-bit/high-energy-theory-research",
+    "commit": "67e50b699859523b55ec512814e01118eeefee7d",
+    "profile": "calculation-result-archive"
+  },
+  "created_at": "2026-12-10",
+  "overall_archive_status": "PARTIALLY_ARCHIVED",
+  "totals": {
+    "stage_count": 5,
+    "original_generated_zip_count": 5,
+    "zip_regular_file_entries": 85,
+    "locally_extracted_file_count": 85,
+    "locally_extracted_bytes": 6426256,
+    "original_zip_bytes": 4665154,
+    "zip_integrity_checks": "5/5 PASS",
+    "archive_vs_extracted_relative_paths": "5/5 MATCH"
+  },
+  "stages": [
+    {
+      "id": "stage1-physical-observables",
+      "path": "research/archive/stage1-physical-observables/",
+      "zip": "robin_physical_observables_stage1_2026-12-10.zip",
+      "zip_bytes": 848614,
+      "zip_sha256": "65121394069e95071854738767a43615f12491d8bf8f0fedce8c30e58ddc1759",
+      "files": 16,
+      "extracted_bytes": 1567614,
+      "sha256sums": "research/archive/stage1-physical-observables/SHA256SUMS",
+      "status": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP bytes in GitHub",
+        "16 extracted file contents in GitHub",
+        "remote read-back SHA-256 verification"
+      ]
+    },
+    {
+      "id": "stage2-parameter-sensitivity",
+      "path": "research/archive/stage2-parameter-sensitivity/",
+      "zip": "robin_stage2_parameter_sensitivity_2026-12-10.zip",
+      "zip_bytes": 220055,
+      "zip_sha256": "263b86755819d85516bbf7b743dd1c50624a465a2ec39ab94ac50f63a417ddb9",
+      "files": 14,
+      "extracted_bytes": 291620,
+      "sha256sums": "research/archive/stage2-parameter-sensitivity/SHA256SUMS",
+      "status": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP bytes in GitHub",
+        "14 extracted file contents in GitHub",
+        "remote read-back SHA-256 verification"
+      ]
+    },
+    {
+      "id": "stage3-hf-duhamel",
+      "path": "research/archive/stage3-hf-duhamel/",
+      "zip": "robin_hf_duhamel_stage3_2026-12-10.zip",
+      "zip_bytes": 136565,
+      "zip_sha256": "7f2330f0776d1a9f077664f2671fcbfb62bf62eb0e787c583b89484712de5509",
+      "files": 10,
+      "extracted_bytes": 172489,
+      "sha256sums": "research/archive/stage3-hf-duhamel/SHA256SUMS",
+      "status": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP bytes in GitHub",
+        "10 extracted file contents in GitHub",
+        "remote read-back SHA-256 verification"
+      ]
+    },
+    {
+      "id": "stage3-manuscript-freeze",
+      "path": "research/archive/stage3-manuscript-freeze/",
+      "zip": "robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip",
+      "zip_bytes": 1776120,
+      "zip_sha256": "4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482",
+      "files": 18,
+      "extracted_bytes": 2185039,
+      "sha256sums": "research/archive/stage3-manuscript-freeze/SHA256SUMS",
+      "status": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP bytes in GitHub",
+        "18 extracted file contents in GitHub",
+        "remote read-back SHA-256 verification"
+      ]
+    },
+    {
+      "id": "stage4-pareto-design",
+      "path": "research/archive/stage4-pareto-design/",
+      "zip": "robin_stage4_pareto_full_freeze_2026-12-10.zip",
+      "zip_bytes": 1683800,
+      "zip_sha256": "4e6dd0eb48e09001e3a7f1469f4e66b3db8d2f331b0c6976e4dc10842c4a9c34",
+      "files": 27,
+      "extracted_bytes": 2209494,
+      "sha256sums": "research/archive/stage4-pareto-design/SHA256SUMS",
+      "status": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP bytes in GitHub",
+        "27 extracted file contents in GitHub",
+        "remote read-back SHA-256 verification"
+      ]
+    }
+  ],
+  "repository_files_committed": [
+    "research/archive/README.md",
+    "research/archive/MASTER_MANIFEST.json",
+    "five stage README.md files",
+    "five stage MANIFEST.json files",
+    "five stage SHA256SUMS files"
+  ],
+  "verification": {
+    "stage_readmes_manifest_and_checksums_readback_pending": true,
+    "original_zip_remote_hashes_verified": false,
+    "extracted_file_remote_hashes_verified": false
+  },
+  "next_action": "Transfer original ZIP binaries and all 85 extracted files to GitHub; then perform complete remote read-back SHA-256 verification.",
+  "submission_pr_35_merged": false
+}
