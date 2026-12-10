@@ -8,7 +8,7 @@
 - **Local extracted file count:** 18
 - **Local extracted bytes:** 2185039
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage3_full_manuscript_freeze`
-- **Local inventory:** `LOCAL_SHA256SUMS_STAGE3_MANUSCRIPT` in the migration evidence record
+- **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
 ## Scope
 
