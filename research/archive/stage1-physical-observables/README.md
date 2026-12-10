@@ -8,7 +8,7 @@
 - **Local extracted file count:** 16
 - **Local extracted bytes:** 1567614
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage1_physical_observables`
-- **Local inventory:** `LOCAL_SHA256SUMS_STAGE1` in the migration evidence record
+- **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
 ## Scope
 
