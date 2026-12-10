@@ -82,5 +82,11 @@
     "main_modified": false,
     "submission_pr_35_merged": false,
     "research_branch_only": true
+  },
+  "freeze_archive": {
+    "filename": "robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip",
+    "sha256": "c43e8d4d4b5e5d76964b1f213d330e4034e8fb0ff9f51d1539d098fa9ca67787",
+    "size_bytes": 1782579,
+    "contents": "Exact source files, PDFs, build logs, source-export artifact, SHA-256 ledgers, manifest, and inspected pages."
   }
 }
