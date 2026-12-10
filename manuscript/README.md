@@ -83,10 +83,11 @@ Local exact-source build:
 - Main final log has zero layout warnings. Supplementary Material retains eight existing underfull/overfull box warnings and one existing hyperref bookmark warning.
 - Main manuscript pages 20–22 were rendered and visually inspected. The corrected monotonicity proof, Pareto projection argument, threshold estimates, both design tables, and archive links are legible, with no clipping or table overflow.
 
-Central CI provenance:
-- Central CI run [48567997850](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48567997850) succeeded on the prior manuscript branch head `7f21fe91832ed71da94fc122004ff445a4cc29a6`, before the present proof/threshold/archive-reference corrections.
-- The current PR #43 is stacked on PR #35. After PR #43 is merged into the PR #35 branch, the updated PR #35 head should receive a fresh Central CI run; the earlier successful run is not treated as validation of the current source.
-
+Central CI exact-source verification:
+- Central CI run [48586439812](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48586439812) completed successfully for PR #35 source head `e8e83ecbb95af0950a50d49928a658af92d6e9d4`, containing the exact TeX blob above.
+- The Central CI artifact reports a 25-page main PDF (SHA-256 `c38f764a71d2a970b1752ed9d0cfa75e03ec614a8882a18070e5ca73ccae7057`) and a 48-page Supplementary Material PDF (SHA-256 `36e29be4fa90496e67c8d6f849cf1582b2e301c5b67f09f02452d51ee1a023a2`). Both PDFs have embedded fonts and zero unresolved text markers.
+- All three Central CI jobs (`validate`, `run`, `report`) passed. The final LaTeX passes resolve all references and citations; the Supplementary Material retains its pre-existing minor box and bookmark warnings.
+- Artifact ZIP SHA-256: `e0554aaae33645e43312bac87da45263b6043d825437ef44d916d7a51847c6ab`.
 The current exact-source hashes, logs, environment, and source lineage are recorded in `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`.
 
 ## Provenance policy

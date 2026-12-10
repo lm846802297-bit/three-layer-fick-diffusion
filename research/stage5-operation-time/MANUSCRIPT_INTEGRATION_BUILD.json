@@ -1,6 +1,6 @@
 {
-  "schema_version": 5,
-  "status": "LOCAL_EXACT_SOURCE_BUILD_PASSED",
+  "schema_version": 6,
+  "status": "LOCAL_AND_CENTRAL_EXACT_SOURCE_BUILD_PASSED",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "fix/stage5-manuscript-proof-and-provenance-2026-12-10",
@@ -83,11 +83,63 @@
     "url": "https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48567997850",
     "conclusion": "success",
     "source_commit": "7f21fe91832ed71da94fc122004ff445a4cc29a6",
-    "central_commit": "67e50b699859523b55ec512814e01118eeefee7d",
-    "note": "This successful run predates the strictness, Pareto projection, threshold precision, and archive citation corrections in the current source."
+    "note": "Prior successful Central CI run before the final strictness, threshold, and archive-reference corrections."
   },
   "current_central_ci": {
-    "status": "pending_after_pr43_merge",
-    "reason": "PR #43 is stacked on PR #35. The current source has passed exact-source local compilation. After PR #43 merges into the PR #35 branch, the updated PR #35 head should receive a fresh Central CI run; the prior successful run is not treated as validation of this corrected source."
+    "status": "passed",
+    "run_id": 48586439812,
+    "source_commit": "e8e83ecbb95af0950a50d49928a658af92d6e9d4",
+    "exact_main_tex_git_blob": "1674df92271e6daed4d297eb1eb96efed107f2fe"
+  },
+  "central_ci_exact_source": {
+    "repository": "lm846802297-bit/high-energy-theory-research",
+    "run_id": 48586439812,
+    "url": "https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48586439812",
+    "conclusion": "success",
+    "source_commit": "e8e83ecbb95af0950a50d49928a658af92d6e9d4",
+    "exact_main_tex_commit": "00e6e6a3a808c5453986c565468d5bd8edb74178",
+    "exact_main_tex_git_blob": "1674df92271e6daed4d297eb1eb96efed107f2fe",
+    "central_commit": "67e50b699859523b55ec512814e01118eeefee7d",
+    "duration_seconds": 77.037,
+    "environment": {
+      "python": "3.12.3",
+      "platform": "Linux 7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64"
+    },
+    "outputs": [
+      {
+        "file": "robin_capture_crossings.pdf",
+        "pages": 25,
+        "bytes": 380137,
+        "sha256": "c38f764a71d2a970b1752ed9d0cfa75e03ec614a8882a18070e5ca73ccae7057"
+      },
+      {
+        "file": "robin_capture_crossings_supplement.pdf",
+        "pages": 48,
+        "bytes": 501755,
+        "sha256": "36e29be4fa90496e67c8d6f849cf1582b2e301c5b67f09f02452d51ee1a023a2"
+      }
+    ],
+    "artifact": {
+      "id": 16424832070,
+      "filename": "central-ci-48586439812.zip",
+      "bytes": 946970,
+      "sha256": "e0554aaae33645e43312bac87da45263b6043d825437ef44d916d7a51847c6ab",
+      "expires_at": "2026-12-24T15:58:17Z"
+    },
+    "checks": {
+      "validate_job": "success",
+      "run_job": "success",
+      "report_job": "success",
+      "final_pass_unresolved_references": 0,
+      "final_pass_unresolved_citations": 0,
+      "main_pdf_unresolved_markers": 0,
+      "supplement_pdf_unresolved_markers": 0,
+      "all_fonts_embedded": true,
+      "main_pages": 25,
+      "supplement_pages": 48,
+      "supplement_existing_layout_warnings": 8,
+      "supplement_existing_hyperref_warnings": 1
+    }
   }
 }
