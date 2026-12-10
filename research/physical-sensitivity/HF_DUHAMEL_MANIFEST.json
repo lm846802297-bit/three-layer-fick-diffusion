@@ -3,10 +3,10 @@
   "date": "2026-12-10",
   "repository": "lm846802297-bit/three-layer-fick-diffusion",
   "branch": "physical-sensitivity-reconstruction-2026-12-10",
-  "latest_paper_edit_commit": "d0ee57b39ebe1e0a1378485d8dbadecfc839c49d",
+  "latest_paper_edit_commit": "4bd93312764d35f7ff0b9a6cf3b1e0d24bb19b29",
   "paper_source_blobs": {
     "manuscript/robin_capture_crossings.tex": "4c4426029513080c7e798c2dd0b51289434f68ed",
-    "manuscript/robin_capture_crossings_supplement.tex": "ed22641fade3a2b14f4becf2c4974096617d8377"
+    "manuscript/robin_capture_crossings_supplement.tex": "63fa07816823c162382b29a13d672a96db91bebc"
   },
   "research_source_blobs": {
     "research/physical-sensitivity/HF_DUHAMEL_AUDIT.md": "231bddea5e3e1687f2155e9a241f15cfe5b629fc",
@@ -52,5 +52,7 @@
     "TeX_formula_excerpt_compiles": true,
     "full_main_and_supplement_build": "PENDING"
   },
-  "note": "The GitHub source blobs and local execution SHA-256 values are recorded separately. The local native result JSON is preserved in the accompanying local artifact bundle."
+  "note": "The GitHub source blobs and local execution SHA-256 values are recorded separately. The local native result JSON is preserved in the accompanying local artifact bundle.",
+  "full_manuscript_build_manifest": "research/physical-sensitivity/ROBIN_STAGE3_FULL_BUILD_MANIFEST_2026-12-10.json",
+  "full_manuscript_build_status": "PASS"
 }
