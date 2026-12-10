@@ -1089,21 +1089,23 @@ complete Pareto frontier for simultaneous maximization of
 \kappa_{R,-}\leq\kappa_R\leq\kappa_{R,+}
 \right\}.}
 ]
-Every point with \(\kappa_L<13\) is strictly dominated by its projection
-onto \(\kappa_L=13\).  Along that edge, increasing \(\kappa_R\) strictly
-increases total capture and strictly decreases the left share, so distinct
-edge points are mutually non-dominating.
+Every point with \(\kappa_L<\kappa_{L,+}\) is strictly dominated by
+its projection onto \(\kappa_L=\kappa_{L,+}\).  Along that edge,
+increasing \(\kappa_R\) strictly increases total capture and strictly
+decreases the left share, so distinct edge points are mutually
+non-dominating.
 \end{theorem}
 
 \begin{proof}
-Fix \(t>0\).  If \(\kappa_L<13\), the strict monotonicity just established
-shows that replacing \(\kappa_L\) by \(13\) at fixed \(\kappa_R\) strictly
-increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).  Hence no such point is
-Pareto-optimal.  On the edge \(\kappa_L=13\), any increase of \(\kappa_R\)
-strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\).
+Fix \(t>0\).  If \(\kappa_L<\kappa_{L,+}\), the strict monotonicity just
+established shows that replacing \(\kappa_L\) by \(\kappa_{L,+}\) at fixed
+\(\kappa_R\) strictly increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).
+Hence no such point is Pareto-optimal.  On the edge
+\(\kappa_L=\kappa_{L,+}\), any increase of \(\kappa_R\) strictly increases
+\(\mathcal C(t)\) and strictly decreases \(\Phi_L(t).
 Therefore no two distinct points on this edge dominate one another.  Nor
 can an interior point dominate an edge point: if it did, its projection to
-\(\kappa_L=13\) would strictly improve both objectives and would also
+\(\kappa_L=\kappa_{L,+}\) would strictly improve both objectives and would also
 dominate that edge point, contradicting the strict trade-off along the edge.
 The entire edge, and only this edge, is the Pareto frontier.
 \end{proof}
