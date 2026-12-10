@@ -24,7 +24,8 @@
     "archive_entry_count": 18,
     "regular_file_count": 18,
     "repository_path": null,
-    "remote_readback_verified": false
+    "remote_readback_verified": false,
+    "zip_integrity_test": "PASS"
   },
   "extraction": {
     "destination": "extracted/",
@@ -33,7 +34,7 @@
     "command": "unzip -q robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip -d stage3-manuscript-freeze",
     "completed_at": "2026-12-10",
     "regular_file_count": 18,
-    "total_extracted_bytes": 2185039,
+    "total_extracted_bytes": 2053086,
     "preserve_paths": true,
     "preserve_file_bytes": true,
     "local_root": "/mnt/data/robin_github_unpacked/stage3_full_manuscript_freeze",
@@ -107,6 +108,11 @@
       {
         "name": "GitHub remote read-back SHA-256",
         "status": "PENDING"
+      },
+      {
+        "name": "Uploaded handoff bundle recheck on 2026-12-10",
+        "status": "PASS",
+        "detail": "Stage ZIP SHA-256 and ZIP CRC verified in the current runtime; 18 regular files; 2,053,086 extracted bytes."
       }
     ],
     "convergence_and_error_analysis": [],
