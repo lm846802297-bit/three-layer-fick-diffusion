@@ -22,6 +22,8 @@ This directory tracks the 2026-12-10 historical research-stage migration under t
 - All five ZIP integrity checks passed; archive entry paths match extracted relative paths.
 - Stage-local SHA256SUMS files have been committed as inventories of the exact local extracted files.
 
+[Binary transfer instructions](UPLOAD_INSTRUCTIONS.md) explain how to upload the exact ZIPs and extracted files from an authenticated local Git clone.
+
 ## Current state and outstanding transfer
 
 **Overall state: PARTIALLY_ARCHIVED.** This branch currently contains the five stage READMEs, stage MANIFEST files, and stage SHA256SUMS inventories. The original ZIP bytes and the 85 extracted file contents have not yet all been committed to GitHub. Local hashes and an inventory document are not substitutes for the remote objects.
