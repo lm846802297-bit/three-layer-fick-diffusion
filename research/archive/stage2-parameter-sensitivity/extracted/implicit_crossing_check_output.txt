@@ -1,0 +1,55 @@
+BASE ROOTS [0.01356941 0.08373751 0.59676495]
+BASE OBS
+0.03 {'AL': np.float64(0.015727442984432682), 'AR': np.float64(0.016347599591560125), 'C': np.float64(0.03207504257599281), 'Phi': np.float64(0.49033272355511054), 'jL': np.float64(1.5842087984277893), 'jR': np.float64(1.6277633312117454), 'Delta': np.float64(-0.0006201566071274422), 'dDelta': np.float64(-0.04355453278395616)}
+0.1 {'AL': np.float64(0.17105033712885315), 'AR': np.float64(0.17064717431637655), 'C': np.float64(0.3416975114452297), 'Phi': np.float64(0.5005899411013727), 'jL': np.float64(2.065184445254124), 'jR': np.float64(2.0445135696883785), 'Delta': np.float64(0.00040316281247659846), 'dDelta': np.float64(0.02067087556574565)}
+0.7 {'AL': np.float64(0.4925550893945267), 'AR': np.float64(0.4925957257739655), 'C': np.float64(0.9851508151684922), 'Phi': np.float64(0.4999793755540709), 'jL': np.float64(0.04679706397130258), 'jR': np.float64(0.04707614406012893), 'Delta': np.float64(-4.06363794387965e-05), 'dDelta': np.float64(-0.00027908008882635005)}
+CONVERGENCE
+120 {'0.03': (np.float64(0.03207504257599281), np.float64(0.49033272355511054)), '0.1': (np.float64(0.3416975114452297), np.float64(0.5005899411013727)), '0.7': (np.float64(0.9851508151684922), np.float64(0.4999793755540709))}
+180 {'0.03': (np.float64(0.03207504257599281), np.float64(0.49033272355511054)), '0.1': (np.float64(0.3416975114452297), np.float64(0.5005899411013727)), '0.7': (np.float64(0.9851508151684922), np.float64(0.4999793755540709))}
+260 {'0.03': (np.float64(0.03207504257599281), np.float64(0.49033272355511054)), '0.1': (np.float64(0.3416975114452297), np.float64(0.5005899411013727)), '0.7': (np.float64(0.9851508151684922), np.float64(0.4999793755540709))}
+360 {'0.03': (np.float64(0.03207504257599281), np.float64(0.49033272355511054)), '0.1': (np.float64(0.3416975114452297), np.float64(0.5005899411013727)), '0.7': (np.float64(0.9851508151684922), np.float64(0.4999793755540709))}
+ELASTICITIES step 1e-4
+D1 E_C [np.float64(0.000405), np.float64(0.000191), np.float64(1.2e-05)] E_Phi [np.float64(0.000421), np.float64(0.000192), np.float64(0.000107)] E_roots [0.009241, -0.024128, 0.32773]
+D2 E_C [np.float64(1.107903), np.float64(0.38187), np.float64(0.018176)] E_Phi [np.float64(1.399074), np.float64(0.621394), np.float64(0.384542)] E_roots [26.395732, -77.913258, 1267.206524]
+D3 E_C [np.float64(1.190275), np.float64(0.388334), np.float64(0.019546)] E_Phi [np.float64(-1.45218), np.float64(-0.648314), np.float64(-0.385082)] E_roots [-28.089893, 81.271355, -1270.233141]
+z E_C [np.float64(0.306138), np.float64(0.130022), np.float64(0.008291)] E_Phi [np.float64(0.31821), np.float64(0.132172), np.float64(0.080692)] E_roots [7.148338, -16.56903, 247.309452]
+kappa_L E_C [np.float64(0.380484), np.float64(0.23213), np.float64(0.014584)] E_Phi [np.float64(0.395487), np.float64(0.232639), np.float64(0.118847)] E_roots [4.686768, -29.076223, 366.937377]
+kappa_R E_C [np.float64(0.325112), np.float64(0.200205), np.float64(0.014384)] E_Phi [np.float64(-0.325112), np.float64(-0.201286), np.float64(-0.11861)] E_roots [-4.001913, 24.743662, -365.419387]
+STEP CONVERGENCE relative difference
+D1 C 5.560249927096955e-07 Phi 5.773756708598175e-07 roots 8.554875200044794e-06
+D2 C 7.161280929893239e-09 Phi 4.179436585330376e-09 roots 0.056543773093277516
+D3 C 7.437827946253037e-09 Phi 4.21628314016176e-09 roots 0.056514138057671894
+z C 3.9572499850726635e-10 Phi 7.595798412335736e-10 roots 0.0022834526753454723
+kappa_L C 1.0316046505899235e-08 Phi 5.946183015206884e-09 roots 0.004883649423849635
+kappa_R C 9.793509416533396e-09 Phi 5.897216967705943e-09 roots 0.004927694482122757
+RUNTIME 1.9145078659057617
+SMALL-STEP ROOT ELASTICITIES
+D1 5e-6 ['0.009241112', '-0.024128302', '0.327730221'] 2.5e-6 ['0.009239619', '-0.024128335', '0.327730254']
+D2 5e-6 ['26.395436127', '-77.898729727', '1174.876949655'] 2.5e-6 ['26.395437812', '-77.898702468', '1174.725098052']
+D3 5e-6 ['-28.089531666', '81.255158816', '-1177.734533769'] 2.5e-6 ['-28.089532365', '81.255128369', '-1177.582425809']
+z 5e-6 ['7.148333210', '-16.568890794', '246.559374121'] 2.5e-6 ['7.148331495', '-16.568890502', '246.557971775']
+kappa_L 5e-6 ['4.686765171', '-29.075456974', '364.560847439'] 2.5e-6 ['4.686764670', '-29.075455514', '364.556431849']
+kappa_R 5e-6 ['-4.001910795', '24.743159741', '-363.031363563'] 2.5e-6 ['-4.001911296', '24.743158828', '-363.026926803']
+ROOT OBSERVABLES
+t= np.float64(0.013569414832057272) {'AL': np.float64(0.0005885567509498202), 'AR': np.float64(0.0005885567509493206), 'C': np.float64(0.0011771135018991408), 'Phi': np.float64(0.5000000000002122), 'jL': np.float64(0.23958833265619328), 'jR': np.float64(0.2479917778632036), 'Delta': np.float64(4.996003610813204e-16), 'dDelta': np.float64(-0.008403445207010307)}
+t= np.float64(0.08373750805310998) {'AL': np.float64(0.13595117619205976), 'AR': np.float64(0.13595117619205976), 'C': np.float64(0.27190235238411953), 'Phi': np.float64(0.5), 'jL': np.float64(2.2478210378989663), 'jR': np.float64(2.2192097716791044), 'Delta': np.float64(0.0), 'dDelta': np.float64(0.028611266219861875)}
+t= np.float64(0.5967649472020641) {'AL': np.float64(0.48574045369801505), 'AR': np.float64(0.48574045369801505), 'C': np.float64(0.9714809073960301), 'Phi': np.float64(0.5), 'jL': np.float64(0.08987771206539331), 'jR': np.float64(0.09041359133976323), 'Delta': np.float64(0.0), 'dDelta': np.float64(-0.0005358792743699187)}
+max_relative_difference 0.00014591988811041236
+{'parameter': 'D1', 'crossing': 1, 'E_t_implicit': np.float64(0.009240967403874274), 'E_t_root_tracking': 0.009239618962944668, 'relative_difference': np.float64(0.00014591988811041236), 'Delta_t_at_root': np.float64(-0.008403445207010307)}
+{'parameter': 'D1', 'crossing': 2, 'E_t_implicit': np.float64(-0.024128325587250508), 'E_t_root_tracking': -0.024128334599022385, 'relative_difference': np.float64(3.734933233936571e-07), 'Delta_t_at_root': np.float64(0.028611266219861875)}
+{'parameter': 'D1', 'crossing': 3, 'E_t_implicit': np.float64(0.3277302372812836), 'E_t_root_tracking': 0.32773025440056924, 'relative_difference': np.float64(5.2235902623769e-08), 'Delta_t_at_root': np.float64(-0.0005358792743699187)}
+{'parameter': 'D2', 'crossing': 1, 'E_t_implicit': np.float64(26.395436022156847), 'E_t_root_tracking': 26.39543781191498, 'relative_difference': np.float64(6.78055861944767e-08), 'Delta_t_at_root': np.float64(-0.008403445207010307)}
+{'parameter': 'D2', 'crossing': 2, 'E_t_implicit': np.float64(-77.89869337944424), 'E_t_root_tracking': -77.89870246755753, 'relative_difference': np.float64(1.1666578517771727e-07), 'Delta_t_at_root': np.float64(0.028611266219861875)}
+{'parameter': 'D2', 'crossing': 3, 'E_t_implicit': np.float64(1174.6744962785474), 'E_t_root_tracking': 1174.7250980521792, 'relative_difference': np.float64(4.307541714712692e-05), 'Delta_t_at_root': np.float64(-0.0005358792743699187)}
+{'parameter': 'D3', 'crossing': 1, 'E_t_implicit': np.float64(-28.089530361771498), 'E_t_root_tracking': -28.08953236517223, 'relative_difference': np.float64(7.132196807688829e-08), 'Delta_t_at_root': np.float64(-0.008403445207010307)}
+{'parameter': 'D3', 'crossing': 2, 'E_t_implicit': np.float64(81.25511822579439), 'E_t_root_tracking': 81.25512836874988, 'relative_difference': np.float64(1.248284962742903e-07), 'Delta_t_at_root': np.float64(0.028611266219861875)}
+{'parameter': 'D3', 'crossing': 3, 'E_t_implicit': np.float64(-1177.531738609189), 'E_t_root_tracking': -1177.5824258085893, 'relative_difference': np.float64(4.304344077270664e-05), 'Delta_t_at_root': np.float64(-0.0005358792743699187)}
+{'parameter': 'z', 'crossing': 1, 'E_t_implicit': np.float64(7.14833318486175), 'E_t_root_tracking': 7.148331495095963, 'relative_difference': np.float64(2.3638598581669806e-07), 'Delta_t_at_root': np.float64(-0.008403445207010307)}
+{'parameter': 'z', 'crossing': 2, 'E_t_implicit': np.float64(-16.568890417698697), 'E_t_root_tracking': -16.56889050155081, 'relative_difference': np.float64(5.06081650894619e-09), 'Delta_t_at_root': np.float64(0.028611266219861875)}
+{'parameter': 'z', 'crossing': 3, 'E_t_implicit': np.float64(246.55750428489148), 'E_t_root_tracking': 246.557971775228, 'relative_difference': np.float64(1.896066605157984e-06), 'Delta_t_at_root': np.float64(-0.0005358792743699187)}
+{'parameter': 'kappa_L', 'crossing': 1, 'E_t_implicit': np.float64(4.686764882140411), 'E_t_root_tracking': 4.68676466999359, 'relative_difference': np.float64(4.526508718362491e-08), 'Delta_t_at_root': np.float64(-0.008403445207010307)}
+{'parameter': 'kappa_L', 'crossing': 2, 'E_t_implicit': np.float64(-29.07545504284917), 'E_t_root_tracking': -29.07545551417125, 'relative_difference': np.float64(1.621030762613927e-08), 'Delta_t_at_root': np.float64(0.028611266219861875)}
+{'parameter': 'kappa_L', 'crossing': 3, 'E_t_implicit': np.float64(364.554960009207), 'E_t_root_tracking': 364.55643184933217, 'relative_difference': np.float64(4.037345103815068e-06), 'Delta_t_at_root': np.float64(-0.0005358792743699187)}
+{'parameter': 'kappa_R', 'crossing': 1, 'E_t_implicit': np.float64(-4.001911474767408), 'E_t_root_tracking': -4.001911296377906, 'relative_difference': np.float64(4.4576074060077663e-08), 'Delta_t_at_root': np.float64(-0.008403445207010307)}
+{'parameter': 'kappa_R', 'crossing': 2, 'E_t_implicit': np.float64(24.743158510692055), 'E_t_root_tracking': 24.74315882843742, 'relative_difference': np.float64(1.284174613457364e-08), 'Delta_t_at_root': np.float64(0.028611266219861875)}
+{'parameter': 'kappa_R', 'crossing': 3, 'E_t_implicit': np.float64(-363.02544795746644), 'E_t_root_tracking': -363.02692680268854, 'relative_difference': np.float64(4.07365160243139e-06), 'Delta_t_at_root': np.float64(-0.0005358792743699187)}

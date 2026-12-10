@@ -1,0 +1,23 @@
+{
+  "benchmark": "finite_three_crossings",
+  "parameters": {
+    "D1": 625.0,
+    "D2": 0.8264462809917356,
+    "D3": 1.0,
+    "z": 0.0868,
+    "kappa_L": 6.5,
+    "kappa_R": 6.5
+  },
+  "certified_crossing_brackets": [
+    [0.013569414, 0.013569416],
+    [0.083737507, 0.083737510],
+    [0.596764946, 0.596764949]
+  ],
+  "operating_times": [0.03, 0.1, 0.7],
+  "mode_counts_for_convergence": [120, 180, 260, 360],
+  "mode_count_for_sensitivity": 260,
+  "relative_centered_difference_steps": [0.0001, 0.00005, 0.000005, 0.0000025],
+  "model": "Three-layer Fick diffusion on [0,1], source at x=1/2, ideal interfaces, Robin boundaries; eigenfunction left-normalized by y(0)=1 and D1 y'(0)=kappa_L.",
+  "static_capture_fractions": "A_L(infinity)=R_R/(R_L+R_R), A_R(infinity)=R_L/(R_L+R_R), R_L=1/kappa_L+z/D1+(1/2-z)/D2, R_R=1/kappa_R+1/(2D3).",
+  "observable_reconstruction": "A_i(t)=A_i(infinity)-sum_{n=1}^N a_{i,n} exp(-lambda_n t), with modal amplitudes from analytic piecewise eigenfunction norms."
+}

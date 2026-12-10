@@ -1,0 +1,1253 @@
+  Cumulative-Capture Reversals in Diffusive Transport: Shape
+Constraints, Spectral Cancellation, and a Three-Layer Application
+
+
+
+                                                Abstract
+         In a layered diffusive slab, particles released in the interior are collected by two partially
+     reactive boundaries. The eventual capture split is determined by static transport resistances,
+     whereas the finite-time allocation reflects the competition between diffusion through the layers
+     and surface reaction. We determine how often the cumulative-capture ordering can reverse
+     and how material parameters control the reversal times. We develop two complementary
+     methods: first-mode filtering, which converts strict log-concavity of a derivative-response
+     ratio into uniform zero-count bounds through Rolle’s theorem, and spectral cancellation,
+     which uses the rank of the low-mode coefficient map to construct arbitrarily late reversals.
+     For a three-layer Fick–Robin model, the methods yield an exactly-one-crossing benchmark, a
+     uniform at-most-two-zero theorem on a six-dimensional parameter box, a certified resistance-
+     controlled one–two crossing transition on a one-dimensional right-wall reactivity slice, a
+     finite three-crossing benchmark, and constructions with two or three reversals beyond any
+     prescribed time. A two-layer obstruction establishes that three layers are minimal for
+     arbitrarily late triple reversals within the midpoint-source, equal-Robin class.
+
+Keywords: cumulative capture; capture-order reversal; layered diffusion; Robin boundary
+conditions; log-concavity; spectral cancellation; zero counting
+
+
+1    Introduction
+Consider a finite diffusive slab composed of layers with different diffusivities. Particles released
+at an interior point move toward two partially reactive boundaries, where they are collected at
+finite rates. In a two-sided membrane or a layered reactive medium, the physical output at an
+operating time is the amount collected at each face up to that time. Since transport through the
+layers and reaction at the boundaries introduce competing timescales, the face that has collected
+more particles can change during the evolution. The resulting physical question is: how many
+times can the cumulative capture advantage switch between the two boundaries, and how are
+these switches controlled by the material architecture and surface reactivities?
+     Transient diffusion in layered media with partially reactive boundaries has been studied
+through exact solutions, spectral decompositions, and renewal formulations. Tran et al. derived
+transient permeation and lead–lag times for bilayer composites with mass-transfer resistance
+[8]. Frömberg and Höfling developed a generalized master-equation framework for first-passage
+problems in partitioned spaces [3], while Bressloff formulated renewal equations and transfer-
+matrix methods for single-particle diffusion in multilayered media, including escape through
+exterior Robin boundaries [1]. Multiple-target studies provide a complementary perspective:
+Grebenkov derived joint distributions of boundary local times and related first-passage observables
+[4], and Dolgushev et al. analyzed competitive first-passage events and splitting probabilities for
+two targets in non-Markovian Gaussian processes [2]. These works establish detailed descriptions
+of transient transport, boundary reactivity, and eventual target selection. Our interval certificates
+use validated numerics: interval enclosures and directed rounding turn finite spectral calculations
+into rigorous inequalities, following the general framework of computer-assisted proof described
+by Tucker and Rump [6, 9].
+
+                                                     1
+    The finite-time allocation between the two boundaries is described by the cumulative captures
+                                  Z t                           Z t
+                     AL (t) = κL      p(0, s) ds,  AR (t) = κR      p(1, s) ds,
+                                   0                                 0
+
+and their difference
+                                       ∆cap (t) = AL (t) − AR (t).
+The limiting values AL (∞) and AR (∞) determine the eventual splitting probabilities. The
+function ∆cap (t) contains additional dynamical information: its sign identifies the boundary
+that has accumulated the larger captured amount by time t, and each positive zero marks a
+reversal of this cumulative ordering. The number and timing of these zeros therefore describe
+the transient allocation of particles between the two collection channels.
+    A systematic theory of this zero structure must answer several connected questions. For
+fixed material parameters, how many positive-time reversals can occur, including tangential
+contacts? How does the crossing count change as layer diffusivities, interface positions, and
+Robin reactivities vary? Can one prove a bound that holds throughout a continuous parameter
+region, rather than only at selected parameter values? At the other extreme, can multiple
+reversals be placed beyond any prescribed observation time, and how many layers are required
+to realize them? These questions concern the full time-dependent competition between transport
+paths; the eventual splitting probabilities alone do not determine the sequence of finite-time
+capture advantages.
+    We address these questions by developing two complementary mathematical methods. The
+first uses a first-mode transformation to express the physical zero problem through a positive
+ratio of filtered derivative responses. Strict log-concavity of this ratio bounds its level sets, and a
+two-stage Rolle argument transfers that bound to the zeros of ∆cap . The second method uses the
+discrete spectrum of the diffusion operator. When the static contribution and successive low-order
+modal coefficients can be independently tuned, spectral cancellation produces a rescaled limiting
+exponential sum. The Chebyshev property of distinct real exponentials then allows simple
+zeros to be prescribed at arbitrarily late times. The corresponding rank condition connects the
+mathematical cancellation to independent variations of physical material parameters.
+    We apply the two methods to a three-layer Fick–Robin model with an internal point release
+and two reactive boundaries. The results include an exactly-one-crossing benchmark, a uniform
+at-most-two-zero theorem on a six-dimensional parameter box, and a certified transition between
+one and two crossings on an explicit one-dimensional right-wall reactivity slice, organized by the
+static resistance imbalance. We also establish a finite three-crossing benchmark and construct
+realizations with two or three reversals beyond any prescribed time. Finally, a comparison
+with the two-layer class proves that three layers are necessary for the arbitrarily late triple-
+crossing construction within the midpoint-source, equal-Robin setting. The paper thus connects
+measurable finite-time capture allocation to two general mathematical tools for controlling and
+constructing reversals.
+    The paper is organized as follows. Section 2 presents the general filtered-response criterion
+and the spectral-cancellation theorem. Section 3 introduces the three-layer Fick–Robin model.
+Sections 4–7 develop the first-mode shape method and establish the exact benchmark. Section 8
+gives the static-resistance transition and its certified one-dimensional realization. Sections 9–11
+present the finite and late multiple-crossing constructions. Section 12 establishes the two-layer
+obstruction and the three-layer minimum. Section 13 discusses the physical interpretation and
+extensions to other transport models.
+
+
+2    Mathematical framework for cumulative-capture reversals
+The framework is built around a physical cumulative signal F (t) whose zeros encode changes in
+the ordering of competing capture channels. It uses two complementary structures: a filtered-
+
+                                                   2
+response identity that turns the physical zero problem into a level-set problem for a positive
+response ratio, and a real discrete spectral expansion that exposes cancellations among the
+slowest modes.
+
+Proposition 2.1 (Filtered-response zero-count criterion). Suppose there are constants λ, c > 0,
+a function H, and filtered responses PL , r such that
+
+           F (0) = H(0) = 0,        (∂t + λ)F (t) = cH(t),            H ′ (t) = PL (t)[1 − r(t)],
+
+where PL (t) > 0 for t > 0. Assume that for some t∗ > 0,
+
+             r(0+) = r(t∗ ) = 0,         r(t) > 0   (0 < t < t∗ ),        r(t) < 0   (t > t∗ ),
+
+and that log r is strictly concave on (0, t∗ ). Then F has at most two distinct positive zeros. The
+bound counts distinct positive zero locations, including tangential zeros; it is not a bound on the
+sum of their multiplicities.
+
+Proof. Strict concavity of log r implies that the level equation r(t) = 1 has at most two solutions
+in (0, t∗ ); the sign of r excludes solutions for t ≥ t∗ . Since PL > 0, H ′ has at most two positive
+zeros. Together with H(0) = 0, Rolle’s theorem shows that H has at most two distinct positive
+zeros. Next,
+                                        d λt
+                                           e F (t) = ceλt H(t).
+                                                   
+                                        dt
+If F had three distinct positive zeros, the additional zero F (0) = 0 and Rolle’s theorem would
+force at least three positive zeros of H, a contradiction.
+
+    In applications, the filtered identity is obtained by normalizing the cumulative captures by
+their eventual values. If aL = AL (∞), aR = AR (∞), γ = aL /aR , and
+
+                                                                 Ai (t)   1 d Ai (t)
+                     F (t) = AL (t) − AR (t),        Gi (t) =           +            ,
+                                                                  ai      λ1 dt ai
+then                                                       
+                                                         GR
+                                (∂t + λ1 )F = λ1 aL GL −      .
+                                                          γ
+Thus one may take
+                                         GR                               G′R
+                          H = GL −          ,       PL = G′L ,       r=        .
+                                          γ                               γG′L
+The model-specific task is to establish G′L > 0, the endpoint and sign properties of r, and strict
+log-concavity of r on its positive interval. Sections 4–6 carry out these steps for the three-layer
+Fick–Robin application.
+    The second route uses a parameter-dependent real spectral signal. When consecutive low-
+order coefficients vanish at a critical parameter and their coefficient map has full rank, nearby
+parameters can make those coefficients exponentially small on a chosen late-time scale. After
+rescaling, the first uncancelled modes form a finite exponential sum. The Chebyshev property
+of distinct real exponentials then provides a mechanism for prescribing simple late zeros. The
+theorem below gives a precise version, including the regularity and tail assumptions required for
+necessity, sufficiency, and a matching local upper bound.
+    Consider a parameter-dependent spectral signal
+                                    X
+                  Fθ (t) = a0 (θ) +   an (θ)e−λn (θ)t ,  0 = λ0 < λ1 < λ2 < · · · ,
+                                   n≥1
+
+
+
+
+                                                     3
+with locally continuous finite spectral data and locally uniform spectral gaps. More precisely, on
+a compact parameter neighbourhood of θ∗ , assume
+
+        λ0 (θ) = 0 < λ1 (θ) < λ2 (θ) < · · · ,      λn (θ) ≥ cnγ ,            |an (θ)| ≤ C(1 + λn (θ))p ,
+
+for fixed c, C, γ > 0 and p ≥ 0, with the coefficient bound uniform in n and θ. For every t0 > 0
+and integer q ≥ 0,
+                                    sup ∂tq an (θ)e−λn (θ)t < ∞,
+                                X                          
+
+                                   n≥1 θ, t≥t0
+                                                             γ
+since λqn (1 + λn )p e−t0 λn ≤ Ct0 ,p,q e−t0 λn /2 ≤ C ′ e−ct0 n /2 . Thus the spectral series and every fixed
+finite time derivative converge locally uniformly for positive time. Assume also that the gaps
+λj+1 (θ) − λj (θ), for 0 ≤ j ≤ m, remain uniformly positive, that λ0 , . . . , λm are locally Lipschitz
+in θ, and that the map of the first m coefficients is C 1 . In addition, assume that am is continuous
+at θ∗ .
+
+Theorem 2.2 (Spectral cancellation criterion for arbitrarily late zeros). Let m ≥ 1. Suppose
+
+                            a0 (θ∗ ) = · · · = am−1 (θ∗ ) = 0,          am (θ∗ ) ̸= 0,
+
+and the map
+                                       θ 7−→ (a0 (θ), . . . , am−1 (θ))
+has rank m at θ∗ . Then, for every m distinct positive offsets τ1 , . . . , τm , parameters θT → θ∗
+can be chosen so that FθT has m simple zeros
+
+                                 tj = T + τj + o(1),             j = 1, . . . , m.
+
+Conversely, if there are parameters θk → θ∗ and m distinct zeros of Fθk whose smallest time
+tends to infinity, then
+                                a0 (θ∗ ) = · · · = am−1 (θ∗ ) = 0.
+Moreover, there exist a neighbourhood U of θ∗ and a finite T0 such that every Fθ , θ ∈ U , has at
+most m distinct zeros on [T0 , ∞). The construction above therefore attains the matching local
+upper bound.
+
+    The coefficient map is a C 1 submersion at θ∗ . Hence the inverse-function theorem supplies
+a local parameter section on which a0 , . . . , am−1 are independent coordinates. Supplementary
+Section S12 proves necessity, constructs the prescribed simple zeros, and establishes the matching
+local upper bound.
+
+
+3    Application: three-layer Fick–Robin diffusion model
+We nondimensionalize the position and time as x = xphys /L and t = tphys Dref /L2 , where L is
+the interval length and Dref is a reference diffusivity. The dimensionless diffusivities are Di /Dref ,
+and the dimensionless Robin parameter is κphys L/Dref .
+    Let p(x, t) denote the solution of
+
+                        ∂t p(x, t) = ∂x (D(x)∂x p(x, t)) ,          0 < x < 1,       t > 0,                 (3.1)
+
+with initial condition p(x, 0) = δ(x − 1/2). The diffusivity is piecewise constant across three
+layers with widths wi :
+                                                                         
+                                     25 4 1                             1
+                 (w1 , w2 , w3 ) =     , ,     ,  (D1 , D2 , D3 ) = 25, , 1 .              (3.2)
+                                     66 33 2                            4
+
+
+                                                      4
+Across each internal interface, both p and the diffusive flux D∂x p are continuous. At the two
+exterior boundaries, we impose identical Robin reactivities, κ = 4:
+
+                       D1 ∂x p(0, t) = κp(0, t),             −D3 ∂x p(1, t) = κp(1, t).              (3.3)
+
+The Green-function construction, boundary resolvent, and Wronskian normalization are derived
+in Supplementary Sections S1–S2.
+    The layer resistances are equal:
+                                   w1   w2   1   32  1  w3
+                                      +    =   +    = =    .
+                                   D1 D2     66 66   2  D3
+Including the Robin wall resistance, the two branch resistances are
+                              1   w1   w2  3                            1   w3  3
+                       QL =     +    +    = ,                    QR =     +    = .
+                              κ D1 D2      4                            κ D3    4
+Evaluating the boundary resolvent at zero Laplace frequency gives
+                                  QR     1                                 QL     1
+                    AL (∞) =            = ,                  AR (∞) =            = .
+                                QL + QR  2                               QL + QR  2
+
+Thus the normalized target level is exactly γ = 1, and ∆cap (∞) = 0. The cumulative captures
+are
+               Z t                         Z t
+    AL (t) = κ     p(0, s) ds,  AR (t) = κ     p(1, s) ds,   ∆cap (t) = AL (t) − AR (t). (3.4)
+                0                                    0
+
+Integrating (3.1) over the interval and applying the Robin conditions yields the mass balance
+                                   Z 1
+                              d
+                                           p(x, t) dx = −κp(0, t) − κp(1, t).
+                              dt       0
+
+The total mass decays to zero, so integration of this balance gives
+
+                                            AL (∞) + AR (∞) = 1.
+
+The two cumulative captures therefore partition the unit initial mass.
+
+3.1   The six-parameter neighbourhood
+For the robustness theorem, we allow the three diffusivities, the first interface position, and the
+two Robin reactivities to vary. Write
+                                                                               
+                                                                      1       1
+                θ = (D1 , D2 , D3 , z, κL , κR ), (w1 , w2 , w3 ) = z, − z,       ,
+                                                                      2       2
+
+with the source fixed at x0 = 1/2. The boundary conditions are
+
+                      D1 px (0, t) = κL p(0, t),             −D3 px (1, t) = κR p(1, t),
+
+and the cumulative captures are
+                             Z t                                              Z t
+              AL (t; θ) = κL     p(0, s; θ) ds,              AR (t; θ) = κR         p(1, s; θ) ds.
+                                   0                                           0
+
+
+
+
+                                                         5
+The certified physical-coordinate enclosure is the product box
+
+                    D1 ∈ [24.9999999975, 25.0000000025],
+                    D2 ∈ [0.249999999975, 0.250000000025],
+                    D3 ∈ [0.9999999999, 1.0000000001],
+                      z ∈ [0.3787878787500000000, 0.3787878788257575758],
+                     κL ∈ [3.9999999996, 4.0000000004],
+                    κR ∈ [3.9999999931, 4.0000000069].
+
+We denote this six-dimensional enclosure by Q1 . It contains the image of the Q1 normal chart
+used in the interval calculations. Its central point is
+                                                        
+                                                1    25
+                                     θ0 = 25, , 1, , 4, 4 ,
+                                                4    66
+
+which is precisely the equal-resistance benchmark in (3.2)–(3.3). For θ ∈ Q1 , let
+                                                                              aL (θ)
+               aL (θ) = AL (∞; θ),      aR (θ) = AR (∞; θ),          γ(θ) =          > 0.
+                                                                              aR (θ)
+The robust theorem below keeps this parameter-dependent static-mass ratio throughout the
+proof.
+
+
+4    First-mode transformation and exact response ratio
+We normalize the cumulative captures by their eventual values:
+                             AL (t)                  AR (t)              AL (∞)
+                  FL (t) =          ,   FR (t) =            ,    γ=             = 1.
+                             AL (∞)                  AR (∞)              AR (∞)
+Let λ1 > 0 denote the lowest spectral rate, and define
+                                            FL′                      FR′
+                                GL = FL +       ,        GR = FR +       .                    (4.1)
+                                            λ1                       λ1
+The first-mode transformation then gives
+                                                                          
+                                                                    GR (t)
+                    J(t) := (∂t + λ1 )∆cap (t) = λ1 AL (∞) GL (t) −          .                (4.2)
+                                                                     γ
+The derivative-response ratio is
+                                                     G′R (t)
+                                            r(t) =           .                                (4.3)
+                                                     G′L (t)
+   To construct the spectral factorization, let λn denote the eigenvalues of the full Sturm–
+Liouville operator
+                                    Au = −(D(x)u′ (x))′
+with the interface conditions of the diffusion problem and the two Robin boundary conditions in
+(3.3). Let Li denote the eigenvalues of the left half-interval problem on (0, 1/2), with the left
+Robin condition and a Dirichlet condition at x = 1/2. Similarly, let Ri denote the eigenvalues of
+the right half-interval problem on (1/2, 1), with a Dirichlet condition at x = 1/2 and the right
+Robin condition. At the layer-1/layer-2 interface in the left half-interval, the eigenfunction and
+its diffusive flux are continuous. We list each spectrum in increasing order, counting multiplicity.
+    Set
+                   a = L1 ,    c = λ2 ,     b = R1 ,    α = c − a,      β = b − c,
+
+                                                     6
+where the benchmark has a < c < b. Let
+                                 Y 1 + s/Ri                            Y 1 + s/Li
+                        K(s) =                      ,        νb(s) =                    .
+                                       1 + s/λi+1                            1 + s/Ri
+                                 i≥2                                   i≥2
+
+Both products are normalized to one at s = 0. Let k and νker be the causal inverse-Laplace
+transforms defined by
+                                      K(s)
+                               k(s) =
+                               b            ,    νbker (s) = νb(s),
+                                      s+c
+These definitions give the exact Laplace-product convolution identity used below. Set MX =
+K(−c) and MZ = νb(−c). The min–max ordering λi+1 ≤ Ri shows that the exponentially
+tilted product associated with K is the Laplace transform of a probability law. Denote the
+corresponding random variable by Xc , and its CDF by FX . The second product defines the
+normalized causal convolution factor νc , whose Laplace transform is
+                                                        νb(s − c)
+                                          νbc (s) =               .
+                                                           MZ
+The normalized cumulative response associated with the right transformed derivative is therefore
+
+                                            FT = FX ∗ νc .
+
+Lemma 4.1 (Log-concavity of the left tilted CDF). The CDF FX is log-concave on (0, ∞).
+Consequently,
+                              h′X (t) = (log FX (t))′′ ≤ 0.
+Proof. Set ηi = λi+1 − c and ρi = Ri − c. The min–max comparison gives 0 < ηi ≤ ρi , so each
+factor of the tilted Laplace product can be written as
+                                                        
+                                1 + s/ρi   ηi         ηi   ηi
+                                         =    + 1−              .
+                                1 + s/ηi   ρi         ρi s + ηi
+This is the Laplace transform of a zero-inflated exponential distribution, whose CDF is
+
+                                                               η 2 (1 − ηi /ρi )e−ηi t
+                              
+                            ηi
+          Fi (t) = 1 − 1 −       e−ηi t ,  (log Fi (t))′′ = − i                          ≤ 0.
+                            ρi                               [1 − (1 − ηi /ρi )e−ηi t ]2
+Each factor therefore has a log-concave CDF. By the DRHR convolution-closure theorem
+[7, Corollary 1.B.33], the CDF of every finite convolution is also log-concave. These finite
+convolutions converge weakly to the tilted law defining FX , and their CDFs converge at every
+t > 0, where the limiting CDF is continuous. Taking the limit in the log-concavity inequality
+proves the result.
+
+   The exponential tilt of the probability measure with Laplace transform K has normalizing
+constant MX = K(−c). The resulting CDF therefore has Laplace transform
+                                                   K(s − c)
+                                         FbX (s) =          .
+                                                    MX s
+The corresponding transform for the right response is
+                                              K(s − c)b
+                                                      ν (s − c)
+                                    FbT (s) =                   .
+                                                 MX M Z s
+These formulas give
+                                       K(s)                                                 K(s)b
+                                                                                                ν (s)
+            L{MX e−ct FX (t)}(s) =          ,       L{MX MZ e−ct FT (t)}(s) =                         .
+                                       s+c                                                   s+c
+
+                                                        7
+Thus Xc has a probability-law representation, while the right response is obtained through the
+exact causal convolution with νc . We evaluate FT and the derivative combinations entering hT
+from the exact CDF transfer and the outward-rounded CDF-moment certificates in Supplementary
+Sections S2 and S7. Throughout, we write FX , FT for the normalized cumulative-response
+functions and define
+                                         F′             F′
+                                   hX = X ,       hT = T .
+                                         FX             FT
+The corresponding convolution identities are
+                   k(t) = MX e−ct FX (t),              (νker ∗ k)(t) = MX MZ e−ct FT (t),
+and the transformed response derivatives satisfy
+                         c                       c
+                   G′L = (k ′ + bk),     G′R = ((νker ∗ k)′ + a(νker ∗ k)).
+                         b                       a
+Consequently,
+                           bMZ FT (t) hT (t) − α     bMZ FT′ (t) − αFT (t)
+                   r(t) =                          =                       .                   (4.4)
+                            a FX (t) hX (t) + β       a FX′ (t) + βFX (t)
+In particular,
+                                   cMX −ct ′
+                               G′L (t) =
+                                                            
+                                      e    FX (t) + βFX (t) > 0.                        (4.5)
+                                    b
+    The preceding lemma gives h′X ≤ 0, while the certified reverse-hazard gap satisfies ∆ =
+h′X − h′T > 0 for all t > 0. Hence
+                                h′T (t) = h′X (t) − ∆(t) < 0                 (t > 0).
+Thus hT decreases strictly and crosses α at a unique time t⋆ . Its certified bracket is
+                                    0.10462124 < t⋆ < 0.10462125.                              (4.6)
+The exact CDF transfer gives FT > 0 and MZ > 0. It follows from (4.4) that r > 0 on (0, t⋆ ),
+r(t⋆ ) = 0, and r < 0 for t > t⋆ .
+    The short-time optical asymptotics are
+                      FT (t) ∼ CT t−1/2 e−βT /t ,            FX (t) ∼ CX t−1/2 e−βX /t ,
+where
+                           1              49                      9
+                       βT =  ,     βX =       ,     βT − βX =        > 0.
+                          16             1936                    242
+The reverse-hazard quotient in (4.4) tends to a finite positive limit, whereas FT /FX → 0. It
+follows that
+                                        lim r(t) = 0.                                   (4.7)
+                                                 t↓0
+
+
+5    Curvature decomposition and strict log-concavity
+Differentiating (4.4) yields
+                           (log r)′′ = −∆rev + R,               ∆rev = h′X − h′T ,             (5.1)
+where
+                                           RT = (log(hT − α))′′ ,                              (5.2)
+                                                                        ′′
+                                           RX = −(log(hX + β)) ,                               (5.3)
+                                            R = RT + RX .                                      (5.4)
+We establish
+                        ∆rev (t) > 0       (t > 0),          R(t) < 0         (0 < t < t⋆ ).   (5.5)
+
+                                                         8
+5.1    Certified sign coverage
+We certify the reverse-hazard gap ∆rev on the entire positive half-line using an analytic optical-
+origin estimate, geometric and adaptive rational interval covers, a uniform rational cover, and a
+late-time scalar comparison. Together, these bounds give ∆rev (t) > 0 for every t > 0.
+    The following partition certifies the final-curvature component R:
+
+  Time interval                     Method                               Certified result
+  0 < t ≤ 1/6400                    Optical-origin estimate              R < −798.56
+  [1/6400, 49/30976]                Optical bridge                       R < −256.1658530
+  [49/30976, 1/256]                 Mixed optical bridge                 R < −445.3382252
+  [1/256, 1225/20449]               778 CDF boxes                        R ≤ −224.7363716441 . . .
+  [1225/20449, 0.10462125]          450 T-shape panels                   H2 > 2432.01686, ΞT > 518.16577
+
+Here
+                    AT = −h′T ,    H2 = h′′T ,        gT = hT − α,     ΞT = A2T − gT H2 .
+The identities
+                                                                                   Z t⋆
+                  A′T = −H2 ,      Ξ′T = −AT H2 − gT H3 ,              gT (t) =           AT (s) ds
+                                                                                    t
+
+give gT > 0 and
+                                                          ΞT
+                                               RT = −         < 0.
+                                                          gT2
+   The T-component sign is certified on 450 rational panels covering
+                                                      
+                                      1225
+                                           , 0.10462125 .
+                                     20449
+On each panel, outward-rounded mean-value bounds give
+
+                         H2 > 2432.0168606317,                ΞT > 518.1657763921.
+
+At the upper endpoint of the threshold bracket, AT > 61.1017112. Because A′T = −H2 < 0, AT
+is positive throughout the interval to its left. The threshold bracket identifies the unique zero of
+gT = hT − α, so                       Z        t⋆
+                                gT (t) =            AT (s) ds > 0     (t < t⋆ ).
+                                           t
+Consequently, RT = −ΞT /gT2 < 0. The analytic estimate for the X-component gives RX < 0 on
+the same interval.
+Proposition 5.1 (Certified sign inequalities). For the benchmark (3.2)–(3.3),
+
+                          ∆(t) > 0     (t > 0),           R(t) < 0     (0 < t < t⋆ ).
+
+Proof. The first inequality is established by the analytic optical-origin estimate, the three
+CDF-moment interval covers, and the late-time scalar comparison. The second follows from
+the optical-origin estimate, the two optical bridges, the 778-box total-curvature cover, and the
+450-panel T-shape cover, together with the analytic bound for the X-component. The complete
+interval partitions and certified margins are given in Supplementary Sections S4–S7.
+
+Theorem 5.2 (Strict log-concavity). For the benchmark (3.2)–(3.3), the derivative-response
+ratio r = G′R /G′L is positive on (0, t⋆ ) and satisfies
+
+                                   (log r(t))′′ < 0           (0 < t < t⋆ ).
+
+In particular, r has a unique strict maximum on this interval.
+
+                                                          9
+Proof. The exact factorization yields
+                                           (log r)′′ = −∆ + R.
+The full-half-line certificate gives ∆(t) > 0 for all t > 0, while the adjacent optical and interval-
+arithmetic certificates give R(t) < 0 for 0 < t < t⋆ . Therefore (log r)′′ < 0 throughout the
+positive interval. Since r(0+) = r(t⋆ ) = 0 and r is positive between these endpoints, it has a
+unique strict maximum.
+
+
+6    Level-set bound and first-mode Rolle reduction
+Lemma 6.1. Let r be positive and strictly log-concave on (0, t⋆ ), with r(0+) = r(t⋆ ) = 0, and
+r(t) < 0 for t > t⋆ . Then, for every γ > 0, the equation r(t) = γ has at most two distinct
+solutions on (0, ∞).
+Proof. Set f (t) = log r(t) on (0, t⋆ ). Suppose that r(t) = γ has three distinct solutions t1 < t2 <
+t3 . Then f (tj ) = log γ for j = 1, 2, 3, and strict concavity gives
+                                       t3 − t2           t2 − t1
+                           f (t2 ) >           f (t1 ) +         f (t3 ) = log γ,
+                                       t3 − t1           t3 − t1
+a contradiction. For t ≥ t⋆ , r(t) ≤ 0 < γ, so no additional solutions occur. Hence the equation
+has at most two positive-time solutions.
+
+Proposition 6.2 (General two-zero bound). For the three-layer benchmark (3.2)–(3.3), the
+physical cumulative-capture difference
+                                        ∆cap (t) = AL (t) − AR (t)
+has at most two distinct zeros for t > 0. Hence the cumulative-capture ordering of the two walls
+can reverse at most twice.
+Proof. Let γ = AL (∞)/AR (∞) > 0 and define
+                                        H(t) = GR (t) − γGL (t).
+The release point has positive optical distance from both Robin walls. Thus the short-time
+                                          2
+boundary fluxes obey A′i (t) = O(t−3/2 e−di /(4t) ) for some di > 0, giving Fi (0+) = Fi′ (0+) = 0,
+Gi (0+) = 0, and H(0+) = 0. By (4.3),
+                                        H ′ (t) = G′L (t)(r(t) − γ).
+Because G′L > 0, the preceding lemma implies that H ′ has at most two distinct positive-time
+zeros. Since H(0) = 0, three distinct positive-time zeros of H would, by Rolle’s theorem, force
+at least three positive-time zeros of H ′ . This contradiction shows that H, and therefore J by
+(4.2), has at most two positive-time zeros.
+    Finally,
+                                    d  λ1 t       
+                                        e ∆cap (t) = eλ1 t J(t).
+                                   dt
+Since ∆cap (0) = 0, three distinct positive-time zeros of ∆cap would similarly force at least three
+positive-time zeros of J, contradicting the bound above. This proves the proposition.
+
+Theorem 6.3 (Six-parameter robustness of the two-crossing bound). For every θ ∈ Q1 , the
+corresponding physical cumulative-capture difference
+                                  ∆cap (t; θ) = AL (t; θ) − AR (t; θ)
+has at most two distinct zero locations on t > 0, counting a tangential zero as one location. No
+multiplicity bound is asserted here.
+
+                                                     10
+Proof. Fix θ ∈ Q1 , normalize the captures by their eventual values, and define
+                     Ai                     Fi′                                   PR              aL
+              Fi =      ,     Gi = Fi +         ,       Pi = G′i ,         re =      ,       γ=      .
+                     ai                     λ1                                    PL              aR
+The Q1 certificates establish the uniform properties
+
+                                         PL (t, θ) > 0          (t > 0),
+
+                      re(0+, θ) = re(t∗ (θ), θ) = 0,            re(t, θ) < 0      (t > t∗ (θ)),
+and
+                                ∂t2 log re(t, θ) < 0           (0 < t < t∗ (θ)).
+The moving threshold is a unique simple root and satisfies
+
+                              0.10460 < t∗ (θ) < 0.10464                  (θ ∈ Q1 ).
+
+The min–max ordering λi+1 ≤ Ri represents each factor of the tilted product for FX as a
+zero-inflated exponential law. Its CDF is log-concave, and DRHR convolution closure [5,
+Proposition F.9] gives h′X ≤ 0. Together with the certified gap ∆rev = h′X − h′T > 0 on
+0 < t ≤ 1/4, this yields h′T < 0 and fixes the sign of PR from the moving threshold to t = 1/4.
+The spectral-edge estimate establishes PR < 0 on the remaining half-line. The optical endpoint
+and continuous Q1 curvature covers give the other stated properties. The quantitative enclosures
+are listed in Supplementary Section S8.
+    For the fixed θ, strict log-concavity makes every positive superlevel set
+
+                                     {t ∈ (0, t∗ ) : re(t, θ) > γ(θ)}
+
+an interval. Since re vanishes at both ends of its positive interval and is negative afterwards,
+re(t, θ) = γ(θ) has at most two distinct positive-time solutions. Define
+
+                      H(t) = GR (t) − γ(θ)GL (t),                 Y (t) = eλ1 t ∆cap (t; θ).
+
+The exact first-mode identities give
+                                                               λ1 aL
+                        H ′ = PL (e
+                                  r − γ),           J =−             H,        Y ′ = eλ1 t J.
+                                                                γ
+The source has a strictly positive optical distance to both walls, so Fi (0+) = Fi′ (0+) = 0 and
+consequently H(0) = Y (0) = 0. Thus H ′ has at most two positive-time zeros. Since H(0) = 0,
+Rolle’s theorem gives at most two positive-time zeros of H, and hence of J. Since Y (0) = 0, a
+second application of Rolle’s theorem gives at most two positive-time zeros of Y , equivalently of
+∆cap . The argument is uniform in the positive ratio γ(θ), allowing unequal eventual capture
+masses.
+
+
+7     Exact crossing count for the equal-resistance benchmark
+Set
+                                                    GR (t)
+                                       S(t) =              ,       t > 0.
+                                                    GL (t)
+Positivity of the heat kernel gives FL , FR , FL′ , FR′ > 0 for t > 0, and hence GL , GR > 0. Moreover,
+GL (0) = GR (0) = 0, G′L > 0, and G′R = rG′L . Thus
+                            Z t
+                                 r(u)G′L (u) du
+                                                                  G′ (t)
+                     S(t) = 0Z t                  ,      S ′ (t) = L [r(t) − S(t)].
+                                                                  GL (t)
+                                   G′L (u) du
+                                 0
+
+
+                                                        11
+Thus S is the weighted average of r over the interval (0, t). In particular, S(0+) = 0, and
+S(∞) = 1 because GL , GR → 1.
+   Because r is strictly log-concave and vanishes at both endpoints of (0, t⋆ ), it has a unique
+maximizer tm ∈ (0, t⋆ ). Accordingly, r′ > 0 on (0, tm ) and r′ < 0 on (tm , t⋆ ). Define
+
+                          B(t) = GL (t)[r(t) − S(t)] = GL (t)r(t) − GR (t).
+
+Differentiating B and using G′R = rG′L yields
+
+                                          B ′ (t) = GL (t)r′ (t).
+
+Since B(0+) = 0, the derivative identity shows that B increases strictly on (0, tm ) and decreases
+strictly on (tm , t⋆ ). At the right endpoint,
+
+                                      B(t⋆ ) = −GL (t⋆ )S(t⋆ ) < 0.
+
+Therefore B has exactly one zero tS ∈ (tm , t⋆ ). For t ≥ t⋆ , r(t) < 0 < S(t), which gives S ′ (t) < 0.
+Thus S increases strictly on (0, tS ) and decreases strictly for t > tS . Because S decreases strictly
+to the limit 1, it satisfies S(t) > 1 for every finite t ≥ tS . In particular, S(tS ) > 1. Since
+S(0+) = 0 and S increases strictly on (0, tS ), it crosses the level 1 exactly once, from below, at
+a point t0 ∈ (0, tS ).
+
+Theorem 7.1 (Exactly one simple capture-order reversal). For the benchmark (3.2)–(3.3),
+∆cap (t) = AL (t) − AR (t) has exactly one distinct positive-time zero. The zero is simple and
+satisfies
+                         0.06411105444155 < tcross < 0.06411105444156.
+
+Proof. Because γ = 1, the first-mode identity becomes
+                                   λ1                     λ1
+                          J(t) =      [GL (t) − GR (t)] =    GL (t)[1 − S(t)].
+                                   2                      2
+The unique upward crossing of S = 1 implies that J is positive for t < t0 and negative for t > t0 .
+Set
+                                     Y (t) = eλ1 t ∆cap (t),
+so that Y ′ (t) = eλ1 t J(t). Thus Y increases strictly from Y (0) = 0 to t0 and decreases strictly
+thereafter.
+    Let ϕn be real eigenfunctions of the Robin operator, normalized in L2 (0, 1). The spectral
+expansion reads
+                                 X                      κ
+                   ∆cap (t) = −     cn e−λn t ,  cn =      ϕn (1/2)[ϕn (0) − ϕn (1)],
+                                                        λn
+                                n≥1
+
+where the constant term vanishes because AL (∞) = AR (∞). The interval certificate gives
+
+                                       0.08360 < c1 < 0.08361.
+
+Consequently,
+                                         lim Y (t) = −c1 < 0.
+                                         t→∞
+
+The decreasing branch of Y therefore crosses zero exactly once. At the crossing, Y ′ < 0, so the
+zero is simple. The 112-mode interval expansion certifies the stated bracket through opposite
+signs at its endpoints.
+
+
+
+
+                                                    12
+8    Static resistance imbalance and the one–two crossing transi-
+     tion
+For the general six-parameter family, let
+                                                                                       
+                                                                                1     1
+                  θ = (D1 , D2 , D3 , z, κL , κR ),      (w1 , w2 , w3 ) =    z, − z,     .
+                                                                                2     2
+The total resistances to the two reactive walls are
+                                  1   z   1/2 − z                         1   1
+                         RL =       +   +         ,             RR =        +   .
+                                 κL D1      D2                           κR 2D3
+The zero-frequency resolvent gives
+                                                            RR − RL
+                                     d∞ := ∆cap (∞) =               .                             (8.1)
+                                                            RR + RL
+    Define unnormalized filtered responses
+                                        A′i                                       GR′
+                           Gi = Ai +        ,     H = GL − GR ,              r=       .
+                                        λ1                                        GL′
+Whenever GL′ > 0,
+                       d  λ1 t      
+                             e ∆cap = λ1 eλ1 t H ,         H ′ = GL′ (1 − r).
+                       dt
+Theorem 8.1 (Static-imbalance crossing classification). Assume ∆cap , GL , GR are real analytic
+on (0, ∞), with ∆cap ∈ C 2 ([0, ∞)) and GL , GR ∈ C 1 ([0, ∞)), and
+                  ∆cap (0) = 0,        GL (0) = GR (0) = 0,            GL′ (t) > 0    (t > 0).
+Assume that r(t) = 1 has at most two positive roots counted with multiplicity. Also assume that
+∆cap (t) > 0 for all sufficiently small t > 0, and that some T < ∞ satisfies
+                               ∆cap (T ) < 0,         ∆′cap (t) > 0    (t ≥ T ).
+If d∞ exists, then all positive-time zeros are simple and
+                                                 (
+                                                  1, d∞ ≤ 0,
+                                    N0 (∆cap ) =
+                                                  2, d∞ > 0,
+where N0 counts distinct positive-time zeros.
+Proof. Put Y = eλ1 t ∆cap and H = GL − GR . The first-mode identity gives
+                                           Y ′ (t) = λ1 eλ1 t H (t).
+Since ∆cap (0) = 0 and H (0) = 0, one has Y (0) = Y ′ (0) = 0; thus Y has a zero of multiplicity
+at least two at the origin. If the positive zeros of ∆cap have total multiplicity m, generalized
+Rolle gives at least m + 1 zeros of Y ′ , counted with multiplicity. One is at the origin, so Y ′ , and
+hence H , has at least m positive zeros. Applying generalized Rolle to these zeros together with
+H (0) = 0 gives at least m positive zeros of H ′ . Since
+                                     H ′ = GL′ (1 − r),         GL′ > 0,
+these are zeros of 1 − r, counted with multiplicity. The assumed multiplicity bound therefore
+gives m ≤ 2.
+    The short-time sign and ∆cap (T ) < 0 give an early zero. If d∞ ≤ 0, strict increase on
+[T, ∞) and convergence to d∞ place the entire late branch below zero. If d∞ > 0, the late
+branch increases from a negative value to a positive limit and has exactly one simple zero. The
+multiplicity bound then gives the stated count and simplicity.
+
+                                                      13
+Theorem 8.2 (Certified one–two transition on a right-wall reactivity slice). Fix
+                                                          
+                        1                            25 4 1                1
+   (D1 , D2 , D3 ) = 25, , 1 ,   (w1 , w2 , w3 ) =     , ,     ,    x0 = ,       κL = 4,
+                        4                            66 33 2               2
+and vary only
+                                    κR ∈ [4 − 10−12 , 4 + 10−12 ].
+Every positive-time zero of ∆cap (t; κR ) is simple, and
+                                            (
+                                              2, 4 − 10−12 ≤ κR < 4,
+                            Ncross (κR ) =
+                                              1, 4 ≤ κR ≤ 4 + 10−12 .
+
+Here Ncross counts distinct positive-time zeros. The first zero obeys
+
+                       0.064111054441320 < τ1 (κR ) < 0.064111054441790.
+
+For κR < 4, the second zero satisfies t2 > 1.
+    The proof combines a 715-panel interval certificate for the filtered-response ratio, a uniform
+simple first-crossing enclosure, and a first-mode spectral-tail estimate proving ∆cap (1) < 0 and
+∆′cap (t) > 0 for t ≥ 1. The static imbalance on this slice is
+                                                        4 − κR
+                                           d∞ (κR ) =           ,
+                                                        4 + 5κR
+so its zero at κR = 4 separates the one- and two-crossing regimes. The complete interval ledger
+and proof are given in Supplementary Section S18. The independent two-wall comparison on
+(κL , κR ) ∈ [3.99999, 4.00001]2 , which supplies a uniform reverse-hazard curvature gap around
+the equal-resistance benchmark, is established in Supplementary Section S18.1.
+    The static-tie set S = {θ : d∞ (θ) = 0} is a smooth codimension-one hypersurface with
+equation
+                                   1       1     z   1/2 − z    1
+                                      =       +    +         −     ,                        (8.2)
+                                  κR      κL D 1       D2      2D3
+whenever the right-hand side is positive. At θ0 = (25, 1/4, 1, 25/66, 4, 4), the normal vector in
+coordinate order (D1 , D2 , D3 , z, κL , κR ) is
+                                                                      
+                                               1 128 1 66 1          1
+                            ∇d∞ (θ0 ) =          ,   ,− , , ,−           .                  (8.3)
+                                             2475 99    3 25 24 24
+
+Thus d∞ is an exact nonlinear normal coordinate to the static-tie hypersurface.
+Theorem 8.3 (Logarithmic escape of the late crossing). Let θ(s) cross S transversely at s = 0,
+with d∞ (θ(s)) = cs + O(s2 ), c > 0. Suppose the one–two crossing classification holds along the
+path and
+                       ∆cap (t; θ) = d∞ (θ) − a1 (θ)e−λ1 (θ)t + O(e−λ2 (θ)t )
+locally uniformly, with a1 (θ0 ) = a0 > 0, λ1 (θ0 ) = λ0 > 0, and λ2 (θ0 ) > λ1 (θ0 ). Then
+
+                                           1      a0
+                                t2 (s) =      log    + o(1)         (s ↓ 0).
+                                           λ0     cs
+
+Proof. At the late zero, the spectral expansion gives
+                                             h                     i
+                              d∞ = a1 e−λ1 t2 1 + O(e−(λ2 −λ1 )t2 ) .
+
+Since d∞ → 0+ , t2 → ∞. Taking logarithms and using smoothness of the simple ground-state
+eigenvalue and its coefficient yields the formula.
+
+                                                   14
+   The Robin local-time coupling gives a complementary directional statement: at fixed left
+reactivity, increasing κR strictly decreases ∆cap (t; κR ) for every t > 0. In a region with one
+downward early crossing and one upward late crossing, the early root moves earlier and the late
+root moves later as κR increases. Quantitative coupling and root-sensitivity bounds are given in
+Supplementary Sections S15–S17.
+
+
+9    A finite-time three-crossing benchmark
+Take the explicit finite-time sample
+                                                                              
+                                                                         100
+     (w1 , w2 , w3 ) = (0.0868, 0.4132, 0.5),     (D1 , D2 , D3 ) = 625,     ,1 ,         κL = κR = 6.5.
+                                                                         121
+These widths are a nearby explicit perturbation of the critical static-tie geometry (h∗ , z∗ ) ≃
+(0.08689176, 0.41310824) introduced in Section 10; the chosen reactivity moves the sample away
+from the tie and gives the negative static imbalance below. The static imbalance is
+                                                 9009
+                                          d∞ = −          < 0.
+                                              106259009
+Theorem 9.1 (Exactly three finite-time capture-order reversals). For this benchmark, ∆cap (t)
+has exactly three distinct positive-time zeros. All are simple and satisfy
+                                    0.013569414 < t1 < 0.013569416,
+                                    0.083737507 < t2 < 0.083737510,
+                                    0.596764946 < t3 < 0.596764949.
+The same count persists in an open parameter neighbourhood.
+   The proof combines a short-time reflected-path estimate, a Sturm-indexed modal expansion
+with interval Taylor enclosures on the intermediate-time domain, and the negative static limit
+with a uniform spectral-tail estimate at late times. The complete sign partition and numerical
+margins are given in Supplementary Section S9. This benchmark lies outside Q1 .
+
+
+10       An early crossing and an arbitrarily late pair
+Define
+               1 − 0.042                                                  1
+     z∗ =                    ≃ 0.4131082423038729,                 h∗ =     − z∗ ≃ 0.0868917576961271,
+            2(1.12 − 0.042 )                                              2
+and take                                                                                  
+                                                                                     100
+                   (w1 , w2 , w3 ) = (h∗ , z∗ , 1/2),   (D1 , D2 , D3 ) =       625,     ,1 .
+                                                                                     121
+At κ∗ ≃ 5.6973105367406523, the spectral expansion
+                                                X
+                                ∆cap (t) = d∞ −    cn e−λn t
+                                                             n≥1
+
+satisfies d∞ = c1 = 0 and c2 > 0.
+Theorem 10.1 (One early and two arbitrarily late reversals). There is an open neighbourhood
+of this critical point in which exactly one sign-changing zero occurs on 0 < t ≤ 1/2, and at most
+two further distinct zeros occur on t > 1/2. The early root at the critical point satisfies
+                                     0.01266184 < t1 < 0.01266185.
+For every prescribed cutoff T > 0, parameters can be chosen in this neighbourhood so that exactly
+two additional simple reversals occur after T . When both occur, the total is exactly three.
+
+                                                        15
+    The late upper bound follows from the filtered operator P2 = (∂t + λ1 )∂t . The second-mode
+weighted tail estimate gives P2 ∆cap < 0 for t ≥ 1/2, so Z(t) = eλ1 t ∆′cap (t) is strictly decreasing.
+Hence ∆cap has at most two late zeros. Along the static-tie path, c1 changes sign at κ∗ , so
+arbitrarily small c1 = −ε < 0 can be selected. A transverse perturbation then sets d∞ = −δ < 0.
+For any cutoff T , choose T1 > max{T, 1/2}, make ε small enough that G(T1 ) < 0, and then
+choose L, δ so that G(T1 + L) > 0 while G(t) → −∞. The monotonicity of Z makes the two
+constructed late zeros simple and excludes further late zeros. The quantitative sign choices and
+tail margin are given in Supplementary Section S10.
+
+
+11      Three reversals all occurring arbitrarily late
+One certified critical point has
+
+                         D1 = 4,    D3 = 1,     h∗ = 0.20448868701134,
+                         D2 ≃ 0.6583335027765,           κ∗ ≃ 7.6171345835013.
+
+with widths (h∗ , 1/2 − h∗ , 1/2). At this point,
+
+                      d∞ = c1 = c2 = 0,        c3 ≃ −0.0123902982552083 < 0.                     (11.1)
+
+The critical response is positive for every t > 0; perturbations resolve the first three cancellations
+and create the late reversals.
+
+Theorem 11.1 (Three simple reversals after any prescribed cutoff). For every T > 0, parameters
+arbitrarily close to this critical point can be chosen so that ∆cap has exactly three distinct positive-
+time zeros, all satisfying ti > T . Each zero is simple.
+
+Proof mechanism. The map from local parameters to (d∞ , c1 , c2 ) has full rank. Given a cutoff
+T > 0, choose T∗ > max{T, 0.3}, and set
+
+                        d∞ = α0 e−λ3 T∗ ,      cj = αj e−(λ3 −λj )T∗ ,   j = 1, 2.
+
+For bounded τ ,
+
+                    eλ3 T∗ ∆cap (T∗ + τ ) −→ α0 − α1 e−λ1 τ − α2 e−λ2 τ − c3 e−λ3 τ .
+
+Choose three distinct positive offsets. The three free coefficients interpolate simple zeros at
+those offsets, so the corresponding physical zeros lie after the prescribed cutoff. Distinct real
+exponentials form a Chebyshev system, and uniform C 1 convergence preserves the sign changes.
+A three-factor weighted differential operator removes the static, first-, and second-mode terms;
+the certified third-mode margin over the infinite higher-mode tail gives the matching upper
+bound of three late zeros. The interval details are given in Supplementary Section S11.
+
+     A second certified realization has exactly one half-spectrum inversion, with solver centre
+
+                             h∗ ≃ 0.1882760625558181,            D1 = 100,
+                             D2 ≃ 0.6258043544842153,            D3 = 1,
+                             κ∗ ≃ 6.115183531694684.
+
+Its critical coefficient is c3 ≃ −0.0172848202804452. The half-spectrum comparison verifies a
+first-mode tie, one inversion at the second mode, and normal ordering from the third mode
+onward.
+
+
+
+                                                    16
+12     Two-layer obstruction and the three-layer minimum
+The three-layer application also permits a structural comparison with a two-layer medium. The
+following result identifies the layer threshold within the midpoint-source, equal-Robin class.
+Theorem 12.1 (Three layers are minimal for arbitrarily late triple reversals). Fix the midpoint
+source, equal positive Robin reactivities, ideal interfaces, and a compact positive range of
+normalized material parameters. In the two-layer family there is a common T0 < ∞ such that
+every non-symmetric sample has its final capture ordering for all t ≥ T0 . Thus no sequence in
+this compact two-layer class can push a reversal arbitrarily late. The three-layer construction
+above realizes three arbitrarily late reversals, so three layers are minimal for this phenomenon
+within the stated class.
+    The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to
+zero inside the compact parameter set: the static imbalance and transient coefficients vanish at
+the same first order in their product, while the normalized spectral tail decays uniformly. The
+complete estimate is supplied in Supplementary Section S13.
+
+
+13     Discussion
+13.1    Physical mechanism of capture-order reversals
+The observable ∆cap (t) measures the difference between the amounts collected at the two faces
+by time t. Its sign gives the finite-time capture advantage, and a zero marks equal cumulative
+collection. The derivative
+
+              ∆′cap (t) = jL (t) − jR (t),   jL (t) = κL p(0, t),   jR (t) = κR p(1, t),
+
+identifies the instantaneous process at a reversal. At a simple downward crossing, the right
+face is collecting faster as it overtakes the left face; at an upward crossing, the left face is
+collecting faster. Thus a reversal records a change in the accumulated allocation generated by
+the instantaneous boundary fluxes.
+    The static branch resistances determine the eventual capture split through
+                                                      RR − RL
+                                    d∞ = ∆cap (∞) =           .
+                                                      RR + RL
+On the certified six-dimensional box Q1 , the static imbalance fixes the sign of the eventual
+capture difference, while the uniform first-mode theorem supplies the at-most-two-zero bound.
+The exact one–two count has been certified on the right-wall reactivity slice of Theorem 8.2.
+There,
+                                                    4 − κR
+                                        d∞ (κR ) =          ,
+                                                    4 + 5κR
+and the second crossing exists precisely for κR < 4. As the static tie is approached from that
+side, it obeys
+                                             1       24a1,0
+                                t2 (κR ) =      log         + o(1).
+                                           λ1,0     4 − κR
+Here a1,0 = c1 (κR = 4) > 0 and λ1,0 = λ1 (κR = 4). A small positive resistance imbalance
+therefore postpones the recovery of the eventual capture advantage to a very late time. The
+logarithmic scale is set by the slowest relaxation rate λ1,0 .
+    The finite three-crossing benchmark shows how transient transport contains information
+beyond the static resistance balance. In that example d∞ < 0, yet the cumulative capture
+ordering reverses three times before approaching its negative long-time limit. The final split
+fixes the eventual winner, while the intermediate ordering is shaped by the full spectrum and by
+
+                                                17
+the different diffusion and reaction timescales. This distinction is central to finite-time collection:
+two structures with the same eventual allocation can have different histories of which face leads
+during operation.
+    The late-pair and late-triple constructions identify how this transient structure can be
+controlled. In the late-pair construction, the static term and the first modal contribution are
+tuned near cancellation, allowing the next spectral contribution to produce two additional
+reversals at arbitrarily late times. In the late-triple construction, the static term and the first two
+modal coefficients vanish at the critical parameter; the third mode then determines the leading
+late-time behaviour. The full-rank coefficient map shows that layer widths, diffusivities, and
+boundary reactivities provide independent controls of these slow contributions. The two-layer
+obstruction and three-layer construction establish that, within the midpoint-source, equal-Robin
+class, a third layer is required to realize three reversals beyond any prescribed time.
+    These physical mechanisms are controlled by the two mathematical methods developed in
+this work. First-mode filtering and strict log-concavity constrain how often the transient capture
+advantage can change in the parameter region Q1 . Spectral cancellation and the Chebyshev
+structure of real exponential sums construct multiple reversals on arbitrarily long time scales.
+Together they connect the global zero count to the shape of the transient response and to the
+independently tunable slow modes of the diffusion operator.
+
+13.2      Finite-time observables and transport design
+A physical realization is a layered slab in which particles are released within the material and
+collected at either of two reactive faces. The layers represent regions with different diffusivities,
+while the Robin parameters describe finite surface-capture rates. The cumulative quantities
+AL (t) and AR (t) are the amounts collected at the left and right faces by the operating time t.
+This geometry provides a model for two-sided reactive membranes and porous catalytic layers
+in which both exterior faces act as partially absorbing collectors. Related analyses of transient
+diffusion and time lag in bi-layer composites with external mass-transfer resistance provide a
+membrane-transport context for this setting [8].
+    For a finite operating horizon, the allocation of the captured mass is described by
+                               AL (t)                               AR (t)
+                ΦL (t) =                   ,         ΦR (t) =                   ,       t > 0.   (13.1)
+                           AL (t) + AR (t)                      AL (t) + AR (t)
+The denominator is the total mass captured by time t. The total capture yield is
+                                                 Z 1
+                    C(t) = AL (t) + AR (t) = 1 −     p(x, t) dx,  t > 0,                         (13.2)
+                                                            0
+
+so that ΦL + ΦR = 1 and
+                                   1   ∆cap (t)                       1    ∆cap (t)
+                        ΦL (t) −     =          ,          ΦR (t) −     =−          .
+                                   2    2C(t)                         2     2C(t)
+The pair (C, ΦL ) separates the amount already collected from its allocation between the two
+faces. At a capture-order reversal,
+                                                                                   1
+                      ∆cap (tcross ) = 0    ⇐⇒        ΦL (tcross ) = ΦR (tcross ) = .
+                                                                                   2
+The instantaneous rates
+
+                              jL (t) = κL p(0, t),          jR (t) = κR p(1, t)
+
+satisfy
+                        C ′ (t) = jL (t) + jR (t),      ∆′cap (t) = jL (t) − jR (t).
+
+                                                      18
+The sum gives the instantaneous total collection rate, while the difference determines the
+instantaneous change in allocation advantage. The cumulative allocation and the instantaneous
+capture rates therefore provide complementary descriptions of the transport dynamics.
+    The equal-resistance benchmark gives a direct example of the distinction between finite-time
+and eventual allocation. Its eventual captures are
+                                                       1
+                                      AL (∞) = AR (∞) = ,
+                                                       2
+whereas the finite-time ordering reverses once, at the certified dimensionless time
+
+                         0.06411105444155 < tcross < 0.06411105444156.
+
+For a slab of physical thickness L, with reference diffusivity Dref , the corresponding operating
+time is
+                                                L2
+                                       tphys
+                                        cross =      tcross .                              (13.3)
+                                                Dref
+This conversion makes the crossing time directly comparable with a measured collection or
+reaction time after the diffusivities and Robin rates have been characterized. More generally, for
+a source at x0 , the one-dimensional branch resistances
+                                      Z x0                       Z 1
+                                1           dx               1        dx
+                        RL =       +            ,    RR =      +
+                               κL      0   D(x)             κR    x0 D(x)
+
+determine the eventual allocation,
+                                       RR                          RL
+                         AL (∞) =            ,        AR (∞) =           .
+                                     RL + RR                     RL + RR
+
+The finite-time allocation ΦL (t) contains additional information about the transient competition
+between the two transport paths.                                     
+    For a prescribed operating time top , the pair C(top ), ΦL (top ) quantifies both the collected
+yield and its division between the two faces. Layer thicknesses, diffusivities, and surface
+reactivities provide natural design variables for adjusting the finite-time allocation. When a
+crossing is simple, its local response to a parameter θj is governed by
+
+                                  ∂tcross   ∂θ ∆cap (tcross ; θ)
+                                          =− j                   .
+                                   ∂θj      ∂t ∆cap (tcross ; θ)
+
+The parameter-sensitivity identities in Supplementary Sections S15–S17 give this relation explic-
+itly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum
+yield while targeting a desired allocation, or adjust the crossing time to place the change of
+capture advantage within a selected operating window.        In systems with several reversals, the
+ordered crossing times together with C(top ), ΦL (top ) describe the operating-window dependence
+more completely than a single eventual capture fraction.
+    The same interpretation applies to two-sided reactive surfaces in porous catalytic structures:
+AL and AR represent cumulative conversion at the two faces, and jL , jR their instantaneous
+reaction fluxes. The theory supplies a finite-time transport observable and exact benchmark
+predictions for comparing layered structures. Its direct experimental counterpart is a slab
+with an internal release plane and two partially absorbing collection faces, for which the layer
+diffusivities and surface reactivities can be independently characterized.
+
+
+
+
+                                                 19
+Table 1: Local logarithmic elasticities of the total captured mass C and left allocation ΦL for
+the finite-three-crossing benchmark. The entries are centered finite-difference evaluations of the
+spectral response, with a relative step 10−4 .
+               Parameter         EC (0.03)     EΦL (0.03)         EC (0.1)         EΦL (0.1)
+                                       −4               −4              −4
+               D1            4.046 × 10      4.206 × 10      1.908 × 10      1.924 × 10−4
+               D2                  1.1079          1.3991          0.3819          0.6214
+               D3                  1.1903        −1.4522           0.3883        −0.6483
+               z                   0.3061          0.3182          0.1300          0.1322
+               κL                  0.3805          0.3955          0.2321          0.2326
+               κR                  0.3251        −0.3251           0.2002        −0.2013
+
+
+13.3    A finite-three-crossing benchmark for parameter control
+We now quantify how the material parameters affect finite-time collection in the certified
+three-crossing example. We use
+                                          
+                                     100
+              (D1 , D2 , D3 ) = 625,     ,1 , z = 0.0868,    κL = κR = 6.5,
+                                     121
+
+with the source at x0 = 1/2. For a positive observable Q, define its logarithmic parameter
+elasticity by
+                                        ∂ log Q    θj ∂Q
+                               EQ,θj =           =       .
+                                        ∂ log θj   Q ∂θj
+The pair (C, ΦL ) separates collection yield from collection allocation. Table 1 reports their local
+elasticities at two operating times.
+    The diffusivities of the middle and right layers provide a particularly clear separation of the
+two design objectives. At top = 0.03, increasing either D2 or D3 increases the total captured mass,
+while their effects on the left allocation have opposite signs: EΦL ,D2 > 0 and EΦL ,D3 < 0. The
+two layer diffusivities therefore act as distinct controls of collection yield and directional allocation
+in this benchmark. Increasing κL raises both the yield and the left allocation, whereas increasing
+κR raises the yield while shifting allocation to the right. These are local parameter-response
+results at the stated benchmark.
+    The three certified reversals occur at
+
+          t1 = 0.0135694148321,         t2 = 0.0837375080531,          t3 = 0.5967649472021.
+
+The corresponding total captured fractions are approximately 0.00118, 0.27190, and 0.97148,
+respectively. Thus the same equality of cumulative collection occurs in three distinct operating
+regimes: the initial collection stage, the main collection stage, and the near-completion stage.
+At the third reversal,
+
+                          ∂t ∆cap (t3 ) = jL (t3 ) − jR (t3 ) ≃ −5.3588 × 10−4 ,
+
+which is much smaller in magnitude than the slopes at the first two reversals. The implicit-function
+formula consequently gives a strongly amplified local response of t3 to material perturbations.
+In particular, the computed logarithmic elasticities are
+
+                        Et3 ,D2 ≃ 1.1747 × 103 ,        Et3 ,D3 ≃ −1.1776 × 103 .
+
+The sign difference shows that increasing the middle-layer diffusivity delays the third reversal,
+whereas increasing the right-layer diffusivity advances it, locally at this parameter point. The
+full six-parameter sensitivity tables, mode-convergence data, and an independent implicit-root
+check are provided in Supplementary Section S19.1.
+
+                                                   20
+Table 2: Finite-time Robin-rate designs at top = 0.1. The bulk diffusivities and interface position
+are fixed at the finite-three-crossing benchmark. Each row is obtained by solving C(0.1) = Cmin
+on the scanned Pareto boundary κL = 13.
+                            Cmin   κL            κR       C(0.1)     ΦL (0.1)
+                            0.36   13      4.185841     0.360000     0.613308
+                            0.38   13      5.533736     0.380000     0.580835
+                            0.40   13      7.414410     0.400000     0.551587
+                            0.42   13     10.248460     0.420000     0.525099
+                            0.43   13     12.295076     0.430000     0.512768
+
+
+    The spectral origin of these sensitivities can be resolved by differentiating the relaxation
+rates themselves. For L2 -normalized eigenfunctions, the Hellmann–Feynman identities express
+each ∂θj λn as a positive layer-energy contribution or a boundary trace. The resulting modal
+elasticities, reported in Supplementary Section S19.2, show that the middle- and right-layer
+diffusivities act directly on the slow relaxation spectrum, whereas the first-layer diffusivity has
+a much smaller effect at this benchmark. This separates changes in the relaxation times from
+changes in the modal capture amplitudes and gives a spectral interpretation of the finite-time
+design sensitivities.
+
+13.4    A Robin-rate Pareto frontier for finite-time capture design
+We next use the finite-time response to design the surface chemistry while holding the bulk
+architecture fixed at the finite-three-crossing benchmark. At top = 0.1, we scan
+
+                                        (κL , κR ) ∈ [3.25, 13]2 ,
+
+which varies each surface reactivity between one half and twice its benchmark value. A 31 × 31
+transfer-matrix scan identifies the non-dominated set in the plane (C, ΦL ), where both total
+capture and left allocation are maximized. On this grid, the Pareto frontier lies on the upper
+boundary κL = 13: decreasing κR increases the left share while reducing the total captured mass.
+Thus the two surface reaction rates provide a direct control of the allocation–yield trade-off
+without changing the internal layers.
+    For a prescribed minimum yield Cmin , we solve along this frontier for the right reactivity
+satisfying C(0.1) = Cmin , with κL = 13. The resulting designs are shown in Table 2. For example,
+imposing C(0.1) ≥ 0.40 gives
+
+         (κL , κR ) = (13, 7.41440985),       C(0.1) = 0.400000,          ΦL (0.1) = 0.551587.
+
+Relative to the symmetric benchmark, the left allocation increases from 0.500590 to 0.551587,
+while the total captured fraction increases from 0.341698 to 0.400000. This design point therefore
+improves both the total yield and the left share relative to the original benchmark. Along the
+frontier, more aggressive left allocation can be obtained by lowering κR , at the cost of a lower
+total yield.
+    The design response is numerically stable: all five selected points agree in C and ΦL to the
+displayed digits when the spectral truncation is increased from 100 to 360 modes. A one-at-a-time
+perturbation study of the Cmin = 0.40 design, with each of the six physical parameters varied by
+±1%, gives
+                     max |δC| = 1.83 × 10−3 ,       max |δΦL | = 3.26 × 10−3 .
+These are local tolerance responses about the selected design. The grid scan establishes the
+reported Pareto structure on the stated Robin-rate box; it is a finite-domain design study rather
+than a global optimization theorem over all six material parameters.
+
+                                                   21
+13.5    Transfer to other transport models
+The framework is not tied to the particular numerical benchmark considered here. Its two com-
+ponents have distinct transfer requirements. The filtered-response route applies to a competing-
+boundary model whenever the physical cumulative difference admits a first-mode integrating-
+factor reduction, the filtered derivative responses are positive, and their ratio satisfies a suitable
+strict log-concavity inequality. These conditions can be investigated in multilayer intervals with
+additional interfaces, in media with piecewise or smoothly varying diffusivity, and in systems
+with different partially absorbing boundary rates. For each new model, the factorization and
+curvature estimate must be derived from that model’s Green function or spectral representation.
+    The spectral-cancellation route has a broader abstract scope. It applies to parameter-
+dependent signals with a real discrete spectral expansion, a locally regular finite set of eigenvalues
+and modal coefficients, a full-rank map of the low-order coefficients, uniform spectral gaps,
+and a controlled high-mode tail. These ingredients occur naturally in self-adjoint diffusion and
+reaction–diffusion operators on bounded domains. They suggest extensions to multi-layer slabs,
+radially symmetric diffusion, diffusion with spatially varying material properties, and coupled
+diffusion systems when the relevant observable retains a real, sufficiently separated spectral
+representation.
+    The physical observable can also be adapted. In a multi-surface geometry, one may compare
+the cumulative captures of selected boundary groups; in a reaction–diffusion system, the
+cumulative boundary flux can be replaced or supplemented by integrated reaction yield. The
+resulting zero problem is then the ordering of two cumulative output channels. For operators with
+drift or other non-self-adjoint effects, complex spectral values and non-orthogonal modes require
+a separate extension of the real-exponential cancellation argument. The present framework
+therefore provides a set of analytical criteria for identifying transferable models, while each new
+geometry or transport operator calls for its own factorization, parameter-rank analysis, and tail
+estimates.
+
+
+Data and Code Availability
+The complete source code, input specifications, interval-arithmetic certificates, native numer-
+ical outputs, SHA-256 manifests, and build instructions are publicly archived in the authors’
+repository at https://github.com/lm846802297-bit/three-layer-fick-diffusion, with
+the proof-closure release pinned to commit 13efaed9d6e2aa7d929340a5b112bcde4297a630.
+The repository contains the exact source snapshots required to reproduce the reported MPFI
+and LaTeX checks.
+
+
+References
+[1] Paul C. Bressloff. Renewal equations for single-particle diffusion in multilayered media. SIAM Journal
+    on Applied Mathematics, 83(4):1518–1545, 2023. doi: 10.1137/23M1545835.
+[2] Maxim Dolgushev, Toni Vieira Mendes, Benjamin Gorin, Kaili Xie, Nicolas Levernier, Olivier
+    Bénichou, Hamid Kellay, Raphaël Voituriez, and Thomas Guérin. Evidence and quantification of
+    memory effects in competitive first-passage events. Science Advances, 11(12):eadp2386, 2025. doi:
+    10.1126/sciadv.adp2386.
+[3] Daniela Frömberg and Felix Höfling. Generalized master equation for first-passage problems in
+    partitioned spaces. Journal of Physics A: Mathematical and Theoretical, 54(21):215601, 2021. doi:
+    10.1088/1751-8121/abf2ec.
+[4] Denis S. Grebenkov. Joint distribution of multiple boundary local times and related first-passage
+    time problems with multiple targets. Journal of Statistical Mechanics: Theory and Experiment, 2020:
+    103205, 2020. doi: 10.1088/1742-5468/abb6e4.
+[5] Albert W. Marshall and Ingram Olkin. Life Distributions: Structure of Nonparametric, Semiparametric,
+
+
+
+                                                   22
+    and Parametric Families. Springer Series in Statistics. Springer, New York, 2007. ISBN 978-0-387-
+    20333-1.
+[6] Siegfried M. Rump. Verification methods: Rigorous results using floating-point arithmetic. Acta
+    Numerica, 19:287–449, 2010. doi: 10.1017/S096249291000005X.
+[7] Moshe Shaked and J. George Shanthikumar. Stochastic Orders and Their Applications. Academic
+    Press, Boston, 1994.
+[8] Anh Phong Tran, Jerry H. Meldon, and Eduardo D. Sontag. Transient diffusion in bi-layer composites
+    with mass transfer resistance: Exact solution and time lag analysis. Frontiers in Chemical Engineering,
+    2:605197, 2021. doi: 10.3389/fceng.2020.605197.
+[9] Warwick Tucker. Validated Numerics: A Short Introduction to Rigorous Computations. Princeton
+    University Press, Princeton, 2011.
+
+
+
+
+                                                    23
+
