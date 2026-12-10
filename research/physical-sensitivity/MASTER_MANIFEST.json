@@ -20,7 +20,11 @@
       "local_extraction": "/mnt/data/robin_github_unpacked/stage1_physical_observables",
       "github_directory": "stage1-physical-observables/",
       "github_state": "PARTIALLY_ARCHIVED",
-      "missing": ["original ZIP in repository", "complete unpacked tree in repository", "stage-local GitHub read-back hash verification"]
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
     },
     {
       "id": "stage2-parameter-sensitivity",
@@ -34,7 +38,11 @@
       "local_extraction": "/mnt/data/robin_github_unpacked/stage2_parameter_sensitivity",
       "github_directory": "stage2-parameter-sensitivity/",
       "github_state": "PARTIALLY_ARCHIVED",
-      "missing": ["original ZIP in repository", "complete unpacked tree in repository", "stage-local GitHub read-back hash verification"]
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
     },
     {
       "id": "stage3-manuscript-freeze",
@@ -48,7 +56,11 @@
       "local_extraction": "/mnt/data/robin_github_unpacked/stage3_full_manuscript_freeze",
       "github_directory": "stage3-manuscript-freeze/",
       "github_state": "PARTIALLY_ARCHIVED",
-      "missing": ["original ZIP in repository", "complete unpacked tree in repository", "stage-local GitHub read-back hash verification"]
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
     },
     {
       "id": "stage3-hf-duhamel",
@@ -62,7 +74,11 @@
       "local_extraction": "/mnt/data/robin_github_unpacked/stage3_hf_duhamel",
       "github_directory": "stage3-hf-duhamel/",
       "github_state": "PARTIALLY_ARCHIVED",
-      "missing": ["original ZIP in repository", "complete unpacked tree in repository", "stage-local GitHub read-back hash verification"]
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
     },
     {
       "id": "stage4-pareto-design",
@@ -76,7 +92,11 @@
       "local_extraction": "/mnt/data/robin_github_unpacked/stage4_pareto_full_freeze",
       "github_directory": "stage4-pareto-design/",
       "github_state": "PARTIALLY_ARCHIVED",
-      "missing": ["original ZIP in repository", "complete unpacked tree in repository", "stage-local GitHub read-back hash verification"]
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
     }
   ],
   "local_inventory": {
@@ -85,9 +105,15 @@
     "archive_zip_file_entry_count": 85,
     "all_five_zip_sha256_calculated": true,
     "per_file_sha256_calculated": true,
-    "per_file_hashes": "Retained in the active local inventory output; stage-local SHA256SUMS files are included in the extracted source trees."
+    "per_file_hashes": "Committed to LOCAL_SHA256SUMS_2026-12-10 (85 entries; hashes calculated from the exact extracted local files)."
   },
   "next_required_action": "Transfer each original ZIP and all 85 unpacked files to the repository branch, create stage-local READMEs and manifests, then fetch files back from GitHub and verify SHA-256 before changing any stage status to GITHUB_ARCHIVED_VERIFIED.",
   "main_modified": false,
-  "submission_pr_35_merged": false
+  "submission_pr_35_merged": false,
+  "repository_commits": {
+    "ARCHIVE_STANDARD.md": "278f9e9218ddf5aa47c4ff0af0c355b8de117245",
+    "README.md": "15af8016a43578c852e5eacbbfdae7bb367a9115",
+    "MASTER_MANIFEST.json": "5b63f2535aa4fdd76807b1b68cd4b056973bbbae",
+    "LOCAL_SHA256SUMS_2026-12-10": "d062d4de0b00f24759e62e3b27f11bc4b0f559b7"
+  }
 }
