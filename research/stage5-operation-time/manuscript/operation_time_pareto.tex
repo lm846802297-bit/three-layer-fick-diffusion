@@ -1,0 +1,173 @@
+\section{Operation-time-dependent Pareto design}
+\label{sec:operation-time-pareto}
+
+We now consider a finite-time design problem for the fixed three-layer
+Fick--Robin medium.  The material profile, source position, and admissible
+Robin coefficients are held fixed; the operating time is varied.  The unit
+interval contains an interface source at $x=1/2$, material interfaces at
+$x=z=0.0868$ and $x=1/2$, and diffusivities
+\[
+(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right).
+\]
+The two endpoint reaction rates range independently over
+\[
+(\kappa_L,\kappa_R)\in[3.25,13]^2.
+\]
+For an operation time $t>0$, let $A_L(t)$ and $A_R(t)$ denote the fractions
+captured at the left and right endpoints, respectively, and define
+\[
+\mathcal C(t)=A_L(t)+A_R(t),\qquad
+\Phi_L(t)=\frac{A_L(t)}{\mathcal C(t)}.
+\]
+The design problem is to characterize the trade-off between the total
+captured fraction and the fraction of captures allocated to the left
+endpoint.
+
+\subsection{The complete Pareto frontier for every positive operating time}
+
+The key structural result follows from a pathwise coupling.  Represent the
+Robin killing mechanism by the reflected diffusion in the fixed layered
+medium, equipped with its two boundary local times.  For each endpoint,
+capture occurs when the corresponding boundary-local-time clock, scaled by
+its Robin coefficient, crosses an independent unit-exponential threshold.
+Use the same reflected path and the same two thresholds when comparing
+different choices of $(\kappa_L,\kappa_R)$.
+
+Increasing $\kappa_L$ advances the left clock.  A path captured at the left
+endpoint before time $t$ remains a left capture, while a path previously
+uncaptured or captured at the right endpoint can become a left capture.
+The positive probability of reaching the left endpoint and accumulating
+positive left local time before $t$ makes the increase in $A_L$ and in
+$\mathcal C$ strict.  The right-capture fraction decreases.  The analogous
+coupling at the right endpoint shows that increasing $\kappa_R$ strictly
+increases $\mathcal C$ and strictly decreases $\Phi_L$.
+
+\paragraph{Theorem (all-time Pareto edge).}
+For every $t>0$, the complete Pareto frontier for simultaneous maximization
+of $\mathcal C(t)$ and $\Phi_L(t)$ over $[3.25,13]^2$ is
+\[
+\boxed{
+\mathcal P(t)=
+\left\{(\kappa_L,\kappa_R):
+\kappa_L=13,\quad 3.25\leq\kappa_R\leq13
+\right\}.}
+\]
+Indeed, every point with $\kappa_L<13$ is strictly dominated by the point
+with the same $\kappa_R$ and $\kappa_L=13$.  Along $\kappa_L=13$, increasing
+$\kappa_R$ raises the total captured fraction and lowers the left share, so
+distinct points on this edge are mutually non-dominating.  The argument
+holds for every positive operating time and therefore establishes the
+continuous frontier without relying on a finite-time grid scan.
+
+\subsection{Design rule I: maximize the left share subject to a capture floor}
+
+For a prescribed minimum captured fraction $c$, consider
+\[
+\max_{\kappa_L,\kappa_R}\ \Phi_L(t)
+\quad\text{subject to}\quad
+\mathcal C(t)\geq c.
+\]
+The Pareto theorem fixes $\kappa_L=13$.  Since $\Phi_L$ decreases strictly
+with $\kappa_R$ along this edge, the optimizer selects the smallest
+right-end reaction rate that satisfies the capture requirement.  Thus the
+solution is either infeasible, lies at the unique root
+$\mathcal C(t;13,\kappa_R)=c$, or is the endpoint $\kappa_R=3.25$.
+
+For $c=0.40$, the two transition times are determined by the endpoint
+equations
+\[
+\mathcal C(t_1;13,13)=0.40,\qquad
+\mathcal C(t_2;13,3.25)=0.40,
+\]
+and are
+\[
+\boxed{
+t_1=0.09299021688344902,\qquad
+t_2=0.11560437454728145.}
+\]
+The three operating regimes are therefore
+\[
+\begin{array}{ll}
+0<t<t_1: & \text{the capture requirement is infeasible},\\[2pt]
+t_1\leq t<t_2: & \mathcal C(t;13,\kappa_R^*)=0.40,\\[2pt]
+t\geq t_2: & \kappa_R^*=3.25.
+\end{array}
+\]
+The two thresholds mark changes in the active design constraint.  They
+describe the feasibility and saturation of the engineering requirement.
+
+At the sampled operating times, the 40\% rule gives the following
+representative outcomes:
+\[
+\begin{array}{c|c|c|c}
+t & \text{status} & \kappa_R^* & \Phi_L\\ \hline
+0.01 & \text{infeasible} & - & -\\
+0.03 & \text{infeasible} & - & -\\
+0.10 & \text{active floor} & 7.4144098475 & 0.5515871209\\
+0.30 & \text{floor inactive} & 3.25 & 0.5945861096\\
+1.00 & \text{floor inactive} & 3.25 & 0.5834406648
+\end{array}
+\]
+At $t=0.01$ and $0.03$, even the maximum-capture endpoint
+$(\kappa_L,\kappa_R)=(13,13)$ gives total capture below $0.40$.
+
+\subsection{Design rule II: maximize total capture subject to a left-share floor}
+
+A complementary design objective is
+\[
+\max_{\kappa_L,\kappa_R}\ \mathcal C(t)
+\quad\text{subject to}\quad
+\Phi_L(t)\geq\phi.
+\]
+Along the Pareto edge, $\Phi_L$ decreases strictly with $\kappa_R$.
+Consequently, the optimizer chooses the largest $\kappa_R$ compatible with
+the prescribed left-share requirement.  For $\phi=0.55$, the constraint is
+active at all five sampled operating times.  The resulting designs are
+\[
+\begin{array}{c|c|c|c}
+t & \kappa_R^* & \mathcal C(t) & \Phi_L(t)\\ \hline
+0.01 & 12.9307605901 & 0.0003000795930 & 0.550000\\
+0.03 & 9.9189515220 & 0.0465188259468 & 0.550000\\
+0.10 & 7.5452022335 & 0.4011451428762 & 0.550000\\
+0.30 & 5.3303192013 & 0.8392855270417 & 0.550000\\
+1.00 & 4.8757357818 & 0.9983442684244 & 0.550000
+\end{array}
+\]
+The optimal right reaction rate decreases as the operation time increases.
+The two design rules select different points on the same Pareto edge:
+at $t=0.10$, the 40\% capture-floor rule gives
+$\kappa_R^*=7.4144098475$, whereas the 55\% left-share rule gives
+$\kappa_R^*=7.5452022335$.
+
+\subsection{Independent numerical validation}
+
+The continuum transfer-matrix calculation was checked against a
+conservative node-volume spatial discretization with a different discrete
+operator.  The original 40\% capture-floor study contains 25
+continuum--spatial comparisons, including Pareto endpoints, active design
+points, and both transition sets.  The maximum finest-mesh discrepancy
+across $A_L,A_R,\mathcal C,\Phi_L$ is
+$1.124\times10^{-5}$ in fraction units; the maximum final mesh-refinement
+shift is $1.169\times10^{-5}$.  The mass-balance residual is below
+$5.6\times10^{-16}$ and the independent boundary-integral residual is
+below $3.9\times10^{-9}$.
+
+The five additional 55\% left-share designs were checked with 22
+mesh--time comparisons.  Their maximum finest-mesh discrepancy across the
+same four observables is $3.505\times10^{-6}$; the maximum last-refinement
+shift is $1.969\times10^{-5}$.  The mass-balance residual is below
+$4.5\times10^{-16}$ and the boundary-integral residual is below
+$5.4\times10^{-9}$.  Increasing the spectral truncation from 128 to 256
+modes leaves the five reported optimal reaction rates unchanged at the
+displayed precision.
+
+\subsection{Design interpretation}
+
+The operation-time-dependent design problem is therefore reduced to one
+continuous Pareto edge, with the engineering objective selecting a point
+on that edge.  A minimum total-capture requirement selects the smallest
+right reaction rate that remains feasible; a minimum left-share requirement
+selects the largest right reaction rate consistent with the required share.
+The two rules are complementary constrained optimizations of the same
+frontier, rather than separate physical mechanisms or additional Pareto
+branches.
