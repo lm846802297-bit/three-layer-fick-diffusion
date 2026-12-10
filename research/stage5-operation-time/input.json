@@ -1,0 +1,47 @@
+{
+  "upstream_commit": "c279eae582ec02d306d8a999b554be5099824ea5",
+  "D": [
+    625,
+    0.8264462809917356,
+    1
+  ],
+  "z": 0.0868,
+  "source": 0.5,
+  "interval_length": 1,
+  "times": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "kappa_bounds": [
+    3.25,
+    13
+  ],
+  "capture_floors": [
+    0.36,
+    0.38,
+    0.4,
+    0.42,
+    0.43
+  ],
+  "frontier_nodes": 31,
+  "spectral_modes": 64,
+  "validation_spectral_modes": 128,
+  "validation_mesh_edges_per_layer": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "capture_floor_root_xtol": 1e-10,
+  "tolerance_spectral_and_stage4": 3e-10,
+  "tolerance_independent_absolute": 3e-05,
+  "tolerance_independent_mesh_shift": 5e-05,
+  "tolerance_mass_balance": 1e-12,
+  "early_time_extra_mesh_edges_per_layer": [
+    512,
+    1024
+  ]
+}

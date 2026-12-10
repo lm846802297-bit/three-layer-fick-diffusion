@@ -1,0 +1,28 @@
+{
+  "stage": "5",
+  "archive_status": "COMPUTED_NUMERICALLY_CROSS_CHECKED",
+  "upstream_commit": "c279eae582ec02d306d8a999b554be5099824ea5",
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 stage5.py > run.log 2>&1",
+    "MPLBACKEND=Agg python3 plot.py"
+  ],
+  "compute": {
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_cpu_count": 9,
+    "visible_system_memory": "10206444 kB",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "hardware_accelerator": "none",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "validation": "validation.json",
+  "primary_output": [
+    "frontier.csv",
+    "capture_floor.csv",
+    "threshold_times.csv",
+    "stage5.svg"
+  ],
+  "input": "input.json",
+  "archive_fingerprint": "SHA256SUMS"
+}
