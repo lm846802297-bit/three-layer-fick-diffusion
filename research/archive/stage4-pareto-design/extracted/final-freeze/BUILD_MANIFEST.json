@@ -1,0 +1,168 @@
+{
+  "artifact": "Robin diffusion stage-4 Robin-rate Pareto design and full manuscript build",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "physical-sensitivity-reconstruction-2026-12-10",
+  "source_commit": "5c660040b2cdf5eb6e59f656f2be438bc168fdc8",
+  "latest_research_commit": "7c81982d59265ab1c3c9d7ccc5e23f7529f2dda2",
+  "source_blob_sha1": {
+    "manuscript/robin_capture_crossings.tex": "ad9c8b1add31a0c821b356a2022ab8f0d27ca53b",
+    "manuscript/robin_capture_crossings_supplement.tex": "f3c1879e7a71810d9d15fc3a6c0eedf99d316e60"
+  },
+  "build": {
+    "main_pdf": {
+      "pages": 23,
+      "bytes": 364378,
+      "sha256": "cddd7371000d099d979c6dada027f0815d49d38155255cbc7bb554b61e75ff01"
+    },
+    "supplement_pdf": {
+      "pages": 51,
+      "bytes": 516199,
+      "sha256": "8507f10a1cf8d7d73a952c39e083d8f477ec6016729b9507654072396e57ccbb"
+    },
+    "commands": [
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings_supplement.tex",
+      "pdflatex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex",
+      "bibtex.original robin_capture_crossings.aux",
+      "latexmk -pdf -nobibtex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex"
+    ],
+    "main_latex_errors": 0,
+    "main_unresolved_refs": 0,
+    "main_unresolved_citations": 0,
+    "main_final_warnings": 0,
+    "supplement_latex_errors": 0,
+    "supplement_unresolved_refs": 0,
+    "supplement_hyperref_warnings": 1,
+    "supplement_overfull_hboxes": 5,
+    "supplement_underfull_hboxes": 3,
+    "all_pdf_fonts_embedded": true,
+    "visual_pages_checked": [
+      "main:21",
+      "supplement:51"
+    ]
+  },
+  "environment": {
+    "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "Model name:                              AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pdftex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "latexmk": "Latexmk, John Collins, 11 Dec. 2024. Version 4.86"
+  },
+  "research": {
+    "operation_time": 0.1,
+    "grid_points": 961,
+    "pareto_points": 31,
+    "grid_modes": 100,
+    "capture_floor_validation_modes": [
+      100,
+      160,
+      240,
+      360
+    ],
+    "robustness": "one-at-a-time +/-1% perturbations for all six parameters at C_min=0.40 design",
+    "scope": "Pareto classification on the sampled 31x31 Robin-rate grid and continuous scalar capture-floor solves along observed kappa_L=13 boundary; no global six-dimensional optimum claimed."
+  },
+  "files": {
+    "build-logs/bibtex.log": {
+      "bytes": 190,
+      "sha256": "bd9cb0a81a14fda14780abe76eb01c43d282845253a207a36327de3298c30d9b"
+    },
+    "build-logs/main-build.log": {
+      "bytes": 17289,
+      "sha256": "2c2d89e3e7eb7658706cac1ee75750c1e2c0a1b05ae54e96156c1b6954029239"
+    },
+    "build-logs/main-pass1.log": {
+      "bytes": 9731,
+      "sha256": "a2f588104a4288176b322dcf00fbed5ab4fe927c715b429ba29a9f52a3c48c4f"
+    },
+    "build-logs/main.txt": {
+      "bytes": 80194,
+      "sha256": "0e35834fd28b26c4c02109650559101778b4b6f8e548fdf0b513a00c3dfd27d1"
+    },
+    "build-logs/robin_capture_crossings.log": {
+      "bytes": 23407,
+      "sha256": "d267c3a6dfdbca4a75e0692fa2684fdffd67eee4b2a77968b32c34e096beec4f"
+    },
+    "build-logs/robin_capture_crossings_supplement.log": {
+      "bytes": 19986,
+      "sha256": "b561230c441ab9907c2ccae4afd2d5cb7605790315ee9dae06a766282f0c1a7a"
+    },
+    "build-logs/supp.txt": {
+      "bytes": 176189,
+      "sha256": "20927bbdac6b0ceff89e2d5d116019be79b4346ba319de4df987c84c74dc0038"
+    },
+    "build-logs/supplement-build.log": {
+      "bytes": 19767,
+      "sha256": "56af4e712971a654e3b42467e56577bc2b42118ae2d4435f22b8b6a2c47e1cbb"
+    },
+    "data/ROBIN_STAGE4_PARETO_AUDIT.md": {
+      "bytes": 3469,
+      "sha256": "2733975b5f036e9b386c084c6112f5776de3803a9d3e66cd7870efbf6f289556"
+    },
+    "data/SHA256SUMS_STAGE4_RESEARCH": {
+      "bytes": 897,
+      "sha256": "1452e007aa6f21bf15cfa64b005ccb40322288370368790f8bb527ab4388f274"
+    },
+    "data/analytic_model.py": {
+      "bytes": 1517,
+      "sha256": "817f58c747fa27574391e218ac9d3f037a66b7118bd83f7f18ef6f01dd7ee0f8"
+    },
+    "data/capture_floor_designs.csv": {
+      "bytes": 566,
+      "sha256": "28dc196b2d87a3462a77d6a95b78fa8a4f003c53533d50ca19e76742c7ba1e8f"
+    },
+    "data/design_results.json": {
+      "bytes": 16243,
+      "sha256": "9e45406a3c2993c28aa0ee8b097a2b9290c0fb36a8b567c8c26b82bf3d56ba1f"
+    },
+    "data/finalize_design.py": {
+      "bytes": 3430,
+      "sha256": "689ba63ca64e72e3ab0d54b34a2f5bbba28bc67e264c1b4e3d82e398dfb5947d"
+    },
+    "data/pareto_frontier.csv": {
+      "bytes": 2863,
+      "sha256": "b7f7ebec41db905ed70d488e1859a9af3563c8d0d091b8dafcf129f466995553"
+    },
+    "data/robin_capture_pareto.pdf": {
+      "bytes": 44817,
+      "sha256": "c6d5c8e1adee2a6206fedac782d0d1283ec7b94d652120a8811fb2865746d8c7"
+    },
+    "data/robin_capture_pareto.png": {
+      "bytes": 95839,
+      "sha256": "b90e139fcfc0bd177df8479551e7a11a5edaaabd3ae0ec99c2c3f36a9b210a9d"
+    },
+    "robin_capture_crossings.pdf": {
+      "bytes": 364378,
+      "sha256": "cddd7371000d099d979c6dada027f0815d49d38155255cbc7bb554b61e75ff01"
+    },
+    "robin_capture_crossings_supplement.pdf": {
+      "bytes": 516199,
+      "sha256": "8507f10a1cf8d7d73a952c39e083d8f477ec6016729b9507654072396e57ccbb"
+    },
+    "source/robin_capture_crossings.bib": {
+      "bytes": 4557,
+      "sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+    },
+    "source/robin_capture_crossings.tex": {
+      "bytes": 69944,
+      "sha256": "2f0337674ee61a6bda6b54812a7692bc8ea0b49b6b1a35e988dfed3d785cdb17"
+    },
+    "source/robin_capture_crossings_supplement.tex": {
+      "bytes": 135595,
+      "sha256": "0217ac50b8339d1ffff74335027eacaec04151b172df24739eec9171565cbc49"
+    },
+    "visual-checks/main-design.png": {
+      "bytes": 366599,
+      "sha256": "c8d6a556aa504bb2fd33a398ea85ce7e6cb9b3acc00a7d9bb574105d52202b1c"
+    },
+    "visual-checks/supp-design.png": {
+      "bytes": 226457,
+      "sha256": "bc30162188067deb033bad80b8d5a1021a3d5826f2363c2b1e92c1a2e83a80d0"
+    }
+  }
+}

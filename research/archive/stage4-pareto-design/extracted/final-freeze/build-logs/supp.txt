@@ -1,0 +1,3072 @@
+Supplementary Material: Detailed Proofs, Spectral Analysis, and
+                  Certified Computations
+
+
+
+Guide to the Supplementary Material
+This document supplies the technical proofs for the main article, Cumulative-Capture Reversals
+in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Applica-
+tion. It follows the logical dependencies of the main results and provides detailed spectral
+derivations, interval estimates, and parameter bounds.
+
+  Supplement      Main-text connection                  Contents
+  S1–S2           Sections 2–4                          Half-interval spectra, Green function,
+                                                        Wronskian normalization, and exact re-
+                                                        sponse factorization.
+  S3–S7           Sections 4–6                          Curvature identities, reverse-hazard esti-
+                                                        mates, exact-one refinement, and interval-
+                                                        arithmetic foundations.
+  S8              Section 6                             Full six-dimensional Q1 robustness certifi-
+                                                        cate.
+  S9–S11          Sections 9–11                         Finite three-crossing benchmark, late
+                                                        pair, and late triple constructions.
+  S12             Section 2, Theorem 2.2                Full proof of the general spectral-
+                                                        cancellation theorem.
+  S13             Section 12, Theorem 12.1              Uniform two-layer obstruction and three-
+                                                        layer minimality.
+  S14–S17         Sections 8, 12–13                     Physical versus auxiliary zeros, parameter
+                                                        sensitivity, static-tie geometry, and spec-
+                                                        tral sensitivities.
+  S18             Section 8                             Certified one-dimensional right-wall reac-
+                                                        tivity slice and one–two crossing transi-
+                                                        tion.
+  S18.1           Section 8                             Uniform extension to an independent two-
+                                                        wall Robin parameter rectangle.
+  S19             Entire article                        Summary of the numerical verification un-
+                                                        derlying the main results.
+
+Reading convention. The labels S1, . . . , S19 are supplementary section numbers; S18.1 is
+the two-wall parameter-box subsection of S18. References from the main article identify the
+location of the corresponding derivation or certificate. These sections support the numbered
+propositions and theorems in the main article; they are not a second, independent paper.
+
+
+S1      Half-interval spectra and transfer determinants
+Set z = q 2 , and represent each solution of
+
+                                      −(D(x)u′ (x))′ = z u(x)
+
+
+                                                1
+by the state vector (u, Du′ )T . Across a layer of width w and diffusivity D, propagation from its
+left endpoint to its right endpoint is described by
+                                                                                        √ 
+                                                                      √
+                                                        
+                                                                            sin(qw/ D)
+      uout                    uin                            cos(qw/ D)             √
+              = T (D, w; q)           ,   T (D, w; q) =  √                           D q√  .
+     Du′out                   Du′in                                       √
+                                                          − D q sin(qw/ D) cos(qw/ D)
+The state at the midpoint, propagated from the left boundary, is
+                                                                     
+                           YL (z)                                      1
+                                    = T (D2 , w2 ; q) T (D1 , w1 ; q)     .
+                           PL (z)                                      κ
+The left-half Robin–Dirichlet eigenvalues Li are therefore the zeros of YL .
+    For the right half, propagate the right-wall Robin state (1, −κ)T backwards through the
+third layer. With the inward-flux convention PR = −D3 u′ (1/2+), the resulting midpoint data
+are                                       p         κ             p
+                        YR (z) = cos(qw3 / D3 ) + √      sin(qw3 / D3 ),
+                                                    D3 q
+                                           p       p               p
+                       PR (z) = κ cos(qw3 / D3 ) − D3 q sin(qw3 / D3 ).
+The zeros YR (Ri ) = 0 define the right-half Dirichlet–Robin spectrum. The full-interval charac-
+teristic determinant is
+                               W (z) = PL (z)YR (z) + YL (z)PR (z),
+whose positive zeros are the full-interval eigenvalues λn . The plus sign follows from the inward-
+flux convention on the right and continuity of u and Du′ at the midpoint.
+    The half-interval characteristic functions and the full determinant are entire functions of
+order 1/2 in z. Their eigenvalues satisfy the one-dimensional Weyl laws
+                             πn 2
+                                                2                 2
+                                                   πn                  πn
+                      λn ∼           ,     Ln ∼          ,    Rn ∼               ,
+                             ℓopt                  ℓL                  ℓR
+               R1
+where ℓopt = 0 D(x)−1/2 dx, with the half-interval optical lengths defined analogously. The
+reciprocal spectral sums consequently converge. The genus-zero canonical products converge
+locally uniformly, and their multiplicative constants are fixed by normalization at s = 0.
+    The min–max principle gives the spectral comparison needed for the left factor. Let ϕL
+be a normalized first eigenfunction of the left Robin–Dirichlet problem, and let ϕR,1 , . . . , ϕR,i
+be the first i eigenfunctions of the right Dirichlet–Robin problem. Extend each function by
+zero to the opposite half-interval. These extensions belong to the quadratic-form domain of
+the full Robin–Robin operator because their midpoint traces vanish and their piecewise weak
+derivatives have finite energy. Their supports are disjoint, so their span has dimension i + 1;
+every Rayleigh quotient on this span is a weighted average of L1 , R1 , . . . , Ri . The certified first-
+root enclosures give L1 < R1 , and the ordering of the right spectrum gives R1 ≤ Ri . Thus the
+maximum Rayleigh quotient on the span is Ri . The min–max characterization of the (i + 1)-st
+full eigenvalue yields
+                                       λi+1 ≤ Ri ,     i ≥ 1.
+This comparison supplies the spectral ordering required for the probability-law representation
+of Xc .
+
+
+S2     Green function and exact spectral factorization of the bound-
+       ary responses
+For s in the right half-plane, let uL (x, s) and uR (x, s) solve
+                              (s + A)u = 0,        Au = −(D(x)u′ (x))′ ,
+
+                                                   2
+with the respective left and right Robin data
+
+             uL (0, s) = 1,     D1 u′L (0, s) = κ,            uR (1, s) = 1,     D3 u′R (1, s) = −κ.
+
+At the source point x0 = 1/2, define
+
+                              YL (s) = uL (x0 , s),       PL (s) = Du′L (x0 −, s),
+
+                            YR (s) = uR (x0 , s),         PR (s) = −Du′R (x0 +, s).
+The left solution is propagated through the first two layers with continuity of the eigenfunction
+and diffusive flux at their junction; the right solution is propagated backwards through the third
+layer. In the inward-flux convention, the resolvent Wronskian is
+
+                                   W(s) = PL (s)YR (s) + YL (s)PR (s).
+
+The Green kernel associated with s + A is
+                           uL (x< , s)uR (x> , s)
+           G (x, y; s) =                          ,           x< := min(x, y),       x> := max(x, y).
+                                   W(s)
+The source x0 = 1/2 lies at the interface between layers 2 and 3. The Green kernel is continuous
+there, while its diffusive flux satisfies the unit resolvent jump condition
+
+                           − [D3 ∂x G (x0 +, x0 ; s) − D2 ∂x G (x0 −, x0 ; s)] = 1.
+
+Using PL = D2 u′L (x0 −) and PR = −D3 u′R (x0 +), the jump condition becomes
+                                              P L YR + YL P R
+                                                              = 1,
+                                                   W(s)
+which fixes the denominator and its sign. For the source at the midpoint,
+                                              YR (s)                             YL (s)
+                            G (0, x0 ; s) =          ,         G (1, x0 ; s) =          .
+                                              W(s)                               W(s)
+Let p solve ∂t p = −Ap, with p(x, 0) = δ(x − x0 ) and the two Robin boundary conditions. For
+this point-source initial condition, the Laplace transform of the solution is the corresponding
+resolvent column
+                                       pb(x, s) = G (x, x0 ; s).
+The boundary-capture densities are A′L (t) = κp(0, t) and A′R (t) = κp(1, t), where AL (0) =
+AR (0) = 0. Define
+                                   AL (t)                AR (t)
+                         FL (t) =          ,   FR (t) =          ,
+                                  AL (∞)                 AR (∞)
+and, with λ1 the lowest full-interval eigenvalue,
+                                              FL′ (t)                                FR′ (t)
+                      GL (t) = FL (t) +               ,        GR (t) = FR (t) +             .
+                                               λ1                                     λ1
+Consequently, the Laplace transforms of the boundary-capture densities are
+
+                                c′ (s) = κ YR (s) ,
+                                A                              c′ (s) = κ YL (s) .
+                                                               A
+                                  L                              R
+                                           W(s)                           W(s)
+    The resolvent functions are obtained by evaluating the characteristic functions from the
+preceding section at z = −s: YL (s) = YL (−s), YR (s) = YR (−s), PL (s) = PL (−s), PR (s) =
+PR (−s), and W(s) = W (−s). Normalize them at s = 0:
+                                YL (s)                        YR (s)                    W(s)
+                    YL (s) =           ,        YR (s) =             ,      W(s) =           .
+                                YL (0)                        YR (0)                    W(0)
+
+                                                          3
+Their canonical products are
+                                    Y   s
+                                                                      Y         s
+                                                                                       
+                         YL (s) =     1+      ,             YR (s) =         1+            ,
+                                         Li                                       Ri
+                                    i≥1                                i≥1
+
+                                                 Y    s
+                                                         
+                                          W(s) =   1+      .
+                                                      λn
+                                                    n≥1
+
+The Weyl laws above imply convergence of these products through summability of the reciprocal
+eigenvalues.
+     The source x0 = 1/2 lies a positive distance from both reactive walls, so the short-time
+boundary heat flux is exponentially small in 1/t. Consequently, FL (0) = FR (0) = FL′ (0) =
+FR′ (0) = 0. Taking Laplace transforms of the first-mode definitions gives
+
+                  c′ (s) = s + λ1 A
+                  G               c′ (s)   1
+                                                ,           c′ (s) = s + λ1 A
+                                                            G               c′ (s)   1
+                                                                                          .
+                    L               L                         R               R
+                             λ1          AL (∞)                        λ1          AR (∞)
+Since GL (0) = GR (0) = 0 and GL (∞) = GR (∞) = 1, both derivative transforms equal one
+at s = 0. This zero-frequency normalization eliminates the boundary-amplitude constants and
+gives                                                         
+                    ′            s YR (s)          ′            s YL (s)
+                  GL (s) = 1 +
+                   c                       ,     GR (s) = 1 +
+                                                 c                       .
+                                 λ1 W(s)                       λ1 W(s)
+Cancel the first full-interval factor in W, and set a = L1 , b = R1 , c = λ2 . The products then
+factor exactly as
+
+                       c′ (s) = 1 + s/b K(s),
+                       G                                  c′ (s) = 1 + s/a K(s)b
+                                                          G                    ν (s).
+                         L                                  R
+                                1 + s/c                            1 + s/c
+
+This derivation identifies the Green-function origin of the spectral factors used in the main text.
+The first-mode transformation cancels the pole at λ1 , leaving the full spectrum beginning at λ2 .
+
+S2.1    Exponential tilting and the causal convolution identity
+The min–max comparison λi+1 ≤ Ri shows that
+                                                    Y 1 + s/Ri
+                                           K(s) =
+                                                          1 + s/λi+1
+                                                    i≥2
+
+the Laplace transform of a probability measure µX on [0, ∞). For c = λ2 , define the exponen-
+tially tilted measure
+                                      ect
+                         µX,c (dt) =      µX (dt),  MX = K(−c).
+                                     MX
+Its CDF FX (t) = µX,c ([0, t]) has transform
+
+                                                      K(s − c)
+                                            FbX (s) =          .
+                                                       MX s
+It follows that
+                                                      K(s)
+                                      L{MX e−ct FX (t)}(s) =
+                                                           .
+                                                       s+c
+   Let νker be the causal inverse-Laplace distribution with transform νb(s). Its normalized
+exponential tilt is the causal convolution factor
+                                           ect
+                               νc (dt) =       νker (dt),       MZ = νb(−c).
+                                           MZ
+
+                                                      4
+The product defining MZ converges by the Weyl asymptotics. We incorporate the right fac-
+tor through causal convolution. The exact CDF transfer and its outward-rounded certificates
+establish positivity of the resulting normalized response FT . Define
+
+                                                FT = FX ∗ νc .
+
+Then
+                                                   K(s − c)b
+                                                           ν (s − c)
+                                         FbT (s) =                   ,
+                                                      MX M Z s
+and hence
+                                                        K(s)b ν (s)
+                                 L{MX MZ e−ct FT (t)}(s) =          .
+                                                           s+c
+This identifies FT with the normalized right-response function used in the main text. The exact
+CDF transfer and its outward-rounded certificates establish FT (t) > 0 for t > 0 and verify the
+derivative combinations entering hT . Moreover, for s > c, every factor in K(s − c) and νb(s − c)
+is positive. The transform identity for FT then gives MZ > 0.
+
+S2.2    Hyperbolic transfer used by the CDF-moment certificates
+For this benchmark, write q for the square-root contour variable and set h = q −1 . Define the
+round-trip propagation and reflection factors
+
+                            e1 = e−5q/33 ,         e2 = e−16q/33 ,         e3 = e−q ,
+
+                                             1 − 54 h                1 − 4h
+                                     r0 =             ,       r3 =          .
+                                             1 + 45 h                1 + 4h
+The impedance-reflection coefficients at the layer-1/layer-2 and layer-2/layer-3 interfaces are
+9/11 and −1/3, respectively. Set
+                                                                        9
+                                                   9               x − 11
+                           x = r0 e1 ,       n1 = 1 − x,      r2 =        e2 ,
+                                                   11                n1
+                                                                  
+                                                r2       1
+                                 N (q) = n1 1 +    −       + r2 r3 e3 .
+                                                3        3
+The normalized left-CDF contour transfer and the logarithmic increment of the right factor are
+
+                                                 (1 + λ1 h2 )(1 + r3 e3 )
+                                   UX (q) =                                ,
+                                               (1 + 45 h)(1 + R1 h2 )N (q)
+
+                           1 + 54 h       1 + R1 h2
+            ℓZ (q) = log            + log           + log n1 + log(1 + r2 ) − log(1 + r3 e3 ).
+                           1 + 4h         1 + L1 h2
+For the interval-moment continuation, set
+
+                                 Uθ (q) = UX (q)eθℓZ (q) ,           0 ≤ θ ≤ 1.
+
+The endpoints have direct response interpretations: U0 = UX and U1 = UT . We continue the
+logarithm branches from positive real q along the inversion contour.
+    At θ = 1, the intermediate factors cancel and give the explicit hyperbolic transfer
+
+                                         1 + λ1 h2             1 + r2
+                       UT (q) =                             r                    .
+                                    (1 + 4h)(1 + L1 h ) 1 + 3 − ( 13 + r2 )r3 e3
+                                                     2       2
+
+
+
+
+                                                          5
+Equivalently, in terms of the characteristic functions from the transfer-matrix construction,
+
+                                                3 q 2 + λ1 q/2 YL (q 2 )
+                                   UT (q) =                qe            .
+                                                4 q 2 + L1     W(q 2 )
+This expression is the direct right-wall resolvent transfer used to verify the interval-moment
+implementation. The Wronskian denominator fixes the final logarithmic term to − log(1+r3 e3 ),
+ensuring agreement between the θ = 1 factor and the direct resolvent. The outward-rounded
+contour certificates evaluate this transfer and the required moment derivatives.
+
+
+S3     Exact curvature identities
+Define hX = FX′ /FX , hT = FT′ /FT , α = c − a, and β = b − c, and set
+              ∆ = h′X − h′T ,       RT = (log(hT − α))′′ ,          RX = −(log(hX + β))′′ .
+Then
+                                (log r)′′ = −∆ + R,          R = RT + RX .
+The sign certificate is
+                           ∆(t) > 0       (t > 0),      R(t) < 0    (0 < t < t⋆ ).
+   For the T component, set
+             AT = −h′T ,    H2 = h′′T ,     H3 = h′′′
+                                                  T,       gT = hT − α,       ΞT = A2T − gT H2 .
+Differentiation gives
+                                                                               Z t⋆
+               A′T = −H2 ,         Ξ′T = −AT H2 − gT H3 ,           gT (t) =          AT (s) ds.
+                                                                                t
+Thus AT > 0, H2 > 0, and ΞT > 0 imply
+                                                        ΞT
+                                              RT = −        < 0.
+                                                        gT2
+
+S4     Full-domain curvature ledger
+The right-wall CDF transfer contains the logarithmic term
+                                              − log(1 + r3 e3 ).
+We checked the interval support against the exact hyperbolic right-wall resolvent at four points.
+Independent de Hoog and Cohen inverse-Laplace inversions reproduce the threshold:
+t⋆ = 0.104621244272626653168192274368849325977121 . . . ,                    0.10462124 < t⋆ < 0.10462125.
+   The following adjacent intervals cover the final-curvature component.
+
+  Interval                      Method                                                Certified bound
+  (0, 1/6400]                   All-order optical-origin estimate                     R < −798.56
+  [1/6400, 49/30976]            Signed optical endpoint comparison                    R < −256.1658530
+  [49/30976, 1/256]             Mixed optical/contour comparison                      R < −445.3382252
+  [1/256, 1225/20449]           778-box CDF total-curvature cover                     R≤
+                                                                                      −224.7363716441 . . .
+  [1225/20449, t⋆ )             450-panel T-shape cover and analytic                  H2 >
+                                X-component                                           2432.01686, ΞT >
+                                                                                      518.16577, RX < 0
+
+                                                       6
+   All 778 boxes pass. The common saddle parameter is
+                                       1                      7
+                                  uT = √ ,             uX =      uT .
+                                      4 t                     11
+The moment error radius 1.3 × 10−10 is certified throughout 0.65 ≤ u ≤ 4. The direct total-
+curvature interval therefore ends at
+                                      13              1225
+                                 uX =     ⇐⇒ t =            .
+                                      20              20449
+The 450-panel T-only calculation covers uT ∈ [0.772912011 . . . , 1.021428572 . . .], which lies
+within the same validity domain. Both mean-value inequalities hold on every panel. At the
+upper endpoint of the threshold bracket,
+                                       AT > 61.1017112.
+Since A′T = −H2 < 0, AT remains positive to the left of this endpoint, and hence gT (t) > 0 for
+t < t⋆ .
+
+S4.1    Analytic sign of the X-component
+The last row of the curvature ledger uses the analytic inequality RX < 0. Here is the derivative
+identity that supplies it. Write
+                                                  fX
+                         fX = FX′ ,        hX =      ,        qX = (log fX )′ .
+                                                  FX
+Since FX , fX > 0, differentiation of hX = fX /FX gives
+                                      h′X = hX (qX − hX ).
+Differentiating this identity once more and cancelling the square term yields
+
+                            hX h′′X − (h′X )2 = h2X qX
+                                                    ′                
+                                                       + hX (hX − qX ) .                     (4.1)
+
+   The outward-rounded score certificates establish
+                                    ′
+                                   qX (t) > 0         (t ≥ 0.0231),
+and
+                  qX (0.0231) ∈ [−45.66486751306323, −45.66486751306322].
+The first-pair spectral asymptotic gives
+                                      lim qX (t) = −η2 < 0.
+                                      t→∞
+
+Thus qX is increasing to a negative limit and remains negative on [0.0231, ∞). As hX > 0,
+the right-hand side of (4.1) is strictly positive. In particular h′′X > 0, and adding the positive
+constant β = R1 − λ2 gives
+                        (hX + β)h′′X − (h′X )2 = hX h′′X − (h′X )2 + βh′′X
+                                                                 
+
+                                                > 0.
+Consequently,
+                       RX (t) = −(log(hX (t) + β))′′ < 0,             t ≥ 0.0231.            (4.2)
+The interval in the final row of the ledger begins at 1225/20449 > 0.0231, so (4.2) supplies the
+X-component sign throughout that row. The score bounds are retained in the late-time score
+certificate; the short- and middle-time score estimates are retained in the short-time analytic
+certificate and the middle-time interval certificate.
+
+                                                  7
+S5     Reverse-hazard gap
+The independent certificate for ∆ = h′X − h′T covers the entire positive half-line as follows:
+
+                              (0,  10−4 ]          ∆ ≥ 0.0743758968884562/t3
+                               10−4 , 0.0015         273 geometric rational panels
+                             [0.0015, 0.025]         108 adaptive rational panels
+                              [0.025, 0.070]         180 uniform rational panels
+                                [0.070, ∞)           late scalar comparison
+
+The late-time scalar comparison gives D(0.035) > 16.6704063459. The CDF-transfer certificate
+reuses the existing interval spectral certificates and requires no new spectral roots or residues.
+   The right spectral kernel entering this comparison has the residue expansion
+                                       X
+                              fZ (t) =     Aj e−ρj t ,   ρj = Rj − c.
+                                               j≥2
+
+After normalization by MZ , this is the inverse-Laplace kernel associated with the right causal
+convolution factor νc . The density fZ is strictly positive for every t > 0, as follows from the
+positive-delay decomposition below. The late-time scalar comparison uses the logarithmic-score
+bounds only for t ≥ ε. To normalize the residues, define
+                YL (z)                     YR (z)                             UL (z)                            UR (z)
+     UL (z) =          ,       UR (z) =           ,            ŪL (z) =             ,            ŪR (z) =            ,
+                YL (0)                     YR (0)                           1 − z/L1                          1 − z/R1
+
+and C0 = ŪR (c)/ŪL (c). The normalized transform of the right kernel is
+
+                                               ŪL (c − s)
+                                  fbZ (s) = C0             ,                fbZ (0) = 1.
+                                               ŪR (c − s)
+The all-order half-spectrum comparison Ri < Li for i ≥ 2 is proved in Supplementary Sec-
+tion S18.1; its phase argument applies in particular at the equal-wall benchmark used in this
+section. With ρi = Ri − c and σi = Li − c, where c = λ2 , it gives 0 < ρi < σi and the probability
+representation of the normalized right-delay transform:
+                               Y 1 + s/σi Y  ρi              ρi
+                                                                  
+                                                                      ρi
+                                                                          
+                      fZ (s) =
+                      b                    =         + 1−                   .
+                                 1 + s/ρi         σi           σi s + ρi
+                                   i≥2                     i≥2
+
+Let Bi be independent Bernoulli variables with P(Bi = 1) = 1−ρi /σi , and let Ei be independent
+exponentials of rates ρi , independent of the Bi . Then
+                                             d
+                                               X
+                                          Z=       Bi Ei .
+                                                           i≥2
+
+The Weyl asymptotics give
+                                                 2               2
+                               ρi            ℓX                7
+                                  −→                   =                 < 1,         ρi ≍ i2 .
+                               σi            ℓT                11
+Consequently
+                    X                    X 1 − ρi /σi                           X
+                           E[Bi Ei ] =                         < ∞,                   P(Bi = 1) = ∞.
+                                                     ρi
+                     i≥2                 i≥2                                    i≥2
+
+Thus the sum defining Z is finite almost surely. Since the activation probabilities have divergent
+sum, the second Borel–Cantelli lemma gives infinitely many activated exponential summands
+almost surely.
+
+                                                               8
+    For completeness, its density
+                              P     is strictly positive
+                                                     P at every positive time. Fix t > 0 and an
+index k ≥ 2. Write Sk = i̸=k Bi Ei . Since E[ i>N Bi Ei ] → 0, choose N > k so that the
+tail has positive probability of being smaller than t/2, by Markov’s inequality. The finite event
+Bi = 0 for 2 ≤ i ≤ N , i ̸= k, has positive probability because ρi /σi > 0. Independence therefore
+gives P(Sk < t) > 0. On the event Bk = 1, convolution with Ek contributes the density
+                                       h
+                                    ρk                              i
+                                1−        E ρk e−ρk (t−Sk ) 1{Sk <t} > 0.
+                                    σk
+Hence fZ (t) > 0 for all t > 0. This also justifies the strict positivity of wt′ (u) throughout
+0 < u < t in the conditional-delay argument below. p
+   With YeL (q) = YL (q 2 ), YeR (q) = YR (q 2 ), and kj = Rj , the residues are
+                                                 YeL (kj ) 1 − Rj /R1
+                                 Aj = −2C0 kj                          .
+                                                 Ye ′ (kj ) 1 − Rj /L1
+                                                   R
+The certified finite-root enclosures give
+                                        R2 < L2 < R3 < L3 .
+The sign alternation at these simple roots gives
+         sgn YeL (k2 ) = −1, sgn Ye ′ (k2 ) = +1, sgn YeL (k3 ) = +1,
+                                    R                                      sgn YeR′ (k3 ) = −1.
+Combining these signs with C0 > 0 and the signs of the remaining factors in the residue formula
+gives A2 , A3 > 0. This finite spectral ordering is sufficient for the late-time estimate.
+    An independent spectral-curvature certificate locates the unique zero z∗ ∈ (0.01102, 0.01103)
+of the curvature numerator
+                                  QZ (t) = fZ (t)fZ′′ (t) − (fZ′ (t))2 ,
+with QZ (t) > 0 for t > z∗ . The sign partition uses the short-time reflection bound on (0, 0.0015],
+the Q50 Taylor-box and Gaussian-tail cover on [0.0015, 0.010], the Q30 C 1 single-crossing cer-
+tificate on [0.010, 0.012], and first-pair spectral domination on [0.012, ∞). Because ε > z∗ and
+fZ > 0 for t ≥ ε, we obtain
+                                                       QZ (t)
+                            ℓ′Z (t) = (log fZ (t))′′ =         > 0, t ≥ ε.
+                                                       fZ (t)2
+The first-pole asymptotics show that ℓZ (t) approaches −ρ2 from below, and therefore
+                                 ℓZ (ε) ≤ ℓZ (t) < −ρ2 ,        t ≥ ε.
+The tail estimates use the residue and rate bounds |Aj | ≤ 266j and π 2 j 2 ≤ ρj ≤ 4π 2 j 2 . The
+finite spectral calculation encloses 21 right-half roots and 21 left-half roots, together with 20
+right-density residues. These bounds control the full Gaussian spectral tail.
+    We now define the scalar comparison. Set
+                            f ′ (t)             X
+   fX = FX′ ,     ψX (t) = X ,         fZ (t) =     Aj e−ρj t , ρj = Rj − c,       ρ2 = R2 − c,
+                            FX (t)
+                                                  j≥2
+
+where fZ is the positive right spectral density in the exact transfer representation. Put
+                             ℓZ (t) = (log fZ (t))′ ,      Mε = −ℓZ (ε).
+The global sign partition of ψX′ is certified by the short-time transfer estimate and the middle-
+
+and late-time interval covers. On 0 < u ≤ 0.0015, the short-time representation gives qX (u) >
+9550 and qX ′ (u) < 0, where q        ′                                               ′
+                               X = fX /fX . Since ψX = hX qX , with hX > 0 and hX < 0, this
+        ′                                                                ′
+gives ψX < 0. The outward-rounded middle-time certificate gives ψX < 0 on [0.0015, 0.010].
+The late-time certificate gives ψX′ < 0 on [0.010, 0.0144], a strictly increasing numerator on
+                       ′
+[0.0144, 0.0145], and ψX > 0 on [0.0145, ∞); the derivative of that numerator exceeds 1.5569 ×
+107 on the transition interval. Thus ψX ′ has exactly one zero. Its location is enclosed by
+
+                        uψ ∈ [0.0144307, 0.0144308],          uψ < ε = 0.035.
+
+                                                   9
+S5.1    Weighted derivation of the scalar lower bound
+For fixed t > 0, let Zc have the conditional delay law
+                                         FX (t − z)fZ (z)
+                           πt (dz) =                      dz,               0 < z < t,
+                                              FT (t)
+and put Ut = t − Zc . Its CDF is
+                                                    Z u
+                                      1
+               wt (u) = P(Ut ≤ u) =                       FX (v)fZ (t − v) dv,            0 ≤ u ≤ t.
+                                    FT (t)           0
+
+Thus wt (0) = 0, wt (t) = 1, and
+                                                   FX (u)fZ (t − u)
+                                       wt′ (u) =                    > 0.
+                                                        FT (t)
+In particular, wt is increasing. The optical endpoint asymptotics give
+                                   2
+             FX (u) ≍ u−1/2 e−dX /(4u) ,           ψX (u) = O(u−4 ),               ′
+                                                                                  ψX (u) = O(u−5 ),
+
+with hX (u) = O(u−2 ) and h′X (u) = O(u−3 ). For each fixed t > 0, the factor fZ (t − u) is
+bounded as u ↓ 0, so                                     
+                                                   2
+                                wt (u) = O u3/2 e−dX /(4u) .
+
+Consequently wt (u)ψX (u) → 0, wt (u)hX (u) → 0, and the weighted derivatives wt ψX  ′ and w h′
+                                                                                              t X
+are absolutely integrable at the origin. Thus the boundary terms at u = 0 vanish in the following
+integration-by-parts identities.
+    The convolution identities give
+
+                    hT (t) = Eπt [hX (Ut )],             h′T (t) = Eπt [ψX (Ut )] − hT (t)2 ,
+
+while h′X (t) = ψX (t) − hX (t)2 . Integration by parts against the CDF wt yields
+                                                      Z t
+                                                                 ′
+                            ψX (t) − Eπt [ψX (Ut )] =     wt (u)ψX (u) du,
+                                                                 0
+
+and                                                      Z t
+                              hT (t) − hX (t) =                wt (u)[−h′X (u)] du.
+                                                          0
+Combining these identities gives the exact weighted representation
+                                                                 Z t
+                           ∆(t) = h′X (t) − h′T (t) =                  wt (u)Bt (u) du,
+                                                                  0
+
+where
+                                     ′
+                           Bt (u) = ψX (u) + [hT (t) + hX (t)][−h′X (u)].
+Since hT , hX > 0 and h′X ≤ 0, we have Bt (u) ≥ ψX′ (u). The global sign partition of ψ ′ therefore
+                                                                                       X
+gives
+                                                         ′
+                   Bt (u) ≥ 0 (u ≥ uψ ),      Bt (u) ≥ ψX  (u) (0 < u < uψ ).
+   Fix t ≥ 2ε. Because uψ < ε, the only potentially negative contribution is on (0, uψ ).
+Retaining the positive interval [ε, 2ε] and discarding the other nonnegative parts gives
+                             Z 2ε                    Z uψ
+                                                                  ′
+                     ∆(t) ≥        wt (u)Bt (u) du +      wt (u)ψX  (u) du
+                              ε                       0
+                                                        Z uψ
+                                                                      ′
+                          ≥ wt (ε)[ψX (2ε) − ψX (ε)] +        wt (u)ψX  (u) du,
+                                                                        0
+
+
+                                                          10
+where the last inequality uses the monotonicity of wt and ψX ′ (u) ≥ 0 on [ε, 2ε].
+
+   Exchanging the order of integration in the negative contribution gives
+                     Z uψ                          Z uψ
+                                  ′            1
+                           wt (u)ψX (u) du =            FX (v)fZ (t − v)
+                       0                     FT (t) 0
+                                                  × [ψX (uψ ) − ψX (v)] dv.
+
+The bracket is nonpositive because uψ is the global minimizer.
+   The score bounds established above state that
+
+                                 −Mε ≤ ℓZ (s) < −ρ2 ,            s ≥ ε.
+
+For t ≥ 2ε and 0 ≤ v ≤ ε, one has t − v ≥ ε. Integrating the logarithmic score over [t − v, t]
+gives
+                             fZ (t − v)
+                     eρ2 v ≤            ≤ eMε v , t ≥ 2ε, 0 ≤ v ≤ ε.
+                               fZ (t)
+In particular,                                     Z ε
+                                          fZ (t)
+                                 wt (ε) ≥                FX (v)eρ2 v dv,
+                                          FT (t)    0
+whereas the magnitude of the negative term is bounded above by
+
+                        fZ (t) uψ
+                              Z
+                                   FX (v)eMε v [ψX (v) − ψX (uψ )] dv.
+                        FT (t) 0
+
+Substitution into the preceding weighted inequality proves
+
+                                          fZ (t)
+                                 ∆(t) ≥          D(ε),         t ≥ 2ε,
+                                          FT (t)
+
+where the outward-rounded scalar is
+                                                        Z ε
+                        D(ε) = [ψX (2ε) − ψX (ε)]     FX (v)eρ2 v dv
+                                                    0
+                                  Z uψ
+                                −      FX (v)eMε v [ψX (v) − ψX (uψ )] dv.
+                                     0
+
+At ε = 0.035, the interval certificate gives
+
+                                 D(0.035) > 16.6704063459 > 0.
+
+Hence ∆(t) > 0 on the entire late-time half-line t ≥ 0.070.
+   The finite-interval panels have the following certified lower margins:
+
+            time
+                −4
+                   interval accepted panels minimum certified lower bound for ∆
+              10 , 0.0015               273                 2.081770979653 × 107
+            [0.0015, 0.025]             108                       4083.720903005
+             [0.025, 0.070]             180                       130.7068366401
+
+All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection,
+while the adaptive middle cover has maximum bisection depth two. Each cover uses the right-
+wall term − log(1 + r3 e3 ), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes,
+and a certified symmetric moment-error radius of 10−6 .
+
+
+
+                                                   11
+S5.2    Dependency chain for the strict log-concavity theorem
+The proof follows this sequence:
+
+  1. The half-interval min–max comparison λi+1 ≤ Ri identifies K as the Laplace transform
+     of a probability measure. The CDF FX of its exponential tilt is log-concave by DRHR
+     convolution closure, and hence h′X ≤ 0.
+
+  2. The analytic-origin estimate and three interval covers establish ∆ = h′X − h′T > 0 through
+     t = 0.070. The late-time scalar comparison extends this inequality to t ≥ 0.070, using
+     the finite ordering R2 < L2 < R3 < L3 , the positive first two residues, and the certified
+     Gaussian tail. It follows that h′T = h′X − ∆ < 0, so hT has the unique threshold t⋆ .
+
+  3. The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and
+     the 450-panel T-shape cover establish R < 0 throughout 0 < t < t⋆ .
+
+  4. The identity (log r)′′ = −∆ + R therefore proves strict log-concavity of r on its positive
+     interval. The short-time optical asymptotics give r(0+) = 0, and hT (t⋆ ) = α gives
+     r(t⋆ ) = 0.
+
+  5. Strict log-concavity limits the equation r = γ to at most two solutions; two applications
+     of Rolle’s theorem transfer this bound to the physical capture difference. In the equal-
+     resistance benchmark, γ = 1, and the weighted-average identity for S = GR /GL gives a
+     unique upward crossing of S = 1. The positive first-mode coefficient c1 fixes the late-time
+     sign of eλ1 t ∆cap , completing the proof of exactly one simple physical crossing.
+
+
+S6     Exact one-crossing refinement and first-mode tail sign
+For this benchmark, the total resistance of each branch, including its Robin wall resistance, is
+                             1   w1   w2  3                     1   w3  3
+                      QL =     +    +    = ,            QR =      +    = .
+                             κ D1 D2      4                     κ D3    4
+The zero-frequency boundary resolvent then gives
+                                 QR     1                         QL     1
+                    AL (∞) =           = ,           AR (∞) =           = .
+                               QL + QR  2                       QL + QR  2
+
+In particular, γ = 1 and ∆cap (∞) = 0.
+    Let ϕn be real eigenfunctions of A, normalized in L2 (0, 1), with eigenvalues λn . Integrating
+the heat-kernel expansion of the boundary fluxes yields
+                              X                      κ
+                 ∆cap (t) = −     cn e−λn t , cn =     ϕn (1/2)[ϕn (0) − ϕn (1)].
+                                                    λn
+                               n≥1
+
+For an unnormalized eigenfunction un satisfying un (0) = 1 and D1 u′n (0) = κ, define
+                                                                  Z 1
+                   mn = un (1/2),       wn = un (1),       Nn =         un (x)2 dx.
+                                                                   0
+
+Then
+                                             κ mn (1 − wn )
+                                      cn =                  .
+                                                λn Nn
+The Sturm-indexed interval calculation encloses the first coefficient as
+
+                                     0.08360 < c1 < 0.08361.
+
+                                                12
+It follows that
+                                      lim eλ1 t ∆cap (t) = −c1 < 0.
+                                      t→∞
+
+    The crossing-location certificate uses the first 112 Sturm-indexed modes. We now derive the
+uniform bound on the omitted spectral tail. Here Dmin = 1/4, and comparison of the Robin
+quadratic form with the Neumann form gives
+
+                                             π2
+                  λn ≥ Dmin π 2 (n − 1)2 =      (n − 1)2 > 2.4j 2 ,         j = n − 1 ≥ 1.
+                                             4
+For each L2 -normalized eigenfunction ϕn , choose xn such that |ϕn (xn )| ≤ 1. The energy identity
+and the Cauchy–Schwarz inequality then give
+
+                        ∥ϕn ∥2∞ ≤ 1 + 2∥ϕn ∥2 ∥ϕ′n ∥2 ≤ 1 + 2 λn /Dmin .
+                                                             p
+
+
+It follows that, for j ≥ 112,
+                                    κ
+                            |cn | =   |ϕn (1/2)| |ϕn (0) − ϕn (1)|
+                                   λn
+                                   2κ              8     32
+                                 ≤    ∥ϕn ∥2∞ =       + √ < 0.19 < 40.
+                                   λn             λn      λn
+At either endpoint of the crossing bracket, the ratio of successive Gaussian majorants is
+                                                            1
+                                exp[−2.4(2j + 1)t] <                (j ≥ 112).
+                                                            2
+The omitted tail is therefore bounded by
+
+                                                                2                 2
+                          X                       X
+                                 cn e−λn t ≤ 40           e−2.4j t ≤ 80e−2.4(112) t .
+                         n>112                    j≥112
+
+Combining the interval modal sum with this tail bound gives
+
+                  ∆cap (0.06411105444155) > 0,             ∆cap (0.06411105444156) < 0.
+
+The weighted-average argument in the main text establishes uniqueness and simplicity; the
+interval calculation supplies the certified location of the zero.
+
+
+S7     Interval arithmetic and moment support
+The CDF-moment calculation uses 257 Gaussian nodes, step size 1/32, cutoff 8, and an outward-
+rounded raw-moment error radius of 1.3×10−10 . Its logarithmic transfer term is − log(1+r3 e3 ).
+The direct total-curvature cover spans 13/20 ≤ uX ≤ uT ≤ 4, while the T-only bridge uses the
+stated interval for uT .
+
+
+S8     Six-dimensional Q1 robustness certificate
+S8.1    Parameter box and uniform spectral data
+The Q1 robustness theorem is proved over the outward physical-coordinate enclosure
+
+D1 ∈ [24.9999999975, 25.0000000025], D2 ∈ [0.249999999975, 0.250000000025],
+D3 ∈ [0.9999999999, 1.0000000001],            z ∈ [0.3787878787500000000, 0.3787878788257575758],
+κL ∈ [3.9999999996, 4.0000000004],           κR ∈ [3.9999999931, 4.0000000069].
+
+                                                     13
+The layer widths are w1 = z, w2 = 1/2 − z, and w3 = 1/2, with the source at x0 = 1/2. The
+central point is the equal-resistance benchmark of the main text.
+   Uniform interval Newton enclosures for the first full and half-interval roots are
+                   λ1 ∈ [5.8515341576842639419, 5.8515341699949899283],
+                   L1 ∈ [14.2330872213493004935, 14.2330872334603824616],
+                  R1 ∈ [20.9567971858205644760, 20.9567972157436325994],
+                   λ2 ∈ [15.8011230531582333897, 15.8011230761314322737],
+                   λ3 ∈ [53.2285729802727612824, 53.2285730531199394119].
+
+In particular,
+                                            L1 < λ2 < R1
+uniformly on the box. The optical lengths satisfy
+
+                    ℓX ∈ [0.3181818180825757576, 0.3181818182810606061],
+                    ℓT ∈ [0.4999999999750000000, 0.5000000000250000001],
+
+and therefore
+                                ℓ2T − ℓ2X
+                                          > 0.03719008262258953167.
+                                    4
+The optical asymptotics imply r(0+, θ) = 0 uniformly
+                                                  P       on Q1 .
+    The tilted product for FX is the law of Xc = i≥2 Bi Ei , where P(Bi = 1) = 1−ηi /ρi and Ei
+is exponential with rate ηi . The Weyl laws give ηi /ρi → (ℓT /(ℓX + ℓT ))2 < 1, so the activation
+probabilities are boundedP below by a positive constant for all sufficiently large i. The expected
+tail sum is finite because i (1 − ηi /ρi )/ηi < ∞, and its tail can be smaller than any prescribed
+positive number with positive probability. Conditioning on such a tail event, setting finitely
+many Bernoulli variables to zero, and retaining one activated exponential variable shows that
+the convolution density is strictly positive at every t > 0. Consequently FX′ (t) > 0 for every
+positive time.
+    For each θ, the exact factorization of the left transformed derivative is
+                           cMX −ct ′                          
+             PL (t, θ) =      e   FX (t, θ) + (b − c)FX (t, θ) ,          c = λ2 ,   b = R1 ,
+                            b
+where MX > 0, FX > 0, and FX′ > 0. Since b − c > 0,
+
+                                  PL (t, θ) > 0      (t > 0, θ ∈ Q1 ).
+
+S8.2    Log-concavity of the left tilted CDF
+For i ≥ 2, put
+                                 ηi = λi+1 − λ2 ,        ρi = Ri − λ2 .
+The min–max ordering gives 0 < ηi ≤ ρi . The i-th factor of the exponentially tilted product
+for FX is                                           
+                            1 + s/ρi    ηi        ηi     ηi
+                                     =     + 1−              .
+                            1 + s/ηi    ρi        ρi s + ηi
+It is the Laplace transform of a zero-inflated exponential law, whose CDF is
+                                                      
+                                                    ηi
+                                   Fi (t) = 1 − 1 −      e−ηi t .
+                                                    ρi
+
+
+
+                                                    14
+Direct differentiation gives
+                                                    ηi2 (1 − ηi /ρi )e−ηi t
+                             (log Fi (t))′′ = −                               ≤ 0.
+                                                  [1 − (1 − ηi /ρi )e−ηi t ]2
+Thus each factor has a log-concave CDF. The DRHR class, equivalently the class of distributions
+with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin
+(2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law
+defining FX ; the limiting CDF is continuous on t > 0, so the log-concavity inequality passes to
+the limit. Consequently,
+
+                       h′X (t, θ) = (log FX (t, θ))′′ ≤ 0          (t > 0, θ ∈ Q1 ).
+
+S8.3    Continuous Q1 curvature cover
+The curvature variable is
+                                                           PR (t, θ)
+                                         g(t, θ) = log               .
+                                                           PL (t, θ)
+The Q1 proof combines five adjacent pieces.
+
+Optical origin. On 0 < t ≤ 3/2000, the matched optical expansion gives
+                             0.0743691697220919589
+             ∆rev (t, θ) >                         ,              R(t, θ) < −60.2563602162.
+                                       t3
+Since gtt = −∆rev + R, this proves gtt < 0 on the origin interval.
+
+Short-time compact interval. The interval [3/2000, 1/40] is covered by 169 adjacent ra-
+tional panels of width 47/338000. All 169 pass. The maximum outward upper bound for gtt
+is
+                               −4428.2219318039646243 < 0,
+and the minimum outward lower bound for ∆rev is
+
+                                       3591.8244106521615 > 0.
+
+The Gaussian contour uses 193 nodes, step 1/24, cutoff 8, 60-digit interval arithmetic, and a sym-
+metric moment-error radius 10−6 . The alias-plus-tail estimate is below 3.9264673549457468564×
+10−8 .
+
+Central response jet. The finite modal block contains 46 continuous-Q1 eigenvalue branches,
+552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An inde-
+pendent 90-digit calculation checks 126 derivatives at modes 1, 2, 3, 4, 5, 23, 46; each lies in its
+certified interval. The response jet uses 64 time panels on [0.025, 0.070] and gives
+
+                   PL > 2.9442039352643726,                PR > 2.7492034775798521,
+
+                             −6384.6638358387 < gtt < −48.8045005362.
+The differentiated infinite spectral tail after mode 46 is below 2.918 × 10−16 on this interval.
+   For n ≥ 19, the spectral tail bounds are
+
+                               2.1n2 ≤ λn ≤ 24n2 ,           |∂α λn | ≤ 2000n2 ,
+
+                             |cin | ≤ 90n−2 ,        |∂α cin | ≤ 1.5 × 1011 n−1 ,
+for each of the six physical coordinates α. The same differentiated tail bound on the threshold
+bracket is below 3.054 × 10−16 , both below the fixed 10−12 tolerance.
+
+                                                      15
+Late compact interval and moving threshold. The interval [0.070, 0.10460] is covered by
+192 adjacent rational panels. The outward interval calculation gives
+
+                          PL > 1.3003017988662,                PR > 0.0001053778070,
+
+and
+                           −4.8112058205 × 1010 < gtt < −432.0012600216.
+The moving threshold is the unique simple root of PR and satisfies
+
+                                          0.10460 < t∗ (θ) < 0.10464.
+
+   We give the endpoint estimate explicitly. On the full threshold bracket [0.10460, 0.10464],
+the same interval response jet gives
+
+                         PR′ ∈ [−23.11753954824465, −23.00674625923659],
+                    |PR′′ | < 1592.398158984460,
+                         PL > 1.29813210168786,
+                    |PL′ | < 26.54720161764970,                |PL′′ | < 738.333708710566.
+
+Set
+            A = −PR′ ,       Amin = 23.00674625923659,                        Amax = 23.11753954824465,
+                            H2,max = 1592.398158984460,                       δ = t∗ (θ) − t.
+Since PR (t∗ (θ), θ) = 0, the exact endpoint identity is
+                                                        Z t∗ (θ)
+                                         PR (t, θ) =               A(s, θ) ds.
+                                                         t
+
+The interval bounds therefore imply
+
+                          Amin δ ≤ PR (t, θ) ≤ Amax δ,               |PR′′ (t, θ)| ≤ H2,max .
+
+Using
+                                                                              2
+                                                     P ′′               PR′
+                                                                    
+                                                   ′′
+                                          (log PR ) = R −                          ,
+                                                     PR                 PR
+we obtain
+                                          H2,max (Amin /Amax )2
+                                   (log PR )′′ ≤  −             .                                         (8.1)
+                                           Amin δ        δ2
+For the left response, the same interval data give
+
+                                           26.54720161764970 2
+                                                           
+               ′′  738.333708710566
+      (log PL ) ≤                     +                        < 986.981342710632.                        (8.2)
+                   1.29813210168786        1.29813210168786
+
+Since g = log PR − log PL , (8.1)–(8.2) yield
+
+                                  H2,max (Amin /Amax )2
+                          gtt ≤          −              + 986.981342710632.                               (8.3)
+                                  Amin δ       δ2
+The certified threshold width is
+
+                                           0 < δ ≤ δmax = 0.00004.
+
+Moreover,
+                                        (Amin /Amax )2 Amin
+                           δcrit := 2                       > 0.02861941276936,
+                                              H2,max
+
+                                                          16
+so δmax < δcrit . The right-hand side of (8.3) is increasing on 0 < δ ≤ δmax ; its maximum is
+attained at δmax . Direct outward evaluation gives
+
+         gtt < −617292249.5377 < −6.1729 × 108                (0.10460 ≤ t < t∗ (θ), θ ∈ Q1 ).   (8.4)
+
+This closes the moving-threshold endpoint continuously, including the logarithmic curvature of
+the positive left response.
+    Together, the optical-origin, 169-panel, central, late compact, and threshold-neighbourhood
+pieces establish
+                            gtt (t, θ) < 0   (0 < t < t∗ (θ), θ ∈ Q1 ).
+
+S8.4     Reverse-hazard gap through t=1/4
+Define
+                                     ∆rev (t, θ) = h′X (t, θ) − h′T (t, θ).
+The Q1 interval cover is the following adjacent partition:
+
+            time interval      method                         certified result
+           (0, 0.0015]       optical-origin expansion       ∆rev > 0.0743691697220919589/t3
+          0.0015, 0.025      169 rational panels            min ∆rev > 3591.8244106521615
+           0.025, 0.1046     192 rational panels            min ∆rev > 13.0535615320362789
+             0.1046, 0.25      768 rational panels            min ∆rev > 17.8574432196467773
+
+The last two subcovers form a contiguous 960-panel rational ledger on [1/40, 1/4], with zero
+failed and zero unresolved panels. Its minimum outward lower bound is
+
+              min         ∆rev = 13.0535615320362788941955787741691598858794349 > 0.
+           t∈[1/40,1/4]
+              θ∈Q1
+
+
+Since h′X ≤ 0 and ∆rev > 0, it follows that
+
+                             h′T = h′X − ∆rev < 0          (0 < t ≤ 1/4, θ ∈ Q1 ).
+
+The unique threshold then gives PR > 0 before t∗ , PR (t∗ ) = 0, and PR < 0 from t∗ to 1/4.
+
+S8.5     Late-time sign of the right transformed derivative
+For t ≥ 1/4, the first mode cancels from the expansion of PR :
+                                                                 
+                                   1 X                     λn (θ) −λn (θ)t
+                     PR (t, θ) =         cRn (θ)λn (θ) 1 −          e      .
+                                 aR (θ)                    λ1 (θ)
+                                           n≥2
+
+The Q1 modal intervals give
+
+                      λ1 ∈ [5.8515341576842639419, 5.8515341699949899283],
+                      λ2 ∈ [15.8011230531582333897, 15.8011230761314322737],
+                     cR2 ∈ [0.0599357738127321441, 0.0599357771633395484],
+                      λ3 ∈ [53.2285729802727612824, 53.2285730531199394119].
+
+Hence the second-mode term is strictly negative. For an L2 -normalized eigenfunction, the
+quadratic-form identity and Dmin = 0.249999999975 give
+
+                                   ∥ϕ′n ∥2 ≤ λn /Dmin .
+                                            p
+
+
+                                                      17
+Choosing a point where |ϕn | ≤ 1, then applying the fundamental theorem of calculus and
+Cauchy–Schwarz, yields                        p
+                               ∥ϕn ∥2∞ ≤ 1 + 2 λn /Dmin .
+Using
+                               κR
+                       cRn =      ϕn (1/2)ϕn (1),        κR,max = 4.0000000069,
+                               λn
+we obtain
+                                κR,max       p        
+                                |cRn | ≤ 1 + 2 λn /Dmin .
+                                  λn
+The Neumann min–max comparison gives
+
+                                        λn ≥ Dmin π 2 (n − 1)2 .
+
+At t0 = 1/4, the mode-2 magnitude and the complete higher-mode tail satisfy
+
+                             |PR,2 (t0 )|aR > 0.03099733255369568975,
+                             X
+                                |PR,n (t0 )|aR < 0.00512442795334654.
+                             n≥3
+
+The resulting strict mode-dominance margin is
+
+                                      0.0258729046003491 > 0.
+
+The higher-mode-to-mode-2 ratios decrease for t ≥ t0 , so
+
+                                 PR (t, θ) < 0      (t ≥ 1/4, θ ∈ Q1 ).
+
+Combining this with the monotonicity of hT on (0, 1/4] gives the full sign pattern
+
+                        PL > 0,     r(0+) = r(t∗ ) = 0,     r(t) < 0   (t > t∗ ).
+
+
+S9      Finite three-crossing benchmark: interval sign partition
+The finite-time benchmark uses
+                                                                                
+                                                                           100
+        (w1 , w2 , w3 ) = (0.0868, 0.4132, 0.5),    (D1 , D2 , D3 ) = 625,     ,1 ,   κ = 6.5.
+                                                                           121
+Its static imbalance is d∞ = −9009/106259009. A reflected-path estimate proves the early left
+lead on 0 < t ≤ 0.001, with AR /AL < 0.06. The Sturm-indexed modal Taylor cover gives
+
+                                  time interval   certified property
+                                  0 < t ≤ 0.001        ∆cap > 0
+                             0.000999 ≤ t ≤ 0.012      ∆cap > 0
+                               0.012 ≤ t ≤ 0.015     ∂t ∆cap < 0
+                                0.015 ≤ t ≤ 0.08       ∆cap < 0
+                                0.08 ≤ t ≤ 0.09      ∂t ∆cap > 0
+                                 0.09 ≤ t ≤ 0.55       ∆cap > 0
+                                0.55 ≤ t ≤ 0.65      ∂t ∆cap < 0
+                                   0.65 ≤ t ≤ 1        ∆cap < 0
+with the three roots enclosed by
+                                   0.013569414 < t1 < 0.013569416,
+                                   0.083737507 < t2 < 0.083737510,
+                                   0.596764946 < t3 < 0.596764949.
+
+                                                    18
+For t ≥ 1, the modal correction and spectral tail are bounded by 6.627 × 10−6 < |d∞ |. Strict
+margins persist in an open parameter neighbourhood.
+   The interval sign partition, together with the short-time estimate and the large-time spectral
+bound, establishes exactly three simple positive-time crossings.
+
+
+S10       Late-pair construction
+For
+                       1 − 0.042
+                                                                                                
+                                                  1                                        100
+             z∗ =                    ,     h∗ =     − z∗ ,       (D1 , D2 , D3 ) =    625,     ,1 ,
+                    2(1.12 − 0.042 )              2                                        121
+the critical reactivity is κ∗ ≃ 5.6973105367406523, where d∞ = c1 = 0 and c2 > 0. The first 120
+eigenvalues are isolated by Sturm oscillation and interval bracketing. A reflected-path estimate
+proves the strict early left lead for 0 < t ≤ 0.001, while the compact-interval enclosure gives
+
+∆cap > 0 (0.000999 ≤ t ≤ 0.012),          ∂t ∆cap < 0 (0.012 ≤ t ≤ 0.013),            ∆cap < 0 (0.013 ≤ t ≤ 0.5).
+
+The early root is in 0.01266184 < t1 < 0.01266185. At T0 = 0.5, set gn = λn − λ1 for n ≥ 2.
+The corresponding spectral estimate, including its infinite tail, gives
+                     X
+                         |cn |gn2 e−(λn −λ2 )T0 < 1.590 × 10−5 < 3.9664 < c2 g22 .   (10.1)
+                      n≥3
+
+The left side is decreasing as T0 increases. The finite modal block is continuous in the physical
+parameters, and the omitted spectral tail has a uniform Gaussian majorant on a compact
+neighbourhood. Hence, after shrinking the parameter neighbourhood, there is a fixed η > 0
+such that                X
+                             |cn |gn2 e−(λn −λ2 )T0 ≤ (1 − η)c2 g22 , c2 > 0.              (10.2)
+                          n≥3
+
+    This weighted estimate gives a direct sign for the second filtered derivative of the physical
+signal. Define
+                                 P2 ∆cap := (∂t + λ1 )∂t ∆cap .
+The spectral expansion                                       X
+                                       ∆cap (t) = d∞ −             cn e−λn t
+                                                             n≥1
+
+implies                                                  X
+                                     P2 ∆cap (t) = −           cn λn gn e−λn t .                         (10.3)
+                                                         n≥2
+
+For n ≥ 3, gn ≥ g2 and
+                                         λn gn   g 2 1 + λ1 /gn  g2
+                                                = n2            ≤ n2 .
+                                         λ 2 g2  g2 1 + λ1 /g2   g2
+Consequently, for every t ≥ T0 ,
+                          X                           λ2 −λ2 t X
+                                |cn |λn gn e−λn t ≤      e       |cn |gn2 e−(λn −λ2 )t
+                                                      g2
+                          n≥3                                     n≥3
+                                                                 −λ2 t
+                                                  < c2 λ2 g2 e       .
+
+The n = 2 term therefore dominates with its positive sign, and
+
+                                         P2 ∆cap (t) < 0          (t ≥ T0 )                              (10.4)
+
+
+
+                                                        19
+throughout the chosen parameter neighbourhood. In particular, three distinct zeros of ∆cap in
+[T0 , ∞) would, by Rolle’s theorem applied first to ∆cap and then to eλ1 t ∆′cap , force a zero of
+P2 ∆cap . Thus there are at most two late physical zeros, including tangencies, for either sign of
+d∞ .
+     The lower construction is explicit. On the static-tie path z = z∗ , the interval endpoint
+estimates show that c1 changes sign as κ crosses κ∗ ; hence every sufficiently small value c1 =
+−ε < 0 is attained. The static imbalance has a nonzero derivative transverse to this path:
+
+                                                         D2−1 − D1−1
+                               ∂zslow d∞ |d∞ =0 = −                  ̸= 0,
+                                                          RL + RR
+so a further arbitrarily small displacement sets d∞ = −δ < 0 while retaining c1 < 0 and c2 > 0.
+    To place the two late zeros, write
+                                X                     X
+                         R(t) =     cn e−gn t ,  R0 =    |cn |e−(gn −g2 )T0 .
+                                n≥3                          n≥3
+
+The same certificate gives
+
+                       1 X            2 −(gn −g2 )T0   1.590 × 10−5
+                R0 ≤           |cn |gn e             <              < 4.01 × 10−6 c2 .
+                       g22 n≥3                              g22
+
+After shrinking the neighbourhood, choose constants 0 < cmin
+                                                         2   ≤ c2 ≤ cmax
+                                                                     2   and R0max < cmin
+                                                                                      2
+                 max
+such that R0 ≤ R0 throughout it. For the perturbed parameters,
+
+                       G(t) = eλ1 t ∆cap (t) = −δeλ1 t + ε − c2 e−g2 t − R(t),
+
+and
+                                 |R(t)| ≤ R0max e−g2 t         (t ≥ T0 ).
+Given any cutoff T > 0, choose T1 > max{T, T0 }. First choose a tie point with c1 = −ε0 < 0
+so small that
+                                2ε0 < (cmin
+                                        2   − R0max )e−g2 T1 .
+Choose L > 0 so that
+                                 (cmax
+                                   2   + R0max )e−g2 (T1 +L) < ε0 /8.
+Then make the normal displacement d∞ = −δ < 0 sufficiently small that the actual ε = −c1
+remains in [ε0 /2, 2ε0 ] and
+                                  δeλ1 (T1 +L) < ε0 /8.
+These choices give
+
+                     G(T1 ) < 0,         G(T1 + L) > 0,            lim G(t) = −∞.
+                                                                   t→∞
+
+Thus two distinct late sign-changing zeros occur after T1 .
+   For simplicity, let Z(t) = eλ1 t ∆′cap (t). By (10.4),
+
+                                      Z ′ (t) = eλ1 t P2 ∆cap (t) < 0.
+
+Therefore Z is strictly decreasing. The two sign changes and the eventual negative limit force
+Z to take both positive and negative values, so it has a unique zero. The physical difference
+is strictly increasing before this critical point and strictly decreasing afterwards. The two
+constructed zeros are simple and are the only late zeros. The early root persists on 0 < t ≤ 1/2,
+giving exactly one early plus two arbitrarily late physical reversals.
+
+
+                                                    20
+S11       Late-triple constructions and infinite spectral tails
+The first critical point has
+
+D1 = 4,    D3 = 1,    h∗ = 0.20448868701134,         D2 ≃ 0.6583335027765,           κ∗ ≃ 7.6171345835013.
+
+The Krawczyk system imposes
+
+                      W (λ1 ) = 0,     a(λ1 ) − c(λ1 ) = 0,    a(λ2 ) = c(λ2 ) = 0,
+
+with accepted radius 10−58 . It yields
+
+          d∞ = c1 = c2 = 0,     c3 ∈ [−0.012390298255208309, −0.012390298255208308].
+
+S11.1     Rank of the physical low-mode coefficient map
+We verify that (d∞ , c1 , c2 ) are local coordinates at this point. Write B = D2 and let h be the
+left fast-layer width. The two branch resistances are
+
+                       1 h 1/2 − h                         1 1                 RR − RL
+                RL =    + +        ,               RR =     + ,         d∞ =           .
+                       κ 4   B                             κ 2                 RR + RL
+On the static-tie surface,
+                                                          1/2 − h
+                                       B = B∗ (h) =                ,
+                                                         1/2 − h/4
+and
+                                                     1/2 − h∗
+                                     ∂B d∞ |∗ =                  > 0.                              (11.1)
+                                                  B∗2 (RL + RR )
+Thus B supplies a transverse coordinate to the tie surface, whose remaining coordinates are
+(h, κ).
+    Let a(λ), b(λ) be the midpoint value and inward flux of the left-wall-normalized solution,
+and c(λ), e(λ) the corresponding quantities for the right-wall-normalized solution. The full
+characteristic function is
+                                W (λ) = a(λ)e(λ) + b(λ)c(λ).
+The interval Krawczyk system certifies a nonsingular Jacobian for
+                                                                                 
+                     F(h, κ, λ1 , λ2 ) = W (λ1 ), a(λ1 ) − c(λ1 ), a(λ2 ), c(λ2 ) .                (11.2)
+
+The verified box has radius 10−58 in each of the four variables. In the implementation, interval
+automatic differentiation encloses DF on this box, while a high-precision inverse of the midpoint
+Jacobian supplies the Krawczyk preconditioner. The row-sum bound on I − Y DF(X) is below
+10−3 , and the computed Krawczyk image is contained in the concentric box of half the radius.
+Thus the Krawczyk image lies strictly inside the original box, proving existence and uniqueness
+of the critical solution and nonsingularity of its Jacobian.
+    Both spectral roots used for elimination are simple: Wλ (λ1 ) ̸= 0 and cλ (λ2 ) ̸= 0. Eliminating
+λ1 through W (λ1 ) = 0 and λR through c(λR ) = 0, the Schur complement is the Jacobian of the
+two reduced functions
+
+                        χ1 = a(λ1 ) − c(λ1 ),         Q = a(λR ),      c(λR ) = 0.
+
+In particular, up to the sign from row and column permutations,
+
+                             det DF = Wλ (λ1 )cλ (λR ) det D(h,κ) (χ1 , Q).
+
+
+
+                                                    21
+Hence the certified nonsingularity of DF, together with the two nonzero spectral derivatives,
+proves that χ1 , Q have linearly independent differentials with respect to (h, κ).
+    At the first mode, normalize the full eigenfunction by its left-wall value. Interface continuity
+gives the right-wall value u1 (1) = a(λ1 )/c(λ1 ), so
+
+                                                       a(λ1 )     χ1
+                              u1 (0) − u1 (1) = 1 −           =−        .
+                                                       c(λ1 )    c(λ1 )
+
+The midpoint eigenfunction is strictly positive, and its two wall values
+                                                                      R 1 become equal precisely
+                                                                              2
+when χ1 = 0. For the left-wall-normalized eigenfunction u1 , let N1 = 0 u1 (x) dx. The spectral
+coefficient is
+                                      κ
+                               c1 =       u1 (1/2)[u1 (0) − u1 (1)].
+                                    λ1 N1
+Since u1 (0) = 1, u1 (1) = a(λ1 )/c(λ1 ), and u1 (1/2) = a(λ1 ) = c(λ1 ) > 0 at the critical point,
+differentiation gives
+                                                   κ
+                                         dc1 = −       dχ1 .
+                                                 λ1 N1
+Thus dc1 is a nonzero multiple of dχ1 on the tie surface.
+    At the second mode, the common half-interval root satisfies a(λ2 ) = c(λ2 ) = 0, so the
+eigenfunction has its node at the source. For the nearby full eigenfunction, flux matching at
+the interface gives
+                                      b(λeig )
+                           u2 (1) = −          ,  u2 (1/2) = a(λeig ).
+                                      e(λeig )
+To relate its physical midpoint amplitude to Q, let λR be the right half-interval root c(λR ) = 0,
+and let λeig be the nearby full root of W = 0. At the critical point a = c = 0 and
+
+                                          Wλ = aλ e + bcλ .
+
+Differentiating W (λeig ) = 0 along the parameter family gives
+
+                                                       b cλ
+                                        d a(λeig ) =        dQ.                               (11.3)
+                                                       Wλ
+
+The prefactor is nonzero: b ̸= 0 is the nonzero interface flux at a simple eigenfunction node,
+cλ ̸= 0 is the simplicity of the right half-interval root, and Wλ ̸= 0 is the simplicity
+                                                                                 R1      of the full
+eigenvalue. For the left-wall-normalized second eigenfunction u2 , put N2 = 0 u2 (x)2 dx. Its
+coefficient is
+                                        κ
+                                 c2 =        u2 (1/2)[u2 (0) − u2 (1)].
+                                      λ2 N2
+At the critical point u2 (1/2) = a(λ2 ) = 0, u2 (0) = 1, and u2 (1) = −b/e. Therefore
+                                                      
+                                           κ          b b cλ
+                                  dc2 =           1+          dQ.
+                                         λ2 N2        e Wλ
+
+The wall values have opposite signs, so 1 + b/e ̸= 0; also b ̸= 0, cλ ̸= 0, and Wλ ̸= 0. Thus the
+displayed proportionality factor is nonzero. It follows that dc1 and dc2 are independent on the
+static-tie surface.
+    Combining this tangential rank-two statement with (11.1) gives
+
+                                   rank D(B,h,κ) (d∞ , c1 , c2 ) = 3.                         (11.4)
+
+The submersion theorem therefore supplies a C 1 local parameter chart (d∞ , c1 , c2 ) at the critical
+point.
+
+
+                                                  22
+S11.2     Three prescribed late zeros and their upper bound
+The first 140 Sturm-indexed modes are isolated. Short-time analysis gives strict left lead on
+0 < t ≤ 0.001, interval Taylor bounds prove positivity on 0.000999 ≤ t ≤ 0.3, and third-mode
+dominance proves positivity for t ≥ 0.3. At t = 0.3, the third-mode weighted contribution
+exceeds 1024.9390329652, while the full higher-mode remainder is below 0.0094421458500.
+   Fix three distinct positive offsets τ1 , τ2 , τ3 . The matrix
+                                                            3
+                                        1, e−λ1 τi , e−λ2 τi
+                                                              i=1
+
+is nonsingular because 1, e−λ1 t , e−λ2 t form a Chebyshev system.         Thus there are unique real
+coefficients α0 , α1 , α2 such that
+                            G∞ (τ ) = α0 − α1 e−λ1 τ − α2 e−λ2 τ − c3 e−λ3 τ
+vanishes at all three offsets. A nonzero linear combination of four distinct real exponentials has
+at most three real zeros counted with multiplicity, so these three prescribed zeros are simple.
+   For any cutoff T > 0, choose T∗ > max{T, 0.3} and use the local coordinate chart to set
+                        d∞ = α0 e−λ3 T∗ ,      cj = αj e−(λ3 −λj )T∗ ,   j = 1, 2.
+The target coefficients tend exponentially to zero. The local chart gives parameter displacements
+of the same order; local Lipschitz continuity of the first four eigenvalues then gives
+                              T∗ λj (θT∗ ) − λ∗j −→ 0,
+                                                
+                                                           j = 1, 2, 3.
+The uniform spectral-tail estimate yields C 1 convergence on bounded offset intervals:
+                                      ∗
+                                 eλ3 T∗ ∆cap (T∗ + τ ; θT∗ ) −→ G∞ (τ ).
+Each of the three simple limiting zeros therefore persists as a simple physical zero at T∗ +τi +o(1).
+   For the matching upper bound, put G = eλ3 t ∆cap and apply
+                          P3 = (∂t − (λ3 − λ2 ))(∂t − (λ3 − λ1 ))(∂t − λ3 ).
+This removes d∞ , c1 , c2 . Its exact spectral expansion is
+                                                  X
+         P3 G(t) = c3 λ3 (λ3 − λ1 )(λ3 − λ2 ) +       cn λn (λn − λ1 )(λn − λ2 )e−(λn −λ3 )t .
+                                                   n≥4
+
+The leading term is negative because c3 < 0. At t = 0.3 its magnitude exceeds 1024.9390329652,
+while the complete n ≥ 4 remainder is below 0.0094421458500. The latter bound decreases
+for t ≥ 0.3, so P3 G(t) < 0 throughout the late half-line. Each factor (∂t − µ) is a positive
+integrating-factor derivative,
+                                                    d
+                                   (∂t − µ)f = eµt (e−µt f ).
+                                                   dt
+Three Rolle reductions therefore show that G, and hence the physical difference, has at most
+three distinct zeros for t ≥ 0.3. The early positivity already established on 0 < t ≤ 0.3 makes
+this a global upper bound. Combining it with the construction proves that all three physical
+reversals can be placed after any prescribed cutoff.
+    A second realization has one half-spectrum inversion:
+                            h∗ = 0.1882760625558180681,             D1 = 100,
+                           D2 = 0.6258043544842153332,              D3 = 1,
+                            κ∗ = 6.115183531694683509.
+Its 140-mode output gives c3 ∈ [−0.017284820280445194, −0.017284820280445193]. The half-
+spectrum test verifies a first-mode tie, one inversion at the second mode, and normal ordering
+thereafter. Its third-mode weighted margin exceeds 1152.8409079152, against a higher-mode
+remainder below 0.02405397616.
+
+                                                   23
+S12      General spectral-cancellation theorem: proof
+Consider                        X
+                     Fθ (t) =         aj (θ)e−λj (θ)t ,         λ0 (θ) = 0 < λ1 (θ) < · · · .
+                                j≥0
+
+Work in a compact parameter neighbourhood of θ∗ on which each fixed finite set of rates and
+coefficients is continuous, the gaps λj+1 (θ) − λj (θ) are uniformly positive for 0 ≤ j ≤ m, and
+λ0 , . . . , λm are locally Lipschitz in θ. Assume also
+
+                             λj (θ) ≥ cj γ ,            |aj (θ)| ≤ C(1 + λj (θ))p
+
+for fixed positive c, C, γ and finite p. These estimates imply uniform convergence of every fixed
+finite time derivative of the spectral tail on t ≥ t0 > 0. For the sufficiency direction, assume in
+addition that the map
+                                     A(θ) = (a0 (θ), . . . , am−1 (θ))
+is C 1 and has rank m at θ∗ .
+
+S12.1      Necessity of the low-mode cancellations
+Suppose there is a sequence θk → θ∗ such that Fθk has at least m distinct zeros, all lying to the
+right of Tk , where Tk → ∞. We show that the first m limiting coefficients vanish.
+    If a0 (θ∗ ) ̸= 0, continuity gives a neighbourhood in which a0 has a fixed sign and is bounded
+away from zero. The uniform spectral-tail estimate then makes the sum of all decaying terms
+smaller than |a0 |/2 after a common finite time. Thus Fθ has no zeros after that time, a contra-
+diction.
+    Otherwise, let j ∈ {1, . . . , m − 1} be the first index with aj (θ∗ ) ̸= 0. For each θ define
+                                                        j−1
+                                                        Y                
+                                          Pj (θ) =            ∂t + λℓ (θ) .
+                                                        ℓ=0
+
+This operator annihilates the modes 0, . . . , j − 1. Its first surviving term is
+                                               j−1
+                                               Y
+                                                     λℓ (θ) − λj (θ) e−λj (θ)t .
+                                                                    
+                                      aj (θ)
+                                               ℓ=0
+
+The coefficient is bounded away from zero in a sufficiently small neighbourhood of θ∗ , by conti-
+nuity and the uniform spectral gaps. Every higher term is multiplied by a polynomial of degree
+j in λn . The uniform polynomial coefficient bound and the Weyl lower bound imply that the
+ratio of the complete higher-mode tail to the first surviving term tends uniformly to zero as
+t → ∞. Therefore Pj (θ)Fθ (t) has a fixed nonzero sign for all t ≥ T0 , with one common T0 for θ
+near θ∗ .
+    Each factor has the positive integrating-factor representation
+                                                                 d  λℓ t 
+                                       (∂t + λℓ )f = e−λℓ t         e f .
+                                                                 dt
+Repeated Rolle reduction therefore shows that m distinct zeros of Fθ in [Tk , ∞) force at least
+m − j ≥ 1 zeros of Pj (θ)Fθ in the same interval. This contradicts its fixed sign for Tk ≥ T0 .
+Hence
+                                a0 (θ∗ ) = · · · = am−1 (θ∗ ) = 0.
+
+
+
+
+                                                           24
+S12.2     Construction of m simple zeros at prescribed late offsets
+Let λ∗j = λj (θ∗ ). Since DA(θ∗ ) has rank m, the submersion theorem provides a C 1 local section
+θ = Θ(u) such that
+                                   A(Θ(u)) = u,      Θ(0) = θ∗ .
+Fix distinct positive offsets τ1 , . . . , τm . The m × m matrix
+                                                 ∗ 
+                                            e−λj τi 1≤i≤m, 0≤j≤m−1
+
+is nonsingular because distinct real exponentials form a Chebyshev system. Therefore there are
+unique real numbers b0 , . . . , bm−1 such that
+                                            m−1
+                                                            ∗                    ∗
+                                                     bj e−λj τ + am (θ∗ )e−λm τ ,
+                                            X
+               G(τi ) = 0,        G(τ ) =                                              i = 1, . . . , m.
+                                               j=0
+
+A nonzero linear combination of m + 1 distinct real exponentials has at most m real zeros
+counted with multiplicity. Since G has the prescribed m distinct zeros, all of them are simple.
+   For all sufficiently large T , set
+                                                 ∗      ∗
+                             aj (θT ) = bj e−(λm −λj )T ,            j = 0, . . . , m − 1,
+
+using the local section Θ. The uniform spectral gaps make these target coefficients exponentially
+small; the C 1 local section then gives
+
+                                            ∥θT − θ∗ ∥ = O(e−δT )
+
+for some δ > 0. Local Lipschitz continuity of the first m + 1 eigenvalues then gives
+
+                            T λj (θT ) − λ∗j −→ 0,
+                                            
+                                                         0 ≤ j ≤ m.
+
+Consequently, on every bounded τ -interval,
+                                           ∗
+                                        eλm T FθT (T + τ ) −→ G(τ )
+
+in C 1 . Indeed, the first m + 1 modes converge term by term, while the remaining modes vanish
+uniformly together with their first τ -derivatives by the uniform spectral-tail bound and the gap
+above λ∗m .
+    Each simple zero of G therefore persists as a simple zero of the rescaled physical signal, at
+
+                                               ti = T + τi + o(1).
+
+All offsets are positive, so these m zeros lie after the prescribed cutoff T for sufficiently large
+T . For the matching upper bound, apply
+                                                       m−1
+                                                       Y
+                                        Pm (θ) =                (∂t + λℓ (θ)).
+                                                        ℓ=0
+
+This removes the constant and first m − 1 modes. Since am (θ∗ ) ̸= 0, its first surviving term
+has a coefficient bounded away from zero in a sufficiently small neighbourhood. The uniform
+gap above λm and the polynomial spectral-tail bound make the remaining tail smaller than this
+term after a common finite time. Hence Pm (θ)Fθ has a fixed sign there, and m + 1 distinct late
+zeros of Fθ would force a zero of Pm (θ)Fθ by repeated Rolle reduction. Thus there are at most
+m late zeros in the local parameter neighbourhood, and the constructed m are the only late
+zeros there.
+
+                                                            25
+S12.3    Uniform spectral tails and verification for the three-layer family
+We first record the uniform tail estimate used in the necessity and local upper-bound arguments.
+Let K be a compact parameter neighbourhood on which
+
+                              λn (θ) ≥ cnγ ,     |an (θ)| ≤ C(1 + λn (θ))p ,
+
+and suppose the gaps through mode m obey
+
+                          λj+1 (θ) − λj (θ) ≥ δ > 0,        0 ≤ j ≤ m,       θ ∈ K.
+
+For a fixed j ≤ m, put Lj = supθ∈K λj (θ) < ∞. For every fixed integer q ≥ 0 and t0 > 0, the
+growth bound gives
+               X
+           sup     (1 + λn (θ))p+j+q e−(λn (θ)−λj (θ))t ≤ Cj,q,t0 e−δt/2 , t ≥ t0 .  (S12.1)
+          θ∈K n≥j+1
+
+
+Indeed, split each exponential into two equal factors. The first is bounded by e−δt/2 , while the
+second is bounded by
+                                 e−(λn −λj )t0 /2 ≤ eLj t0 /2 e−λn t0 /2 .
+The remaining series converges uniformly because a polynomial     in λn times e−λn t0 /2 is bounded
+by a constant times e−λn t0 /4 , and λn ≥ cnγ . The factor ℓ<j (λℓ − λn ) generated by the j
+                                                             Q
+
+annihilating derivatives is bounded by a constant times (1 + λn )j , uniformly on K. Thus (S12.1)
+gives the common exponential dominance needed in both Rolle arguments.
+    For the rescaled construction, shrink K if necessary so that
+
+                                   λm+1 (θ) − λ∗m ≥ δ/2,          θ ∈ K.
+
+Choose the small neighbourhoods of the prescribed positive offsets inside [0, ∞). For q = 0, 1
+and T ≥ 1, the scaled tail is then bounded by
+                           ∗
+                                X
+                        eλm T        |an (θ)|λn (θ)q e−λn (θ)(T +τ )
+                                 n≥m+1
+                                                X                                              (S12.2)
+                                 ≤ Ce−δT /4         (1 + λn (θ))p+q e−λn (θ)/2 .
+                                               n≥m+1
+
+The last series is uniformly bounded by the same polynomial-growth and Weyl estimate. Hence
+the rescaled tail and its first τ -derivative converge uniformly to zero. This supplies the C 1
+convergence used to transfer the simple zeros of the limiting exponential sum.
+   We now verify these hypotheses for the three-layer physical family used in Supplementary
+Section S11. Fix D1 = 4 and D3 = 1, and write
+
+                  ϑ = (B, h, κ),         D2 = B,         (w1 , w2 , w3 ) = (h, 21 − h, 12 ).
+
+Choose a compact box
+                                 K = [B− , B+ ] × [h− , h+ ] × [κ− , κ+ ]
+around the critical point, with 0 < B− < B+ < ∞, 0 < h− < h+ < 1/2, and 0 < κ− < κ+ < ∞.
+Set
+                         D− = min{4, B− , 1},  D+ = max{4, B+ , 1}.
+The Robin operator is the positive self-adjoint operator associated with the quadratic form
+                  Z 1
+                      Dϑ (x)|u′ (x)|2 dx + κ |u(0)|2 + |u(1)|2 ,   D(aϑ ) = H 1 (0, 1).
+                                                              
+         aϑ [u] =
+                      0
+
+
+                                                    26
+The trace inequality
+                                         ∥u∥2L2 ≤ 2|u(0)|2 + 2∥u′ ∥2L2
+and the min–max principle imply
+
+                                   λ1 (ϑ) ≥ λ∗ := 12 min{D− , κ− } > 0.
+
+Comparison with the Neumann form gives
+
+                                   λn (ϑ) ≥ D− π 2 (n − 1)2 ,           n ≥ 2.
+
+Consequently,
+                        λn (ϑ) ≥ bn2 ,         b := min{λ∗ , D− π 2 /4} > 0,        n ≥ 1.   (S12.3)
+This is the required uniform spectral growth with γ = 2.
+   For the coefficient
+               √       bound, normalize each real eigenfunction by yn (0) = 1 and D1 yn′ (0) = κ,
+and put kn = λn . In a layer of diffusivity D and width w, the scaled state U = (y, Dy ′ /kn )T
+propagates by
+                                            √                         √ 
+                                                         −1/2 sin(k w/ D)
+                                   cos(kn w/ D) √      D           n√
+                  TD (w, kn ) =                                              .
+                                 −D1/2 sin(kn w/ D)       cos(kn w/ D)
+
+Both TD and TD−1 have uniformly bounded operator norm, for example
+                                               q
+                                   −1                        −1
+                        ∥TD ∥2 , ∥TD ∥2 ≤ M := 2 + D+ + D−      .
+                   √
+Since kn ≥ k∗ :=       λ∗ , the initial state obeys
+                                                       p
+                                         ∥Un (0)∥2 ≤    1 + (κ+ /k∗ )2 .
+
+There are at most three layer transfers, so
+                                                                  p
+                       sup sup sup |yn (x; ϑ)| ≤ Y∗ := M 3         1 + (κ+ /k∗ )2 < ∞.       (S12.4)
+                   ϑ∈K n≥1 0≤x≤1
+
+   A uniform lower bound on the eigenfunction norms follows from the fixed right layer. At
+the source,
+                        Un (1/2) = (ξn , ηn )T , ξn2 + ηn2 ≥ M −4 ,
+because the inverse of the two left-layer transfers has norm at most M 2 and ∥Un (0)∥2 ≥ 1. On
+the right half,
+                    yn (1/2 + s) = ξn cos(kn s) + ηn sin(kn s),  0 ≤ s ≤ 12 .
+The smallest eigenvalue of the corresponding Gram matrix is
+                                   1 | sin(kn /2)|  1
+                                     −             ≥ ,                 kn ≥ 4.
+                                   4      2kn       8
+It follows that                          Z 1
+                                                               1
+                               Nn :=           yn (x)2 dx ≥        ,      kn ≥ 4.
+                                          0                   8M 4
+Only finitely many mode indices can have kn < 4, uniformly on K, by (S12.3). For each of
+these finitely many indices, the simple eigenvalue and its left-normalized eigenfunction depend
+continuously on ϑ; Nn is continuous and strictly positive on the compact box. Taking the
+minimum over this finite set gives
+
+                              Nn (ϑ) ≥ N∗ > 0          for every n ≥ 1, ϑ ∈ K.               (S12.5)
+
+                                                        27
+   The physical spectral coefficients have the representation
+                                                                        κ yn (1/2; ϑ)[1 − yn (1; ϑ)]
+          a0 (ϑ) = d∞ (ϑ),        an (ϑ) = −cn (ϑ),          cn (ϑ) =                                .
+                                                                               λn (ϑ)Nn (ϑ)
+Combining (S12.4)–(S12.5) with λn ≥ λ∗ gives the uniform bound
+
+                                     κ+ Y∗ (1 + Y∗ )
+                        |an (ϑ)| ≤                   =: Ca ,          n ≥ 1, ϑ ∈ K.                      (S12.6)
+                                         λ∗ N∗
+
+Thus the abstract coefficient-growth assumption holds with p = 0.
+    Finally, the layer transfer matrices depend smoothly on (B, h, κ, k). The one-dimensional
+Robin Sturm–Liouville eigenvalues are simple; the Lagrange identity gives a nonzero derivative
+of the characteristic function at every eigenvalue. The implicit-function theorem therefore makes
+every fixed λn (ϑ) continuously differentiable locally. The left-normalized eigenfunctions, their
+piecewise norm integrals Nn , and each fixed coefficient cn inherit this regularity. The static
+coefficient d∞ , given by the ratio of the two positive branch resistances, is smooth as well.
+Shrinking K once more gives a common positive lower bound on the finitely many gaps
+
+                                   λj+1 (ϑ) − λj (ϑ),           0 ≤ j ≤ m.
+
+Hence the coefficient map is C 1 , the first m + 1 eigenvalues are locally Lipschitz, and am is
+continuous at the critical point.
+   For the late-triple construction, m = 3 and
+
+                         (a0 , a1 , a2 ) = (d∞ , −c1 , −c2 ),         a3 = −c3 > 0.
+
+The rank-three result of Supplementary Section S11 is unchanged by the two sign reversals.
+Equations (S12.3)–(S12.6) therefore verify every uniform spectral and coefficient hypothesis of
+the spectral-cancellation theorem stated in Section 2 of the main article, on a compact physical
+neighbourhood of the critical three-layer parameter.
+
+
+S13      Two-layer obstruction and the three-layer minimum
+Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal
+interface. After reflection if needed, the diffusivity is D on 0 ≤ x ≤ h and is 1 on h ≤ x ≤ 1,
+where h ∈ [0, 1/2]; in particular, the entire right half 1/2 ≤ x ≤ 1 has diffusivity 1. Let κ be
+the common Robin reactivity. Throughout this section assume
+
+      D ∈ [D− , D+ ],        κ ∈ [κ− , κ+ ],        0 < D− ≤ 1 ≤ D+ < ∞,            0 < κ− < κ+ < ∞.
+
+The branch-resistance formula gives
+                                                           h(1 − 1/D)
+                              d∞ = ∆cap (∞) =                              .
+                                                      1 + 2/κ + h(1/D − 1)
+Put
+                                                    2   1  −1
+                                                                
+                                     S+ = 1 +         +   D−  −1 +.
+                                                   κ− 2
+The denominator lies between 1/2 and S+ , while |1 − D−1 | = |D − 1|/D. Hence the explicit
+choice
+                                            1
+                                    c0 =         >0
+                                          D+ S +
+gives, uniformly for h ∈ [0, 1/2],
+                                               |d∞ | ≥ c0 h|D − 1|.
+
+                                                       28
+This estimate alone is not uniform near the symmetric limits h = 0 and D = 1; the transient
+coefficients must
+              √ vanish at the same rate.
+   Let kn = λn , and define the left-normalized eigenfunction y(x, k) by
+
+                                y(0, k) = 1,        D(0)y ′ (0, k) = κ.
+
+Write q = Dy ′ , p = q/k, and define the terminal characteristic function
+                                                            κ
+                                   F (k) = p(1, k) +          y(1, k).
+                                                            k
+Its positive roots are the Robin eigenfrequencies kn . Let
+                                           Z 1
+                                     Nn =      y(x, kn )2 dx.
+                                                0
+
+Differentiating the Sturm–Liouville equation with respect to λ = k 2 , integrating the Lagrange
+identity, and using the right Robin condition gives
+
+                                                           2Nn
+                                      Fk (kn ) = −                 .
+                                                         y(1, kn )
+
+For completeness, with yλ = ∂λ y and qλ = ∂λ q,
+
+                                       (yqλ − qyλ )′ = −y 2 .
+
+The left-end contribution vanishes because the initial data are independent of λ. At a Robin
+eigenvalue, q(1) = −κy(1), so
+
+                                  y(1) [qλ (1) + κyλ (1)] = −Nn .
+
+Since F = (q + κy)/k, differentiation with respect to k at a root yields the displayed formula.
+
+Lemma S13.1 (Uniform eigenfunction norm and characteristic transversality). On the compact
+parameter set
+                         K = [0, 1/2] × [D− , D+ ] × [κ− , κ+ ],
+there are constants N∗ > 0, Y ∗ < ∞, and k∗ > 0, depending only on D± , κ± , such that for
+every eigenmode and every parameter triple in K,
+                        Z 1
+                   Nn =     yn (x)2 dx ≥ N∗ ,   |yn (1)| ≤ Y ∗ , k n ≥ k∗ .
+                           0
+
+Consequently
+                                                 2Nn      2N∗
+                                 |Fk (kn )| =            ≥ ∗ >0
+                                                |yn (1)|   Y
+uniformly in n and in the parameters.
+
+Proof. In the scaled state variables U = (y, p)T , p = Dy ′ /k, propagation through a constant-
+diffusivity layer of width w is
+                                                        √                        √ 
+                                                                      −1/2 sin(kw/ D)
+                                                 cos(kw/ D)  √      D           √
+       Uout = TD (w, k)Uin ,    TD (w, k) =                                             .
+                                              −D1/2 sin(kw/ D)         cos(kw/ D)
+
+Every such matrix has determinant one. Since D ∈ [D− , D+ ], both TD and TD−1 have operator
+norms bounded by a constant M = M (D− , D+ ), uniformly in w ∈ [0, 1] and real k. The left-half
+
+
+                                                    29
+transfer matrix is the product of at most two such matrices, so its inverse has norm at most
+M 2 . At the source,
+                                         κ T
+                                           
+                             U (0) = 1,       ,    ∥U (0)∥ ≥ 1.
+                                         kn
+It follows that the midpoint state U (1/2) = (an , bn )T satisfies
+
+                                           a2n + b2n ≥ M −4 .
+
+   On the right half D = 1, and therefore, with s = x − 1/2,
+
+                     yn (1/2 + s) = an cos(kn s) + bn sin(kn s),       0 ≤ s ≤ 1/2.
+
+The smallest eigenvalue of the 2 × 2 Gram matrix of cos(ks) and sin(ks) on this interval is
+
+                                      1 | sin(k/2)|  1  1
+                                        −           ≥ − .
+                                      4      2k      4 2k
+Hence, for kn ≥ 4,                 Z 1
+                                                    1                1
+                            Nn ≥        yn (x)2 dx ≥ (a2n + b2n ) ≥    4
+                                                                         .
+                                    1/2             8               8M
+   It remains to control the finitely many low modes uniformly. The quadratic-form comparison
+with the Neumann Laplacian gives λn ≥ D− π 2 (n − 1)2 for n ≥ 2. For the first mode, the Robin
+quadratic form gives a separate uniform positive lower bound: since
+
+                                     ∥u∥2L2 ≤ 2|u(0)|2 + 2∥u′ ∥2L2 ,
+
+we have
+                                   λ1 ≥ λ∗ := 12 min{D− , κ− } > 0.
+Thus only a fixed finite number of indices can have kn < 4. For each such index, the simple
+Robin eigenvalue and its left-normalized eigenfunction depend continuously on (h, D, κ) ∈ K.
+The function Nn is continuous and strictly positive on this compact set. Its minimum over
+the finite set of low indices and K is therefore strictly positive. Combining this minimum with
+1/(8M 4 ) gives N∗ > 0.
+   Combining the first-mode bound with Neumann comparison for n ≥ 2 gives
+                                                p        p
+                                kn ≥ k∗ := min{ λ∗ , π D− } > 0.
+
+The full-interval transfer matrix
+                               p is a product of at most three uniformly bounded scaled layer
+matrices. Since ∥(1, κ/kn )∥ ≤ 1 + (κ+ /k∗ )2 , it follows that
+
+                              |yn (1)| ≤ M 3 1 + (κ+ /k∗ )2 =: Y ∗ .
+                                            p
+
+
+The asserted uniform bound on |Fk (kn )| now follows from the Lagrange identity in (13.1).
+
+   For an explicit uniform matrix bound, the Frobenius norm gives
+                            p                              q
+                                         −1                          −1
+              ∥TD (w, k)∥2 ≤ 2 + D + D ≤ M,           M := 2 + D+ + D−  ,
+
+and M ≥ 2. The same bound applies to the inverse. The min–max principle, applied to the
+Robin form and the Neumann eigenfunctions, gives the two-sided uniform growth estimate
+
+                                                            D− π 2
+                                                                  
+                    2                  2
+                 bn ≤ λn (h, D, κ) ≤ Bn ,     b := min λ∗ ,          >0
+                                                              4
+
+
+                                                   30
+for constants b, B > 0 depending only on D± , κ± . For n = 1 the lower bound is the Robin-form
+estimate above; for n ≥ 2 it follows from λn ≥ D− π 2 (n − 1)2 ≥ D− π 2 n2 /4. The upper bound
+follows from the trace inequality
+
+                              |u(0)|2 + |u(1)|2 ≤ η∥u′ ∥2L2 + Cη ∥u∥2L2
+
+with fixed η > 0, followed by min–max. In particular, kn ≍ n uniformly.
+    The parameter-derivative estimate can now be made explicit at the level needed for the
+residue. The left-half transfer matrix is
+
+                              ML (k, h, D) = T1 (1/2 − h, k) TD (h, k),
+
+and the full transfer matrix is
+
+                               M (k, h, D) = T1 (1/2, k) ML (k, h, D).
+
+Every fixed mixed derivative                                                                    r
+                            √ of these matrices with respect to k, h, D is bounded by C(1 + k) ;
+differentiating a phase kw/ D only introduces a fixed power of k, while D stays in [D− , D+ ].
+The same is true of the characteristic function F and all derivatives entering its second implicit
+derivative. Writing α, β ∈ {h, D}, one has
+
+                       Fα                     Fαβ + Fkα ∂β kn + Fkβ ∂α kn + Fkk ∂α kn ∂β kn
+           ∂α kn = −      ,    ∂αβ kn = −                                                   ,
+                       Fk                                         Fk
+
+with all derivatives evaluated at k = kn . The uniform lower bound on |Fk |, together with kn ≍ n,
+therefore gives polynomial-in-n bounds for these derivatives. The same transfer formulas give
+polynomial bounds for the corresponding derivatives of yn (1/2) and yn (1). Finally, let yD,n
+and y1,n denote the restrictions of the same left-normalized eigenfunction to the intervals with
+diffusivities D and 1, respectively. Then
+                                      Z h                   Z 1
+                                                   2
+                              Nn =          yD,n (x) dx +         y1,n (x)2 dx
+                                       0                     h
+
+has the same bounds after differentiating under the integral and including the two endpoint
+terms at x = h by the Leibniz rule. Since Nn ≥ N∗ and λn ≥ b > 0, the quotient rule applied
+to
+                                       κ yn (1/2) [1 − yn (1)]
+                                 cn =
+                                               λ n Nn
+proves that there are C, P > 0, depending only on D± , κ± , for which
+
+                        |∂h ∂D cn (h, D, κ)| ≤ C(1 + n)P ,           (h, D, κ) ∈ K.
+
+At h = 0 the layer of width h disappears and the medium is homogeneous; at D = 1 the two
+materials coincide and the medium is again homogeneous. In either case reflection symmetry
+about the midpoint makes each eigenfunction either even or odd about x = 1/2. For an even
+mode the left normalization gives yn (1) = yn (0) = 1, while for an odd mode yn (1/2) = 0. The
+residue formula therefore gives cn = 0 mode by mode. Integrating the mixed derivative over
+the rectangle with corners (0, 1), (h, 1), (0, D), and (h, D) therefore gives
+
+                                  |cn (h, D, κ)| ≤ C(1 + n)P h|D − 1|.
+
+The Weyl/min–max estimate supplies a uniform quadratic spectral lower bound
+
+                                                λn ≥ bn2
+
+
+                                                    31
+for some b > 0 on the compact parameter set. It follows that
+
+                           |∆cap (t) − d∞ |   CX              2
+                                            ≤    (1 + n)P e−bn t −→ 0
+                                |d∞ |         c0
+                                                  n≥1
+
+uniformly over all non-symmetric samples, including sequences with h → 0 or D → 1. Choose
+T0 so that the right-hand side is smaller than one for t ≥ T0 . Then ∆cap (t) has the sign of d∞
+for every t ≥ T0 , with the same T0 for the whole compact parameter set. At the symmetric
+limits h = 0 or D = 1, the two sides are identical and ∆cap ≡ 0.
+    Therefore no sequence in this compact two-layer class can move a physical capture-order
+reversal to arbitrarily late time. The three-layer construction in the main text produces three
+simple reversals after any prescribed cutoff. Three layers are consequently minimal for ar-
+bitrarily late triple reversals within the stated midpoint-source, equal-Robin, ideal-interface,
+compact-positive parameter class.
+
+
+S14      Physical zeros and auxiliary filtered zeros
+All physical crossing counts in the main text are zeros of ∆cap = AL − AR . The auxiliary
+functions
+                       J = (∂t + λ1 )∆cap ,  W = eλ2 t (∂t + λ1 )∂t ∆cap
+serve as spectral diagnostics for the physical crossing analysis. The filtered quantities can have
+late zeros while ∆cap remains positive; such zeros are auxiliary and do not contribute to the
+physical crossing count.
+
+
+S15      Parameter sensitivity and crossing-time stability
+This section records the analytic response derivatives with respect to the two Robin reactivities,
+the three layer diffusivities, the interface position, and the resulting simple crossing times. The
+formulas are exact; the separate Q1 interval certificate remains the source of the explicit six-
+dimensional crossing-count box.
+
+S15.1     Boundary-local-time normalization
+Let Xt be the conservative reflected diffusion associated with
+                                            Z 1
+                                E0 (u, v) =     D(x)u′ (x)v ′ (x) dx
+                                              0
+
+on L2 (0, 1). Normalize the boundary local times LL , LR to have Revuz measures δ0 , δ1 , respec-
+tively, relative to Lebesgue measure. The Robin Feynman–Kac functional
+
+                                       exp[−κL LL       R
+                                                t − κR Lt ]
+
+then has quadratic form
+
+                         Eκ (u, v) = E0 (u, v) + κL u(0)v(0) + κR u(1)v(1).
+
+Integration by parts gives exactly
+
+                         D(0)u′ (0) = κL u(0),         D(1)u′ (1) = −κR u(1).
+
+Thus the exponential-threshold representation uses the same Robin coefficients as the boundary-
+flux law.
+
+                                                  32
+S15.2    All-order reactivity derivatives
+Fix the left reactivity and let TL be the left killing time when the right wall is reflecting. Set
+                                   YR (t) = LR
+                                             t∧TL ,         ZR = LR
+                                                                  TL .
+
+Conditioning on the reflected path and the left threshold gives
+               AR (t; κR ) = E[1 − e−κR YR (t) ],        AL (t; κR ) = E[1{TL ≤t} e−κR ZR ].
+Consequently, for every integer n ≥ 1,
+                            n                                               o
+                                        n −κR ZR
+      ∂κnR ∆cap (t) = (−1)n E[1{TL ≤t} ZR e      ] + E[YR (t)n e−κR YR (t) ] < 0 for odd n,
+
+with the sign alternating for even n. In particular,
+                                   ∂κR ∆cap < 0,         ∂κ2R ∆cap > 0.
+The uniform derivative bound is
+                                                                    n
+                                                                n
+                                     |∂κnR ∆cap (t)| ≤ 2                  .
+                                                               eκR
+
+   The symmetric construction fixes the right wall and lets TR be the right killing time when
+the left wall is reflecting. With
+                                   YL (t) = LL
+                                             t∧TR ,         ZL = LL
+                                                                  TR ,
+
+one obtains
+                                     n                                                  o
+              ∂κnL ∆cap (t) = (−1)n+1 E[1{TR ≤t} ZLn e−κL ZL ] + E[YL (t)n e−κL YL (t) ] .
+
+Hence ∂κL ∆cap > 0, and                                             n
+                                                                n
+                                     |∂κnL ∆cap (t)| ≤ 2                  .
+                                                               eκL
+   For a reactivity perturbation κi 7→ κi + δi , let κi,min = min(κi , κi + δi ). The order-N Taylor
+remainder satisfies
+                                                             N
+                                          2|δi |N
+                                                   
+                                     (i)                N
+                                 |RN | ≤                        .
+                                            N!       eκi,min
+                   N for the right reactivity and (−1)N +1 δ N for the left reactivity. These are
+Its sign is (−1)N δR                                        L
+signed, uniform Taylor enclosures on the full positive reactivity axis.
+
+S15.3    Two-sided Laplace measures and root motion
+The same local-time representation gives dual positive-measure identities:
+
+                         1 + ∆cap (t) = E[e−κR YR (t) ] + E[1{TL ≤t} e−κR ZR ],
+                         1 − ∆cap (t) = E[e−κL YL (t) ] + E[1{TR ≤t} e−κL ZL ].
+
+Thus 1 + ∆cap and 1 − ∆cap are Laplace transforms of finite positive measures in κR and κL ,
+respectively. Define their exponentially tilted local-time means by
+                                   E[YR (t)e−κR YR (t) ] + E[1{TL ≤t} ZR e−κR ZR ]
+                      ER [XR ] =                                                   ,
+                                                   1 + ∆cap (t)
+                                   E[YL (t)e−κL YL (t) ] + E[1{TR ≤t} ZL e−κL ZL ]
+                      EL [XL ] =                                                   .
+                                                   1 − ∆cap (t)
+
+                                                    33
+They give the exact first-derivative identities
+
+              −∂κR ∆cap = (1 + ∆cap )ER [XR ],             ∂κL ∆cap = (1 − ∆cap )EL [XL ].
+
+Their logarithmic curvatures are tilted local-time variances:
+
+         ∂κ2R log(1 + ∆cap ) = VarκR (XR ) > 0,            ∂κ2L log(1 − ∆cap ) = VarκL (XL ) > 0.
+
+In particular, the reactivity response is strictly log-convex on each coordinate axis.
+    At a simple crossing τ , the implicit-function formula is
+
+                                                     ∂κi ∆cap (τ )
+                                        ∂κi τ = −                  .
+                                                     ∂t ∆cap (τ )
+
+The exact signs are therefore
+
+                                                         κL κR
+                            τ1 (early downward crossing) > 0 < 0
+                              τ2 (late upward crossing)  <0 >0
+
+whenever the one–two crossing branch exists. More precisely, at a physical crossing the tilted
+local-time means give
+
+                                     ER [XR ]                           EL [XL ]
+                          ∂κR τ =                ,        ∂κL τ = −                 .
+                                    ∂t ∆cap (τ )                       ∂t ∆cap (τ )
+
+For a two-wall perturbation κ(s) = κ0 + s(δL , δR ), if
+
+                                    |∂t ∆cap (τ (s); κ(s))| ≥ m > 0,
+
+then                                                                         
+                                               2           |δL |   |δR |
+                            |τ (1) − τ (0)| ≤                    +                .
+                                              em          κL,min κR,min
+   For the benchmark with κL = 4, varying the right reactivity over
+
+                                     κR ∈ [4 − 10−12 , 4 + 10−12 ]
+
+has the uniform crossing-slope enclosure
+
+               −0.802618 < ∂t ∆cap (t; κR ) < −0.802333,                 0.064 ≤ t ≤ 0.0642.
+
+The local-time derivative bound gives a root Lipschitz constant below 0.229257. Combining it
+with the benchmark root bracket yields the outward-rounded enclosure
+
+                       0.064111054441320 < τ1 (κR ) < 0.064111054441790
+
+throughout the entire 10−12 interval. This sharpens the first-crossing location without recom-
+puting spectral roots or interval panels.
+
+
+
+
+                                                     34
+S16      Static-tie geometry and multiparameter escape
+Write
+                                                               RR − RL
+                              S = RL + RR ,             d∞ =           ,
+                                                                  S
+where
+                               1   z   1/2 − z                         1   1
+                       RL =      +   +         ,               RR =      +   .
+                              κL D1      D2                           κR 2D3
+The full six-coordinate gradient is
+
+                               2RR z              2RR (1/2 − z)
+                      ∂D1 d∞ =         , ∂D2 d∞ =               ,
+                               D12 S 2               D22 S 2
+                                  RL              2RR (1/D2 − 1/D1 )
+                      ∂D3 d∞ = − 2 2 ,    ∂z d∞ =                    ,
+                                D3 S                      S2
+                               2RR                  2RL
+                      ∂κL d∞ = 2 2 ,     ∂κR d∞ = − 2 2 .
+                               κL S                κR S
+
+At the equal-resistance benchmark, this gives the verified normal vector
+                                                                          
+                                              1 128 1 66 1    1
+                          ∇d∞ (θ0 ) =           ,   ,− , , ,−                  .
+                                            2475 99   3 25 24 24
+
+The exact nonlinear normal coordinate ν = d∞ can be used with ξ = (D1 , D2 , D3 , z, κL ).
+Solving for the right reactivity gives
+
+                                                         1 −1
+                                                           
+                                                  1+ν
+                               κR (ξ, ν) = RL (ξ)     −       ,
+                                                  1−ν   2D3
+
+whenever the denominator is positive. At ν = 0, this parameterizes the five-dimensional static-
+tie hypersurface. At the benchmark,
+                                                                      
+                                                  8 1024        1584
+                     ∂ν κR = −24,     ∇ ξ κR =      ,     , −8,      ,1 ,
+                                                 825 33          25
+
+in the coordinate order (D1 , D2 , D3 , z, κL ).
+    If the first spectral coefficient and eigenvalue have expansions
+
+                   a1 (ν) = a0 + aν ν + O(ν 2 ),        λ1 (ν) = λ0 + λν ν + O(ν 2 ),
+
+and λ2 (θ0 ) > 2λ1 (θ0 ), the late crossing has the two-term expansion
+
+                                            1      a0 λν         a0
+                                 t2 (ν) =      log     − 2 ν log
+                                            λ0      ν    λ0      ν
+                                                aν
+                                            +        ν + o(ν).
+                                               λ0 a0
+
+The leading logarithmic term is the path-independent normal-coordinate law; the next terms
+encode the first spectral response along the chosen transverse path.
+
+
+
+
+                                                   35
+S17       Principal eigenvalue and physical spectral sensitivities
+For fixed interface position z, the Robin operator is associated with the affine quadratic form
+                                      3
+                                      X           Z
+                        qθ [u, v] =         Di            u′ v ′ dx + κL u(0)v(0) + κR u(1)v(1)
+                                      i=1            Ii
+
+
+on the common domain H 1 (0, 1). The Rayleigh infimum therefore makes the principal eigenvalue
+jointly concave in (D1 , D2 , D3 , κL , κR ), and the Hellmann–Feynman identities give
+                                            Z
+                              ∂Di λ1 =            |ϕ′1 (x)|2 dx > 0,
+                                             Ii
+                              ∂κL λ1 = ϕ1 (0)2 > 0,                    ∂κR λ1 = ϕ1 (1)2 > 0.
+
+For a direction v = (v1 , v2 , v3 , vL , vR ), set
+                                      3
+                                      X          Z
+                       Vv [u, w] =          vi         u′ w′ dx + vL u(0)w(0) + vR u(1)w(1).
+                                      i=1         Ii
+
+The second derivative is
+                                                              X |Vv [ϕm , ϕ1 ]|2
+                                   D2 λ1 [v, v] = 2                                  ≤ 0.
+                                                                       λ1 − λm
+                                                             m≥2
+
+
+Thus the principal decay rate increases in each of the five affine form parameters and is jointly
+concave in them at fixed z.
+   For the physical capture difference, write
+                                                   X
+                            ∆cap (t; θ) = d∞ (θ) −    an (θ)e−λn (θ)t ,
+                                                                       n≥1
+
+where
+                                            ϕn (x0 ; θ)
+                              an (θ) =                  [κL ϕn (0; θ) − κR ϕn (1; θ)] .
+                                             λn (θ)
+For an affine form coordinate α ∈ {D1 , D2 , D3 , κL , κR }, the eigenpair derivatives are
+                                                                             X Vα [ϕm , ϕn ]
+                          ∂α λn = Vα [ϕn , ϕn ],               ∂α ϕn =                         ϕm ,
+                                                                                    λn − λm
+                                                                             m̸=n
+
+with the local phase convention ⟨ϕn , ∂α ϕn ⟩ = 0. Differentiating the modal amplitude and the
+physical response gives
+
+                    (∂α ϕn (x0 ))Bn + ϕn (x0 )∂α Bn ∂α λn
+          ∂α an =                                  −      an ,                      Bn = κL ϕn (0) − κR ϕn (1),
+                                  λn                 λn
+and
+                                                             X
+                             ∂α ∆cap = ∂α d∞ −                    [∂α an − t an ∂α λn ] e−λn t .
+                                                            n≥1
+
+Consequently, every simple physical crossing has the exact parameter derivative
+
+                                                               ∂α ∆cap (τ ; θ)
+                                                  ∂α τ = −                     .
+                                                               ∂t ∆cap (τ ; θ)
+
+                                                                  36
+   For the moving interface, let
+                                   Ju (z) = D1 u′ (z−) = D2 u′ (z+)
+be the continuous transmission flux. The independently checked shape formula is
+                                                 
+                                           1    1
+                                 ∂z λn =     −      Jϕn (z)2 .
+                                           D2 D1
+
+The same flux convention gives the resolvent and heat-kernel variations
+                                               
+                                         1    1
+                   ∂z Gθ (s; x, y) = −     −      JGθ (s;x,·) (z)JGθ (s;·,y) (z),
+                                         D2 D1
+and
+                                                      Z t
+                                           1   1
+                 ∂z Kθ (t; x, y) = −         −                 JKθ (t−s;x,·) (z)JKθ (s;·,y) (z) ds.
+                                           D2 D1           0
+
+For a layer diffusivity,
+                                           Z tZ
+                   ∂Dj Kθ (t; x, y) = −              ∂ξ Kθ (t − s; x, ξ)∂ξ Kθ (s; ξ, y) dξ ds.
+                                            0   Ij
+
+For a diffusivity direction v = (v1 , v2 , v3 ), with Vv [u, w] = j vj Ij u′ w′ dx, the second semi-
+                                                                     P      R
+
+group variation is
+                             Z
+                  2 −tHθ
+                Dv e      =2               e−(t−s2 )Hθ Vv e−(s2 −s1 )Hθ Vv e−s1 Hθ ds1 ds2 ,
+                                0<s1 <s2 <t
+
+where Vv denotes the form perturbation associated with the bilinear form above, and the
+products are interpreted weakly. The interface coordinate is handled by differentiating the
+transmission-flux formula or the transfer matrices, rather than treating the moving interface as
+an affine form perturbation.
+    Integrating the boundary flux gives the corresponding exact derivatives of AL , AR . The in-
+terface derivative is expressed through the common flux, rather than a single one-sided derivative
+trace.
+    The Duhamel formulas are signed response identities, giving exact parameter derivatives for
+D1 , D2 , D3 , z. These derivatives provide the quantitative sensitivity description of the material
+and interface coordinates.
+
+S17.1     Status of the six-coordinate continuation
+The explicit Q1 crossing-count theorem in this paper is supported by its own continuous-box
+interval certificate. The response-derivative identities above provide the analytic sensitivity
+layer for further parameter continuation. The compact-curvature persistence formula provides
+an analytic route to quantitative continuation once its finite derivative bound Mη is enclosed.
+The explicit Q1 domain in this paper remains the continuous-box interval-certified parameter
+set.
+
+
+S18      Certified one-dimensional right-wall reactivity transition
+This section supplies the interval proof for the one-dimensional transition stated in the main
+text. Fix
+                                                              
+                          1                              25 4 1             1
+     (D1 , D2 , D3 ) = 25, , 1 ,     (w1 , w2 , w3 ) =     , ,     ,  x0 = ,       κL = 4,
+                          4                              66 33 2            2
+
+                                                         37
+and vary only
+                                     κR ∈ [4 − 10−12 , 4 + 10−12 ].
+Write
+                               ∆cap (t; κR ) = AL (t; κR ) − AR (t; κR ).
+
+Static imbalance and the early-time sign
+The branch resistances, including the Robin wall resistances, are
+                           1   w1   w2  3                              1   w3    1  1
+                  RL =       +    +    = ,                   RR =        +    =    + .
+                          κL D1 D2      4                             κR D 3    κR 2
+The zero-frequency splitting probabilities give
+
+                                                             RR − R L   4 − κR
+                        d∞ (κR ) := ∆cap (∞; κR ) =                   =         .
+                                                             RR + RL    4 + 5κR
+
+The optical endpoint lengths are dL = 7/22 and dR = 1/2. Since dL < dR , the short-time
+optical estimate gives
+                                 ∆cap (t; κR ) > 0 (t ↓ 0)
+uniformly on the parameter interval.
+
+One positive lobe of the filtered derivative ratio
+Use the tilted CDFs FX , FT , their densities fX = FX′ , fT = FT′ , and logarithmic derivatives
+
+                               hX = (log FX )′ ,                hT = (log FT )′
+
+from the reverse-hazard analysis in Sections S4–S5. Put
+
+             a = L1 ,     b = R1 ,         c = λ2 ,          α = c − a > 0,          β = b − c > 0,
+
+and define
+
+ N (t) = fT (t) − αFT (t) = FT (t)(hT (t) − α),              D(t) = fX (t) + βFX (t) = FX (t)(hX (t) + β).
+
+The exact first-mode factorization is
+                                                      N (t)
+                                 rκR (t) = CκR              ,       CκR > 0.
+                                                      D(t)
+The denominator certificate gives D(t) > 0. The reused independent-wall certificate on
+
+                                     (κL , κR ) ∈ [3.99999, 4.00001]2
+
+establishes h′T (t) < h′X (t) ≤ 0 for every t > 0; the present one-dimensional interval lies inside
+this box. Hence hT is strictly decreasing from +∞ to 0.
+    The signed-response endpoint certificate gives
+
+             N (0.106) ∈ [−0.0221786623273409555, −0.0221786623261300688] < 0
+
+uniformly in κR . Since N = FT (hT − α), the strict decrease of hT shows that N has exactly
+one positive zero t⋆ < 0.106. Thus rκR is positive on (0, t⋆ ) and negative for t > t⋆ .
+    For 0 < t ≤ 0.0015, we derive the endpoint estimates from the uniform saddle bounds in
+Supplementary Section S18.1. For W ∈ {X, T }, write
+                                       2                                      7          1
+                  FW (t) = CW ect−dW /(4t) t−1/2 JW (t),               dX =      ,   dT = ,
+                                                                              22         2
+
+                                                        38
+              ′ /J , x
+and put jW = JW   W    W = dW /(2t). The certified estimates are
+                                                             ′′
+                                                            JW
+                                           40    80                270
+                                |jW | <        =    ,           <       .
+                                          xW t   dW         JW    xW t2
+Differentiating the saddle representation gives
+                        d2                                 d2
+                                                                                 ′′
+                                                                                 JW
+                                                                                            
+                              1                                       1
+                hW = c + W2 −    + jW ,             h′W = − W3 +         +              2
+                                                                                     − jW       .
+                        4t    2t                            2t       2t2         JW
+Since
+                          d2T − d2X    9                     80   80
+                                    =     > 0.037,              +    < 412,
+                              4       242                    dT   dX
+we obtain
+                                                      0.037
+                                          hT − hX >         − 412.
+                                                        t2
+Moreover c − α = a > 0, so
+                                                  1    1        0.06
+                                hT − α > a +         −   − 160 > 2 ,
+                                                 16t2 2t         t
+where the last inequality follows from
+                              0.0025   1
+                                 2
+                                     −    − 160 > 0        (0 < t ≤ 0.0015).
+                                t      2t
+Finally, xT = 1/(4t) gives
+                                          JT′′         1080
+                                               − jT2 <      + 25600.
+                                          JT             t
+Consequently
+                                      1   1    1080            0.128
+                          h′T > −       +    −      − 25600 > − 3 ,
+                                     8t3 2t2     t               t
+because
+                    0.003 + 0.5t − 1080t2 − 25600t3 > 0           (0 < t ≤ 0.0015).
+Consequently,
+                                                     h′T       h′X
+                              (log rκR )′ = hT − hX +      −
+                                                   hT − α hX + β
+                                       0.037          0.128
+                                     > 2 − 412 −             > 0.
+                                         t             0.06t
+Thus rκR increases strictly from zero at the origin.
+   On [0.0015, 0.106], the outward-rounded contour calculation covers 715 contiguous time
+panels in 12 blocks, using degree-six time Taylor enclosures and the full κR interval in the
+transfer factors. For
+                                                                                 Q(t)
+                     Q(t) = N ′ (t)D(t) − N (t)D′ (t),        rκ′ R (t) = CκR          ,
+                                                                                 D(t)2
+the certificate establishes
+                        Q(t) > 0,                      0.0015 ≤ t ≤ 0.030,
+                        Q′ (t) < 0 at every zero of Q, 0.030 ≤ t ≤ 0.039,
+                        Q(t) < 0,                      0.039 ≤ t ≤ 0.106.
+The minimum outward-rounded shape margin is
+                                     Mmin > 0.7787680745828568.
+Together with N (0.106) < 0 and the monotonicity of hT , this proves that rκR has exactly one
+positive lobe and one nondegenerate maximum.
+
+                                                     39
+At most two physical crossings
+Define the physical first-mode filters
+
+                                                 A′L                         A′R
+                                 GL = AL +           ,        GR = AR +          ,
+                                                 λ1                          λ1
+where λ1 is the first full eigenvalue. The exact first-mode identity and its derivative are
+              d  λ1 t     
+                 e ∆cap (t) = λ1 eλ1 t (GL − GR ),                 (GL − GR )′ = GL′ (1 − rκR ).
+              dt
+The denominator certificate gives GL′ > 0. The filtered ratio increases strictly from zero to its
+unique nondegenerate maximum and then decreases strictly to zero at t⋆ , remaining negative
+afterwards. Hence the level equation rκR = 1 has at most two positive-time roots counted
+with multiplicity: two simple roots when the maximum exceeds one, one double root when the
+maximum equals one, and no roots when the maximum is below one.
+    Set
+                         F (t) = eλ1 t ∆cap (t), H(t) = GL (t) − GR (t).
+The first-mode identities give
+
+                        F ′ (t) = λ1 eλ1 t H(t),         H ′ (t) = GL′ (t)(1 − rκR (t)).
+
+Since ∆cap (0) = 0 and H(0) = 0, we also have F (0) = F ′ (0) = 0. Suppose that the positive-time
+zeros of ∆cap have total multiplicity m, counting any finite selection if necessary. Multiplication
+by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to
+F together with its double zero at the origin, gives at least m positive zeros of F ′ , hence of
+H, counted with multiplicity. Applying generalized Rolle to these zeros of H, together with
+H(0) = 0, gives at least m positive zeros of H ′ . Since GL′ > 0, these are zeros of 1 − rκR , counted
+with multiplicity. The two-root multiplicity bound for rκR = 1 therefore yields
+                       X
+                                      multt (∆cap ) ≤ 2,        κR ∈ [4 − 10−12 , 4 + 10−12 ].
+                t>0: ∆cap (t;κR )=0
+
+
+The certified first crossing is simple, so this multiplicity bound excludes every additional tan-
+gency and proves that all positive-time zeros are simple.
+
+The first crossing and the late-time tail
+The direct cumulative-response enclosure gives
+
+       ∆cap (t) > 0   (0.06405 ≤ t ≤ 0.06410),                ∆cap (t) < 0     (0.06415 ≤ t ≤ 0.06420),
+
+and
+                −0.802618 < ∆′cap (t; κR ) < −0.802333                (0.064 ≤ t ≤ 0.0642).
+Thus the first zero is simple and lies in (0.06410, 0.06415). The local-time sensitivity theorem
+sharpens the uniform enclosure to
+
+                        0.064111054441320 < τ1 (κR ) < 0.064111054441790.
+
+The point enclosure at t = 0.07 is
+
+                 −0.004674208940305 < ∆cap (0.07; κR ) < −0.004674206015766.
+
+
+
+                                                         40
+   For the late-time estimate, the first two spectral rates and the first modal coefficient satisfy
+            5.8515341638391819 < λ1 < 5.8515341638400720,
+          0.08360011800638229 < a1 < 0.08360011800703829,
+                               λ2 > 15.80112306464437,            R1 > 20.95679720078023.
+For n ≥ 4, the Neumann min–max comparison gives
+                                      π2
+                                  λn ≥   (n − 1)2 > 2.4(n − 1)2 ,
+                                       4
+and the one-dimensional trace estimate gives
+                                       4 + κR       p
+                               |an | ≤        (1 + 4 λn ) < 15.
+                                         λn
+The first-mode contribution to ∆′cap (1) exceeds 0.0014066551398, while the absolute higher-
+mode tail is below 0.00003292529385. Hence
+        ∆′cap (t; κR ) > 0.0013737298459     (t ≥ 1),      ∆cap (1; κR ) < −0.0002383132619.
+
+Crossing count and logarithmic escape
+If κR < 4, then d∞ (κR ) > 0. Since ∆cap (1; κR ) < 0 and ∆′cap (t; κR ) > 0 for t ≥ 1, there
+is exactly one simple second crossing t2 > 1. Together with the first crossing and the global
+two-zero bound, this gives exactly two positive-time crossings.
+    If κR ≥ 4, then d∞ (κR ) ≤ 0. Strict late-time monotonicity excludes a late crossing. A
+second crossing between 0.07 and 1 would require two additional crossings to return to the
+negative value at t = 1, contradicting the global two-zero bound. Thus only the first crossing
+remains. We conclude
+                                           (
+                                            2, 4 − 10−12 ≤ κR < 4,
+                            Ncross (κR ) =
+                                            1, 4 ≤ κR ≤ 4 + 10−12 .
+The first crossing has negative derivative, and the second crossing, when present, has positive
+derivative. All positive-time zeros are simple.
+    As κR ↑ 4 from below, the second crossing obeys
+                                                           
+                                           1         24a1,0
+                               t2 (κR ) =      log            + o(1),
+                                          λ1,0       4 − κR
+where λ1,0 = λ1 (4) and a1,0 = a1 (4). This follows from
+                                             4 − κR
+                                d∞ (κR ) =          + O((4 − κR )2 )
+                                               24
+and the late modal expansion
+                    ∆cap (t; κR ) = d∞ (κR ) − a1 (κR )e−λ1 (κR )t + O(e−λ2 (κR )t ).
+
+Reproducibility record
+The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arith-
+metic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail.
+It covers 715 time panels and records the exact input, six source programs, six native out-
+puts, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The
+one-dimensional certificate and its provenance are archived in the public repository at the im-
+mutable proof-closure commit: full interval proof and provenance. The six source programs,
+exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived
+with their exact hashes.
+
+                                                   41
+S18.1     Uniform independent two-wall parameter box
+Keep the layer widths, diffusivities, and release point fixed at
+                                                                    
+                              25 4 1                               1                       1
+          (w1 , w2 , w3 ) =     , ,     ,     (D1 , D2 , D3 ) = 25, , 1 ,              x0 = .
+                              66 33 2                              4                       2
+
+The corresponding optical lengths are 5/66, 8/33, 1/2. Let the two reactive-wall parameters
+vary independently over
+                               (κL , κR ) ∈ [3.99999, 4.00001]2 .
+For each pair, let FX , FT be the two tilted suffix CDFs, set
+
+                                 hX = (log FX )′ ,         hT = (log FT )′ ,
+
+and use c = λ2 , a = L1 , and b = R1 for that geometry. We prove
+
+                                       h′T (t) < h′X (t)        (t > 0)
+
+uniformly over the full product rectangle.
+
+Uniform spectral ordering and the positive-delay decomposition. For i ≥ 2, let Li
+and Ri denote the left and right half-interval eigenvalues. The right Robin phase equation gives
+                                                  p
+                                    (2i − 1)π < Ri < 2iπ.
+
+The unwrapped left phase can be written
+                          8k                                              5k         κ 
+                                                                                       L
+               θL (k) =      + arglift (cos v + 10 i sin v) ,        v=      − arctan     .
+                          33                                              66          5k
+The scalar product of (cos v, sin v) and (cos v, 10 sin v) is strictly positive, so the lifted argument
+differs from v by less than π/2 in absolute value. It follows that, for i ≥ 3,
+                                                                  
+                                    p        7iπ π               1
+                                θL ( Ri ) <       + < i−             π.
+                                             11      2           2
+
+The left phase is strictly increasing and its i-th crossing is (i − 12 )π. For i = 2, the interval
+                   √               √                     √        √
+phase enclosure at 110 gives θL ( 110) < 3π/2, while R2 < 110. Thus
+
+                                           Ri < Li ,        i ≥ 2.
+
+The first-mode enclosures retain
+                                          λ1 < a < c < b < λ 3 .
+    For each i ≥ 2, the first left mode and the first i right modes give an (i + 1)-dimensional
+trial space for the full operator. The min–max principle therefore yields
+
+                                          λi+1 ≤ Ri ,        i ≥ 2.
+
+Consequently, each factor in the delay quotient has the probability-mixture representation
+                                                         
+                           1 + s/Ri     λi+1         λi+1     λi+1
+                                     =       + 1−                    .
+                         1 + s/λi+1      Ri           Ri    s + λi+1
+It is the Laplace transform of Bi Ei , where
+                                                 λi+1
+                             P(Bi = 1) = 1 −          ,         Ei ∼ Exp(λi+1 ),
+                                                  Ri
+
+                                                     42
+with independent factors. Each atom–exponential mixture has a log-concave CDF 1 − qe−ωt
+on t ≥ 0. The convex generalized-inverse representation and the Prékopa marginal theorem
+preserve log-concavity under summation; quadratic eigenvalue growth permits passage to the
+infinite sum. Hence FX is log-concave and hX is decreasing. The ordered delay factors give an
+independent nonnegative Z with
+                                           d
+                                        T = X + Z.
+Conditioning on Z then gives hT (t) ≥ hX (t), the reverse-hazard ordering used in the pivot
+estimate.
+
+Uniform short-time estimate. The saddle representation
+                                             2                                    7          1
+                 FW (t) = CW ect−dW /(4t) t−1/2 JW (t),                    dX =      ,   dT = ,
+                                                                                  22         2
+has a normalized analytic transfer factor satisfying
+
+                                     A(q)       8
+                                          −1 <      ,                    Re q ≥ 50,
+                                     A∞        Re q
+
+uniformly over the two-wall rectangle. The Gaussian and Cauchy derivative estimates give
+                          ′
+                         JW                       ′′
+                                                 JW
+                             40                       270                       dW
+                            < ,                      < 2,                  x=       > 100.
+                         JW  xt                  JW   xt                         2t
+
+The common 1/(2t2 ) terms cancel in the difference of logarithmic curvatures. The resulting
+endpoint estimate is
+                                          0.067
+                       h′X (t) − h′T (t) > 3 ,     0 < t ≤ 0.0015.
+                                            t
+
+Six compact time blocks. On [0.0015, 0.070], the two geometries were independently en-
+closed with 256-bit MPFI arithmetic. Each time cell uses a fifth-degree Taylor enclosure, a fixed
+contour for each geometry, and the full interval [3.99999, 4.00001] at every occurrence of each
+wall parameter. The table reports the maximum outward upper bound for h′T − h′X over all
+cells in the indicated block:
+                      time interval QX             QT        upper bound for h′T − h′X
+                     [0.0015, 0.002] 91            143      −8.0431263161869994 × 106
+                      [0.002, 0.003] 65            102      −2.5979348143323893 × 106
+                      [0.003, 0.005] 41            64       −5.7497746315740279 × 105
+                      [0.005, 0.015] 22            32       −2.1453094299992514 × 104
+                      [0.015, 0.035] 9             12       −1.4625696937647290 × 103
+                      [0.035, 0.070] 7              8       −1.3791646655130733 × 102
+
+The largest of these six upper bounds is still strictly negative. Thus
+
+                h′T (t) − h′X (t) < −137.9164665513 < 0,                      0.0015 ≤ t ≤ 0.070.
+
+Late-time pivot criterion. Let
+
+                                FX′′ (t)                    FT′′ (t)                      ′ (t)
+                                                                                         FW
+                     qX (t) =            ,       qT (t) =            ,       hW (t) =           .
+                                FX (t)                      FT (t)                       FW (t)
+
+Put
+        ε = 0.035,       t0 = 2ε = 0.070,             m = qX (t0 ),             g(v) = mFX (v) − FX′′ (v),
+
+                                                         43
+and write g+ = max{g, 0}, g− = max{−g, 0}. The suffix certificates give
+                                     ′            ′′
+                                    fX (t) < 0 < fX  (t),               t ≥ ε.
+
+Since FX′ = fX > 0, this implies
+                                    ′′ (t)F (t) − f ′ (t)f (t)
+                                   fX
+                         ′                 X       X      X
+                        qX (t) =                               > 0,                t ≥ ε.
+                                             FX (t)2
+
+In particular qX (t) ≥ m for t ≥ t0 .
+    The score certificates give
+
+                          −95 < ℓZ (s) := (log fZ (s))′ < −85,                   s ≥ ε.
+
+Thus, whenever t ≥ 2ε and 0 ≤ v ≤ ε,
+
+                                                    fZ (t − v)
+                                        e85v ≤                 ≤ e95v .
+                                                      fZ (t)
+
+Let v0 = 0.0015, and let E0 be an outward-rounded upper bound satisfying
+                                        Z v0
+                                   E0 ≥      e95v g− (v) dv.
+                                                     0
+
+Define the pivot lower bound
+                                          Z ε
+                                                 85v
+                                                 e g+ (v) − e95v g− (v) dv.
+                                                                       
+                           P = −E0 +
+                                           v0
+
+
+Lemma S18.1 (Late-time pivot criterion). Assume FX , FT are positive on (0, ∞), FX (0+) =
+FX′ (0+) = 0, fZ > 0, and
+                                     Z t
+                           FT (t) =      FX (v)fZ (t − v) dv.
+                                                 0
+Assume also that hX is decreasing, qX is increasing on [ε, ∞), and the score bounds above hold.
+If P > 0, then
+                      qT (t) < qX (t) and h′T (t) < h′X (t),     t ≥ 2ε.
+
+Proof. The vanishing of FX and FX′ at the origin removes the boundary terms when differenti-
+ating the convolution twice. Hence
+                                         Z t
+                                 ′′
+                                FT (t) =     FX′′ (v)fZ (t − v) dv
+                                                 0
+
+and therefore
+                                             Z t
+                                                                                    
+                  FT (t) qX (t) − qT (t) =           FX (v)fZ (t − v) qX (t) − qX (v) dv.
+                                                0
+
+Fix t ≥ 2ε. For ε ≤ v ≤ t, monotonicity of qX gives qX (t) − qX (v) ≥ 0. For 0 < v < ε,
+qX (t) ≥ qX (t0 ) = m, and consequently
+
+                        FX (v) qX (t) − qX (v) ≥ mFX (v) − FX′′ (v) = g(v).
+                                              
+
+
+It follows that                                               Z ε
+                                                 
+                           FT (t) qX (t) − qT (t) ≥                 g(v)fZ (t − v) dv.
+                                                               0
+
+
+                                                         44
+The score bounds imply
+                       Z ε                     Z ε
+                   1                                85v
+                                                    e g+ (v) − e95v g− (v) dv
+                                                                          
+                           g(v)fZ (t − v) dv ≥
+                 fZ (t) 0                       0
+                                             ≥ P > 0.
+
+Thus qT (t) < qX (t).
+   Finally, the conditional-delay representation gives
+
+                                     hT (t) = Eπt [hX (t − Zc )].
+
+Because Zc ≥ 0 and hX is decreasing, hT (t) ≥ hX (t) > 0. Therefore
+
+                                 h′T (t) = qT (t) − hT (t)2
+                                       < qX (t) − hX (t)2 = h′X (t).
+
+This proves the criterion.
+
+Pivot integral and suffix derivative signs. By Lemma S18.1, the MPFI certificate needs
+only to establish positivity of the explicitly defined pivot lower bound
+                                      Z 0.035
+                                               85v
+                                               e g+ (v) − e95v g− (v) dv.
+                                                                     
+                         P = −E0 +
+                                        0.0015
+
+The three interval subintegrals and the origin bound give
+
+                                   PMPFI > 64.1548255525 > 0.
+
+The same replay establishes the suffix derivative signs
+
+                        time interval           ′
+                                           sup fX               ′′
+                                                           inf fX
+                        [0.035, 0.070] −97.7332515058 3759.6777215046
+                        [0.070, 0.100] −29.8944230405 1070.0846726742
+    ′ < 0 < f ′′ on [0.035, 0.100].
+so fX         X
+    For the delay density, the compact contour calculation directly encloses the score combina-
+tions:
+
+         sup     (fZ′ + 85fZ ) < −0.7927639604,               inf   (fZ′ + 95fZ ) > 2.2742554923.
+     [0.035,0.070]                                     [0.035,0.070]
+
+
+These inequalities are applied to the combinations themselves.
+
+Late-time contour remainders. The second right-half eigenvalue gives the remaining delay
+pole rate
+           ρ2 = R2 − λ2 ∈ [87.70849354090745, 87.70859911073415] ⊂ (85, 95).
+The shifted first-pair contour has relative remainder ratios
+
+                 E2 ∈ [0.05862985, 0.05916616],        E3 ∈ [0.84940509, 0.85150497],
+
+for the first and second density derivatives of X, respectively. The late Z-contour gives
+
+                              R85 < 0.052172,          R95 < 0.018871.
+
+
+
+                                                  45
+                                                                                 ′ < 0 < f ′′ on
+All four ratios are strictly below one. They close the first-pole estimates for fX        X
+[0.100, ∞) and the score signs
+
+                              fZ′ + 85fZ < 0 < fZ′ + 95fZ ,          t ≥ 0.070.
+
+Together with the compact score enclosure, these bounds give the parameter-uniform late-time
+hypotheses of the pivot criterion. Since P > 0, that criterion yields
+
+                                      h′T (t) < h′X (t),     t ≥ 0.070.
+
+    Combining the analytic origin estimate, the six compact time blocks, and the positive pivot
+integral proves
+
+                h′T (t) < h′X (t)   for every t > 0,        (κL , κR ) ∈ [3.99999, 4.00001]2 .
+
+Independent MPFI provenance. The numerical replay is a C++17 implementation using
+MPFI 1.5.4, MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral
+roots at both equal-rate corners, uses min–max monotonicity to cover the full independent
+rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-Z, and
+late-contour bounds. The directed-endpoint-output build completed with exit status zero in
+43.50 seconds on the recorded Linux environment. The compressed C++ source and native
+output, build command, environment, checksums, and machine-readable manifest are archived
+at the S18.1 MPFI audit directory. Printed lower endpoints are rounded toward −∞, and
+printed upper endpoints toward +∞. All interval enclosures were evaluated with MPFI 1.5.4,
+MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision.
+
+
+S19        Numerical verification
+The principal results are summarized by their corresponding certificates:
+
+  Result                   Verification method                               Conclusion
+  Exact-one                Half-interval spectrum and interval root          One simple crossing
+  benchmark                isolation
+  Q1 crossing bound        Six-parameter curvature and endpoint              At most two crossings in Q1
+                           bounds
+  Finite three-crossing    Sturm-indexed spectrum and interval sign          Three simple crossings
+  benchmark                partition
+  Late-pair                Weighted second-mode tail and transverse          Two late crossings beyond
+  construction             parameter perturbation                            any prescribed time
+  Late-triple              S11 rank certificate, S12                         Three simple late crossings
+  construction             spectral-cancellation theorem, and                beyond any prescribed time
+                           weighted three-mode tail
+  General                  Necessity, prescribed simple-zero                 m attainable; at most m
+  spectral-cancellation    construction, and matching Rolle upper            locally
+  theorem                  bound
+  Three-layer spectral     Uniform quadratic eigenvalue growth,              S12 assumptions verified
+  hypotheses               bounded modal residues, and finite-mode
+                           regularity
+  Two-layer                256-bit C++/MPFI interval replay and              h′T < h′X for all t > 0 on
+  obstruction              uniform analytic endpoint estimate                [3.99999, 4.00001]2
+
+   The detailed derivations and certificates are given in Sections S1–S18.1.
+
+
+
+
+                                                       46
+S19.1     Finite-three benchmark: numerical physical sensitivities
+This section records the numerical parameter-response data used in the main-text discussion of
+finite-time parameter control. The benchmark is
+                                           
+                                      100
+               (D1 , D2 , D3 ) = 625,     ,1 ,   z = 0.0868,    κL = κR = 6.5,
+                                      121
+
+with x0 = 1/2. The eigenproblem is solved by the three-layer transfer matrix with left normal-
+ization yn (0) = 1, D1 yn′ (0) = κL . The piecewise L2 norm is evaluated analytically in each layer.
+We reconstruct
+                                 N
+                                 X                                              N
+                                                                                X
+                                           −λn t
+             AL (t) = AL (∞) −         aLn e       ,        AR (t) = AR (∞) −         aRn e−λn t ,
+                                 n=1                                            n=1
+
+and insert the exact static limits from the branch resistances,
+                                      RR                                 RL
+                         AL (∞) =           ,               AR (∞) =           .
+                                    RL + RR                            RL + RR
+At each perturbed parameter value the spectrum is recomputed. The finite-time elasticities use
+centered relative steps 10−4 and 5 × 10−5 ; crossing-time elasticities use 5 × 10−6 and 2.5 × 10−6 .
+The sensitivity calculation uses 260 modes, while the base-observable convergence check uses
+120, 180, 260, and 360 modes.
+
+Finite-time collection observables.            The base values are
+   t           AL           AR             C         ΦL           jL          jR
+ 0.03 0.0157274430 0.0163475996 0.0320750426 0.490332724 1.58420880 1.62776333
+ 0.10 0.1710503371 0.1706471743 0.3416975114 0.500589941 2.06518445 2.04451357
+ 0.70 0.4925550894 0.4925957258 0.9851508152 0.499979376 0.046797064 0.047076144
+
+    For Q ∈ {C, ΦL }, define EQ,θj = ∂ log Q/∂ log θj . The centered-difference results with
+relative step 10−4 are
+
+                         EC,θj                           EΦL ,θj
+        θj    t = 0.03   t = 0.10   t = 0.70   t = 0.03   t = 0.10   t = 0.70
+        D1 0.00040463 0.00019082 0.00001206 0.00042059 0.00019238 0.00010706
+        D2   1.107903   0.381870   0.018176   1.399074   0.621394   0.384542
+        D3   1.190275   0.388334   0.019546 −1.452180 −0.648314 −0.385082
+         z   0.306138   0.130022   0.008291   0.318210   0.132172   0.080692
+        κL   0.380484   0.232130   0.014584   0.395487   0.232639   0.118847
+        κR   0.325112   0.200205   0.014384 −0.325112 −0.201286 −0.118610
+
+The largest relative difference between the 10−4 and 5 × 10−5 estimates is 5.56 × 10−7 for EC
+and 5.78 × 10−7 for EΦL , across the reported entries.
+
+Crossing-time sensitivities. The three roots and their physical crossing slopes are
+
+                       i               ti       C(ti )   ∂t ∆cap (ti )
+                       1 0.0135694148321 0.001177114 −0.008403445
+                       2 0.0837375080531 0.271902352   0.028611266
+                       3 0.5967649472021 0.971480907 −0.000535879
+
+
+
+                                                       47
+For Eti ,θj = ∂ log ti /∂ log θj , the smaller centered relative step 2.5 × 10−6 gives
+
+                      θj        Et1 ,θj       Et2 ,θj         Et3 ,θj
+                      D1   0.00923962 −0.02412833        0.32773025
+                      D2  26.39543781 −77.89870247    1174.72509805
+                      D3 −28.08953237   81.25512837 −1177.58242581
+                       z   7.14833150 −16.56889050     246.55797178
+                      κL   4.68676467 −29.07545551     364.55643185
+                      κR  −4.00191130   24.74315883 −363.02692680
+
+The large third-crossing elasticities accompany its small crossing slope. They quantify local
+conditioning of the third crossing at this benchmark.
+
+Implicit-function cross-check. The root-tracking estimates were checked against
+
+                                                           ∂log θj ∆cap (ti )
+                                             Eti ,θj = −                      .
+                                                            ti ∂t ∆cap (ti )
+
+The numerator was evaluated by centered parameter perturbations at the unperturbed root; the
+denominator used the base modal flux difference jL − jR . Across the 18 parameter–root pairs,
+the maximum relative difference between the implicit-function and perturbed-root estimates is
+1.46 × 10−4 . The finite-time observable elasticities were also repeated at half the parameter
+step, and the base observables were checked under increasing mode counts.
+    These calculations provide local numerical parameter sensitivities for the finite-three bench-
+mark. They evaluate the response identities in Sections S15 and S17 at one parameter point; the
+tabulated finite differences are numerical benchmark data rather than interval-certified bounds
+over a parameter region. The source code, inputs, numerical outputs, and SHA-256 ledger are
+archived in the repository’s research/physical-sensitivity/ directory.
+
+S19.2     Hellmann–Feynman and Duhamel response formulas
+The finite-time sensitivities in Section S19.1 can be separated into changes of the relaxation
+spectrum and changes of the modal capture weights. Let ϕn be real L2 (0, 1)-normalized eigen-
+functions,                  Z        1
+                                         ϕn (x)2 dx = 1,         −(Dϕ′n )′ = λn ϕn ,
+                                 0
+with continuous eigenfunction and flux across each internal interface. Write
+
+                                         qn (z) = D1 ϕ′n (z − ) = D2 ϕ′n (z + ).
+
+For fixed interfaces, the quadratic-form Hellmann–Feynman identities are
+                           Z
+                   ∂λn                                ∂λn                         ∂λn
+                       =         |ϕ′n (x)|2 dx,           = |ϕn (0)|2 ,               = |ϕn (1)|2 .   (S19.1)
+                   ∂Di      Ii                        ∂κL                         ∂κR
+
+For the moving interface z between the first and second layers, the corresponding transmission
+shape derivative is
+                                                         
+                                 ∂λn          2   1     1
+                                     = qn (z)        −      .                          (S19.2)
+                                  ∂z              D2 D1
+The signs and magnitudes follow directly from the energy density on the two sides of the
+moving interface. In particular, for D1 > D2 , increasing the width of the first layer raises the
+eigenvalues.
+
+                                                            48
+      For the finite-three-crossing benchmark, the first three eigenvalue elasticities
+                                                                θj ∂λn
+                                             Eλn ,θj =
+                                                                λn ∂θj
+are
+                       θj          Eλ1 ,θj          Eλ2 ,θj          Eλ3 ,θj
+                       D1 1.84041 × 10 −4  1.57894 × 10−4   7.19130 × 10−5
+                       D2       0.263937         0.291361         0.323820
+                       D3       0.289020         0.312352         0.379357                     (S19.3)
+                        z       0.126927         0.074483         0.007017
+                       κL       0.222101         0.250143         0.185030
+                       κR       0.224758         0.145987         0.111721
+The first-layer diffusivity has a very small effect on the first three relaxation rates in this
+benchmark. The middle- and right-layer diffusivities have substantially larger effects, and their
+relative influence grows across the first three modes. The interface-position elasticity decreases
+across these modes, so moving this interface predominantly shifts the slowest part of the spec-
+trum. The values in (S19.3) were obtained from the quadratic-form identities and checked
+against centered finite differences of independently re-solved eigenvalues. Across the first twenty
+modes, the maximum relative discrepancy is 1.84×10−7 for D1 , 7.10×10−10 for D2 , 3.36×10−10
+for D3 , 1.71 × 10−9 for z, 4.63 × 10−8 for κL , and 8.71 × 10−10 for κR .
+    The response of the cumulative capture observables follows from Duhamel’s formula. Let
+
+                                             Aθ u = −(Dθ u′ )′
+
+denote the positive Robin diffusion operator, defined through its quadratic form, and let Gθ (t) =
+e−tAθ . For a unit point source at x0 , the left cumulative capture is
+                                               Z t
+                                 AL (t) = κL       [Gθ (s)δx0 ](0) ds.
+                                                        0
+
+Differentiating the semigroup gives
+                                             Z s
+                            ∂θj Gθ (s) = −            Gθ (s − u)(∂θj Aθ )Gθ (u) du,
+                                              0
+
+where the operator derivative is understood in the quadratic-form sense. Consequently,
+                                        Z t
+                ∂θj AL (t) = 1{θj =κL }     [Gθ (s)δx0 ](0) ds
+                                         0
+                                    Z t Z s                                            (S19.4)
+                             − κL       ds      du [Gθ (s − u)(∂θj Aθ )Gθ (u)δx0 ](0).
+                                       0          0
+
+The right-capture formula is obtained by replacing 0, κL with 1, κR . Thus Duhamel’s identity
+propagates the same operator perturbation through the full transient capture history, rather
+than only through an individual eigenvalue.
+   In the eigenbasis, define
+                                                   Z t Z s
+                 (j)
+               Vmn = ∂θj aθ [ϕm , ϕn ], Kmn (t) =      ds   du e−λm (s−u)−λn u .
+                                                                      0      0
+
+Then
+                                                        X                         1 − e−λn t
+                           ∂θj AL (t) = 1{θj =κL }               ϕn (0)ϕn (x0 )
+                                                            n
+                                                                                     λn
+                                                  X                                            (S19.5)
+                                                                (j)
+                                           − κL          ϕm (0)Vmn  ϕn (x0 )Kmn (t).
+                                                  m,n
+
+
+                                                            49
+For a fixed layer diffusivity,                   Z
+                                     (Di )
+                                    Vmn    =             ϕ′m (x)ϕ′n (x) dx,
+                                                 Ii
+and for the Robin parameters,
+                           (κL )                               (κR )
+                          Vmn    = ϕm (0)ϕn (0),              Vmn    = ϕm (1)ϕn (1).
+
+For the moving interface, the bilinear form derivative entering the Duhamel matrix is
+                                                             
+                                  (z)                  1   1
+                               Vmn    = qm (z)qn (z)     −      .
+                                                       D2 D1
+
+Equations (S19.4)–(S19.5), together with
+                                                                     C ∂θj AL − AL ∂θj C
+                     ∂θj C = ∂θj AL + ∂θj AR ,            ∂θj ΦL =                       ,
+                                                                              C2
+give the analytic response of the two principal finite-time observables.
+    As a numerical Duhamel check, the finite-mode double sum was evaluated with 500 modes
+and 512-point Gauss–Legendre quadrature in each layer, and compared with centered finite
+differences in which the spectrum was independently recomputed at each perturbed parameter.
+For the middle-layer diffusivity D2 , the maximum relative discrepancy over t = 0.03, 0.1, 0.7 is
+7.0 × 10−4 for ∂D2 C and 1.64 × 10−3 for ∂D2 ΦL . For the left Robin rate κL , the correspond-
+ing discrepancies are 4.1 × 10−3 and 4.93 × 10−4 . These checks independently connect the
+operator-level Duhamel formula to the finite-time capture observables used in the main text.
+The eigenvalue derivatives in (S19.1)–(S19.3) were checked separately for all six parameters as
+described above.
+
+S19.3     Finite-time Robin-rate Pareto design
+This subsection records the transfer-matrix design scan used in Section S19.3. The bulk param-
+eters are fixed at                                  
+                                               100
+                        (D1 , D2 , D3 ) = 625,     ,1 ,     z = 0.0868,
+                                               121
+and the operation time is top = 0.1. We vary the two Robin reactivities independently over
+
+                                           κL , κR ∈ [3.25, 13],
+
+corresponding to one half through twice the benchmark value 6.5. The 31 × 31 grid uses the
+exact transfer-matrix spectrum and analytic piecewise eigenfunction norms. At each grid point,
+the observables are evaluated from
+                                  N
+                                  X                                               N
+                                                                                  X
+                                            −λn t
+             AL (t) = AL (∞) −          aLn e        ,        AR (t) = AR (∞) −         aRn e−λn t ,
+                                  n=1                                             n=1
+
+with static terms inserted from the exact branch-resistance formula. The grid scan uses N = 100
+modes.
+    A grid point (Ca , ΦL,a ) is declared dominated if another point has both Cb ≥ Ca and ΦL,b ≥
+ΦL,a , with at least one strict inequality. The resulting non-dominated set contains 31 points,
+all on the grid boundary κL = 13. Along this boundary, decreasing κR moves from high-yield,
+nearly balanced capture toward larger left allocation and lower total yield. The endpoint values
+are
+                                (κL , κR )       C(0.1)       ΦL (0.1)
+                                (13, 13) 0.4328676093 0.5093352064
+                               (13, 3.25) 0.3418407616 0.6460668723
+
+                                                         50
+and the full 31-point frontier is archived in pareto frontier.csv.
+   For a target yield c between 0.36 and 0.43, we fix κL = 13 and solve the scalar equation
+
+                                         C(0.1; 13, κR ) = c
+
+by a bracketed root finder on 3.25 ≤ κR ≤ 13. The resulting right reactivities and allocations
+are tabulated in the main text. The scalar root is checked using N = 100, 160, 240, 360 modes.
+For each of the five design points, the reported values of C and ΦL are unchanged to the shown
+digits across these truncations.
+    We also evaluate local fabrication tolerance about the c = 0.40 design,
+
+              (D1 , D2 , D3 , z, κL , κR ) = (625, 100/121, 1, 0.0868, 13, 7.4144098475).
+
+Each parameter is perturbed separately by ±1%, and the spectrum is recomputed with 240
+modes. The largest absolute changes across these twelve perturbations are
+
+                   max |δC| = 1.8209 × 10−3 ,          max |δΦL | = 3.2578 × 10−3 .
+
+The largest allocation change is generated by perturbing D3 , while the largest total-yield change
+is generated by perturbing D2 . The complete pointwise data, including the signed changes, are
+archived in design results.json.
+    The numerical design calculation is local to the stated geometry, operating time, and param-
+eter box. The Pareto classification is exact for the sampled grid, and the five capture-floor points
+are obtained by continuous one-dimensional root solves along its observed boundary. The cal-
+culation is not used to claim a global optimum over the full six-dimensional material-parameter
+space.
+
+
+References
+Marshall, A. W., and I. Olkin (2007). Life Distributions: Structure of Nonparametric, Semipara-
+metric, and Parametric Families. Springer Series in Statistics, Springer, New York, Proposition
+F.9.
+   Shaked, M., and J. G. Shanthikumar (1994). Stochastic Orders and Their Applications.
+Academic Press, Boston, Corollary 1.B.33.
+
+
+
+
+                                                  51
+

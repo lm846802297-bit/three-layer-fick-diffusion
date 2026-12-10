@@ -1,0 +1,198 @@
+{
+  "manifest_version": "1.0.0",
+  "archive_id": "robin-stage3-hf-duhamel-2026-12-10",
+  "project": {
+    "name": "Three-Layer Fick Diffusion",
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "canonical_branch_or_commit": "main@71780687cc8a4f3ae32050d8945c642828945626"
+  },
+  "stage": {
+    "id": "stage3-hf-duhamel",
+    "title": "Stage 3A — Hellmann–Feynman and Duhamel",
+    "status": "GITHUB_ARCHIVED_VERIFIED",
+    "completed_at": "2026-12-10",
+    "readme": "README.md"
+  },
+  "source_archive": {
+    "filename": "robin_hf_duhamel_stage3_2026-12-10.zip",
+    "kind": "generated_freeze_bundle",
+    "source_or_provider": "Local research freeze bundle recovered from the active research workspace",
+    "source_revision_or_delivery_id": null,
+    "format": "zip",
+    "bytes": 136565,
+    "sha256": "7f2330f0776d1a9f077664f2671fcbfb62bf62eb0e787c583b89484712de5509",
+    "archive_entry_count": 10,
+    "regular_file_count": 10,
+    "repository_path": "research/archive/stage3-hf-duhamel/source-bundle.zip",
+    "remote_readback_verified": true
+  },
+  "extraction": {
+    "destination": "extracted/",
+    "tool": "unzip",
+    "tool_version": "Info-ZIP (local environment)",
+    "command": "unzip -q robin_hf_duhamel_stage3_2026-12-10.zip -d stage3-hf-duhamel",
+    "completed_at": "2026-12-10",
+    "regular_file_count": 10,
+    "total_extracted_bytes": 172489,
+    "preserve_paths": true,
+    "preserve_file_bytes": true,
+    "local_root": "/mnt/data/robin_github_unpacked/stage3_hf_duhamel",
+    "archive_paths_match_extracted_paths": true,
+    "zip_integrity_test": "PASS"
+  },
+  "files": [
+    {
+      "path": "extracted/HF_DUHAMEL_AUDIT.md",
+      "bytes": 3229,
+      "sha256": "b024071a105a04312da96cd9dcd7ee6eb1d64b1e8981d5fca626581a63e77622"
+    },
+    {
+      "path": "extracted/README.md",
+      "bytes": 1675,
+      "sha256": "03cfc777bcb9a97dd4e439018b1342c04fec1043c966bbf64884136e09af2f06"
+    },
+    {
+      "path": "extracted/SHA256SUMS",
+      "bytes": 721,
+      "sha256": "1598682605131bde5af03b91ba12b5228c0341969bb2ffac7a25bda9313ecc74"
+    },
+    {
+      "path": "extracted/hf_duhamel_appendix_test.pdf",
+      "bytes": 146932,
+      "sha256": "6ac90fba844beb01aacdf4fa4f572acb846a9b0688bda36bcbe05016e135d92e"
+    },
+    {
+      "path": "extracted/hf_duhamel_appendix_test.tex",
+      "bytes": 1378,
+      "sha256": "7496bb030b1b14f360d813e4712630e2cb7d003511c892ff51bca5ef31826ad9"
+    },
+    {
+      "path": "extracted/hf_duhamel_check.py",
+      "bytes": 3048,
+      "sha256": "320c83a24e7a664327d9a758acc79cc286ccd7421f6b01fa5b5b2e70193cb92f"
+    },
+    {
+      "path": "extracted/hf_duhamel_input.json",
+      "bytes": 358,
+      "sha256": "8b7ec2d672d4d6b49fe0105a89bdced79ffbea2fb6e61917d9851eefdd6b3e0a"
+    },
+    {
+      "path": "extracted/hf_duhamel_results.json",
+      "bytes": 10090,
+      "sha256": "7d748843f698e60062f371d7ee3041efc5b1fbb3336e3933d58f10b3c3393c2d"
+    },
+    {
+      "path": "extracted/hf_eigenvalue_elasticities.csv",
+      "bytes": 1671,
+      "sha256": "d1de9d7ec9f8cc6fe5032313f2ad93cb20dc85e3006eeeb69db18966e85bea6b"
+    },
+    {
+      "path": "extracted/spectral_model.py",
+      "bytes": 3387,
+      "sha256": "b71824ecb02311c87a5d5a970f949b6f645e4b0a3334496f19d5c1495d7d9d27"
+    }
+  ],
+  "files_inventory": {
+    "local_inventory_id": "LOCAL_SHA256SUMS_STAGE3_HF",
+    "local_sha256_list_available": true,
+    "remote_file_contents_committed": true,
+    "remote_readback_verified": true,
+    "remote_checksum_path": "research/archive/stage3-hf-duhamel/SHA256SUMS",
+    "checksum_inventory_committed": true,
+    "checksum_inventory_path": "research/archive/stage3-hf-duhamel/SHA256SUMS",
+    "checksum_records_count": 10,
+    "checksum_inventory_covers_all_archive_members": true,
+    "checksum_file_self_hash_is_recorded_in_master_inventory": true
+  },
+  "excluded_entries": [],
+  "source_fingerprints": {
+    "source_commit": "71780687cc8a4f3ae32050d8945c642828945626",
+    "source_files": []
+  },
+  "execution_environment": {
+    "os": "Linux x86_64",
+    "kernel_or_build": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_bytes": 6247069696,
+    "runtime": "Python 3.13.5 (inventory audit); unzip (archive integrity check)",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "hardware_accelerators_used": []
+  },
+  "calculation": {
+    "commands": [
+      "unzip -t <archive>",
+      "find <extraction-root> -type f",
+      "sha256sum <all extracted files>"
+    ],
+    "parameters": {},
+    "units_and_conventions": {},
+    "numerical_settings": {},
+    "random_seeds": {},
+    "acceptance_criteria": [
+      "ZIP integrity passes",
+      "archive file count equals extracted file count",
+      "archive relative paths equal extracted relative paths",
+      "every extracted file has SHA-256"
+    ]
+  },
+  "outputs": [],
+  "validation": {
+    "checks": [
+      {
+        "name": "ZIP integrity",
+        "status": "PASS"
+      },
+      {
+        "name": "archive/extraction count and path match",
+        "status": "PASS"
+      },
+      {
+        "name": "local per-file SHA-256 inventory",
+        "status": "PASS"
+      },
+      {
+        "name": "GitHub full tree upload",
+        "status": "PASS"
+      },
+      {
+        "name": "GitHub remote read-back SHA-256",
+        "status": "PASS"
+      }
+    ],
+    "convergence_and_error_analysis": [],
+    "independent_physical_validation": [],
+    "failed_or_unrun_checks": []
+  },
+  "github_archive": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "archive-historical-stages-2026-12-10",
+    "commit": "c279eae582ec02d306d8a999b554be5099824ea5",
+    "original_archive_path": "research/archive/stage3-hf-duhamel/source-bundle.zip",
+    "extracted_root": "research/archive/stage3-hf-duhamel/extracted/",
+    "remote_tree_inventory_checked": true,
+    "remote_readback_checked": true,
+    "remote_readback_date": "2026-12-10T06:35:48.506283+00:00",
+    "remote_file_count": 11,
+    "remote_total_bytes": 309054,
+    "all_sha256_match": true,
+    "verification_record": {
+      "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+      "final_verification_commit": "c279eae582ec02d306d8a999b554be5099824ea5",
+      "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
+      "files_verified": 11,
+      "all_hashes_match": true,
+      "verified_at": "2026-12-10T06:35:48.506283+00:00"
+    },
+    "checksum_inventory_readback_verified": true
+  },
+  "archive_status": {
+    "value": "GITHUB_ARCHIVED_VERIFIED",
+    "missing_items": [],
+    "exception": null
+  }
+}

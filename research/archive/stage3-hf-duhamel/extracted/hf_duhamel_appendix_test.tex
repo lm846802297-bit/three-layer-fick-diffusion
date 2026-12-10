@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\begin{document}
+\section*{Hellmann--Feynman and Duhamel response formulas}
+For normalized eigenfunctions, the quadratic-form Hellmann--Feynman identities are
+\[
+\boxed{\frac{\partial\lambda_n}{\partial D_i}=\int_{I_i}|\phi_n'(x)|^2\,dx,\quad
+\frac{\partial\lambda_n}{\partial\kappa_L}=|\phi_n(0)|^2,\quad
+\frac{\partial\lambda_n}{\partial\kappa_R}=|\phi_n(1)|^2.}
+\]
+For a moving interface,
+\[
+\boxed{\frac{\partial\lambda_n}{\partial z}=q_n(z)^2\left(\frac1{D_2}-\frac1{D_1}\right).}
+\]
+The Duhamel formula is
+\[
+\partial_\theta G(t)=-\int_0^tG(t-s)(\partial_\theta\mathcal A_\theta)G(s)\,ds.
+\]
+For the left cumulative capture,
+\[
+\begin{aligned}
+\partial_{\theta_j}A_L(t)
+={}&\mathbf 1_{\{\theta_j=\kappa_L\}}
+\int_0^t[G_\theta(s)\delta_{x_0}](0)\,ds\\
+&-\kappa_L\int_0^t ds\int_0^s du\,
+[G_\theta(s-u)(\partial_{\theta_j}\mathcal A_\theta)
+G_\theta(u)\delta_{x_0}](0).
+\end{aligned}
+\]
+In the eigenbasis,
+\[
+K_{mn}(t)=\int_0^t ds\int_0^sdu\,e^{-\lambda_m(s-u)-\lambda_nu}.
+\]
+\[
+\begin{array}{c|rrr}
+\theta_j&E_{\lambda_1}&E_{\lambda_2}&E_{\lambda_3}\\\hline
+D_1&0.000184041&0.000157894&0.0000719130\\
+D_2&0.263937&0.291361&0.323820\\
+D_3&0.289020&0.312352&0.379357\\
+z&0.126927&0.074483&0.00701729\\
+\kappa_L&0.222101&0.250143&0.185030\\
+\kappa_R&0.224758&0.145987&0.111721
+\end{array}
+\]
+\end{document}

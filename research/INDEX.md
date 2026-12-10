@@ -1,3 +1,5 @@
+- [Historical stage archive index](archive/README.md) — original ZIP identities, extracted-file inventories, stage manifests, and current GitHub migration status.
+
 # 三层介质 Fick 扩散：累计捕获与反超
 
 单位区间、中点释放、理想介质界面，两壁具有同一 Robin 反应性。主要问题：最终分配与短时到达顺序不能决定有限时间的全部捕获顺序，三层介质究竟能反超几次？
