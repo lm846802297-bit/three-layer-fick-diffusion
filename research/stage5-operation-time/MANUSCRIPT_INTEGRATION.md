@@ -6,8 +6,8 @@
 - Exact base commit: `e51382f96f8eb6b44032b49009b52cc1b181dd9d`.
 - Stage 5 research/data commit: `7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa`.
 - Current corrected manuscript source commit: `04235295f47d149cd82b6cfdabf805775cc372e6`.
-- Main TeX Git blob: `581f9c1ffe3492ce2e447e746a7acc8d403961f8`.
-- Main TeX SHA-256: `ec9bf7c03cb2ff7491a3c4895e475fdd8801d7cd270584a53f1aa9e1c7513760`.
+- Main TeX Git blob: `581f9c1ffe3492ce2e447e746a7acc8d403961f8` (matches the local source's `git hash-object`).
+- Main TeX SHA-256: `fb5b3794a03b3576774902994ebd2db595f02284efa3341728819d330a0749cf`.
 
 ## Corrections made after review
 
@@ -26,13 +26,14 @@
 
 ## Current local exact-source build: PASSED
 
+- The local main TeX Git blob SHA-1 exactly matches the GitHub source blob `581f9c1ffe3492ce2e447e746a7acc8d403961f8`.
 - Environment: Debian GNU/Linux 13 (trixie); Linux 6.18.64; x86_64; AMD EPYC 9V74; five visible CPUs; 6,090,644 kB visible memory.
 - Toolchain: latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX 0.99d-x4.02.
-- Main PDF: 25 A4 pages; SHA-256 `c0d374625e685e295adc151cd261a1566dc6fd1f17cbbb12deed6eabc9278634`.
-- Supplement PDF: 48 A4 pages; SHA-256 `f9ceee7b3190147bf27dec404daf534b5c17457169eaaa841a810a0975e53238`.
-- Main log SHA-256: `aee13f0ae124de3cd0fa1ec4191a7726df7ad98a69e8ef6a72f2b6bbf1733c45`.
-- Supplement log SHA-256: `8347cfa506fcc91a830f331ed1b1f3da928479ff1d418f021a4b74a3748f06fb`.
-- Main TeX SHA-256: `ec9bf7c03cb2ff7491a3c4895e475fdd8801d7cd270584a53f1aa9e1c7513760`.
+- Main PDF: 25 A4 pages; SHA-256 `5fbb3c1f5fd3da62113b00fd6630fac40bee6f40e218b17532947234806c386e`.
+- Supplement PDF: 48 A4 pages; SHA-256 `27fc9841648e700a8c25e5a2a9dc42bfefeb2792fcc04ca0dd9a11e4d257ee1b`.
+- Main log SHA-256: `e0477c8156782e8e7a1b43039348dcf603a1aeb4025d9aff8e8881615510a5b1`.
+- Supplement log SHA-256: `36e5f2d1e92dc0b8e073e0c978afa2e5518f9b9008b3ec53f00ec7f9bae4b11a`.
+- Main TeX SHA-256: `fb5b3794a03b3576774902994ebd2db595f02284efa3341728819d330a0749cf`.
 - Supplement TeX SHA-256: `3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49`.
 - Bibliography SHA-256: `ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e`.
 - Final main log: zero unresolved references/citations and zero layout warnings.

@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "status": "LOCAL_EXACT_SOURCE_BUILD_PASSED",
   "source": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
@@ -8,13 +8,14 @@
     "base_pr": 35,
     "base_commit": "e51382f96f8eb6b44032b49009b52cc1b181dd9d",
     "main_tex_git_blob": "581f9c1ffe3492ce2e447e746a7acc8d403961f8",
-    "main_tex_sha256": "ec9bf7c03cb2ff7491a3c4895e475fdd8801d7cd270584a53f1aa9e1c7513760",
+    "main_tex_sha256": "fb5b3794a03b3576774902994ebd2db595f02284efa3341728819d330a0749cf",
     "supplement_tex_sha256": "3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49",
     "bibliography_sha256": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e",
     "stage5_data_commit": "7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa"
   },
   "local_build": {
     "status": "passed",
+    "exact_source_verified_by_git_blob_sha1": true,
     "environment": {
       "os": "Debian GNU/Linux 13 (trixie)",
       "kernel": "Linux 6.18.64",
@@ -35,22 +36,22 @@
       {
         "file": "robin_capture_crossings.pdf",
         "pages": 25,
-        "sha256": "c0d374625e685e295adc151cd261a1566dc6fd1f17cbbb12deed6eabc9278634"
+        "sha256": "5fbb3c1f5fd3da62113b00fd6630fac40bee6f40e218b17532947234806c386e"
       },
       {
         "file": "robin_capture_crossings_supplement.pdf",
         "pages": 48,
-        "sha256": "f9ceee7b3190147bf27dec404daf534b5c17457169eaaa841a810a0975e53238"
+        "sha256": "27fc9841648e700a8c25e5a2a9dc42bfefeb2792fcc04ca0dd9a11e4d257ee1b"
       }
     ],
     "logs": [
       {
         "file": "robin_capture_crossings.log",
-        "sha256": "aee13f0ae124de3cd0fa1ec4191a7726df7ad98a69e8ef6a72f2b6bbf1733c45"
+        "sha256": "e0477c8156782e8e7a1b43039348dcf603a1aeb4025d9aff8e8881615510a5b1"
       },
       {
         "file": "robin_capture_crossings_supplement.log",
-        "sha256": "8347cfa506fcc91a830f331ed1b1f3da928479ff1d418f021a4b74a3748f06fb"
+        "sha256": "36e5f2d1e92dc0b8e073e0c978afa2e5518f9b9008b3ec53f00ec7f9bae4b11a"
       }
     ],
     "checks": {
