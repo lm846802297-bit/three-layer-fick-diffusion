@@ -1102,21 +1102,84 @@ fraction \(\mathcal C(t)\) and the left allocation \(\Phi_L(t)\) defined in
 Eqs.~\eqref{eq:finite-time-allocation}--\eqref{eq:finite-time-yield}.
 
 \paragraph{All-time Pareto frontier.}
-The Robin killing mechanism admits a pathwise representation using one
-reflected diffusion, its two boundary local times, and independent
-unit-exponential thresholds \citep{Grebenkov2020}.  Normalize the local times
-so that capture at endpoint \(i\) occurs when the clock
-\(\kappa_i L_i(t)\) first reaches its threshold.  When comparing two choices
-of Robin rates, use the same reflected path and the same thresholds.
-Increasing \(\kappa_L\) advances only the left clock: a left capture remains
-a left capture, while a right capture may be reassigned to the left and an
-uncaptured trajectory may become a left capture.  Consequently, \(A_L\) and
-\(\mathcal C\) increase and \(A_R\) decreases.  The corresponding argument
-at the right endpoint shows that increasing \(\kappa_R\) increases
-\(\mathcal C\), decreases \(A_L\), and decreases \(\Phi_L\).  The positive
-probability of reaching either endpoint and accumulating positive local
-time before any fixed \(t>0\), together with the continuous independent
-threshold distributions, makes these monotonicities strict.
+The Robin killing mechanism admits a pathwise representation based on a
+single reflecting diffusion and its two boundary local times
+\citep{Grebenkov2020}.  Let \(X_t\) be the reflecting diffusion on
+\([0,1]\) associated with the Neumann Dirichlet form
+\[
+ \mathcal E_0(f,g)=\int_0^1 D(x)f'(x)g'(x)\,dx,
+ \qquad \mathcal D(\mathcal E_0)=H^1(0,1),
+\]
+on \(L^2([0,1],dx)\).  The piecewise constant coefficient \(D(x)>0\)
+encodes the three layers; the form imposes continuity of the state and
+the natural continuity of diffusive flux at the material interfaces.
+Write \(\Lambda_L(t)\) and \(\Lambda_R(t)\) for the positive continuous
+additive functionals of \(X_t\) whose Revuz measures, relative to
+Lebesgue measure \(dx\), are respectively the boundary point masses
+\(\delta_0\) and \(\delta_1\).  This fixes the boundary-local-time
+normalization.  With this convention, the Robin form is
+\[
+ \mathcal E_{\kappa_L,\kappa_R}(f,g)
+ =\mathcal E_0(f,g)
+  +\kappa_L f(0)g(0)+\kappa_R f(1)g(1),
+\]
+and its killing representation uses the clocks
+\(\kappa_L\Lambda_L(t)\) and \(\kappa_R\Lambda_R(t)\).
+
+Let \(E_L,E_R\) be independent unit-exponential random variables,
+independent of \(X_t\), and define
+\[
+ T_L=\inf\{s\geq0:\kappa_L\Lambda_L(s)\geq E_L\},\qquad
+ T_R=\inf\{s\geq0:\kappa_R\Lambda_R(s)\geq E_R\}.
+\]
+The particle is captured at the endpoint whose clock rings first, provided
+that this occurs by time \(t\); if neither clock rings by \(t\), it remains
+uncaptured.  The independent continuous thresholds make ties a null event.
+This construction gives the Robin semigroup associated with
+\(\mathcal E_{\kappa_L,\kappa_R}\).
+
+To compare two left reaction rates \(\kappa_L'>\kappa_L\), use the same
+reflected path and the same thresholds.  Then \(T_L'\leq T_L\), while
+\(T_R\) is unchanged.  An outcome that was left-captured remains
+left-captured; an outcome that was right-captured can remain right-captured
+or become left-captured; and an uncaptured outcome can remain uncaptured
+or become left-captured.  Thus, pathwise, the left-capture indicator and
+the total-capture indicator are nondecreasing, while the right-capture
+indicator is nonincreasing.  Taking expectations shows that \(A_L\) and
+\(\mathcal C\) are nondecreasing and \(A_R\) is nonincreasing in
+\(\kappa_L\).
+
+The inequalities are strict for every \(t>0\).  Indeed, the reflecting
+diffusion started at the interior source has positive probability to reach
+the left endpoint before \(t\), accumulate positive left local time, and
+then remain in a left neighbourhood without reaching the right endpoint
+before \(t\).  On this path event,
+\(\Lambda_L(t)>0\) and \(\Lambda_R(t)=0\).  Conditional on such a path,
+the threshold event
+\[
+ \kappa_L\Lambda_L(t)<E_L<
+ \kappa_L'\Lambda_L(t)
+\]
+has strictly positive probability.  It changes an uncaptured trajectory
+into a left-captured trajectory.  Consequently \(A_L\) and \(\mathcal C\)
+increase strictly.  Also \(A_R(t)>0\) for every \(t>0\), by the analogous
+right-endpoint event, so
+\(\Phi_L=A_L/(A_L+A_R)\) increases strictly with \(\kappa_L\).
+
+The same coupling with \(\kappa_R'>\kappa_R\) gives \(T_R'\leq T_R\)
+and leaves \(T_L\) unchanged.  Right capture and total capture are
+nondecreasing, while left capture is nonincreasing.  A path that reaches
+the right endpoint, accumulates positive right local time, and does not
+reach the left endpoint before \(t\), together with
+\[
+ \kappa_R\Lambda_R(t)<E_R<
+ \kappa_R'\Lambda_R(t),
+\]
+changes an uncaptured trajectory into a right-captured trajectory with
+positive probability.  Hence \(\mathcal C\) increases strictly with
+\(\kappa_R\).  Since \(A_L(t)>0\) for every \(t>0\), while \(A_R\)
+increases and \(A_L\) does not, \(\Phi_L\) decreases strictly with
+\(\kappa_R\).
 
 \begin{theorem}[All-time Pareto frontier for the fixed benchmark]
 \label{thm:operation-time-pareto}
@@ -1135,6 +1198,16 @@ onto \(\kappa_L=13\).  Along that edge, increasing \(\kappa_R\) strictly
 increases total capture and strictly decreases the left share, so distinct
 edge points are mutually non-dominating.
 \end{theorem}
+
+\begin{proof}
+Fix \(t>0\).  If \(\kappa_L<13\), the strict monotonicity just established
+shows that replacing \(\kappa_L\) by \(13\) at fixed \(\kappa_R\) strictly
+increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).  Hence no such point is
+Pareto-optimal.  On the edge \(\kappa_L=13\), any increase of \(\kappa_R\)
+strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\).
+Therefore no two distinct points on this edge dominate one another.  The
+entire edge, and only this edge, is the Pareto frontier.
+\end{proof}
 
 This is an all-positive-time statement for the fixed material profile and
 the stated Robin-rate rectangle.  The five operation times below provide
@@ -1161,9 +1234,11 @@ namely
 t_1=0.0929902169,\qquad
 t_2=0.1156043745.}
 \]
-The design is infeasible for \(t<t_1\), the capture floor is active for
-\(t_1\leq t<t_2\), and the floor is inactive with
-\(\kappa_R^*=3.25\) for \(t\geq t_2\).  Representative results are given
+The design is infeasible for \(t<t_1\).  For \(t_1\leq t\leq t_2\),
+the capture-floor equation determines the optimizer, with
+\(\kappa_R^*=13\) at \(t=t_1\) and \(\kappa_R^*=3.25\) at
+\(t=t_2\).  For \(t>t_2\), the lower rate bound selects
+\(\kappa_R^*=3.25\) and the capture-floor constraint is strictly slack.  Representative results are given
 in Table~\ref{tab:stage5-capture-floor}.
 
 \begin{table}[t]
