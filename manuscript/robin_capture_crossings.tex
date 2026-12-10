@@ -1150,11 +1150,12 @@ indicator is nonincreasing.  Taking expectations shows that \(A_L\) and
 \(\mathcal C\) are nondecreasing and \(A_R\) is nonincreasing in
 \(\kappa_L\).
 
-The inequalities are strict for every \(t>0\).  Indeed, the reflecting
-diffusion started at the interior source has positive probability to reach
-the left endpoint before \(t\), accumulate positive left local time, and
-then remain in a left neighbourhood without reaching the right endpoint
-before \(t\).  On this path event,
+The strict increases needed below are those of \(A_L\) and \(\mathcal C\)
+under an increase of \(\kappa_L\); the opposite-end capture \(A_R\) is
+nonincreasing.  Indeed, the reflecting diffusion started at the interior
+source has positive probability to reach the left endpoint before \(t\),
+accumulate positive left local time, and then remain in a left neighbourhood
+without reaching the right endpoint before \(t\).  On this path event,
 \(\Lambda_L(t)>0\) and \(\Lambda_R(t)=0\).  Conditional on such a path,
 the threshold event
 \[
@@ -1177,10 +1178,10 @@ reach the left endpoint before \(t\), together with
  \kappa_R'\Lambda_R(t),
 \]
 changes an uncaptured trajectory into a right-captured trajectory with
-positive probability.  Hence \(\mathcal C\) increases strictly with
+positive probability.  Hence \(A_R\) and \(\mathcal C\) increase strictly with
 \(\kappa_R\).  Since \(A_L(t)>0\) for every \(t>0\), while \(A_R\)
-increases and \(A_L\) does not, \(\Phi_L\) decreases strictly with
-\(\kappa_R\).
+increases and \(A_L\) is nonincreasing, \(\Phi_L\) decreases strictly
+with \(\kappa_R\).
 
 \begin{theorem}[All-time Pareto frontier for the fixed benchmark]
 \label{thm:operation-time-pareto}
@@ -1206,8 +1207,11 @@ shows that replacing \(\kappa_L\) by \(13\) at fixed \(\kappa_R\) strictly
 increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).  Hence no such point is
 Pareto-optimal.  On the edge \(\kappa_L=13\), any increase of \(\kappa_R\)
 strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\).
-Therefore no two distinct points on this edge dominate one another.  The
-entire edge, and only this edge, is the Pareto frontier.
+Therefore no two distinct points on this edge dominate one another.  Nor
+can an interior point dominate an edge point: if it did, its projection to
+\(\kappa_L=13\) would strictly improve both objectives and would also
+dominate that edge point, contradicting the strict trade-off along the edge.
+The entire edge, and only this edge, is the Pareto frontier.
 \end{proof}
 
 This is an all-positive-time statement for the fixed material profile and
@@ -1229,13 +1233,14 @@ smallest right reaction rate that satisfies the capture floor.  For
 \mathcal C(t_1;13,13)=0.40,\qquad
 \mathcal C(t_2;13,3.25)=0.40,
 \]
-namely
+with numerical root estimates
 \[
 \boxed{
-t_1=0.0929902169,\qquad
-t_2=0.1156043745.}
+t_1\approx0.09299,\qquad
+t_2\approx0.11560.}
 \]
-The design is infeasible for \(t<t_1\).  For \(t_1\leq t\leq t_2\),
+The displayed values are numerical estimates, not ten-digit certified
+thresholds.  The design is infeasible for \(t<t_1\).  For \(t_1\leq t\leq t_2\),
 the capture-floor equation determines the optimizer, with
 \(\kappa_R^*=13\) at \(t=t_1\) and \(\kappa_R^*=3.25\) at
 \(t=t_2\).  For \(t>t_2\), the lower rate bound selects
@@ -1322,6 +1327,24 @@ The native Pareto tables, constrained-design outputs, source programs,
 validation records, and checksums are archived at commit
 \texttt{7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa} in the
 \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa/research/stage5-operation-time}{Stage~5 research archive}.
+The recovered 55\% left-share reproduction package is pinned to the
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/commit/2a3620d687a689556b78e0d7ae98808e84b90e8d}{archive-restoration commit}.
+The \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle.zip}{original archive}
+is preserved, and the
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle-v2.zip}{corrected v2 archive}
+is the canonical reproduction reference.  Their SHA-256 values are:
+\[
+\texttt{dcefe422657770659ffb689ceffc39d2}\\
+\texttt{cebbbcd60fdc99168fa436cb5da3a034},
+\]
+and
+\[
+\texttt{d1f09d85e8e2150508c9aa4ec46c2dcb}\\
+\texttt{0dbbbb368ccb1a4df6dec05705067160}.
+\]
+The v2 package preserves all computational scripts, inputs, native results,
+and validation data byte-for-byte; the original archive is retained for
+historical provenance.
 
 \subsection{A finite-three-crossing benchmark for parameter control}
 \label{subsec:finite-three-sensitivity}
