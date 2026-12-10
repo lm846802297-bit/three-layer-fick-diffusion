@@ -1143,6 +1143,49 @@ The sign difference shows that increasing the middle-layer diffusivity delays th
 
 The spectral origin of these sensitivities can be resolved by differentiating the relaxation rates themselves. For \(L^2\)-normalized eigenfunctions, the Hellmann--Feynman identities express each \(\partial_{\theta_j}\lambda_n\) as a positive layer-energy contribution or a boundary trace. The resulting modal elasticities, reported in Supplementary Section~\ref{S-supp:hf-duhamel-response}, show that the middle- and right-layer diffusivities act directly on the slow relaxation spectrum, whereas the first-layer diffusivity has a much smaller effect at this benchmark. This separates changes in the relaxation times from changes in the modal capture amplitudes and gives a spectral interpretation of the finite-time design sensitivities.
 
+
+\subsection{A Robin-rate Pareto frontier for finite-time capture design}
+\label{subsec:robin-pareto-design}
+
+We next use the finite-time response to design the surface chemistry while holding the bulk architecture fixed at the finite-three-crossing benchmark. At \(t_{\rm op}=0.1\), we scan
+\[
+(\kappa_L,\kappa_R)\in[3.25,13]^2,
+\]
+which varies each surface reactivity between one half and twice its benchmark value. A \(31\times31\) transfer-matrix scan identifies the non-dominated set in the plane \((\mathcal C,\Phi_L)\), where both total capture and left allocation are maximized. On this grid, the Pareto frontier lies on the upper boundary \(\kappa_L=13\): decreasing \(\kappa_R\) increases the left share while reducing the total captured mass. Thus the two surface reaction rates provide a direct control of the allocation--yield trade-off without changing the internal layers.
+
+For a prescribed minimum yield \(\mathcal C_{\min}\), we solve along this frontier for the right reactivity satisfying \(\mathcal C(0.1)=\mathcal C_{\min}\), with \(\kappa_L=13\). The resulting designs are shown in Table~\ref{tab:robin-capture-design}. For example, imposing \(\mathcal C(0.1)\geq0.40\) gives
+\[
+(\kappa_L,\kappa_R)=(13,7.41440985),\qquad
+\mathcal C(0.1)=0.400000,\qquad
+\Phi_L(0.1)=0.551587.
+\]
+Relative to the symmetric benchmark, the left allocation increases from \(0.500590\) to \(0.551587\), while the total captured fraction increases from \(0.341698\) to \(0.400000\). This design point therefore improves both the total yield and the left share relative to the original benchmark. Along the frontier, more aggressive left allocation can be obtained by lowering \(\kappa_R\), at the cost of a lower total yield.
+
+\begin{table}[t]
+\centering
+\caption{Finite-time Robin-rate designs at \(t_{\rm op}=0.1\). The bulk diffusivities and interface position are fixed at the finite-three-crossing benchmark. Each row is obtained by solving \(\mathcal C(0.1)=\mathcal C_{\min}\) on the scanned Pareto boundary \(\kappa_L=13\).}
+\label{tab:robin-capture-design}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+\(\mathcal C_{\min}\) & \(\kappa_L\) & \(\kappa_R\) & \(\mathcal C(0.1)\) & \(\Phi_L(0.1)\)\\
+\midrule
+0.36 & 13 & 4.185841 & 0.360000 & 0.613308\\
+0.38 & 13 & 5.533736 & 0.380000 & 0.580835\\
+0.40 & 13 & 7.414410 & 0.400000 & 0.551587\\
+0.42 & 13 & 10.248460 & 0.420000 & 0.525099\\
+0.43 & 13 & 12.295076 & 0.430000 & 0.512768\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The design response is numerically stable: all five selected points agree in \(\mathcal C\) and \(\Phi_L\) to the displayed digits when the spectral truncation is increased from 100 to 360 modes. A one-at-a-time perturbation study of the \(\mathcal C_{\min}=0.40\) design, with each of the six physical parameters varied by \(\pm1\%\), gives
+\[
+\max|\delta\mathcal C|=1.83\times10^{-3},\qquad
+\max|\delta\Phi_L|=3.26\times10^{-3}.
+\]
+These are local tolerance responses about the selected design. The grid scan establishes the reported Pareto structure on the stated Robin-rate box; it is a finite-domain design study rather than a global optimization theorem over all six material parameters.
+
 \subsection{Transfer to other transport models}
 \label{subsec:method-transfer}
 
