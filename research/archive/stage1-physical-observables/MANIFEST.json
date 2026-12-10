@@ -125,8 +125,8 @@
   "files_inventory": {
     "local_inventory_id": "LOCAL_SHA256SUMS_STAGE1",
     "local_sha256_list_available": true,
-    "remote_file_contents_committed": false,
-    "remote_readback_verified": false,
+    "remote_file_contents_committed": true,
+    "remote_readback_verified": true,
     "remote_checksum_path": "research/archive/stage1-physical-observables/SHA256SUMS",
     "checksum_inventory_committed": true,
     "checksum_inventory_path": "research/archive/stage1-physical-observables/SHA256SUMS",
@@ -201,17 +201,18 @@
   "github_archive": {
     "repository": "lm846802297-bit/three-layer-fick-diffusion",
     "branch": "archive-historical-stages-2026-12-10",
-    "commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+    "commit": "c279eae582ec02d306d8a999b554be5099824ea5",
     "original_archive_path": "research/archive/stage1-physical-observables/source-bundle.zip",
     "extracted_root": "research/archive/stage1-physical-observables/extracted/",
     "remote_tree_inventory_checked": true,
-    "remote_readback_checked": false,
+    "remote_readback_checked": true,
     "remote_readback_date": "2026-12-10T06:35:48.506283+00:00",
     "remote_file_count": 17,
     "remote_total_bytes": 2416228,
-    "all_sha256_match": false,
+    "all_sha256_match": true,
     "verification_record": {
       "payload_commit": "a91ab1676d425ac0b972b36e24520cc18532224a",
+      "final_verification_commit": "c279eae582ec02d306d8a999b554be5099824ea5",
       "method": "Independent Git fetch; git show; SHA-256 and exact ZIP member comparisons",
       "files_verified": 17,
       "all_hashes_match": true,
@@ -220,12 +221,8 @@
     "checksum_inventory_readback_verified": true
   },
   "archive_status": {
-    "value": "PARTIALLY_ARCHIVED",
-    "missing_items": [
-      "original ZIP payload in GitHub",
-      "all extracted file payloads in GitHub",
-      "remote read-back SHA-256 verification"
-    ],
+    "value": "GITHUB_ARCHIVED_VERIFIED",
+    "missing_items": [],
     "exception": null
   }
 }
