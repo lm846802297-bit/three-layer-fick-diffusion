@@ -8,7 +8,7 @@
 - **Local extracted file count:** 14
 - **Local extracted bytes:** 291620
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage2_parameter_sensitivity`
-- **Local inventory:** `LOCAL_SHA256SUMS_STAGE2` in the migration evidence record
+- **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
 ## Scope
 
