@@ -8,7 +8,7 @@
 - **Local extracted file count:** 10
 - **Local extracted bytes:** 172489
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage3_hf_duhamel`
-- **Local inventory:** `LOCAL_SHA256SUMS_STAGE3_HF` in the migration evidence record
+- **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
 ## Scope
 
