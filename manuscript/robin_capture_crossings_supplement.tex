@@ -21,13 +21,13 @@ This document supplies the technical proofs for the main article, \emph{Cumulati
 \toprule
 Supplement & Main-text connection & Contents \\
 \midrule
-S1--S2 & Sections 2--4 & Half-interval spectra, Green function, Wronskian normalization, and exact response factorization. \\
+S1--S2 & Sections 3--4 & Half-interval spectra, Green function, Wronskian normalization, and exact response factorization. \\
 S3--S7 & Sections 4--6 & Curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations. \\
 S8 & Section 6 & Full six-dimensional Q1 robustness certificate. \\
 S9--S11 & Sections 9--11 & Finite three-crossing benchmark, late pair, and late triple constructions. \\
 S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation theorem. \\
 S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
-S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensitivity, static-tie geometry, and spectral sensitivities. \\
+S14--S17 & Sections 8, 12--14 & Physical versus auxiliary zeros, parameter sensitivity, static-tie geometry, and spectral sensitivities. \\
 S18 & Section 8 & Certified one-dimensional right-wall reactivity slice and one--two crossing transition. \\
 S18.1 & Section 8 & Uniform extension to an independent two-wall Robin parameter rectangle. \\
 S19 & Entire article & Summary of the numerical verification underlying the main results. \\
@@ -353,7 +353,7 @@ The right-wall CDF transfer contains the logarithmic term
 \[
 -\log(1+r_3e_3).
 \]
-We checked the interval support against the exact hyperbolic right-wall resolvent at four points. Independent de Hoog and Cohen inverse-Laplace inversions reproduce the threshold:
+We checked the interval support against the exact hyperbolic right-wall resolvent at four points. Independent inverse-Laplace inversions using the methods of de Hoog, Knight, and Stokes (1982) and Cohen (2007) reproduce the threshold:
 \[
 t_\star=0.104621244272626653168192274368849325977121\ldots,
 \qquad
@@ -926,7 +926,7 @@ Direct differentiation gives
 =-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
 {\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
 \]
-Thus each factor has a log-concave CDF. The DRHR class, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
+Thus each factor has a log-concave CDF. The DRHR class, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007) and Corollary 1.B.33 of Shaked and Shanthikumar (1994). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
 \[
 h_X'(t,\theta)=(\log F_X(t,\theta))''\le0
 \qquad(t>0,\ \theta\in\mathcal Q_1).
@@ -1385,7 +1385,7 @@ The first critical point has
 D_1=4,\quad D_3=1,\quad h_*=0.20448868701134,\quad
 D_2\simeq0.6583335027765,\quad\kappa_*\simeq7.6171345835013.
 \]
-The Krawczyk system imposes
+The Krawczyk system (Krawczyk, 1969) imposes
 \[
 W(\lambda_1)=0,\quad a(\lambda_1)-c(\lambda_1)=0,\quad
 a(\lambda_2)=c(\lambda_2)=0,
@@ -3041,7 +3041,7 @@ It is the Laplace transform of \(B_iE_i\), where
 \qquad E_i\sim{\rm Exp}(\lambda_{i+1}),
 \]
 with independent factors. Each atom--exponential mixture has a log-concave CDF
-\(1-qe^{-\omega t}\) on \(t\ge0\). The convex generalized-inverse representation and the Prékopa marginal theorem preserve log-concavity under summation; quadratic eigenvalue growth permits passage to the infinite sum. Hence \(F_X\) is log-concave and \(h_X\) is decreasing. The ordered delay factors give an independent nonnegative \(Z\) with
+\(1-qe^{-\omega t}\) on \(t\ge0\). The convex generalized-inverse representation and the Prékopa marginal theorem (Prékopa, 1973) preserve log-concavity under summation; quadratic eigenvalue growth permits passage to the infinite sum. Hence \(F_X\) is log-concave and \(h_X\) is decreasing. The ordered delay factors give an independent nonnegative \(Z\) with
 \[
 T\overset d=X+Z.
 \]
@@ -3099,14 +3099,14 @@ h_T'(t)-h_X'(t)<-137.9164665513<0,
 \paragraph{Late-time pivot criterion.}
 Let
 \[
-q_X(t)=\frac{F_X''(t)}{F_X(t)},\qquad
-q_T(t)=\frac{F_T''(t)}{F_T(t)},\qquad
+\chi_X(t)=\frac{F_X''(t)}{F_X(t)},\qquad
+\chi_T(t)=\frac{F_T''(t)}{F_T(t)},\qquad
 h_W(t)=\frac{F_W'(t)}{F_W(t)}.
 \]
 Put
 \[
 \varepsilon=0.035,\qquad t_0=2\varepsilon=0.070,\qquad
-m=q_X(t_0),\qquad
+m=\chi_X(t_0),\qquad
 g(v)=mF_X(v)-F_X''(v),
 \]
 and write \(g_+=\max\{g,0\}\), \(g_-=\max\{-g,0\}\).
@@ -3116,11 +3116,11 @@ f_X'(t)<0<f_X''(t),\qquad t\ge\varepsilon.
 \]
 Since \(F_X'=f_X>0\), this implies
 \[
-q_X'(t)
+\chi_X'(t)
 =\frac{f_X''(t)F_X(t)-f_X'(t)f_X(t)}{F_X(t)^2}>0,
 \qquad t\ge\varepsilon.
 \]
-In particular \(q_X(t)\ge m\) for \(t\ge t_0\).
+In particular \(\chi_X(t)\ge m\) for \(t\ge t_0\).
 
 The score certificates give
 \[
@@ -3153,11 +3153,11 @@ Assume \(F_X,F_T\) are positive on \((0,\infty)\), \(F_X(0+)=F_X'(0+)=0\), \(f_Z
 \[
 F_T(t)=\int_0^tF_X(v)f_Z(t-v)\,dv.
 \]
-Assume also that \(h_X\) is decreasing, \(q_X\) is increasing on
+Assume also that \(h_X\) is decreasing, \(\chi_X\) is increasing on
 \([\varepsilon,\infty)\), and the score bounds above hold. If
 \(\mathcal P>0\), then
 \[
-q_T(t)<q_X(t)
+\chi_T(t)<\chi_X(t)
 \quad\text{and}\quad
 h_T'(t)<h_X'(t),
 \qquad t\ge2\varepsilon.
@@ -3172,21 +3172,21 @@ F_T''(t)=\int_0^tF_X''(v)f_Z(t-v)\,dv
 \]
 and therefore
 \[
-F_T(t)\bigl(q_X(t)-q_T(t)\bigr)
+F_T(t)\bigl(\chi_X(t)-\chi_T(t)\bigr)
 =
 \int_0^tF_X(v)f_Z(t-v)
-\bigl(q_X(t)-q_X(v)\bigr)\,dv.
+\bigl(\chi_X(t)-\chi_X(v)\bigr)\,dv.
 \]
 Fix \(t\ge2\varepsilon\). For \(\varepsilon\le v\le t\), monotonicity
-of \(q_X\) gives \(q_X(t)-q_X(v)\ge0\). For \(0<v<\varepsilon\),
-\(q_X(t)\ge q_X(t_0)=m\), and consequently
+of \(\chi_X\) gives \(\chi_X(t)-\chi_X(v)\ge0\). For \(0<v<\varepsilon\),
+\(\chi_X(t)\ge \chi_X(t_0)=m\), and consequently
 \[
-F_X(v)\bigl(q_X(t)-q_X(v)\bigr)
+F_X(v)\bigl(\chi_X(t)-\chi_X(v)\bigr)
 \ge mF_X(v)-F_X''(v)=g(v).
 \]
 It follows that
 \[
-F_T(t)\bigl(q_X(t)-q_T(t)\bigr)
+F_T(t)\bigl(\chi_X(t)-\chi_T(t)\bigr)
 \ge\int_0^\varepsilon g(v)f_Z(t-v)\,dv.
 \]
 The score bounds imply
@@ -3200,7 +3200,7 @@ The score bounds imply
 &\ge\mathcal P>0.
 \end{aligned}
 \]
-Thus \(q_T(t)<q_X(t)\).
+Thus \(\chi_T(t)<\chi_X(t)\).
 
 Finally, the conditional-delay representation gives
 \[
@@ -3211,8 +3211,8 @@ Because \(Z_c\ge0\) and \(h_X\) is decreasing,
 \[
 \begin{aligned}
 h_T'(t)
-&=q_T(t)-h_T(t)^2\\
-&<q_X(t)-h_X(t)^2
+&=\chi_T(t)-h_T(t)^2\\
+&<\chi_X(t)-h_X(t)^2
 =h_X'(t).
 \end{aligned}
 \]
@@ -3336,8 +3336,14 @@ General spectral-cancellation theorem
 Three-layer spectral hypotheses
 & Uniform quadratic eigenvalue growth, bounded modal residues, and finite-mode regularity
 & S12 assumptions verified\\
-Two-layer obstruction
-& 256-bit C++/MPFI interval replay and uniform analytic endpoint estimate
+Two-layer obstruction (S13)
+& Uniform analytic endpoint estimate and spectral-tail comparison
+& A common finite time fixes the final ordering throughout the compact two-layer class\\
+One-dimensional right-wall slice (S18)
+& Interval sign partition, first-crossing enclosure, and first-mode late-time estimate
+& Exactly one or two simple crossings according to the sign of the static imbalance\\
+Independent two-wall rectangle (S18.1)
+& 256-bit C++/MPFI interval replay over the full independent reactivity box
 & \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
 \bottomrule
 \end{tabular}
@@ -3431,5 +3437,13 @@ These calculations provide local numerical parameter sensitivities for the finit
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.
 
 Shaked, M., and J. G. Shanthikumar (1994). \emph{Stochastic Orders and Their Applications}. Academic Press, Boston, Corollary 1.B.33.
+
+Prékopa, A. (1973). On logarithmic concave measures and functions. \emph{Acta Scientiarum Mathematicarum}, 34, 335--343.
+
+de Hoog, F. R., Knight, J. H., and Stokes, A. N. (1982). An improved method for numerical inversion of Laplace transforms. \emph{SIAM Journal on Scientific and Statistical Computing}, 3(3), 357--366. https://doi.org/10.1137/0903022.
+
+Cohen, A. M. (2007). \emph{Numerical Methods for Laplace Transform Inversion}. Springer, New York. https://doi.org/10.1007/978-0-387-68855-8.
+
+Krawczyk, R. (1969). Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken. \emph{Computing}, 4, 187--201. https://doi.org/10.1007/BF02234767.
 
 \end{document}

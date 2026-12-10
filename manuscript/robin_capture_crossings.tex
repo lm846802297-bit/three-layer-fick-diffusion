@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-In a layered diffusive slab, particles released in the interior are collected by two partially reactive boundaries. The eventual capture split is determined by static transport resistances, whereas the finite-time allocation reflects the competition between diffusion through the layers and surface reaction. We determine how often the cumulative-capture ordering can reverse and how material parameters control the reversal times. We develop two complementary methods: first-mode filtering, which converts strict log-concavity of a derivative-response ratio into uniform zero-count bounds through Rolle's theorem, and spectral cancellation, which uses the rank of the low-mode coefficient map to construct arbitrarily late reversals. For a three-layer Fick--Robin model, the methods yield an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, a certified resistance-controlled one--two crossing transition on a one-dimensional right-wall reactivity slice, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes that three layers are minimal for arbitrarily late triple reversals within the midpoint-source, equal-Robin class. For the same three-layer benchmark, we also derive the all-time Pareto frontier between finite-time capture yield and left allocation, and solve two complementary constrained design problems.
+In a layered diffusive slab, particles released in the interior are collected by two partially reactive boundaries. The eventual capture split is determined by static transport resistances, whereas the finite-time allocation reflects the competition between diffusion through the layers and surface reaction. We determine how often the cumulative-capture ordering can reverse and how material parameters control the reversal times. We develop two complementary methods: first-mode filtering, which converts strict log-concavity of a derivative-response ratio into uniform zero-count bounds through Rolle's theorem, and spectral cancellation, which uses the rank of the low-mode coefficient map to construct arbitrarily late reversals. For a three-layer Fick--Robin model, the methods yield an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, a certified resistance-controlled one--two crossing transition on a one-dimensional right-wall reactivity slice, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes that three layers are minimal for arbitrarily late triple reversals within the midpoint-source, equal-Robin class. We also derive a general all-positive-time Pareto frontier for two-sided Robin capture and apply it to the three-layer benchmark, solving two complementary constrained-design problems.
 \end{abstract}
 
 \noindent\textbf{Keywords:} cumulative capture; capture-order reversal; layered diffusion; Robin boundary conditions; log-concavity; spectral cancellation; zero counting
@@ -54,7 +54,7 @@ We address these questions by developing two complementary mathematical methods.
 
 We apply the two methods to a three-layer Fick--Robin model with an internal point release and two reactive boundaries. The results include an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, and a certified transition between one and two crossings on an explicit one-dimensional right-wall reactivity slice, organized by the static resistance imbalance. We also establish a finite three-crossing benchmark and construct realizations with two or three reversals beyond any prescribed time. Finally, a comparison with the two-layer class proves that three layers are necessary for the arbitrarily late triple-crossing construction within the midpoint-source, equal-Robin setting. For the fixed three-layer benchmark, we further characterize the all-positive-time Pareto frontier for total captured yield and left allocation, and solve complementary yield-floor and allocation-floor design problems. The paper thus connects measurable finite-time capture allocation to two general mathematical tools for controlling and constructing reversals.
 
-The paper is organized as follows. Section~2 presents the general filtered-response criterion and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model. Sections~4--7 develop the first-mode shape method and establish the exact benchmark. Section~8 gives the static-resistance transition and its certified one-dimensional realization. Sections~9--11 present the finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 discusses the physical interpretation and extensions to other transport models.
+The paper is organized as follows. Section~2 presents the general filtered-response criterion and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model. Sections~4--7 develop the first-mode shape method and establish the exact benchmark. Section~8 gives the static-resistance transition and its certified one-dimensional realization. Sections~9--11 present the finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 establishes the general operating-time Pareto design result, and Section~14 discusses the physical interpretation and extensions to other transport models.
 
 \section{Mathematical framework for cumulative-capture reversals}
 \label{sec:general-spectral}
@@ -246,7 +246,7 @@ z&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-We denote this six-dimensional enclosure by \(\mathcal Q_1\). It contains the image of the Q1 normal chart used in the interval calculations. Its central point is
+We denote this six-dimensional enclosure by \(\mathcal Q_1\). It contains the image of the local parameter chart used in the interval calculations. Its central point is
 \[
 \theta_0=\left(25,\frac14,1,\frac{25}{66},4,4\right),
 \]
@@ -560,11 +560,12 @@ Since \(\Dcap(0)=0\), three distinct positive-time zeros of \(\Dcap\) would simi
 \end{proof}
 
 \begin{theorem}[Six-parameter robustness of the two-crossing bound]
+\label{thm:q1-two-multiplicity}
 For every \(\theta\in\mathcal Q_1\), the corresponding physical cumulative-capture difference
 \[
 \Delta_{\rm cap}(t;\theta)=A_L(t;\theta)-A_R(t;\theta)
 \]
-has at most two distinct zero locations on \(t>0\), counting a tangential zero as one location. No multiplicity bound is asserted here.
+has at most two positive-time zeros counted with multiplicity.
 \end{theorem}
 \begin{proof}
 Fix \(\theta\in\mathcal Q_1\), normalize the captures by their eventual values, and define
@@ -593,7 +594,7 @@ The moving threshold is a unique simple root and satisfies
 0.10460<t_*(\theta)<0.10464
 \qquad(\theta\in\mathcal Q_1).
 \]
-The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the tilted product for \(F_X\) as a zero-inflated exponential law. Its CDF is log-concave, and DRHR convolution closure \citep[Proposition~F.9]{MarshallOlkin2007} gives \(h_X'\le0\). Together with the certified gap \(\Delta_{\rm rev}=h_X'-h_T'>0\) on \(0<t\le1/4\), this yields \(h_T'<0\) and fixes the sign of \(P_R\) from the moving threshold to \(t=1/4\). The spectral-edge estimate establishes \(P_R<0\) on the remaining half-line. The optical endpoint and continuous Q1 curvature covers give the other stated properties. The quantitative enclosures are listed in Supplementary Section~\ref{S-supp:q1-certificate}.
+The min--max ordering \(\lambda_{i+1}\le R_i\) represents each factor of the tilted product for \(F_X\) as a zero-inflated exponential law. Its CDF is log-concave, and DRHR convolution closure \citep[Proposition~F.9]{MarshallOlkin2007} gives \(h_X'\le0\). Together with the certified gap \(\Delta_{\rm rev}=h_X'-h_T'>0\) on \(0<t\le1/4\), this yields \(h_T'<0\) and fixes the sign of \(P_R\) from the moving threshold to \(t=1/4\). The spectral-edge estimate establishes \(P_R<0\) on the remaining half-line. The optical endpoint and continuous Q1 curvature covers give the other stated properties. The quantitative enclosures are listed in Supplementary Section~\ref{S-supp:q1-certificate}. The spectral series converges locally normally for complex time with positive real part, so \(\widetilde r(\,\cdot\,,\theta)\) is real analytic on \(t>0\). Since \(\partial_t^2\log\widetilde r<0\) on its positive interval, a tangency to a positive level can occur only at the unique maximum, where it is a double root. If the level is met at two distinct points, both intersections are transverse and simple. Thus every positive level equation \(\widetilde r(t,\theta)=\gamma\), \(\gamma>0\), has total root multiplicity at most two.
 
 For the fixed \(\theta\), strict log-concavity makes every positive superlevel set
 \[
@@ -748,13 +749,13 @@ Put \(Y=e^{\lambda_1t}\Delta_{\rm cap}\) and \(\mathscr H=\mathscr G_L-\mathscr 
 \[
 Y'(t)=\lambda_1e^{\lambda_1t}\mathscr H(t).
 \]
-Since \(\Delta_{\rm cap}(0)=0\) and \(\mathscr H(0)=0\), one has \(Y(0)=Y'(0)=0\); thus \(Y\) has a zero of multiplicity at least two at the origin. If the positive zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(Y'\), and hence \(\mathscr H\), has at least \(m\) positive zeros. Applying generalized Rolle to these zeros together with \(\mathscr H(0)=0\) gives at least \(m\) positive zeros of \(\mathscr H'\). Since
+Since \(\Delta_{\rm cap}(0)=0\) and \(\mathscr H(0)=0\), one has \(Y(0)=Y'(0)=0\); thus \(Y\) has a zero of multiplicity at least two at the origin. If there are infinitely many positive zeros, choose a finite subcollection with total multiplicity at least three; the argument below would then contradict the assumed two-root bound. Hence the total multiplicity \(m\) of the positive zeros is finite. Generalized Rolle gives at least \(m+1\) zeros of \(Y'\), counted with multiplicity. One is at the origin, so \(Y'\), and hence \(\mathscr H\), has at least \(m\) positive zeros. Applying generalized Rolle to these zeros together with \(\mathscr H(0)=0\) gives at least \(m\) positive zeros of \(\mathscr H'\). Since
 \[
 \mathscr H'=\mathscr G_L'(1-\mathsf r),\qquad \mathscr G_L'>0,
 \]
 these are zeros of \(1-\mathsf r\), counted with multiplicity. The assumed multiplicity bound therefore gives \(m\le2\).
 
-The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to \(d_\infty\) place the entire late branch below zero. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives the stated count and simplicity.
+The short-time sign and \(\Delta_{\rm cap}(T)<0\) give an early zero. If \(d_\infty\le0\), strict increase on \([T,\infty)\) and convergence to a nonpositive limit place the entire late branch below zero, so every positive zero lies in \((0,T)\). Since \(\Delta_{\rm cap}\) is positive near zero and negative at \(T\), the sum of the multiplicities of its zeros in \((0,T)\) is odd. Together with \(m\le2\), this gives \(m=1\): the early zero is the unique positive zero and is simple. If \(d_\infty>0\), the late branch increases from a negative value to a positive limit and has exactly one simple zero. The multiplicity bound then gives exactly one additional early simple zero, proving the stated count.
 \end{proof}
 
 
@@ -963,6 +964,262 @@ Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, an
 
 The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to zero inside the compact parameter set: the static imbalance and transient coefficients vanish at the same first order in their product, while the normalized spectral tail decays uniformly. The complete estimate is supplied in Supplementary Section~\ref{S-supp:two-layer}.
 
+\section{Operating-time Pareto design}
+\label{sec:operation-time-pareto}
+
+We first establish a general result for a one-dimensional slab.  Let
+\(D(x)>0\) be a piecewise-constant diffusivity with finitely many
+interfaces, and let the source be at an arbitrary interior point
+\(x_0\in(0,1)\).  For each operating time \(t>0\), the design objectives
+are the total captured fraction \(\mathcal C(t)\) and the left allocation
+\(\Phi_L(t)\), defined by
+Eqs.~\eqref{eq:finite-time-allocation}--\eqref{eq:finite-time-yield}.
+
+
+
+\paragraph{All-time Pareto frontier.}
+The Robin killing mechanism admits a pathwise representation based on a
+single reflecting diffusion and its two boundary local times
+\citep{Grebenkov2020}.  Let \(X_t\), started at \(X_0=x_0\), be the reflecting diffusion on
+\([0,1]\) associated with the Neumann Dirichlet form
+\[
+ \mathcal E_0(f,g)=\int_0^1 D(x)f'(x)g'(x)\,dx,
+ \qquad \mathcal D(\mathcal E_0)=H^1(0,1),
+\]
+on \(L^2([0,1],dx)\).  The form domain enforces continuity of the state, and the associated
+generator has the natural continuity of diffusive flux at the material
+interfaces.
+Write \(\Lambda_L(t)\) and \(\Lambda_R(t)\) for the positive continuous
+additive functionals of \(X_t\) whose Revuz measures, relative to
+Lebesgue measure \(dx\), are respectively the boundary point masses
+\(\delta_0\) and \(\delta_1\).  This fixes the boundary-local-time
+normalization.  With this convention, the Robin form is
+\[
+ \mathcal E_{\kappa_L,\kappa_R}(f,g)
+ =\mathcal E_0(f,g)
+  +\kappa_L f(0)g(0)+\kappa_R f(1)g(1),
+\]
+and its killing representation uses the clocks
+\(\kappa_L\Lambda_L(t)\) and \(\kappa_R\Lambda_R(t)\).
+
+Let \(E_L,E_R\) be independent unit-exponential random variables,
+independent of the process \(X\), and define
+\[
+ T_L=\inf\{s\geq0:\kappa_L\Lambda_L(s)\geq E_L\},\qquad
+ T_R=\inf\{s\geq0:\kappa_R\Lambda_R(s)\geq E_R\}.
+\]
+The particle is captured at the endpoint whose clock rings first, provided
+that this occurs by time \(t\); if neither clock rings by \(t\), it remains
+uncaptured.  The independent continuous thresholds make ties a null event.
+This construction gives the Robin semigroup associated with
+\(\mathcal E_{\kappa_L,\kappa_R}\).
+
+To compare two left reaction rates \(\kappa_L'>\kappa_L\), use the same
+reflected path and the same thresholds.  Then \(T_L'\leq T_L\), while
+\(T_R\) is unchanged.  An outcome that was left-captured remains
+left-captured; an outcome that was right-captured can remain right-captured
+or become left-captured; and an uncaptured outcome can remain uncaptured
+or become left-captured.  Thus, pathwise, the left-capture indicator and
+the total-capture indicator are nondecreasing, while the right-capture
+indicator is nonincreasing.  Taking expectations shows that \(A_L\) and
+\(\mathcal C\) are nondecreasing and \(A_R\) is nonincreasing in
+\(\kappa_L\).
+
+The strict increases needed below are those of \(A_L\) and \(\mathcal C\)
+under an increase of \(\kappa_L\); the opposite-end capture \(A_R\) is
+nonincreasing.  Indeed, the reflecting diffusion started at the interior
+source has positive probability to reach the left endpoint before \(t\),
+accumulate positive left local time, and then remain in a left neighbourhood
+without reaching the right endpoint before \(t\).  On this path event,
+\(\Lambda_L(t)>0\) and \(\Lambda_R(t)=0\).  Conditional on such a path,
+the threshold event
+\[
+ \kappa_L\Lambda_L(t)<E_L<
+ \kappa_L'\Lambda_L(t)
+\]
+has strictly positive probability.  It changes an uncaptured trajectory
+into a left-captured trajectory.  Consequently \(A_L\) and \(\mathcal C\)
+increase strictly.  Also \(A_R(t)>0\) for every \(t>0\), by the analogous
+right-endpoint event, so
+\(\Phi_L=A_L/(A_L+A_R)\) increases strictly with \(\kappa_L\).
+
+The same coupling with \(\kappa_R'>\kappa_R\) gives \(T_R'\leq T_R\)
+and leaves \(T_L\) unchanged.  Right capture and total capture are
+nondecreasing, while left capture is nonincreasing.  A path that reaches
+the right endpoint, accumulates positive right local time, and does not
+reach the left endpoint before \(t\), together with
+\[
+ \kappa_R\Lambda_R(t)<E_R<
+ \kappa_R'\Lambda_R(t),
+\]
+changes an uncaptured trajectory into a right-captured trajectory with
+positive probability.  Hence \(A_R\) and \(\mathcal C\) increase strictly with
+\(\kappa_R\).  Since \(A_L(t)>0\) for every \(t>0\), while \(A_R\)
+increases and \(A_L\) is nonincreasing, \(\Phi_L\) decreases strictly
+with \(\kappa_R\).
+
+\begin{theorem}[All-time Pareto frontier for the fixed benchmark]
+\label{thm:operation-time-pareto}
+Let
+\[
+\mathcal K=[\kappa_{L,-},\kappa_{L,+}]
+\times[\kappa_{R,-},\kappa_{R,+}]
+\subset(0,\infty)^2
+\]
+be any compact positive Robin-rate rectangle.  For every \(t>0\), the
+complete Pareto frontier for simultaneous maximization of
+\(\bigl(\mathcal C(t),\Phi_L(t)\bigr)\) over \(\mathcal K\) is
+\[
+\boxed{
+\mathcal P(t)=
+\left\{(\kappa_L,\kappa_R):
+\kappa_L=\kappa_{L,+},\quad
+\kappa_{R,-}\leq\kappa_R\leq\kappa_{R,+}
+\right\}.}
+]
+Every point with \(\kappa_L<13\) is strictly dominated by its projection
+onto \(\kappa_L=13\).  Along that edge, increasing \(\kappa_R\) strictly
+increases total capture and strictly decreases the left share, so distinct
+edge points are mutually non-dominating.
+\end{theorem}
+
+\begin{proof}
+Fix \(t>0\).  If \(\kappa_L<13\), the strict monotonicity just established
+shows that replacing \(\kappa_L\) by \(13\) at fixed \(\kappa_R\) strictly
+increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).  Hence no such point is
+Pareto-optimal.  On the edge \(\kappa_L=13\), any increase of \(\kappa_R\)
+strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\).
+Therefore no two distinct points on this edge dominate one another.  Nor
+can an interior point dominate an edge point: if it did, its projection to
+\(\kappa_L=13\) would strictly improve both objectives and would also
+dominate that edge point, contradicting the strict trade-off along the edge.
+The entire edge, and only this edge, is the Pareto frontier.
+\end{proof}
+
+The frontier theorem is an all-positive-time result for the full class
+of profiles and Robin-rate rectangles stated above.  We now specialize to
+the finite-three-crossing material profile
+\[
+(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
+z=0.0868,\qquad x_0=\frac12,
+\]
+with \(\mathcal K=[3.25,13]^2\).  The five operation times below provide
+numerical design examples; they are not used to infer the Pareto boundary.
+
+\paragraph{Design rule I: maximize left allocation subject to a capture floor.}
+For a prescribed minimum yield \(c\), consider
+\[
+\max_{\kappa_L,\kappa_R}\Phi_L(t)
+\quad\text{subject to}\quad
+\mathcal C(t)\geq c.
+\]
+The Pareto theorem fixes \(\kappa_L=13\).  Since \(\Phi_L\) decreases
+strictly with \(\kappa_R\) along this edge, the optimizer selects the
+smallest right reaction rate that satisfies the capture floor.  For
+\(c=0.40\), the two transition times are the unique solutions of
+\[
+\mathcal C(t_1;13,13)=0.40,\qquad
+\mathcal C(t_2;13,3.25)=0.40,
+\]
+with numerical root estimates
+\[
+\boxed{
+t_1\approx0.09299,\qquad
+t_2\approx0.11560.}
+\]
+The displayed values are numerical estimates, not ten-digit certified
+thresholds.  The design is infeasible for \(t<t_1\).  For \(t_1\leq t\leq t_2\),
+the capture-floor equation determines the optimizer, with
+\(\kappa_R^*=13\) at \(t=t_1\) and \(\kappa_R^*=3.25\) at
+\(t=t_2\).  For \(t>t_2\), the lower rate bound selects
+\(\kappa_R^*=3.25\) and the capture-floor constraint is strictly slack.  Representative results are given
+in Table~\ref{tab:stage5-capture-floor}.
+
+\begin{table}[t]
+\centering
+\caption{Optimal designs for a 40\% minimum total-capture requirement.
+For infeasible times, the final column reports the maximum attainable
+capture in the admissible Robin-rate rectangle.}
+\label{tab:stage5-capture-floor}
+\small
+\begin{tabular}{ccccc}
+\toprule
+\(t_{\rm op}\) & Status & \(\kappa_R^*\) & \(\mathcal C\) or \(\mathcal C_{\max}\) & \(\Phi_L\)\\
+\midrule
+0.01 & infeasible & -- & \(3.00579\times10^{-4}\) & --\\
+0.03 & infeasible & -- & \(4.95192\times10^{-2}\) & --\\
+0.10 & active floor & 7.41440985 & 0.400000 & 0.551587\\
+0.30 & floor inactive & 3.25 & 0.796035 & 0.594586\\
+1.00 & floor inactive & 3.25 & 0.996535 & 0.583441\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Design rule II: maximize total capture subject to a left-share floor.}
+The complementary problem is
+\[
+\max_{\kappa_L,\kappa_R}\mathcal C(t)
+\quad\text{subject to}\quad
+\Phi_L(t)\geq\phi.
+\]
+Because \(\mathcal C\) increases and \(\Phi_L\) decreases with
+\(\kappa_R\) on the Pareto edge, the optimizer chooses the largest
+\(\kappa_R\) compatible with the required share.  For \(\phi=0.55\), the
+constraint is active at all five sampled operation times.  Table
+\ref{tab:stage5-share-floor} reports the resulting designs.
+
+\begin{table}[t]
+\centering
+\caption{Optimal designs maximizing total capture subject to a 55\%
+minimum left allocation.}
+\label{tab:stage5-share-floor}
+\small
+\begin{tabular}{cccc}
+\toprule
+\(t_{\rm op}\) & \(\kappa_R^*\) & \(\mathcal C(t_{\rm op})\) & \(\Phi_L(t_{\rm op})\)\\
+\midrule
+0.01 & 12.93076059 & 0.000300080 & 0.550000\\
+0.03 & 9.91895152 & 0.046518826 & 0.550000\\
+0.10 & 7.54520223 & 0.401145143 & 0.550000\\
+0.30 & 5.33031920 & 0.839285527 & 0.550000\\
+1.00 & 4.87573578 & 0.998344268 & 0.550000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two rules select different points on the same Pareto edge.  At
+\(t_{\rm op}=0.10\), the 40\% capture-floor design uses
+\(\kappa_R^*=7.41440985\), whereas the 55\% left-share design uses
+\(\kappa_R^*=7.54520223\).  Thus the operating time and the engineering
+constraint jointly determine the selected material design.
+
+\paragraph{Independent numerical checks.}
+The 40\% capture-floor study contains 25 comparisons between the continuum
+transfer-matrix solution and an independent conservative spatial
+discretization.  Across \(A_L,A_R,\mathcal C,\Phi_L\), the maximum
+finest-mesh discrepancy is \(1.124\times10^{-5}\), the maximum final
+mesh-refinement shift is \(1.169\times10^{-5}\), the mass-balance residual
+is below \(5.6\times10^{-16}\), and the independent boundary-integral
+residual is below \(3.9\times10^{-9}\).  The five 55\% designs have 22
+additional mesh--time comparisons: the corresponding maximum
+finest-mesh discrepancy is \(3.505\times10^{-6}\), the maximum final
+mesh-refinement shift is \(1.969\times10^{-5}\), the mass-balance
+residual is below \(4.5\times10^{-16}\), and the boundary-integral
+residual is below \(5.4\times10^{-9}\).  Increasing the spectral
+truncation from 128 to 256 modes leaves the five reported optimal
+\(\kappa_R\) values unchanged at the displayed precision.  These
+independent spatial checks validate the representative numerical designs;
+the all-time frontier itself follows from the pathwise coupling theorem.
+
+The native design tables, constrained-design outputs, source programs,
+input specifications, and independent spatial-validation records are
+available in the public research archive at
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/main/research/stage5-operation-time}{the operation-time design repository}.  Full file hashes,
+version history, and reproduction instructions are maintained in the
+repository manifests.
+
+
+
 \section{Discussion}
 
 \subsection{Physical mechanism of capture-order reversals}
@@ -1078,273 +1335,11 @@ the collected yield and its division between the two faces. Layer thicknesses, d
  =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
  {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
 \]
-The parameter-sensitivity identities in Supplementary Sections~S15--S17 give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
+The parameter-sensitivity identities in Supplementary Sections~\ref{S-supp:param-sensitivity}--\ref{S-supp:spectral-sensitivity} give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
 
 The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory supplies a finite-time transport observable and exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
 
 
-
-\subsubsection{Operation-time Pareto design in the fixed three-layer benchmark}
-\label{subsubsec:operation-time-pareto}
-
-We now make the finite-time design statement quantitative for the same
-three-layer geometry used in the finite-three-crossing benchmark.  We fix
-\[
-(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
-z=0.0868,\qquad x_0=\frac12,
-\]
-and vary the two Robin rates independently over
-\[
-(\kappa_L,\kappa_R)\in[3.25,13]^2.
-\]
-At each operation time \(t>0\), the design objectives are the total captured
-fraction \(\mathcal C(t)\) and the left allocation \(\Phi_L(t)\) defined in
-Eqs.~\eqref{eq:finite-time-allocation}--\eqref{eq:finite-time-yield}.
-
-\paragraph{All-time Pareto frontier.}
-The Robin killing mechanism admits a pathwise representation based on a
-single reflecting diffusion and its two boundary local times
-\citep{Grebenkov2020}.  Let \(X_t\) be the reflecting diffusion on
-\([0,1]\) associated with the Neumann Dirichlet form
-\[
- \mathcal E_0(f,g)=\int_0^1 D(x)f'(x)g'(x)\,dx,
- \qquad \mathcal D(\mathcal E_0)=H^1(0,1),
-\]
-on \(L^2([0,1],dx)\).  The piecewise constant coefficient \(D(x)>0\)
-encodes the three layers.  The form domain enforces continuity of the state,
-and the associated generator has the natural continuity of diffusive flux
-at the material interfaces.
-Write \(\Lambda_L(t)\) and \(\Lambda_R(t)\) for the positive continuous
-additive functionals of \(X_t\) whose Revuz measures, relative to
-Lebesgue measure \(dx\), are respectively the boundary point masses
-\(\delta_0\) and \(\delta_1\).  This fixes the boundary-local-time
-normalization.  With this convention, the Robin form is
-\[
- \mathcal E_{\kappa_L,\kappa_R}(f,g)
- =\mathcal E_0(f,g)
-  +\kappa_L f(0)g(0)+\kappa_R f(1)g(1),
-\]
-and its killing representation uses the clocks
-\(\kappa_L\Lambda_L(t)\) and \(\kappa_R\Lambda_R(t)\).
-
-Let \(E_L,E_R\) be independent unit-exponential random variables,
-independent of the process \(X\), and define
-\[
- T_L=\inf\{s\geq0:\kappa_L\Lambda_L(s)\geq E_L\},\qquad
- T_R=\inf\{s\geq0:\kappa_R\Lambda_R(s)\geq E_R\}.
-\]
-The particle is captured at the endpoint whose clock rings first, provided
-that this occurs by time \(t\); if neither clock rings by \(t\), it remains
-uncaptured.  The independent continuous thresholds make ties a null event.
-This construction gives the Robin semigroup associated with
-\(\mathcal E_{\kappa_L,\kappa_R}\).
-
-To compare two left reaction rates \(\kappa_L'>\kappa_L\), use the same
-reflected path and the same thresholds.  Then \(T_L'\leq T_L\), while
-\(T_R\) is unchanged.  An outcome that was left-captured remains
-left-captured; an outcome that was right-captured can remain right-captured
-or become left-captured; and an uncaptured outcome can remain uncaptured
-or become left-captured.  Thus, pathwise, the left-capture indicator and
-the total-capture indicator are nondecreasing, while the right-capture
-indicator is nonincreasing.  Taking expectations shows that \(A_L\) and
-\(\mathcal C\) are nondecreasing and \(A_R\) is nonincreasing in
-\(\kappa_L\).
-
-The strict increases needed below are those of \(A_L\) and \(\mathcal C\)
-under an increase of \(\kappa_L\); the opposite-end capture \(A_R\) is
-nonincreasing.  Indeed, the reflecting diffusion started at the interior
-source has positive probability to reach the left endpoint before \(t\),
-accumulate positive left local time, and then remain in a left neighbourhood
-without reaching the right endpoint before \(t\).  On this path event,
-\(\Lambda_L(t)>0\) and \(\Lambda_R(t)=0\).  Conditional on such a path,
-the threshold event
-\[
- \kappa_L\Lambda_L(t)<E_L<
- \kappa_L'\Lambda_L(t)
-\]
-has strictly positive probability.  It changes an uncaptured trajectory
-into a left-captured trajectory.  Consequently \(A_L\) and \(\mathcal C\)
-increase strictly.  Also \(A_R(t)>0\) for every \(t>0\), by the analogous
-right-endpoint event, so
-\(\Phi_L=A_L/(A_L+A_R)\) increases strictly with \(\kappa_L\).
-
-The same coupling with \(\kappa_R'>\kappa_R\) gives \(T_R'\leq T_R\)
-and leaves \(T_L\) unchanged.  Right capture and total capture are
-nondecreasing, while left capture is nonincreasing.  A path that reaches
-the right endpoint, accumulates positive right local time, and does not
-reach the left endpoint before \(t\), together with
-\[
- \kappa_R\Lambda_R(t)<E_R<
- \kappa_R'\Lambda_R(t),
-\]
-changes an uncaptured trajectory into a right-captured trajectory with
-positive probability.  Hence \(A_R\) and \(\mathcal C\) increase strictly with
-\(\kappa_R\).  Since \(A_L(t)>0\) for every \(t>0\), while \(A_R\)
-increases and \(A_L\) is nonincreasing, \(\Phi_L\) decreases strictly
-with \(\kappa_R\).
-
-\begin{theorem}[All-time Pareto frontier for the fixed benchmark]
-\label{thm:operation-time-pareto}
-For every \(t>0\), the complete Pareto frontier for simultaneous
-maximization of \(\bigl(\mathcal C(t),\Phi_L(t)\bigr)\) over
-\([3.25,13]^2\) is
-\[
-\boxed{
-\mathcal P(t)=
-\left\{(\kappa_L,\kappa_R):
-\kappa_L=13,\quad 3.25\leq\kappa_R\leq13
-\right\}.}
-\]
-Every point with \(\kappa_L<13\) is strictly dominated by its projection
-onto \(\kappa_L=13\).  Along that edge, increasing \(\kappa_R\) strictly
-increases total capture and strictly decreases the left share, so distinct
-edge points are mutually non-dominating.
-\end{theorem}
-
-\begin{proof}
-Fix \(t>0\).  If \(\kappa_L<13\), the strict monotonicity just established
-shows that replacing \(\kappa_L\) by \(13\) at fixed \(\kappa_R\) strictly
-increases both \(\mathcal C(t)\) and \(\Phi_L(t)\).  Hence no such point is
-Pareto-optimal.  On the edge \(\kappa_L=13\), any increase of \(\kappa_R\)
-strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\).
-Therefore no two distinct points on this edge dominate one another.  Nor
-can an interior point dominate an edge point: if it did, its projection to
-\(\kappa_L=13\) would strictly improve both objectives and would also
-dominate that edge point, contradicting the strict trade-off along the edge.
-The entire edge, and only this edge, is the Pareto frontier.
-\end{proof}
-
-This is an all-positive-time statement for the fixed material profile and
-the stated Robin-rate rectangle.  The five operation times below provide
-numerical design examples; they are not used to infer the Pareto boundary.
-
-\paragraph{Design rule I: maximize left allocation subject to a capture floor.}
-For a prescribed minimum yield \(c\), consider
-\[
-\max_{\kappa_L,\kappa_R}\Phi_L(t)
-\quad\text{subject to}\quad
-\mathcal C(t)\geq c.
-\]
-The Pareto theorem fixes \(\kappa_L=13\).  Since \(\Phi_L\) decreases
-strictly with \(\kappa_R\) along this edge, the optimizer selects the
-smallest right reaction rate that satisfies the capture floor.  For
-\(c=0.40\), the two transition times are the unique solutions of
-\[
-\mathcal C(t_1;13,13)=0.40,\qquad
-\mathcal C(t_2;13,3.25)=0.40,
-\]
-with numerical root estimates
-\[
-\boxed{
-t_1\approx0.09299,\qquad
-t_2\approx0.11560.}
-\]
-The displayed values are numerical estimates, not ten-digit certified
-thresholds.  The design is infeasible for \(t<t_1\).  For \(t_1\leq t\leq t_2\),
-the capture-floor equation determines the optimizer, with
-\(\kappa_R^*=13\) at \(t=t_1\) and \(\kappa_R^*=3.25\) at
-\(t=t_2\).  For \(t>t_2\), the lower rate bound selects
-\(\kappa_R^*=3.25\) and the capture-floor constraint is strictly slack.  Representative results are given
-in Table~\ref{tab:stage5-capture-floor}.
-
-\begin{table}[t]
-\centering
-\caption{Optimal designs for a 40\% minimum total-capture requirement.
-For infeasible times, the final column reports the maximum attainable
-capture in the admissible Robin-rate rectangle.}
-\label{tab:stage5-capture-floor}
-\small
-\begin{tabular}{ccccc}
-\toprule
-\(t_{\rm op}\) & Status & \(\kappa_R^*\) & \(\mathcal C\) or \(\mathcal C_{\max}\) & \(\Phi_L\)\\
-\midrule
-0.01 & infeasible & -- & \(3.00579\times10^{-4}\) & --\\
-0.03 & infeasible & -- & \(4.95192\times10^{-2}\) & --\\
-0.10 & active floor & 7.41440985 & 0.400000 & 0.551587\\
-0.30 & floor inactive & 3.25 & 0.796035 & 0.594586\\
-1.00 & floor inactive & 3.25 & 0.996535 & 0.583441\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Design rule II: maximize total capture subject to a left-share floor.}
-The complementary problem is
-\[
-\max_{\kappa_L,\kappa_R}\mathcal C(t)
-\quad\text{subject to}\quad
-\Phi_L(t)\geq\phi.
-\]
-Because \(\mathcal C\) increases and \(\Phi_L\) decreases with
-\(\kappa_R\) on the Pareto edge, the optimizer chooses the largest
-\(\kappa_R\) compatible with the required share.  For \(\phi=0.55\), the
-constraint is active at all five sampled operation times.  Table
-\ref{tab:stage5-share-floor} reports the resulting designs.
-
-\begin{table}[t]
-\centering
-\caption{Optimal designs maximizing total capture subject to a 55\%
-minimum left allocation.}
-\label{tab:stage5-share-floor}
-\small
-\begin{tabular}{cccc}
-\toprule
-\(t_{\rm op}\) & \(\kappa_R^*\) & \(\mathcal C(t_{\rm op})\) & \(\Phi_L(t_{\rm op})\)\\
-\midrule
-0.01 & 12.93076059 & 0.000300080 & 0.550000\\
-0.03 & 9.91895152 & 0.046518826 & 0.550000\\
-0.10 & 7.54520223 & 0.401145143 & 0.550000\\
-0.30 & 5.33031920 & 0.839285527 & 0.550000\\
-1.00 & 4.87573578 & 0.998344268 & 0.550000\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The two rules select different points on the same Pareto edge.  At
-\(t_{\rm op}=0.10\), the 40\% capture-floor design uses
-\(\kappa_R^*=7.41440985\), whereas the 55\% left-share design uses
-\(\kappa_R^*=7.54520223\).  Thus the operating time and the engineering
-constraint jointly determine the selected material design.
-
-\paragraph{Independent numerical checks.}
-The 40\% capture-floor study contains 25 comparisons between the continuum
-transfer-matrix solution and an independent conservative spatial
-discretization.  Across \(A_L,A_R,\mathcal C,\Phi_L\), the maximum
-finest-mesh discrepancy is \(1.124\times10^{-5}\), the maximum final
-mesh-refinement shift is \(1.169\times10^{-5}\), the mass-balance residual
-is below \(5.6\times10^{-16}\), and the independent boundary-integral
-residual is below \(3.9\times10^{-9}\).  The five 55\% designs have 22
-additional mesh--time comparisons: the corresponding maximum
-finest-mesh discrepancy is \(3.505\times10^{-6}\), the maximum final
-mesh-refinement shift is \(1.969\times10^{-5}\), the mass-balance
-residual is below \(4.5\times10^{-16}\), and the boundary-integral
-residual is below \(5.4\times10^{-9}\).  Increasing the spectral
-truncation from 128 to 256 modes leaves the five reported optimal
-\(\kappa_R\) values unchanged at the displayed precision.  These
-independent spatial checks validate the representative numerical designs;
-the all-time frontier itself follows from the pathwise coupling theorem.
-
-The native Pareto tables, constrained-design outputs, source programs,
-validation records, and checksums are archived at commit
-\texttt{7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa} in the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa/research/stage5-operation-time}{Stage~5 research archive}.
-The recovered 55\% left-share reproduction package is pinned to the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/commit/2a3620d687a689556b78e0d7ae98808e84b90e8d}{archive-restoration commit}.
-The \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle.zip}{original archive}
-is preserved, and the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle-v2.zip}{corrected v2 archive}
-is the canonical reproduction reference.  Their SHA-256 values are:
-\[
-\texttt{dcefe422657770659ffb689ceffc39d2}\\
-\texttt{cebbbcd60fdc99168fa436cb5da3a034},
-\]
-and
-\[
-\texttt{d1f09d85e8e2150508c9aa4ec46c2dcb}\\
-\texttt{0dbbbb368ccb1a4df6dec05705067160}.
-\]
-The v2 package preserves all computational scripts, inputs, native results,
-and validation data byte-for-byte; the original archive is retained for
-historical provenance.
 
 \subsection{A finite-three-crossing benchmark for parameter control}
 \label{subsec:finite-three-sensitivity}
