@@ -32,7 +32,7 @@ For every `t>0` in this fixed material geometry and Robin-rate rectangle, the co
 \boxed{\mathcal P(t)=\{(\kappa_L,\kappa_R):\kappa_L=13,\ 3.25\leq\kappa_R\leq13\}.}
 \]
 
-The proof uses a common reflected-path / boundary-local-time coupling with independent exponential thresholds. Increasing the left Robin rate strictly increases left capture and total capture while decreasing right capture; increasing the right rate strictly increases total capture while decreasing the left share. Therefore every point with `kappa_L<13` is strictly dominated by its projection to `kappa_L=13`, while points on that edge trade total capture against left allocation. This is an all-positive-time structural result, not an extrapolation from the five sampled times.
+The proof uses a common reflected-path / boundary-local-time coupling with independent exponential thresholds. Increasing the left Robin rate strictly increases left capture and total capture, while right capture is nonincreasing; the left share therefore increases strictly. Increasing the right Robin rate strictly increases right capture and total capture, while left capture is nonincreasing; the left share therefore decreases strictly. Every point with `kappa_L<13` is strictly dominated by its projection to `kappa_L=13`. Conversely, an interior point cannot dominate an edge point: its projection would dominate that edge point, contradicting the strict trade-off along the edge. This is an all-positive-time structural result, not an extrapolation from the five sampled times.
 
 ## Design rule A: maximize left allocation subject to a 40% capture floor
 
@@ -46,9 +46,9 @@ On the Pareto edge, the optimizer chooses the smallest `kappa_R` that meets the 
 
 | Operation time | Design state | Optimal right rate |
 |---|---|---|
-| `t < 0.09299021688344902` | Infeasible | — |
-| `0.09299021688344902 <= t < 0.11560437454728145` | Capture floor active | Unique root of `C(t;13,kappa_R)=0.40` |
-| `t >= 0.11560437454728145` | Capture floor inactive | `kappa_R=3.25` |
+| `t < t_1` (numerically `t_1≈0.09299`) | Infeasible | — |
+| `t_1 <= t <= t_2` (numerically `t_2≈0.11560`) | Capture floor active, including equality at `t_2` | Unique root of `C(t;13,kappa_R)=0.40` |
+| `t > t_2` | Capture floor strictly slack | `kappa_R=3.25` |
 
 The two transition times are exactly the endpoint equations
 
@@ -57,14 +57,13 @@ The two transition times are exactly the endpoint equations
 \mathcal C(t_2;13,3.25)=0.40,
 \]
 
-with
+with numerical root estimates
 
 \[
-\boxed{t_1=0.09299021688344902,\qquad
- t_2=0.11560437454728145.}
+\boxed{t_1\approx0.09299,\qquad t_2\approx0.11560.}
 \]
 
-They mark changes in the active design constraint. The `t=0.1` point is the Stage 4 reference design `kappa_R=7.4144098474775815`, `C=0.4`, `Phi_L=0.5515871209032147`. At `t=0.3` and `1.0`, the floor is already inactive and the optimizer selects `kappa_R=3.25`.
+The displayed values are numerical estimates rather than ten-digit certified thresholds. At `t=t_2` the capture floor still holds with equality; it is strictly slack only for `t>t_2`. These times mark changes in the active design constraint. The `t=0.1` point is the Stage 4 reference design `kappa_R=7.4144098474775815`, `C=0.4`, `Phi_L=0.5515871209032147`. At `t=0.3` and `1.0`, the floor is already inactive and the optimizer selects `kappa_R=3.25`.
 
 ## Design rule B: maximize total capture subject to a 55% left-share floor
 
@@ -109,6 +108,17 @@ The material-design result is a one-dimensional time-dependent Pareto edge. Oper
 - A minimum left-share requirement selects the rightmost point consistent with that share and maximizes total collection.
 
 The two threshold times for the 40% floor are active-constraint transitions, not evidence for a new microscopic transport mechanism. The five 55% design points establish the sampled time trend; the all-time statement applies to the Pareto-edge structure itself.
+
+## Verified reproduction archives
+
+The original 55% design package has been recovered and restored at the repository path. Two archives are retained:
+
+- [Original recovered archive](https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle.zip) — SHA-256 `dcefe422657770659ffb689ceffc39d2cebbbcd60fdc99168fa436cb5da3a034`.
+- [Corrected v2 archive](https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle-v2.zip) — SHA-256 `d1f09d85e8e2150508c9aa4ec46c2dcb0dbbbb368ccb1a4df6dec05705067160`.
+
+The original archive preserves the recovered historical package. Version 2 updates only the README, provenance metadata, and internal checksum inventory. The input, both computational scripts, native CSV/JSON results, and validation outputs are byte-identical between the two archives. Both packages pass ZIP integrity checks and all 10 internal SHA-256 entries. Use v2 for the corrected active-set endpoint and approximate threshold presentation; the original remains available for historical provenance.
+
+Checksum sidecars: `SYNTHESIS_BUNDLE.sha256` (original) and `SYNTHESIS_BUNDLE_V2.sha256` (v2).
 
 ## Reproduction
 
