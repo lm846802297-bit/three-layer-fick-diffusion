@@ -3,7 +3,7 @@ central_repository: lm846802297-bit/high-energy-theory-research
 standards_release: null
 source_commit: "67e50b699859523b55ec512814e01118eeefee7d"
 adopted_at: "2026-12-10"
-adoption_pr: "PENDING_PR_URL"
+adoption_pr: "https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/37"
 adopted_profiles:
   - calculation-result-archive
 local_extensions:
