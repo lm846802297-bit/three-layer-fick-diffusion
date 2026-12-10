@@ -1,0 +1,75 @@
+{
+  "artifact":"Robin diffusion stage-4 finite-time Robin-rate Pareto design and manuscript build",
+  "date":"2026-12-10",
+  "repository":"lm846802297-bit/three-layer-fick-diffusion",
+  "branch":"physical-sensitivity-reconstruction-2026-12-10",
+  "source_commit":"5c660040b2cdf5eb6e59f656f2be438bc168fdc8",
+  "research_commit":"7c81982d59265ab1c3c9d7ccc5e23f7529f2dda2",
+  "source_export":{
+    "workflow_run_id":48479154801,
+    "artifact_id":16368678808,
+    "artifact_digest":"sha256:71c32ddafbbfa98452a52ffb1ab41aaba9d80b4e4b3e9722b0b34eb9162a8720"
+  },
+  "source_blobs":{
+    "manuscript/robin_capture_crossings.tex":"ad9c8b1add31a0c821b356a2022ab8f0d27ca53b",
+    "manuscript/robin_capture_crossings_supplement.tex":"f3c1879e7a71810d9d15fc3a6c0eedf99d316e60",
+    "manuscript/robin_capture_crossings.bib":"5037e3871e86fdc6222b7cda90af17fe15bb0e42"
+  },
+  "source_sha256":{
+    "robin_capture_crossings.tex":"2f0337674ee61a6bda6b54812a7692bc8ea0b49b6b1a35e988dfed3d785cdb17",
+    "robin_capture_crossings_supplement.tex":"0217ac50b8339d1ffff74335027eacaec04151b172df24739eec9171565cbc49",
+    "robin_capture_crossings.bib":"ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+  },
+  "build":{
+    "main_pdf":{"pages":23,"bytes":364378,"sha256":"cddd7371000d099d979c6dada027f0815d49d38155255cbc7bb554b61e75ff01"},
+    "supplement_pdf":{"pages":51,"bytes":516199,"sha256":"8507f10a1cf8d7d73a952c39e083d8f477ec6016729b9507654072396e57ccbb"},
+    "main_latex_errors":0,
+    "main_unresolved_references":0,
+    "main_unresolved_citations":0,
+    "main_final_warnings":0,
+    "supplement_latex_errors":0,
+    "supplement_unresolved_references":0,
+    "supplement_hyperref_warnings":1,
+    "supplement_overfull_hboxes":5,
+    "supplement_underfull_hboxes":3,
+    "all_pdf_fonts_embedded":true,
+    "visual_pages_checked":["main:21","supplement:51"]
+  },
+  "environment":{
+    "os":"Debian GNU/Linux 13 (trixie)",
+    "kernel":"6.18.64",
+    "architecture":"x86_64",
+    "cpu":"AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count":5,
+    "python":"3.13.5",
+    "numpy":"2.3.5",
+    "scipy":"1.17.0",
+    "pdftex":"1.40.26, TeX Live 2025/dev/Debian",
+    "latexmk":"4.86"
+  },
+  "research":{
+    "operation_time":0.1,
+    "grid_points":961,
+    "grid_modes":100,
+    "pareto_points":31,
+    "pareto_boundary":"kappa_L=13",
+    "capture_floor_validation_modes":[100,160,240,360],
+    "robustness":"One-at-a-time +/-1% perturbations for all six physical parameters at the C_min=0.40 design.",
+    "max_abs_delta_C":0.0018208845606748625,
+    "max_abs_delta_Phi_L":0.003257750415834648,
+    "scope":"Pareto classification on the sampled 31x31 Robin-rate grid and continuous scalar capture-floor solves along the observed kappa_L=13 boundary; no global six-parameter optimum is claimed."
+  },
+  "research_files":{
+    "analytic_model.py":"817f58c747fa27574391e218ac9d3f037a66b7118bd83f7f18ef6f01dd7ee0f8",
+    "finalize_design.py":"689ba63ca64e72e3ab0d54b34a2f5bbba28bc67e264c1b4e3d82e398dfb5947d",
+    "design_results.json":"9e45406a3c2993c28aa0ee8b097a2b9290c0fb36a8b567c8c26b82bf3d56ba1f",
+    "pareto_frontier.csv":"b7f7ebec41db905ed70d488e1859a9af3563c8d0d091b8dafcf129f466995553",
+    "capture_floor_designs.csv":"28dc196b2d87a3462a77d6a95b78fa8a4f003c53533d50ca19e76742c7ba1e8f",
+    "ROBIN_STAGE4_PARETO_AUDIT.md":"2733975b5f036e9b386c084c6112f5776de3803a9d3e66cd7870efbf6f289556"
+  },
+  "local_freeze":{
+    "filename":"robin_stage4_pareto_full_freeze_2026-12-10.zip",
+    "sha256":"4e6dd0eb48e09001e3a7f1469f4e66b3db8d2f331b0c6976e4dc10842c4a9c34",
+    "size_bytes":0
+  }
+}
