@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/robin-stage5/stage5.py", line 106, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/tmp/robin-stage5/stage5.py", line 94, in main
+    assert mx<cfg['tolerance_independent_absolute'] and sh<cfg['tolerance_independent_mesh_shift'],(mx,sh)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (8.266506878129576e-05, 0.0002462305661854458)
