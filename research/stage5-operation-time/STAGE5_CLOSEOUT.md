@@ -44,13 +44,14 @@ The transition times solve
 \]
 Numerically,
 \[
-\boxed{t_1=0.09299021688344902,\quad
-t_2=0.11560437454728145.}
+\boxed{t_1\approx0.09299,\quad t_2\approx0.11560.}
 \]
 
+The displayed values are numerical root estimates, not ten-digit certified thresholds.
+
 - \(t<t_1\): infeasible.
-- \(t_1\leq t<t_2\): the capture floor is active and determines a unique \(\kappa_R^*(t)\).
-- \(t\geq t_2\): the capture floor is inactive and \(\kappa_R^*=3.25\).
+- \(t_1\leq t\leq t_2\): the capture floor is active and determines a unique \(\kappa_R^*(t)\), including equality at \(t=t_2\).
+- \(t>t_2\): the capture floor is strictly slack and \(\kappa_R^*=3.25\).
 
 These are active-constraint transitions in the design problem.
 
@@ -103,6 +104,13 @@ The Stage 5 research question is answered at the agreed scope:
 
 **Decision: close Stage 5 at this scope and move to manuscript integration/review.** New physical degrees of freedom (layer widths, diffusivities, source position, time-dependent Robin control, or added cost/energy objectives) belong to separately scoped future studies, not additional Stage 5 design-rule variants.
 
+## Reproducibility archive
+
+The recovered 55% left-share reproduction package is archived in two forms:
+- Original recovered ZIP: [stage5-synthesis-bundle.zip](https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle.zip), SHA-256 `dcefe422657770659ffb689ceffc39d2cebbbcd60fdc99168fa436cb5da3a034`.
+- Corrected v2 ZIP: [stage5-synthesis-bundle-v2.zip](https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/2a3620d687a689556b78e0d7ae98808e84b90e8d/research/stage5-operation-time/synthesis/stage5-synthesis-bundle-v2.zip), SHA-256 `d1f09d85e8e2150508c9aa4ec46c2dcb0dbbbb368ccb1a4df6dec05705067160`.
+
+Use v2 for the corrected threshold and endpoint description. The original archive remains preserved as historical provenance; all computational scripts, inputs, and native outputs are byte-identical across both versions.
 ## Repository references
 
 - [PR #39 — Stage 5](https://github.com/lm846802297-bit/three-layer-fick-diffusion/pull/39)
