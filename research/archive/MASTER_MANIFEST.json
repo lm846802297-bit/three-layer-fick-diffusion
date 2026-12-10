@@ -16,10 +16,13 @@
     "original_generated_zip_count": 5,
     "zip_regular_file_entries": 85,
     "locally_extracted_file_count": 85,
-    "locally_extracted_bytes": 6426256,
+    "locally_extracted_bytes": 6294303,
     "original_zip_bytes": 4665154,
     "zip_integrity_checks": "5/5 PASS",
-    "archive_vs_extracted_relative_paths": "5/5 MATCH"
+    "archive_vs_extracted_relative_paths": "5/5 MATCH",
+    "handoff_bundle_sha256": "b41064b683591263c091ce5f255512238094a294c4711771692b489a0e9e31e2",
+    "handoff_bundle_bytes": 4672441,
+    "stage3_manuscript_freeze_extracted_bytes": 2053086
   },
   "stages": [
     {
@@ -126,9 +129,21 @@
   "verification": {
     "stage_readmes_manifest_and_checksums_remote_readback": "PASS (18 files fetched from GitHub; all five MANIFEST files parsed as JSON; all expected paths found in remote tree)",
     "original_zip_remote_hashes_verified": false,
-    "extracted_file_remote_hashes_verified": false
+    "extracted_file_remote_hashes_verified": false,
+    "current_runtime_zip_recheck": {
+      "status": "PASS",
+      "verified_at": "2026-12-10",
+      "handoff_bundle_sha256": "b41064b683591263c091ce5f255512238094a294c4711771692b489a0e9e31e2",
+      "handoff_bundle_bytes": 4672441,
+      "per_stage_zip_integrity": "5/5 PASS",
+      "per_stage_zip_sha256": "5/5 MATCH",
+      "per_stage_file_counts": "85/85",
+      "per_stage_extracted_bytes": "stage3 manuscript freeze corrected to 2,053,086; total corrected to 6,294,303",
+      "remote_payload_upload": "NOT COMPLETED",
+      "remote_readback": "NOT COMPLETED"
+    }
   },
   "next_action": "Transfer original ZIP binaries and all 85 extracted files to GitHub; then perform complete remote read-back SHA-256 verification.",
   "submission_pr_35_merged": false,
-  "next_required_action": "Transfer the five original ZIP binaries and all 85 extracted file contents into the stage directories, then fetch each remote object and compare SHA-256. The current connector write route accepts UTF-8 text and Git blob base64 payloads, but does not expose a local-file-to-GitHub binary transfer operation; no binary object has been marked uploaded."
+  "next_required_action": "Use the authenticated local uploader on a machine with GitHub push credentials to transfer the five ZIP payloads and 85 extracted files; then perform git fetch/git show SHA-256 remote read-back. Current ChatGPT runtime has no GitHub push credential or binary upload connector."
 }
