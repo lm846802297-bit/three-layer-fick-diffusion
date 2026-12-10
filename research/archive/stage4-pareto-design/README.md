@@ -8,7 +8,7 @@
 - **Local extracted file count:** 27
 - **Local extracted bytes:** 2209494
 - **Local extraction root:** `/mnt/data/robin_github_unpacked/stage4_pareto_full_freeze`
-- **Local inventory:** `LOCAL_SHA256SUMS_STAGE4` in the migration evidence record
+- **Local inventory:** [`SHA256SUMS`](SHA256SUMS) in the migration evidence record
 
 ## Scope
 
