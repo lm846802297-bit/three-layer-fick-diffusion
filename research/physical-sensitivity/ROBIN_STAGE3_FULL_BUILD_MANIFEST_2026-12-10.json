@@ -85,8 +85,8 @@
   },
   "freeze_archive": {
     "filename": "robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip",
-    "sha256": "c43e8d4d4b5e5d76964b1f213d330e4034e8fb0ff9f51d1539d098fa9ca67787",
-    "size_bytes": 1782579,
+    "sha256": "4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482",
+    "size_bytes": 1776120,
     "contents": "Exact source files, PDFs, build logs, source-export artifact, SHA-256 ledgers, manifest, and inspected pages."
   }
 }
