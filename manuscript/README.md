@@ -65,7 +65,27 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
     latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
 
-The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`. The build fingerprints above refer to the proof-closure manuscript before the Stage 5 Pareto insertion; the integrated manuscript requires a fresh exact-source build and PDF review.
+The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`. The Stage 5-integrated source was subsequently rebuilt locally and independently through Central CI; exact source, environment, page counts, PDF hashes, and validation results are recorded in ../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json.
+
+
+### Stage 5 integrated manuscript build (2026-12-10)
+
+The exact integrated source commit is `4c7ba8cf861d171d39adf6979851d4e8bad263fe`. The main manuscript builds to **24 A4 pages** and the Supplementary Material to **48 A4 pages**.
+
+Independent local build:
+- Debian GNU/Linux 13.3, Linux 6.18.64, x86_64, AMD EPYC 9V74, five visible CPUs, 6.09 GB visible memory.
+- latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); BibTeX-compatible bibtex8 0.99d-x4.02.
+- Main PDF SHA-256: `fd8f6837437baf6f38cab1e9c0b8e3b06330d52cf5d94847e1678240aaac5a75`.
+- Supplement PDF SHA-256: `b4ca85d19e984df9ca534b7d6e56a7ea8d50a689a45a99e5d4b76517c611bfcd`.
+
+Independent Central CI:
+- Run [48550364552](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48550364552): success on the exact same source commit.
+- Main PDF: 24 pages, SHA-256 `4982a56dfffe697e69aaa59c81171e2bb5fea8f712de70669590380ceee447b0`.
+- Supplement PDF: 48 pages, SHA-256 `3114780539d4cd142bacb5560e730845060def6e34a823b0cb3ffa10058bcd8a`.
+
+Both builds have zero final-pass unresolved references/citations and zero unresolved markers in extracted PDF text. All PDF fonts are embedded. The Stage 5 manuscript pages 20--21 (theorem and design tables) were rendered and visually inspected; no clipping or table overflow was found. The main manuscript has no final-pass layout warnings. The unchanged Supplementary Material retains its existing small layout warnings and one hyperref bookmark-string warning, outside the newly inserted Stage 5 section.
+
+The complete machine-readable build record is `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`.
 
 ## Provenance policy
 
