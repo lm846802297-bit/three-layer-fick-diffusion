@@ -320,13 +320,13 @@ R_X=-(\log(h_X+\beta))''.
 \]
 Then
 \[
-(\log r)''=-\Delta+\mathcal R,\qquad
-\mathcal R=R_T+R_X.
+(\log r)''=-\Delta+\mathscr R,\qquad
+\mathscr R=R_T+R_X.
 \]
 The sign certificate is
 \[
 \Delta(t)>0\quad(t>0),\qquad
-\mathcal R(t)<0\quad(0<t<t_\star).
+\mathscr R(t)<0\quad(0<t<t_\star).
 \]
 
 For the T component, set
@@ -367,10 +367,10 @@ The following adjacent intervals cover the final-curvature component.
 \toprule
 Interval & Method & Certified bound\\
 \midrule
-\((0,1/6400]\) & All-order optical-origin estimate & \(\mathcal R<-798.56\)\\
-\([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathcal R<-256.1658530\)\\
-\([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathcal R<-445.3382252\)\\
-\([1/256,1225/20449]\) & 778-box CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
+\((0,1/6400]\) & All-order optical-origin estimate & \(\mathscr R<-798.56\)\\
+\([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathscr R<-256.1658530\)\\
+\([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathscr R<-445.3382252\)\\
+\([1/256,1225/20449]\) & 778-box CDF total-curvature cover & \(\mathscr R\le-224.7363716441\ldots\)\\
 \([1225/20449,t_\star)\) & 450-panel T-shape cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
 \bottomrule
 \end{tabular}
@@ -757,8 +757,8 @@ The proof follows this sequence:
 \begin{enumerate}
 \item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by DRHR convolution closure, and hence \(h_X'\le0\).
 \item The analytic-origin estimate and three interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
-\item The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
-\item The identity \((\log r)''=-\Delta+\mathcal R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
+\item The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover establish \(\mathscr R<0\) throughout \(0<t<t_\star\).
+\item The identity \((\log r)''=-\Delta+\mathscr R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
 \item Strict log-concavity limits the equation \(r=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
 \end{enumerate}
 
@@ -767,16 +767,16 @@ The proof follows this sequence:
 
 For this benchmark, the total resistance of each branch, including its Robin wall resistance, is
 \[
-\mathcal Q_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
+\mathcal R_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
 =\frac34,\qquad
-\mathcal Q_R=\frac1\kappa+\frac{w_3}{D_3}
+\mathcal R_R=\frac1\kappa+\frac{w_3}{D_3}
 =\frac34.
 \]
 The zero-frequency boundary resolvent then gives
 \[
-A_L(\infty)=\frac{\mathcal Q_R}{\mathcal Q_L+\mathcal Q_R}
+A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R}
 =\frac12,\qquad
-A_R(\infty)=\frac{\mathcal Q_L}{\mathcal Q_L+\mathcal Q_R}
+A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}
 =\frac12.
 \]
 In particular, \(\gamma=1\) and \(\Delta_{\rm cap}(\infty)=0\).
@@ -954,9 +954,9 @@ On \(0<t\le3/2000\), the matched optical expansion gives
 \Delta_{\rm rev}(t,\theta)>
 \frac{0.0743691697220919589}{t^3},
 \qquad
-\mathcal R(t,\theta)<-60.2563602162.
+\mathscr R(t,\theta)<-60.2563602162.
 \]
-Since \(g_{tt}=-\Delta_{\rm rev}+\mathcal R\), this proves \(g_{tt}<0\) on the origin interval.
+Since \(g_{tt}=-\Delta_{\rm rev}+\mathscr R\), this proves \(g_{tt}<0\) on the origin interval.
 
 \paragraph{Short-time compact interval.}
 The interval \([3/2000,1/40]\) is covered by 169 adjacent rational panels of width \(47/338000\). All 169 pass. The maximum outward upper bound for \(g_{tt}\) is
@@ -3294,9 +3294,9 @@ The shifted first-pair contour has relative remainder ratios
 \]
 for the first and second density derivatives of \(X\), respectively. The late \(Z\)-contour gives
 \[
-\mathcal R_{85}<0.052172,
+\mathscr R_{85}<0.052172,
 \qquad
-\mathcal R_{95}<0.018871.
+\mathscr R_{95}<0.018871.
 \]
 All four ratios are strictly below one. They close the first-pole estimates for
 \(f_X'<0<f_X''\) on \([0.100,\infty)\) and the score signs
