@@ -9,4 +9,4 @@ Five ZIPs and 85 extracted files were verified. The Stage 3B draft recorded two 
 
 ## Final repository state
 
-The historical archive was merged into `main` by PR #38 at commit `a762a8bb42c16d83bd59501a6407cf4d5309e94b` on 2026-12-10. The five original ZIPs, 85 extracted files, stage manifests, and SHA256SUMS inventories are now available from the default branch. The original ZIP payloads and their recorded hashes are unchanged.
+The historical archive was merged into `main` by PR #38 at commit `e13515d6332970cbd04044730e9d29a0cab04408` on 2026-12-10. Stage 5 research PR #39 had previously merged at `a762a8bb42c16d83bd59501a6407cf4d5309e94b`. The five original ZIPs, 85 extracted files, stage manifests, and SHA256SUMS inventories are now available from the default branch. The original ZIP payloads and their recorded hashes are unchanged.
