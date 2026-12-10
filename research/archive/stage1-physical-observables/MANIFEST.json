@@ -1,0 +1,142 @@
+{
+  "manifest_version": "1.0.0",
+  "archive_id": "robin-stage1-physical-observables-2026-12-10",
+  "project": {
+    "name": "Three-Layer Fick Diffusion",
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "canonical_branch_or_commit": "main@71780687cc8a4f3ae32050d8945c642828945626"
+  },
+  "stage": {
+    "id": "stage1-physical-observables",
+    "title": "Stage 1 — Physical observables",
+    "status": "PARTIALLY_ARCHIVED",
+    "completed_at": "2026-12-10",
+    "readme": "README.md"
+  },
+  "source_archive": {
+    "filename": "robin_physical_observables_stage1_2026-12-10.zip",
+    "kind": "generated_freeze_bundle",
+    "source_or_provider": "Local research freeze bundle recovered from the active research workspace",
+    "source_revision_or_delivery_id": null,
+    "format": "zip",
+    "bytes": 848614,
+    "sha256": "65121394069e95071854738767a43615f12491d8bf8f0fedce8c30e58ddc1759",
+    "archive_entry_count": 16,
+    "regular_file_count": 16,
+    "repository_path": null,
+    "remote_readback_verified": false
+  },
+  "extraction": {
+    "destination": "extracted/",
+    "tool": "unzip",
+    "tool_version": "Info-ZIP (local environment)",
+    "command": "unzip -q robin_physical_observables_stage1_2026-12-10.zip -d stage1-physical-observables",
+    "completed_at": "2026-12-10",
+    "regular_file_count": 16,
+    "total_extracted_bytes": 1567614,
+    "preserve_paths": true,
+    "preserve_file_bytes": true,
+    "local_root": "/mnt/data/robin_github_unpacked/stage1_physical_observables",
+    "archive_paths_match_extracted_paths": true,
+    "zip_integrity_test": "PASS"
+  },
+  "files": [],
+  "files_inventory": {
+    "local_inventory_id": "LOCAL_SHA256SUMS_STAGE1",
+    "local_sha256_list_available": true,
+    "remote_file_contents_committed": false,
+    "remote_readback_verified": false
+  },
+  "excluded_entries": [],
+  "source_fingerprints": {
+    "source_commit": "71780687cc8a4f3ae32050d8945c642828945626",
+    "source_files": []
+  },
+  "execution_environment": {
+    "os": "Linux x86_64",
+    "kernel_or_build": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_bytes": 6247069696,
+    "runtime": "Python 3.13.5 (inventory audit); unzip (archive integrity check)",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "hardware_accelerators_used": []
+  },
+  "calculation": {
+    "commands": [
+      "unzip -t <archive>",
+      "find <extraction-root> -type f",
+      "sha256sum <all extracted files>"
+    ],
+    "parameters": {},
+    "units_and_conventions": {},
+    "numerical_settings": {},
+    "random_seeds": {},
+    "acceptance_criteria": [
+      "ZIP integrity passes",
+      "archive file count equals extracted file count",
+      "archive relative paths equal extracted relative paths",
+      "every extracted file has SHA-256"
+    ]
+  },
+  "outputs": [],
+  "validation": {
+    "checks": [
+      {
+        "name": "ZIP integrity",
+        "status": "PASS"
+      },
+      {
+        "name": "archive/extraction count and path match",
+        "status": "PASS"
+      },
+      {
+        "name": "local per-file SHA-256 inventory",
+        "status": "PASS"
+      },
+      {
+        "name": "GitHub full tree upload",
+        "status": "PENDING"
+      },
+      {
+        "name": "GitHub remote read-back SHA-256",
+        "status": "PENDING"
+      }
+    ],
+    "convergence_and_error_analysis": [],
+    "independent_physical_validation": [],
+    "failed_or_unrun_checks": [
+      "GitHub original ZIP upload",
+      "GitHub extracted tree upload",
+      "GitHub remote read-back hash verification"
+    ]
+  },
+  "github_archive": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "archive-historical-stages-2026-12-10",
+    "commit": null,
+    "original_archive_path": null,
+    "extracted_root": "research/archive/stage1-physical-observables/extracted/",
+    "remote_tree_inventory_checked": false,
+    "remote_readback_checked": false,
+    "remote_readback_date": null,
+    "remote_file_count": 0,
+    "remote_total_bytes": 0,
+    "all_sha256_match": false,
+    "verification_record": null
+  },
+  "archive_status": {
+    "value": "PARTIALLY_ARCHIVED",
+    "missing_items": [
+      "original ZIP in GitHub",
+      "all extracted files in GitHub",
+      "stage-local SHA256SUMS and full file inventory",
+      "GitHub remote read-back SHA-256 verification"
+    ],
+    "exception": null
+  }
+}
