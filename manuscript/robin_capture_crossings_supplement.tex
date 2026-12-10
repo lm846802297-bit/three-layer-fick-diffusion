@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,mathrsfs}
 \usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}[section]
 \title{Supplementary Material: Detailed Proofs, Spectral Analysis, and Certified Computations}
 \author{}
 \date{}
@@ -236,7 +237,7 @@ Let \(\nu_{\rm ker}\) be the causal inverse-Laplace distribution with transform 
 \nu_c(dt)=\frac{e^{ct}}{M_Z}\,\nu_{\rm ker}(dt),
 \qquad M_Z=\widehat\nu(-c).
 \] The product defining \(M_Z\) converges by the Weyl asymptotics.
-We incorporate the right factor through causal convolution. The corrected CDF transfer and its outward-rounded certificates establish positivity of the resulting normalized response \(F_T\). Define
+We incorporate the right factor through causal convolution. The exact CDF transfer and its outward-rounded certificates establish positivity of the resulting normalized response \(F_T\). Define
 \[
 F_T=F_X*\nu_c.
 \]
@@ -250,7 +251,7 @@ and hence
 \mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
 =\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
-This identifies \(F_T\) with the normalized right-response function used in the main text. The corrected CDF transfer and its outward-rounded certificates establish \(F_T(t)>0\) for \(t>0\) and verify the derivative combinations entering \(h_T\). Moreover, for \(s>c\), every factor in \(K(s-c)\) and \(\widehat\nu(s-c)\) is positive. The transform identity for \(F_T\) then gives \(M_Z>0\).
+This identifies \(F_T\) with the normalized right-response function used in the main text. The exact CDF transfer and its outward-rounded certificates establish \(F_T(t)>0\) for \(t>0\) and verify the derivative combinations entering \(h_T\). Moreover, for \(s>c\), every factor in \(K(s-c)\) and \(\widehat\nu(s-c)\) is positive. The transform identity for \(F_T\) then gives \(M_Z>0\).
 
 \subsection{Hyperbolic transfer used by the CDF-moment certificates}
 
@@ -303,7 +304,7 @@ Equivalently, in terms of the characteristic functions from the transfer-matrix 
 \boxed{
 U_T(q)=
 \frac34\frac{q^2+\lambda_1}{q^2+L_1}\,
-q e^{q/2}\frac{Y_L(q^2)}{W(q^2)}.
+q e^{q/2}\frac{\mathsf Y_L(q^2)}{\mathsf W(q^2)}.
 }
 \]
 This expression is the direct right-wall resolvent transfer used to verify the interval-moment implementation. The Wronskian denominator fixes the final logarithmic term to \(-\log(1+r_3e_3)\), ensuring agreement between the \(\theta=1\) factor and the direct resolvent. The outward-rounded contour certificates evaluate this transfer and the required moment derivatives.
@@ -345,14 +346,14 @@ Thus \(A_T>0\), \(H_2>0\), and \(\Xi_T>0\) imply
 R_T=-\frac{\Xi_T}{g_T^2}<0.
 \]
 
-\section{Corrected full-domain curvature ledger}
+\section{Full-domain curvature ledger}
 \label{supp:curvature-ledger}
 
 The right-wall CDF transfer contains the logarithmic term
 \[
--\log(1+ve_3).
+-\log(1+r_3e_3).
 \]
-We checked the corrected interval support against the exact hyperbolic right-wall resolvent at four points. Independent de Hoog and Cohen inverse-Laplace inversions reproduce the threshold:
+We checked the interval support against the exact hyperbolic right-wall resolvent at four points. Independent de Hoog and Cohen inverse-Laplace inversions reproduce the threshold:
 \[
 t_\star=0.104621244272626653168192274368849325977121\ldots,
 \qquad
@@ -366,10 +367,10 @@ The following adjacent intervals cover the final-curvature component.
 \toprule
 Interval & Method & Certified bound\\
 \midrule
-\((0,1/6400]\) & Corrected all-order optical-origin estimate & \(\mathcal R<-798.56\)\\
+\((0,1/6400]\) & All-order optical-origin estimate & \(\mathcal R<-798.56\)\\
 \([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathcal R<-256.1658530\)\\
 \([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathcal R<-445.3382252\)\\
-\([1/256,1225/20449]\) & 778-box corrected-CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
+\([1/256,1225/20449]\) & 778-box CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
 \([1225/20449,t_\star)\) & 450-panel T-shape cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
 \bottomrule
 \end{tabular}
@@ -448,10 +449,10 @@ R_X(t)=-(\log(h_X(t)+\beta))''<0,
 The interval in the final row of the ledger begins at
 \(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
 that row. The score bounds are retained in
-\path{research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}; the short-
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}{the late-time score certificate}; the short-
 and middle-time score estimates are retained in
-\path{research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md} and
-\path{research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}.
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md}{the short-time analytic certificate} and
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}{the middle-time interval certificate}.
 
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
@@ -466,12 +467,12 @@ The independent certificate for \(\Delta=h_X'-h_T'\) covers the entire positive 
 \left[0.070,\infty\right) & \text{late scalar comparison}
 \end{array}
 \]
-The late-time scalar comparison gives \(\mathcal D(0.035)>16.6704063459\). The corrected CDF-transfer audit reuses the existing interval spectral certificates and requires no new spectral roots or residues.
+The late-time scalar comparison gives \(\mathcal D(0.035)>16.6704063459\). The CDF-transfer certificate reuses the existing interval spectral certificates and requires no new spectral roots or residues.
 
 The right spectral kernel entering this comparison has the residue expansion
 \[
 f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad \rho_j=R_j-c.
-\] After normalization by \(M_Z\), this is the inverse-Laplace kernel associated with the right causal convolution factor \(\nu_c\). The late-time comparison uses its positivity only for \(t\ge\varepsilon\).
+\] After normalization by \(M_Z\), this is the inverse-Laplace kernel associated with the right causal convolution factor \(\nu_c\). The density \(f_Z\) is strictly positive for every \(t>0\), as follows from the positive-delay decomposition below. The late-time scalar comparison uses the logarithmic-score bounds only for \(t\ge\varepsilon\).
 To normalize the residues, define
 \[
 U_L(z)=\frac{Y_L(z)}{Y_L(0)},\qquad
@@ -484,6 +485,64 @@ and \(C_0=\bar U_R(c)/\bar U_L(c)\). The normalized transform of the right kerne
 \widehat f_Z(s)=C_0\frac{\bar U_L(c-s)}{\bar U_R(c-s)},\qquad
 \widehat f_Z(0)=1.
 \]
+The all-order half-spectrum comparison \(R_i<L_i\) for \(i\ge2\) is proved in
+Supplementary Section~\ref{supp:two-wall-box}; its phase argument applies in
+particular at the equal-wall benchmark used in this section. With
+\(\rho_i=R_i-c\) and \(\sigma_i=L_i-c\), where \(c=\lambda_2\), it gives
+\(0<\rho_i<\sigma_i\) and the probability representation of the normalized
+right-delay transform:
+\[
+\widehat f_Z(s)=
+\prod_{i\ge2}\frac{1+s/\sigma_i}{1+s/\rho_i}
+=
+\prod_{i\ge2}\left[
+\frac{\rho_i}{\sigma_i}
++\left(1-\frac{\rho_i}{\sigma_i}\right)\frac{\rho_i}{s+\rho_i}
+\right].
+\]
+Let \(B_i\) be independent Bernoulli variables with
+\(\mathbb P(B_i=1)=1-\rho_i/\sigma_i\), and let \(E_i\) be independent
+exponentials of rates \(\rho_i\), independent of the \(B_i\). Then
+\[
+Z\overset d=\sum_{i\ge2}B_iE_i.
+\]
+The Weyl asymptotics give
+\[
+\frac{\rho_i}{\sigma_i}\longrightarrow
+\left(\frac{\ell_X}{\ell_T}\right)^2
+=\left(\frac{7}{11}\right)^2<1,
+\qquad \rho_i\asymp i^2.
+\]
+Consequently
+\[
+\sum_{i\ge2}\mathbb E[B_iE_i]
+=\sum_{i\ge2}\frac{1-\rho_i/\sigma_i}{\rho_i}<\infty,
+\qquad
+\sum_{i\ge2}\mathbb P(B_i=1)=\infty.
+\]
+Thus the sum defining \(Z\) is finite almost surely. Since the activation
+probabilities have divergent sum, the second Borel--Cantelli lemma gives
+infinitely many activated exponential summands almost surely.
+
+For completeness, its density is strictly positive at every positive time.
+Fix \(t>0\) and an index \(k\ge2\). Write
+\(S_k=\sum_{i\ne k}B_iE_i\). Since
+\(\mathbb E[\sum_{i>N}B_iE_i]\to0\), choose \(N>k\) so that the tail
+has positive probability of being smaller than \(t/2\), by Markov's
+inequality. The finite event \(B_i=0\) for \(2\le i\le N\), \(i\ne k\),
+has positive probability because \(\rho_i/\sigma_i>0\). Independence therefore
+gives \(\mathbb P(S_k<t)>0\). On the event \(B_k=1\), convolution with
+\(E_k\) contributes the density
+\[
+\left(1-\frac{\rho_k}{\sigma_k}\right)
+\mathbb E\!\left[
+\rho_ke^{-\rho_k(t-S_k)}\mathbf 1_{\{S_k<t\}}
+\right]>0.
+\]
+Hence \(f_Z(t)>0\) for all \(t>0\). This also justifies the strict
+positivity of \(w_t'(u)\) throughout \(0<u<t\) in the conditional-delay
+argument below.
+
 With \(\widetilde Y_L(q)=Y_L(q^2)\),
 \(\widetilde Y_R(q)=Y_R(q^2)\), and \(k_j=\sqrt{R_j}\), the residues are
 \[
@@ -528,7 +587,7 @@ f_Z(t)=\sum_{j\ge2}A_j e^{-\rho_jt},\qquad
 \rho_j=R_j-c,\qquad
 \rho_2=R_2-c,
 \]
-where \(f_Z\) is the positive right spectral density in the corrected transfer representation. Put
+where \(f_Z\) is the positive right spectral density in the exact transfer representation. Put
 \[
 \ell_Z(t)=(\log f_Z(t))',\qquad M_\varepsilon=-\ell_Z(\varepsilon).
 \]
@@ -682,14 +741,14 @@ The finite-interval panels have the following certified lower margins:
 \left[0.025,\,0.070\right]&180&130.7068366401
 \end{array}
 \]
-All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection, while the adaptive middle cover has maximum bisection depth two. Each cover uses the corrected right-wall term \(-\log(1+ve_3)\), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes, and a certified symmetric moment-error radius of \(10^{-6}\). 
+All 561 panels pass, with no unresolved boxes. The first and third covers require no bisection, while the adaptive middle cover has maximum bisection depth two. Each cover uses the right-wall term \(-\log(1+r_3e_3)\), 60-digit outward-rounded interval arithmetic, 193 Gaussian nodes, and a certified symmetric moment-error radius of \(10^{-6}\). 
 
 \subsection{Dependency chain for the strict log-concavity theorem}
 
 The proof follows this sequence:
 \begin{enumerate}
 \item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by DRHR convolution closure, and hence \(h_X'\le0\).
-\item The analytic-origin estimate and three corrected interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
+\item The analytic-origin estimate and three interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
 \item The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
 \item The identity \((\log r)''=-\Delta+\mathcal R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
 \item Strict log-concavity limits the equation \(r=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
@@ -784,7 +843,7 @@ The weighted-average argument in the main text establishes uniqueness and simpli
 \section{Interval arithmetic and moment support}
 \label{supp:interval-method}
 
-The corrected CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+ve_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
+The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
 
 \section{Six-dimensional Q1 robustness certificate}
 \label{supp:q1-certificate}
@@ -830,6 +889,8 @@ and therefore
 \boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
 \]
 The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal Q_1\).
+
+The tilted product for \(F_X\) is the law of \(X_c=\sum_{i\ge2}B_iE_i\), where \(\mathbb P(B_i=1)=1-\eta_i/\rho_i\) and \(E_i\) is exponential with rate \(\eta_i\). The Weyl laws give \(\eta_i/\rho_i\to(\ell_T/(\ell_X+\ell_T))^2<1\), so the activation probabilities are bounded below by a positive constant for all sufficiently large \(i\). The expected tail sum is finite because \(\sum_i(1-\eta_i/\rho_i)/\eta_i<\infty\), and its tail can be smaller than any prescribed positive number with positive probability. Conditioning on such a tail event, setting finitely many Bernoulli variables to zero, and retaining one activated exponential variable shows that the convolution density is strictly positive at every \(t>0\). Consequently \(F_X'(t)>0\) for every positive time.
 
 For each \(\theta\), the exact factorization of the left transformed derivative is
 \[
@@ -1008,8 +1069,8 @@ Moreover,
 \[
 \delta_{\mathrm{crit}}
 :=
-\frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
->0.01430970638468,
+2\frac{(A_{\min}/A_{\max})^2A_{\min}}{H_{2,\max}}
+>0.02861941276936,
 \]
 so \(\delta_{\max}<\delta_{\mathrm{crit}}\). The right-hand side of (8.3)
 is increasing on \(0<\delta\le\delta_{\max}\); its maximum is attained at
@@ -1370,33 +1431,71 @@ W(\lambda)=a(\lambda)e(\lambda)+b(\lambda)c(\lambda).
 \]
 The interval Krawczyk system certifies a nonsingular Jacobian for
 \[
-(h,\kappa,\lambda_1,\lambda_2)\longmapsto
+\mathcal F(h,\kappa,\lambda_1,\lambda_2)
+=
 \bigl(W(\lambda_1),\,a(\lambda_1)-c(\lambda_1),\,
 a(\lambda_2),\,c(\lambda_2)\bigr).
 \tag{11.2}
 \]
+The verified box has radius \(10^{-58}\) in each of the four variables.
+In the implementation, interval automatic differentiation encloses
+\(D\mathcal F\) on this box, while a high-precision inverse of the
+midpoint Jacobian supplies the Krawczyk preconditioner. The row-sum
+bound on \(I-YD\mathcal F(X)\) is below \(10^{-3}\), and the computed
+Krawczyk image is contained in the concentric box of half the radius.
+Thus the Krawczyk image lies strictly inside the original box, proving
+existence and uniqueness of the critical solution and nonsingularity
+of its Jacobian.
+
 Both spectral roots used for elimination are simple:
 \(W_\lambda(\lambda_1)\ne0\) and \(c_\lambda(\lambda_2)\ne0\).
-The Schur-complement form of (11.2) therefore shows that, on the static-tie
-surface, the two reduced functions
+Eliminating \(\lambda_1\) through \(W(\lambda_1)=0\) and
+\(\lambda_R\) through \(c(\lambda_R)=0\), the Schur complement is the
+Jacobian of the two reduced functions
 \[
 \chi_1=a(\lambda_1)-c(\lambda_1),
-\qquad Q=a(\lambda_R),\quad c(\lambda_R)=0,
+\qquad Q=a(\lambda_R),\quad c(\lambda_R)=0.
 \]
+In particular, up to the sign from row and column permutations,
+\[
+\det D\mathcal F
+=
+W_\lambda(\lambda_1)c_\lambda(\lambda_R)
+\det D_{(h,\kappa)}(\chi_1,Q).
+\]
+Hence the certified nonsingularity of \(D\mathcal F\), together with
+the two nonzero spectral derivatives, proves that \(\chi_1,Q\)
 have linearly independent differentials with respect to \((h,\kappa)\).
 
-At the first mode, the midpoint eigenfunction is strictly positive, and its
-two wall values become equal precisely when \(\chi_1=0\). The formula
+At the first mode, normalize the full eigenfunction by its left-wall value.
+Interface continuity gives the right-wall value \(u_1(1)=a(\lambda_1)/c(\lambda_1)\), so
 \[
-c_1=\frac{\kappa}{\lambda_1}
-\phi_1(1/2)[\phi_1(0)-\phi_1(1)]
+u_1(0)-u_1(1)=1-\frac{a(\lambda_1)}{c(\lambda_1)}
+=-\frac{\chi_1}{c(\lambda_1)}.
 \]
-then shows that \(dc_1\) is a nonzero multiple of \(d\chi_1\) on the tie
+The midpoint eigenfunction is strictly positive, and its two wall values become equal precisely when \(\chi_1=0\). For the left-wall-normalized eigenfunction \(u_1\), let
+\(N_1=\int_0^1u_1(x)^2\,dx\). The spectral coefficient is
+\[
+c_1=\frac{\kappa}{\lambda_1N_1}
+u_1(1/2)[u_1(0)-u_1(1)].
+\]
+Since \(u_1(0)=1\), \(u_1(1)=a(\lambda_1)/c(\lambda_1)\), and
+\(u_1(1/2)=a(\lambda_1)=c(\lambda_1)>0\) at the critical point,
+differentiation gives
+\[
+dc_1=-\frac{\kappa}{\lambda_1N_1}\,d\chi_1.
+\]
+Thus \(dc_1\) is a nonzero multiple of \(d\chi_1\) on the tie
 surface.
 
 At the second mode, the common half-interval root satisfies
 \(a(\lambda_2)=c(\lambda_2)=0\), so the eigenfunction has its node at the
-source. To relate its physical midpoint amplitude to \(Q\), let
+source. For the nearby full eigenfunction, flux matching at the interface gives
+\[
+u_2(1)=-\frac{b(\lambda_{\rm eig})}{e(\lambda_{\rm eig})},
+\qquad u_2(1/2)=a(\lambda_{\rm eig}).
+\]
+To relate its physical midpoint amplitude to \(Q\), let
 \(\lambda_R\) be the right half-interval root \(c(\lambda_R)=0\), and let
 \(\lambda_{\rm eig}\) be the nearby full root of \(W=0\). At the critical
 point \(a=c=0\) and
@@ -1414,10 +1513,24 @@ d\,a(\lambda_{\rm eig})
 The prefactor is nonzero: \(b\ne0\) is the nonzero interface flux at a
 simple eigenfunction node, \(c_\lambda\ne0\) is the simplicity of the right
 half-interval root, and \(W_\lambda\ne0\) is the simplicity of the full
-eigenvalue. The second eigenfunction has opposite signs at the two walls,
-so its wall-value difference is nonzero. Hence \(dc_2\) is a nonzero
-multiple of \(dQ\). It follows that \(dc_1\) and \(dc_2\) are independent
-on the static-tie surface.
+eigenvalue. For the left-wall-normalized second eigenfunction \(u_2\), put
+\(N_2=\int_0^1u_2(x)^2\,dx\). Its coefficient is
+\[
+c_2=\frac{\kappa}{\lambda_2N_2}
+u_2(1/2)[u_2(0)-u_2(1)].
+\]
+At the critical point \(u_2(1/2)=a(\lambda_2)=0\),
+\(u_2(0)=1\), and \(u_2(1)=-b/e\). Therefore
+\[
+dc_2=
+\frac{\kappa}{\lambda_2N_2}
+\left(1+\frac be\right)
+\frac{b\,c_\lambda}{W_\lambda}\,dQ.
+\]
+The wall values have opposite signs, so \(1+b/e\ne0\); also
+\(b\ne0\), \(c_\lambda\ne0\), and \(W_\lambda\ne0\). Thus the
+displayed proportionality factor is nonzero. It follows that
+\(dc_1\) and \(dc_2\) are independent on the static-tie surface.
 
 Combining this tangential rank-two statement with (11.1) gives
 \[
@@ -1623,16 +1736,283 @@ P_m(\theta)=\prod_{\ell=0}^{m-1}
 \]
 This removes the constant and first \(m-1\) modes. Since \(a_m(\theta_*)\ne0\), its first surviving term has a coefficient bounded away from zero in a sufficiently small neighbourhood. The uniform gap above \(\lambda_m\) and the polynomial spectral-tail bound make the remaining tail smaller than this term after a common finite time. Hence \(P_m(\theta)F_\theta\) has a fixed sign there, and \(m+1\) distinct late zeros of \(F_\theta\) would force a zero of \(P_m(\theta)F_\theta\) by repeated Rolle reduction. Thus there are at most \(m\) late zeros in the local parameter neighbourhood, and the constructed \(m\) are the only late zeros there.
 
+
+\subsection{Uniform spectral tails and verification for the three-layer family}
+\label{supp:spectral-cancellation-physical}
+
+We first record the uniform tail estimate used in the necessity and local
+upper-bound arguments. Let \(\mathcal K\) be a compact parameter
+neighbourhood on which
+\[
+\lambda_n(\theta)\ge c n^\gamma,\qquad
+|a_n(\theta)|\le C(1+\lambda_n(\theta))^p,
+\]
+and suppose the gaps through mode \(m\) obey
+\[
+\lambda_{j+1}(\theta)-\lambda_j(\theta)\ge\delta>0,
+\qquad 0\le j\le m,\quad \theta\in\mathcal K.
+\]
+For a fixed \(j\le m\), put
+\(L_j=\sup_{\theta\in\mathcal K}\lambda_j(\theta)<\infty\).
+For every fixed integer \(q\ge0\) and \(t_0>0\), the growth bound gives
+\[
+\sup_{\theta\in\mathcal K}
+\sum_{n\ge j+1}
+(1+\lambda_n(\theta))^{p+j+q}
+e^{-(\lambda_n(\theta)-\lambda_j(\theta))t}
+\le C_{j,q,t_0}e^{-\delta t/2},
+\qquad t\ge t_0.
+\tag{S12.1}
+\]
+Indeed, split each exponential into two equal factors. The first is
+bounded by \(e^{-\delta t/2}\), while the second is bounded by
+\[
+e^{-(\lambda_n-\lambda_j)t_0/2}
+\le e^{L_jt_0/2}e^{-\lambda_nt_0/2}.
+\]
+The remaining series converges uniformly because a polynomial in
+\(\lambda_n\) times \(e^{-\lambda_nt_0/2}\) is bounded by a constant
+times \(e^{-\lambda_nt_0/4}\), and
+\(\lambda_n\ge cn^\gamma\). The factor
+\(\prod_{\ell<j}(\lambda_\ell-\lambda_n)\) generated by the \(j\)
+annihilating derivatives is bounded by a constant times
+\((1+\lambda_n)^j\), uniformly on \(\mathcal K\). Thus (S12.1)
+gives the common exponential dominance needed in both Rolle
+arguments.
+
+For the rescaled construction, shrink \(\mathcal K\) if necessary so
+that
+\[
+\lambda_{m+1}(\theta)-\lambda_m^*\ge\delta/2,
+\qquad \theta\in\mathcal K.
+\]
+Choose the small neighbourhoods of the prescribed positive offsets
+inside \([0,\infty)\). For \(q=0,1\) and \(T\ge1\), the scaled tail is
+then bounded by
+\[
+\begin{aligned}
+&e^{\lambda_m^*T}
+\sum_{n\ge m+1}
+|a_n(\theta)|\lambda_n(\theta)^q
+e^{-\lambda_n(\theta)(T+\tau)}
+\\
+&\qquad\le
+C e^{-\delta T/4}
+\sum_{n\ge m+1}
+(1+\lambda_n(\theta))^{p+q}
+e^{-\lambda_n(\theta)/2}.
+\end{aligned}
+\tag{S12.2}
+\]
+The last series is uniformly bounded by the same polynomial-growth
+and Weyl estimate. Hence the rescaled tail and its first
+\(\tau\)-derivative converge uniformly to zero. This supplies the
+\(C^1\) convergence used to transfer the simple zeros of the limiting
+exponential sum.
+
+We now verify these hypotheses for the three-layer physical family
+used in Supplementary Section~\ref{supp:late-triple}. Fix
+\(D_1=4\) and \(D_3=1\), and write
+\[
+\vartheta=(B,h,\kappa),\qquad
+D_2=B,\qquad
+(w_1,w_2,w_3)=(h,\tfrac12-h,\tfrac12).
+\]
+Choose a compact box
+\[
+\mathcal K=
+[B_-,B_+]\times[h_-,h_+]\times[\kappa_-,\kappa_+]
+\]
+around the critical point, with
+\(0<B_-<B_+<\infty\),
+\(0<h_-<h_+<1/2\), and
+\(0<\kappa_-<\kappa_+<\infty\).
+Set
+\[
+D_-=\min\{4,B_-,1\},\qquad
+D_+=\max\{4,B_+,1\}.
+\]
+The Robin operator is the positive self-adjoint operator associated
+with the quadratic form
+\[
+\mathfrak a_\vartheta[u]
+=\int_0^1D_\vartheta(x)|u'(x)|^2\,dx
++\kappa\bigl(|u(0)|^2+|u(1)|^2\bigr),
+\qquad \mathcal D(\mathfrak a_\vartheta)=H^1(0,1).
+\]
+The trace inequality
+\[
+\|u\|_{L^2}^2
+\le2|u(0)|^2+2\|u'\|_{L^2}^2
+\]
+and the min--max principle imply
+\[
+\lambda_1(\vartheta)\ge
+\lambda_*:=\tfrac12\min\{D_-,\kappa_-\}>0.
+\]
+Comparison with the Neumann form gives
+\[
+\lambda_n(\vartheta)\ge D_-\pi^2(n-1)^2,
+\qquad n\ge2.
+\]
+Consequently,
+\[
+\boxed{
+\lambda_n(\vartheta)\ge b n^2,\qquad
+b:=\min\{\lambda_*,D_-\pi^2/4\}>0,
+\quad n\ge1.
+}
+\tag{S12.3}
+\]
+This is the required uniform spectral growth with \(\gamma=2\).
+
+For the coefficient bound, normalize each real eigenfunction by
+\(y_n(0)=1\) and \(D_1y_n'(0)=\kappa\), and put
+\(k_n=\sqrt{\lambda_n}\). In a layer of diffusivity \(D\) and width
+\(w\), the scaled state \(U=(y,Dy'/k_n)^{\mathsf T}\) propagates by
+\[
+T_D(w,k_n)=
+\begin{pmatrix}
+\cos(k_nw/\sqrt D)&D^{-1/2}\sin(k_nw/\sqrt D)\\
+-D^{1/2}\sin(k_nw/\sqrt D)&\cos(k_nw/\sqrt D)
+\end{pmatrix}.
+\]
+Both \(T_D\) and \(T_D^{-1}\) have uniformly bounded operator norm,
+for example
+\[
+\|T_D\|_2,\ \|T_D^{-1}\|_2
+\le M:=\sqrt{2+D_++D_-^{-1}}.
+\]
+Since \(k_n\ge k_*:=\sqrt{\lambda_*}\), the initial state obeys
+\[
+\|U_n(0)\|_2
+\le\sqrt{1+(\kappa_+/k_*)^2}.
+\]
+There are at most three layer transfers, so
+\[
+\sup_{\vartheta\in\mathcal K}\sup_{n\ge1}\sup_{0\le x\le1}
+|y_n(x;\vartheta)|
+\le
+Y_*:=M^3\sqrt{1+(\kappa_+/k_*)^2}<\infty.
+\tag{S12.4}
+\]
+
+A uniform lower bound on the eigenfunction norms follows from the
+fixed right layer. At the source,
+\[
+U_n(1/2)=(\xi_n,\eta_n)^{\mathsf T},
+\qquad
+\xi_n^2+\eta_n^2\ge M^{-4},
+\]
+because the inverse of the two left-layer transfers has norm at most
+\(M^2\) and \(\|U_n(0)\|_2\ge1\). On the right half,
+\[
+y_n(1/2+s)=\xi_n\cos(k_ns)+\eta_n\sin(k_ns),
+\qquad 0\le s\le\tfrac12.
+\]
+The smallest eigenvalue of the corresponding Gram matrix is
+\[
+\frac14-\frac{|\sin(k_n/2)|}{2k_n}
+\ge\frac18,\qquad k_n\ge4.
+\]
+It follows that
+\[
+N_n:=\int_0^1y_n(x)^2\,dx
+\ge\frac{1}{8M^4},\qquad k_n\ge4.
+\]
+Only finitely many mode indices can have \(k_n<4\), uniformly on
+\(\mathcal K\), by (S12.3). For each of these finitely many indices,
+the simple eigenvalue and its left-normalized eigenfunction depend
+continuously on \(\vartheta\); \(N_n\) is continuous and strictly
+positive on the compact box. Taking the minimum over this finite set
+gives
+\[
+\boxed{N_n(\vartheta)\ge N_*>0
+\quad\text{for every }n\ge1,\ \vartheta\in\mathcal K.}
+\tag{S12.5}
+\]
+
+The physical spectral coefficients have the representation
+\[
+a_0(\vartheta)=d_\infty(\vartheta),\qquad
+a_n(\vartheta)=-c_n(\vartheta),\qquad
+c_n(\vartheta)=
+\frac{\kappa\,y_n(1/2;\vartheta)
+[1-y_n(1;\vartheta)]}
+{\lambda_n(\vartheta)N_n(\vartheta)}.
+\]
+Combining (S12.4)--(S12.5) with
+\(\lambda_n\ge\lambda_*\) gives the uniform bound
+\[
+\boxed{
+|a_n(\vartheta)|
+\le
+\frac{\kappa_+Y_*(1+Y_*)}{\lambda_*N_*}
+=:C_a,\qquad n\ge1,\ \vartheta\in\mathcal K.
+}
+\tag{S12.6}
+\]
+Thus the abstract coefficient-growth assumption holds with \(p=0\).
+
+Finally, the layer transfer matrices depend smoothly on
+\((B,h,\kappa,k)\). The one-dimensional Robin Sturm--Liouville
+eigenvalues are simple; the Lagrange identity gives a nonzero
+derivative of the characteristic function at every eigenvalue.
+The implicit-function theorem therefore makes every fixed
+\(\lambda_n(\vartheta)\) continuously differentiable locally.
+The left-normalized eigenfunctions, their piecewise norm integrals
+\(N_n\), and each fixed coefficient \(c_n\) inherit this regularity.
+The static coefficient \(d_\infty\), given by the ratio of the two
+positive branch resistances, is smooth as well. Shrinking
+\(\mathcal K\) once more gives a common positive lower bound on the
+finitely many gaps
+\[
+\lambda_{j+1}(\vartheta)-\lambda_j(\vartheta),
+\qquad 0\le j\le m.
+\]
+Hence the coefficient map is \(C^1\), the first \(m+1\) eigenvalues
+are locally Lipschitz, and \(a_m\) is continuous at the critical
+point.
+
+For the late-triple construction, \(m=3\) and
+\[
+(a_0,a_1,a_2)=(d_\infty,-c_1,-c_2),
+\qquad a_3=-c_3>0.
+\]
+The rank-three result of Supplementary Section~\ref{supp:late-triple}
+is unchanged by the two sign reversals. Equations (S12.3)--(S12.6)
+therefore verify every uniform spectral and coefficient hypothesis
+of the spectral-cancellation theorem stated in Section~2 of the main
+article, on a compact physical neighbourhood of the critical
+three-layer parameter.
+
 \section{Two-layer obstruction and the three-layer minimum}
 \label{supp:two-layer}
 
-Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. Reflecting the geometry if needed, let \(h\in[0,1/2]\) be the width of the fast layer, with diffusivity \(D\) relative to the other layer, whose diffusivity is normalized to one. Let \(\kappa\) be the common Robin reactivity. The branch-resistance formula gives
+Consider the two-layer midpoint-source model with equal positive Robin reactivities and an ideal interface. After reflection if needed, the diffusivity is \(D\) on \(0\le x\le h\) and is \(1\) on \(h\le x\le1\), where \(h\in[0,1/2]\); in particular, the entire right half \(1/2\le x\le1\) has diffusivity \(1\). Let \(\kappa\) be the common Robin reactivity. Throughout this section assume
+\[
+D\in[D_-,D_+],\qquad
+\kappa\in[\kappa_-,\kappa_+],
+\qquad 0<D_-\le1\le D_+<\infty,\quad
+0<\kappa_-<\kappa_+<\infty.
+\]
+The branch-resistance formula gives
 \[
 d_\infty=\Delta_{\rm cap}(\infty)
 =\frac{h(1-1/D)}
 {1+2/\kappa+h(1/D-1)}.
 \]
-On a compact positive range of \(D\) and \(\kappa\), the denominator is bounded above and below by positive constants. Hence there is \(c_0>0\), uniform in \(h\in[0,1/2]\), such that
+Put
+\[
+S_+=1+\frac{2}{\kappa_-}
++\frac12\left(D_-^{-1}-1\right)_+.
+\]
+The denominator lies between \(1/2\) and \(S_+\), while
+\(|1-D^{-1}|=|D-1|/D\). Hence the explicit choice
+\[
+c_0=\frac1{D_+S_+}>0
+\]
+gives, uniformly for \(h\in[0,1/2]\),
 \[
 |d_\infty|\ge c_0h|D-1|.
 \]
@@ -1664,32 +2044,188 @@ y(1)\,[q_\lambda(1)+\kappa y_\lambda(1)]=-N_n.
 \]
 Since \(F=(q+\kappa y)/k\), differentiation with respect to \(k\) at a root yields the displayed formula.
 
-In the scaled state vector \((y,q/k)^{\mathsf T}\), the layer transfer matrices and their inverses are uniformly bounded for real \(k\) on the compact material-parameter range: their entries are bounded trigonometric functions multiplied only by \(D^{1/2}\) and \(D^{-1/2}\). Thus \(y_n(1)\) has a uniform upper bound, while invertibility of the transfer matrices gives a uniform positive lower bound on the norm of the midpoint state. On the right half-interval, write
+\begin{lemma}[Uniform eigenfunction norm and characteristic transversality]
+\label{supp:two-layer-norm}
+On the compact parameter set
 \[
-y_n(x)=a_n\cos(k_nx)+b_n\sin(k_nx).
+\mathcal K=[0,1/2]\times[D_-,D_+]\times[\kappa_-,\kappa_+],
 \]
-For sufficiently large \(k_n\),
+there are constants \(N_*>0\), \(Y^*<\infty\), and \(k_*>0\), depending
+only on \(D_\pm,\kappa_\pm\), such that for every eigenmode and every
+parameter triple in \(\mathcal K\),
 \[
-N_n\ge
-\left(\frac14-\frac1{2k_n}\right)(a_n^2+b_n^2).
+N_n=\int_0^1y_n(x)^2\,dx\ge N_*,
+\qquad |y_n(1)|\le Y^*,
+\qquad k_n\ge k_*.
 \]
-The finitely many remaining modes are controlled by continuity and simplicity of the one-dimensional Robin spectrum on the compact parameter set. Consequently \(N_n\) has a uniform positive lower bound. The identity for \(F_k(k_n)\) therefore bounds the characteristic derivative away from zero.
-
-The transfer-matrix entries and their first two derivatives with respect to \(h,D,k\) grow at most polynomially in \(k\). Implicit differentiation of \(F(k_n(h,D),h,D)=0\), using the uniform lower bound on \(|F_k(k_n)|\), gives polynomial bounds in \(n\) for the required first and mixed second parameter derivatives of \(k_n\). The same bounds hold for the normalized modal residues.
-
-With the left-normalized eigenfunction, the physical spectral coefficients are
+Consequently
 \[
-\Delta_{\rm cap}(t)=d_\infty-\sum_{n\ge1}c_ne^{-\lambda_nt},
+|F_k(k_n)|=\frac{2N_n}{|y_n(1)|}
+\ge \frac{2N_*}{Y^*}>0
+\]
+uniformly in \(n\) and in the parameters.
+\end{lemma}
+
+\begin{proof}
+In the scaled state variables \(U=(y,p)^{\mathsf T}\), \(p=Dy'/k\),
+propagation through a constant-diffusivity layer of width \(w\) is
+\[
+U_{\rm out}=T_D(w,k)U_{\rm in},\qquad
+T_D(w,k)=
+\begin{pmatrix}
+\cos(kw/\sqrt D)&D^{-1/2}\sin(kw/\sqrt D)\\
+-D^{1/2}\sin(kw/\sqrt D)&\cos(kw/\sqrt D)
+\end{pmatrix}.
+\]
+Every such matrix has determinant one. Since \(D\in[D_-,D_+]\),
+both \(T_D\) and \(T_D^{-1}\) have operator norms bounded by a constant
+\(M=M(D_-,D_+)\), uniformly in \(w\in[0,1]\) and real \(k\).
+The left-half transfer matrix is the product of at most two such
+matrices, so its inverse has norm at most \(M^2\). At the source,
+\[
+U(0)=\left(1,\frac{\kappa}{k_n}\right)^{\mathsf T},
+\qquad \|U(0)\|\ge1.
+\]
+It follows that the midpoint state \(U(1/2)=(a_n,b_n)^{\mathsf T}\)
+satisfies
+\[
+a_n^2+b_n^2\ge M^{-4}.
+\]
+
+On the right half \(D=1\), and therefore, with \(s=x-1/2\),
+\[
+y_n(1/2+s)=a_n\cos(k_ns)+b_n\sin(k_ns),
+\qquad 0\le s\le1/2.
+\]
+The smallest eigenvalue of the \(2\times2\) Gram matrix of
+\(\cos(ks)\) and \(\sin(ks)\) on this interval is
+\[
+\frac14-\frac{|\sin(k/2)|}{2k}
+\ge \frac14-\frac1{2k}.
+\]
+Hence, for \(k_n\ge4\),
+\[
+N_n\ge\int_{1/2}^1y_n(x)^2\,dx
+\ge\frac18(a_n^2+b_n^2)
+\ge\frac1{8M^4}.
+\]
+
+It remains to control the finitely many low modes uniformly. The
+quadratic-form comparison with the Neumann Laplacian gives
+\(\lambda_n\ge D_-\pi^2(n-1)^2\) for \(n\ge2\). For the first
+mode, the Robin quadratic form gives a separate uniform positive lower
+bound: since
+\[
+\|u\|_{L^2}^2\le2|u(0)|^2+2\|u'\|_{L^2}^2,
+\]
+we have
+\[
+\lambda_1\ge\lambda_*:=\tfrac12\min\{D_-,\kappa_-\}>0.
+\]
+Thus only a fixed finite number of indices can have \(k_n<4\). For each such index, the simple
+Robin eigenvalue and its left-normalized eigenfunction depend
+continuously on \((h,D,\kappa)\in\mathcal K\). The function \(N_n\)
+is continuous and strictly positive on this compact set. Its minimum
+over the finite set of low indices and \(\mathcal K\) is therefore
+strictly positive. Combining this minimum with \(1/(8M^4)\) gives
+\(N_*>0\).
+
+Combining the first-mode bound with Neumann comparison for
+\(n\ge2\) gives
+\[
+k_n\ge k_*:=\min\{\sqrt{\lambda_*},\pi\sqrt{D_-}\}>0.
+\]
+The full-interval transfer matrix is
+a product of at most three uniformly bounded scaled layer matrices.
+Since
+\(\|(1,\kappa/k_n)\|\le
+\sqrt{1+(\kappa_+/k_*)^2}\), it follows that
+\[
+|y_n(1)|\le
+M^3\sqrt{1+(\kappa_+/k_*)^2}=:Y^*.
+\]
+The asserted uniform bound on \(|F_k(k_n)|\) now follows from the
+Lagrange identity in (13.1).
+\end{proof}
+
+For an explicit uniform matrix bound, the Frobenius norm gives
+\[
+\|T_D(w,k)\|_2\le
+\sqrt{2+D+D^{-1}}
+\le M,\qquad
+M:=\sqrt{2+D_++D_-^{-1}},
+\]
+and \(M\ge2\). The same bound applies to the inverse. The
+min--max principle, applied to the Robin form and the Neumann
+eigenfunctions, gives the two-sided uniform growth estimate
+\[
+b n^2\le\lambda_n(h,D,\kappa)\le B n^2,\qquad
+b:=\min\left\{\lambda_*,\frac{D_-\pi^2}{4}\right\}>0
+\]
+for constants \(b,B>0\) depending only on \(D_\pm,\kappa_\pm\).
+For \(n=1\) the lower bound is the Robin-form estimate above; for
+\(n\ge2\) it follows from
+\(\lambda_n\ge D_-\pi^2(n-1)^2\ge D_-\pi^2n^2/4\).
+The upper bound follows
+from the trace inequality
+\[
+|u(0)|^2+|u(1)|^2
+\le \eta\|u'\|_{L^2}^2+C_\eta\|u\|_{L^2}^2
+\]
+with fixed \(\eta>0\), followed by min--max. In particular,
+\(k_n\asymp n\) uniformly.
+
+The parameter-derivative estimate can now be made explicit at the
+level needed for the residue. The left-half transfer matrix is
+\[
+M_L(k,h,D)=T_1(1/2-h,k)\,T_D(h,k),
+\]
+and the full transfer matrix is
+\[
+M(k,h,D)=T_1(1/2,k)\,M_L(k,h,D).
+\]
+Every fixed mixed derivative of these matrices with respect to
+\(k,h,D\) is bounded by \(C(1+k)^r\); differentiating a phase
+\(kw/\sqrt D\) only introduces a fixed power of \(k\), while
+\(D\) stays in \([D_-,D_+]\). The same is true of the characteristic
+function \(F\) and all derivatives entering its second implicit
+derivative. Writing \(\alpha,\beta\in\{h,D\}\), one has
+\[
+\partial_\alpha k_n=-\frac{F_\alpha}{F_k},
 \qquad
-c_n=\frac{\kappa\,y_n(1/2)\,[1-y_n(1)]}
-{\lambda_nN_n}.
+\partial_{\alpha\beta}k_n
+=-\frac{
+F_{\alpha\beta}
++F_{k\alpha}\partial_\beta k_n
++F_{k\beta}\partial_\alpha k_n
++F_{kk}\partial_\alpha k_n\partial_\beta k_n
+}{F_k},
 \]
-Thus, for some \(C,P>0\) uniform on the compact parameter range,
+with all derivatives evaluated at \(k=k_n\). The uniform lower
+bound on \(|F_k|\), together with \(k_n\asymp n\), therefore gives
+polynomial-in-\(n\) bounds for these derivatives. The same transfer
+formulas give polynomial bounds for the corresponding derivatives
+of \(y_n(1/2)\) and \(y_n(1)\). Finally, let \(y_{D,n}\) and \(y_{1,n}\) denote the restrictions
+of the same left-normalized eigenfunction to the intervals with
+diffusivities \(D\) and \(1\), respectively. Then
+\[
+N_n=\int_0^h y_{D,n}(x)^2\,dx+
+\int_h^1 y_{1,n}(x)^2\,dx
+\]
+has the same bounds after differentiating under the integral and
+including the two endpoint terms at \(x=h\) by the Leibniz rule.
+Since \(N_n\ge N_*\) and \(\lambda_n\ge b>0\), the quotient rule
+applied to
+\[
+c_n=\frac{\kappa\,y_n(1/2)\,[1-y_n(1)]}{\lambda_nN_n}
+\]
+proves that there are \(C,P>0\), depending only on
+\(D_\pm,\kappa_\pm\), for which
 \[
 \left|\partial_h\partial_Dc_n(h,D,\kappa)\right|
-\le C(1+n)^P.
+\le C(1+n)^P,\qquad (h,D,\kappa)\in\mathcal K.
 \]
-At \(h=0\) the fast layer disappears and the medium is homogeneous; at \(D=1\) the two materials coincide and the medium is again homogeneous. In either case reflection symmetry about the midpoint makes every physical coefficient \(c_n\) vanish. Integrating the mixed derivative over the rectangle with corners \((0,1)\), \((h,1)\), \((0,D)\), and \((h,D)\) therefore gives
+At \(h=0\) the layer of width \(h\) disappears and the medium is homogeneous; at \(D=1\) the two materials coincide and the medium is again homogeneous. In either case reflection symmetry about the midpoint makes each eigenfunction either even or odd about \(x=1/2\). For an even mode the left normalization gives \(y_n(1)=y_n(0)=1\), while for an odd mode \(y_n(1/2)=0\). The residue formula therefore gives \(c_n=0\) mode by mode. Integrating the mixed derivative over the rectangle with corners \((0,1)\), \((h,1)\), \((0,D)\), and \((h,D)\) therefore gives
 \[
 |c_n(h,D,\kappa)|
 \le C(1+n)^P h|D-1|.
@@ -1946,7 +2482,7 @@ The full six-coordinate gradient is
 \partial_{\kappa_R}d_\infty&=-\frac{2\mathcal R_L}{\kappa_R^2S^2}.
 \end{aligned}}
 \]
-At the equal-resistance benchmark, this gives the corrected normal vector
+At the equal-resistance benchmark, this gives the verified normal vector
 \[
 \boxed{
 \nabla d_\infty(\theta_0)=
@@ -2208,11 +2744,60 @@ N(0.106)\in
 \]
 uniformly in \(\kappa_R\). Since \(N=F_T(h_T-\alpha)\), the strict decrease of \(h_T\) shows that \(N\) has exactly one positive zero \(t_\star<0.106\). Thus \(r_{\kappa_R}\) is positive on \((0,t_\star)\) and negative for \(t>t_\star\).
 
-For \(0<t\le0.0015\), the analytic endpoint estimates give
+For \(0<t\le0.0015\), we derive the endpoint estimates from the uniform saddle bounds in Supplementary Section~\ref{supp:two-wall-box}. For \(W\in\{X,T\}\), write
 \[
-h_T-h_X>\frac{0.037}{t^2}-412,\qquad
-h_T-\alpha>\frac{0.06}{t^2},\qquad
-h_T'>-\frac{0.128}{t^3}.
+F_W(t)=C_We^{ct-d_W^2/(4t)}t^{-1/2}J_W(t),
+\qquad d_X=\frac7{22},\quad d_T=\frac12,
+\]
+and put \(j_W=J_W'/J_W\), \(x_W=d_W/(2t)\). The certified estimates are
+\[
+|j_W|<\frac{40}{x_Wt}=\frac{80}{d_W},
+\qquad
+\left|\frac{J_W''}{J_W}\right|<\frac{270}{x_Wt^2}.
+\]
+Differentiating the saddle representation gives
+\[
+h_W=c+\frac{d_W^2}{4t^2}-\frac1{2t}+j_W,
+\qquad
+h_W'=-\frac{d_W^2}{2t^3}+\frac1{2t^2}
++\left(\frac{J_W''}{J_W}-j_W^2\right).
+\]
+Since
+\[
+\frac{d_T^2-d_X^2}{4}
+=\frac{9}{242}>0.037,\qquad
+\frac{80}{d_T}+\frac{80}{d_X}<412,
+\]
+we obtain
+\[
+h_T-h_X>\frac{0.037}{t^2}-412.
+\]
+Moreover \(c-\alpha=a>0\), so
+\[
+h_T-\alpha
+>a+\frac1{16t^2}-\frac1{2t}-160
+>\frac{0.06}{t^2},
+\]
+where the last inequality follows from
+\[
+\frac{0.0025}{t^2}-\frac1{2t}-160>0
+\qquad(0<t\le0.0015).
+\]
+Finally, \(x_T=1/(4t)\) gives
+\[
+\left|\frac{J_T''}{J_T}-j_T^2\right|
+<\frac{1080}{t}+25600.
+\]
+Consequently
+\[
+h_T'>
+-\frac1{8t^3}+\frac1{2t^2}-\frac{1080}{t}-25600
+>-\frac{0.128}{t^3},
+\]
+because
+\[
+0.003+0.5t-1080t^2-25600t^3>0
+\qquad(0<t\le0.0015).
 \]
 Consequently,
 \[
@@ -2249,29 +2834,29 @@ Together with \(N(0.106)<0\) and the monotonicity of \(h_T\), this proves that \
 
 Define the physical first-mode filters
 \[
-G_L=A_L+\frac{A_L'}{\lambda_1},\qquad
-G_R=A_R+\frac{A_R'}{\lambda_1},
+\mathscr G_L=A_L+\frac{A_L'}{\lambda_1},\qquad
+\mathscr G_R=A_R+\frac{A_R'}{\lambda_1},
 \]
 where \(\lambda_1\) is the first full eigenvalue. The exact first-mode identity and its derivative are
 \[
 \frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}(t)\right)
-=\lambda_1e^{\lambda_1t}(G_L-G_R),
+=\lambda_1e^{\lambda_1t}(\mathscr G_L-\mathscr G_R),
 \qquad
-(G_L-G_R)'=G_L'(1-r_{\kappa_R}).
+(\mathscr G_L-\mathscr G_R)'=\mathscr G_L'(1-r_{\kappa_R}).
 \]
-The denominator certificate gives \(G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(r_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
+The denominator certificate gives \(\mathscr G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(r_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
 
 Set
 \[
 F(t)=e^{\lambda_1t}\Delta_{\rm cap}(t),\qquad
-H(t)=G_L(t)-G_R(t).
+H(t)=\mathscr G_L(t)-\mathscr G_R(t).
 \]
 The first-mode identities give
 \[
 F'(t)=\lambda_1e^{\lambda_1t}H(t),\qquad
-H'(t)=G_L'(t)(1-r_{\kappa_R}(t)).
+H'(t)=\mathscr G_L'(t)(1-r_{\kappa_R}(t)).
 \]
-Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(G_L'>0\), these are zeros of \(1-r_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(r_{\kappa_R}=1\) therefore yields
+Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(\mathscr G_L'>0\), these are zeros of \(1-r_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(r_{\kappa_R}=1\) therefore yields
 \[
 \boxed{
 \sum_{t>0:\,\Delta_{\rm cap}(t;\kappa_R)=0}
@@ -2371,9 +2956,9 @@ and the late modal expansion
 
 \subsection*{Reproducibility record}
 
-The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the research directory:
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/revision/proof-closure-2026-12-08/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
+The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the public repository at the immutable proof-closure commit:
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
 The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
 
 
@@ -2511,24 +3096,140 @@ h_T'(t)-h_X'(t)<-137.9164665513<0,
 \qquad 0.0015\le t\le0.070.
 \]
 
-\paragraph{Pivot integral and suffix derivative signs.}
+\paragraph{Late-time pivot criterion.}
+Let
+\[
+q_X(t)=\frac{F_X''(t)}{F_X(t)},\qquad
+q_T(t)=\frac{F_T''(t)}{F_T(t)},\qquad
+h_W(t)=\frac{F_W'(t)}{F_W(t)}.
+\]
 Put
 \[
-m=\frac{F_X''(0.070)}{F_X(0.070)}<0,
-\qquad \varepsilon=0.035,\qquad t_0=0.070.
+\varepsilon=0.035,\qquad t_0=2\varepsilon=0.070,\qquad
+m=q_X(t_0),\qquad
+g(v)=mF_X(v)-F_X''(v),
 \]
-The pivot certificate uses the positive-part integral
+and write \(g_+=\max\{g,0\}\), \(g_-=\max\{-g,0\}\).
+The suffix certificates give
+\[
+f_X'(t)<0<f_X''(t),\qquad t\ge\varepsilon.
+\]
+Since \(F_X'=f_X>0\), this implies
+\[
+q_X'(t)
+=\frac{f_X''(t)F_X(t)-f_X'(t)f_X(t)}{F_X(t)^2}>0,
+\qquad t\ge\varepsilon.
+\]
+In particular \(q_X(t)\ge m\) for \(t\ge t_0\).
+
+The score certificates give
+\[
+-95<\ell_Z(s):=(\log f_Z(s))'<-85,
+\qquad s\ge\varepsilon.
+\]
+Thus, whenever \(t\ge2\varepsilon\) and \(0\le v\le\varepsilon\),
+\[
+e^{85v}
+\le \frac{f_Z(t-v)}{f_Z(t)}
+\le e^{95v}.
+\]
+Let \(v_0=0.0015\), and let \(E_0\) be an outward-rounded upper bound satisfying
+\[
+E_0\ge\int_0^{v_0}e^{95v}g_-(v)\,dv.
+\]
+Define the pivot lower bound
+\[
+\boxed{
+\mathcal P=
+-E_0+
+\int_{v_0}^{\varepsilon}
+\left[e^{85v}g_+(v)-e^{95v}g_-(v)\right]\,dv.
+}
+\]
+
+\begin{lemma}[Late-time pivot criterion]
+\label{lem:late-time-pivot}
+Assume \(F_X,F_T\) are positive on \((0,\infty)\), \(F_X(0+)=F_X'(0+)=0\), \(f_Z>0\), and
+\[
+F_T(t)=\int_0^tF_X(v)f_Z(t-v)\,dv.
+\]
+Assume also that \(h_X\) is decreasing, \(q_X\) is increasing on
+\([\varepsilon,\infty)\), and the score bounds above hold. If
+\(\mathcal P>0\), then
+\[
+q_T(t)<q_X(t)
+\quad\text{and}\quad
+h_T'(t)<h_X'(t),
+\qquad t\ge2\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+The vanishing of \(F_X\) and \(F_X'\) at the origin removes the boundary
+terms when differentiating the convolution twice. Hence
+\[
+F_T''(t)=\int_0^tF_X''(v)f_Z(t-v)\,dv
+\]
+and therefore
+\[
+F_T(t)\bigl(q_X(t)-q_T(t)\bigr)
+=
+\int_0^tF_X(v)f_Z(t-v)
+\bigl(q_X(t)-q_X(v)\bigr)\,dv.
+\]
+Fix \(t\ge2\varepsilon\). For \(\varepsilon\le v\le t\), monotonicity
+of \(q_X\) gives \(q_X(t)-q_X(v)\ge0\). For \(0<v<\varepsilon\),
+\(q_X(t)\ge q_X(t_0)=m\), and consequently
+\[
+F_X(v)\bigl(q_X(t)-q_X(v)\bigr)
+\ge mF_X(v)-F_X''(v)=g(v).
+\]
+It follows that
+\[
+F_T(t)\bigl(q_X(t)-q_T(t)\bigr)
+\ge\int_0^\varepsilon g(v)f_Z(t-v)\,dv.
+\]
+The score bounds imply
+\[
+\begin{aligned}
+\frac1{f_Z(t)}
+\int_0^\varepsilon g(v)f_Z(t-v)\,dv
+&\ge
+\int_0^\varepsilon
+\left[e^{85v}g_+(v)-e^{95v}g_-(v)\right]\,dv\\
+&\ge\mathcal P>0.
+\end{aligned}
+\]
+Thus \(q_T(t)<q_X(t)\).
+
+Finally, the conditional-delay representation gives
+\[
+h_T(t)=\mathbb E_{\pi_t}[h_X(t-Z_c)].
+\]
+Because \(Z_c\ge0\) and \(h_X\) is decreasing,
+\(h_T(t)\ge h_X(t)>0\). Therefore
+\[
+\begin{aligned}
+h_T'(t)
+&=q_T(t)-h_T(t)^2\\
+&<q_X(t)-h_X(t)^2
+=h_X'(t).
+\end{aligned}
+\]
+This proves the criterion.
+\end{proof}
+
+\paragraph{Pivot integral and suffix derivative signs.}
+By Lemma~\ref{lem:late-time-pivot}, the MPFI certificate needs only to establish positivity of the explicitly defined pivot lower bound
 \[
 \mathcal P=
 -E_0+
 \int_{0.0015}^{0.035}
 \left[
-e^{85v}\bigl(mF_X(v)-F_X''(v)\bigr)_+
--
-e^{95v}\bigl(F_X''(v)-mF_X(v)\bigr)_+
-\right]\,dv,
+e^{85v}g_+(v)-e^{95v}g_-(v)
+\right]\,dv.
 \]
-where \(E_0\) is the outward upper bound for the omitted origin slice. The three interval subintegrals and the origin bound give
+The three interval subintegrals and the origin bound give
 \[
 \boxed{\mathcal P_{\rm MPFI}>64.1548255525>0.}
 \]
@@ -2598,8 +3299,8 @@ h_T'(t)<h_X'(t)
 \paragraph{Independent MPFI provenance.}
 The numerical replay is a C++17 implementation using MPFI 1.5.4,
 MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The directed-endpoint-output build completed with exit status zero in 43.50 seconds on the recorded Linux environment. The compressed C++ source and native output, build command, environment, checksums, and machine-readable manifest are archived at
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/revision/proof-closure-2026-12-08/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
-Printed lower endpoints are rounded toward \(-\infty\), and printed upper endpoints toward \(+\infty\). The verifier is an MPFI/MPFR/GMP implementation; the reported run is not an Arb/FLINT run.
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
+Printed lower endpoints are rounded toward \(-\infty\), and printed upper endpoints toward \(+\infty\). All interval enclosures were evaluated with MPFI 1.5.4, MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision.
 
 
 \section{Numerical verification}
@@ -2627,9 +3328,15 @@ Late-pair construction
 & Weighted second-mode tail and transverse parameter perturbation
 & Two late crossings beyond any prescribed time\\
 Late-triple construction
-& Krawczyk rank certificate and weighted three-mode tail
-& Three late crossings beyond any prescribed time\\
-Independent two-wall box
+& S11 rank certificate, S12 spectral-cancellation theorem, and weighted three-mode tail
+& Three simple late crossings beyond any prescribed time\\
+General spectral-cancellation theorem
+& Necessity, prescribed simple-zero construction, and matching Rolle upper bound
+& \(m\) attainable; at most \(m\) locally\\
+Three-layer spectral hypotheses
+& Uniform quadratic eigenvalue growth, bounded modal residues, and finite-mode regularity
+& S12 assumptions verified\\
+Two-layer obstruction
 & 256-bit C++/MPFI interval replay and uniform analytic endpoint estimate
 & \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
 \bottomrule
@@ -2637,6 +3344,88 @@ Independent two-wall box
 \end{center}
 
 The detailed derivations and certificates are given in Sections S1--S18.1.
+
+\subsection{Finite-three benchmark: numerical physical sensitivities}
+\label{supp:finite-three-sensitivity}
+
+This section records the numerical parameter-response data underlying the finite-three-crossing Discussion subsection of the main article. The benchmark is
+\[
+(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
+z=0.0868,\qquad \kappa_L=\kappa_R=6.5,
+\]
+with \(x_0=1/2\). The eigenproblem is solved by the three-layer transfer matrix with left normalization \(y_n(0)=1\), \(D_1y_n'(0)=\kappa_L\). The piecewise \(L^2\) norm is evaluated analytically in each layer. We reconstruct
+\[
+A_L(t)=A_L(\infty)-\sum_{n=1}^{N}a_{Ln}e^{-\lambda_nt},\qquad
+A_R(t)=A_R(\infty)-\sum_{n=1}^{N}a_{Rn}e^{-\lambda_nt},
+\]
+and insert the exact static limits from the branch resistances,
+\[
+A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},\qquad
+A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
+\]
+At each perturbed parameter value the spectrum is recomputed. The finite-time elasticities use centered relative steps \(10^{-4}\) and \(5\times10^{-5}\); crossing-time elasticities use \(5\times10^{-6}\) and \(2.5\times10^{-6}\). The sensitivity calculation uses 260 modes, while the base-observable convergence check uses 120, 180, 260, and 360 modes.
+
+\paragraph{Finite-time collection observables.}
+The base values are
+\[
+\begin{array}{c|rrrrrr}
+t & A_L & A_R & \mathcal C & \Phi_L & j_L & j_R\\ \hline
+0.03 & 0.0157274430 & 0.0163475996 & 0.0320750426 & 0.490332724 & 1.58420880 & 1.62776333\\
+0.10 & 0.1710503371 & 0.1706471743 & 0.3416975114 & 0.500589941 & 2.06518445 & 2.04451357\\
+0.70 & 0.4925550894 & 0.4925957258 & 0.9851508152 & 0.499979376 & 0.046797064 & 0.047076144
+\end{array}
+\]
+
+For \(Q\in\{\mathcal C,\Phi_L\}\), define \(E_{Q,\theta_j}=\partial\log Q/\partial\log\theta_j\). The centered-difference results with relative step \(10^{-4}\) are
+\[
+\begin{array}{c|rrr|rrr}
+ & \multicolumn{3}{c|}{E_{\mathcal C,\theta_j}}&
+ \multicolumn{3}{c}{E_{\Phi_L,\theta_j}}\\
+\theta_j & t=0.03&t=0.10&t=0.70&t=0.03&t=0.10&t=0.70\\ \hline
+D_1 & 0.00040463&0.00019082&0.00001206&0.00042059&0.00019238&0.00010706\\
+D_2 & 1.107903&0.381870&0.018176&1.399074&0.621394&0.384542\\
+D_3 & 1.190275&0.388334&0.019546&-1.452180&-0.648314&-0.385082\\
+z & 0.306138&0.130022&0.008291&0.318210&0.132172&0.080692\\
+\kappa_L & 0.380484&0.232130&0.014584&0.395487&0.232639&0.118847\\
+\kappa_R & 0.325112&0.200205&0.014384&-0.325112&-0.201286&-0.118610
+\end{array}
+\]
+The largest relative difference between the \(10^{-4}\) and \(5\times10^{-5}\) estimates is \(5.56\times10^{-7}\) for \(E_{\mathcal C}\) and \(5.78\times10^{-7}\) for \(E_{\Phi_L}\), across the reported entries.
+
+\paragraph{Crossing-time sensitivities.}
+The three roots and their physical crossing slopes are
+\[
+\begin{array}{c|rrr}
+i&t_i&\mathcal C(t_i)&\partial_t\Delta_{\rm cap}(t_i)\\ \hline
+1&0.0135694148321&0.001177114&-0.008403445\\
+2&0.0837375080531&0.271902352& 0.028611266\\
+3&0.5967649472021&0.971480907&-0.000535879
+\end{array}
+\]
+For \(E_{t_i,\theta_j}=\partial\log t_i/\partial\log\theta_j\), the smaller centered relative step \(2.5\times10^{-6}\) gives
+\[
+\begin{array}{c|rrr}
+\theta_j&E_{t_1,\theta_j}&E_{t_2,\theta_j}&E_{t_3,\theta_j}\\ \hline
+D_1&0.00923962&-0.02412833&0.32773025\\
+D_2&26.39543781&-77.89870247&1174.72509805\\
+D_3&-28.08953237&81.25512837&-1177.58242581\\
+z&7.14833150&-16.56889050&246.55797178\\
+\kappa_L&4.68676467&-29.07545551&364.55643185\\
+\kappa_R&-4.00191130&24.74315883&-363.02692680
+\end{array}
+\]
+The large third-crossing elasticities accompany its small crossing slope. They quantify local conditioning of the third crossing at this benchmark.
+
+\paragraph{Implicit-function cross-check.}
+The root-tracking estimates were checked against
+\[
+E_{t_i,\theta_j}
+=-\frac{\partial_{\log\theta_j}\Delta_{\rm cap}(t_i)}
+{t_i\,\partial_t\Delta_{\rm cap}(t_i)}.
+\]
+The numerator was evaluated by centered parameter perturbations at the unperturbed root; the denominator used the base modal flux difference \(j_L-j_R\). Across the 18 parameter--root pairs, the maximum relative difference between the implicit-function and perturbed-root estimates is \(1.46\times10^{-4}\). The finite-time observable elasticities were also repeated at half the parameter step, and the base observables were checked under increasing mode counts.
+
+These calculations provide local numerical parameter sensitivities for the finite-three benchmark. They evaluate the response identities in Sections~\ref{supp:param-sensitivity} and~\ref{supp:spectral-sensitivity} at one parameter point; the tabulated finite differences are numerical benchmark data rather than interval-certified bounds over a parameter region. The source code, inputs, numerical outputs, and SHA-256 ledger are archived in the repository's \texttt{research/physical-sensitivity/} directory.
 
 \section*{References}
 Marshall, A. W., and I. Olkin (2007). \emph{Life Distributions: Structure of Nonparametric, Semiparametric, and Parametric Families}. Springer Series in Statistics, Springer, New York, Proposition F.9.

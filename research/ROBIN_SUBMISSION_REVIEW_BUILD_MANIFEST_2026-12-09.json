@@ -1,0 +1,208 @@
+{
+  "artifact": "Robin diffusion S11/S12/S13 proof audit and final build manifest",
+  "date": "2026-12-09",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "submission-readiness-review-2026-12-09",
+  "source_commit": "de2a51cb28d11959df62798f096bdcaeff52952f",
+  "git_blob_ids": {
+    "main_tex": "e4614aca2533d68355783f6b0981c36afc2db157",
+    "supplement_tex": "0b3e410b9d8d027e8c3a135c9b16258159f5c482",
+    "bibliography": "5037e3871e86fdc6222b7cda90af17fe15bb0e42",
+    "s11_audit_report": "5fbb645bd7cfbd18633c072a78dd2c59a7ae73eb"
+  },
+  "source_sha256": {
+    "main_tex": "3b134ab657749bb8782e3b7a271f1aee070f8feeb564bc3c5ad3de2d52f595af",
+    "supplement_tex": "cd385c4de60875be9c15dfdb4f84c64a86ac9d3e8a9037e2ee0d83a8bcf9caea",
+    "bibliography": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+  },
+  "build_environment": {
+    "profile": "central-ci-latex",
+    "os": "Ubuntu 24.04",
+    "kernel": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "engine": "pdfTeX 3.141592653-2.6-1.40.25",
+    "distribution": "TeX Live 2023/Debian",
+    "latexmk": "4.83",
+    "bibtex": "0.99d"
+  },
+  "build_results": {
+    "main_pdf": {
+      "pages": 21,
+      "page_size": "A4",
+      "bytes": 333971,
+      "sha256": "08f92ca4cf4fff773297bffa65a44cacc13f20c8805abf3b37dc90ae5bc17b06"
+    },
+    "supplement_pdf": {
+      "pages": 46,
+      "page_size": "A4",
+      "bytes": 482137,
+      "sha256": "9ae35846af64409d07875dd769fa7366231b456ad56f15be529b08d9088bef8e"
+    },
+    "main_latex_errors": 0,
+    "main_undefined_references": 0,
+    "main_undefined_citations": 0,
+    "supplement_latex_errors": 0,
+    "supplement_undefined_references": 0,
+    "supplement_undefined_citations": 0,
+    "all_pdf_fonts_embedded": true,
+    "warnings": {
+      "main": 0,
+      "supplement": {
+        "overfull_hboxes": 5,
+        "underfull_hboxes": 3,
+        "hyperref_pdf_string": 1,
+        "locations": "Existing guide/earlier sections; no warning on the revised S11-S13 proof pages."
+      }
+    },
+    "visual_pages_inspected": [
+      "supplement:21",
+      "supplement:22",
+      "supplement:27",
+      "supplement:28"
+    ],
+    "pdf_text_validation": "PASS"
+  },
+  "s11_audit": {
+    "report": "research/ROBIN_S11_PHYSICAL_RANK_AUDIT_2026-12-09.md",
+    "analytic_schur_complement": "PASS",
+    "coefficient_differentials": "PASS: explicit left-normalized formulas for dc1 and dc2, with L2 norm factors",
+    "independent_high_precision_spot_check": {
+      "precision_decimal_digits": 70,
+      "h": "0.204488687011462240070726768671145288173364292299126428810626",
+      "kappa": "7.61713458350127622529840621826964626925503588674211003380784",
+      "B": "0.658333502776262939855125779869962533349232234513823961154201",
+      "lambda1": "7.18405163448158062834312718062427163927733700002095093344483",
+      "lambda2": "26.0376613378845944323033701350739150295659907961102626970729",
+      "det_full_jacobian": "0.019628709032644756700269743121722875286609903284679",
+      "condition_number": "2469.68583663178617032626122824",
+      "reduced_jacobian": [
+        [
+          "-0.46483439317934147756604936032515437",
+          "0.031657237930128816195009045156796956"
+        ],
+        [
+          "-2.3508598460453621988849565638028642",
+          "0.078675592854312480291375699545841004"
+        ]
+      ],
+      "det_reduced_jacobian": "0.037850608024184753244052762413078886"
+    },
+    "existing_interval_certificate": {
+      "source": "research/late_triple.py",
+      "source_git_blob": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+      "dependency": "research/fold.py",
+      "dependency_git_blob": "6ecd42eeed5097d6221102992bd01f8306763acd",
+      "output": "research/late_triple_output.txt",
+      "output_git_blob": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
+      "reported_result": "PASS Krawczyk and nonsingular Jacobian, radius 1.0e-58",
+      "method": "mpmath 88-digit point arithmetic, 82-digit interval arithmetic, interval automatic differentiation; row-sum norm of I-YJ(X) < 1e-3 and Krawczyk image contained in the half-radius box.",
+      "independent_interval_replay": "PERFORMED_AND_ARCHIVED",
+      "provenance_gap": "Closed: exact source fingerprints, runtime logs, interval diagnostic script, interval Jacobian and preconditioner data, Krawczyk displacement intervals, and physical transverse derivative are archived."
+    },
+    "status": "ANALYTICALLY_CLOSED_AND_INDEPENDENT_INTERVAL_REPLAY_PASS",
+    "independent_interval_replay": {
+      "status": "PASS",
+      "report": "research/S11_KRAWCZYK_REPLAY_2026-12-09.md",
+      "manifest": "research/S11_KRAWCZYK_REPLAY_MANIFEST_2026-12-09.json",
+      "source": "research/late_triple.py",
+      "source_git_blob": "56e2e5a08c2386371729ac111d8a3ea5e11331ee",
+      "source_sha256": "46f836c523a47d8622111be1812fb8c89ad84e6036082b25f71bec48145956f1",
+      "dependency": "research/fold.py",
+      "dependency_git_blob": "6ecd42eeed5097d6221102992bd01f8306763acd",
+      "dependency_sha256": "e54bd718539ebd001c45e6f4098645f023e0a19e95165103d6101be66527d018",
+      "archived_output": "research/late_triple_output.txt",
+      "archived_output_git_blob": "2d544f0be17a0d046a0f27dabc6693f49e71e204",
+      "archived_output_sha256": "6f3ddc64e080adf46e7e7bffb1f6ff198010439a359fbb6b1d77c8aa0fbfd641",
+      "command": "OPENBLAS_NUM_THREADS=1 /usr/bin/time -v python late_triple.py",
+      "exit_status": 0,
+      "elapsed_seconds": 5.21,
+      "user_cpu_seconds": 4.83,
+      "system_cpu_seconds": 0.37,
+      "max_rss_kib": 126736,
+      "replay_stdout_matches_archived_output": true,
+      "replay_resource_log_sha256": "2fa39e786d8a2ce3380ae136e41dee9367527621507dbba3af6fa3051a17ad68",
+      "replay_resource_log_git_blob": "e30c47101c59a59694138c53ba2e333c3ff985e0",
+      "diagnostics_script": "research/S11_KRAWCZYK_DIAGNOSTICS_2026-12-09.py",
+      "diagnostics_script_sha256": "0ac845b341338008992cf013001c9a54c80c168aec7ecf448cc8b2816c85b0ee",
+      "diagnostics_script_git_blob": "c97b11f7d1b47ba2bbec5e441157075642a92013",
+      "diagnostics_summary": "research/S11_KRAWCZYK_DIAGNOSTICS_OUTPUT_2026-12-09.txt",
+      "diagnostics_summary_git_blob": "9a3aaab01718e87888cbae3bb0fc73da21935572",
+      "diagnostics_resource_log": "research/S11_KRAWCZYK_DIAGNOSTICS_RESOURCE_LOG_2026-12-09.txt",
+      "diagnostics_resource_log_sha256": "712fb2009ecd029c5ec6061496226715c0d208d89d6ec32306456e154b879f54",
+      "diagnostics_resource_log_git_blob": "6e5962b1fe45c01bba5d334f394db91252edd9d4",
+      "diagnostics_elapsed_seconds": 1.23,
+      "diagnostics_user_cpu_seconds": 1.04,
+      "diagnostics_system_cpu_seconds": 0.18,
+      "diagnostics_max_rss_kib": 125712,
+      "interval_precision_digits": 82,
+      "point_precision_digits": 88,
+      "parameter_box_radius": "1e-58",
+      "max_row_sum_bound": "<1.787331e-42",
+      "max_krawczyk_displacement": "<3.610703e-80",
+      "half_radius": "5e-59",
+      "physical_transverse_derivative_interval": "[0.5400427409358710923309150477019885489613020313770807131415, 0.5400427409358710923309150477019885489613020313770807131431]",
+      "result": "PASS"
+    }
+  },
+  "s13_correction": {
+    "status": "CORRECTED_AND_VERIFIED",
+    "issue": "Neumann eigenvalues on [0,1] are pi^2(n-1)^2 for n>=1, not pi^2 n^2.",
+    "first_mode_lower_bound": "lambda_1 >= 0.5 min(D_-,kappa_-)",
+    "n_ge_2_lower_bound": "lambda_n >= D_- pi^2 (n-1)^2",
+    "uniform_constants": "k_* = min(sqrt(lambda_*),pi sqrt(D_-)); b=min(lambda_*,D_- pi^2/4), so lambda_n >= b n^2."
+  },
+  "scope": "S11 physical-rank proof and interval replay; S12 general spectral-cancellation theorem and physical hypothesis verification; S13 two-layer obstruction, corrected Neumann indexing, and final Central CI build.",
+  "central_ci": {
+    "repository": "lm846802297-bit/high-energy-theory-research",
+    "run_id": 48342363722,
+    "run_number": 161,
+    "conclusion": "success",
+    "source_commit": "de2a51cb28d11959df62798f096bdcaeff52952f",
+    "central_commit": "008349e53aa6d4b31e50c91a8c4d791096ec6e7d",
+    "duration_seconds": 81.108,
+    "artifact_id": 16304780826,
+    "artifact_sha256": "35d221386c3be58ace6dda446bea8455b9c5749df063a50f4cb8407f5bae33c7"
+  },
+  "s12_audit": {
+    "report": "research/ROBIN_S12_SPECTRAL_CANCELLATION_AUDIT_2026-12-09.md",
+    "abstract_necessity": "PASS",
+    "prescribed_simple_late_zeros": "PASS",
+    "local_upper_bound": "PASS",
+    "uniform_spectral_tail": "PASS",
+    "physical_three_layer_growth_and_coefficient_bounds": "PASS",
+    "physical_rank_source": "S11 rank-three chart",
+    "status": "PASS"
+  },
+  "s13_audit": {
+    "report": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
+    "corrected_neumann_indexing": "PASS",
+    "uniform_eigenfunction_norm": "PASS",
+    "characteristic_transversality": "PASS",
+    "modal_residue_derivative_bound": "PASS",
+    "two_layer_uniform_tail_obstruction": "PASS",
+    "status": "PASS"
+  },
+  "research_reports": {
+    "s11_physical_rank_audit": {
+      "path": "research/ROBIN_S11_PHYSICAL_RANK_AUDIT_2026-12-09.md",
+      "git_blob_sha1": "48d599ccf5d4eefe8cefa848e1b4f59eb0f89ffe"
+    },
+    "s11_interval_replay": {
+      "path": "research/S11_KRAWCZYK_REPLAY_2026-12-09.md",
+      "git_blob_sha1": "efa1138c2ce11f93f7d633a08f456d83e9e5cb64"
+    },
+    "s11_interval_replay_manifest": {
+      "path": "research/S11_KRAWCZYK_REPLAY_MANIFEST_2026-12-09.json",
+      "git_blob_sha1": "54824df08463dd97d0f52aabe18368263398153c"
+    },
+    "s12_spectral_cancellation_audit": {
+      "path": "research/ROBIN_S12_SPECTRAL_CANCELLATION_AUDIT_2026-12-09.md",
+      "git_blob_sha1": "f056070c341dd1df0eaeb87527524e3323c25550"
+    },
+    "s13_uniform_mode_audit": {
+      "path": "research/ROBIN_S13_UNIFORM_MODE_AUDIT_2026-12-09.md",
+      "git_blob_sha1": "f3a1fa283650cd35a40e6501f34bd6f26a09bf66"
+    }
+  }
+}

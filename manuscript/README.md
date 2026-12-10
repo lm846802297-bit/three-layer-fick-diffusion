@@ -24,7 +24,7 @@ This JPA manuscript integrates:
 7. the general spectral-cancellation theorem and the two-layer obstruction;
 8. Robin local-time sensitivity, root-motion, principal-eigenvalue, and Duhamel interface/diffusivity identities.
 
-The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
+The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The same subsection now also contains the all-positive-time Pareto frontier for the fixed three-layer benchmark, together with complementary minimum-yield and minimum-left-share design rules and their operation-time thresholds. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
 
 ## Relationship between the main article and Supplementary Material
 
@@ -65,7 +65,30 @@ From this directory:
     latexmk -pdf -interaction=nonstopmode -halt-on-error robin_capture_crossings_supplement.tex
     latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error robin_capture_crossings.tex
 
-The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`.
+The exact GitHub source snapshot `7db0620b556d76577dcf9b38aa341c70c111f9d5` was restored and compiled locally. All three source Git blob hashes match the branch exactly. The main manuscript builds to 20 A4 pages (SHA-256 `d2e9226f37b8b2e8a0d14427e3fdc06c8675a16fc45dab325791a4098b80b7f7`); the Supplementary Material builds to 36 A4 pages (SHA-256 `10d50a65689968473dd085e42ebb853dbf4fccc24db7c68ebe90614d69b0f590`). Both logs have zero LaTeX errors and zero unresolved references/citations. The main log has no layout warnings; the Supplementary warnings are confined to the guide and earlier S-sections, with none in S5, the revised S18 multiplicity argument, or S19. The S5 derivation, S18 pages 32--36, and main pages 13--14 and 17 were visually inspected. Exact source/runtime/PDF fingerprints are recorded in `../research/ROBIN_PROOF_CLOSURE_LOCAL_BUILD_MANIFEST_2026-12-09.json`. The Stage 5-integrated source was rebuilt locally again after the strictness, Pareto-projection, threshold-precision, and archive-reference corrections. The exact current-source build record is `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`; Central CI is rerun on the updated PR #35 head after this stacked correction PR merges.
+
+
+### Stage 5 integrated manuscript build (review-corrected exact source, 2026-12-10)
+
+Current exact source commit: `00e6e6a3a808c5453986c565468d5bd8edb74178` (main TeX Git blob `1674df92271e6daed4d297eb1eb96efed107f2fe`). The local source was verified byte-for-byte by matching its Git blob SHA-1 to the GitHub blob.
+
+Local exact-source build:
+- Debian GNU/Linux 13 (trixie); Linux 6.18.64; x86_64; AMD EPYC 9V74; five visible CPUs; 6,090,644 kB visible memory.
+- latexmk 4.86; pdfTeX 1.40.26 (TeX Live 2025/dev); Big BibTeX 0.99d-x4.02.
+- Main manuscript: 25 A4 pages, 380,145 bytes; SHA-256 `8e4c8b5387a1736a5787b734b1f18d51d4b0d3b418be151db47ea2ad6719bfee`.
+- Supplementary Material: 48 A4 pages, 501,764 bytes; SHA-256 `8bb0733a0f9b100e4c75251291b5706523ce6e78fbb9f26623ec0cb5e0fc7f9b`.
+- Main TeX SHA-256: `73e2b97ba0afb4dd6908abe86a59ad0518729cf1e2689374e8d4d7efc187b42c`; supplement TeX SHA-256: `3e61c8c75a4dc75b39b533674f6fa37fbd597b65ca3d4017778efdc0a8729c49`; bibliography SHA-256: `ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e`.
+- Main final log SHA-256: `30296d4294c3216f902b8ed383a1568cdc087e9c51044e225cd74717515fcb62`; supplementary final log SHA-256: `3e38603e5b5b803f59ecfd736fbf85192ec8fb8fc93d1b6430048c83322b8f95`.
+- Both PDFs have zero unresolved citations/references and zero unresolved text markers; all fonts are embedded.
+- Main final log has zero layout warnings. Supplementary Material retains eight existing underfull/overfull box warnings and one existing hyperref bookmark warning.
+- Main manuscript pages 20–22 were rendered and visually inspected. The corrected monotonicity proof, Pareto projection argument, threshold estimates, both design tables, and archive links are legible, with no clipping or table overflow.
+
+Central CI exact-source verification:
+- Central CI run [48586439812](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48586439812) completed successfully for PR #35 source head `e8e83ecbb95af0950a50d49928a658af92d6e9d4`, containing the exact TeX blob above.
+- The Central CI artifact reports a 25-page main PDF (SHA-256 `c38f764a71d2a970b1752ed9d0cfa75e03ec614a8882a18070e5ca73ccae7057`) and a 48-page Supplementary Material PDF (SHA-256 `36e29be4fa90496e67c8d6f849cf1582b2e301c5b67f09f02452d51ee1a023a2`). Both PDFs have embedded fonts and zero unresolved text markers.
+- All three Central CI jobs (`validate`, `run`, `report`) passed. The final LaTeX passes resolve all references and citations; the Supplementary Material retains its pre-existing minor box and bookmark warnings.
+- Artifact ZIP SHA-256: `e0554aaae33645e43312bac87da45263b6043d825437ef44d916d7a51847c6ab`.
+The current exact-source hashes, logs, environment, and source lineage are recorded in `../research/stage5-operation-time/MANUSCRIPT_INTEGRATION_BUILD.json`.
 
 ## Provenance policy
 
