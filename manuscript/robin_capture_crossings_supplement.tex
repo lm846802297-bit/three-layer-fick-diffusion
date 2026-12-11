@@ -852,7 +852,18 @@ The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8
 
 \subsection{Parameter box and uniform spectral data}
 
-The robustness theorem on the six-dimensional parameter box is proved over the outward physical-coordinate enclosure
+The robustness theorem is quantified over the exact six-dimensional set
+\[
+\begin{aligned}
+\mathcal B_6=\bigl\{&
+(25(1+\xi_1),\tfrac14(1+\xi_2),1+\xi_3,
+\tfrac{25}{66}(1+\xi_4),4(1+\xi_5),\kappa_R):\\
+&\xi_j\in[-10^{-10},10^{-10}]\ (j=1,\ldots,5),\quad
+\kappa_R\in[3.9999999931,4.0000000069]\bigr\}.
+\end{aligned}
+\]
+For readability, its coordinate ranges are listed as outward-rounded decimal
+enclosures:
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],&
@@ -863,7 +874,12 @@ w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text. We denote the Cartesian product of the six intervals above by \(\mathcal B_6\).
+The decimal endpoints are display enclosures only. The interval inputs used
+in the certificates are outward-rounded supersets of the exact set
+\(\mathcal B_6\), and all conclusions below are asserted on that exact set.
+The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the
+source at \(x_0=1/2\). The central point is the equal-resistance benchmark
+of the main text.
 
 Uniform interval Newton enclosures for the first full and half-interval roots are
 \[
@@ -957,19 +973,26 @@ M_XM_Z=\prod_{i\ge2}\frac{1-c/L_i}{1-c/\lambda_{i+1}}>0,
 where convergence to a finite positive limit follows from the Weyl
 asymptotics. Since $M_X>0$, this also gives $M_Z>0$.
 
-To see strict positivity at every positive time, fix $t>0$. Choose a
-sufficiently large finite $N$ so that
+To see strict positivity at every positive time, fix $t>0$ and choose
+$j$ with $p_j>0$, which is possible because $p_i$ tends to a positive
+limit. Write $S_j=\sum_{i\ne j}B_iE_i$. We have
+$\mathbb P(S_j<t)>0$: choose $N>j$ so that the expected tail beyond
+$N$ is less than $t/4$, require $B_i=0$ for the finitely many
+$i\le N$, $i\ne j$, and use Markov's inequality for the remaining
+tail. Each of these events has positive probability. Since $p_i$ is
+bounded away from zero for all sufficiently large $i$, the independent
+Bernoulli variables $B_i$ are active infinitely often almost surely.
+Conditioned on their values, $T_c$ therefore contains an exponential
+summand, so its law is absolutely continuous. The subdistribution
+corresponding to $B_j=1$ has density
 \[
-\mathbb E\sum_{i>N}B_iE_i
-=\sum_{i>N}\frac{p_i}{\eta_i}<\frac{t}{4}.
+g_j(t)=p_j\eta_j\,
+\mathbb E\!\left[e^{-\eta_j(t-S_j)}
+\mathbf 1_{\{S_j<t\}}\right]>0
+\qquad(t>0).
 \]
-Markov's inequality gives positive probability that the tail is below
-$t/2$. The Weyl limit ensures that some $j\le N$ has $p_j>0$.
-Requiring $B_j=1$, all other $B_i=0$ for $2\le i\le N$,
-$E_j<t/2$, and the remaining tail to be below $t/2$ is an event of
-positive probability. On this event $T_c<t$, proving $F_T(t)>0$.
-Conditioning on the same finite event and the remaining tail gives a strictly
-positive exponential density at every $t>0$, so $F_T'(t)>0$ as well.
+Thus the density of $T_c$ is strictly positive for every positive time.
+In particular $F_T(t)>0$ and $F_T'(t)>0$ for all $t>0.
 \end{proof}
 
 The optical asymptotics imply $\rho(0+,\theta)=0$ uniformly on $\mathcal B_6$.
@@ -1333,7 +1356,64 @@ the critical reactivity is \(\kappa_*\simeq5.6973105367406523\), where \(d_\inft
 \partial_t\Delta_{\rm cap}<0\ (0.012\le t\le0.013),\quad
 \Delta_{\rm cap}<0\ (0.013\le t\le0.5).
 \]
-The early root is in \(0.01266184<t_1<0.01266185\). At \(T_0=0.5\), set \(g_n=\lambda_n-\lambda_1\) for \(n\ge2\).
+The early root is in \(0.01266184<t_1<0.01266185\).
+
+\subsection{Uniform persistence of the early zero}
+
+Write \(\theta=(z,\kappa)\) for the two local physical parameters, with
+\(D_1=625\), \(D_2=100/121\), and \(D_3=1\) fixed, and let
+\(\theta_*\) denote the critical point above. The optical lengths are
+\[
+\ell_L(z)=\frac{1/2-z}{25}+\frac{11z}{10},
+\qquad \ell_R=\frac12.
+\]
+At \(z=z_*\), \(\ell_L(z_*)<\ell_R\), so
+\[
+\delta_{\rm opt}:=\frac{\ell_R^2-\ell_L(z_*)^2}{4}>0.
+\]
+The reflected-path estimate used for the short-time certificate is an
+explicit continuous inequality in \(z\) and \(\kappa\). Its strict margins
+at \(\theta_*\), together with the strict optical-length gap, persist on
+some compact neighbourhood \(K_{\rm short}\) of \(\theta_*\). After
+shrinking this neighbourhood if necessary, the same estimate yields a
+constant \(q<1\) such that
+\[
+\frac{A_R(t;\theta)}{A_L(t;\theta)}\le q
+\qquad
+(\theta\in K_{\rm short},\ 0<t\le0.001).
+\]
+Hence \(\Delta_{\rm cap}(t;\theta)>0\) uniformly down to \(t=0^+\).
+
+For the remaining compact interval, set
+\[
+I_+=[0.000999,0.012],\quad
+I_0=[0.012,0.013],\quad
+I_-=[0.013,0.5].
+\]
+The interval certificate gives the strictly positive margins
+\[
+m_+:=\min_{t\in I_+}\Delta_{\rm cap}(t;\theta_*)>0,\quad
+m_-:=-\max_{t\in I_-}\Delta_{\rm cap}(t;\theta_*)>0,\quad
+m_0:=-\max_{t\in I_0}\partial_t\Delta_{\rm cap}(t;\theta_*)>0.
+\]
+The eigenvalues and modal coefficients depend continuously on \(\theta\).
+On a compact positive parameter neighbourhood, the Sturm--Liouville Weyl
+bound supplies a uniform Gaussian majorant for the spectral tails and their
+first time derivatives on \(t\ge0.000999\). Thus
+\(\Delta_{\rm cap}\) and \(\partial_t\Delta_{\rm cap}\) depend continuously
+on \(\theta\), uniformly on these three intervals. Shrinking to a
+neighbourhood \(K_{\rm early}\subset K_{\rm short}\), we retain
+\[
+\Delta_{\rm cap}\ge\frac{m_+}{2}\ \text{on }I_+,\qquad
+\Delta_{\rm cap}\le-\frac{m_-}{2}\ \text{on }I_-,\qquad
+\partial_t\Delta_{\rm cap}\le-\frac{m_0}{2}\ \text{on }I_0.
+\]
+The endpoint signs and strict decrease on \(I_0\) give exactly one zero
+there, and that zero is simple. Together with the short-time estimate,
+this proves that every \(\theta\in K_{\rm early}\) has exactly one simple
+zero on \(0<t\le0.5\).
+
+At \(T_0=0.5\), set \(g_n=\lambda_n-\lambda_1\) for \(n\ge2\).
 The corresponding spectral estimate, including its infinite tail, gives
 \[
 \sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
@@ -1468,9 +1548,13 @@ Therefore \(Z\) is strictly decreasing. The two sign changes and the
 eventual negative limit force \(Z\) to take both positive and negative
 values, so it has a unique zero. The physical difference is strictly
 increasing before this critical point and strictly decreasing afterwards.
-The two constructed zeros are simple and are the only late zeros. The
-early root persists on \(0<t\le1/2\), giving exactly one early plus two
-arbitrarily late physical reversals.
+The two constructed zeros are simple and are the only late zeros. Intersect
+the neighbourhood \(K_{\rm early}\) from the preceding subsection with the
+neighbourhood on which (10.2) holds, and call the resulting local chart
+neighbourhood \(U_0\). Every parameter in \(U_0\) has exactly one simple
+early zero on \(0<t\le1/2\) and at most two further distinct zeros on
+\(t>1/2\). Thus the two constructed late reversals give exactly three
+physical reversals in total.
 
 
 
