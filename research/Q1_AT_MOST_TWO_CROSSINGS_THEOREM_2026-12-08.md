@@ -1,5 +1,20 @@
 # At most two cumulative-capture crossings on the full Q1 box
 
+## Exact parameter domain
+
+The six-dimensional theorem is quantified over
+\[
+Q1=\left\{
+(25(1+\xi_1),\tfrac14(1+\xi_2),1+\xi_3,
+\tfrac{25}{66}(1+\xi_4),4(1+\xi_5),\kappa_R):
+\xi_j\in[-10^{-10},10^{-10}],\
+\kappa_R\in[3.9999999931,4.0000000069]
+\right\}.
+\]
+Decimal interval endpoints in the manuscript are outward-rounded display
+enclosures. The interval inputs used by the certificates enclose this exact
+parameter box.
+
 ## Theorem
 
 For every six-dimensional parameter vector \(\theta\in Q1\), the three-layer Fick--Robin cumulative-capture difference
