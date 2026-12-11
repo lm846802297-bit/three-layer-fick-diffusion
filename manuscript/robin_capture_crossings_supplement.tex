@@ -1360,6 +1360,15 @@ The early root is in \(0.01266184<t_1<0.01266185\).
 
 \subsection{Uniform persistence of the early zero}
 
+\begin{lemma}[Uniform persistence of the early zero]
+\label{S-lem:late-pair-early-persistence}
+There is an open neighbourhood \(U_{\rm early}\) of the critical point
+\(\theta_*\) in the \((z,\kappa)\) parameter plane such that every
+\(\theta\in U_{\rm early}\) has exactly one simple zero of
+\(\Delta_{\rm cap}(t;\theta)\) on \(0<t\le1/2\).
+\end{lemma}
+
+\begin{proof}
 Write \(\theta=(z,\kappa)\) for the two local physical parameters, with
 \(D_1=625\), \(D_2=100/121\), and \(D_3=1\) fixed, and let
 \(\theta_*\) denote the critical point above. The optical lengths are
@@ -1401,8 +1410,8 @@ On a compact positive parameter neighbourhood, the Sturm--Liouville Weyl
 bound supplies a uniform Gaussian majorant for the spectral tails and their
 first time derivatives on \(t\ge0.000999\). Thus
 \(\Delta_{\rm cap}\) and \(\partial_t\Delta_{\rm cap}\) depend continuously
-on \(\theta\), uniformly on these three intervals. Shrinking to a
-neighbourhood \(K_{\rm early}\subset K_{\rm short}\), we retain
+on \(\theta\), uniformly on these three intervals. Shrinking to a compact neighbourhood \(K_{\rm early}\subset K_{\rm short}\),
+we retain
 \[
 \Delta_{\rm cap}\ge\frac{m_+}{2}\ \text{on }I_+,\qquad
 \Delta_{\rm cap}\le-\frac{m_-}{2}\ \text{on }I_-,\qquad
@@ -1410,8 +1419,9 @@ neighbourhood \(K_{\rm early}\subset K_{\rm short}\), we retain
 \]
 The endpoint signs and strict decrease on \(I_0\) give exactly one zero
 there, and that zero is simple. Together with the short-time estimate,
-this proves that every \(\theta\in K_{\rm early}\) has exactly one simple
-zero on \(0<t\le0.5\).
+this proves the claim for the open neighbourhood
+\(U_{\rm early}:=\operatorname{int}K_{\rm early}\).
+\end{proof}
 
 At \(T_0=0.5\), set \(g_n=\lambda_n-\lambda_1\) for \(n\ge2\).
 The corresponding spectral estimate, including its infinite tail, gives
@@ -1424,8 +1434,8 @@ The corresponding spectral estimate, including its infinite tail, gives
 \]
 The left side is decreasing as \(T_0\) increases. The finite modal block is
 continuous in the physical parameters, and the omitted spectral tail has a
-uniform Gaussian majorant on a compact neighbourhood. Hence, after shrinking
-the parameter neighbourhood, there is a fixed \(\eta>0\) such that
+uniform Gaussian majorant on a compact neighbourhood. Hence there is an open
+neighbourhood \(U_{\rm late}\) of \(\theta_*\) and a fixed \(\eta>0\) such that
 \[
 \sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
 \le(1-\eta)c_2g_2^2,\qquad c_2>0.
@@ -1548,13 +1558,14 @@ Therefore \(Z\) is strictly decreasing. The two sign changes and the
 eventual negative limit force \(Z\) to take both positive and negative
 values, so it has a unique zero. The physical difference is strictly
 increasing before this critical point and strictly decreasing afterwards.
-The two constructed zeros are simple and are the only late zeros. Intersect
-the neighbourhood \(K_{\rm early}\) from the preceding subsection with the
-neighbourhood on which (10.2) holds, and call the resulting local chart
-neighbourhood \(U_0\). Every parameter in \(U_0\) has exactly one simple
-early zero on \(0<t\le1/2\) and at most two further distinct zeros on
-\(t>1/2\). Thus the two constructed late reversals give exactly three
-physical reversals in total.
+The two constructed zeros are simple and are the only late zeros. Set
+\[
+U_0=U_{\rm early}\cap U_{\rm late}.
+\]
+This is the local chart neighbourhood used in the main theorem: every
+parameter in \(U_0\) has exactly one simple early zero on \(0<t\le1/2\)
+and at most two further distinct zeros on \(t>1/2\). Thus the two
+constructed late reversals give exactly three physical reversals in total.
 
 
 
