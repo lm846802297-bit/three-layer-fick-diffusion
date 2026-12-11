@@ -719,7 +719,7 @@ The decreasing branch of \(Y\) therefore crosses zero exactly once. At the cross
 
 \begin{figure}[t]
 \centering
-\includegraphics[trim=420bp 280bp 20bp 20bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/equal_resistance_one_crossing.png}
+\includegraphics[trim=420bp 280bp 20bp 25bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/equal_resistance_one_crossing.png}
 \caption{Cumulative-capture difference for the equal-resistance benchmark. The sign change occurs in the certified interval \(0.06411105444155<t_{\rm cross}<0.06411105444156\).}
 \label{fig:one-crossing-profile}
 \end{figure}
@@ -931,8 +931,23 @@ The proof combines a short-time reflected-path estimate, a Sturm-indexed modal e
 
 \begin{figure}[t]
 \centering
-\includegraphics[trim=420bp 280bp 20bp 20bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/finite_three_crossings.png}
-\caption{Cumulative-capture difference for the finite three-crossing benchmark. The three roots lie in the certified intervals stated in Theorem~\ref{thm:finite-three}.}
+\begin{minipage}[c]{0.72\linewidth}
+\centering
+\includegraphics[trim=420bp 280bp 20bp 25bp,clip,width=\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/finite_three_crossings.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.78cm,>=Latex]
+  \draw[->] (0,0)--(2.75,0) node[right] {\(t\)};
+  \draw[->] (0,-1.2)--(0,0.85) node[above] {\(\Delta\)};
+  \draw[dashed,gray] (0,0)--(2.6,0);
+  \draw[thick] plot coordinates {(0.49,0.074) (0.63,0) (2.44,-0.950)};
+  \fill (0.63,0) circle (1.5pt);
+  \node[above right] at (0.66,0.02) {\(t_1\)};
+  \node[below] at (1.35,-1.2) {\(0.01355\)--\(0.01363\)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Cumulative-capture difference for the finite three-crossing benchmark. The inset magnifies the first sign change; all three roots lie in the certified intervals stated in Theorem~\ref{thm:finite-three}.}
 \label{fig:finite-three-profile}
 \end{figure}
 
@@ -1179,7 +1194,7 @@ frontier and the corresponding constrained-design trajectories.
   \fill (4.45,0.75) circle (2pt);
   \node[above right] at (0.45,2.65) {\(\kappa_R=3.25\)};
   \node[below right] at (4.45,0.75) {\(\kappa_R=13\)};
-  \node[above] at (2.45,1.75) {Pareto frontier};
+  \node[above,fill=white,inner sep=1pt] at (2.75,2.15) {Pareto frontier};
   \draw[->] (1.45,2.14)--(2.05,1.86);
 \end{tikzpicture}
 \caption{Schematic of the all-time Pareto frontier for the fixed three-layer benchmark. Along the frontier \(\kappa_L=13\); increasing \(\kappa_R\) increases total capture and decreases the left share.}
