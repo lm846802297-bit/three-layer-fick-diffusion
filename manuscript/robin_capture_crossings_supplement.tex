@@ -377,7 +377,7 @@ Interval & Method & Certified bound\\
 \end{tabular}
 \end{center}
 
-All 778 boxes pass. The common saddle parameter is
+All 778 interval cells pass. The common saddle parameter is
 \[
 u_T=\frac{1}{4\sqrt t},\qquad u_X=\frac{7}{11}u_T.
 \]
@@ -450,10 +450,10 @@ R_X(t)=-(\log(h_X(t)+\beta))''<0,
 The interval in the final row of the ledger begins at
 \(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
 that row. The score bounds are retained in
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}{the late-time score certificate}; the short-
+the late-time score certificate; the short-
 and middle-time score estimates are retained in
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md}{the short-time analytic certificate} and
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}{the middle-time interval certificate}.
+the short-time analytic certificate and
+the middle-time interval certificate.
 
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
@@ -750,7 +750,7 @@ The proof follows this sequence:
 \begin{enumerate}
 \item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by convolution closure for distributions with log-concave CDFs, and hence \(h_X'\le0\).
 \item The analytic-origin estimate and three interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
-\item The optical-origin estimate, two short-time optical-overlap estimates, the 778-box total-curvature cover, and the 450-panel transformed-response curvature cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
+\item The optical-origin estimate, two short-time optical-overlap estimates, the 778-cell interval cover of the total-curvature numerator, and the 450-panel transformed-response curvature cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
 \item The identity \((\log r)''=-\Delta+\mathcal R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
 \item Strict log-concavity limits the equation \(r=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
 \end{enumerate}
@@ -844,7 +844,7 @@ The weighted-average argument in the main text establishes uniqueness and simpli
 \section{Interval arithmetic and moment support}
 \label{supp:interval-method}
 
-The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
+The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the transformed-response bridge uses the stated interval for \(u_T\).
 
 \section{Six-dimensional six-dimensional parameter box robustness certificate}
 \label{supp:six-dimensional-box}
@@ -852,7 +852,7 @@ The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8
 
 \subsection{Parameter box and uniform spectral data}
 
-The six-dimensional parameter box robustness theorem is proved over the outward physical-coordinate enclosure
+The robustness theorem on the six-dimensional parameter box is proved over the outward physical-coordinate enclosure
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],&
@@ -863,7 +863,7 @@ w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-The layer widths are \(w_1=w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
+The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
 
 Uniform interval Newton enclosures for the first full and half-interval roots are
 \[
@@ -928,7 +928,7 @@ Direct differentiation gives
 =-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
 {\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
 \]
-Thus each factor has a log-concave CDF. The class of distributions with log-concave CDFs, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
+Thus each factor has a log-concave CDF. The class of distributions with log-concave CDFs is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
 \[
 h_X'(t,\theta)=(\log F_X(t,\theta))''\le0
 \qquad(t>0,\ \theta\in\mathcal B_6).
@@ -964,7 +964,7 @@ and the minimum outward lower bound for \(\Delta_{\rm rev}\) is
 The Gaussian contour uses 193 nodes, step \(1/24\), cutoff 8, 60-digit interval arithmetic, and a symmetric moment-error radius \(10^{-6}\). The alias-plus-tail estimate is below \(3.9264673549457468564\times10^{-8}\).
 
 \paragraph{Central response jet.}
-The finite modal block contains 46 continuous-six-dimensional parameter box eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
+The finite modal block contains 46 eigenvalue branches varying continuously over the six-dimensional parameter box, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
 \[
 P_L>2.9442039352643726,\qquad
 P_R>2.7492034775798521,
@@ -2971,8 +2971,8 @@ and the late modal expansion
 \subsection*{Reproducibility record}
 
 The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the public repository at the immutable proof-closure commit:
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
+full interval proof and
+provenance.
 The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
 
 
@@ -3356,7 +3356,7 @@ One-dimensional right-wall transition (S18)
 & 60-digit interval spectral bounds, 715 time panels, and late-time modal-tail enclosure
 & Certified one--two crossing transition for the stated right-wall reactivity slice\\
 Independent two-wall box (S18.1)
-& 256-bit C++/MPFI interval replay with six compact time blocks and a late-time pivot estimate
+& 256-bit C++ interval-arithmetic replay with six compact time blocks and a late-time pivot estimate
 & \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
 \bottomrule
 \end{tabular}
