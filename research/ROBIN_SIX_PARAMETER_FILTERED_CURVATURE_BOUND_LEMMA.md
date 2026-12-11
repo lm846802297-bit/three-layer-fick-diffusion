@@ -1,3 +1,5 @@
+> **Q1 status update (2026-12-11).** The Q1-specific compact response-jet bound that this note originally left open has since been evaluated in \`q1_response_jet_output.json\`. The certified values include \(M_{\rm relative}=542786.1336644481\ldots\), \(m_{1/3}>1.4306\), and a central persistence radius greater than \(1.3178\times10^{-6}\). The physical Q1 relative radius is below \(1.7395\times10^{-9}\), and the central persistence check passes. The Q1 short-time, threshold, and global crossing-count certificates are recorded in \`Q1_GLOBAL_AT_MOST_TWO_CROSSINGS_MANIFEST.json\`. The general compact-box contour bounds developed in this note remain a broader research task.
+
 # Six-parameter filtered-curvature bound lemma
 
 ## 1. Fixed compact region
