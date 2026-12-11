@@ -1,0 +1,31 @@
+{
+  "benchmark":"finite_three_crossings",
+  "parameters":{"D1":625.0,"D2":0.8264462809917356,"D3":1.0,"z":0.0868,"kappa_L":6.5,"kappa_R":6.5},
+  "N_modes":500,
+  "quadrature_points_per_layer":512,
+  "finite_difference_relative_step":0.00002,
+  "operating_times":[0.03,0.1,0.7],
+  "HF_eigenvalue_elasticities":{
+    "D1":[0.0001840411142381,0.0001578937344265,0.0000719130064852],
+    "D2":[0.2639366143843,0.2913611672686,0.3238198695072],
+    "D3":[0.2890196423620,0.3123517263311,0.3793572672095],
+    "z":[0.1269265279433,0.0744826787787,0.0070172900431],
+    "kappa_L":[0.2221013253241,0.2501425038562,0.1850302125308],
+    "kappa_R":[0.2247583768154,0.1459867088098,0.1117207377460]
+  },
+  "HF_max_relative_error_first20":{
+    "D1":1.830944617989483e-7,
+    "D2":7.091161864907431e-10,
+    "D3":3.354661861130488e-10,
+    "z":1.7059858244897132e-9,
+    "kappa_L":4.625078895593423e-8,
+    "kappa_R":8.709605309034343e-10
+  },
+  "Duhamel_max_relative_error_over_t_0.03_0.1_0.7":{
+    "D2":{"dC":6.99224527531816e-4,"dPhi_L":1.631638175211776e-3},
+    "kappa_L":{"dC":4.02037028615016e-3,"dPhi_L":4.923606963130619e-4}
+  },
+  "runtime_seconds":9.257536172866821,
+  "environment":{"os":"Linux x86_64","kernel":"6.18.64","python":"3.13.5","numpy":"2.3.5","scipy":"1.17.0","visible_cpu_count":5,"gpu_used":false},
+  "interpretation":"HF eigenvalue derivatives checked for all six parameters. Duhamel finite-mode observable checks are reported for the representative D2 and kappa_L perturbations. The interface-motion Duhamel finite-mode convergence is not used for a numerical claim."
+}
