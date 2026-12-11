@@ -101,8 +101,8 @@
     "restoration": "Run restore_q1_response_jet_outputs.py after placing the archive indexes and all payload-part JSON files in the same directory."
   },
   "upstream_references": {
-    "spectral_tail_theorem_blob": "48f6957c248ff445b2a24b7635d937b0a636fdda",
-    "six_parameter_filtered_curvature_lemma_blob": "764ad0007fdbe60d18592d6df16d56d3354ff990",
+    "spectral_tail_theorem_blob": "63cf4de33d5f122c0ad585c908ee95cfe7ac53e4",
+    "six_parameter_filtered_curvature_lemma_blob": "e08025c7b7019d1087b315558839eed46581419c",
     "threshold_neighborhood_baseline_certificate_blob": "9871de5ef9378af4eeeb386bc2686de61c80d243",
     "q1_normal_chart_provenance_blob": "934e2caf6a1187c17f62f6d744c7bcac4d36cf03"
   },
