@@ -1,8 +1,11 @@
 # Residual signed measure: spectral crossings, Lévy density, and transform-space oscillation
 
-**Status:** first-stage theorem development, 2026-12-08  
+**Status:** benchmark-specific residual-measure bound completed; the general (m)-dependent law-variation problem and TP3 transfer remain open, 2026-12-11  
 **Scope:** one-dimensional regular natural-scale diffusion with two Robin capture boundaries  
 **Connection:** spectral-minimum common-kernel factorization in COMMON_TP2_KERNEL_ASYMMETRIC_ROBIN_2026-12-08.md.
+
+**Completion update (2026-12-11).** Sections 12–13 close the benchmark-specific tilt route: the global inequality \(k'(t)<0\) is proved, and the residual signed measure satisfies \(S^-(\sigma)\le2\). The companion \`INFINITE_SPECTRAL_FACTOR_INDUCTION_2026-12-09.md\` proves one positive-to-negative sign change for the infinite common-delay convolution. Earlier sections record the intermediate proof development; the general \(m\)-dependent bound and a TP3 transfer theorem remain open.
+
 
 ## 1. Objective and distinction of objects
 
@@ -28,7 +31,7 @@ The initial target is a theorem relating the sign changes of \(\ell_n-r_n\) to t
 1. the difference of the two residual **Lévy densities** has no more sign changes than the conditional spectral-difference sequence;
 2. the logarithmic derivative of the residual Laplace-transform ratio has the same variation bound, giving a sharp bound on positive zeros of \(\widehat\sigma\).
 
-These are transform-space and Lévy-measure results. They do not yet establish an upper bound on the sign changes of the time-domain signed measure \(\sigma\).
+These intermediate transform-space and Lévy-measure results are completed, for the three-layer benchmark, by the exponential-tilt argument in Sections 12–13, which proves (S^-(\sigma)\le2). The general (m)-dependent bound remains open.
 
 ## 2. Each residual factor is an infinitely divisible delay law
 
@@ -1433,7 +1436,7 @@ The piecewise-constant example can be smoothed near its jump points without chan
 
 ### Consequence for the Robin problem
 
-The infinite Bernoulli--exponential representation remains useful, but a factor-by-factor proof requires verifying the rate condition (53) for the evolving input after every preceding factor. It is not enough to know that the original \(G\) has one sign change. The next precise task is to bound the logarithmic decay rate of the negative lobe of the successive intermediate functions, or to find a collective argument that avoids requiring each factor to preserve the entire one-crossing class.
+The infinite Bernoulli--exponential representation remains useful, but a factor-by-factor proof requires verifying the rate condition (53) for the evolving input after every preceding factor. It is not enough to know that the original \(G\) has one sign change. The logarithmic-decay-rate bound and the factorwise induction are established in the companion `research/common-kernel-density-shape/INFINITE_SPECTRAL_FACTOR_INDUCTION_2026-12-09.md`. This closes the infinite-product one-crossing argument for the benchmark; general input classes remain a separate extension.
 
 ## References
 
