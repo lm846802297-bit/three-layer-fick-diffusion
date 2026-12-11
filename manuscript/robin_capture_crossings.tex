@@ -418,7 +418,7 @@ In particular,
 
 The preceding lemma gives \(h_X'\le0\), while the certified reverse-hazard gap satisfies \(\Delta=h_X'-h_T'>0\) for all \(t>0\). Hence
 \[
-h_T'(t)=h_X'(t)-\Delta(t)<0\qquad(t>0).
+h_T'(t)=h_X'(t)-\Delta_{\rm rev}(t)<0\qquad(t>0).
 \]
 Thus \(h_T\) decreases strictly and crosses \(\alpha\) at a unique time \(t_\star\). Its certified bracket is
 \begin{equation}
@@ -523,8 +523,8 @@ Consequently, \(R_T=-\Xi_T/g_T^2<0\). The analytic estimate for the \(X\)-compon
 \begin{proposition}[Certified sign inequalities]
 For the benchmark \eqref{eq:benchmark}--\eqref{eq:robin},
 \[
-\Delta(t)>0\quad(t>0),\qquad
-\mathcal R(t)<0\quad(0<t<t_\star).
+\Delta_{\rm rev}(t)>0\quad(t>0),\qquad
+\mathscr K(t)<0\quad(0<t<t_\star).
 \]
 \end{proposition}
 \begin{proof}
@@ -541,9 +541,9 @@ In particular, \(r\) has a unique strict maximum on this interval.
 \begin{proof}
 The exact factorization yields
 \[
-(\log\rho)''=-\Delta+\mathcal R.
+(\log\rho)''=-\Delta_{\rm rev}+\mathscr K.
 \]
-The full-half-line certificate gives \(\Delta(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathcal R(t)<0\) for \(0<t<t_\star\). Therefore \((\log\rho)''<0\) throughout the positive interval. Since \(\rho(0+)=\rho(t_\star)=0\) and \(r\) is positive between these endpoints, it has a unique strict maximum.
+The full-half-line certificate gives \(\Delta_{\rm rev}(t)>0\) for all \(t>0\), while the adjacent optical and interval-arithmetic certificates give \(\mathscr K(t)<0\) for \(0<t<t_\star\). Therefore \((\log\rho)''<0\) throughout the positive interval. Since \(\rho(0+)=\rho(t_\star)=0\) and \(\rho\) is positive between these endpoints, it has a unique strict maximum.
 \end{proof}
 
 \section{Level-set bound and first-mode Rolle reduction}
