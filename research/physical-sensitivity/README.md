@@ -1,38 +1,39 @@
 # Robin Diffusion: Research Archive
 
-This directory is the permanent research-data archive for the Robin diffusion project.
+This directory stores the physical-observables and physical-sensitivity source mirrors, reports, summary tables, and reconstruction manifests for the three-layer Fick--Robin project.
 
-## Mandatory archive policy
+## Canonical historical archive
 
-Read [ARCHIVE_STANDARD.md](ARCHIVE_STANDARD.md). The policy is adopted project-wide and applies to all future research stages.
+The complete five-stage archive is stored in **[research/archive](../archive/README.md)**. Its authoritative index is [research/archive/MASTER_MANIFEST.json](../archive/MASTER_MANIFEST.json).
 
-## Current stage index
+**Status: GITHUB_ARCHIVED_VERIFIED**
 
-| Stage | Local source bundle | Extracted files | Repository state |
-|---|---:|---:|---|
-| Stage 1 — physical observables | 16 files | 16 | PARTIALLY_ARCHIVED |
-| Stage 2 — parameter sensitivity | 14 files | 14 | PARTIALLY_ARCHIVED |
-| Stage 3A — full manuscript freeze | 18 files | 18 | PARTIALLY_ARCHIVED |
-| Stage 3B — HF/Duhamel calculation | 10 files | 10 | PARTIALLY_ARCHIVED |
-| Stage 4 — Pareto design freeze | 27 files | 27 | PARTIALLY_ARCHIVED |
+PR #38 merged the five original ZIP bundles and all 85 extracted files into main. The canonical archive records:
 
-The source bundles have been recovered and unpacked in the active working environment. The GitHub research branch already contains a portion of the text/source records and summary data. The complete unpacked stage trees and original ZIP files have **not yet** all been transferred into the repository. Therefore, none of the five stages is marked GitHub-archived.
+- 5/5 original ZIP SHA-256 values matched.
+- 5/5 ZIP integrity and archive/extraction path checks passed.
+- 85/85 extracted-file SHA-256 records passed.
+- 90/90 GitHub objects (five ZIPs plus 85 extracted files) passed remote read-back.
+- Payload commit: a91ab1676d425ac0b972b36e24520cc18532224a.
+- Final verification commit: c279eae582ec02d306d8a999b554be5099824ea5.
+- PR #38 merge commit: e13515d6332970cbd04044730e9d29a0cab04408.
 
-See [MASTER_MANIFEST.json](MASTER_MANIFEST.json) for the exact ZIP names, sizes, SHA-256 values, local extraction counts, and remaining repository actions.
+The original archives are retained unchanged. The Stage 3 manuscript-freeze archive preserves the earlier checksum inventory and the reconciled inventory; the two differing PDF digests are documented in the canonical master manifest.
 
-## Directory convention
+## Contents of this directory
 
-Each stage is stored in its own directory with the original ZIP, the unpacked contents, a stage-local README, manifest, and SHA-256 ledger. Manuscript source, numerical data, plotting source, and presentation files remain distinct.
+The physical-sensitivity reconstruction branch contributes 30 selected files: source scripts, audit reports, input/output summaries, CSV tables, stage manifests, and checksum records. The physical-observables reconstruction branch contributes 4 selected files. All 34 mirror paths were compared with their source-branch Git blob IDs and matched with zero mismatches.
 
-## Current research branch
+These selected source mirrors complement the canonical archive; they do not replace or duplicate its full extracted trees.
 
-\`physical-sensitivity-reconstruction-2026-12-10\`
+## Archive policy
 
-The submission branch and \`main\` remain separate from exploratory research.
+Read [ARCHIVE_STANDARD.md](ARCHIVE_STANDARD.md). The project-wide policy requires exact source and input fingerprints, native numerical outputs, runtime and hardware metadata, stage-local manifests, SHA-256 ledgers, and remote read-back verification.
 
+## Current source branches
 
-## Archive transfer audit — 2026-12-11
+- physical-sensitivity-reconstruction-2026-12-10: selected physical-sensitivity source and audit records.
+- physical-observables-reconstruction-2026-12-10: physical-observables reconstruction.
+- integration/physical-sensitivity-archive-2026-12-11: integrated source-mirror and manuscript-freeze documentation, subsequently merged through PR #55.
 
-The integration branch \`integration/physical-sensitivity-archive-2026-12-11\` now carries 30 physical-sensitivity files and 4 physical-observables files from the two reconstruction branches. All 34 transferred paths were checked against the source branches by Git blob SHA: 30/30 and 4/4 match, with zero mismatches.
-
-The archive remains **PARTIALLY_ARCHIVED**. The five original ZIP bundles and the complete 85-file extracted stage trees are still missing from the repository. No stage is marked \`GITHUB_ARCHIVED_VERIFIED\`. The exact remaining requirements are recorded in [MASTER_MANIFEST.json](MASTER_MANIFEST.json).
+The manuscript source remains separately frozen in manuscript/. The canonical historical research archive is under research/archive/.
