@@ -1,0 +1,92 @@
+{
+  "artifact": "Robin diffusion full manuscript build after HF-Duhamel integration",
+  "date": "2026-12-10",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "physical-sensitivity-reconstruction-2026-12-10",
+  "source_commit": "4bd93312764d35f7ff0b9a6cf3b1e0d24bb19b29",
+  "workflow": {
+    "name": "Export exact manuscript source snapshot",
+    "run_id": 48476987085,
+    "artifact_id": 16368915632,
+    "artifact_digest": "sha256:a7bd4a57ffdbe52d77070254d87fb6e45fe88509f4cecfe896f3730ca398453f"
+  },
+  "source_blobs": {
+    "manuscript/robin_capture_crossings.tex": "4c4426029513080c7e798c2dd0b51289434f68ed",
+    "manuscript/robin_capture_crossings_supplement.tex": "63fa07816823c162382b29a13d672a96db91bebc",
+    "manuscript/robin_capture_crossings.bib": "5037e3871e86fdc6222b7cda90af17fe15bb0e42"
+  },
+  "source_sha256": {
+    "robin_capture_crossings.tex": "e8f32ae9c3cf68ef5fd7641e73123e2b8b8549fd96a94465576c43973029716c",
+    "robin_capture_crossings_supplement.tex": "d687039f9708f3ab4eba36206a2309ccfadab93f802f8dc0fa17560047e12d82",
+    "robin_capture_crossings.bib": "ba15e53075af1e84f90e4427779ff774656c16271dba002a4081f19dfc7ce83e"
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visible_cpu_count": 5,
+    "memory_total_kib": 6090644,
+    "pdftex": "1.40.26",
+    "tex_live": "2025/dev/Debian",
+    "latexmk": "4.86",
+    "bibtex": "0.99d via /usr/bin/bibtex.original"
+  },
+  "build_order": [
+    "latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings_supplement.tex",
+    "pdflatex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex",
+    "bibtex.original robin_capture_crossings.aux",
+    "latexmk -pdf -nobibtex -interaction=nonstopmode -halt-on-error -file-line-error robin_capture_crossings.tex"
+  ],
+  "outputs": {
+    "robin_capture_crossings.pdf": {
+      "pages": 22,
+      "page_size": "A4",
+      "bytes": 358727,
+      "sha256": "04eb1c728b78bb7661840e1b131dcb195d3cd1feff59b7a89361a0e1b379e72b"
+    },
+    "robin_capture_crossings_supplement.pdf": {
+      "pages": 50,
+      "page_size": "A4",
+      "bytes": 510422,
+      "sha256": "745fe3e8b0fa7ea97bc21432ae1a7eef6ffa3247a881bf45fec053435a6660fb"
+    }
+  },
+  "acceptance": {
+    "main_latex_errors": 0,
+    "main_unresolved_references": 0,
+    "main_unresolved_citations": 0,
+    "supplement_latex_errors": 0,
+    "supplement_unresolved_references": 0,
+    "all_pdf_fonts_embedded": true,
+    "main_final_log_warnings": 0,
+    "supplement_hyperref_pdf_string_warnings": 1,
+    "supplement_overfull_hboxes": 5,
+    "supplement_underfull_hboxes": 3,
+    "visual_inspection_pages": [
+      "main:20",
+      "main:21",
+      "main:22",
+      "supplement:48",
+      "supplement:49",
+      "supplement:50"
+    ],
+    "status": "PASS"
+  },
+  "manuscript_changes": {
+    "main_text": "Hellmann-Feynman interpretation of material-parameter control over relaxation modes",
+    "supplement": "HF identities, moving-interface shape derivative, Duhamel semigroup response, eigenbasis double sum, explicit bilinear interface matrix element",
+    "explicit_interface_matrix_element": "V_mn^(z)=q_m(z)q_n(z)(1/D_2-1/D_1)"
+  },
+  "git_policy": {
+    "main_modified": false,
+    "submission_pr_35_merged": false,
+    "research_branch_only": true
+  },
+  "freeze_archive": {
+    "filename": "robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip",
+    "sha256": "4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482",
+    "size_bytes": 1776120,
+    "contents": "Exact source files, PDFs, build logs, source-export artifact, SHA-256 ledgers, manifest, and inspected pages."
+  }
+}
