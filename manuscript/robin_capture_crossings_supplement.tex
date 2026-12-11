@@ -863,7 +863,7 @@ w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
+The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text. We denote the Cartesian product of the six intervals above by \(\mathcal B_6\).
 
 Uniform interval Newton enclosures for the first full and half-interval roots are
 \[
@@ -2667,7 +2667,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 \subsection{Status of the six-coordinate continuation}
 
-The explicit \(\mathcal Q_1\) crossing-count theorem in this paper is supported by its continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for subsequent continuation studies. The parameter domain established here remains the interval-certified set \(\mathcal Q_1\).
+The explicit crossing-count theorem on \(\mathcal B_6\) is supported by the continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for continuation studies. The interval-certified parameter domain is \(\mathcal B_6\).
 
 
 \section{Certified one-dimensional right-wall reactivity transition}
@@ -2970,10 +2970,7 @@ and the late modal expansion
 
 \subsection*{Reproducibility record}
 
-The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the public repository at the immutable proof-closure commit:
-full interval proof and
-provenance.
-The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
+The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate, full interval proof, and provenance are retained in the project's public numerical-verification archive. The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived there with their exact hashes.
 
 
 
