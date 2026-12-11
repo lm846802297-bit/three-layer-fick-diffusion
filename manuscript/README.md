@@ -19,14 +19,13 @@ The manuscript contains the following completed results:
    0.06411105444155<t_{\rm cross}<0.06411105444156.
    \]
 3. A continuous six-dimensional parameter-box theorem giving at most two distinct positive-time zeros, including tangencies.
-4. A certified one--two crossing transition on a one-dimensional right-wall reactivity slice, with threshold
-   \[
-   0.10462124<t_\star<0.10462125.
-   \]
+4. A certified one--two crossing transition on a one-dimensional right-wall reactivity slice, with the dividing value \(\kappa_R=4\); the second crossing exists for \(\kappa_R<4\).
 5. A finite three-crossing benchmark, an early crossing with an arbitrarily late pair, and constructions with three reversals beyond any prescribed time.
 6. A rank-controlled spectral-cancellation theorem and a two-layer obstruction establishing three-layer minimality for arbitrarily late triple reversals in the stated midpoint-source, equal-Robin class.
 7. Physical parameter sensitivities, local-time root-motion identities, principal-eigenvalue sensitivities, and Duhamel/interface-shape derivatives.
 8. An all-positive-time Pareto-frontier theorem for total capture and directional allocation, together with constrained design examples for the three-layer benchmark.
+
+The auxiliary transformed-response zero \(t_\star\in(0.10462124,0.10462125)\) belongs to the Q1 reverse-hazard factorization. It is a time threshold, distinct from the one--two crossing transition parameter \(\kappa_R=4\).
 
 The theorem domains are stated individually in the article. The six-dimensional crossing-count theorem is a certified result on its specified box; the manuscript does not claim an unrestricted crossing-count bound over the entire positive six-dimensional parameter space.
 
