@@ -6,7 +6,7 @@ Target journal: **Journal of Statistical Physics**. Current manuscript copy: ano
 
 Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application.
 
-The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, and transfer to other transport models. Section 2 states the filtered-response zero-count criterion as a proposition and develops the general spectral-cancellation theorem before Section 3 introduces the three-layer realization. The Discussion closes with model-transfer criteria.
+The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, all-time Pareto design, and physical interpretation. Section 2 states the filtered-response zero-count criterion and develops the general spectral-cancellation theorem before Section 3 introduces the three-layer realization. Section 13 proves the all-time Pareto frontier for arbitrary positive piecewise-constant layered profiles and compact positive Robin-rate rectangles, then applies it to the three-layer benchmark. Section 14 discusses the physical implications and model transfer; Section 15 concludes.
 
 ### Narrative sequence
 1. **Motivation and research need:** finite-time capture competition and the zero structure of cumulative outputs.
@@ -14,7 +14,7 @@ The paper is organized as motivation, general mathematical-physical framework, t
 3. **Application:** the three-layer Fick--Robin realization, its exact and parameter-uniform results, multiple-crossing constructions, and two-layer comparison.
 4. **Transfer:** physical observables and analytical criteria for extending the framework to other transport operators.
 
-The abstract, Introduction, and Discussion explicitly foreground five mathematical contributions: (i) strict-log-concavity/Rolle zero counting for the physical cumulative observable; (ii) the exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition; (iii) certified finite and arbitrarily late multiple-crossing constructions; (iv) a general rank-and-spectral-gap cancellation theorem; and (v) the two-layer obstruction establishing the three-layer minimum in the stated class.
+The abstract, Introduction, and Discussion foreground six mathematical contributions: (i) strict-log-concavity/Rolle zero counting for the physical cumulative observable; (ii) the exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition; (iii) certified finite and arbitrarily late multiple-crossing constructions; (iv) a general rank-and-spectral-gap cancellation theorem; (v) the two-layer obstruction establishing the three-layer minimum in the stated class; and (vi) an all-time Pareto-frontier theorem for total capture and directional allocation.
 
 This manuscript integrates:
 1. exactly one simple crossing at the equal-resistance central benchmark;
@@ -25,8 +25,9 @@ This manuscript integrates:
 6. three reversals all occurring after any prescribed cutoff;
 7. the general spectral-cancellation theorem and the two-layer obstruction;
 8. Robin local-time sensitivity, root-motion, principal-eigenvalue, and Duhamel interface/diffusivity identities.
+9. The all-time Pareto frontier and the benchmark's yield-floor and allocation-floor design rules.
 
-The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The same subsection now also contains the all-positive-time Pareto frontier for the fixed three-layer benchmark, together with complementary minimum-yield and minimum-left-share design rules and their operation-time thresholds.
+Section 13 establishes the general all-time Pareto frontier using a common reflected diffusion and two boundary-local-time clocks, then gives the fixed three-layer benchmark's yield-floor and left-share-floor design rules with independent numerical checks. The Discussion interprets finite-time allocation and total yield for two-sided reactive slabs and porous catalytic layers, gives C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context.
 
 ## Relationship between the main article and Supplementary Material
 
