@@ -940,6 +940,18 @@ The curvature variable is
 \[
 g(t,\theta)=\log\frac{P_R(t,\theta)}{P_L(t,\theta)}.
 \]
+For the normalized response ratio in the main theorem,
+\[
+\rho(t,\theta)=\frac{P_R(t,\theta)}{\gamma(\theta)P_L(t,\theta)},
+\qquad
+\gamma(\theta)=\frac{A_L(\infty;\theta)}{A_R(\infty;\theta)}>0.
+\]
+Since \(\gamma(\theta)\) is independent of time,
+\[
+\partial_t^2\log\rho(t,\theta)=g_{tt}(t,\theta).
+\]
+Thus the curvature certificate controls the normalized level equation
+\(\rho=1\), equivalently \(P_R/P_L=\gamma(\theta)\), throughout the full six-dimensional box.
 The six-dimensional proof combines five adjacent pieces.
 
 \paragraph{Optical origin.}
@@ -1191,7 +1203,7 @@ The higher-mode-to-mode-2 ratios decrease for \(t\ge t_0\), so
 \]
 Combining this with the monotonicity of \(h_T\) on \((0,1/4]\) gives the full sign pattern
 \[
-P_L>0,\quad r(0+)=r(t_*)=0,\quad r(t)<0\quad(t>t_*).
+P_L>0,\quad \rho(0+)=\rho(t_*)=0,\quad r(t)<0\quad(t>t_*).
 \]
 
 \section{Finite three-crossing benchmark: interval sign partition}
@@ -1307,7 +1319,7 @@ applied first to \(\Delta_{\rm cap}\) and then to
 \(\mathcal P_2\Delta_{\rm cap}\). Thus there are at most two late physical
 zeros, including tangencies, for either sign of \(d_\infty\).
 
-The lower construction is explicit. On the static-tie path \(z=w_{2,*}\), the
+The lower construction is explicit. On the static-tie path \(w_2=w_{2,*}\), the
 interval endpoint estimates show that \(c_1\) changes sign as \(\kappa\)
 crosses \(\kappa_*\); hence every sufficiently small value
 \(c_1=-\varepsilon<0\) is attained. The static imbalance has a
@@ -1384,7 +1396,7 @@ arbitrarily late physical reversals.
 \label{supp:late-triple}
 The first critical point has
 \[
-D_1=4,\quad D_3=1,\quad h_*=0.20448868701134,\quad
+D_1=4,\quad D_3=1,\quad w_{1,\mathrm{LT}}=0.20448868701134,\quad
 D_2\simeq0.6583335027765,\quad\kappa_*\simeq7.6171345835013.
 \]
 The Krawczyk system imposes
@@ -2261,7 +2273,7 @@ serve as spectral diagnostics for the physical crossing analysis. The filtered q
 \label{supp:sensitivity}
 \label{supp:param-sensitivity}
 
-This section records the analytic response derivatives with respect to the two Robin reactivities, the three layer diffusivities, the interface position, and the resulting simple crossing times. The formulas are exact; the separate Q1 interval certificate remains the source of the explicit six-dimensional crossing-count box.
+This section records the analytic response derivatives with respect to the two Robin reactivities, the three layer diffusivities, the interface position, and the resulting simple crossing times. The formulas are exact; the separate six-dimensional interval certificate remains the source of the explicit six-dimensional crossing-count box.
 
 \subsection{Boundary-local-time normalization}
 
@@ -2667,7 +2679,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 \subsection{Status of the six-coordinate continuation}
 
-The explicit \(\mathcal Q_1\) crossing-count theorem in this paper is supported by its continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for subsequent continuation studies. The parameter domain established here remains the interval-certified set \(\mathcal Q_1\).
+The explicit \(\mathcal B_6\) crossing-count theorem in this paper is supported by its continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for subsequent continuation studies. The parameter domain established here remains the interval-certified set \(\mathcal B_6\).
 
 
 \section{Certified one-dimensional right-wall reactivity transition}
@@ -3090,7 +3102,7 @@ h_X'(t)-h_T'(t)>\frac{0.067}{t^3},
 \]
 
 \paragraph{Six compact time blocks.}
-On \([0.0015,0.070]\), the two geometries were independently enclosed with 256-bit MPFI arithmetic. Each time cell uses a fifth-degree Taylor enclosure, a fixed contour for each geometry, and the full interval \([3.99999,4.00001]\) at every occurrence of each wall parameter. The table reports the maximum outward upper bound for \(h_T'-h_X'\) over all cells in the indicated block:
+On \([0.0015,0.070]\), the two geometries were independently enclosed with 256-bit multiple-precision interval arithmetic (MPFI). Each time cell uses a fifth-degree Taylor enclosure, a fixed contour for each geometry, and the full interval \([3.99999,4.00001]\) at every occurrence of each wall parameter. The table reports the maximum outward upper bound for \(h_T'-h_X'\) over all cells in the indicated block:
 \[
 \begin{array}{c|c|c|r}
 \text{time interval}&Q_X&Q_T&
@@ -3311,7 +3323,7 @@ h_T'(t)<h_X'(t)
 \]
 
 \paragraph{Independent MPFI provenance.}
-The numerical replay is a C++17 implementation using the Multiple Precision Interval Arithmetic (MPFI) library, version 1.5.4,
+The numerical replay is a C++17 implementation using MPFI 1.5.4,
 MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The directed-endpoint-output build completed with exit status zero in 43.50 seconds on the recorded Linux environment. The compressed C++ source and native output, build command, environment, checksums, and machine-readable manifest are archived at
 \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
 Printed lower endpoints are rounded toward \(-\infty\), and printed upper endpoints toward \(+\infty\). All interval enclosures were evaluated with MPFI 1.5.4, MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision.
