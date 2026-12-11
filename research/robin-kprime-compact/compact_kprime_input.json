@@ -1,0 +1,15 @@
+{
+  "model": "three-layer Fick-Robin benchmark in resistance coordinate",
+  "profile": [[0.0, 0.015151515151515152, 25.0], [0.015151515151515152, 0.5, 0.25], [0.5, 1.0, 1.0]],
+  "source": 0.5,
+  "robin": [4.0, 4.0],
+  "mode_count": 100,
+  "lambda_max": 1200000.0,
+  "root_grid_points": 800000,
+  "mp_dps": 80,
+  "iv_dps": 60,
+  "root_bisections": 130,
+  "compact_subintervals": 2000,
+  "short_time_cutoff": 0.00013,
+  "long_time_cutoff": 0.008206791089103374
+}

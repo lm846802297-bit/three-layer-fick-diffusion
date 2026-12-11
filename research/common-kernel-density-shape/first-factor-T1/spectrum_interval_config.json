@@ -1,0 +1,27 @@
+{
+  "mode_count": 3200,
+  "point_precision_decimal_digits": 80,
+  "interval_precision_decimal_digits": 60,
+  "root_bisections": 45,
+  "initial_root_bracket_half_width_k": "0.2",
+  "candidate_scan_step_k": 0.05,
+  "left_operator": {
+    "segments": [
+      {"x_left": 0.0, "x_right": 0.015151515151515152, "speed_density": 25.0},
+      {"x_left": 0.015151515151515152, "x_right": 0.5, "speed_density": 0.25}
+    ],
+    "left_robin_parameter": 4.0,
+    "right_boundary": "Dirichlet"
+  },
+  "right_operator_reversed": {
+    "segment_length": 0.5,
+    "speed_density": 1.0,
+    "left_robin_parameter": 4.0,
+    "right_boundary": "Dirichlet"
+  },
+  "interval_acceptance": {
+    "characteristic_endpoint_signs": "strictly opposite",
+    "sturm_prufer_zero_count_at_lower_endpoint": "n-1",
+    "sturm_prufer_zero_count_at_upper_endpoint": "n"
+  }
+}

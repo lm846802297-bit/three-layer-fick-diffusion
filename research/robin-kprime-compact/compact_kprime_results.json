@@ -1,0 +1,27 @@
+{
+  "N": 100,
+  "M": 2000,
+  "precision_digits": 80,
+  "interval_precision_digits": 60,
+  "tau2_interval": [
+    0.008206791089103374,
+    0.008206791089103374
+  ],
+  "t0": 0.00013,
+  "max_upper_bound": -39.454706065914756,
+  "worst_interval": [
+    1999,
+    0.008202752693558822,
+    0.008206791089103374,
+    -39.507728263878796,
+    -39.507728263878796,
+    26259.041433211143
+  ],
+  "all_root_endpoint_signs_certified_opposite": true,
+  "all_spectral_order_intervals_separated": true,
+  "tau100": 0.0000015702133953391492,
+  "tau_strictly_decreasing_first100": true,
+  "input_sha256": "a1994acd8ed47ffbbc47fdaddb1930f7902b26bf7213d3cacbb03ef074d9baa9",
+  "source_sha256": "4ba8263344482371c056bfcad13a09d1d1795bc4fcc1f40153a9cd8466099cd3",
+  "qualification": "The 100 mode-indexed roots are now independently certified by the Sturm-Pruefer package under research/sturm-prufer-index/. The compact interval arithmetic encloses the finite N=100 sum, and the omitted n>=101 tail is termwise nonpositive on the compact interval by the logarithmic-mean threshold theorem. The root brackets used here are nested inside the 45-bisection brackets indexed by the Sturm-Pruefer certificate."
+}

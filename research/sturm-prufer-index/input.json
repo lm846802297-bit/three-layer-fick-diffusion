@@ -1,0 +1,19 @@
+{
+  "model": "three-layer Fick-Robin conditional Sturm-Liouville problems in resistance coordinate",
+  "profile": [
+    {"left": 0.0, "right": 0.015151515151515152, "m": 25.0},
+    {"left": 0.015151515151515152, "right": 0.5, "m": 0.25},
+    {"left": 0.5, "right": 1.0, "m": 1.0}
+  ],
+  "source": 0.5,
+  "robin_left": 4.0,
+  "robin_right": 4.0,
+  "mode_count": 100,
+  "lambda_max": 1200000.0,
+  "root_scan_points": 800000,
+  "root_bracket_halfwidth_k": 0.2,
+  "root_bisections": 45,
+  "mp_dps": 80,
+  "interval_dps": 60,
+  "phase_step_max": "pi/12"
+}

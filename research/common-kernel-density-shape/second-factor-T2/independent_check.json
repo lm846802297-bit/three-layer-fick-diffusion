@@ -1,0 +1,38 @@
+{
+  "status": "independent Simpson quadrature agrees with the sequential ODE recurrence",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "longdouble_mantissa_bits": 64
+  },
+  "conditional_spectrum_sha256": "b1879ef7d8273a3c766efa680c756275e064413d4b845c58343f384921688a5d",
+  "N": 100,
+  "dt": "2.5e-7",
+  "t2": 0.031988492317885274,
+  "d1": 0.04365215346869425,
+  "at_T2_zero": {
+    "y1_recurrence": 0.010899358796149717,
+    "y1_simpson": 0.010899358796164972,
+    "f1_reconstructed_from_simpson": -0.06251475968316844,
+    "f1_recurrence": -0.06251475968317743,
+    "y2_recurrence": 0.011262339332828268,
+    "y2_simpson": 0.011262339332798106,
+    "f2_reconstructed_from_simpson": -2.417883754134544e-14,
+    "f2_recurrence": 5.581205968576992e-18
+  },
+  "at_d1": {
+    "y2_recurrence": -0.001693910041196434,
+    "y2_simpson": -0.0016939100414107011
+  },
+  "absolute_differences": {
+    "y1": 1.5255e-14,
+    "f1": 8.99e-15,
+    "y2": 3.0162e-14,
+    "f2": 2.976e-14,
+    "y2_at_d1": 2.1427e-13
+  },
+  "source_sha256": "29a88afee10a549d33dcad1fdadd394b0abe1af6da585a798d5ea13d30d47a4b",
+  "input_sha256": "97f3b03c110b8a523072d3fbec8fc6fd64615c0f7b93194b2c9b6900d6574133"
+}

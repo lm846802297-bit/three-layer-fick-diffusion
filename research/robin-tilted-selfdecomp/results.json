@@ -1,0 +1,106 @@
+{
+  "status": "exploratory finite-spectrum plus leading-Weyl-tail diagnostic; not a rigorous all-time proof",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "input_sha256": "84e40b1ade1163800272e9b32eb5d5434a380bb29ea372c27036635b0b1c0131",
+  "source_sha256": "895850fcc72f0054768ab2c1130efbdc3fe735a487453b61fe3c2fc04cf50756",
+  "ell1": 14.233087227404841,
+  "spectral_order_checks": {
+    "ell1_lt_r1": true,
+    "r_n_lt_ell_n_first_N": true,
+    "r2_gt_ell1": true
+  },
+  "weyl_coefficients": {
+    "cR": 39.47841760435743,
+    "cL": 97.48752102300509,
+    "optical_lengths": [
+      0.3181818181818182,
+      0.5
+    ]
+  },
+  "finite_truncation_checks": [
+    {
+      "N": 20,
+      "all_negative": false,
+      "first_values": [
+        110792.84073443165,
+        78781.89266140066,
+        25293.958007429927,
+        -2000.0330892988982
+      ]
+    },
+    {
+      "N": 40,
+      "all_negative": false,
+      "first_values": [
+        304461.49037771835,
+        33831.61277047373,
+        -53394.580107779046,
+        -25298.375540226265
+      ]
+    },
+    {
+      "N": 60,
+      "all_negative": false,
+      "first_values": [
+        16734.819554900667,
+        -187360.47174583637,
+        -72073.47745189819,
+        -25684.777282245483
+      ]
+    },
+    {
+      "N": 80,
+      "all_negative": true,
+      "first_values": [
+        -445051.01412521396,
+        -272898.804520413,
+        -72594.35507816107,
+        -25684.984126123312
+      ]
+    },
+    {
+      "N": 100,
+      "all_negative": true,
+      "first_values": [
+        -703915.1956692161,
+        -285839.97634807107,
+        -72597.05157799379,
+        -25684.984130394856
+      ]
+    }
+  ],
+  "weyl_completed_N100": {
+    "t": [
+      1e-8,
+      1e-7,
+      0.000001,
+      0.00001,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      0.2
+    ],
+    "kprime": [
+      -25644977731.59443,
+      -810964757.2868961,
+      -25645439.681589834,
+      -811153.7652046406,
+      -25684.98413039486,
+      -833.9029763331368,
+      -28.303282155016134,
+      -0.011828569033960278,
+      -0.0000015713456918423077
+    ],
+    "minimum_sampled_kprime": -25644979259.959732,
+    "maximum_sampled_kprime": -0.0000015713456918423077
+  },
+  "qualification": "The leading Weyl continuum tail is asymptotic, not an interval remainder enclosure. The sampled negativity of kprime is exploratory evidence, not a proof of kprime(t)<=0 for all t."
+}

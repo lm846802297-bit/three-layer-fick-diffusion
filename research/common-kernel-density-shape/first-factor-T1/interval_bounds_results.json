@@ -1,0 +1,31 @@
+{
+  "status": "outward-interval moment and Chernoff bounds passed",
+  "lambda1_interval": [
+    "5.851534163839626930458681828740978851989244962798411098858636534315705",
+    "5.851534163839626930458681828742978851989244962798411098858636534315705"
+  ],
+  "lambda1_endpoint_characteristic_signs": [1,-1],
+  "lambda1_endpoint_sturm_zero_counts": [0,0],
+  "tail_sum_1_over_r_n_n_ge_8_upper": 0.00434728497,
+  "M_L_lower": 1.2239903494391269,
+  "M_R_lambda1_upper": 1.083262294434129,
+  "D_lower": 0.0240497707207534,
+  "M_R_90_upper": 9.753946380801590,
+  "tail_integral_0p025_upper": 0.0323711641032744,
+  "I_0p025_upper": 0.00832139338252099,
+  "y_0p025_upper": 0.0353533378,
+  "tail_integral_0p08_upper": 0.0195773805432872,
+  "I_0p08_upper": -0.00447239017746634,
+  "S_R_0p08_upper": 0.007282157943574,
+  "S_L_0p08_lower": 0.102748611498243,
+  "u_0p08_lower": 0.0954664535546691,
+  "a_over_1_minus_a_lower": 0.698144379622956,
+  "y_0p025_over_u_0p08_upper": 0.3703,
+  "checks": {
+    "lambda1_first_mode_bracket": true,
+    "M_L_gt_M_R_lambda1": true,
+    "I_0p08_negative": true,
+    "u_0p08_positive": true,
+    "memory_ratio_below_threshold": true
+  }
+}

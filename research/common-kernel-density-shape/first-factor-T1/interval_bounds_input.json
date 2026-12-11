@@ -1,0 +1,50 @@
+{
+  "model": "three-layer Fick-Robin benchmark in resistance coordinate",
+  "source": 0.5,
+  "robin_left": 4.0,
+  "robin_right": 4.0,
+  "speed_density": [
+    {"left": 0.0, "right": 0.015151515151515152, "m": 25.0},
+    {"left": 0.015151515151515152, "right": 0.5, "m": 0.25},
+    {"left": 0.5, "right": 1.0, "m": 1.0}
+  ],
+  "exact_layer_widths": [["1","66"],["32","66"],["1","2"]],
+  "lambda1_interval": [
+    "5.851534163839626930458681828740978851989244962798411098858636534315705",
+    "5.851534163839626930458681828742978851989244962798411098858636534315705"
+  ],
+  "lambda1_endpoint_characteristic_signs": [1, -1],
+  "conditional_spectrum_intervals": {
+    "ell": [
+      ["14.2330872274047572192700424311", "14.233087227404843"],
+      ["175.754635411697898565070269218", "175.7546354116982"],
+      ["663.964811808337", "663.964811808337585885451552432"],
+      ["1416.4441370249674", "1416.44413702496825573620676565"],
+      ["1823.607953008660529029755983", "1823.6079530086615"],
+      ["2728.53679492422062460911774562", "2728.53679492422181230455887281"],
+      ["4188.80710004795973279593643745", "4188.80710004796120438097112032"]
+    ],
+    "r": [
+      ["20.9567972007819979115269779703", "20.956797200782102"],
+      ["103.509669390474528670700445806", "103.50966939047476"],
+      ["262.191460360605871829104909097", "262.19146036060624"],
+      ["499.317425680860591924160414329", "499.3174256808611"],
+      ["815.257010595577350786633006625", "815.257010595578"],
+      ["1210.099742447647", "1210.09974244764779095316162214"],
+      ["1683.87498543992726697108099517", "1683.8749854399282"]
+    ]
+  },
+  "tail_start_mode": 8,
+  "right_spectrum_lower_bound": "r_n >= 4*pi^2*(n-1/2)^2",
+  "tail_sum_bound": "sum_{n>=8} 1/r_n <= (1/7.5^2 + 1/6.5)/(4*pi^2)",
+  "mgf_parameter": 90,
+  "times": {"hazard_tail_time": 0.08, "memory_upper_time": 0.025},
+  "provenance": {
+    "conditional_spectrum_certificate": "research/sturm-prufer-index/results.json",
+    "conditional_spectrum_modes_certified": 100,
+    "conditional_spectrum_first_seven_intervals_copied_from_certificate": true,
+    "full_lambda1_characteristic": "full Robin-Robin transfer matrix in resistance coordinate",
+    "full_lambda1_root_bracket_verified_with_mpmath_iv": true,
+    "interval_precision_decimal_digits": 70
+  }
+}

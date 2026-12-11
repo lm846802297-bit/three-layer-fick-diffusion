@@ -1,0 +1,85 @@
+{
+  "status": "finite-mode numerical diagnostic; not an infinite-spectrum TP3 certificate",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "mp_dps": 80
+  },
+  "input_sha256": "e81441a4416c0c14401eba76959fd3ded009570076c3faac880fdde989bd515d",
+  "source_sha256": "651fa7d0ade0671e7c12e7f5d7aaa468ca331b67a0e9515a6ff8c7f2cc6abd00",
+  "minor": {
+    "times": [
+      0.06932402734202232,
+      0.09898316666316893,
+      0.2845742055993271
+    ],
+    "shifts": [
+      -0.008990837958682368,
+      0.042706558352317014,
+      0.07609223296890719
+    ],
+    "smallest_positive_argument": 0.022890933694261748,
+    "determinant": "det[K(t_i-s_j)]"
+  },
+  "mode_results": [
+    [
+      20,
+      "-0.01921585094649548563703493343252445549632"
+    ],
+    [
+      40,
+      "-0.0193189578291371617028779428743375865388"
+    ],
+    [
+      60,
+      "-0.01935244546056705254829229227079967624815"
+    ],
+    [
+      80,
+      "-0.01936903604853510240832220556663208115397"
+    ],
+    [
+      100,
+      "-0.0193789435242340564114935226590725270285"
+    ],
+    [
+      120,
+      "-0.0193855300086600046992100295029002446047"
+    ],
+    [
+      140,
+      "-0.01939022948414725967976744601729404688748"
+    ],
+    [
+      160,
+      "-0.01939374904100157282090563310021118915319"
+    ],
+    [
+      170,
+      "-0.01939519642528972098884100303497614384017"
+    ]
+  ],
+  "N170_matrix": [
+    [
+      "0.881561717331148579478903620935",
+      "0.838785674188408116776205864484",
+      "0"
+    ],
+    [
+      "0.90079073357400899669959056152",
+      "0.864856930488627725721668446647",
+      "0.83522992674553384024392908924"
+    ],
+    [
+      "0.966829931147940190260040055804",
+      "0.955057518550606989996100587927",
+      "0.945295794661990194289230402219"
+    ]
+  ],
+  "interpretation": "The same fixed 3x3 minor is negative for all finite truncations N=20,...,170. This is strong evidence against TP3 of the limiting common CDF kernel. The finite truncations converge pointwise at the tested positive arguments, but no rigorous infinite-tail enclosure of the determinant has yet been supplied."
+}

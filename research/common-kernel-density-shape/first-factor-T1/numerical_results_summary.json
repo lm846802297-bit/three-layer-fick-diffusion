@@ -1,0 +1,66 @@
+{
+  "status": "finite-mode numerical results; no infinite-spectrum interval claim",
+  "mode_convergence": [
+    {
+      "N": 800,
+      "dt": 6.25e-7,
+      "G_cross": 0.013742719542356853,
+      "T1G_root": 0.015271271199324069,
+      "hazard_min_after_G_cross": 103.51348938331513,
+      "memory_at_0p08": -0.025192911320311814
+    },
+    {
+      "N": 1600,
+      "dt": 3.125e-7,
+      "G_cross": 0.013753610789276905,
+      "T1G_root": 0.015284873664500235,
+      "hazard_min_after_G_cross": 103.51181589025992,
+      "memory_at_0p08": -0.025155547995481503
+    },
+    {
+      "N": 3200,
+      "dt": 1.5625e-7,
+      "G_cross": 0.013759056504345508,
+      "T1G_root": 0.015291675643627992,
+      "hazard_min_after_G_cross": 103.5109791598033,
+      "memory_at_0p08": -0.0251368655894514
+    }
+  ],
+  "fixed_point_cdf_diagnostics": [
+    {
+      "N": 800,
+      "dt": 6.25e-7,
+      "G_0p025": -0.1489962890751817,
+      "G_0p03": -0.16461630860214305
+    },
+    {
+      "N": 1600,
+      "dt": 3.125e-7,
+      "G_0p025": -0.14891907438476104,
+      "G_0p03": -0.16457140185549635
+    },
+    {
+      "N": 3200,
+      "dt": 1.5625e-7,
+      "G_0p025": -0.148880435886,
+      "G_0p03": -0.164548930987
+    }
+  ],
+  "interpretation": "The first-factor zero and the two CDF signs are stable under mode refinement. The exact one-crossing proof uses the two CDF signs plus the previously established G-prime sign-variation theorem and the interval moment bounds.",
+  "first_factor_t1_proof_certificate": {
+    "status": "complete",
+    "certificate": "FIRST_FACTOR_T1_INTERVAL_CERTIFICATE_2026-12-09.md",
+    "spectrum_certificate": "spectrum_intervals_3200_summary.json",
+    "cdf_sign_certificate": "cdf_sign_certificate_3200.json",
+    "root_count": 3200,
+    "cdf_signs": {
+      "G_0p025_interval": [
+        "-0.152960761524",
+        "-0.144469285173"
+      ],
+      "G_increment_0p025_to_0p03_upper": "-0.008897858435"
+    },
+    "theorem": "exactly one strict positive-to-negative crossing of the first-factor T1 contribution",
+    "numerical_root_location": "finite-mode root sequence only; no interval-certified infinite-spectrum root location claimed"
+  }
+}

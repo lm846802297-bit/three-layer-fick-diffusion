@@ -1,0 +1,17 @@
+{
+  "model": "three-layer Fick-Robin benchmark in resistance coordinate",
+  "coordinate": "xi = integral_0^x dx/D(x)",
+  "speed_density": [
+    {"left": 0.0, "right": 0.015151515151515152, "m": 25.0},
+    {"left": 0.015151515151515152, "right": 0.5, "m": 0.25},
+    {"left": 0.5, "right": 1.0, "m": 1.0}
+  ],
+  "source": 0.5,
+  "robin_left": 4.0,
+  "robin_right": 4.0,
+  "spectral_modes": 10,
+  "transfer_max_lambda": 50000.0,
+  "transfer_grid_points": 300000,
+  "fem_mesh_sizes": [1000, 2000, 4000, 8000, 16000, 32000],
+  "fem_modes": 3
+}
