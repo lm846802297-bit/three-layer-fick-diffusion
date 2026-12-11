@@ -47,6 +47,52 @@ P_L(t)=\frac{cM_X}{b}e^{-ct}
 \]
 therefore gives \(P_L(t,\theta)>0\) for every \(t>0,\theta\in Q1\).
 
+
+## 2a. Positivity of the right tilted CDF
+
+The logarithmic derivative \(h_T=F_T'/F_T\) is well-defined uniformly on the full Q1 box. This follows from a combined spectral-product argument.
+
+On the left half, \(D(x)\ge D_{\min}=0.249999999975\) and \(\kappa_L>0\). Comparing the left Robin--Dirichlet quadratic form with the Neumann--Dirichlet operator on an interval of length \(1/2\) gives
+\[
+L_2\ge 9\pi^2D_{\min}>22.2066099002.
+\]
+The existing Q1 interval enclosure gives \(R_1<20.9567972158\), hence \(R_1<L_2\).
+
+For every \(i\ge2\), extend the first \(i\) left-half eigenfunctions and the first right-half eigenfunction by zero to the full interval. Their span has dimension \(i+1\), and its largest Rayleigh quotient is \(L_i\). The min--max principle therefore yields
+\[
+\boxed{\lambda_{i+1}\le L_i\qquad(i\ge2).}
+\]
+
+With \(c=\lambda_2\), \(\eta_i=\lambda_{i+1}-c\), and \(\sigma_i=L_i-c\), the combined right CDF transfer becomes
+\[
+\frac{K(s-c)\widehat\nu(s-c)}{M_XM_Z}
+=\prod_{i\ge2}\frac{1+s/\sigma_i}{1+s/\eta_i},
+\qquad 0<\eta_i\le\sigma_i.
+\]
+Each factor is the Laplace transform of a zero-inflated exponential \(B_iE_i\), with
+\[
+\mathbb P(B_i=1)=1-\frac{\eta_i}{\sigma_i},
+\qquad E_i\sim\operatorname{Exp}(\eta_i).
+\]
+The Weyl laws give
+\[
+\frac{\eta_i}{\sigma_i}\longrightarrow
+\left(\frac{\ell_X}{\ell_X+\ell_T}\right)^2<1,
+\qquad
+\sum_{i\ge2}\frac{1-\eta_i/\sigma_i}{\eta_i}<\infty.
+\]
+Thus \(F_T\) is the CDF of the almost-surely finite sum \(\sum_{i\ge2}B_iE_i\). A finite-prefix/tail argument shows that this sum has positive probability below every \(t>0\); retaining one activated exponential factor also gives a strictly positive density. The normalizing product
+\[
+M_XM_Z=\prod_{i\ge2}\frac{1-c/L_i}{1-c/\lambda_{i+1}}
+\]
+converges to a positive finite limit. Consequently,
+\[
+\boxed{F_T(t)>0,\quad F_T'(t)>0,\quad M_Z>0
+\qquad(t>0,\ \theta\in Q1).}
+\]
+
+The full proof is included as Supplementary Lemma S8.1.
+
 ## 3. Reverse-hazard gap through \(t=1/4\)
 
 Set \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), and \(\Delta=h_X'-h_T'\). The Q1 spectral product for \(F_X\) has factors
