@@ -890,7 +890,90 @@ and therefore
 \[
 \boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
 \]
-The optical asymptotics imply \(\rho(0+,\theta)=0\) uniformly on \(\mathcal B_6\).
+
+\begin{lemma}[Uniform positivity of the right tilted CDF on $\mathcal B_6$]
+\label{lem:q1-right-cdf-positive}
+For every $\theta\in\mathcal B_6$ and $t>0$,
+\[
+F_T(t,\theta)>0,\qquad F_T'(t,\theta)>0,\qquad M_Z(\theta)>0.
+\]
+\end{lemma}
+
+\begin{proof}
+On the left half, $D(x)\ge D_{\min}:=0.249999999975$ throughout
+$\mathcal B_6$, and $\kappa_L>0$. The left Robin--Dirichlet quadratic
+form therefore satisfies
+\[
+\mathfrak a_L[u]
+=\int_0^{1/2}D(x)|u'(x)|^2\,dx+\kappa_L|u(0)|^2
+\ge D_{\min}\int_0^{1/2}|u'(x)|^2\,dx,
+\qquad u(1/2)=0.
+\]
+The comparison operator on the right has a Neumann condition at $0$ and
+a Dirichlet condition at $1/2$. Its second eigenvalue is
+$9\pi^2D_{\min}$. By the min--max principle,
+\[
+L_2\ge9\pi^2D_{\min}>22.2066099002
+>20.9567972158>R_1,
+\qquad L_2-R_1>1.2498126844.
+\]
+where the last bound is the uniform Q1 enclosure already listed above.
+Thus $R_1<L_i$ for every $i\ge2$.
+
+For each $i\ge2$, extend by zero to the full interval the first $i$
+left-half eigenfunctions and the first right-half eigenfunction. Since each
+vanishes at the source point, their span is an $(i+1)$-dimensional subspace
+of the full quadratic-form domain. The two supports are disjoint, and its
+largest Rayleigh quotient is $\max\{L_i,R_1\}=L_i$. The full-operator
+min--max principle gives the all-index comparison
+\[
+\boxed{\lambda_{i+1}\le L_i\qquad(i\ge2).}
+\]
+
+Put $c=\lambda_2$, $\eta_i=\lambda_{i+1}-c$, and
+$\sigma_i=L_i-c$. Then $0<\eta_i\le\sigma_i$, and the combined
+spectral product from the exact CDF transfer is
+\[
+\frac{K(s-c)\widehat\nu(s-c)}{M_XM_Z}
+=\prod_{i\ge2}\frac{1+s/\sigma_i}{1+s/\eta_i}.
+\]
+Each factor is the Laplace transform of a zero-inflated exponential
+$B_iE_i$, where
+\[
+\mathbb P(B_i=1)=p_i:=1-\frac{\eta_i}{\sigma_i},
+\qquad E_i\sim\operatorname{Exp}(\eta_i),
+\]
+with all variables independent. The Weyl laws give
+\[
+\frac{\eta_i}{\sigma_i}\longrightarrow
+\left(\frac{\ell_X}{\ell_X+\ell_T}\right)^2<1,
+\qquad
+\sum_{i\ge2}\frac{p_i}{\eta_i}<\infty.
+\]
+Hence $T_c:=\sum_{i\ge2}B_iE_i$ is finite almost surely, and its CDF is
+exactly $F_T$. Moreover,
+\[
+M_XM_Z=\prod_{i\ge2}\frac{1-c/L_i}{1-c/\lambda_{i+1}}>0,
+\]
+where convergence to a finite positive limit follows from the Weyl
+asymptotics. Since $M_X>0$, this also gives $M_Z>0$.
+
+To see strict positivity at every positive time, fix $t>0$. Choose a
+sufficiently large finite $N$ so that
+\[
+\mathbb E\sum_{i>N}B_iE_i
+=\sum_{i>N}\frac{p_i}{\eta_i}<\frac{t}{4}.
+\]
+Markov's inequality gives positive probability that the tail is below
+$t/2$. The Weyl limit ensures that some $j\le N$ has $p_j>0$.
+Requiring $B_j=1$, all other $B_i=0$ for $2\le i\le N$,
+$E_j<t/2$, and the remaining tail to be below $t/2$ is an event of
+positive probability. On this event $T_c<t$, proving $F_T(t)>0$.
+Conditioning on the same finite event and the remaining tail gives a strictly
+positive exponential density at every $t>0$, so $F_T'(t)>0$ as well.
+\end{proof}
+
+The optical asymptotics imply $\rho(0+,\theta)=0$ uniformly on $\mathcal B_6$.
 
 The tilted product for \(F_X\) is the law of \(X_c=\sum_{i\ge2}B_iE_i\), where \(\mathbb P(B_i=1)=1-\eta_i/\rho_i\) and \(E_i\) is exponential with rate \(\eta_i\). The Weyl laws give \(\eta_i/\rho_i\to(\ell_T/(\ell_X+\ell_T))^2<1\), so the activation probabilities are bounded below by a positive constant for all sufficiently large \(i\). The expected tail sum is finite because \(\sum_i(1-\eta_i/\rho_i)/\eta_i<\infty\), and its tail can be smaller than any prescribed positive number with positive probability. Conditioning on such a tail event, setting finitely many Bernoulli variables to zero, and retaining one activated exponential variable shows that the convolution density is strictly positive at every \(t>0\). Consequently \(F_X'(t)>0\) for every positive time.
 
