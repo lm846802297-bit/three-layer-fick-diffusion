@@ -1,3 +1,5 @@
+> **Q1 status update (2026-12-11).** The explicit persistence radius for the certified six-dimensional Q1 box has now been evaluated using the 46-mode response jet, differentiated spectral tail, and the short-time and moving-threshold certificates. The Q1-specific central persistence radius exceeds \(1.3178\times10^{-6}\), while the physical Q1 relative radius is below \(1.7395\times10^{-9}\). The general preliminary-ball theorem in this note remains a broader result: its endpoint constants and radius for arbitrary compact parameter balls are not claimed here.
+
 # Quantitative persistence of the filtered-response log-concavity
 
 ## 1. Purpose
