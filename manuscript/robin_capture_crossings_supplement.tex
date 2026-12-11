@@ -1393,6 +1393,45 @@ constant \(q<1\) such that
 \]
 Hence \(\Delta_{\rm cap}(t;\theta)>0\) uniformly down to \(t=0^+\).
 
+For clarity, the reflected-path estimate can be written explicitly. Put
+\[
+d_1(z)=\frac{1/2-z}{25},\quad d_2(z)=\frac{11z}{10},\quad
+d_R=\frac12,\quad d_L=d_1+d_2,
+\]
+\[
+\Gamma_0=\frac18\left(1+\frac{25}{10/11}\right)
+\left(1+\frac{10}{11}\right),\qquad
+C(z,\kappa)=\frac{\kappa}{2\Gamma_0},\qquad
+g(z)=\frac{d_R^2-d_L(z)^2}{4}.
+\]
+The Bromwich/reflection and Chernoff estimates give
+\[
+\frac{A_R(t;z,\kappa)}{A_L(t;z,\kappa)}
+\le
+\frac{3\kappa d_L(z)^2\sqrt{\pi}}
+{C(z,\kappa)d_R\sqrt t}\,
+e^{-g(z)/t},\qquad 0<t\le10^{-3},
+\]
+provided
+\[
+\frac{E_W+E_R}{1-E_W}
++\frac{4\sqrt t}{d_L\sqrt\pi}
++\frac{\kappa}{25q_L}<\frac12,\quad
+E_R<\frac13,\quad g(z)>\frac t2,
+\]
+where \(q_L=d_L/(2t)\),
+\[
+E_W=\prod_{j=1}^3(1+e^{-2d_jq_L})-1,
+\qquad E_R=e^{-2d_Rq_L}.
+\]
+All these inequalities have strict margins at \(\theta_*\); the rational interval checks in
+\texttt{certify\_late\_pair.py} give the final ratio bound below \(0.06\)
+at \(t=10^{-3}\). The bound on the ratio is increasing in \(t\) when
+\(g(z)>t/2\). By continuity, a compact neighbourhood can therefore be
+chosen on which the contour conditions persist and the displayed ratio
+bound is below \(q=0.1\) at \(t=10^{-3}\), hence throughout the short-time
+interval.
+
 For the remaining compact interval, set
 \[
 I_+=[0.000999,0.012],\quad
@@ -1406,11 +1445,42 @@ m_-:=-\max_{t\in I_-}\Delta_{\rm cap}(t;\theta_*)>0,\quad
 m_0:=-\max_{t\in I_0}\partial_t\Delta_{\rm cap}(t;\theta_*)>0.
 \]
 The eigenvalues and modal coefficients depend continuously on \(\theta\).
-On a compact positive parameter neighbourhood, the Sturm--Liouville Weyl
-bound supplies a uniform Gaussian majorant for the spectral tails and their
-first time derivatives on \(t\ge0.000999\). Thus
-\(\Delta_{\rm cap}\) and \(\partial_t\Delta_{\rm cap}\) depend continuously
-on \(\theta\), uniformly on these three intervals. Shrinking to a compact neighbourhood \(K_{\rm early}\subset K_{\rm short}\),
+We record the uniform tail estimate that makes this continuity uniform in
+time. On a compact neighbourhood with \(\kappa<6\), the quadratic-form
+comparison gives
+\[
+\lambda_n\ge D_{\min}\pi^2(n-1)^2>8j^2,
+\qquad j=n-1,\quad D_{\min}=\frac{100}{121}.
+\]
+For an \(L^2\)-normalized eigenfunction, choose a point where
+\(|\phi_n|^2\le1\) and integrate \((\phi_n^2)'=2\phi_n\phi_n'\).
+The energy identity and Cauchy--Schwarz give
+\[
+|\phi_n(x)|^2\le
+1+2\|\phi_n\|_2\|\phi_n'\|_2
+\le1+2\sqrt{\lambda_n/D_{\min}}.
+\]
+Using
+\[
+c_n=\frac{\kappa}{\lambda_n}
+\phi_n(1/2)\bigl(\phi_n(0)-\phi_n(1)\bigr),
+\]
+we obtain, for \(j\ge120\) and \(t\ge0.000999\),
+\[
+|c_n|e^{-\lambda_nt}\le100j e^{-8j^2t},\qquad
+\lambda_n|c_n|e^{-\lambda_nt}\le100j e^{-8j^2t}.
+\]
+Here \(\sqrt{\lambda}e^{-\lambda t}\) is decreasing on the relevant
+range, and the ratio of successive Gaussian envelopes is below \(1/2\).
+Consequently both the value tail and its first time-derivative tail are
+bounded by
+\[
+200\cdot120\,e^{-8\cdot120^2t}.
+\]
+This majorant is uniform on the chosen parameter neighbourhood. Thus
+\(\Delta_{\rm cap}\) and \(\partial_t\Delta_{\rm cap}\) depend
+continuously on \(\theta\), uniformly on the three compact intervals.
+Shrinking to a compact neighbourhood \(K_{\rm early}\subset K_{\rm short}\),
 we retain
 \[
 \Delta_{\rm cap}\ge\frac{m_+}{2}\ \text{on }I_+,\qquad
