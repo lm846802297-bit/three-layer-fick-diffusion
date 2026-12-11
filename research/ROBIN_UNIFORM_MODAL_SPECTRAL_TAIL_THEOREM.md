@@ -209,7 +209,7 @@ Thus the infinite spectral expansion is reduced to:
 2. finite-mode interval evaluation up to \(N\);
 3. the incomplete-Gamma tail in (4.1).
 
-The uniform growth structure is supplemented by explicit Q1 constants in Section 6. The numerical tail certificate covers the full parameter-derivative jet through time order five on \([0.025,0.070]\). The finite modal block and the Q1 moving-threshold enclosure remain separate tasks before \(M_{1/3}(Q1)\) is certified.
+The uniform growth structure is supplemented by explicit Q1 constants in Section 6. The numerical tail certificate covers the full parameter-derivative jet through time order five on \([0.025,0.070]\) and the moving-threshold bracket. The finite modal block, central response jet, late-time threshold enclosure, short-time interval cover, and global crossing-count assembly are supplied by the companion Q1 certificates. Together they complete the Q1-specific at-most-two-crossings proof. The broader quantitative persistence problem for arbitrary compact parameter neighborhoods is treated separately.
 
 
 ## 6. Explicit Q1 constants and a numerical tail certificate
@@ -505,4 +505,4 @@ the same geometric majorant is evaluated with \(t_+=0.12\). It gives
 g_{tt}(t,\theta)<0,\qquad
 0.025\leq t<t_*(\theta),\quad\theta\in Q1.
 \]
-The filtered rates are strictly positive on the compact intervals, the moving threshold is a unique simple root on Q1, and the six-coordinate bound \(M_{1/3}(Q1)\) is certified. The remaining time-domain task is the uniform short-time Q1 curvature certificate on \(0<t<0.025\), followed by the global crossing-count assembly.
+The filtered rates are strictly positive on the compact intervals, the moving threshold is a unique simple root on Q1, and the six-coordinate bound \(M_{1/3}(Q1)\) is certified. The uniform short-time Q1 curvature certificate on \(0<t<0.025\) is supplied by the 169-panel interval cover. The global crossing-count assembly is completed in the companion theorem and acceptance manifest; all 19 manifest checks pass.
