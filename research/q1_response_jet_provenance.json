@@ -1,0 +1,165 @@
+{
+  "artifact": "Q1 complete central response-jet and six-dimensional filtered-curvature certificate",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch_targets": [
+    "theory/parameter-sensitivity-theorems-2026-12-06",
+    "research/local-parameter-stability-2026-12-06"
+  ],
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "arithmetic": "mpmath.iv outward interval arithmetic",
+    "interval_precision_decimal_digits": 60,
+    "independent_benchmark_precision_decimal_digits": 90,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "gpu": "not used",
+    "wall_seconds": 26.276
+  },
+  "sha256": {
+    "source": "a6ee9746a2e414b16cdf8df4ace84f475482c68744cf3cda5b9b08fc2352bfa2",
+    "input": "26f663c2b055a5d2406736d98c3e6cd06d71f2418d080b35c26951dece3c0eb2",
+    "native_output": "bdcf0b1de8bcf462c2bc2cd928dde6c45daeff29923dee177f1362bf2c39e7bd",
+    "modal_first_variations": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+    "independent_validation": "a24add6991841892539267c7b2e70cc6a0dbfed3e891a3fa5e9ce3546b19494a",
+    "panel_data": "c13f9fbe8c90ee3bb7613e3a3a593432d4e9a6c6dfbf712a055d163d63e90cbb",
+    "modal_archive_index": "fe81d6d9a3b5d4cc1177f77ebfe753e0015efcffc09beb96327505cfdbe55a5c",
+    "panel_archive_index": "ff21c14014879fbb65af63b2461596d7d8325825e20d6f9506528309872e7b1b",
+    "restore_utility": "b2457a34075b1c3e1e98bb0eff946be05cc49b6e5ce49c5e5529ba700f99be3d",
+    "certificate_markdown": "8d9509b65f25a7b61cd74892763f42c4625aa83fc722ff87fa6ee08d8ed75c0d"
+  },
+  "archive": {
+    "modal_original_filename": "q1_modal_first_variations_1_to_46.json",
+    "modal_original_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+    "modal_compressed_sha256": "427789eccd3cb6e9183d1aa9b500a331315d7943c0c45fbbcac91294e8b929ec",
+    "modal_parts": [
+      {
+        "path": "q1_response_jet_modal_payload_part_01.json",
+        "part_index": 1,
+        "fragment_sha256": "c90f5c347c218522f146e461eef6907cf5bacbffbe2658de2a28f34d68d311ba",
+        "wrapper_sha256": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+        "compressed_fragment_bytes": 19874
+      },
+      {
+        "path": "q1_response_jet_modal_payload_part_02.json",
+        "part_index": 2,
+        "fragment_sha256": "fa464e517aa1ec67f7312aa48f6357c6c0186aaa776ec49f69c81001ca9b8899",
+        "wrapper_sha256": "dd0bd89e19db52bc590a6bdb8cedaf88308a18399d0f45a95975b80e58d1d7ec",
+        "compressed_fragment_bytes": 19874
+      },
+      {
+        "path": "q1_response_jet_modal_payload_part_03.json",
+        "part_index": 3,
+        "fragment_sha256": "d5a6cb751da6ceef0bfd4b0a8e69a3c811a9c1b160e3c0e6f30d70d0f3ea12c5",
+        "wrapper_sha256": "695358a4545d0c10b64cb3a5f83f1ec54771049ad2ceca0c85d8d1b78e278b7f",
+        "compressed_fragment_bytes": 19872
+      }
+    ],
+    "panel_original_filename": "q1_response_jet_panel_data.json",
+    "panel_original_sha256": "c13f9fbe8c90ee3bb7613e3a3a593432d4e9a6c6dfbf712a055d163d63e90cbb",
+    "panel_compressed_sha256": "5162f025375050ed75c3961dd0e1e0d166f4c27711f6ce6e3519459f63c41300",
+    "panel_parts": [
+      {
+        "path": "q1_response_jet_panel_payload_part_01.json",
+        "part_index": 1,
+        "fragment_sha256": "fb8466ffb4377b543751ebcb8a46f99f9a99672018a9d7ad4ea2123edbd6cf71",
+        "wrapper_sha256": "a4b948f35fbb1691799c4683279c67b94bf33bbaf45c2ef988c93c5d0b25d2f8",
+        "compressed_fragment_bytes": 32651
+      },
+      {
+        "path": "q1_response_jet_panel_payload_part_02.json",
+        "part_index": 2,
+        "fragment_sha256": "3e56e86b488c99a4a1552558f13c9831d2b46312b965d965271ff291e148eb2c",
+        "wrapper_sha256": "0a90f2c79edb83e9d4e5c72a2945868ebd8aff688c59410cbb32e790932ccc88",
+        "compressed_fragment_bytes": 32651
+      },
+      {
+        "path": "q1_response_jet_panel_payload_part_03.json",
+        "part_index": 3,
+        "fragment_sha256": "de3095a8c056e2819c6239daf7b8d7358326a031391c5d9b30c43def6f4d4c2f",
+        "wrapper_sha256": "14ac9f00a87d7816a9e650c8054a080c5aab19595633ec0333bc9792700660b9",
+        "compressed_fragment_bytes": 32651
+      },
+      {
+        "path": "q1_response_jet_panel_payload_part_04.json",
+        "part_index": 4,
+        "fragment_sha256": "98c6383a9cbe64b8a6761ffb85af4f7c0749ef0f7b820b4d8ebab9d344651a3f",
+        "wrapper_sha256": "313acf6b2e6d524b1e162815d70cc30c4070bafc7146fa8041a8a3348e1f4339",
+        "compressed_fragment_bytes": 32648
+      }
+    ],
+    "fragment_wrapper_sha256": {
+      "q1_response_jet_modal_payload_part_01.json": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+      "q1_response_jet_modal_payload_part_02.json": "dd0bd89e19db52bc590a6bdb8cedaf88308a18399d0f45a95975b80e58d1d7ec",
+      "q1_response_jet_modal_payload_part_03.json": "695358a4545d0c10b64cb3a5f83f1ec54771049ad2ceca0c85d8d1b78e278b7f",
+      "q1_response_jet_panel_payload_part_01.json": "a4b948f35fbb1691799c4683279c67b94bf33bbaf45c2ef988c93c5d0b25d2f8",
+      "q1_response_jet_panel_payload_part_02.json": "0a90f2c79edb83e9d4e5c72a2945868ebd8aff688c59410cbb32e790932ccc88",
+      "q1_response_jet_panel_payload_part_03.json": "14ac9f00a87d7816a9e650c8054a080c5aab19595633ec0333bc9792700660b9",
+      "q1_response_jet_panel_payload_part_04.json": "313acf6b2e6d524b1e162815d70cc30c4070bafc7146fa8041a8a3348e1f4339"
+    },
+    "restoration": "Run restore_q1_response_jet_outputs.py after placing the archive indexes and all payload-part JSON files in the same directory."
+  },
+  "upstream_references": {
+    "spectral_tail_theorem_blob": "63cf4de33d5f122c0ad585c908ee95cfe7ac53e4",
+    "six_parameter_filtered_curvature_lemma_blob": "e08025c7b7019d1087b315558839eed46581419c",
+    "threshold_neighborhood_baseline_certificate_blob": "9871de5ef9378af4eeeb386bc2686de61c80d243",
+    "q1_normal_chart_provenance_blob": "934e2caf6a1187c17f62f6d744c7bcac4d36cf03"
+  },
+  "certification": {
+    "q1_physical_box": "outward physical-coordinate superset of the exact Q1 normal-chart image",
+    "root_branches": 46,
+    "sturm_modes": 46,
+    "modal_amplitude_derivative_intervals": 552,
+    "eigenvalue_derivative_intervals": 276,
+    "independent_benchmark_derivative_checks": 126,
+    "independent_validation_modes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      23,
+      46
+    ],
+    "time_panels": 64,
+    "central_time_interval": [
+      "0.025",
+      "0.070"
+    ],
+    "threshold_bracket": [
+      "0.10460",
+      "0.10464"
+    ],
+    "threshold_time_tail_upper_bound": "3.053521725257421469810664955531331e-16",
+    "central_time_tail_upper_bound": "2.917203791094143725622688841445111e-16",
+    "P_L_lower": "2.944203935264372619798698935176612464902",
+    "P_R_lower": "2.749203477579852181575863175702677739157",
+    "g_tt_interval_on_Q1_time_box": [
+      "-6384.663835838646393632080148607665602941",
+      "-48.80450053623056470386431843063180722150"
+    ],
+    "M_alpha_upper": {
+      "D1": "116.0342311977034174147805986238830610332",
+      "D2": "205400.5080044218819736220535932535971824",
+      "D3": "326015.9091770098054910651500405030929245",
+      "z": "990681.4130382716027565368870995872113905",
+      "kappa_L": "41990.79619785924210111346622730407807112",
+      "kappa_R": "32263.44878353324124607660958972493566691"
+    },
+    "relative_norm_scales": [
+      "0.04",
+      "4.0",
+      "1.0",
+      "2.64",
+      "0.25",
+      "0.25"
+    ],
+    "M_1_3_Q1_upper": "542786.1336644481000720208301614057620481",
+    "q1_relative_radius_upper": "0.000000001739432378679895679031030968205575542243",
+    "central_persistence_radius_lower": "0.000001317830275380985418995065284352524950180",
+    "central_persistence_pass": true,
+    "direct_Psi_upper_on_central_Q1_strip": "-0.5339778490869844053153321262404915038996"
+  },
+  "scope": "The complete central response jet, P_L/P_R positivity, Q1 simple moving threshold, and M_{1/3}(Q1) are certified on [0.025,0.070]. Combined with Q1_SHORT_TIME_CURVATURE_CERTIFICATE.md and Q1_LATE_TIME_CURVATURE_AND_THRESHOLD_CERTIFICATE.md, the full Q1 curvature sign is certified for 0<t<t_*(theta)."
+}

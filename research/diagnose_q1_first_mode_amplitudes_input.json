@@ -1,0 +1,18 @@
+{
+  "artifact": "Q1 benchmark first-mode normalized capture amplitude diagnostic",
+  "parameter_point": {
+    "D1": "25",
+    "D2": "1/4",
+    "D3": "1",
+    "z": "25/66",
+    "kappa_L": "4",
+    "kappa_R": "4"
+  },
+  "definition": {
+    "N1": "integral_0^1 u_1(x)^2 dx for left-normalized eigenfunction u_1(0)=1, D u_1'(0)=kappa_L",
+    "phi_1": "u_1/sqrt(N1)",
+    "c_L1": "kappa_L*phi_1(0)*phi_1(1/2)/lambda_1 = kappa_L*u_1(1/2)/(N1*lambda_1)",
+    "c_R1": "kappa_R*phi_1(1)*phi_1(1/2)/lambda_1 = kappa_R*u_1(1)*u_1(1/2)/(N1*lambda_1)"
+  },
+  "derivative_method": "60-digit mpmath differentiation of the transfer-root equation, layerwise exact norm integral, and normalized modal amplitudes. Benchmark diagnostic only, not interval enclosure over Q1."
+}

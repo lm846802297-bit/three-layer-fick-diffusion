@@ -1,0 +1,17 @@
+{
+  "artifact": "Q1 continuous-box first-four modal capture amplitude intervals",
+  "parameter_box": "Q1 physical superset: D1=25*(1+/-1e-10), D2=0.25*(1+/-1e-10), D3=1+/-1e-10, z=(25/66)*(1+/-1e-10), kappa_L=4*(1+/-1e-10), kappa_R=[3.9999999931,4.0000000069].",
+  "root_intervals": {
+    "1": ["2.41899445129658275229454493034450905198", "2.41899445478397044051130109602799331340"],
+    "2": ["3.97506264659470996819209495593409696", "3.97506265169960882361955632754187336"],
+    "3": ["7.29579145633682257998746471172665032", "7.29579146214002790025091450991362064"],
+    "4": ["11.57613302852664988538834861193539614", "11.57613303518600921447543209395212577"]
+  },
+  "normalization": "N_n is evaluated by exact layerwise trigonometric primitives for the left-normalized eigenfunction.",
+  "coefficients": {
+    "c_Ln": "kappa_L*u_n(1/2)/(N_n*lambda_n)",
+    "c_Rn": "kappa_R*u_n(1)*u_n(1/2)/(N_n*lambda_n)"
+  },
+  "method": "60-digit outward interval arithmetic for the root, state propagation, three layer norm integrals, and coefficient quotients.",
+  "scope": "Continuous-Q1 modal-amplitude intervals for modes 1-4 only."
+}

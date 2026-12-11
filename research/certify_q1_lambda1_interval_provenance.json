@@ -1,0 +1,57 @@
+{
+  "artifact": "Q1 continuous-box principal eigenvalue and interface sensitivity",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "execution": {
+    "environment": "ChatGPT Linux container",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 60,
+    "arithmetic": "mpmath.iv outward interval arithmetic",
+    "executed_script_sha256": "86a2939cae615e8984a1d890ecd5461029a81094e1e549a0b24cfc6c86876ebf",
+    "input_sha256": "be1256f27743c49cac1fcada954a682518547428dd764c54bea9f65eba007103",
+    "output_summary_sha256": "67fa245dda8173627dbacce3cba660bbfa0a35ab3c05547f1c01fa4f7834db23"
+  },
+  "archived_artifacts": {
+    "source": {
+      "path": "research/certify_q1_lambda1_interval.py",
+      "git_blob_sha1": "e9dd0deec18cfb29a9e902716d933e48bcf20fa5"
+    },
+    "input": {
+      "path": "research/certify_q1_lambda1_interval_input.json",
+      "git_blob_sha1": "71a56066cce06021abe9050c1dfe6b6697be322c"
+    },
+    "output": {
+      "path": "research/certify_q1_lambda1_interval_output.json",
+      "git_blob_sha1": "9e5df3b0908ae3a64b9345fa1cdd1744565a66ba"
+    }
+  },
+  "results": {
+    "k1": [
+      "2.41899445129658275229454493034450905198",
+      "2.41899445478397044051130109602799331340"
+    ],
+    "lambda1": [
+      "5.85153415540365546521358473710570522629",
+      "5.85153417227559841200815820282715799841"
+    ],
+    "d_lambda1_dz": [
+      "6.90131363299295918358538773570567160204",
+      "6.90131376722854119520083346416810108603"
+    ],
+    "normalized_interface_flux": [
+      "1.32013482951754259867443588601245761120",
+      "1.32013484222165459491778034173515919171"
+    ]
+  },
+  "acceptance": {
+    "uniform_F_left_positive": true,
+    "uniform_F_right_negative": true,
+    "uniform_Fk_negative_on_initial_bracket": true,
+    "six_interval_newton_intersections": true,
+    "eigenfunction_positive_by_layer_phase_bounds": true,
+    "principal_eigenvalue_identified_by_sturm_oscillation": true
+  },
+  "scope": "Continuous Q1 enclosure of lambda_1 and partial_z lambda_1 only. No response-jet, filtered-curvature, or crossing-count certification."
+}

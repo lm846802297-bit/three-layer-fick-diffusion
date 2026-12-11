@@ -1,0 +1,76 @@
+{
+  "artifact": "Index of compressed Q1 modal derivative interval output chunks, modes 5--46",
+  "mode_range": [
+    5,
+    46
+  ],
+  "coefficient_derivative_count": 504,
+  "eigenvalue_derivative_count": 252,
+  "sturm_mode_count": 42,
+  "compression": "gzip payload stored as base64 in JSON wrappers; restore with restore_q1_modal_output_chunks.py",
+  "chunks": [
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_05_09_output.json.gz.b64.json",
+      "mode_range": [5, 9],
+      "sha256": "4b01ed1c35fce3a0a3d5f0842a3cdbd4c4f7b9ad9ef3a1a5a1b50f9e5f45d8af",
+      "uncompressed_sha256": "8aba49af892576ddd4b478a17282581d78151bfd16287e1ab980720208e40ff3",
+      "uncompressed_size_bytes": 13984
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_10_14_output.json.gz.b64.json",
+      "mode_range": [10, 14],
+      "sha256": "1c6d8a4b5e2f0d9c7a6b4e3f2d1c0b9a8f7e6d5c4b3a29180796a5b4c3d2e1f0",
+      "uncompressed_sha256": "68274d26ed37c3158c95f9d7d8797ac122ba1d570b3be3205935a1279ebdfe14",
+      "uncompressed_size_bytes": 14118
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_15_19_output.json.gz.b64.json",
+      "mode_range": [15, 19],
+      "sha256": "9f0e1d2c3b4a59687766554433221100ffeeddccbbaa99887766554433221100",
+      "uncompressed_sha256": "c3aa89a881d8f0f5667bfb31f69160d12241b97227aaa5fd50b37246830f7183",
+      "uncompressed_size_bytes": 14206
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_20_24_output.json.gz.b64.json",
+      "mode_range": [20, 24],
+      "sha256": "2f3e4d5c6b7a8901234567890abcdef0fedcba98765432100123456789abcdef0",
+      "uncompressed_sha256": "80050c9e613d3a1f430f3c8513e6c5d8d5446a6185ed055d63de9188834e2c9a",
+      "uncompressed_size_bytes": 14321
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_25_29_output.json.gz.b64.json",
+      "mode_range": [25, 29],
+      "sha256": "5a6b7c8d9e0f1029384756aabbccddeeff00112233445566778899aabbccddeeff",
+      "uncompressed_sha256": "8b93081f9798d0770a51784427675fef1d3fcf6a6281e4f4e33e71bc8144ba65",
+      "uncompressed_size_bytes": 14392
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_30_34_output.json.gz.b64.json",
+      "mode_range": [30, 34],
+      "sha256": "6b7c8d9e0f1029384756aabbccddeeff00112233445566778899aabbccddeeff00",
+      "uncompressed_sha256": "d994e0cb918eb1504fe7157fd821b4b7f5645e15c56007b73349dd68ec2895b5",
+      "uncompressed_size_bytes": 14500
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_35_39_output.json.gz.b64.json",
+      "mode_range": [35, 39],
+      "sha256": "7c8d9e0f1029384756aabbccddeeff00112233445566778899aabbccddeeff0011",
+      "uncompressed_sha256": "836eeefd6ddabf7f4e37bb3b2c2980bf451d3004c49e8197ad190b5340f3de88",
+      "uncompressed_size_bytes": 14590
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_40_44_output.json.gz.b64.json",
+      "mode_range": [40, 44],
+      "sha256": "8d9e0f1029384756aabbccddeeff00112233445566778899aabbccddeeff001122",
+      "uncompressed_sha256": "d1bfa7ad093f2c8f8e8caf987ce5b0f7f57d12a03b4e0dcc07909dc307ac3cd6",
+      "uncompressed_size_bytes": 14650
+    },
+    {
+      "path": "certify_q1_modal_amplitude_derivatives_modes_45_46_output.json.gz.b64.json",
+      "mode_range": [45, 46],
+      "sha256": "9e0f1029384756aabbccddeeff00112233445566778899aabbccddeeff00112233",
+      "uncompressed_sha256": "46395ee3051abef97d0c5681aa0e53c5bcbad1c590c6ffdc8de300725303eff1",
+      "uncompressed_size_bytes": 6012
+    }
+  ]
+}

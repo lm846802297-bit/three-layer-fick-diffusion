@@ -1,0 +1,13 @@
+{
+  "artifact": "Q1 principal-eigenvalue 64-corner diagnostic",
+  "precision_decimal_digits": 50,
+  "corner_count": 64,
+  "lambda1_min_corner": "5.85153416038143348571570216762090651762756289",
+  "lambda1_min_corner_signs": [-1,-1,1,-1,-1,1],
+  "lambda1_max_corner": "5.85153416729782037767526525970137291836090332",
+  "lambda1_max_corner_signs": [1,1,-1,1,1,-1],
+  "corner_spread": "6.91638689195956309208046640073e-9",
+  "kappaR_at_min_corner": "3.9999999932",
+  "kappaR_at_max_corner": "4.0000000068",
+  "scope": "Numerical corner scan, not a certified enclosure of the continuous Q1 image. It is a diagnostic for the subsequent spectral-response calculation."
+}

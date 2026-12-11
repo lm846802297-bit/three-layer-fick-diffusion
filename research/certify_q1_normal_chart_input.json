@@ -1,0 +1,17 @@
+{
+  "artifact": "Q1 exact static-imbalance normal-chart physical-box enclosure",
+  "parameterization": {
+    "base": {"D1":"25","D2":"1/4","D3":"1","z":"25/66","kappa_L":"4"},
+    "tangential_relative_half_width":"1e-10",
+    "normal_coordinate":"nu=d_infinity",
+    "normal_half_width":"1e-10",
+    "kappa_R_definition":"[R_L*(1+nu)/(1-nu)-1/(2*D3)]^(-1)"
+  },
+  "acceptance": [
+    "All five tangential parameters remain positive.",
+    "The interface remains strictly inside (0,1/2).",
+    "The inverse-chart denominator remains positive.",
+    "The exact kappa_R image is enclosed by [3.9999999931,4.0000000069]."
+  ],
+  "scope": "Physical admissibility of Q1 only; no filtered-curvature or crossing-count certification."
+}

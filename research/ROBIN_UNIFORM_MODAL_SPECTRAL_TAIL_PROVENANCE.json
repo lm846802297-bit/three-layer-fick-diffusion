@@ -1,0 +1,61 @@
+{
+  "artifact": "Uniform modal growth theorem with explicit Q1 spectral-tail constants",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "synchronized_branches": [
+    "theory/parameter-sensitivity-theorems-2026-12-06",
+    "research/local-parameter-stability-2026-12-06"
+  ],
+  "theorem_file": {
+    "path": "research/ROBIN_UNIFORM_MODAL_SPECTRAL_TAIL_THEOREM.md",
+    "git_blob_sha1": "48f6957c248ff445b2a24b7635d937b0a636fdda"
+  },
+  "status": "Analytic growth theorem and explicit Q1 constants archived; the differentiated infinite spectral tail after mode 46 is numerically certified on [0.025,0.070] through time order five.",
+  "proved_growth_orders": {
+    "lambda_n": "Theta(n^2), uniformly on Q1",
+    "modal_amplitude": "O(n^-2), uniformly on Q1",
+    "parameter_eigenvalue_derivative": "O(n^2), uniformly on Q1",
+    "parameter_modal_amplitude_derivative": "O(n^-1), uniformly on Q1"
+  },
+  "explicit_constants": {
+    "high_mode_start": 19,
+    "c_lambda": "2.1",
+    "C_lambda": "24",
+    "C_partial_lambda": "2000",
+    "C_c": "90",
+    "C_partial_c": "1.5e11"
+  },
+  "numerical_tail_certificate": {
+    "source": "research/certify_q1_uniform_modal_spectral_tail_constants.py",
+    "source_sha256": "5116487b216f8fb1313036121c613e4700b0fdbe1401054a0ec3737c0c2024a2",
+    "input": "research/certify_q1_uniform_modal_spectral_tail_constants_input.json",
+    "input_sha256": "afc425c9c316487f637d141de235931a44ddca156d224c44330abc0247c46c8f",
+    "output": "research/certify_q1_uniform_modal_spectral_tail_constants_output.json",
+    "output_sha256": "c391fbcb7c04c656a2f9f8295cfbb241210bd43256b03d1a01cfe20a2e26d5de",
+    "provenance": "research/certify_q1_uniform_modal_spectral_tail_constants_provenance.json",
+    "cutoff_N": 46,
+    "time_interval": [
+      "0.025",
+      "0.070"
+    ],
+    "time_derivative_orders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "parameter_coordinates": [
+      "D1",
+      "D2",
+      "D3",
+      "z",
+      "kappa_L",
+      "kappa_R"
+    ],
+    "maximum_tail_upper": "2.917203791094143725622688841445110504821959759693070699004349991221719028988257180411862010073098870e-16",
+    "tolerance": "1e-12",
+    "status": "PASS"
+  },
+  "scope": "The infinite differentiated spectral tail after mode 46 is certified. The finite modal-amplitude and eigenvalue first-derivative intervals through mode 46 are archived separately. The complete time-dependent response-jet assembly, M_(1/3)(Q1), and six-dimensional curvature/crossing certification remain open."
+}

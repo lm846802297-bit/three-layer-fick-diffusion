@@ -1,0 +1,113 @@
+{
+  "artifact": "Q1 late-time compact curvature and moving-threshold endpoint certificate",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch_targets": [
+    "theory/parameter-sensitivity-theorems-2026-12-06",
+    "research/local-parameter-stability-2026-12-06"
+  ],
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_arithmetic": "mpmath.iv outward interval arithmetic",
+    "interval_precision_decimal_digits": 60,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "gpu": "not used",
+    "wall_seconds": 29.357
+  },
+  "sha256": {
+    "source": "b4ca44066d6b05728b8c66e590b29ff2475f872c28010c047f99de296d28ff8e",
+    "input": "24cec324957b2b78a65604a79c0238d5ff298d42eb94a40b63d07e918c0f1ab7",
+    "main_response_jet_input": "26f663c2b055a5d2406736d98c3e6cd06d71f2418d080b35c26951dece3c0eb2",
+    "modal_first_variations": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+    "native_output": "1f4e2c5cc0495ad225469677e1f2087ca7ce84d3cc3f8dbb5a63de9366ddb448",
+    "native_panel_data": "c9749f485b6b9543a731e372f18b81bdf27d8d2d72e0bbc73df0fef1d0df4bf8",
+    "panel_archive_index": "1ba4c7b2ad2ebf591cd60034fbd81a6361ca03b5d203bec1624790d307066957",
+    "restore_utility": "1c3264c9f1cba2b1faeccfd76524f1c02c48fe29ed860677eb5da8668fdf32c7",
+    "certificate_markdown": "b5c09e7f5c7877d40f0a6cd72ea52bdfda216610ac6d036f5f18aafc71106e8a"
+  },
+  "panel_archive": {
+    "original_filename": "q1_late_time_curvature_panel_data.json",
+    "original_sha256": "c9749f485b6b9543a731e372f18b81bdf27d8d2d72e0bbc73df0fef1d0df4bf8",
+    "compressed_sha256": "ae02df5bde1bb377a08226fbd72bb922dc219bc6b4f2225331e00d831a9006c8",
+    "parts": [
+      {
+        "path": "q1_late_time_panel_payload_part_01.json",
+        "part_index": 1,
+        "fragment_sha256": "46bd4a84c78f2d22a77b8ff65ed7e230f121dabc35be062cf9d8efbb3df7404a",
+        "wrapper_sha256": "1178ba97db2fdf51c3ae173c8ed64ebc9da2f7ff67f73bf9bfc6b71282add223",
+        "compressed_fragment_bytes": 10229
+      },
+      {
+        "path": "q1_late_time_panel_payload_part_02.json",
+        "part_index": 2,
+        "fragment_sha256": "561c8c3a6e67303538d742f764345149eace3a4dbc74d64b39135a7382c18256",
+        "wrapper_sha256": "89e07b3981e00a6d390e1353aed6cbae481fc74fdce67467e6e992de2c050e9a",
+        "compressed_fragment_bytes": 10229
+      }
+    ],
+    "wrapper_sha256": {
+      "q1_late_time_panel_payload_part_01.json": "1178ba97db2fdf51c3ae173c8ed64ebc9da2f7ff67f73bf9bfc6b71282add223",
+      "q1_late_time_panel_payload_part_02.json": "89e07b3981e00a6d390e1353aed6cbae481fc74fdce67467e6e992de2c050e9a"
+    },
+    "restoration": "Run restore_q1_late_time_panel.py after placing the index and both payload parts in the same directory."
+  },
+  "coverage": {
+    "late_compact_interval": [
+      "0.070",
+      "0.10460"
+    ],
+    "panel_count": 192,
+    "segments": [
+      {
+        "interval": [
+          "0.070",
+          "0.100"
+        ],
+        "panels": 64
+      },
+      {
+        "interval": [
+          "0.100",
+          "0.1040"
+        ],
+        "panels": 64
+      },
+      {
+        "interval": [
+          "0.1040",
+          "0.10460"
+        ],
+        "panels": 64
+      }
+    ],
+    "threshold_bracket": [
+      "0.10460",
+      "0.10464"
+    ],
+    "P_L_lower": "1.300301798866218392528950713725453385619",
+    "P_R_lower": "0.0001053778070808614479246981203649796200638",
+    "gtt_interval_late_compact": [
+      "-48112058204.97983544984021743884801522305",
+      "-432.0012600216090081866224337723324134869"
+    ],
+    "gttt_abs_upper": "21107108944791061.75933874197939445792767",
+    "threshold_P_R_prime": [
+      "-23.11753954824464396984838220514560284957",
+      "-23.00674625923659451386873538677365106283"
+    ],
+    "threshold_P_R_second_abs_upper": "1592.398158984459175179856401295548174446",
+    "threshold_P_L_lower": "1.298132101687861743989976953990433811824",
+    "threshold_P_L_prime_abs_upper": "26.54720161764968920988741475574370310694",
+    "threshold_P_L_second_abs_upper": "738.3337087105663556794999598921406532827",
+    "threshold_P_L_log_curvature_abs_upper": "986.9813427106314949349964356699458929749",
+    "threshold_A_min": "23.00674625923659451386873538677365106283",
+    "threshold_A_max": "23.11753954824464396984838220514560284957",
+    "threshold_delta_max": "0.00003999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999972",
+    "threshold_delta_critical_lower": "0.01430970638468474617697665408417005861758",
+    "threshold_curvature_upper_for_gtt": "-617292249.5377628779475399986877666068184",
+    "threshold_neighborhood_pass": true
+  },
+  "scope": "Together with the central response-jet certificate, this closes g_tt<0 on Q1 for 0.025<=t<t_*(theta). The remaining time interval is the short-time region 0<t<0.025."
+}

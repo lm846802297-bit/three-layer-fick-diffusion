@@ -1,0 +1,52 @@
+{
+  "artifact": "Q1 continuous-box higher characteristic-root interval enclosures",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_precision_decimal_digits": 60,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "archived_git_blob_sha1": {
+    "source": "a22324e7c75a58ecb73ed4405e5d158e5f979a31",
+    "input": "964d372aabd295a974459aadd6ce673963aba0c7",
+    "output": "64a73dca0fbcd102bc944e7d8883e25808a1136f"
+  },
+  "method": "For each fixed k bracket, outward interval evaluation proves opposite endpoint residual signs and a strict sign for F_k throughout the bracket. Eight mean-value interval-Newton intersections enclose a unique root for every theta in Q1.",
+  "root_enclosures": {
+    "near2": {
+      "k": [
+        "3.975062646594709968192094955934096961413360814840779616",
+        "3.975062651699608823619556327541873357777646693867526009"
+      ],
+      "lambda": [
+        "15.80112304435254007588216956990433233234266478094480772",
+        "15.80112308493712561164974248769118632171916252002979442"
+      ]
+    },
+    "near3": {
+      "k": [
+        "7.295791456336822579987464711726650325898267764463440999",
+        "7.295791462140027900250914509913620630380672357261635489"
+      ],
+      "lambda": [
+        "53.22857297435737453863429271222300897410200533085107324",
+        "53.22857305903532616220442729108809556914515943568066373"
+      ]
+    },
+    "near4": {
+      "k": [
+        "11.57613302852664988538834861193539614072950861812306993",
+        "11.57613303518600921447543209395212576008827952897555807"
+      ],
+      "lambda": [
+        "134.0068558941455870491503140477861492627073881112116464",
+        "134.0068560483248460500414987452666207361036881518624449"
+      ]
+    }
+  },
+  "scope": "Each bracket contains exactly one characteristic root uniformly over Q1. This artifact does not prove the Sturm ordinal index of the three roots, nor modal amplitudes, response jets, curvature, or crossing count.",
+  "audit_update": "Reexecuted the interval-root script at 60-digit interval precision and corrected the archived lambda intervals to the exact outward squares of the final k intervals. The earlier output had lambda endpoints inconsistent with k^2; this correction supersedes it."
+}

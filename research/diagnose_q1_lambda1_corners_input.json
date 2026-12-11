@@ -1,0 +1,12 @@
+{
+  "artifact": "Q1 principal-eigenvalue 64-corner diagnostic",
+  "parameterization": {
+    "base": {"D1":"25","D2":"1/4","D3":"1","z":"25/66","kappa_L":"4"},
+    "five_tangential_relative_half_width": "1e-10",
+    "normal_coordinate": "nu=d_infinity",
+    "normal_half_width": "1e-10",
+    "kappa_R_chart": "[R_L*(1+nu)/(1-nu)-1/(2*D3)]^(-1)"
+  },
+  "method": "At each of 64 vertices, solve the first positive transfer-matrix characteristic root near k=2.419 using 50-digit mpmath arithmetic; record lambda_1=k^2.",
+  "scope": "Corner diagnostic only. No proof that extrema over the continuous Q1 box occur at vertices, and no interval enclosure of lambda_1 over Q1."
+}

@@ -1,0 +1,26 @@
+{
+  "artifact": "Lossless archive index for Q1 late-time curvature panel data",
+  "original_filename": "q1_late_time_curvature_panel_data.json",
+  "original_sha256": "c9749f485b6b9543a731e372f18b81bdf27d8d2d72e0bbc73df0fef1d0df4bf8",
+  "original_size_bytes": 61227,
+  "compression": "gzip",
+  "compressed_sha256": "ae02df5bde1bb377a08226fbd72bb922dc219bc6b4f2225331e00d831a9006c8",
+  "compressed_size_bytes": 20458,
+  "total_parts": 2,
+  "parts": [
+    {
+      "path": "q1_late_time_panel_payload_part_01.json",
+      "part_index": 1,
+      "fragment_sha256": "46bd4a84c78f2d22a77b8ff65ed7e230f121dabc35be062cf9d8efbb3df7404a",
+      "wrapper_sha256": "1178ba97db2fdf51c3ae173c8ed64ebc9da2f7ff67f73bf9bfc6b71282add223",
+      "compressed_fragment_bytes": 10229
+    },
+    {
+      "path": "q1_late_time_panel_payload_part_02.json",
+      "part_index": 2,
+      "fragment_sha256": "561c8c3a6e67303538d742f764345149eace3a4dbc74d64b39135a7382c18256",
+      "wrapper_sha256": "89e07b3981e00a6d390e1353aed6cbae481fc74fdce67467e6e992de2c050e9a",
+      "compressed_fragment_bytes": 10229
+    }
+  ]
+}

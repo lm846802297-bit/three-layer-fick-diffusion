@@ -1,0 +1,88 @@
+{
+  "artifact": "Q1 late-time compact curvature and moving-threshold endpoint certificate",
+  "main_input_sha256": "26f663c2b055a5d2406736d98c3e6cd06d71f2418d080b35c26951dece3c0eb2",
+  "late_input_sha256": "24cec324957b2b78a65604a79c0238d5ff298d42eb94a40b63d07e918c0f1ab7",
+  "modal_data_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+  "late_compact_interval": [
+    "0.070",
+    "0.10460"
+  ],
+  "segments": [
+    {
+      "interval": [
+        "0.070",
+        "0.100"
+      ],
+      "panels": 64
+    },
+    {
+      "interval": [
+        "0.100",
+        "0.1040"
+      ],
+      "panels": 64
+    },
+    {
+      "interval": [
+        "0.1040",
+        "0.10460"
+      ],
+      "panels": 64
+    }
+  ],
+  "late_compact_panel_count": 192,
+  "late_compact_panel_intervals": [
+    [
+      "0.070",
+      "0.100",
+      64
+    ],
+    [
+      "0.100",
+      "0.1040",
+      64
+    ],
+    [
+      "0.1040",
+      "0.10460",
+      64
+    ]
+  ],
+  "P_L_lower": "1.300301798866218392528950713725453385619",
+  "P_R_lower": "0.0001053778070808614479246981203649796200638",
+  "gtt_interval": [
+    "-48112058204.97983544984021743884801522305",
+    "-432.0012600216090081866224337723324134869"
+  ],
+  "gttt_abs_upper": "21107108944791061.75933874197939445792767",
+  "threshold_bracket": [
+    "0.10460",
+    "0.10464"
+  ],
+  "threshold_P_R_prime": [
+    "-23.11753954824464396984838220514560284957",
+    "-23.00674625923659451386873538677365106283"
+  ],
+  "threshold_P_R_second_abs_upper": "1592.398158984459175179856401295548174446",
+  "threshold_P_L_lower": "1.298132101687861743989976953990433811824",
+  "threshold_P_L_prime_abs_upper": "26.54720161764968920988741475574370310694",
+  "threshold_P_L_second_abs_upper": "738.3337087105663556794999598921406532827",
+  "threshold_P_L_log_curvature_abs_upper": "986.9813427106314949349964356699458929749",
+  "threshold_A_min": "23.00674625923659451386873538677365106283",
+  "threshold_A_max": "23.11753954824464396984838220514560284957",
+  "threshold_delta_max": "0.00003999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999972",
+  "threshold_delta_critical_lower": "0.01430970638468474617697665408417005861758",
+  "threshold_curvature_upper_for_gtt": "-617292249.5377628779475399986877666068184",
+  "threshold_neighborhood_pass": true,
+  "panel_data_file": "q1_late_time_curvature_panel_data.json",
+  "input_file": "q1_late_time_curvature_input.json",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "interval_digits": 60,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "gpu": "not used",
+    "wall_seconds": 29.357
+  }
+}

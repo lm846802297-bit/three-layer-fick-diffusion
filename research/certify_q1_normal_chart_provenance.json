@@ -1,0 +1,84 @@
+{
+  "artifact": "Q1 exact static-imbalance normal-chart physical-box enclosure",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "research/local-parameter-stability-2026-12-06",
+  "runtime": {
+    "execution_location": "ChatGPT Linux container",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "arithmetic": "fractions.Fraction exact rational arithmetic"
+  },
+  "input": {
+    "path": "research/certify_q1_normal_chart_input.json",
+    "sha256": "6fbb8d55b91190ad7c3ecac97a04e1b0b73bcf8c5ada06c63d21e0890baa7888",
+    "git_blob_sha1": "9baab1c86eccc0a6c960e55dd8fd0631319a67c8"
+  },
+  "source": {
+    "path": "research/certify_q1_normal_chart.py",
+    "git_blob_sha1": "fd6d42927486e4f3e44f813d724c4daccd586b73",
+    "local_sha256": "ea7b1fcdf1925bcf6bc9d7a4eafacf875dc730a244a8c5fa516101f3ede0d16b"
+  },
+  "native_output": {
+    "path": "research/certify_q1_normal_chart_output.json",
+    "sha256": "b752f901fcc2564df179adf6d03808f76b65131182d914ed2ddcaebd0fff6460",
+    "git_blob_sha1": "3303c83ace4efada5168dbcf5b112dd2a13ef644"
+  },
+  "parameter_box": {
+    "coordinates": [
+      "D1",
+      "D2",
+      "D3",
+      "z",
+      "kappa_L",
+      "nu=d_infinity"
+    ],
+    "tangential_relative_half_width": "1e-10",
+    "normal_half_width": "1e-10",
+    "kappa_R_chart": "[R_L*(1+nu)/(1-nu)-1/(2*D3)]^(-1)",
+    "exact_corner_count": 64,
+    "physical_enclosure": {
+      "D1": [
+        "9999999999/400000000",
+        "10000000001/400000000"
+      ],
+      "D2": [
+        "9999999999/40000000000",
+        "10000000001/40000000000"
+      ],
+      "D3": [
+        "9999999999/10000000000",
+        "10000000001/10000000000"
+      ],
+      "z": [
+        "303030303/800000000",
+        "10000000001/26400000000"
+      ],
+      "kappa_L": [
+        "9999999999/2500000000",
+        "10000000001/2500000000"
+      ],
+      "kappa_R": [
+        "3.9999999931",
+        "4.0000000069"
+      ]
+    }
+  },
+  "verified": {
+    "all_corner_denominators_positive": true,
+    "all_physical_parameters_positive": true,
+    "interface_inside_open_interval": true,
+    "monotonicity_of_corner_extrema_on_Q1": true
+  },
+  "scope": "This certifies only the exact coordinate-map image and physical admissibility of Q1. It does not certify filtered-ratio curvature, response jets, crossing count throughout Q1, or a six-dimensional stability radius.",
+  "reproduction": {
+    "rerun_completed": true,
+    "corner_count": 64,
+    "assertions_passed": [
+      "all 64 inverse-chart denominators positive",
+      "kappa_R extrema lie inside [4-7e-9,4+7e-9]",
+      "all physical parameters positive",
+      "z remains strictly in (0,1/2)"
+    ],
+    "note": "Corrected script assertions and output were rerun in the ChatGPT Linux container using exact Fraction arithmetic."
+  }
+}

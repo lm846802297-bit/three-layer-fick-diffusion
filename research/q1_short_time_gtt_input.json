@@ -1,0 +1,44 @@
+{
+  "artifact": "Q1 six-dimensional short-time filtered-curvature panel cover",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "target_branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+  "q1_parameter_source": "q1_optical_constants_input.json",
+  "domain": {
+    "lower": "3/2000",
+    "upper": "1/40",
+    "decimal": ["0.0015", "0.025"]
+  },
+  "partition": {
+    "type": "uniform rational",
+    "panels": 169,
+    "panel_width": "47/338000",
+    "closed_cover": "[3/2000,1/40]"
+  },
+  "transfer": {
+    "factorization": "R_theta=R_X*R_Z^theta",
+    "theta_X": 0,
+    "theta_T": 1,
+    "right_wall_log_term": "-log(1+v*e3)",
+    "interface_reflections": "r12=(sqrt(D1)-sqrt(D2))/(sqrt(D1)+sqrt(D2)); r23=(sqrt(D2)-sqrt(D3))/(sqrt(D2)+sqrt(D3))",
+    "full_denominator": "n1*(1-r23*v2)*(1-((v2-r23)/(1-r23*v2))*v*e3)"
+  },
+  "quadrature": {
+    "backend": "mpmath.iv",
+    "digits": 60,
+    "step": "1/24",
+    "cutoff": 8,
+    "nodes": 193,
+    "moment_orders": [0,1,2,3,4],
+    "outward_moment_error_radius": "1e-6",
+    "analytic_strip_width": "1/3",
+    "transfer_factor_bound_from_Q1_certificate": "149.879",
+    "mean_value_method": "g_tt(midpoint) +/- sup_I|g_ttt|*panel_width/2"
+  },
+  "acceptance": {
+    "all_169_panels_pass": true,
+    "continuous_adjacency": "exact rational endpoints, no gaps or overlaps",
+    "g_tt_upper": "strictly negative on every panel",
+    "PDE_spectral_roots_recomputed": false,
+    "46_mode_archive_reused": true
+  }
+}

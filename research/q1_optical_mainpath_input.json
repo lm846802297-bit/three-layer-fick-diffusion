@@ -1,0 +1,11 @@
+{
+  "artifact": "Q1 complete reflected optical CDF jet frozen bounds and reflection envelope",
+  "full_path_W_bounds": {
+    "W0": "0.066190868764",
+    "W1": "0.072336521310",
+    "W2": "0.014036661227",
+    "W3": "0.006920894178"
+  },
+  "reflected_W1_at_u4": "0.000059373407790879052237421489104010557640492562485356764730396051321781002084693243",
+  "provenance_note": "The four full-path W bounds are the frozen outward Q1 optical-jet bounds from the existing mathematical certificate. This verifier recomputes q2/q3 and the signed endpoint first-log-jet enclosures using the reconstructed Q1 spectral and impedance intervals."
+}

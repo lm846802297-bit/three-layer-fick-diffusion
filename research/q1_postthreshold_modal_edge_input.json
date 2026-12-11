@@ -1,0 +1,42 @@
+{
+  "artifact": "Q1 first three modal edge intervals for the post-threshold sign proof",
+  "source": {
+    "repository": "lm846802297-bit/three-layer-fick-diffusion",
+    "branch": "theory/parameter-sensitivity-theorems-2026-12-06",
+    "path": "research/q1_response_jet_modal_payload_part_01.json",
+    "github_blob_sha1": "3c01bbfaa0bc8fcf152b39aaf9cfd5a21a3104eb",
+    "compressed_fragment_sha256": "c90f5c347c218522f146e461eef6907cf5bacbffbe2658de2a28f34d68d311ba",
+    "native_modal_file_sha256": "6f9aa6d6ac273dc7b3c50ec5b271d4106a437ceb108049d027d80613fc57b903",
+    "wrapper_sha256": "8393f4118e1e2b85c34ab240ad1147cc1657e3bafe7ba7c736f7ab3d88ae5a56",
+    "archive_index_path": "research/q1_response_jet_modal_archive_index.json",
+    "archive_index_blob_sha1": "992dad5724cc90cc3f1778298faa4bad1aa510e1"
+  },
+  "modal_intervals": {
+    "lambda_1": [
+      "5.851534157684263960494413598154286453181",
+      "5.851534169994989909891510852498962864402"
+    ],
+    "lambda_2": [
+      "15.80112305315823338973302536389535767431",
+      "15.80112307613143227368528517180602722236"
+    ],
+    "c_R2": [
+      "0.05993577381273214410545916647371886365558",
+      "0.05993577716333954838214426308646808617836"
+    ],
+    "lambda_3": [
+      "53.22857298027276128241968241817716520035",
+      "53.22857305311993941192290370340015952380"
+    ]
+  },
+  "sturm_indices": {
+    "mode_1": 1,
+    "mode_2": 2,
+    "mode_3": 3,
+    "interior_zero_counts": [
+      0,
+      1,
+      2
+    ]
+  }
+}

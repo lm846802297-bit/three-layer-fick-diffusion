@@ -1,0 +1,20 @@
+{
+  "artifact": "Q1 late-time compact curvature and moving-threshold endpoint input",
+  "main_response_jet_input": "q1_response_jet_input.json",
+  "modal_first_variations_input": "q1_modal_first_variations_1_to_46.json",
+  "late_compact_segments": [
+    {"left": "0.070", "right": "0.100", "panels": 64},
+    {"left": "0.100", "right": "0.1040", "panels": 64},
+    {"left": "0.1040", "right": "0.10460", "panels": 64}
+  ],
+  "threshold_bracket": ["0.10460", "0.10464"],
+  "threshold_tail_time_upper": "0.12",
+  "tail_cutoff_N": 46,
+  "tail_tolerance": "1e-12",
+  "acceptance": [
+    "P_L and P_R are strictly positive on the late compact interval [0.070,0.10460].",
+    "The interval g_tt upper bound is strictly negative on the complete late compact interval.",
+    "P_R' is strictly negative throughout the threshold bracket.",
+    "The endpoint-identity threshold curvature upper bound, including the log P_L contribution, is strictly negative for every 0 < t_star-t <= 0.00004."
+  ]
+}

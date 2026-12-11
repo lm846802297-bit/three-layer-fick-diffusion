@@ -1,0 +1,56 @@
+{
+  "status": "PASS_Q1_DELTA_GLOBAL_COMPACT_COVER",
+  "domain": [
+    "1/40",
+    "1/4"
+  ],
+  "panels": 960,
+  "accepted": 960,
+  "failed": 0,
+  "unresolved": 0,
+  "rational_endpoints_contiguous": true,
+  "minimum_Delta_lower": "130535615320362788941955787741691598858794349/10000000000000000000000000000000000000000000",
+  "subcovers": [
+    {
+      "domain": [
+        "1/40",
+        "523/5000"
+      ],
+      "panels": 192,
+      "sha256": "1093173fa733ffd01ee71ff72199ab66cb05c493cf37935c63b7c421f678d40b",
+      "minimum_Delta_lower": "130535615320362788941955787741691598858794349/10000000000000000000000000000000000000000000"
+    },
+    {
+      "domain": [
+        "523/5000",
+        "1/4"
+      ],
+      "panels": 768,
+      "sha256": "a064d9fe5e3c16b7ce176360125f4797a6cf04df6ecadfaf19573283903f670b",
+      "minimum_Delta_lower": "17857443219646777298134672945045006979260389/1000000000000000000000000000000000000000000"
+    }
+  ],
+  "input_sha256": "b1f1f2e779731e8e98cc6256b973232688172d4597fe54f438a43e59baca255f",
+  "constants_output_sha256": "23df23a74d62fbc3caa8fefed19429599e38f720a736cb9218375d4809b26a30",
+  "engine_sha256": "b825524616c3ec1b7aeb0a33b4411af3a479c11911726772a90ec9f696b1e075",
+  "prethreshold_replay_driver_sha256": "90339f945c827ab501f0de4e7bb1c79af585085cb3a2ace4fbef899e22ef4904",
+  "postthreshold_driver_sha256": "5ba5db8880576f43e8d4652e3ad3b25b396db5cc47ba5227f7a69ea9442472eb",
+  "panel_data_sha256": "11eedced340e7f1710c1e22fd3ac8b99e6b521d634a2fdee117e4df7d20d7bbe",
+  "compact_lower_ledger_sha256": "28dc48dab084e3f0150c48a3a6d538032c2f35d90b65d195112e74cb22a99a0b",
+  "compact_lower_ledger_gzip_sha256": "7c142a6a9eeab4b6a27f83775883de06c60b60169c507202f3dd009b859b406f",
+  "short_time_compact_ledger_sha256": "b0716073d3f86da159da42f43e57ab09ced516d6bdd3aac6899614ed53047b5b",
+  "short_time_compact_ledger_gzip_sha256": "a98e6c2d3baee703b04bd9733d3dd7ab2fb0be9ad52f1a645276230e6233eee4",
+  "prethreshold_aggregate_sha256": "1093173fa733ffd01ee71ff72199ab66cb05c493cf37935c63b7c421f678d40b",
+  "postthreshold_aggregate_sha256": "a064d9fe5e3c16b7ce176360125f4797a6cf04df6ecadfaf19573283903f670b",
+  "edge_input_sha256": "9c13f59d3697b1e0c0f2b33f964bab5ae2b5b4d99ecb07874b45763388b6e15f",
+  "edge_source_sha256": "edf409910f53f617d4a0d70dd371f4b07e2b88501d5d7ec91bea15a6171e1af8",
+  "edge_output_sha256": "7b092ee6994417bf7194555ca2fe08fb7d3569551ecbf5c60d051004fb9a316b",
+  "runtime": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0",
+    "interval_digits": 60,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not used"
+  }
+}
