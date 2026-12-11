@@ -1,0 +1,119 @@
+{
+  "project": "Robin diffusion: three-layer Fick diffusion with Robin capture",
+  "repository": "lm846802297-bit/three-layer-fick-diffusion",
+  "branch": "physical-sensitivity-reconstruction-2026-12-10",
+  "effective_date": "2026-12-10",
+  "archive_standard": "ARCHIVE_STANDARD.md",
+  "archive_policy_status": "ADOPTED",
+  "overall_archive_status": "PARTIALLY_ARCHIVED",
+  "status_definition": "The original stage bundles have been recovered and unpacked locally; a subset of text/source artifacts already exists in the repository. The full unpacked trees and original ZIP files are not all committed to the repository, so no stage is marked GITHUB_ARCHIVED_VERIFIED.",
+  "stages": [
+    {
+      "id": "stage1-physical-observables",
+      "source_zip": "robin_physical_observables_stage1_2026-12-10.zip",
+      "source_zip_path_local": "/mnt/data/robin_physical_observables_stage1/robin_physical_observables_stage1_2026-12-10.zip",
+      "source_zip_bytes": 848614,
+      "source_zip_sha256": "65121394069e95071854738767a43615f12491d8bf8f0fedce8c30e58ddc1759",
+      "archive_file_entries": 16,
+      "extracted_files": 16,
+      "extracted_bytes_approx": 1600000,
+      "local_extraction": "/mnt/data/robin_github_unpacked/stage1_physical_observables",
+      "github_directory": "stage1-physical-observables/",
+      "github_state": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
+    },
+    {
+      "id": "stage2-parameter-sensitivity",
+      "source_zip": "robin_stage2_parameter_sensitivity_2026-12-10.zip",
+      "source_zip_path_local": "/mnt/data/robin_stage2/robin_stage2_parameter_sensitivity_2026-12-10.zip",
+      "source_zip_bytes": 220055,
+      "source_zip_sha256": "263b86755819d85516bbf7b743dd1c50624a465a2ec39ab94ac50f63a417ddb9",
+      "archive_file_entries": 14,
+      "extracted_files": 14,
+      "extracted_bytes_approx": 324000,
+      "local_extraction": "/mnt/data/robin_github_unpacked/stage2_parameter_sensitivity",
+      "github_directory": "stage2-parameter-sensitivity/",
+      "github_state": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
+    },
+    {
+      "id": "stage3-manuscript-freeze",
+      "source_zip": "robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip",
+      "source_zip_path_local": "/mnt/data/robin_stage4/robin_hf_duhamel_full_manuscript_freeze_2026-12-10.zip",
+      "source_zip_bytes": 1776120,
+      "source_zip_sha256": "4b6698b3e8902442121bd2e27041cb7010949f98d42a9a13c13c661207cd6482",
+      "archive_file_entries": 18,
+      "extracted_files": 18,
+      "extracted_bytes_approx": 2200000,
+      "local_extraction": "/mnt/data/robin_github_unpacked/stage3_full_manuscript_freeze",
+      "github_directory": "stage3-manuscript-freeze/",
+      "github_state": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
+    },
+    {
+      "id": "stage3-hf-duhamel",
+      "source_zip": "robin_hf_duhamel_stage3_2026-12-10.zip",
+      "source_zip_path_local": "/mnt/data/robin_stage3/robin_hf_duhamel_stage3_2026-12-10.zip",
+      "source_zip_bytes": 136565,
+      "source_zip_sha256": "7f2330f0776d1a9f077664f2671fcbfb62bf62eb0e787c583b89484712de5509",
+      "archive_file_entries": 10,
+      "extracted_files": 10,
+      "extracted_bytes_approx": 192000,
+      "local_extraction": "/mnt/data/robin_github_unpacked/stage3_hf_duhamel",
+      "github_directory": "stage3-hf-duhamel/",
+      "github_state": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
+    },
+    {
+      "id": "stage4-pareto-design",
+      "source_zip": "robin_stage4_pareto_full_freeze_2026-12-10.zip",
+      "source_zip_path_local": "/mnt/data/robin_stage5/robin_stage4_pareto_full_freeze_2026-12-10.zip",
+      "source_zip_bytes": 1683800,
+      "source_zip_sha256": "4e6dd0eb48e09001e3a7f1469f4e66b3db8d2f331b0c6976e4dc10842c4a9c34",
+      "archive_file_entries": 27,
+      "extracted_files": 27,
+      "extracted_bytes_approx": 2200000,
+      "local_extraction": "/mnt/data/robin_github_unpacked/stage4_pareto_full_freeze",
+      "github_directory": "stage4-pareto-design/",
+      "github_state": "PARTIALLY_ARCHIVED",
+      "missing": [
+        "original ZIP in repository",
+        "complete unpacked tree in repository",
+        "stage-local GitHub read-back hash verification"
+      ]
+    }
+  ],
+  "local_inventory": {
+    "extracted_file_count": 85,
+    "original_zip_count": 5,
+    "archive_zip_file_entry_count": 85,
+    "all_five_zip_sha256_calculated": true,
+    "per_file_sha256_calculated": true,
+    "per_file_hashes": "Committed to LOCAL_SHA256SUMS_2026-12-10 (85 entries; hashes calculated from the exact extracted local files)."
+  },
+  "next_required_action": "Transfer each original ZIP and all 85 unpacked files to the repository branch, create stage-local READMEs and manifests, then fetch files back from GitHub and verify SHA-256 before changing any stage status to GITHUB_ARCHIVED_VERIFIED.",
+  "main_modified": false,
+  "submission_pr_35_merged": false,
+  "repository_commits": {
+    "ARCHIVE_STANDARD.md": "278f9e9218ddf5aa47c4ff0af0c355b8de117245",
+    "README.md": "15af8016a43578c852e5eacbbfdae7bb367a9115",
+    "MASTER_MANIFEST.json": "5b63f2535aa4fdd76807b1b68cd4b056973bbbae",
+    "LOCAL_SHA256SUMS_2026-12-10": "d062d4de0b00f24759e62e3b27f11bc4b0f559b7"
+  }
+}
