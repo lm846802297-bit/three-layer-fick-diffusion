@@ -8,9 +8,9 @@ The tilted residual law is
 with Lévy density k(t)/t, where
   k(t) = sum_{n>=2} [exp(-(r_n-ell_1)t)-exp(-(ell_n-ell_1)t)].
 
-If k is nonincreasing, rho_R^* is self-decomposable and therefore unimodal. This yields at most two crossings between the continuous residual density and the single-exponential left residual density. The analytical implication is recorded in the Stage-1 proof note.
+The Stage-1 proof note, Sections 13.1–13.4, establishes (k'(t)<0) for every (t>0) in this benchmark. Hence the exponentially tilted right residual law is self-decomposable and unimodal by Yamazato's theorem. Comparing its density with the constant produced by the tilted single-exponential left residual law gives (S^-(\sigma)\le2).
 
-The script computes the first 100 conditional eigenvalues by transfer matrices. It checks finite spectral sums at multiple truncations and adds the leading Weyl continuum integral for the omitted tail. The Weyl tail is an asymptotic diagnostic, not a rigorous remainder bound. Consequently this package supports, but does not prove, global monotonicity of k.
+The script computes the first 100 conditional eigenvalues by transfer matrices. It checks finite spectral sums at multiple truncations and adds the leading Weyl continuum integral for the omitted tail. The Weyl-tail computation in this package remains an asymptotic diagnostic. The rigorous global monotonicity proof is supplied separately by the differentiated Weyl remainder, compact interval enclosure, and spectral-tail estimates in the Stage-1 proof note.
 
 Files:
 - input.json: exact benchmark and grid settings.
