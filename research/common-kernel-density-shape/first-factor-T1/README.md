@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09  
 **Branch:** \`research/spectral-minimum-common-kernel-2026-12-08\`  
-**Status:** analytic reduction and outward-interval moment bounds complete; the two finite-point CDF signs have large-margin long-double verification. Final outward-rounding enclosure of the finite-grid arithmetic and all 3200 spectral roots remains.
+**Status:** certified. The 3200-mode interval root/CDF-sign certificate and the compact 100-mode interval certificate both close the two fixed-time CDF inequalities. The first-factor contribution has exactly one strict positive-to-negative crossing; its infinite-spectrum crossing location remains a numerical estimate.
 
 ## Main result
 
@@ -59,7 +59,7 @@ The two CDF signs were checked by a separate C++ long-double recurrence. Each ex
 G(0.025)\le -0.1444702857,\qquad
 G(0.03)-G(0.025)\le -0.0088998595.
 \]
-The coupling and tail inequalities are analytic. The long-double CDF arithmetic and high-mode root inputs still need an outward-rounding enclosure before the two signs are promoted to a formal interval certificate.
+The coupling and tail inequalities are analytic. The 3200-mode long-double recurrence was the original diagnostic; the subsequent 3200-mode and compact 100-mode interval certificates provide outward-rounded enclosures for both CDF signs. See the certificate files below.
 
 ## Files
 
