@@ -1,6 +1,6 @@
 # A spectral-minimum common-kernel factorization for asymmetric two-sided Robin diffusion
 
-**Status:** theorem development / exploratory research note, 2026-12-08  
+**Status:** benchmark-specific residual-measure bound and infinite spectral-factor one-crossing theorem proved; general TP3 and (m)-sign-change extensions remain exploratory, 2026-12-11  
 **Scope:** one-dimensional regular diffusion in natural scale, with two partially absorbing Robin boundaries  
 **Manuscript policy:** this note does not modify the frozen Journal of Statistical Physics submission or the current three-layer Fick--Robin manuscript.
 
@@ -293,7 +293,7 @@ J=(\partial_t+\lambda_1)\Delta_{\rm cap},
 \]
 followed by a strict log-concavity analysis of a first-mode response ratio and a Rolle zero-count argument. The spectral-minimum factorization supplies a common TP2 smoothing layer beneath that analysis; it does not replace the model-specific strict-curvature proof.
 
-The third method, low-order spectral cancellation, constructs multiple late zeros by tuning the slow spectral coefficients. In the common-kernel representation, the remaining model-dependent information is carried by the signed delay measure \(\sigma\). Understanding how low-mode cancellation constrains the sign variation of \(\sigma\) is a natural next step.
+The third method, low-order spectral cancellation, constructs multiple late zeros by tuning the slow spectral coefficients. For the present benchmark, the exponential-tilt argument in Section 8.4 now proves (S^-(\sigma)\le2), while the infinite spectral-factor induction proves one positive-to-negative sign change after common-kernel smoothing. Relating low-mode cancellation to general (m)-dependent bounds on \(\sigma\) remains a natural next step.
 
 ## 7. What is established and what remains open
 
@@ -305,12 +305,12 @@ The third method, low-order spectral cancellation, constructs multiple late zero
 5. The resulting convolution is variation diminishing for one-sign-change input measures.
 6. The construction applies to asymmetric one-dimensional Fick media after the resistance-coordinate transformation.
 
-**Next proof tasks**
-1. Prove sharper conditions under which the residual measure \(\sigma=P_R\rho_R-P_L\rho_L\) has one sign change.
-2. Relate sign changes of \(\ell_n-r_n\) to sign changes of \(\sigma\), if such a bound holds.
-3. Determine whether the common kernel has TP3 or higher-order total positivity under additional spectral interlacing assumptions.
-4. Develop a certified spectral example for which the residual measure has two or more sign changes and compare its convolution output with the first-mode zero-count theorem.
-5. Decide whether this theorem belongs in a separate unified-method paper or as a methods extension to the three-layer Fick--Robin project.
+**Remaining general proof tasks**
+1. Establish a general (m)-dependent bound relating the sign changes of \((\ell_n-r_n)\) to those of \(\sigma\).
+2. Determine whether the common kernel has TP3 or higher-order total positivity under additional spectral interlacing assumptions.
+3. Certify when the benchmark bound (S^-(\sigma)\le2) is sharp, and identify further examples with multiple residual sign changes.
+4. Develop a general variation theorem for the common-kernel convolution beyond the present benchmark-specific factorwise induction.
+5. Decide whether the unified method belongs in a separate paper or as a methods extension to the three-layer Fick--Robin project.
 
 The current Journal of Statistical Physics submission and the current three-layer manuscript are left unchanged by this research note.
 
@@ -377,7 +377,7 @@ Its logarithmic derivative is
 \]
 Since \((p+x)^{-2}\) is strictly totally positive of all orders, the variation-diminishing theorem implies that this logarithmic derivative has at most \(m\) sign changes, where \(m=S^-((\ell_n-r_n))\). Consequently \(Q\) has at most \(m+1\) monotonicity intervals, and the equation \(Q(p)=c\) has at most \(m+1\) distinct positive solutions for any \(c>0\). In particular, the Laplace transform of \(\sigma=P_R\rho_R-P_L\rho_L\) has at most \(m+1\) positive real zeros.
 
-This is a transform-space zero-count theorem and a Lévy-density variation theorem. It does not yet establish the desired upper bound on the time-domain sign changes of \(\sigma\). The passage from a signed Lévy-density difference to a difference of the corresponding infinitely divisible laws remains open.
+This transform-space theorem alone does not provide a time-domain sign-variation bound for general \(\sigma\). For the three-layer benchmark, the exponential-tilt argument in Section 8.4 proves (S^-(\sigma)\le2). The corresponding general (m)-dependent law-variation bound remains open.
 
 For the three-layer equal-resistance benchmark, the first 100 conditional modes have one spectral sign change. The finite 100-mode residual diagnostic gives a negative atom at zero and continuous density sign pattern \(-,+,-\). The 100-mode truncation has one positive transform-ratio level crossing near \(p=20.0633\), in addition to \(p=0\). These numerical observations are not an all-mode interval certificate; see research/RESIDUAL_MEASURE_SIGN_VARIATION_STAGE1_2026-12-08.md and research/residual-sign-variation/.
 
@@ -398,7 +398,7 @@ Karamata's Tauberian theorem yields
 \[
 \bar\rho([0,t])\sim\frac{11\ell_1}{r_1\sqrt\pi}\sqrt t.
 \]
-The interpolation law has no atom at zero. A PF2 absolutely continuous law has a log-concave density bounded near a finite support endpoint, which would force mass \(O(t)\) near zero. Hence \(\bar\rho\) is not PF2 for this benchmark. The direct mixture-TP2 route to the \(m+1\) time-domain law-variation bound is therefore unavailable here. A weaker derivative variation-diminishing property remains an open possibility.
+The interpolation law has no atom at zero. A PF2 absolutely continuous law has a log-concave density bounded near a finite support endpoint, which would force mass \(O(t)\) near zero. Hence \(\bar\rho\) is not PF2 for this benchmark. The direct mixture-TP2 route to the general \(m+1\) time-domain law-variation bound is therefore unavailable here. The benchmark-specific exponential-tilt argument in Section 8.4 supplies the bound (S^-(\sigma)\le2) by a different route.
 
 ### Actual Robin derivative-kernel determinant diagnostic
 
@@ -492,7 +492,7 @@ while the certified first-mode intervals give \(M_L>1.22398\). Thus \(\widehat G
 \[
 \Delta(t)\sim-P A_1\widehat G(-\lambda_1)e^{-\lambda_1t}>0.
 \]
-At short times \(\Delta<0\). The physical difference therefore has at least one crossing. Excluding further intermediate crossings remains the final convolution-variation problem; the exact first-mode theorem in the application manuscript already establishes one crossing independently.
+At short times \(\Delta<0\), while the dominant-pole estimate fixes the late-time sign. The exact first-mode theorem in the application manuscript and the infinite spectral-factor induction in `research/common-kernel-density-shape/INFINITE_SPECTRAL_FACTOR_INDUCTION_2026-12-09.md` each establish one positive-to-negative sign change for this benchmark. A general higher-order variation theorem remains open.
 
 ### Bernoulli--exponential representation of the common delay
 
