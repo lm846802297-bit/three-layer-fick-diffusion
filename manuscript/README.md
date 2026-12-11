@@ -101,17 +101,18 @@ The final compilation passes resolve the bibliography and cross-document referen
 
 The CI artifact is available at [central-ci-48726524644](https://github.com/lm846802297-bit/high-energy-theory-research/actions/runs/48726524644/artifacts/16492433019). It is a build artifact, not a replacement for the repository's source/data archive.
 
-## Research archive and remaining closeout
+## Research archive
 
-The current manuscript source and exact-source Central CI build are complete at the commit above. The physical-observables and physical-sensitivity archive transfer is tracked separately from the manuscript source.
+The complete five-stage historical research archive is already committed under [research/archive](../research/archive/README.md). Its authoritative record is [research/archive/MASTER_MANIFEST.json](../research/archive/MASTER_MANIFEST.json).
 
-The archive integration branch \`integration/physical-sensitivity-archive-2026-12-11\` contains the available 30 physical-sensitivity files and 4 physical-observables files. All 34 paths were compared against their source-branch Git blob IDs with zero mismatches.
+PR #38 merged all five original ZIP bundles and their 85 extracted files into main. The canonical archive records 5/5 ZIP integrity checks, 85/85 per-file SHA-256 checks, and remote read-back verification of all 90 objects (five ZIPs plus 85 extracted files). The payload commit is a91ab1676d425ac0b972b36e24520cc18532224a; the final verification commit is c279eae582ec02d306d8a999b554be5099824ea5; PR #38 merged at e13515d6332970cbd04044730e9d29a0cab04408.
 
-The research archive remains **PARTIALLY_ARCHIVED**: the five original stage ZIPs and the complete 85-file extracted stage trees have not yet been transferred into the repository. No stage is marked \`GITHUB_ARCHIVED_VERIFIED\`. See \`research/physical-sensitivity/MASTER_MANIFEST.json\` and \`research/physical-sensitivity/README.md\` for the exact remaining archive requirements.
+The 30 physical-sensitivity and 4 physical-observables source mirrors added by PR #55 are supplementary records. All 34 paths match their source-branch Git blob IDs. Their index now points to the canonical archive rather than treating the selected mirror directory as the full stage archive.
 
-The theorem-by-theorem independent-review checklist is retained in \`research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md\`; the author-side targeted proof audit is \`research/PR34_TARGETED_PROOF_REVIEW_2026-12-09.md\`. The current manuscript build is complete; any additional external review should be recorded as a separate review stage rather than reopening already-passed numerical certificates without a concrete issue.
+The current runtime also restored the original five ZIPs from the persistent ChatGPT file library and independently verified their SHA-256 values and all 85 extracted-file checksums. The two superseded Stage 3 PDF digests in the earlier global inventory are reconciled in the canonical archive's stage-local checksum records and master-manifest inventory reconciliation.
 
+The theorem-by-theorem independent-review checklist is retained in research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md; the author-side targeted proof audit is research/PR34_TARGETED_PROOF_REVIEW_2026-12-09.md. The current manuscript build is complete; any additional external review should be recorded as a separate review stage rather than reopening already-passed numerical certificates without a concrete issue.
 
 ## Manuscript completion audit
 
-The exact-source manuscript and remaining archive closeout are summarized in `../research/ROBIN_MANUSCRIPT_COMPLETION_AUDIT_2026-12-11.md`.
+The manuscript completion and archive reconciliation are summarized in [ROBIN_MANUSCRIPT_COMPLETION_AUDIT_2026-12-11.md](../research/ROBIN_MANUSCRIPT_COMPLETION_AUDIT_2026-12-11.md).
