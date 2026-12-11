@@ -2,6 +2,8 @@
 
 ## Paper identity
 
+Target journal: **Journal of Statistical Physics**. Current manuscript copy: anonymous submission format.
+
 Cumulative-Capture Reversals in Diffusive Transport: Shape Constraints, Spectral Cancellation, and a Three-Layer Application.
 
 The paper is organized as motivation, general mathematical-physical framework, three-layer Fick--Robin application, and transfer to other transport models. Section 2 states the filtered-response zero-count criterion as a proposition and develops the general spectral-cancellation theorem before Section 3 introduces the three-layer realization. The Discussion closes with model-transfer criteria.
@@ -14,9 +16,9 @@ The paper is organized as motivation, general mathematical-physical framework, t
 
 The abstract, Introduction, and Discussion explicitly foreground five mathematical contributions: (i) strict-log-concavity/Rolle zero counting for the physical cumulative observable; (ii) the exact-one benchmark and six-dimensional at-most-two theorem with static-balance transition; (iii) certified finite and arbitrarily late multiple-crossing constructions; (iv) a general rank-and-spectral-gap cancellation theorem; and (v) the two-layer obstruction establishing the three-layer minimum in the stated class.
 
-This JPA manuscript integrates:
+This manuscript integrates:
 1. exactly one simple crossing at the equal-resistance central benchmark;
-2. the six-dimensional Q1 at-most-two-zero theorem, including tangencies;
+2. the six-dimensional-box at-most-two-zero theorem, including tangencies;
 3. the static-resistance one--two crossing transition and logarithmic late-root escape;
 4. a finite-time three-crossing benchmark;
 5. an early crossing plus two arbitrarily late reversals;
@@ -24,7 +26,7 @@ This JPA manuscript integrates:
 7. the general spectral-cancellation theorem and the two-layer obstruction;
 8. Robin local-time sensitivity, root-motion, principal-eigenvalue, and Duhamel interface/diffusivity identities.
 
-The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The same subsection now also contains the all-positive-time Pareto frontier for the fixed three-layer benchmark, together with complementary minimum-yield and minimum-left-share design rules and their operation-time thresholds. The submitted Journal of Statistical Physics manuscript remains independent and unchanged.
+The Discussion includes a physical interpretation and finite-time design subsection for two-sided reactive layered slabs and porous catalytic layers. It defines finite-time allocation fractions and total capture yield, gives the identities C'=j_L+j_R and Delta_cap'=j_L-j_R, converts the certified crossing time to physical units, and cites Tran, Meldon, and Sontag (2021) as related bilayer membrane transient-diffusion context. The same subsection now also contains the all-positive-time Pareto frontier for the fixed three-layer benchmark, together with complementary minimum-yield and minimum-left-share design rules and their operation-time thresholds.
 
 ## Relationship between the main article and Supplementary Material
 
@@ -35,7 +37,7 @@ The Supplementary Material is the proof-and-certification companion. It expands 
 The Supplementary Material uses S-section numbering and begins with a roadmap:
 - S1--S2: half-interval spectra, Green function, resolvent/Wronskian normalization, exact response factorization.
 - S3--S7: curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations.
-- S8: six-dimensional Q1 robustness certificate.
+- S8: six-dimensional-box robustness certificate.
 - S9--S11: finite-three, late-pair, and late-triple certificates.
 - S12: full proof of the general spectral-cancellation theorem (main Theorem 2.2).
 - S13: two-layer obstruction and three-layer minimum (main Theorem 12.1).
@@ -92,7 +94,7 @@ The current exact-source hashes, logs, environment, and source lineage are recor
 
 ## Provenance policy
 
-The proof-closure revision reuses the existing Q1, exact-one, and one-dimensional slice certificates without rerunning their interval panels. The \\(\\kappa_R\\) slice is archived with its exact input JSON, six source programs, six native outputs, and reconciled SHA-1/SHA-256 fingerprints. The local-time Taylor/root-stability theorem and its provenance are included alongside the slice archive. Reused certificates remain pinned to their original commits and blob hashes.
+The proof-closure revision reuses the existing six-dimensional-box, exact-one, and one-dimensional slice certificates without rerunning their interval panels. The \\(\\kappa_R\\) slice is archived with its exact input JSON, six source programs, six native outputs, and reconciled SHA-1/SHA-256 fingerprints. The local-time Taylor/root-stability theorem and its provenance are included alongside the slice archive. Reused certificates remain pinned to their original commits and blob hashes.
 
 ## Review status
 
@@ -105,8 +107,8 @@ The proof-closure revision reuses the existing Q1, exact-one, and one-dimensiona
 - Exact-source local LaTeX compilation: PASS. Main manuscript 20 pages; Supplementary Material 36 pages. All three Git blob fingerprints match the PR source commit. Both documents have zero LaTeX errors and zero unresolved references/citations. The S18 proof now bounds total zero multiplicity, closing the simplicity/tangency step. S5, S18--S19, and main Theorem 8.2 were visually inspected. The exact build manifest records source hashes, environment, PDF hashes, page counts, and warning locations.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
-PR #34 carries the current proof-closure revision. Earlier PRs remain untouched.
+The proof-closure revision is merged into main; this README tracks the current Journal of Statistical Physics manuscript and its companion Supplementary Material.
 
 
-## Frozen JPA submission package
+## Historical frozen JPA submission package (2026-12-08)
 The package recorded in [JPA_SUBMISSION_PACKAGE_FREEZE_2026-12-08.md]
