@@ -14,7 +14,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\Rcap}{\mathcal R}
+\newcommand{\Rcap}{\mathscr K}
 \newcommand{\Drev}{\Delta_{\rm rev}}
 \newcommand{\Dcap}{\Delta_{\rm cap}}
 \newcommand{\cX}{\mathcal X}
@@ -35,9 +35,9 @@ In a layered diffusive slab, particles released at an interior point are collect
 
 \section{Introduction}
 
-Consider a finite diffusive slab composed of layers with different diffusivities. Particles released at an interior point move toward two partially reactive boundaries, where they are collected at finite rates. In a two-sided membrane or a layered reactive medium, the physical output at an operating time is the amount collected at each face up to that time. Since transport through the layers and reaction at the boundaries introduce competing timescales, the face that has collected more particles can change during the evolution. The resulting physical question is: how many times can the cumulative capture advantage switch between the two boundaries, and how are these switches controlled by the material architecture and surface reactivities?
+Consider a finite diffusive slab composed of layers with different diffusivities. Particles released at an interior point move toward two partially reactive boundaries, where they are collected at finite rates. In a two-sided membrane or a layered reactive medium, the physical output at an operating time is the amount collected at each face up to that time. Since transport through the layers and reaction at the boundaries introduce competing timescales, the face that has collected more particles can change during the evolution. The log-concavity of diffusion passage-time densities has a classical foundation in Keilson's analysis, while the broader structural theory of log-concave probability distributions is reviewed by Saumard and Wellner \citep{Keilson1971,SaumardWellner2014}. The resulting physical question is: how many times can the cumulative capture advantage switch between the two boundaries, and how are these switches controlled by the material architecture and surface reactivities?
 
-Transient diffusion in layered media with partially reactive boundaries has been studied through exact solutions, spectral decompositions, and renewal formulations. Tran et al. derived transient permeation and lead--lag times for bilayer composites with mass-transfer resistance \citep{TranMeldonSontag2021}. Frömberg and Höfling developed a generalized master-equation framework for first-passage problems in partitioned spaces \citep{FroembergHoefling2021}, while Bressloff formulated renewal equations and transfer-matrix methods for single-particle diffusion in multilayered media, including escape through exterior Robin boundaries \citep{Bressloff2023}. Boundary-local-time and encounter-based formulations describe partial absorption through accumulated boundary local time and renewal kernels \citep{Grebenkov2020,Grebenkov2022,Bressloff2022Brownian,Bressloff2025}. Related boundary-condition problems for active run-and-tumble transport provide a complementary non-diffusive setting \citep{Angelani2023}. Studies of competitive first-passage events also clarify the relation between target selection and non-Markovian transport \citep{Dolgushev2025}. These works provide the transport and probabilistic context for the present zero-structure problem.
+Transient diffusion in layered media with partially reactive boundaries has been studied through exact solutions, spectral decompositions, and renewal formulations. Tran et al. derived transient permeation and lead--lag times for bilayer composites with mass-transfer resistance \citep{TranMeldonSontag2021}. Frömberg and Höfling developed a generalized master-equation framework for first-passage problems in partitioned spaces \citep{FroembergHoefling2021}, while Bressloff formulated renewal equations and transfer-matrix methods for single-particle diffusion in multilayered media, including escape through exterior Robin boundaries \citep{Bressloff2023}. Multiple-target studies provide a complementary perspective: Grebenkov derived joint distributions of boundary local times and related first-passage observables \citep{Grebenkov2020}. Encounter-based formulations for partially reactive boundaries, Brownian boundary functionals, and renewal descriptions of adsorption and absorption provide closely related tools for the Robin setting considered here \citep{Grebenkov2022,Bressloff2022Brownian,Bressloff2025}. Dolgushev et al. analyzed competitive first-passage events and splitting probabilities for two targets in non-Markovian Gaussian processes \citep{Dolgushev2025}. These works establish detailed descriptions of transient transport, boundary reactivity, and eventual target selection. Our interval certificates use validated numerics: interval enclosures and directed rounding turn finite spectral calculations into rigorous inequalities, following the general framework of computer-assisted proof described by Tucker and Rump~\citep{Tucker2011,Rump2010}.
 
 The finite-time allocation between the two boundaries is described by the cumulative captures
 \[
@@ -247,7 +247,8 @@ A_L(\infty)+A_R(\infty)=1.
 \]
 The two cumulative captures therefore partition the unit initial mass.
 
-\subsection{The six-parameter neighbourhood}
+\subsection{The six-dimensional certified box}
+\label{sec:six-dimensional-box}
 
 For the robustness theorem, we allow the three diffusivities, the first interface position, and the two Robin reactivities to vary. Write
 \[
@@ -994,7 +995,7 @@ Choose three distinct positive offsets. The three free coefficients interpolate 
 A second certified realization has exactly one half-spectrum inversion, with solver centre
 \[
 \begin{aligned}
-h_*&\simeq0.1882760625558181,\qquad D_1=100,\\
+w_{1,\mathrm{LT,alt}}&\simeq0.1882760625558181,\qquad D_1=100,\\
 D_2&\simeq0.6258043544842153,\qquad D_3=1,\\
 \kappa_*&\simeq6.115183531694684.
 \end{aligned}
@@ -1106,7 +1107,11 @@ For a slab of physical thickness \(L\), with reference diffusivity \(D_{\rm ref}
  =\frac{L^2}{D_{\rm ref}}\,t_{\rm cross}.
  \label{eq:physical-crossing-time}
 \end{equation}
-This conversion makes the crossing time directly comparable with a measured collection or reaction time after the diffusivities and Robin rates have been characterized. More generally, for a source at \(x_0\), the one-dimensional branch resistances
+As a reference scale for a porous catalyst layer, Shen et al. measured thicknesses \(L=6\)--\(29\,\mu\mathrm m\) and an effective gas diffusivity \(D_{\rm eff}=(1.47\pm0.05)\times10^{-7}\,\mathrm{m^2\,s^{-1}}\) \citep{Shen2011CatalystLayer}. Taking the central measured value as \(D_{\rm ref}\), the equal-resistance benchmark gives
+\[
+t_{\rm cross}^{\rm phys}\simeq15.7\text{--}366.8\,\mu\mathrm s.
+\]
+Including the reported diffusivity uncertainty expands this reference-scale interval to approximately \(15.2\)--\(379.7\,\mu\mathrm s\). More generally, for a source at \(x_0\), the one-dimensional branch resistances
 \[
  \mathcal R_L=\frac1{\kappa_L}+\int_0^{x_0}\frac{dx}{D(x)},
  \qquad
