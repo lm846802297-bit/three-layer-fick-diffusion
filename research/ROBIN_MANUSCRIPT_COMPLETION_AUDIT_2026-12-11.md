@@ -9,7 +9,7 @@
 
 The scientific manuscript source and its exact-source Central CI build are complete at the frozen baseline. The main TeX, Supplementary Material, and bibliography are integrated; the theorem hierarchy and design section are present; the final Central CI run passed all three jobs and produced the current 28-page main PDF and 49-page Supplementary Material PDF.
 
-The remaining closeout work is repository-level provenance archival for five recovered physical-sensitivity/observables stages. Those archives are still partial because their original ZIP bundles and the complete 85-file extracted trees are not present in the repository. This archive gap is tracked separately and is not evidence of a missing theorem in the current manuscript.
+The five original stage ZIPs and all 85 extracted files are already committed under research/archive/. PR #38 merged them into main, and the canonical master manifest records 5/5 ZIP integrity checks, 85/85 extracted-file SHA-256 checks, and 90/90 remote object read-back checks. The 30 physical-sensitivity and 4 physical-observables files added by PR #55 are supplementary source mirrors; they are not the canonical full archive. The current runtime recovery independently confirmed the five original ZIP SHA-256 values, all 85 extracted files, and the reconciled 85-entry local checksum ledger. No archive transfer remains.
 
 ## 2. Repository integration check
 
@@ -73,22 +73,25 @@ The manuscript's principal results are already integrated:
 
 The scope is the set of parameter domains explicitly stated in the manuscript. No unrestricted global six-parameter crossing-count theorem is claimed.
 
-## 5. Research archive transfer
+## 5. Research archive status
 
-The integration branch \`integration/physical-sensitivity-archive-2026-12-11\` carries:
+The canonical archive is [research/archive/MASTER_MANIFEST.json](archive/MASTER_MANIFEST.json), with its navigation index in [research/archive/README.md](archive/README.md).
 
-- 30 physical-sensitivity paths from \`physical-sensitivity-reconstruction-2026-12-10\`;
-- 4 physical-observables paths from \`physical-observables-reconstruction-2026-12-10\`.
+PR #38 merged the historical archive into main. The canonical record confirms:
 
-All 34 paths were compared with their source branches by Git blob SHA. The read-back result is 34/34 present and zero mismatches.
+- 5 original ZIP bundles, all SHA-256 matched.
+- 85 regular ZIP entries and 85 extracted files.
+- 5/5 ZIP integrity and archive/extracted relative-path checks.
+- 85/85 per-file SHA-256 records.
+- 90/90 remote GitHub objects (5 source ZIPs plus 85 extracted files) fetched and hash-verified.
+- Payload commit: a91ab1676d425ac0b972b36e24520cc18532224a.
+- Final verification commit: c279eae582ec02d306d8a999b554be5099824ea5.
+- PR #38 merge commit: e13515d6332970cbd04044730e9d29a0cab04408.
 
-The archive remains \`PARTIALLY_ARCHIVED\`, because:
+The current runtime independently restored the five original ZIPs from the persistent ChatGPT file library, verified all five ZIP SHA-256 values against the canonical manifest, extracted 85 files, and passed the reconciled 85-entry checksum ledger. The original global inventory contains two superseded Stage 3 PDF digests; the stage-local SHA256SUMS and BUILD_MANIFEST carry the correct ZIP-member hashes, and the canonical master manifest preserves the old values and records the reconciliation.
 
-1. the five original stage ZIP files are not in the repository;
-2. the full 85-file extracted stage trees are not in the repository;
-3. per-stage manifests and SHA-256 read-back checks cannot be completed until those original files are restored.
+PR #55 adds 30 physical-sensitivity and 4 physical-observables source mirrors. All 34 mirror paths match their source-branch Git blob IDs. These mirrors complement the already complete canonical archive.
 
-The original ZIPs were not found in the current working container or the searched Library results. They must be restored from their original source location or uploaded again before the archive can be marked \`GITHUB_ARCHIVED_VERIFIED\`. No synthetic replacement ZIP or regenerated numerical output is substituted for the original run data.
 
 ## 6. Remaining work and closure rule
 
@@ -99,7 +102,7 @@ The original ZIPs were not found in the current working container or the searche
 | Final bibliography and cross-document references | Passed in final compile | No |
 | PR #35/#40 manuscript integration | Already in main lineage | No |
 | Available physical-observables/sensitivity source and summary transfer | Read-back verified on this integration branch | No |
-| Five original stage ZIPs and complete 85-file archive trees | Missing; archive remains partial | Blocks full research-archive acceptance, not the current PDF build |
+| Five original stage ZIPs and complete 85-file archive trees | GITHUB_ARCHIVED_VERIFIED; remote read-back 90/90 | No |
 | Independent external theorem review | Not yet recorded | Separate review stage; no existing calculation is reopened without a concrete issue |
 
-**Closeout rule:** do not reopen the certified crossing, curvature, Q1, or multiple-crossing calculations without a concrete discrepancy or new evidence. Restore the five original archive ZIPs and their 85 extracted files as a separate archive-completion task. The current manuscript source and exact-source build remain the frozen submission baseline.
+**Closeout rule:** do not reopen the certified crossing, curvature, Q1, or multiple-crossing calculations without a concrete discrepancy or new evidence. The five-stage historical archive is already complete and remotely verified. The current manuscript source and exact-source build remain the frozen submission baseline.
