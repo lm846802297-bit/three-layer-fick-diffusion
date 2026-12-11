@@ -18,7 +18,7 @@ The abstract, Introduction, and Discussion explicitly foreground five mathematic
 
 This manuscript integrates:
 1. exactly one simple crossing at the equal-resistance central benchmark;
-2. the six-dimensional Q1 at-most-two-zero theorem, including tangencies;
+2. the six-dimensional-box at-most-two-zero theorem, including tangencies;
 3. the static-resistance one--two crossing transition and logarithmic late-root escape;
 4. a finite-time three-crossing benchmark;
 5. an early crossing plus two arbitrarily late reversals;
