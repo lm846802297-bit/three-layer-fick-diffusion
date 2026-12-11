@@ -265,7 +265,19 @@ and the cumulative captures are
 A_L(t;\theta)=\kappa_L\int_0^t p(0,s;\theta)\,ds,\qquad
 A_R(t;\theta)=\kappa_R\int_0^t p(1,s;\theta)\,ds.
 \]
-The certified physical-coordinate enclosure is the product box
+The exact six-dimensional parameter domain is
+\begin{equation}
+\begin{aligned}
+\mathcal B_6=\bigl\{&
+(25(1+\xi_1),\tfrac14(1+\xi_2),1+\xi_3,
+\tfrac{25}{66}(1+\xi_4),4(1+\xi_5),\kappa_R):\\
+&\xi_j\in[-10^{-10},10^{-10}]\ (j=1,\ldots,5),\quad
+\kappa_R\in[3.9999999931,4.0000000069]\bigr\}.
+\end{aligned}
+\label{eq:q1-exact-box}
+\end{equation}
+For readability, the corresponding coordinate ranges are displayed below as
+outward-rounded decimal intervals:
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],\\
@@ -276,7 +288,10 @@ w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-We denote this six-dimensional enclosure by \(\mathcal B_6\). It contains the image of the physical-coordinate interval box used in the interval calculations. Its central point is
+The decimal endpoints are display enclosures; the theorem is quantified over
+the exact set \(\mathcal B_6\) in \eqref{eq:q1-exact-box}. The interval inputs
+used by the certificates are outward-rounded supersets of this exact set.
+Its central point is
 \[
 \theta_0=\left(25,\frac14,1,\frac{25}{66},4,4\right),
 \]
