@@ -96,7 +96,7 @@ The Weyl laws give
 \qquad
 \sum_{i\ge2}\frac{1-\eta_i/\sigma_i}{\eta_i}<\infty.
 \]
-Thus \(F_T\) is the CDF of the almost-surely finite sum \(\sum_{i\ge2}B_iE_i\). A finite-prefix/tail argument shows that this sum has positive probability below every \(t>0\); retaining one activated exponential factor also gives a strictly positive density. The normalizing product
+Thus \(F_T\) is the CDF of the almost-surely finite sum \(\sum_{i\ge2}B_iE_i\). A finite-prefix/tail argument shows that this sum has positive probability below every \(t>0\). Activating two fixed modes gives a continuous strictly positive subdensity; the Weyl bounds make the full characteristic function integrable, so the total law has a continuous density and its pointwise derivative is strictly positive. The normalizing product
 \[
 M_XM_Z=\prod_{i\ge2}\frac{1-c/L_i}{1-c/\lambda_{i+1}}
 \]
