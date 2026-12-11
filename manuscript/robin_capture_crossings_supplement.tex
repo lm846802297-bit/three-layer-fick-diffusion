@@ -321,7 +321,7 @@ R_X=-(\log(h_X+\beta))''.
 \]
 Then
 \[
-(\log \rho)''=-\Delta+\mathscr K,\qquad
+(\log \rho)''=-\Delta_{\rm rev}+\mathscr K,\qquad
 \mathscr K=R_T+R_X.
 \]
 The sign certificate is
@@ -461,7 +461,7 @@ and middle-time score estimates are retained in
 The independent certificate for \(\Delta_{\rm rev}=h_X'-h_T'\) covers the entire positive half-line as follows:
 \[
 \begin{array}{c|l}
-(0,10^{-4}] & \Delta\ge 0.0743758968884562/t^3\\
+(0,10^{-4}] & \Delta_{\rm rev}\ge 0.0743758968884562/t^3\\
 \left[10^{-4},0.0015\right] & 273\text{ geometric rational panels}\\
 \left[0.0015,0.025\right] & 108\text{ adaptive rational panels}\\
 \left[0.025,0.070\right] & 180\text{ uniform rational panels}\\
@@ -733,9 +733,9 @@ Hence \(\Delta_{\rm rev}(t)>0\) on the entire late-time half-line \(t\ge0.070\).
 
 The finite-interval panels have the following certified lower margins:
 \[
-\begin{array}{c|\rho|\rho}
+\begin{array}{c|r|r}
 \text{time interval}&\text{accepted panels}&
-\text{minimum certified lower bound for }\Delta\\
+\text{minimum certified lower bound for }\Delta_{\rm rev}\\
 \hline
 \left[10^{-4},\,0.0015\right]&273&2.081770979653\times10^{7}\\
 \left[0.0015,\,0.025\right]&108&4083.720903005\\
@@ -749,10 +749,10 @@ All 561 panels pass, with no unresolved boxes. The first and third covers requir
 The proof follows this sequence:
 \begin{enumerate}
 \item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by convolution closure for distributions with log-concave CDFs, and hence \(h_X'\le0\).
-\item The analytic-origin estimate and three interval covers establish \(\Delta_{\rm rev}=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
+\item The analytic-origin estimate and three interval covers establish \(\Delta_{\rm rev}=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta_{\rm rev}<0\), so \(h_T\) has the unique threshold \(t_\star\).
 \item The optical-origin estimate, two short-time optical/interval overlap estimates, the 778-box interval cover of the CDF-moment total-curvature expression, and the 450 time panels for the transformed-response curvature establish \(\mathscr K<0\) throughout \(0<t<t_\star\).
-\item The identity \((\log \rho)''=-\Delta+\mathscr K\) therefore proves strict log-concavity of \(\rho\) on its positive interval. The short-time optical asymptotics give \(\rho(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(\rho(t_\star)=0\).
-\item Strict log-concavity limits the equation \(\rho=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
+\item The identity \((\log \rho)''=-\Delta_{\rm rev}+\mathscr K\) therefore proves strict log-concavity of \(\rho\) on its positive interval. The short-time optical asymptotics give \(\rho(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(\rho(t_\star)=0\).
+\item Strict log-concavity limits the equation \(\rho=1\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
 \end{enumerate}
 
 \section{Exact one-crossing refinement and first-mode tail sign}
@@ -1203,7 +1203,7 @@ The higher-mode-to-mode-2 ratios decrease for \(t\ge t_0\), so
 \]
 Combining this with the monotonicity of \(h_T\) on \((0,1/4]\) gives the full sign pattern
 \[
-P_L>0,\quad \rho(0+)=\rho(t_*)=0,\quad r(t)<0\quad(t>t_*).
+P_L>0,\quad \rho(0+)=\rho(t_*)=0,\quad \rho(t)<0\quad(t>t_*).
 \]
 
 \section{Finite three-crossing benchmark: interval sign partition}
@@ -2488,7 +2488,7 @@ The full six-coordinate gradient is
 \[
 \boxed{
 \begin{aligned}
-\partial_{D_1}d_\infty&=\frac{2\mathcal R_Rz}{D_1^2S^2},&
+\partial_{D_1}d_\infty&=\frac{2\mathcal R_Rw_1}{D_1^2S^2},&
 \partial_{D_2}d_\infty&=\frac{2\mathcal R_R(1/2-w_1)}{D_2^2S^2},\\
 \partial_{D_3}d_\infty&=-\frac{\mathcal R_L}{D_3^2S^2},&
 \partial_{w_1}d_\infty&=\frac{2\mathcal R_R(1/D_2-1/D_1)}{S^2},\\
@@ -3298,9 +3298,9 @@ The shifted first-pair contour has relative remainder ratios
 \]
 for the first and second density derivatives of \(X\), respectively. The late \(Z\)-contour gives
 \[
-\mathscr K_{85}<0.052172,
+\mathcal R_{85}<0.052172,
 \qquad
-\mathscr K_{95}<0.018871.
+\mathcal R_{95}<0.018871.
 \]
 All four ratios are strictly below one. They close the first-pole estimates for
 \(f_X'<0<f_X''\) on \([0.100,\infty)\) and the score signs
