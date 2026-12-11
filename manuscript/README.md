@@ -107,7 +107,7 @@ The proof-closure revision reuses the existing six-dimensional-box, exact-one, a
 - Exact-source local LaTeX compilation: PASS. Main manuscript 20 pages; Supplementary Material 36 pages. All three Git blob fingerprints match the PR source commit. Both documents have zero LaTeX errors and zero unresolved references/citations. The S18 proof now bounds total zero multiplicity, closing the simplicity/tangency step. S5, S18--S19, and main Theorem 8.2 were visually inspected. The exact build manifest records source hashes, environment, PDF hashes, page counts, and warning locations.
 - Remaining submission work: obtain independent review of the integrated proof chain. Historical runtime details for the older late-pair and late-triple runs remain absent; the finite-three replay has a complete current environment record.
 
-PR #34 carries the current proof-closure revision. Earlier PRs remain untouched.
+The proof-closure revision is merged into main; this README tracks the current Journal of Statistical Physics manuscript and its companion Supplementary Material.
 
 
 ## Historical frozen JPA submission package (2026-12-08)
