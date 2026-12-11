@@ -23,7 +23,7 @@ Supplement & Main-text connection & Contents \\
 \midrule
 S1--S2 & Sections 2--4 & Half-interval spectra, Green function, Wronskian normalization, and exact response factorization. \\
 S3--S7 & Sections 4--6 & Curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations. \\
-S8 & Section 6 & Full six-dimensional Q1 robustness certificate. \\
+S8 & Section 6 & Full six-dimensional robustness certificate. \\
 S9--S11 & Sections 9--11 & Finite three-crossing benchmark, late pair, and late triple constructions. \\
 S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation theorem. \\
 S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
@@ -31,6 +31,7 @@ S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensi
 S18 & Section 8 & Certified one-dimensional right-wall reactivity slice and one--two crossing transition. \\
 S18.1 & Section 8 & Uniform extension to an independent two-wall Robin parameter rectangle. \\
 S19 & Entire article & Summary of the numerical verification underlying the main results. \\
+S19.1 & Section 13 & Finite-three benchmark sensitivities and physical parameter response. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -314,19 +315,19 @@ This expression is the direct right-wall resolvent transfer used to verify the i
 
 Define \(h_X=F_X'/F_X\), \(h_T=F_T'/F_T\), \(\alpha=c-a\), and \(\beta=b-c\), and set
 \[
-\Delta=h_X'-h_T',\qquad
+\Delta_{\rm rev}=h_X'-h_T',\qquad
 R_T=(\log(h_T-\alpha))'',\qquad
 R_X=-(\log(h_X+\beta))''.
 \]
 Then
 \[
-(\log r)''=-\Delta+\mathcal R,\qquad
-\mathcal R=R_T+R_X.
+(\log \rho)''=-\Delta+\mathscr K,\qquad
+\mathscr K=R_T+R_X.
 \]
 The sign certificate is
 \[
-\Delta(t)>0\quad(t>0),\qquad
-\mathcal R(t)<0\quad(0<t<t_\star).
+\Delta_{\rm rev}(t)>0\quad(t>0),\qquad
+\mathscr K(t)<0\quad(0<t<t_\star).
 \]
 
 For the T component, set
@@ -367,11 +368,11 @@ The following adjacent intervals cover the final-curvature component.
 \toprule
 Interval & Method & Certified bound\\
 \midrule
-\((0,1/6400]\) & All-order optical-origin estimate & \(\mathcal R<-798.56\)\\
-\([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathcal R<-256.1658530\)\\
-\([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathcal R<-445.3382252\)\\
-\([1/256,1225/20449]\) & 778-box CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
-\([1225/20449,t_\star)\) & 450-panel T-shape cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
+\((0,1/6400]\) & All-order optical-origin estimate & \(\mathscr K<-798.56\)\\
+\([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathscr K<-256.1658530\)\\
+\([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathscr K<-445.3382252\)\\
+\([1/256,1225/20449]\) & 778-box interval cover of the CDF-moment total-curvature expression & \(\mathscr K\le-224.7363716441\ldots\)\\
+\([1225/20449,t_\star)\) & 450 time panels for the transformed-response curvature and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -457,7 +458,7 @@ and middle-time score estimates are retained in
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
 
-The independent certificate for \(\Delta=h_X'-h_T'\) covers the entire positive half-line as follows:
+The independent certificate for \(\Delta_{\rm rev}=h_X'-h_T'\) covers the entire positive half-line as follows:
 \[
 \begin{array}{c|l}
 (0,10^{-4}] & \Delta\ge 0.0743758968884562/t^3\\
@@ -643,7 +644,7 @@ h_T(t)-h_X(t)
 Combining these identities gives the exact weighted representation
 \[
 \boxed{
-\Delta(t)=h_X'(t)-h_T'(t)
+\Delta_{\rm rev}(t)=h_X'(t)-h_T'(t)
 =\int_0^tw_t(u)B_t(u)\,du,
 }
 \]
@@ -660,7 +661,7 @@ B_t(u)\ge\psi_X'(u)\quad(0<u<u_\psi).
 Fix \(t\ge2\varepsilon\). Because \(u_\psi<\varepsilon\), the only potentially negative contribution is on \((0,u_\psi)\). Retaining the positive interval \([\varepsilon,2\varepsilon]\) and discarding the other nonnegative parts gives
 \[
 \begin{aligned}
-\Delta(t)\ge{}&
+\Delta_{\rm rev}(t)\ge{}&
 \int_\varepsilon^{2\varepsilon}w_t(u)B_t(u)\,du
 +\int_0^{u_\psi}w_t(u)\psi_X'(u)\,du\\
 \ge{}&w_t(\varepsilon)
@@ -710,7 +711,7 @@ whereas the magnitude of the negative term is bounded above by
 Substitution into the preceding weighted inequality proves
 \[
 \boxed{
-\Delta(t)\ge\frac{f_Z(t)}{F_T(t)}\mathcal D(\varepsilon),
+\Delta_{\rm rev}(t)\ge\frac{f_Z(t)}{F_T(t)}\mathcal D(\varepsilon),
 \qquad t\ge2\varepsilon,
 }
 \]
@@ -728,11 +729,11 @@ At \(\varepsilon=0.035\), the interval certificate gives
 \[
 \boxed{\mathcal D(0.035)>16.6704063459>0.}
 \]
-Hence \(\Delta(t)>0\) on the entire late-time half-line \(t\ge0.070\).
+Hence \(\Delta_{\rm rev}(t)>0\) on the entire late-time half-line \(t\ge0.070\).
 
 The finite-interval panels have the following certified lower margins:
 \[
-\begin{array}{c|r|r}
+\begin{array}{c|\rho|\rho}
 \text{time interval}&\text{accepted panels}&
 \text{minimum certified lower bound for }\Delta\\
 \hline
@@ -747,11 +748,11 @@ All 561 panels pass, with no unresolved boxes. The first and third covers requir
 
 The proof follows this sequence:
 \begin{enumerate}
-\item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by DRHR convolution closure, and hence \(h_X'\le0\).
-\item The analytic-origin estimate and three interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
-\item The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
-\item The identity \((\log r)''=-\Delta+\mathcal R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
-\item Strict log-concavity limits the equation \(r=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
+\item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by convolution closure for distributions with log-concave CDFs, and hence \(h_X'\le0\).
+\item The analytic-origin estimate and three interval covers establish \(\Delta_{\rm rev}=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
+\item The optical-origin estimate, two short-time optical/interval overlap estimates, the 778-box interval cover of the CDF-moment total-curvature expression, and the 450 time panels for the transformed-response curvature establish \(\mathscr K<0\) throughout \(0<t<t_\star\).
+\item The identity \((\log \rho)''=-\Delta+\mathscr K\) therefore proves strict log-concavity of \(\rho\) on its positive interval. The short-time optical asymptotics give \(\rho(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(\rho(t_\star)=0\).
+\item Strict log-concavity limits the equation \(\rho=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
 \end{enumerate}
 
 \section{Exact one-crossing refinement and first-mode tail sign}
@@ -759,16 +760,16 @@ The proof follows this sequence:
 
 For this benchmark, the total resistance of each branch, including its Robin wall resistance, is
 \[
-\mathcal Q_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
+\mathcal R_L=\frac1\kappa+\frac{w_1}{D_1}+\frac{w_2}{D_2}
 =\frac34,\qquad
-\mathcal Q_R=\frac1\kappa+\frac{w_3}{D_3}
+\mathcal R_R=\frac1\kappa+\frac{w_3}{D_3}
 =\frac34.
 \]
 The zero-frequency boundary resolvent then gives
 \[
-A_L(\infty)=\frac{\mathcal Q_R}{\mathcal Q_L+\mathcal Q_R}
+A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R}
 =\frac12,\qquad
-A_R(\infty)=\frac{\mathcal Q_L}{\mathcal Q_L+\mathcal Q_R}
+A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}
 =\frac12.
 \]
 In particular, \(\gamma=1\) and \(\Delta_{\rm cap}(\infty)=0\).
@@ -845,24 +846,24 @@ The weighted-average argument in the main text establishes uniqueness and simpli
 
 The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
 
-\section{Six-dimensional Q1 robustness certificate}
+\section{Six-dimensional robustness certificate}
 \label{supp:six-dimensional-box}
 \label{supp:q1-certificate}
 
 \subsection{Parameter box and uniform spectral data}
 
-The Q1 robustness theorem is proved over the outward physical-coordinate enclosure
+The six-dimensional robustness theorem is proved over the outward physical-coordinate enclosure
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],&
 D_2&\in[0.249999999975,0.250000000025],\\
 D_3&\in[0.9999999999,1.0000000001],&
-z&\in[0.3787878787500000000,0.3787878788257575758],\\
+w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_L&\in[3.9999999996,4.0000000004],&
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-The layer widths are \(w_1=z\), \(w_2=1/2-z\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
+The layer widths are \(w_1=w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
 
 Uniform interval Newton enclosures for the first full and half-interval roots are
 \[
@@ -889,7 +890,7 @@ and therefore
 \[
 \boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
 \]
-The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal Q_1\).
+The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal B_6\).
 
 The tilted product for \(F_X\) is the law of \(X_c=\sum_{i\ge2}B_iE_i\), where \(\mathbb P(B_i=1)=1-\eta_i/\rho_i\) and \(E_i\) is exponential with rate \(\eta_i\). The Weyl laws give \(\eta_i/\rho_i\to(\ell_T/(\ell_X+\ell_T))^2<1\), so the activation probabilities are bounded below by a positive constant for all sufficiently large \(i\). The expected tail sum is finite because \(\sum_i(1-\eta_i/\rho_i)/\eta_i<\infty\), and its tail can be smaller than any prescribed positive number with positive probability. Conditioning on such a tail event, setting finitely many Bernoulli variables to zero, and retaining one activated exponential variable shows that the convolution density is strictly positive at every \(t>0\). Consequently \(F_X'(t)>0\) for every positive time.
 
@@ -901,7 +902,7 @@ P_L(t,\theta)=\frac{cM_X}{b}e^{-ct}
 \]
 where \(M_X>0\), \(F_X>0\), and \(F_X'>0\). Since \(b-c>0\),
 \[
-\boxed{P_L(t,\theta)>0\qquad(t>0,\ \theta\in\mathcal Q_1).}
+\boxed{P_L(t,\theta)>0\qquad(t>0,\ \theta\in\mathcal B_6).}
 \]
 
 \subsection{Log-concavity of the left tilted CDF}
@@ -927,19 +928,19 @@ Direct differentiation gives
 =-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
 {\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
 \]
-Thus each factor has a log-concave CDF. The DRHR class, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
+Thus each factor has a log-concave CDF. The class of distributions with log-concave CDFs, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
 \[
 h_X'(t,\theta)=(\log F_X(t,\theta))''\le0
-\qquad(t>0,\ \theta\in\mathcal Q_1).
+\qquad(t>0,\ \theta\in\mathcal B_6).
 \]
 
-\subsection{Continuous Q1 curvature cover}
+\subsection{Continuous six-dimensional box curvature cover}
 
 The curvature variable is
 \[
 g(t,\theta)=\log\frac{P_R(t,\theta)}{P_L(t,\theta)}.
 \]
-The Q1 proof combines five adjacent pieces.
+The six-dimensional proof combines five adjacent pieces.
 
 \paragraph{Optical origin.}
 On \(0<t\le3/2000\), the matched optical expansion gives
@@ -947,9 +948,9 @@ On \(0<t\le3/2000\), the matched optical expansion gives
 \Delta_{\rm rev}(t,\theta)>
 \frac{0.0743691697220919589}{t^3},
 \qquad
-\mathcal R(t,\theta)<-60.2563602162.
+\mathscr K(t,\theta)<-60.2563602162.
 \]
-Since \(g_{tt}=-\Delta_{\rm rev}+\mathcal R\), this proves \(g_{tt}<0\) on the origin interval.
+Since \(g_{tt}=-\Delta_{\rm rev}+\mathscr K\), this proves \(g_{tt}<0\) on the origin interval.
 
 \paragraph{Short-time compact interval.}
 The interval \([3/2000,1/40]\) is covered by 169 adjacent rational panels of width \(47/338000\). All 169 pass. The maximum outward upper bound for \(g_{tt}\) is
@@ -963,7 +964,7 @@ and the minimum outward lower bound for \(\Delta_{\rm rev}\) is
 The Gaussian contour uses 193 nodes, step \(1/24\), cutoff 8, 60-digit interval arithmetic, and a symmetric moment-error radius \(10^{-6}\). The alias-plus-tail estimate is below \(3.9264673549457468564\times10^{-8}\).
 
 \paragraph{Central response jet.}
-The finite modal block contains 46 continuous-Q1 eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
+The finite modal block contains 46 continuous-six-dimensional box eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
 \[
 P_L>2.9442039352643726,\qquad
 P_R>2.7492034775798521,
@@ -1080,7 +1081,7 @@ is increasing on \(0<\delta\le\delta_{\max}\); its maximum is attained at
 \boxed{
 g_{tt}<-617292249.5377<-6.1729\times10^8
 \qquad
-(0.10460\le t<t_*(\theta),\ \theta\in\mathcal Q_1).
+(0.10460\le t<t_*(\theta),\ \theta\in\mathcal B_6).
 }
 \tag{8.4}
 \]
@@ -1091,7 +1092,7 @@ logarithmic curvature of the positive left response.
 Together, the optical-origin, 169-panel, central, late compact, and threshold-neighbourhood pieces establish
 \[
 \boxed{g_{tt}(t,\theta)<0
-\qquad(0<t<t_*(\theta),\ \theta\in\mathcal Q_1).}
+\qquad(0<t<t_*(\theta),\ \theta\in\mathcal B_6).}
 \]
 
 \subsection{Reverse-hazard gap through t=1/4}
@@ -1100,7 +1101,7 @@ Define
 \[
 \Delta_{\rm rev}(t,\theta)=h_X'(t,\theta)-h_T'(t,\theta).
 \]
-The Q1 interval cover is the following adjacent partition:
+The six-dimensional interval cover is the following adjacent partition:
 \[
 \begin{array}{c|l|l}
 \text{time interval}&\text{method}&\text{certified result}\\
@@ -1118,7 +1119,7 @@ The Q1 interval cover is the following adjacent partition:
 The last two subcovers form a contiguous 960-panel rational ledger on \([1/40,1/4]\), with zero failed and zero unresolved panels. Its minimum outward lower bound is
 \[
 \boxed{
-\min_{\substack{t\in[1/40,1/4]\\\theta\in\mathcal Q_1}}
+\min_{\substack{t\in[1/40,1/4]\\\theta\in\mathcal B_6}}
 \underline{\Delta}_{\rm rev}
 =13.0535615320362788941955787741691598858794349>0.
 }
@@ -1126,7 +1127,7 @@ The last two subcovers form a contiguous 960-panel rational ledger on \([1/40,1/
 Since \(h_X'\le0\) and \(\Delta_{\rm rev}>0\), it follows that
 \[
 h_T'=h_X'-\Delta_{\rm rev}<0
-\qquad(0<t\le1/4,\ \theta\in\mathcal Q_1).
+\qquad(0<t\le1/4,\ \theta\in\mathcal B_6).
 \]
 The unique threshold then gives \(P_R>0\) before \(t_*\), \(P_R(t_*)=0\), and \(P_R<0\) from \(t_*\) to \(1/4\).
 
@@ -1139,7 +1140,7 @@ P_R(t,\theta)=\frac1{a_R(\theta)}
 \left(1-\frac{\lambda_n(\theta)}{\lambda_1(\theta)}\right)
 e^{-\lambda_n(\theta)t}.
 \]
-The Q1 modal intervals give
+The modal intervals over the six-dimensional box give
 \[
 \begin{aligned}
 \lambda_1&\in[5.8515341576842639419,5.8515341699949899283],\\
@@ -1186,7 +1187,7 @@ The resulting strict mode-dominance margin is
 \]
 The higher-mode-to-mode-2 ratios decrease for \(t\ge t_0\), so
 \[
-\boxed{P_R(t,\theta)<0\qquad(t\ge1/4,\ \theta\in\mathcal Q_1).}
+\boxed{P_R(t,\theta)<0\qquad(t\ge1/4,\ \theta\in\mathcal B_6).}
 \]
 Combining this with the monotonicity of \(h_T\) on \((0,1/4]\) gives the full sign pattern
 \[
@@ -1229,7 +1230,7 @@ The interval sign partition, together with the short-time estimate and the large
 \label{supp:late-pair}
 For
 \[
-z_*=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad h_*=\frac12-z_*,
+w_{2,*}=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad w_{1,*}=\frac12-w_{2,*},
 \quad (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),
 \]
 the critical reactivity is \(\kappa_*\simeq5.6973105367406523\), where \(d_\infty=c_1=0\) and \(c_2>0\). The first 120 eigenvalues are isolated by Sturm oscillation and interval bracketing. A reflected-path estimate proves the strict early left lead for \(0<t\le0.001\), while the compact-interval enclosure gives
@@ -1306,13 +1307,13 @@ applied first to \(\Delta_{\rm cap}\) and then to
 \(\mathcal P_2\Delta_{\rm cap}\). Thus there are at most two late physical
 zeros, including tangencies, for either sign of \(d_\infty\).
 
-The lower construction is explicit. On the static-tie path \(z=z_*\), the
+The lower construction is explicit. On the static-tie path \(z=w_{2,*}\), the
 interval endpoint estimates show that \(c_1\) changes sign as \(\kappa\)
 crosses \(\kappa_*\); hence every sufficiently small value
 \(c_1=-\varepsilon<0\) is attained. The static imbalance has a
 nonzero derivative transverse to this path:
 \[
-\left.\partial_{z_{\rm slow}}d_\infty\right|_{d_\infty=0}
+\left.\partial_{w_{2,\rm slow}}d_\infty\right|_{d_\infty=0}
 =-\frac{D_2^{-1}-D_1^{-1}}{\mathcal R_L+\mathcal R_R}\ne0,
 \]
 so a further arbitrarily small displacement sets \(d_\infty=-\delta<0\)
@@ -2467,7 +2468,7 @@ d_\infty=\frac{\mathcal R_R-\mathcal R_L}{S},
 \]
 where
 \[
-\mathcal R_L=\frac1{\kappa_L}+\frac z{D_1}+\frac{1/2-z}{D_2},
+\mathcal R_L=\frac1{\kappa_L}+\frac w_1{D_1}+\frac{1/2-w_1}{D_2},
 \qquad
 \mathcal R_R=\frac1{\kappa_R}+\frac1{2D_3}.
 \]
@@ -2476,9 +2477,9 @@ The full six-coordinate gradient is
 \boxed{
 \begin{aligned}
 \partial_{D_1}d_\infty&=\frac{2\mathcal R_Rz}{D_1^2S^2},&
-\partial_{D_2}d_\infty&=\frac{2\mathcal R_R(1/2-z)}{D_2^2S^2},\\
+\partial_{D_2}d_\infty&=\frac{2\mathcal R_R(1/2-w_1)}{D_2^2S^2},\\
 \partial_{D_3}d_\infty&=-\frac{\mathcal R_L}{D_3^2S^2},&
-\partial_zd_\infty&=\frac{2\mathcal R_R(1/D_2-1/D_1)}{S^2},\\
+\partial_{w_1}d_\infty&=\frac{2\mathcal R_R(1/D_2-1/D_1)}{S^2},\\
 \partial_{\kappa_L}d_\infty&=\frac{2\mathcal R_R}{\kappa_L^2S^2},&
 \partial_{\kappa_R}d_\infty&=-\frac{2\mathcal R_L}{\kappa_R^2S^2}.
 \end{aligned}}
@@ -2492,7 +2493,7 @@ At the equal-resistance benchmark, this gives the verified normal vector
 }
 \]
 The exact nonlinear normal coordinate \(\nu=d_\infty\) can be used with
-\(\xi=(D_1,D_2,D_3,z,\kappa_L)\). Solving for the right reactivity gives
+\(\xi=(D_1,D_2,D_3,w_1,\kappa_L)\). Solving for the right reactivity gives
 \[
 \boxed{
 \kappa_R(\xi,\nu)=
@@ -2508,7 +2509,7 @@ whenever the denominator is positive. At \(\nu=0\), this parameterizes the five-
 \nabla_\xi\kappa_R=
 \left(\frac8{825},\frac{1024}{33},-8,\frac{1584}{25},1\right),
 \]
-in the coordinate order \((D_1,D_2,D_3,z,\kappa_L)\).
+in the coordinate order \((D_1,D_2,D_3,w_1,\kappa_L)\).
 
 If the first spectral coefficient and eigenvalue have expansions
 \[
@@ -2531,7 +2532,7 @@ The leading logarithmic term is the path-independent normal-coordinate law; the 
 \section{Principal eigenvalue and physical spectral sensitivities}
 \label{supp:spectral-sensitivity}
 
-For fixed interface position \(z\), the Robin operator is associated with the affine quadratic form
+For fixed interface position \(w_1\), the Robin operator is associated with the affine quadratic form
 \[
 q_\theta[u,v]
 =\sum_{i=1}^3D_i\int_{I_i}u'v'\,dx
@@ -2561,7 +2562,7 @@ D^2\lambda_1[v,v]
 \le0.
 }
 \]
-Thus the principal decay rate increases in each of the five affine form parameters and is jointly concave in them at fixed \(z\).
+Thus the principal decay rate increases in each of the five affine form parameters and is jointly concave in them at fixed \(w_1\).
 
 For the physical capture difference, write
 \[
@@ -2613,29 +2614,29 @@ Consequently, every simple physical crossing has the exact parameter derivative
 
 For the moving interface, let
 \[
-J_u(z)=D_1u'(z-)=D_2u'(z+)
+J_u(w_1)=D_1u'(w_1-)=D_2u'(w_1+)
 \]
 be the continuous transmission flux. The independently checked shape formula is
 \[
 \boxed{
-\partial_z\lambda_n
-=\left(\frac1{D_2}-\frac1{D_1}\right)J_{\phi_n}(z)^2.
+\partial_{w_1}\lambda_n
+=\left(\frac1{D_2}-\frac1{D_1}\right)J_{\phi_n}(w_1)^2.
 }
 \]
 The same flux convention gives the resolvent and heat-kernel variations
 \[
-\partial_zG_\theta(s;x,y)
+\partial_{w_1}G_\theta(s;x,y)
 =-\left(\frac1{D_2}-\frac1{D_1}\right)
-J_{G_\theta(s;x,\cdot)}(z)J_{G_\theta(s;\cdot,y)}(z),
+J_{G_\theta(s;x,\cdot)}(w_1)J_{G_\theta(s;\cdot,y)}(w_1),
 \]
 and
 \[
 \boxed{
-\partial_zK_\theta(t;x,y)
+\partial_{w_1}K_\theta(t;x,y)
 =-\left(\frac1{D_2}-\frac1{D_1}\right)
 \int_0^t
-J_{K_\theta(t-s;x,\cdot)}(z)
-J_{K_\theta(s;\cdot,y)}(z)\,ds.
+J_{K_\theta(t-s;x,\cdot)}(w_1)
+J_{K_\theta(s;\cdot,y)}(w_1)\,ds.
 }
 \]
 For a layer diffusivity,
@@ -2662,7 +2663,7 @@ where \(V_v\) denotes the form perturbation associated with the bilinear form ab
 
 Integrating the boundary flux gives the corresponding exact derivatives of \(A_L,A_R\). The interface derivative is expressed through the common flux, rather than a single one-sided derivative trace.
 
-The Duhamel formulas are signed response identities, giving exact parameter derivatives for \(D_1,D_2,D_3,z\). These derivatives provide the quantitative sensitivity description of the material and interface coordinates.
+The Duhamel formulas are signed response identities, giving exact parameter derivatives for \(D_1,D_2,D_3,w_1\). These derivatives provide the quantitative sensitivity description of the material and interface coordinates.
 
 \subsection{Status of the six-coordinate continuation}
 
@@ -2729,7 +2730,7 @@ D(t)=f_X(t)+\beta F_X(t)=F_X(t)(h_X(t)+\beta).
 \]
 The exact first-mode factorization is
 \[
-r_{\kappa_R}(t)=C_{\kappa_R}\frac{N(t)}{D(t)},
+\rho_{\kappa_R}(t)=C_{\kappa_R}\frac{N(t)}{D(t)},
 \qquad C_{\kappa_R}>0.
 \]
 The denominator certificate gives \(D(t)>0\). The reused independent-wall certificate on
@@ -2743,7 +2744,7 @@ The signed-response endpoint certificate gives
 N(0.106)\in
 [-0.0221786623273409555,\,-0.0221786623261300688]<0
 \]
-uniformly in \(\kappa_R\). Since \(N=F_T(h_T-\alpha)\), the strict decrease of \(h_T\) shows that \(N\) has exactly one positive zero \(t_\star<0.106\). Thus \(r_{\kappa_R}\) is positive on \((0,t_\star)\) and negative for \(t>t_\star\).
+uniformly in \(\kappa_R\). Since \(N=F_T(h_T-\alpha)\), the strict decrease of \(h_T\) shows that \(N\) has exactly one positive zero \(t_\star<0.106\). Thus \(\rho_{\kappa_R}\) is positive on \((0,t_\star)\) and negative for \(t>t_\star\).
 
 For \(0<t\le0.0015\), we derive the endpoint estimates from the uniform saddle bounds in Supplementary Section~\ref{supp:two-wall-box}. For \(W\in\{X,T\}\), write
 \[
@@ -2803,19 +2804,19 @@ because
 Consequently,
 \[
 \begin{aligned}
-(\log r_{\kappa_R})'
+(\log \rho_{\kappa_R})'
 &=h_T-h_X+\frac{h_T'}{h_T-\alpha}
 -\frac{h_X'}{h_X+\beta}\\
 &>\frac{0.037}{t^2}-412-\frac{0.128}{0.06t}>0.
 \end{aligned}
 \]
-Thus \(r_{\kappa_R}\) increases strictly from zero at the origin.
+Thus \(\rho_{\kappa_R}\) increases strictly from zero at the origin.
 
 On \([0.0015,0.106]\), the outward-rounded contour calculation covers 715 contiguous time panels in 12 blocks, using degree-six time Taylor enclosures and the full \(\kappa_R\) interval in the transfer factors. For
 \[
 Q(t)=N'(t)D(t)-N(t)D'(t),
 \qquad
-r_{\kappa_R}'(t)=C_{\kappa_R}\frac{Q(t)}{D(t)^2},
+\rho_{\kappa_R}'(t)=C_{\kappa_R}\frac{Q(t)}{D(t)^2},
 \]
 the certificate establishes
 \[
@@ -2829,7 +2830,7 @@ The minimum outward-rounded shape margin is
 \[
 \boxed{M_{\min}>0.7787680745828568.}
 \]
-Together with \(N(0.106)<0\) and the monotonicity of \(h_T\), this proves that \(r_{\kappa_R}\) has exactly one positive lobe and one nondegenerate maximum.
+Together with \(N(0.106)<0\) and the monotonicity of \(h_T\), this proves that \(\rho_{\kappa_R}\) has exactly one positive lobe and one nondegenerate maximum.
 
 \subsection*{At most two physical crossings}
 
@@ -2843,9 +2844,9 @@ where \(\lambda_1\) is the first full eigenvalue. The exact first-mode identity 
 \frac{d}{dt}\left(e^{\lambda_1t}\Delta_{\rm cap}(t)\right)
 =\lambda_1e^{\lambda_1t}(\mathscr G_L-\mathscr G_R),
 \qquad
-(\mathscr G_L-\mathscr G_R)'=\mathscr G_L'(1-r_{\kappa_R}).
+(\mathscr G_L-\mathscr G_R)'=\mathscr G_L'(1-\rho_{\kappa_R}).
 \]
-The denominator certificate gives \(\mathscr G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(r_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
+The denominator certificate gives \(\mathscr G_L'>0\). The filtered ratio increases strictly from zero to its unique nondegenerate maximum and then decreases strictly to zero at \(t_\star\), remaining negative afterwards. Hence the level equation \(\rho_{\kappa_R}=1\) has at most two positive-time roots counted with multiplicity: two simple roots when the maximum exceeds one, one double root when the maximum equals one, and no roots when the maximum is below one.
 
 Set
 \[
@@ -2855,9 +2856,9 @@ H(t)=\mathscr G_L(t)-\mathscr G_R(t).
 The first-mode identities give
 \[
 F'(t)=\lambda_1e^{\lambda_1t}H(t),\qquad
-H'(t)=\mathscr G_L'(t)(1-r_{\kappa_R}(t)).
+H'(t)=\mathscr G_L'(t)(1-\rho_{\kappa_R}(t)).
 \]
-Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(\mathscr G_L'>0\), these are zeros of \(1-r_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(r_{\kappa_R}=1\) therefore yields
+Since \(\Delta_{\rm cap}(0)=0\) and \(H(0)=0\), we also have \(F(0)=F'(0)=0\). Suppose that the positive-time zeros of \(\Delta_{\rm cap}\) have total multiplicity \(m\), counting any finite selection if necessary. Multiplication by the nonvanishing exponential preserves their multiplicities. Generalized Rolle, applied to \(F\) together with its double zero at the origin, gives at least \(m\) positive zeros of \(F'\), hence of \(H\), counted with multiplicity. Applying generalized Rolle to these zeros of \(H\), together with \(H(0)=0\), gives at least \(m\) positive zeros of \(H'\). Since \(\mathscr G_L'>0\), these are zeros of \(1-\rho_{\kappa_R}\), counted with multiplicity. The two-root multiplicity bound for \(\rho_{\kappa_R}=1\) therefore yields
 \[
 \boxed{
 \sum_{t>0:\,\Delta_{\rm cap}(t;\kappa_R)=0}
@@ -3285,9 +3286,9 @@ The shifted first-pair contour has relative remainder ratios
 \]
 for the first and second density derivatives of \(X\), respectively. The late \(Z\)-contour gives
 \[
-\mathcal R_{85}<0.052172,
+\mathscr K_{85}<0.052172,
 \qquad
-\mathcal R_{95}<0.018871.
+\mathscr K_{95}<0.018871.
 \]
 All four ratios are strictly below one. They close the first-pole estimates for
 \(f_X'<0<f_X''\) on \([0.100,\infty)\) and the score signs
@@ -3310,7 +3311,7 @@ h_T'(t)<h_X'(t)
 \]
 
 \paragraph{Independent MPFI provenance.}
-The numerical replay is a C++17 implementation using MPFI 1.5.4,
+The numerical replay is a C++17 implementation using the Multiple Precision Interval Arithmetic (MPFI) library, version 1.5.4,
 MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The directed-endpoint-output build completed with exit status zero in 43.50 seconds on the recorded Linux environment. The compressed C++ source and native output, build command, environment, checksums, and machine-readable manifest are archived at
 \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
 Printed lower endpoints are rounded toward \(-\infty\), and printed upper endpoints toward \(+\infty\). All interval enclosures were evaluated with MPFI 1.5.4, MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision.
@@ -3331,9 +3332,9 @@ Result & Verification method & Conclusion\\
 Exact-one benchmark
 & Half-interval spectrum and interval root isolation
 & One simple crossing\\
-Q1 crossing bound
+Six-dimensional crossing bound
 & Six-parameter curvature and endpoint bounds
-& At most two crossings in \(\mathcal Q_1\)\\
+& At most two crossings in \(\mathcal B_6\)\\
 Finite three-crossing benchmark
 & Sturm-indexed spectrum and interval sign partition
 & Three simple crossings\\
@@ -3362,7 +3363,7 @@ Independent two-wall box (S18.1)
 \end{tabular}
 \end{center}
 
-The detailed derivations and certificates are given in Sections S1--S18.1.
+The detailed derivations and certificates are given in Sections S1--S19.1.
 
 \subsection{Finite-three benchmark: numerical physical sensitivities}
 \label{supp:finite-three-sensitivity}
@@ -3370,7 +3371,7 @@ The detailed derivations and certificates are given in Sections S1--S18.1.
 This section records the numerical parameter-response data underlying the finite-three-crossing Discussion subsection of the main article. The benchmark is
 \[
 (D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
-z=0.0868,\qquad \kappa_L=\kappa_R=6.5,
+w_1=0.0868,\qquad \kappa_L=\kappa_R=6.5,
 \]
 with \(x_0=1/2\). The eigenproblem is solved by the three-layer transfer matrix with left normalization \(y_n(0)=1\), \(D_1y_n'(0)=\kappa_L\). The piecewise \(L^2\) norm is evaluated analytically in each layer. We reconstruct
 \[
@@ -3404,7 +3405,7 @@ For \(Q\in\{\mathcal C,\Phi_L\}\), define \(E_{Q,\theta_j}=\partial\log Q/\parti
 D_1 & 0.00040463&0.00019082&0.00001206&0.00042059&0.00019238&0.00010706\\
 D_2 & 1.107903&0.381870&0.018176&1.399074&0.621394&0.384542\\
 D_3 & 1.190275&0.388334&0.019546&-1.452180&-0.648314&-0.385082\\
-z & 0.306138&0.130022&0.008291&0.318210&0.132172&0.080692\\
+w_1 & 0.306138&0.130022&0.008291&0.318210&0.132172&0.080692\\
 \kappa_L & 0.380484&0.232130&0.014584&0.395487&0.232639&0.118847\\
 \kappa_R & 0.325112&0.200205&0.014384&-0.325112&-0.201286&-0.118610
 \end{array}
@@ -3428,7 +3429,7 @@ For \(E_{t_i,\theta_j}=\partial\log t_i/\partial\log\theta_j\), the smaller cent
 D_1&0.00923962&-0.02412833&0.32773025\\
 D_2&26.39543781&-77.89870247&1174.72509805\\
 D_3&-28.08953237&81.25512837&-1177.58242581\\
-z&7.14833150&-16.56889050&246.55797178\\
+w_1&7.14833150&-16.56889050&246.55797178\\
 \kappa_L&4.68676467&-29.07545551&364.55643185\\
 \kappa_R&-4.00191130&24.74315883&-363.02692680
 \end{array}
