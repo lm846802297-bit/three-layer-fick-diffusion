@@ -23,7 +23,7 @@ Supplement & Main-text connection & Contents \\
 \midrule
 S1--S2 & Sections 2--4 & Half-interval spectra, Green function, Wronskian normalization, and exact response factorization. \\
 S3--S7 & Sections 4--6 & Curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations. \\
-S8 & Section 6 & Full six-dimensional Q1 robustness certificate. \\
+S8 & Section 6 & Full six-dimensional parameter-box robustness certificate. \\
 S9--S11 & Sections 9--11 & Finite three-crossing benchmark, late pair, and late triple constructions. \\
 S12 & Section 2, Theorem 2.2 & Full proof of the general spectral-cancellation theorem. \\
 S13 & Section 12, Theorem 12.1 & Uniform two-layer obstruction and three-layer minimality. \\
@@ -31,6 +31,7 @@ S14--S17 & Sections 8, 12--13 & Physical versus auxiliary zeros, parameter sensi
 S18 & Section 8 & Certified one-dimensional right-wall reactivity slice and one--two crossing transition. \\
 S18.1 & Section 8 & Uniform extension to an independent two-wall Robin parameter rectangle. \\
 S19 & Entire article & Summary of the numerical verification underlying the main results. \\
+S19.1 & Section 13 & Finite-three benchmark parameter sensitivities. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -370,13 +371,13 @@ Interval & Method & Certified bound\\
 \((0,1/6400]\) & All-order optical-origin estimate & \(\mathcal R<-798.56\)\\
 \([1/6400,49/30976]\) & Signed optical endpoint comparison & \(\mathcal R<-256.1658530\)\\
 \([49/30976,1/256]\) & Mixed optical/contour comparison & \(\mathcal R<-445.3382252\)\\
-\([1/256,1225/20449]\) & 778-box CDF total-curvature cover & \(\mathcal R\le-224.7363716441\ldots\)\\
-\([1225/20449,t_\star)\) & 450-panel T-shape cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
+\([1/256,1225/20449]\) & 778-cell interval cover of the CDF total-curvature numerator & \(\mathcal R\le-224.7363716441\ldots\)\\
+\([1225/20449,t_\star)\) & 450-panel transformed-response curvature cover and analytic X-component & \(H_2>2432.01686,\ \Xi_T>518.16577,\ R_X<0\)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-All 778 boxes pass. The common saddle parameter is
+All 778 interval cells pass. The common saddle parameter is
 \[
 u_T=\frac{1}{4\sqrt t},\qquad u_X=\frac{7}{11}u_T.
 \]
@@ -386,7 +387,7 @@ u_X=\frac{13}{20}
 \quad\Longleftrightarrow\quad
 t=\frac{1225}{20449}.
 \]
-The 450-panel T-only calculation covers \(u_T\in[0.772912011\ldots,1.021428572\ldots]\), which lies within the same validity domain. Both mean-value inequalities hold on every panel. At the upper endpoint of the threshold bracket,
+The 450-panel transformed-response-only calculation covers \(u_T\in[0.772912011\ldots,1.021428572\ldots]\), which lies within the same validity domain. Both mean-value inequalities hold on every panel. At the upper endpoint of the threshold bracket,
 \[
 A_T>61.1017112.
 \]
@@ -449,10 +450,10 @@ R_X(t)=-(\log(h_X(t)+\beta))''<0,
 The interval in the final row of the ledger begins at
 \(1225/20449>0.0231\), so (4.2) supplies the X-component sign throughout
 that row. The score bounds are retained in
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPRIME_LATE_INTERVAL_CERTIFICATE.md}{the late-time score certificate}; the short-
+the late-time score certificate; the short-
 and middle-time score estimates are retained in
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_THIRD_CUMULANT_SHORT_TIME_ANALYTIC.md}{the short-time analytic certificate} and
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_SCORE_QPP_MIDDLE_INTERVAL_CERTIFICATE.md}{the middle-time interval certificate}.
+the short-time analytic certificate and
+the middle-time interval certificate.
 
 \section{Reverse-hazard gap}
 \label{supp:reverse-hazard}
@@ -747,9 +748,9 @@ All 561 panels pass, with no unresolved boxes. The first and third covers requir
 
 The proof follows this sequence:
 \begin{enumerate}
-\item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by DRHR convolution closure, and hence \(h_X'\le0\).
+\item The half-interval min--max comparison \(\lambda_{i+1}\le R_i\) identifies \(K\) as the Laplace transform of a probability measure. The CDF \(F_X\) of its exponential tilt is log-concave by convolution closure for distributions with log-concave CDFs, and hence \(h_X'\le0\).
 \item The analytic-origin estimate and three interval covers establish \(\Delta=h_X'-h_T'>0\) through \(t=0.070\). The late-time scalar comparison extends this inequality to \(t\ge0.070\), using the finite ordering \(R_2<L_2<R_3<L_3\), the positive first two residues, and the certified Gaussian tail. It follows that \(h_T'=h_X'-\Delta<0\), so \(h_T\) has the unique threshold \(t_\star\).
-\item The optical-origin estimate, two optical bridges, the 778-box total-curvature cover, and the 450-panel T-shape cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
+\item The optical-origin estimate, two short-time optical-overlap estimates, the 778-cell interval cover of the total-curvature numerator, and the 450-panel transformed-response curvature cover establish \(\mathcal R<0\) throughout \(0<t<t_\star\).
 \item The identity \((\log r)''=-\Delta+\mathcal R\) therefore proves strict log-concavity of \(r\) on its positive interval. The short-time optical asymptotics give \(r(0+)=0\), and \(h_T(t_\star)=\alpha\) gives \(r(t_\star)=0\).
 \item Strict log-concavity limits the equation \(r=\gamma\) to at most two solutions; two applications of Rolle's theorem transfer this bound to the physical capture difference. In the equal-resistance benchmark, \(\gamma=1\), and the weighted-average identity for \(S=G_R/G_L\) gives a unique upward crossing of \(S=1\). The positive first-mode coefficient \(c_1\) fixes the late-time sign of \(e^{\lambda_1t}\Delta_{\rm cap}\), completing the proof of exactly one simple physical crossing.
 \end{enumerate}
@@ -843,26 +844,26 @@ The weighted-average argument in the main text establishes uniqueness and simpli
 \section{Interval arithmetic and moment support}
 \label{supp:interval-method}
 
-The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the T-only bridge uses the stated interval for \(u_T\).
+The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8, and an outward-rounded raw-moment error radius of \(1.3\times10^{-10}\). Its logarithmic transfer term is \(-\log(1+r_3e_3)\). The direct total-curvature cover spans \(13/20\le u_X\le u_T\le4\), while the transformed-response bridge uses the stated interval for \(u_T\).
 
-\section{Six-dimensional Q1 robustness certificate}
+\section{Six-dimensional parameter-box robustness certificate}
 \label{supp:six-dimensional-box}
 \label{supp:q1-certificate}
 
 \subsection{Parameter box and uniform spectral data}
 
-The Q1 robustness theorem is proved over the outward physical-coordinate enclosure
+The robustness theorem on the six-dimensional parameter box is proved over the outward physical-coordinate enclosure
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],&
 D_2&\in[0.249999999975,0.250000000025],\\
 D_3&\in[0.9999999999,1.0000000001],&
-z&\in[0.3787878787500000000,0.3787878788257575758],\\
+w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_L&\in[3.9999999996,4.0000000004],&
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-The layer widths are \(w_1=z\), \(w_2=1/2-z\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text.
+The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text. We denote the Cartesian product of the six intervals above by \(\mathcal B_6\).
 
 Uniform interval Newton enclosures for the first full and half-interval roots are
 \[
@@ -889,7 +890,7 @@ and therefore
 \[
 \boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
 \]
-The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal Q_1\).
+The optical asymptotics imply \(r(0+,\theta)=0\) uniformly on \(\mathcal B_6\).
 
 The tilted product for \(F_X\) is the law of \(X_c=\sum_{i\ge2}B_iE_i\), where \(\mathbb P(B_i=1)=1-\eta_i/\rho_i\) and \(E_i\) is exponential with rate \(\eta_i\). The Weyl laws give \(\eta_i/\rho_i\to(\ell_T/(\ell_X+\ell_T))^2<1\), so the activation probabilities are bounded below by a positive constant for all sufficiently large \(i\). The expected tail sum is finite because \(\sum_i(1-\eta_i/\rho_i)/\eta_i<\infty\), and its tail can be smaller than any prescribed positive number with positive probability. Conditioning on such a tail event, setting finitely many Bernoulli variables to zero, and retaining one activated exponential variable shows that the convolution density is strictly positive at every \(t>0\). Consequently \(F_X'(t)>0\) for every positive time.
 
@@ -901,7 +902,7 @@ P_L(t,\theta)=\frac{cM_X}{b}e^{-ct}
 \]
 where \(M_X>0\), \(F_X>0\), and \(F_X'>0\). Since \(b-c>0\),
 \[
-\boxed{P_L(t,\theta)>0\qquad(t>0,\ \theta\in\mathcal Q_1).}
+\boxed{P_L(t,\theta)>0\qquad(t>0,\ \theta\in\mathcal B_6).}
 \]
 
 \subsection{Log-concavity of the left tilted CDF}
@@ -927,19 +928,19 @@ Direct differentiation gives
 =-\frac{\eta_i^2(1-\eta_i/\rho_i)e^{-\eta_i t}}
 {\left[1-(1-\eta_i/\rho_i)e^{-\eta_i t}\right]^2}\le0.
 \]
-Thus each factor has a log-concave CDF. The DRHR class, equivalently the class of distributions with log-concave CDF, is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
+Thus each factor has a log-concave CDF. The class of distributions with log-concave CDFs is closed under convolution; see Proposition F.9 of Marshall and Olkin (2007). Finite convolutions are therefore log-concave. Their weak limit is the tilted spectral law defining \(F_X\); the limiting CDF is continuous on \(t>0\), so the log-concavity inequality passes to the limit. Consequently,
 \[
 h_X'(t,\theta)=(\log F_X(t,\theta))''\le0
-\qquad(t>0,\ \theta\in\mathcal Q_1).
+\qquad(t>0,\ \theta\in\mathcal B_6).
 \]
 
-\subsection{Continuous Q1 curvature cover}
+\subsection{Continuous six-dimensional parameter box curvature cover}
 
 The curvature variable is
 \[
 g(t,\theta)=\log\frac{P_R(t,\theta)}{P_L(t,\theta)}.
 \]
-The Q1 proof combines five adjacent pieces.
+The six-dimensional parameter box proof combines five adjacent pieces.
 
 \paragraph{Optical origin.}
 On \(0<t\le3/2000\), the matched optical expansion gives
@@ -963,7 +964,7 @@ and the minimum outward lower bound for \(\Delta_{\rm rev}\) is
 The Gaussian contour uses 193 nodes, step \(1/24\), cutoff 8, 60-digit interval arithmetic, and a symmetric moment-error radius \(10^{-6}\). The alias-plus-tail estimate is below \(3.9264673549457468564\times10^{-8}\).
 
 \paragraph{Central response jet.}
-The finite modal block contains 46 continuous-Q1 eigenvalue branches, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
+The finite modal block contains 46 eigenvalue branches varying continuously over the six-dimensional parameter box, 552 modal-amplitude derivative intervals, and 276 eigenvalue derivative intervals. An independent 90-digit calculation checks 126 derivatives at modes \(1,2,3,4,5,23,46\); each lies in its certified interval. The response jet uses 64 time panels on \([0.025,0.070]\) and gives
 \[
 P_L>2.9442039352643726,\qquad
 P_R>2.7492034775798521,
@@ -1080,7 +1081,7 @@ is increasing on \(0<\delta\le\delta_{\max}\); its maximum is attained at
 \boxed{
 g_{tt}<-617292249.5377<-6.1729\times10^8
 \qquad
-(0.10460\le t<t_*(\theta),\ \theta\in\mathcal Q_1).
+(0.10460\le t<t_*(\theta),\ \theta\in\mathcal B_6).
 }
 \tag{8.4}
 \]
@@ -1091,7 +1092,7 @@ logarithmic curvature of the positive left response.
 Together, the optical-origin, 169-panel, central, late compact, and threshold-neighbourhood pieces establish
 \[
 \boxed{g_{tt}(t,\theta)<0
-\qquad(0<t<t_*(\theta),\ \theta\in\mathcal Q_1).}
+\qquad(0<t<t_*(\theta),\ \theta\in\mathcal B_6).}
 \]
 
 \subsection{Reverse-hazard gap through t=1/4}
@@ -1100,7 +1101,7 @@ Define
 \[
 \Delta_{\rm rev}(t,\theta)=h_X'(t,\theta)-h_T'(t,\theta).
 \]
-The Q1 interval cover is the following adjacent partition:
+The six-dimensional parameter box interval cover is the following adjacent partition:
 \[
 \begin{array}{c|l|l}
 \text{time interval}&\text{method}&\text{certified result}\\
@@ -1118,7 +1119,7 @@ The Q1 interval cover is the following adjacent partition:
 The last two subcovers form a contiguous 960-panel rational ledger on \([1/40,1/4]\), with zero failed and zero unresolved panels. Its minimum outward lower bound is
 \[
 \boxed{
-\min_{\substack{t\in[1/40,1/4]\\\theta\in\mathcal Q_1}}
+\min_{\substack{t\in[1/40,1/4]\\\theta\in\mathcal B_6}}
 \underline{\Delta}_{\rm rev}
 =13.0535615320362788941955787741691598858794349>0.
 }
@@ -1126,7 +1127,7 @@ The last two subcovers form a contiguous 960-panel rational ledger on \([1/40,1/
 Since \(h_X'\le0\) and \(\Delta_{\rm rev}>0\), it follows that
 \[
 h_T'=h_X'-\Delta_{\rm rev}<0
-\qquad(0<t\le1/4,\ \theta\in\mathcal Q_1).
+\qquad(0<t\le1/4,\ \theta\in\mathcal B_6).
 \]
 The unique threshold then gives \(P_R>0\) before \(t_*\), \(P_R(t_*)=0\), and \(P_R<0\) from \(t_*\) to \(1/4\).
 
@@ -1139,7 +1140,7 @@ P_R(t,\theta)=\frac1{a_R(\theta)}
 \left(1-\frac{\lambda_n(\theta)}{\lambda_1(\theta)}\right)
 e^{-\lambda_n(\theta)t}.
 \]
-The Q1 modal intervals give
+The six-dimensional parameter box modal intervals give
 \[
 \begin{aligned}
 \lambda_1&\in[5.8515341576842639419,5.8515341699949899283],\\
@@ -1186,7 +1187,7 @@ The resulting strict mode-dominance margin is
 \]
 The higher-mode-to-mode-2 ratios decrease for \(t\ge t_0\), so
 \[
-\boxed{P_R(t,\theta)<0\qquad(t\ge1/4,\ \theta\in\mathcal Q_1).}
+\boxed{P_R(t,\theta)<0\qquad(t\ge1/4,\ \theta\in\mathcal B_6).}
 \]
 Combining this with the monotonicity of \(h_T\) on \((0,1/4]\) gives the full sign pattern
 \[
@@ -2260,7 +2261,7 @@ serve as spectral diagnostics for the physical crossing analysis. The filtered q
 \label{supp:sensitivity}
 \label{supp:param-sensitivity}
 
-This section records the analytic response derivatives with respect to the two Robin reactivities, the three layer diffusivities, the interface position, and the resulting simple crossing times. The formulas are exact; the separate Q1 interval certificate remains the source of the explicit six-dimensional crossing-count box.
+This section records the analytic response derivatives with respect to the two Robin reactivities, the three layer diffusivities, the interface position, and the resulting simple crossing times. The formulas are exact; the separate six-dimensional interval certificate remains the source of the explicit six-dimensional parameter box.
 
 \subsection{Boundary-local-time normalization}
 
@@ -2666,7 +2667,7 @@ The Duhamel formulas are signed response identities, giving exact parameter deri
 
 \subsection{Status of the six-coordinate continuation}
 
-The explicit \(\mathcal Q_1\) crossing-count theorem in this paper is supported by its continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for subsequent continuation studies. The parameter domain established here remains the interval-certified set \(\mathcal Q_1\).
+The explicit crossing-count theorem on \(\mathcal B_6\) is supported by the continuous-box interval certificate. The response-derivative identities above provide exact parameter sensitivities for continuation studies. The interval-certified parameter domain is \(\mathcal B_6\).
 
 
 \section{Certified one-dimensional right-wall reactivity transition}
@@ -2969,10 +2970,7 @@ and the late modal expansion
 
 \subsection*{Reproducibility record}
 
-The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate and its provenance are archived in the public repository at the immutable proof-closure commit:
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_LOCAL_STABILITY_CERTIFICATE.md}{full interval proof} and
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/ROBIN_KAPPA_R_EXPLICIT_SLICE_PROVENANCE.json}{provenance}.
-The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived with their exact hashes.
+The interval calculation uses 40-digit arithmetic for the filtered-ratio shape cover, 55-digit arithmetic for endpoint and crossing enclosures, and 60-digit arithmetic for the late spectral tail. It covers 715 time panels and records the exact input, six source programs, six native outputs, source SHA-256 hashes, Git blob hashes, and the original runtime environment. The one-dimensional certificate, full interval proof, and provenance are retained in the project's public numerical-verification archive. The six source programs, exact input, six native outputs, and the local-time Taylor/root-stability derivation are archived there with their exact hashes.
 
 
 
@@ -3089,7 +3087,7 @@ h_X'(t)-h_T'(t)>\frac{0.067}{t^3},
 \]
 
 \paragraph{Six compact time blocks.}
-On \([0.0015,0.070]\), the two geometries were independently enclosed with 256-bit MPFI arithmetic. Each time cell uses a fifth-degree Taylor enclosure, a fixed contour for each geometry, and the full interval \([3.99999,4.00001]\) at every occurrence of each wall parameter. The table reports the maximum outward upper bound for \(h_T'-h_X'\) over all cells in the indicated block:
+On \([0.0015,0.070]\), the two geometries were independently enclosed with 256-bit multiple-precision floating-point interval arithmetic (MPFI). Each time cell uses a fifth-degree Taylor enclosure, a fixed contour for each geometry, and the full interval \([3.99999,4.00001]\) at every occurrence of each wall parameter. The table reports the maximum outward upper bound for \(h_T'-h_X'\) over all cells in the indicated block:
 \[
 \begin{array}{c|c|c|r}
 \text{time interval}&Q_X&Q_T&
@@ -3309,10 +3307,9 @@ h_T'(t)<h_X'(t)
 }
 \]
 
-\paragraph{Independent MPFI provenance.}
-The numerical replay is a C++17 implementation using MPFI 1.5.4,
-MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The directed-endpoint-output build completed with exit status zero in 43.50 seconds on the recorded Linux environment. The compressed C++ source and native output, build command, environment, checksums, and machine-readable manifest are archived at
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/tree/13efaed9d6e2aa7d929340a5b112bcde4297a630/research/independent_interval_audit_2026-12-09/s18_c_mpfi_2026-12-09}{the S18.1 MPFI audit directory}.
+\paragraph{Independent interval-arithmetic verification.}
+The numerical replay is a C++17 implementation using the MPFI interval-arithmetic library, version 1.5.4,
+MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision. It re-encloses the low spectral roots at both equal-rate corners, uses min--max monotonicity to cover the full independent rectangle, evaluates all six compact time blocks, and replays the pivot, suffix, compact-\(Z\), and late-contour bounds. The directed-endpoint-output build completed with exit status zero in 43.50 seconds on the recorded Linux environment. The compressed C++ source, native output, build command, environment, checksums, and machine-readable manifest are retained in the project's numerical-verification archive and identified by the corresponding provenance record.
 Printed lower endpoints are rounded toward \(-\infty\), and printed upper endpoints toward \(+\infty\). All interval enclosures were evaluated with MPFI 1.5.4, MPFR 4.2.2, and GMP 6.3.0 at 256-bit precision.
 
 
@@ -3331,9 +3328,9 @@ Result & Verification method & Conclusion\\
 Exact-one benchmark
 & Half-interval spectrum and interval root isolation
 & One simple crossing\\
-Q1 crossing bound
+six-dimensional two-zero bound
 & Six-parameter curvature and endpoint bounds
-& At most two crossings in \(\mathcal Q_1\)\\
+& At most two crossings on the six-dimensional parameter box\\
 Finite three-crossing benchmark
 & Sturm-indexed spectrum and interval sign partition
 & Three simple crossings\\
@@ -3356,7 +3353,7 @@ One-dimensional right-wall transition (S18)
 & 60-digit interval spectral bounds, 715 time panels, and late-time modal-tail enclosure
 & Certified one--two crossing transition for the stated right-wall reactivity slice\\
 Independent two-wall box (S18.1)
-& 256-bit C++/MPFI interval replay with six compact time blocks and a late-time pivot estimate
+& 256-bit C++ interval-arithmetic replay with six compact time blocks and a late-time pivot estimate
 & \(h_T'<h_X'\) for all \(t>0\) on \([3.99999,4.00001]^2\)\\
 \bottomrule
 \end{tabular}
