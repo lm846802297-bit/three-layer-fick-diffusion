@@ -939,12 +939,12 @@ The proof combines a short-time reflected-path estimate, a Sturm-indexed modal e
 \centering
 \begin{tikzpicture}[x=0.85cm,y=0.78cm,>=Latex]
   \draw[->] (0,0)--(2.75,0) node[right] {\(t\)};
-  \draw[->] (0,-1.2)--(0,0.85) node[above] {\(\Delta\)};
+  \draw[->] (0,-1.2)--(0,0.2) node[above] {\(\Delta_{\rm cap}/10^{-6}\)};
   \draw[dashed,gray] (0,0)--(2.6,0);
-  \draw[thick] plot coordinates {(0.49,0.074) (0.63,0) (2.44,-0.950)};
-  \fill (0.63,0) circle (1.5pt);
-  \node[above right] at (0.66,0.02) {\(t_1\)};
-  \node[below] at (1.35,-1.2) {\(0.01355\)--\(0.01363\)};
+  \draw[thick] plot coordinates {(0.26,0.037) (0.34,0) (1.30,-0.475) (2.35,-1.006)};
+  \fill (0.34,0) circle (1.5pt);
+  \node[above right] at (0.38,0.05) {\(t_1\)};
+  \node[below] at (1.35,-1.2) {\(0.01355\)--\(0.01370\)};
 \end{tikzpicture}
 \end{minipage}
 \caption{Cumulative-capture difference for the finite three-crossing benchmark. The inset magnifies the first sign change; all three roots lie in the certified intervals stated in Theorem~\ref{thm:finite-three}.}
