@@ -110,3 +110,8 @@ The archive integration branch \`integration/physical-sensitivity-archive-2026-1
 The research archive remains **PARTIALLY_ARCHIVED**: the five original stage ZIPs and the complete 85-file extracted stage trees have not yet been transferred into the repository. No stage is marked \`GITHUB_ARCHIVED_VERIFIED\`. See \`research/physical-sensitivity/MASTER_MANIFEST.json\` and \`research/physical-sensitivity/README.md\` for the exact remaining archive requirements.
 
 The theorem-by-theorem independent-review checklist is retained in \`research/UNIFIED_CAPTURE_REVERSAL_EXTERNAL_REVIEW_CHECKLIST_2026-12-08.md\`; the author-side targeted proof audit is \`research/PR34_TARGETED_PROOF_REVIEW_2026-12-09.md\`. The current manuscript build is complete; any additional external review should be recorded as a separate review stage rather than reopening already-passed numerical certificates without a concrete issue.
+
+
+## Manuscript completion audit
+
+The exact-source manuscript and remaining archive closeout are summarized in `../research/ROBIN_MANUSCRIPT_COMPLETION_AUDIT_2026-12-11.md`.
