@@ -1046,8 +1046,11 @@ inversion gives a bounded continuous density \(f_{T_c}\) for \(T_c\).
 The measure with density \(g_{jk}\) is a submeasure of the law of
 \(T_c\). Therefore \(f_{T_c}\ge g_{jk}\) almost everywhere. Since both
 functions are continuous, this inequality holds at every point. It
-follows that \(f_{T_c}(t)>0\) for all \(t>0\). The law has no atom at
-zero, and its CDF satisfies
+follows that \(f_{T_c}(t)>0\) for all \(t>0\). Since \(p_i\to p_\infty>0\), we have \(\sum_{i\ge2}p_i=\infty\).
+The second Borel--Cantelli lemma implies that \(B_i=1\) for infinitely
+many indices almost surely. Every activated exponential is strictly
+positive almost surely, so \(T_c>0\) almost surely and the law has no
+atom at zero. Its CDF therefore satisfies
 \[
 F_T(t)=\int_0^t f_{T_c}(u)\,du,\qquad
 F_T'(t)=f_{T_c}(t)>0\quad(t>0).
@@ -1486,9 +1489,10 @@ where \(q_L=d_L/(2t)\),
 E_W=\prod_{j=1}^3(1+e^{-2d_jq_L})-1,
 \qquad E_R=e^{-2d_Rq_L}.
 \]
-All these inequalities have strict margins at \(\theta_*\); the rational interval checks in
-\texttt{certify\_late\_pair.py} give the final ratio bound below \(0.06\)
-at \(t=10^{-3}\). Each contour-error term is increasing in \(t\), so
+All these inequalities have strict margins at \(\theta_*\). The rational
+interval checks give a final ratio bound below \(0.06\) at \(t=10^{-3}\);
+they are reproduced in \texttt{certify\_late\_pair.py}. Each contour-error
+term is increasing in \(t\), so
 the endpoint checks imply the contour conditions on the full interval.
 The bound on the ratio is increasing in \(t\) when \(g(z)>t/2\).
 By continuity, a compact neighbourhood can therefore be chosen on which
