@@ -54,11 +54,11 @@ A systematic theory of this zero structure must answer several connected questio
 
 We address these questions by developing two complementary mathematical methods. The first uses a first-mode transformation to express the physical zero problem through a positive ratio of filtered derivative responses. Strict log-concavity of this ratio bounds its level sets, and a two-stage Rolle argument transfers that bound to the zeros of \(\Delta_{\rm cap}\). The second method uses the discrete spectrum of the diffusion operator. When the static contribution and successive low-order modal coefficients can be independently tuned, spectral cancellation produces a rescaled limiting exponential sum. The Chebyshev property of distinct real exponentials then allows simple zeros to be prescribed at arbitrarily late times. The corresponding rank condition connects the mathematical cancellation to independent variations of physical material parameters.
 
-We apply the two methods to a three-layer Fick--Robin model with an internal point release and two reactive boundaries. The results include an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, and a certified transition between one and two crossings on an explicit one-dimensional right-wall reactivity slice, organized by the static resistance imbalance. We also establish a finite three-crossing benchmark and construct realizations with two or three reversals beyond any prescribed time. Finally, a comparison with the two-layer class proves that three layers are necessary for the arbitrarily late triple-crossing construction within the midpoint-source, equal-Robin setting. For the fixed three-layer benchmark, we further characterize the all-positive-time Pareto frontier for total captured yield and left allocation, and solve complementary yield-floor and allocation-floor design problems. The paper thus connects measurable finite-time capture allocation to two general mathematical tools for controlling and constructing reversals.
+We apply the two methods to a three-layer Fick--Robin model with an internal point release and two reactive boundaries. The results include an exactly-one-crossing benchmark, a uniform at-most-two-zero theorem on a six-dimensional parameter box, and a certified transition between one and two crossings on an explicit one-dimensional right-wall reactivity slice, organized by the static resistance imbalance. We also establish a finite three-crossing benchmark and construct realizations with two or three reversals beyond any prescribed time. Finally, a comparison with the two-layer class proves that three layers are necessary for the arbitrarily late triple-crossing construction within the midpoint-source, equal-Robin setting. We prove an all-positive-time Pareto-frontier theorem for total capture and directional allocation over positive piecewise-constant layered profiles and compact positive Robin-rate rectangles, then give constrained design applications for the three-layer benchmark. The paper thus connects measurable finite-time capture allocation to two general mathematical tools for controlling and constructing reversals.
 
 Log-concavity provides the shape mechanism used in the first-mode argument. Classical passage-time results for diffusion and birth--death processes establish log-concavity in important Markovian settings \citep{Keilson1971}, while the general structural and closure theory is reviewed by Saumard and Wellner \citep{SaumardWellner2014}. The validated numerical parts of the present work use outward-rounded interval enclosures and directed rounding to turn finite spectral calculations into rigorous inequalities, following the computer-assisted proof framework of Tucker and Rump \citep{Tucker2011,Rump2010}.
 
-The paper is organized as follows. Section~2 presents the general filtered-response criterion and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model. Sections~4--7 develop the first-mode shape method and establish the exact benchmark. Section~8 gives the static-resistance transition and its certified one-dimensional realization. Sections~9--11 present the finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 develops the finite-time Pareto design and physical interpretation, and Section~14 gives the conclusions.
+The paper is organized as follows. Section~2 presents the general filtered-response criterion and the spectral-cancellation theorem. Section~3 introduces the three-layer Fick--Robin model. Sections~4--7 develop the first-mode shape method and establish the exact benchmark. Section~8 gives the static-resistance transition and its certified one-dimensional realization. Sections~9--11 present the finite and late multiple-crossing constructions. Section~12 establishes the two-layer obstruction and the three-layer minimum. Section~13 proves the all-time Pareto theorem and its three-layer design applications. Section~14 discusses the physical interpretation and model transfer, and Section~15 gives the conclusions.
 
 \section{Mathematical framework for cumulative-capture reversals}
 \label{sec:general-spectral}
@@ -1014,149 +1014,32 @@ Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, an
 
 The two-layer estimate is uniform even when the layer width or diffusivity contrast tends to zero inside the compact parameter set: the static imbalance and transient coefficients vanish at the same first order in their product, while the normalized spectral tail decays uniformly. The complete estimate is supplied in Supplementary Section~\ref{S-supp:two-layer}.
 
-\section{Discussion}
+\section{Operating-time Pareto design}
 
-\subsection{Physical mechanism of capture-order reversals}
-\label{subsec:contribution-synthesis}
+\label{sec:operation-time-pareto}
 
-The observable \(\Delta_{\rm cap}(t)\) measures the difference between the amounts collected at the two faces by time \(t\). Its sign gives the finite-time capture advantage, and a zero marks equal cumulative collection. The derivative
-\[
-\Delta_{\rm cap}'(t)=j_L(t)-j_R(t),\qquad
-j_L(t)=\kappa_Lp(0,t),\quad j_R(t)=\kappa_Rp(1,t),
-\]
-identifies the instantaneous process at a reversal. At a simple downward crossing, the right face is collecting faster as it overtakes the left face; at an upward crossing, the left face is collecting faster. Thus a reversal records a change in the accumulated allocation generated by the instantaneous boundary fluxes.
-
-The static branch resistances determine the eventual capture split through
-\[
-d_\infty=\Delta_{\rm cap}(\infty)
-=\frac{\mathcal R_R-\mathcal R_L}
-{\mathcal R_R+\mathcal R_L}.
-\]
-On the certified six-dimensional box \(\mathcal B_6\), the static imbalance fixes the sign of the eventual capture difference, while the uniform first-mode theorem supplies the at-most-two-zero bound. The exact one--two count has been certified on the right-wall reactivity slice of Theorem~\ref{thm:kappaR-slice-transition}. There,
-\[
-d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
-\]
-and the second crossing exists precisely for \(\kappa_R<4\). As the static tie is approached from that side, it obeys
-\[
-t_2(\kappa_R)=\frac{1}{\lambda_{1,0}}
-\log\frac{24a_{1,0}}{4-\kappa_R}+o(1).
-\]
-Here \(a_{1,0}=c_1(\kappa_R=4)>0\) and \(\lambda_{1,0}=\lambda_1(\kappa_R=4)\). A small positive resistance imbalance therefore postpones the recovery of the eventual capture advantage to a very late time. The logarithmic scale is set by the slowest relaxation rate \(\lambda_{1,0}\).
-
-The finite three-crossing benchmark shows how transient transport contains information beyond the static resistance balance. In that example \(d_\infty<0\), yet the cumulative capture ordering reverses three times before approaching its negative long-time limit. The final split fixes the eventual winner, while the intermediate ordering is shaped by the full spectrum and by the different diffusion and reaction timescales. This distinction is central to finite-time collection: two structures with the same eventual allocation can have different histories of which face leads during operation.
-
-The late-pair and late-triple constructions identify how this transient structure can be controlled. In the late-pair construction, the static term and the first modal contribution are tuned near cancellation, allowing the next spectral contribution to produce two additional reversals at arbitrarily late times. In the late-triple construction, the static term and the first two modal coefficients vanish at the critical parameter; the third mode then determines the leading late-time behaviour. The full-rank coefficient map shows that layer widths, diffusivities, and boundary reactivities provide independent controls of these slow contributions. The two-layer obstruction and three-layer construction establish that, within the midpoint-source, equal-Robin class, a third layer is required to realize three reversals beyond any prescribed time.
-
-These physical mechanisms are controlled by the two mathematical methods developed in this work. First-mode filtering and strict log-concavity constrain how often the transient capture advantage can change in the parameter region \(\mathcal B_6\). Spectral cancellation and the Chebyshev structure of real exponential sums construct multiple reversals on arbitrarily long time scales. Together they connect the global zero count to the shape of the transient response and to the independently tunable slow modes of the diffusion operator.
-
-\subsection{Finite-time observables and transport design}
-\label{subsec:physical-implications}
-
-A physical realization is a layered slab in which particles are released within the material and collected at either of two reactive faces. The layers represent regions with different diffusivities, while the Robin parameters describe finite surface-capture rates. The cumulative quantities \(A_L(t)\) and \(A_R(t)\) are the amounts collected at the left and right faces by the operating time \(t\). This geometry provides a model for two-sided reactive membranes and porous catalytic layers in which both exterior faces act as partially absorbing collectors. Related analyses of transient diffusion and time lag in bi-layer composites with external mass-transfer resistance provide a membrane-transport context for this setting \citep{TranMeldonSontag2021}.
-
-For a finite operating horizon, the allocation of the captured mass is described by
+The finite-time design problem has two objectives: the total captured fraction
+\(\mathcal C(t)\) and the left allocation \(\Phi_L(t)\). For a positive
+piecewise-constant diffusivity profile \(D(x)\) on \([0,1]\), an interior
+source \(x_0\in(0,1)\), and positive Robin reactivities, define
 \begin{equation}
  \Phi_L(t)=\frac{A_L(t)}{A_L(t)+A_R(t)},\qquad
  \Phi_R(t)=\frac{A_R(t)}{A_L(t)+A_R(t)},
- \qquad t>0.
+ \qquad t>0,
  \label{eq:finite-time-allocation}
 \end{equation}
-The denominator is the total mass captured by time \(t\). The total capture yield is
+and
 \begin{equation}
  \mathcal C(t)=A_L(t)+A_R(t)
  =1-\int_0^1p(x,t)\,dx,
- \qquad t>0,
+ \qquad t>0.
  \label{eq:finite-time-yield}
 \end{equation}
-so that \(\Phi_L+\Phi_R=1\) and
-\[
- \Phi_L(t)-\frac12
- =\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)},\qquad
- \Phi_R(t)-\frac12
- =-\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)}.
-\]
-The pair \((\mathcal C,\Phi_L)\) separates the amount already collected from its allocation between the two faces. At a capture-order reversal,
-\[
- \Delta_{\rm cap}(t_{\rm cross})=0
- \quad\Longleftrightarrow\quad
- \Phi_L(t_{\rm cross})=\Phi_R(t_{\rm cross})=\frac12.
-\]
-The instantaneous rates
-\[
- j_L(t)=\kappa_Lp(0,t),\qquad
- j_R(t)=\kappa_Rp(1,t)
-\]
-satisfy
-\[
- \mathcal C'(t)=j_L(t)+j_R(t),\qquad
- \Delta_{\rm cap}'(t)=j_L(t)-j_R(t).
-\]
-The sum gives the instantaneous total collection rate, while the difference determines the instantaneous change in allocation advantage. The cumulative allocation and the instantaneous capture rates therefore provide complementary descriptions of the transport dynamics.
+Thus \(\Phi_L+\Phi_R=1\), and the two objectives separate collected yield
+from its directional allocation.
 
-The equal-resistance benchmark gives a direct example of the distinction between finite-time and eventual allocation. Its eventual captures are
-\[
- A_L(\infty)=A_R(\infty)=\frac12,
-\]
-whereas the finite-time ordering reverses once, at the certified dimensionless time
-\[
- 0.06411105444155<t_{\rm cross}<0.06411105444156.
-\]
-For a slab of physical thickness \(L\), with reference diffusivity \(D_{\rm ref}\), the corresponding operating time is
-\begin{equation}
- t_{\rm cross}^{\rm phys}
- =\frac{L^2}{D_{\rm ref}}\,t_{\rm cross}.
- \label{eq:physical-crossing-time}
-\end{equation}
-As a reference scale for a porous catalyst layer, Shen et al. measured thicknesses \(L=6\)--\(29\,\mu\mathrm m\) and an effective gas diffusivity \(D_{\rm eff}=(1.47\pm0.05)\times10^{-7}\,\mathrm{m^2\,s^{-1}}\) \citep{Shen2011CatalystLayer}. Taking the central measured value as \(D_{\rm ref}\), the equal-resistance benchmark gives
-\[
-t_{\rm cross}^{\rm phys}\simeq15.7\text{--}366.8\,\mu\mathrm s.
-\]
-Including the reported diffusivity uncertainty expands this reference-scale interval to approximately \(15.2\)--\(379.7\,\mu\mathrm s\). More generally, for a source at \(x_0\), the one-dimensional branch resistances
-\[
- \mathcal R_L=\frac1{\kappa_L}+\int_0^{x_0}\frac{dx}{D(x)},
- \qquad
- \mathcal R_R=\frac1{\kappa_R}+\int_{x_0}^{1}\frac{dx}{D(x)}
-\]
-determine the eventual allocation,
-\[
- A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},
- \qquad
- A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
-\]
-The finite-time allocation \(\Phi_L(t)\) contains additional information about the transient competition between the two transport paths.
-
-For a prescribed operating time \(t_{\rm op}\), the pair
-\(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) quantifies both
-the collected yield and its division between the two faces. Layer thicknesses, diffusivities, and surface reactivities provide natural design variables for adjusting the finite-time allocation. When a crossing is simple, its local response to a parameter \(\theta_j\) is governed by
-\[
- \frac{\partial t_{\rm cross}}{\partial\theta_j}
- =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
- {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
-\]
-The parameter-sensitivity identities in Supplementary Sections~\ref{S-supp:param-sensitivity}--\ref{S-supp:spectral-sensitivity} give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
-
-The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory supplies a finite-time transport observable and exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
-
-
-
-\subsection{Operation-time Pareto design in the fixed three-layer benchmark}
-\label{subsec:operation-time-pareto}
-
-We now make the finite-time design statement quantitative for the same
-three-layer geometry used in the finite-three-crossing benchmark.  We fix
-\[
-(D_1,D_2,D_3)=\left(625,\frac{100}{121},1\right),\qquad
-w_1=0.0868,\qquad x_0=\frac12,
-\]
-and vary the two Robin rates independently over
-\[
-(\kappa_L,\kappa_R)\in[3.25,13]^2.
-\]
-At each operation time \(t>0\), the design objectives are the total captured
-fraction \(\mathcal C(t)\) and the left allocation \(\Phi_L(t)\) defined in
-Eqs.~\eqref{eq:finite-time-allocation}--\eqref{eq:finite-time-yield}.
-
-\paragraph{All-time Pareto frontier.}
+\subsection{All-time Pareto frontier}
+\paragraph{Common-path local-time coupling.}
 The Robin killing mechanism admits a pathwise representation based on a
 single reflecting diffusion and its two boundary local times
 \citep{Grebenkov2020}.  Let \(X_t\) be the reflecting diffusion on
@@ -1165,8 +1048,8 @@ single reflecting diffusion and its two boundary local times
  \mathcal E_0(f,g)=\int_0^1 D(x)f'(x)g'(x)\,dx,
  \qquad \mathcal D(\mathcal E_0)=H^1(0,1),
 \]
-on \(L^2([0,1],dx)\).  The piecewise constant coefficient \(D(x)>0\)
-encodes the three layers.  The form domain enforces continuity of the state,
+on \(L^2([0,1],dx)\).  The positive piecewise-constant coefficient \(D(x)\)
+encodes the material layers.  The form domain enforces continuity of the state,
 and the associated generator has the natural continuity of diffusive flux
 at the material interfaces.
 Write \(\Lambda_L(t)\) and \(\Lambda_R(t)\) for the positive continuous
@@ -1240,7 +1123,7 @@ with \(\kappa_R\).
 
 \begin{theorem}[All-time Pareto frontier for a fixed layered medium]
 \label{thm:operation-time-pareto}
-Fix a positive piecewise-constant diffusivity \(D(x)\) on \([0,1]\), an interior source \(x_0\in(0,1)\), and positive Robin-rate intervals
+Fix a diffusivity profile with finitely many positive piecewise-constant layers, so that \(0<D_-\leq D(x)\leq D_+<\infty\) on \([0,1]\), an interior source \(x_0\in(0,1)\), and positive Robin-rate intervals
 \[
 \kappa_L\in[\kappa_{L,-},\kappa_{L,+}],\qquad
 \kappa_R\in[\kappa_{R,-},\kappa_{R,+}],
@@ -1261,6 +1144,8 @@ Every point with \(\kappa_L<\kappa_{L,+}\) is strictly dominated by its projecti
 Fix \(t>0\). If \(\kappa_L<\kappa_{L,+}\), the strict monotonicity established by the common-path local-time coupling shows that replacing \(\kappa_L\) by \(\kappa_{L,+}\) at fixed \(\kappa_R\) strictly increases both \(\mathcal C(t)\) and \(\Phi_L(t)\). Hence no such point is Pareto-optimal. On the edge \(\kappa_L=\kappa_{L,+}\), any increase of \(\kappa_R\) strictly increases \(\mathcal C(t)\) and strictly decreases \(\Phi_L(t)\). Therefore no two distinct points on this edge dominate one another. Nor can an interior point dominate an edge point: its projection to \(\kappa_L=\kappa_{L,+}\) would strictly improve both objectives and would also dominate that edge point, contradicting the strict trade-off along the edge. The entire edge, and only this edge, is the Pareto frontier.
 \end{proof}
 
+\subsection{Three-layer benchmark and constrained designs}
+
 For the fixed three-layer benchmark, the admissible rectangle is
 \([\kappa_L,\kappa_R]\in[3.25,13]^2\), so the theorem gives
 \(\kappa_L=13\) and \(3.25\leq\kappa_R\leq13\) as the all-time frontier.
@@ -1270,11 +1155,12 @@ frontier and the corresponding constrained-design trajectories.
 \centering
 \begin{tikzpicture}[x=1.15cm,y=1.0cm,>=Latex]
   \draw[->] (0,0)--(5.0,0) node[right] {total capture \(\mathcal C(t)\)};
-  \draw[->] (0,0)--(0,3.1) node[above] {left share \(\Phi_L(t)\)};
+  \draw[->] (0,0)--(0,3.1);
+  \node[rotate=90] at (-0.42,1.55) {left share \(\Phi_L(t)\)};
   \draw[thick] (0.45,2.65) .. controls (1.15,2.25) and (2.75,1.55) .. (4.45,0.75);
   \fill (0.45,2.65) circle (2pt);
   \fill (4.45,0.75) circle (2pt);
-  \node[above left] at (0.45,2.65) {\(\kappa_R=3.25\)};
+  \node[above right] at (0.45,2.65) {\(\kappa_R=3.25\)};
   \node[below right] at (4.45,0.75) {\(\kappa_R=13\)};
   \node[above] at (2.45,1.75) {Pareto frontier};
   \draw[->] (1.45,2.14)--(2.05,1.86);
@@ -1398,6 +1284,115 @@ available in the project repository:
 \href{https://github.com/lm846802297-bit/three-layer-fick-diffusion}{Robin diffusion data and code repository}.
 The repository includes immutable source snapshots and SHA-256 manifests
 for the numerical certificates and reproduction materials.
+
+
+
+\section{Discussion}
+
+\subsection{Physical mechanism of capture-order reversals}
+\label{subsec:contribution-synthesis}
+
+The observable \(\Delta_{\rm cap}(t)\) measures the difference between the amounts collected at the two faces by time \(t\). Its sign gives the finite-time capture advantage, and a zero marks equal cumulative collection. The derivative
+\[
+\Delta_{\rm cap}'(t)=j_L(t)-j_R(t),\qquad
+j_L(t)=\kappa_Lp(0,t),\quad j_R(t)=\kappa_Rp(1,t),
+\]
+identifies the instantaneous process at a reversal. At a simple downward crossing, the right face is collecting faster as it overtakes the left face; at an upward crossing, the left face is collecting faster. Thus a reversal records a change in the accumulated allocation generated by the instantaneous boundary fluxes.
+
+The static branch resistances determine the eventual capture split through
+\[
+d_\infty=\Delta_{\rm cap}(\infty)
+=\frac{\mathcal R_R-\mathcal R_L}
+{\mathcal R_R+\mathcal R_L}.
+\]
+On the certified six-dimensional box \(\mathcal B_6\), the static imbalance fixes the sign of the eventual capture difference, while the uniform first-mode theorem supplies the at-most-two-zero bound. The exact one--two count has been certified on the right-wall reactivity slice of Theorem~\ref{thm:kappaR-slice-transition}. There,
+\[
+d_\infty(\kappa_R)=\frac{4-\kappa_R}{4+5\kappa_R},
+\]
+and the second crossing exists precisely for \(\kappa_R<4\). As the static tie is approached from that side, it obeys
+\[
+t_2(\kappa_R)=\frac{1}{\lambda_{1,0}}
+\log\frac{24a_{1,0}}{4-\kappa_R}+o(1).
+\]
+Here \(a_{1,0}=c_1(\kappa_R=4)>0\) and \(\lambda_{1,0}=\lambda_1(\kappa_R=4)\). A small positive resistance imbalance therefore postpones the recovery of the eventual capture advantage to a very late time. The logarithmic scale is set by the slowest relaxation rate \(\lambda_{1,0}\).
+
+The finite three-crossing benchmark shows how transient transport contains information beyond the static resistance balance. In that example \(d_\infty<0\), yet the cumulative capture ordering reverses three times before approaching its negative long-time limit. The final split fixes the eventual winner, while the intermediate ordering is shaped by the full spectrum and by the different diffusion and reaction timescales. This distinction is central to finite-time collection: two structures with the same eventual allocation can have different histories of which face leads during operation.
+
+The late-pair and late-triple constructions identify how this transient structure can be controlled. In the late-pair construction, the static term and the first modal contribution are tuned near cancellation, allowing the next spectral contribution to produce two additional reversals at arbitrarily late times. In the late-triple construction, the static term and the first two modal coefficients vanish at the critical parameter; the third mode then determines the leading late-time behaviour. The full-rank coefficient map shows that layer widths, diffusivities, and boundary reactivities provide independent controls of these slow contributions. The two-layer obstruction and three-layer construction establish that, within the midpoint-source, equal-Robin class, a third layer is required to realize three reversals beyond any prescribed time.
+
+These physical mechanisms are controlled by the two mathematical methods developed in this work. First-mode filtering and strict log-concavity constrain how often the transient capture advantage can change in the parameter region \(\mathcal B_6\). Spectral cancellation and the Chebyshev structure of real exponential sums construct multiple reversals on arbitrarily long time scales. Together they connect the global zero count to the shape of the transient response and to the independently tunable slow modes of the diffusion operator.
+
+\subsection{Finite-time observables and transport design}
+\label{subsec:physical-implications}
+
+A physical realization is a layered slab in which particles are released within the material and collected at either of two reactive faces. The layers represent regions with different diffusivities, while the Robin parameters describe finite surface-capture rates. The cumulative quantities \(A_L(t)\) and \(A_R(t)\) are the amounts collected at the left and right faces by the operating time \(t\). This geometry provides a model for two-sided reactive membranes and porous catalytic layers in which both exterior faces act as partially absorbing collectors. Related analyses of transient diffusion and time lag in bi-layer composites with external mass-transfer resistance provide a membrane-transport context for this setting \citep{TranMeldonSontag2021}.
+
+The allocation and total-yield observables are defined in
+Section~\ref{sec:operation-time-pareto}. Their relation to the cumulative
+capture difference is
+\[
+ \Phi_L(t)-\frac12
+ =\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)},\qquad
+ \Phi_R(t)-\frac12
+ =-\frac{\Delta_{\rm cap}(t)}{2\mathcal C(t)}.
+\]
+The instantaneous rates
+\[
+ j_L(t)=\kappa_Lp(0,t),\qquad
+ j_R(t)=\kappa_Rp(1,t)
+\]
+satisfy
+\[
+ \mathcal C'(t)=j_L(t)+j_R(t),\qquad
+ \Delta_{\rm cap}'(t)=j_L(t)-j_R(t).
+\]
+The sum gives the instantaneous total collection rate, while the difference determines the instantaneous change in allocation advantage. The cumulative allocation and the instantaneous capture rates therefore provide complementary descriptions of the transport dynamics.
+
+The equal-resistance benchmark gives a direct example of the distinction between finite-time and eventual allocation. Its eventual captures are
+\[
+ A_L(\infty)=A_R(\infty)=\frac12,
+\]
+whereas the finite-time ordering reverses once, at the certified dimensionless time
+\[
+ 0.06411105444155<t_{\rm cross}<0.06411105444156.
+\]
+For a slab of physical thickness \(L\), with reference diffusivity \(D_{\rm ref}\), the corresponding operating time is
+\begin{equation}
+ t_{\rm cross}^{\rm phys}
+ =\frac{L^2}{D_{\rm ref}}\,t_{\rm cross}.
+ \label{eq:physical-crossing-time}
+\end{equation}
+As a reference scale for a porous catalyst layer, Shen et al. measured thicknesses \(L=6\)--\(29\,\mu\mathrm m\) and an effective gas diffusivity \(D_{\rm eff}=(1.47\pm0.05)\times10^{-7}\,\mathrm{m^2\,s^{-1}}\) \citep{Shen2011CatalystLayer}. Taking the central measured value as \(D_{\rm ref}\), the equal-resistance benchmark gives
+\[
+t_{\rm cross}^{\rm phys}\simeq15.7\text{--}366.8\,\mu\mathrm s.
+\]
+Including the reported diffusivity uncertainty expands this reference-scale interval to approximately \(15.2\)--\(379.7\,\mu\mathrm s\). More generally, for a source at \(x_0\), the one-dimensional branch resistances
+\[
+ \mathcal R_L=\frac1{\kappa_L}+\int_0^{x_0}\frac{dx}{D(x)},
+ \qquad
+ \mathcal R_R=\frac1{\kappa_R}+\int_{x_0}^{1}\frac{dx}{D(x)}
+\]
+determine the eventual allocation,
+\[
+ A_L(\infty)=\frac{\mathcal R_R}{\mathcal R_L+\mathcal R_R},
+ \qquad
+ A_R(\infty)=\frac{\mathcal R_L}{\mathcal R_L+\mathcal R_R}.
+\]
+The finite-time allocation \(\Phi_L(t)\) contains additional information about the transient competition between the two transport paths.
+
+For a prescribed operating time \(t_{\rm op}\), the pair
+\(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) quantifies both
+the collected yield and its division between the two faces. Layer thicknesses, diffusivities, and surface reactivities provide natural design variables for adjusting the finite-time allocation. When a crossing is simple, its local response to a parameter \(\theta_j\) is governed by
+\[
+ \frac{\partial t_{\rm cross}}{\partial\theta_j}
+ =-\frac{\partial_{\theta_j}\Delta_{\rm cap}(t_{\rm cross};\theta)}
+ {\partial_t\Delta_{\rm cap}(t_{\rm cross};\theta)}.
+\]
+The parameter-sensitivity identities in Supplementary Sections~\ref{S-supp:param-sensitivity}--\ref{S-supp:spectral-sensitivity} give this relation explicitly for Robin reactivities, diffusivities, and interface position. A design can impose a minimum yield while targeting a desired allocation, or adjust the crossing time to place the change of capture advantage within a selected operating window. In systems with several reversals, the ordered crossing times together with \(\bigl(\mathcal C(t_{\rm op}),\Phi_L(t_{\rm op})\bigr)\) describe the operating-window dependence more completely than a single eventual capture fraction.
+
+The same interpretation applies to two-sided reactive surfaces in porous catalytic structures: \(A_L\) and \(A_R\) represent cumulative conversion at the two faces, and \(j_L,j_R\) their instantaneous reaction fluxes. The theory supplies a finite-time transport observable and exact benchmark predictions for comparing layered structures. Its direct experimental counterpart is a slab with an internal release plane and two partially absorbing collection faces, for which the layer diffusivities and surface reactivities can be independently characterized.
+
+
 
 \subsection{A finite-three-crossing benchmark for parameter control}
 \label{subsec:finite-three-sensitivity}
