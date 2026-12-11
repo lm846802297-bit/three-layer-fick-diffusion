@@ -37,7 +37,7 @@ The Supplementary Material is the proof-and-certification companion. It expands 
 The Supplementary Material uses S-section numbering and begins with a roadmap:
 - S1--S2: half-interval spectra, Green function, resolvent/Wronskian normalization, exact response factorization.
 - S3--S7: curvature identities, reverse-hazard estimates, exact-one refinement, and interval-arithmetic foundations.
-- S8: six-dimensional Q1 robustness certificate.
+- S8: six-dimensional-box robustness certificate.
 - S9--S11: finite-three, late-pair, and late-triple certificates.
 - S12: full proof of the general spectral-cancellation theorem (main Theorem 2.2).
 - S13: two-layer obstruction and three-layer minimum (main Theorem 12.1).
