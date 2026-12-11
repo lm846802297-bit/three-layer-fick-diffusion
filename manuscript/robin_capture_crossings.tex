@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-In a layered diffusive slab, particles released at an interior point are collected by two partially reactive boundaries. The eventual capture split is fixed by static transport resistances, while the finite-time allocation reflects competition between diffusion and surface reaction. We develop a zero-structure theory for the difference of cumulative captures, combining first-mode filtering and strict log-concavity with spectral cancellation and parameter-rank conditions. For a three-layer Fick--Robin model, we prove an at-most-two total-multiplicity bound on a six-dimensional certified box whose coordinatewise relative half-widths are \(10^{-10}\) for five coordinates and \(1.725\times10^{-9}\) for the right reactivity; the one--two crossing transition is certified on the slice \(\kappa_R\in[4-10^{-12},4+10^{-12}]\). We also give an exactly-one-crossing benchmark, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes the minimality of three layers for arbitrarily late triple reversals in the midpoint-source, equal-Robin class. Finally, a general finite-time Pareto theorem identifies the trade-off between total capture yield and directional allocation, and the three-layer benchmark supplies complementary constrained design rules.
+In a layered diffusive slab, particles released at an interior point are collected by two partially reactive boundaries. The eventual capture split is fixed by static transport resistances, while the finite-time allocation reflects competition between diffusion and surface reaction. We develop a zero-structure theory for the difference of cumulative captures, combining first-mode filtering and strict log-concavity with spectral cancellation and parameter-rank conditions. For a three-layer Fick--Robin model, we prove an at-most-two total-multiplicity bound on a six-dimensional locally certified parameter box whose coordinatewise relative half-widths are \(10^{-10}\) for five coordinates and \(1.725\times10^{-9}\) for the right reactivity; the one--two crossing transition is certified on the slice \(\kappa_R\in[4-10^{-12},4+10^{-12}]\). We also give an exactly-one-crossing benchmark, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes the minimality of three layers for arbitrarily late triple reversals on every fixed compact positive parameter range within the midpoint-source, equal-Robin class. Finally, a general finite-time Pareto theorem identifies the trade-off between total capture yield and directional allocation, and the three-layer benchmark supplies complementary constrained design rules.
 \end{abstract}
 
 \noindent\textbf{Keywords:} cumulative-capture reversal; layered diffusion; Robin boundary conditions; log-concavity; spectral cancellation; finite-time Pareto design
@@ -48,7 +48,7 @@ and their difference
 \[
  \Delta_{\rm cap}(t)=A_L(t)-A_R(t).
 \]
-The limiting values \(A_L(\infty)\) and \(A_R(\infty)\) determine the eventual splitting probabilities. The function \(\Delta_{\rm cap}(t)\) contains additional dynamical information: its sign identifies the boundary that has accumulated the larger captured amount by time \(t\), and each positive zero marks a reversal of this cumulative ordering. The number and timing of these zeros therefore describe the transient allocation of particles between the two collection channels.
+The limiting values \(A_L(\infty)\) and \(A_R(\infty)\) determine the eventual splitting probabilities. The function \(\Delta_{\rm cap}(t)\) contains additional dynamical information: its sign identifies the boundary that has accumulated the larger captured amount by time \(t\), and each sign-changing zero marks a reversal of this cumulative ordering, while a tangential zero is an ordering contact. The number and timing of these zeros therefore describe the transient allocation of particles between the two collection channels.
 
 A systematic theory of this zero structure must answer several connected questions. For fixed material parameters, how many positive-time reversals can occur, including tangential contacts? How does the crossing count change as layer diffusivities, interface positions, and Robin reactivities vary? Can one prove a bound that holds throughout a continuous parameter region, rather than only at selected parameter values? At the other extreme, can multiple reversals be placed beyond any prescribed observation time, and how many layers are required to realize them? These questions concern the full time-dependent competition between transport paths; the eventual splitting probabilities alone do not determine the sequence of finite-time capture advantages.
 
@@ -385,7 +385,7 @@ These formulas give
 \mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
 =\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
-Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the exact CDF transfer and the outward-rounded CDF-moment certificates in Supplementary Sections~\ref{S-supp:green-factorization} and~\ref{S-supp:interval-method}. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
+Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the exact CDF transfer and the outward-rounded CDF-moment certificates in Supplementary Sections~\ref{S-supp:green-factorization}, \ref{S-supp:interval-method}, and \ref{S-supp:q1-certificate}. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
 \[
  h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
 \]
@@ -425,7 +425,7 @@ Thus \(h_T\) decreases strictly and crosses \(\alpha\) at a unique time \(t_\sta
  0.10462124<t_\star<0.10462125.
  \label{eq:tstar}
 \end{equation}
-The exact CDF transfer gives \(F_T>0\) and \(M_Z>0\). It follows from \eqref{eq:exact-r} that \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
+The Q1-uniform positivity statement \(F_T(t)>0\) (indeed \(F_T'(t)>0\)) and the positivity of \(M_Z\) follow from Supplementary Lemma~\ref{S-lem:q1-right-cdf-positive}. It follows from \eqref{eq:exact-r} that \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
 
 The short-time optical asymptotics are
 \[
@@ -943,7 +943,7 @@ satisfies \(d_\infty=c_1=0\) and \(c_2>0\).
 
 \begin{theorem}[One early and two arbitrarily late reversals]
 \label{thm:late-pair}
-There is a local chart neighbourhood \(U_0\) of this critical point in which exactly one sign-changing zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). For every prescribed \(\varepsilon>0\) with \(B_\varepsilon(\theta_*)\subset U_0\), and every cutoff \(T>0\), parameters \(\theta_{T,\varepsilon}\in B_\varepsilon(\theta_*)\) can be chosen so that exactly two additional simple reversals occur after \(T\). The early root at the critical point satisfies
+There is a local chart neighbourhood \(U_0\) of this critical point in which exactly one simple zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). For every prescribed \(\varepsilon>0\) with \(B_\varepsilon(\theta_*)\subset U_0\), and every cutoff \(T>0\), parameters \(\theta_{T,\varepsilon}\in B_\varepsilon(\theta_*)\) can be chosen so that exactly two additional simple reversals occur after \(T\). The early root at the critical point satisfies
 \[
 0.01266184<t_1<0.01266185.
 \]
@@ -1007,7 +1007,7 @@ Its critical coefficient is \(c_3\simeq-0.0172848202804452\). The half-spectrum 
 
 The three-layer application also permits a structural comparison with a two-layer medium. The following result identifies the layer threshold within the midpoint-source, equal-Robin class.
 
-\begin{theorem}[Three layers are minimal for arbitrarily late triple reversals]
+\begin{theorem}[Three layers are minimal for arbitrarily late triple reversals on compact positive parameter ranges]
 \label{thm:three-layer-minimum}
 Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, and a compact positive range of normalized material parameters. In the two-layer family there is a common \(T_0<\infty\) such that every non-symmetric sample has its final capture ordering for all \(t\ge T_0\). Thus no sequence in this compact two-layer class can push a reversal arbitrarily late. The three-layer construction above realizes three arbitrarily late reversals, so three layers are minimal for this phenomenon within the stated class.
 \end{theorem}
@@ -1492,12 +1492,21 @@ for the number of finite-time cumulative-capture reversals, and to identify
 the parameter-rank conditions that make such bounds sharp.
 
 \section*{Data and Code Availability}
-The source code, input data, interval-arithmetic certificates, native numerical
-outputs, independent validation records, and build instructions supporting
-this article are publicly available in the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion}{project repository}.
-Immutable source snapshots and SHA-256 manifests are retained with the
-corresponding research records.
+The exact manuscript source snapshot is identified by the Git blob IDs and
+SHA-256 fingerprints recorded in the dated
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/blob/main/research/stage5-operation-time/MANUSCRIPT_REVIEW_REVISION_BUILD_2026-12-11.json}{build and provenance manifest}.
+Its integration baseline is
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/commit/b21812409ed047e791a2bf2263154af58836f6b4}{\texttt{b21812409ed0}};
+this supersedes the earlier source snapshot
+\texttt{00e6e6a3a808c5453986c565468d5bd8edb74178}. The proof-closure and
+independent-validation archive is pinned to
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/commit/13efaed9d6e2aa7d929340a5b112bcde4297a630}{\texttt{13efaed9d6e2}},
+and the Stage~5 native numerical-data package is pinned to
+\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion/commit/7ce2c39b2f13ed22a13bf2a63ddfa26bbf9376aa}{\texttt{7ce2c39b2f1}}.
+The complete historical stage archive is indexed by
+\path{research/archive/MASTER_MANIFEST.json}; it preserves five original ZIP
+bundles and 85 extracted files, with remote SHA-256 verification of all 90
+archived objects.
 
 \setlength{\bibsep}{0pt}
 \small
