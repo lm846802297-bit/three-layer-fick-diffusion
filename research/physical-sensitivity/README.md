@@ -29,3 +29,10 @@ Each stage is stored in its own directory with the original ZIP, the unpacked co
 \`physical-sensitivity-reconstruction-2026-12-10\`
 
 The submission branch and \`main\` remain separate from exploratory research.
+
+
+## Archive transfer audit — 2026-12-11
+
+The integration branch \`integration/physical-sensitivity-archive-2026-12-11\` now carries 30 physical-sensitivity files and 4 physical-observables files from the two reconstruction branches. All 34 transferred paths were checked against the source branches by Git blob SHA: 30/30 and 4/4 match, with zero mismatches.
+
+The archive remains **PARTIALLY_ARCHIVED**. The five original ZIP bundles and the complete 85-file extracted stage trees are still missing from the repository. No stage is marked \`GITHUB_ARCHIVED_VERIFIED\`. The exact remaining requirements are recorded in [MASTER_MANIFEST.json](MASTER_MANIFEST.json).
