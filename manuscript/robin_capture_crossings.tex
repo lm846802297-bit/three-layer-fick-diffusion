@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-In a layered diffusive slab, particles released at an interior point are collected by two partially reactive boundaries. The eventual capture split is fixed by static transport resistances, while the finite-time allocation reflects competition between diffusion and surface reaction. We develop a zero-structure theory for the difference of cumulative captures, combining first-mode filtering and strict log-concavity with spectral cancellation and parameter-rank conditions. For a three-layer Fick--Robin model, we prove an at-most-two total-multiplicity bound on a six-dimensional certified box whose coordinatewise relative half-widths are \(10^{-10}\) for five coordinates and \(1.725\times10^{-9}\) for the right reactivity; the one--two crossing transition is certified on the slice \(\kappa_R\in[4-10^{-12},4+10^{-12}]\). We also give an exactly-one-crossing benchmark, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes the minimality of three layers for arbitrarily late triple reversals in the midpoint-source, equal-Robin class. Finally, a general finite-time Pareto theorem identifies the trade-off between total capture yield and directional allocation, and the three-layer benchmark supplies complementary constrained design rules.
+In a layered diffusive slab, particles released at an interior point are collected by two partially reactive boundaries. The eventual capture split is fixed by static transport resistances, while the finite-time allocation reflects competition between diffusion and surface reaction. We develop a zero-structure theory for the difference of cumulative captures, combining first-mode filtering and strict log-concavity with spectral cancellation and parameter-rank conditions. For a three-layer Fick--Robin model, we prove an at-most-two total-multiplicity bound on a six-dimensional locally certified parameter box whose coordinatewise relative half-widths are \(10^{-10}\) for five coordinates and \(1.725\times10^{-9}\) for the right reactivity; the one--two crossing transition is certified on the slice \(\kappa_R\in[4-10^{-12},4+10^{-12}]\). We also give an exactly-one-crossing benchmark, a finite three-crossing benchmark, and constructions with two or three reversals beyond any prescribed time. A two-layer obstruction establishes the minimality of three layers for arbitrarily late triple reversals on every fixed compact positive parameter range within the midpoint-source, equal-Robin class. Finally, a general finite-time Pareto theorem identifies the trade-off between total capture yield and directional allocation, and the three-layer benchmark supplies complementary constrained design rules.
 \end{abstract}
 
 \noindent\textbf{Keywords:} cumulative-capture reversal; layered diffusion; Robin boundary conditions; log-concavity; spectral cancellation; finite-time Pareto design
@@ -48,7 +48,7 @@ and their difference
 \[
  \Delta_{\rm cap}(t)=A_L(t)-A_R(t).
 \]
-The limiting values \(A_L(\infty)\) and \(A_R(\infty)\) determine the eventual splitting probabilities. The function \(\Delta_{\rm cap}(t)\) contains additional dynamical information: its sign identifies the boundary that has accumulated the larger captured amount by time \(t\), and each positive zero marks a reversal of this cumulative ordering. The number and timing of these zeros therefore describe the transient allocation of particles between the two collection channels.
+The limiting values \(A_L(\infty)\) and \(A_R(\infty)\) determine the eventual splitting probabilities. The function \(\Delta_{\rm cap}(t)\) contains additional dynamical information: its sign identifies the boundary that has accumulated the larger captured amount by time \(t\), and each sign-changing zero marks a reversal of this cumulative ordering, while a tangential zero is an ordering contact. The number and timing of these zeros therefore describe the transient allocation of particles between the two collection channels.
 
 A systematic theory of this zero structure must answer several connected questions. For fixed material parameters, how many positive-time reversals can occur, including tangential contacts? How does the crossing count change as layer diffusivities, interface positions, and Robin reactivities vary? Can one prove a bound that holds throughout a continuous parameter region, rather than only at selected parameter values? At the other extreme, can multiple reversals be placed beyond any prescribed observation time, and how many layers are required to realize them? These questions concern the full time-dependent competition between transport paths; the eventual splitting probabilities alone do not determine the sequence of finite-time capture advantages.
 
@@ -265,7 +265,19 @@ and the cumulative captures are
 A_L(t;\theta)=\kappa_L\int_0^t p(0,s;\theta)\,ds,\qquad
 A_R(t;\theta)=\kappa_R\int_0^t p(1,s;\theta)\,ds.
 \]
-The certified physical-coordinate enclosure is the product box
+The exact six-dimensional parameter domain is
+\begin{equation}
+\begin{aligned}
+\mathcal B_6=\bigl\{&
+(25(1+\xi_1),\tfrac14(1+\xi_2),1+\xi_3,
+\tfrac{25}{66}(1+\xi_4),4(1+\xi_5),\kappa_R):\\
+&\xi_j\in[-10^{-10},10^{-10}]\ (j=1,\ldots,5),\quad
+\kappa_R\in[3.9999999931,4.0000000069]\bigr\}.
+\end{aligned}
+\label{eq:q1-exact-box}
+\end{equation}
+For readability, the corresponding coordinate ranges are displayed below as
+outward-rounded decimal intervals:
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],\\
@@ -276,7 +288,10 @@ w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-We denote this six-dimensional enclosure by \(\mathcal B_6\). It contains the image of the physical-coordinate interval box used in the interval calculations. Its central point is
+The decimal endpoints are display enclosures; the theorem is quantified over
+the exact set \(\mathcal B_6\) in \eqref{eq:q1-exact-box}. The interval inputs
+used by the certificates are outward-rounded supersets of this exact set.
+Its central point is
 \[
 \theta_0=\left(25,\frac14,1,\frac{25}{66},4,4\right),
 \]
@@ -385,7 +400,7 @@ These formulas give
 \mathcal L\{M_XM_Ze^{-ct}F_T(t)\}(s)
 =\frac{K(s)\widehat\nu(s)}{s+c}.
 \]
-Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the exact CDF transfer and the outward-rounded CDF-moment certificates in Supplementary Sections~\ref{S-supp:green-factorization} and~\ref{S-supp:interval-method}. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
+Thus \(X_c\) has a probability-law representation, while the right response is obtained through the exact causal convolution with \(\nu_c\). We evaluate \(F_T\) and the derivative combinations entering \(h_T\) from the exact CDF transfer and the outward-rounded CDF-moment certificates in Supplementary Sections~\ref{S-supp:green-factorization}, \ref{S-supp:interval-method}, and \ref{S-supp:q1-certificate}. Throughout, we write \(F_X,F_T\) for the normalized cumulative-response functions and define
 \[
  h_X=\frac{F_X'}{F_X},\qquad h_T=\frac{F_T'}{F_T}.
 \]
@@ -425,7 +440,7 @@ Thus \(h_T\) decreases strictly and crosses \(\alpha\) at a unique time \(t_\sta
  0.10462124<t_\star<0.10462125.
  \label{eq:tstar}
 \end{equation}
-The exact CDF transfer gives \(F_T>0\) and \(M_Z>0\). It follows from \eqref{eq:exact-r} that \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
+The Q1-uniform positivity statement \(F_T(t)>0\) (indeed \(F_T'(t)>0\)) and the positivity of \(M_Z\) follow from Supplementary Lemma~\ref{S-lem:q1-right-cdf-positive}. It follows from \eqref{eq:exact-r} that \(r>0\) on \((0,t_\star)\), \(r(t_\star)=0\), and \(r<0\) for \(t>t_\star\).
 
 The short-time optical asymptotics are
 \[
@@ -704,7 +719,7 @@ The decreasing branch of \(Y\) therefore crosses zero exactly once. At the cross
 
 \begin{figure}[t]
 \centering
-\includegraphics[trim=420bp 280bp 20bp 20bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/equal_resistance_one_crossing.png}
+\includegraphics[trim=420bp 280bp 20bp 25bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/equal_resistance_one_crossing.png}
 \caption{Cumulative-capture difference for the equal-resistance benchmark. The sign change occurs in the certified interval \(0.06411105444155<t_{\rm cross}<0.06411105444156\).}
 \label{fig:one-crossing-profile}
 \end{figure}
@@ -916,8 +931,23 @@ The proof combines a short-time reflected-path estimate, a Sturm-indexed modal e
 
 \begin{figure}[t]
 \centering
-\includegraphics[trim=420bp 280bp 20bp 20bp,clip,width=0.96\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/finite_three_crossings.png}
-\caption{Cumulative-capture difference for the finite three-crossing benchmark. The three roots lie in the certified intervals stated in Theorem~\ref{thm:finite-three}.}
+\begin{minipage}[c]{0.72\linewidth}
+\centering
+\includegraphics[trim=420bp 280bp 20bp 25bp,clip,width=\linewidth]{../research/archive/stage1-physical-observables/extracted/generated/finite_three_crossings.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.78cm,>=Latex]
+  \draw[->] (0,0)--(2.75,0) node[right] {\(t\)};
+  \draw[->] (0,-1.2)--(0,0.2) node[above] {\(\Delta_{\rm cap}/10^{-6}\)};
+  \draw[dashed,gray] (0,0)--(2.6,0);
+  \draw[thick] plot coordinates {(0.26,0.037) (0.34,0) (1.30,-0.475) (2.35,-1.006)};
+  \fill (0.34,0) circle (1.5pt);
+  \node[above right] at (0.38,0.05) {\(t_1\)};
+  \node[below] at (1.35,-1.2) {\(0.01355\)--\(0.01370\)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Cumulative-capture difference for the finite three-crossing benchmark. The inset magnifies the first sign change; all three roots lie in the certified intervals stated in Theorem~\ref{thm:finite-three}.}
 \label{fig:finite-three-profile}
 \end{figure}
 
@@ -943,14 +973,16 @@ satisfies \(d_\infty=c_1=0\) and \(c_2>0\).
 
 \begin{theorem}[One early and two arbitrarily late reversals]
 \label{thm:late-pair}
-There is a local chart neighbourhood \(U_0\) of this critical point in which exactly one sign-changing zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). For every prescribed \(\varepsilon>0\) with \(B_\varepsilon(\theta_*)\subset U_0\), and every cutoff \(T>0\), parameters \(\theta_{T,\varepsilon}\in B_\varepsilon(\theta_*)\) can be chosen so that exactly two additional simple reversals occur after \(T\). The early root at the critical point satisfies
+There is a local chart neighbourhood \(U_0\) of this critical point in which exactly one simple zero occurs on \(0<t\le1/2\), and at most two further distinct zeros occur on \(t>1/2\). For every prescribed \(\varepsilon>0\) with \(B_\varepsilon(\theta_*)\subset U_0\), and every cutoff \(T>0\), parameters \(\theta_{T,\varepsilon}\in B_\varepsilon(\theta_*)\) can be chosen so that exactly two additional simple reversals occur after \(T\). The early root at the critical point satisfies
 \[
 0.01266184<t_1<0.01266185.
 \]
 When both late reversals occur, the total number of reversals is exactly three.
 \end{theorem}
 
-The late upper bound follows from the filtered operator \(\mathcal P_2=(\partial_t+\lambda_1)\partial_t\). The second-mode weighted tail estimate gives \(\mathcal P_2\Delta_{\rm cap}<0\) for \(t\ge1/2\), so \(Z(t)=e^{\lambda_1t}\Delta_{\rm cap}'(t)\) is strictly decreasing. Hence \(\Delta_{\rm cap}\) has at most two late zeros. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The monotonicity of \(Z\) makes the two constructed late zeros simple and excludes further late zeros. The quantitative sign choices and tail margin are given in Supplementary Section~\ref{S-supp:late-pair}.
+The unique simple early zero persists throughout \(U_0\) by
+Supplementary Lemma~\ref{S-lem:late-pair-early-persistence}. The late upper
+bound follows from the filtered operator \(\mathcal P_2=(\partial_t+\lambda_1)\partial_t\). The second-mode weighted tail estimate gives \(\mathcal P_2\Delta_{\rm cap}<0\) for \(t\ge1/2\), so \(Z(t)=e^{\lambda_1t}\Delta_{\rm cap}'(t)\) is strictly decreasing. Hence \(\Delta_{\rm cap}\) has at most two late zeros. Along the static-tie path, \(c_1\) changes sign at \(\kappa_*\), so arbitrarily small \(c_1=-\varepsilon<0\) can be selected. A transverse perturbation then sets \(d_\infty=-\delta<0\). For any cutoff \(T\), choose \(T_1>\max\{T,1/2\}\), make \(\varepsilon\) small enough that \(G(T_1)<0\), and then choose \(L,\delta\) so that \(G(T_1+L)>0\) while \(G(t)\to-\infty\). The monotonicity of \(Z\) makes the two constructed late zeros simple and excludes further late zeros. The quantitative sign choices and tail margin are given in Supplementary Section~\ref{S-supp:late-pair}.
 
 \section{Three reversals all occurring arbitrarily late}
 \label{sec:late-triple}
@@ -1007,7 +1039,7 @@ Its critical coefficient is \(c_3\simeq-0.0172848202804452\). The half-spectrum 
 
 The three-layer application also permits a structural comparison with a two-layer medium. The following result identifies the layer threshold within the midpoint-source, equal-Robin class.
 
-\begin{theorem}[Three layers are minimal for arbitrarily late triple reversals]
+\begin{theorem}[Three layers are minimal for arbitrarily late triple reversals on compact positive parameter ranges]
 \label{thm:three-layer-minimum}
 Fix the midpoint source, equal positive Robin reactivities, ideal interfaces, and a compact positive range of normalized material parameters. In the two-layer family there is a common \(T_0<\infty\) such that every non-symmetric sample has its final capture ordering for all \(t\ge T_0\). Thus no sequence in this compact two-layer class can push a reversal arbitrarily late. The three-layer construction above realizes three arbitrarily late reversals, so three layers are minimal for this phenomenon within the stated class.
 \end{theorem}
@@ -1162,7 +1194,7 @@ frontier and the corresponding constrained-design trajectories.
   \fill (4.45,0.75) circle (2pt);
   \node[above right] at (0.45,2.65) {\(\kappa_R=3.25\)};
   \node[below right] at (4.45,0.75) {\(\kappa_R=13\)};
-  \node[above] at (2.45,1.75) {Pareto frontier};
+  \node[above,fill=white,inner sep=1pt] at (2.75,2.15) {Pareto frontier};
   \draw[->] (1.45,2.14)--(2.05,1.86);
 \end{tikzpicture}
 \caption{Schematic of the all-time Pareto frontier for the fixed three-layer benchmark. Along the frontier \(\kappa_L=13\); increasing \(\kappa_R\) increases total capture and decreases the left share.}
@@ -1492,12 +1524,7 @@ for the number of finite-time cumulative-capture reversals, and to identify
 the parameter-rank conditions that make such bounds sharp.
 
 \section*{Data and Code Availability}
-The source code, input data, interval-arithmetic certificates, native numerical
-outputs, independent validation records, and build instructions supporting
-this article are publicly available in the
-\href{https://github.com/lm846802297-bit/three-layer-fick-diffusion}{project repository}.
-Immutable source snapshots and SHA-256 manifests are retained with the
-corresponding research records.
+The source code used to obtain the numerical results and verify the interval-arithmetic certificates is provided as supplementary material accompanying this article.
 
 \setlength{\bibsep}{0pt}
 \small

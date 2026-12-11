@@ -387,7 +387,11 @@ u_X=\frac{13}{20}
 \quad\Longleftrightarrow\quad
 t=\frac{1225}{20449}.
 \]
-The 450-panel transformed-response-only calculation covers \(u_T\in[0.772912011\ldots,1.021428572\ldots]\), which lies within the same validity domain. Both mean-value inequalities hold on every panel. At the upper endpoint of the threshold bracket,
+The 450-panel transformed-response-only calculation covers
+\[
+u_T\in[0.772912011\ldots,1.021428572\ldots],
+\]
+which lies within the same validity domain. Both mean-value inequalities hold on every panel. At the upper endpoint of the threshold bracket,
 \[
 A_T>61.1017112.
 \]
@@ -852,7 +856,18 @@ The CDF-moment calculation uses 257 Gaussian nodes, step size \(1/32\), cutoff 8
 
 \subsection{Parameter box and uniform spectral data}
 
-The robustness theorem on the six-dimensional parameter box is proved over the outward physical-coordinate enclosure
+The robustness theorem is quantified over the exact six-dimensional set
+\[
+\begin{aligned}
+\mathcal B_6=\bigl\{&
+(25(1+\xi_1),\tfrac14(1+\xi_2),1+\xi_3,
+\tfrac{25}{66}(1+\xi_4),4(1+\xi_5),\kappa_R):\\
+&\xi_j\in[-10^{-10},10^{-10}]\ (j=1,\ldots,5),\quad
+\kappa_R\in[3.9999999931,4.0000000069]\bigr\}.
+\end{aligned}
+\]
+For readability, its coordinate ranges are listed as outward-rounded decimal
+enclosures:
 \[
 \begin{aligned}
 D_1&\in[24.9999999975,25.0000000025],&
@@ -863,7 +878,12 @@ w_1&\in[0.3787878787500000000,0.3787878788257575758],\\
 \kappa_R&\in[3.9999999931,4.0000000069].
 \end{aligned}
 \]
-The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the source at \(x_0=1/2\). The central point is the equal-resistance benchmark of the main text. We denote the Cartesian product of the six intervals above by \(\mathcal B_6\).
+The decimal endpoints are display enclosures only. The interval inputs used
+in the certificates are outward-rounded supersets of the exact set
+\(\mathcal B_6\), and all conclusions below are asserted on that exact set.
+The layer widths are \(w_1\), \(w_2=1/2-w_1\), and \(w_3=1/2\), with the
+source at \(x_0=1/2\). The central point is the equal-resistance benchmark
+of the main text.
 
 Uniform interval Newton enclosures for the first full and half-interval roots are
 \[
@@ -890,7 +910,155 @@ and therefore
 \[
 \boxed{\frac{\ell_T^2-\ell_X^2}{4}>0.03719008262258953167.}
 \]
-The optical asymptotics imply \(\rho(0+,\theta)=0\) uniformly on \(\mathcal B_6\).
+
+\begin{lemma}[Uniform positivity of the right tilted CDF on $\mathcal B_6$]
+\label{lem:q1-right-cdf-positive}
+For every $\theta\in\mathcal B_6$ and $t>0$,
+\[
+F_T(t,\theta)>0,\qquad F_T'(t,\theta)>0,\qquad M_Z(\theta)>0.
+\]
+\end{lemma}
+
+\begin{proof}
+On the left half, $D(x)\ge D_{\min}:=0.249999999975$ throughout
+$\mathcal B_6$, and $\kappa_L>0$. The left Robin--Dirichlet quadratic
+form therefore satisfies
+\[
+\mathfrak a_L[u]
+=\int_0^{1/2}D(x)|u'(x)|^2\,dx+\kappa_L|u(0)|^2
+\ge D_{\min}\int_0^{1/2}|u'(x)|^2\,dx,
+\qquad u(1/2)=0.
+\]
+The comparison operator has a Neumann condition at $0$ and a Dirichlet
+condition at $1/2$; its second eigenvalue is $9\pi^2D_{\min}$.
+The existing Q1 interval enclosure gives $R_1<20.9567972158$, so
+\[
+L_2\ge9\pi^2D_{\min}>22.2066099002
+>20.9567972158>R_1,
+\qquad L_2-R_1>1.2498126844.
+\]
+Thus $R_1<L_i$ for every $i\ge2$.
+
+For each $i\ge2$, extend by zero to the full interval the first $i$
+left-half eigenfunctions and the first right-half eigenfunction. Since each
+vanishes at the source point, their span is an $(i+1)$-dimensional subspace
+of the full quadratic-form domain. The two supports are disjoint, and its
+largest Rayleigh quotient is $\max\{L_i,R_1\}=L_i$. The full-operator
+min--max principle gives the all-index comparison
+\[
+\boxed{\lambda_{i+1}\le L_i\qquad(i\ge2).}
+\]
+
+Put $c=\lambda_2$, $\eta_i=\lambda_{i+1}-c$, and
+$\sigma_i=L_i-c$. Then $0<\eta_i\le\sigma_i$, and the combined
+spectral product from the exact CDF transfer is
+\[
+\frac{K(s-c)\widehat\nu(s-c)}{M_XM_Z}
+=\prod_{i\ge2}\frac{1+s/\sigma_i}{1+s/\eta_i}.
+\]
+Each factor is the Laplace transform of a zero-inflated exponential
+$B_iE_i$, where
+\[
+\mathbb P(B_i=1)=p_i:=1-\frac{\eta_i}{\sigma_i},
+\qquad E_i\sim\operatorname{Exp}(\eta_i),
+\]
+with all variables independent. The Weyl laws give
+\[
+\frac{\eta_i}{\sigma_i}\longrightarrow
+\left(\frac{\ell_X}{\ell_X+\ell_T}\right)^2<1,
+\qquad
+\sum_{i\ge2}\frac{p_i}{\eta_i}<\infty.
+\]
+Hence $T_c:=\sum_{i\ge2}B_iE_i$ is finite almost surely, and its CDF is
+exactly $F_T$. Moreover,
+\[
+M_XM_Z=\prod_{i\ge2}\frac{1-c/L_i}{1-c/\lambda_{i+1}}>0,
+\]
+where convergence to a finite positive limit follows from the Weyl
+asymptotics. Since $M_X>0$, this also gives $M_Z>0$.
+
+Choose two distinct fixed indices \(j,k\) with \(p_jp_k>0\), which is
+possible because \(p_i\) tends to a positive limit. Put
+\[
+R_{jk}:=\sum_{\substack{i\ge2\\i\ne j,k}}B_iE_i.
+\]
+For any \(t>0\), choose \(N>\max\{j,k\}\) so that
+\[
+\mathbb E\!\left[\sum_{i>N}B_iE_i\right]<\frac{t}{4}.
+\]
+The finite event \(B_i=0\) for \(2\le i\le N\), \(i\ne j,k\), has
+positive probability because \(\mathbb P(B_i=0)=\eta_i/\sigma_i>0\).
+Independently, Markov's inequality gives
+\[
+\mathbb P\!\left(\sum_{i>N}B_iE_i<\frac{t}{2}\right)>\frac12.
+\]
+Consequently \(\mathbb P(R_{jk}<t)>0\).
+
+Let \(q_{jk}\) be the density of \(E_j+E_k\). As the convolution of two
+exponential densities, \(q_{jk}\) is bounded and uniformly continuous on
+\(\mathbb R\), vanishes on \((-\infty,0]\), and is strictly positive on
+\((0,\infty)\). The subprobability measure corresponding to
+\(B_j=B_k=1\) therefore has the continuous density
+\[
+g_{jk}(t)=p_jp_k\,
+\mathbb E\!\left[q_{jk}(t-R_{jk})\right].
+\]
+The preceding small-delay event implies \(g_{jk}(t)>0\) for every
+\(t>0\).
+
+It remains to identify the pointwise density of the full law. Its
+characteristic function is
+\[
+\varphi_{T_c}(\omega)=
+\prod_{i\ge2}\left(
+1-p_i+p_i\frac{\eta_i}{\eta_i-\mathrm i\omega}
+\right).
+\]
+For each fixed \(\theta\in\mathcal B_6\), the Weyl asymptotics provide
+constants \(i_0,C,p_*>0\) such that
+\(p_i\ge p_*\) and \(\eta_i\le Ci^2\) for \(i\ge i_0\).
+For sufficiently large \(|\omega|\), set
+\[
+n_\omega=\left\lfloor\sqrt{\frac{|\omega|}{2C}}\right\rfloor.
+\]
+If \(i_0\le i\le n_\omega\), then
+\[
+\left|\frac{\eta_i}{\eta_i-\mathrm i\omega}\right|
+\le\frac{\eta_i}{|\omega|}\le\frac12,
+\]
+and hence
+\[
+\left|1-p_i+
+p_i\frac{\eta_i}{\eta_i-\mathrm i\omega}\right|
+\le1-\frac{p_i}{2}\le1-\frac{p_*}{2}.
+\]
+Every remaining factor has modulus at most one. Thus, for suitable
+constants \(C_1,c_1>0\),
+\[
+|\varphi_{T_c}(\omega)|
+\le
+\left(1-\frac{p_*}{2}\right)^{n_\omega-i_0+1}
+\le C_1e^{-c_1\sqrt{|\omega|}}.
+\]
+In particular, \(\varphi_{T_c}\in L^1(\mathbb R)\), and Fourier
+inversion gives a bounded continuous density \(f_{T_c}\) for \(T_c\).
+
+The measure with density \(g_{jk}\) is a submeasure of the law of
+\(T_c\). Therefore \(f_{T_c}\ge g_{jk}\) almost everywhere. Since both
+functions are continuous, this inequality holds at every point. It
+follows that \(f_{T_c}(t)>0\) for all \(t>0\). Since \(p_i\to p_\infty>0\), we have \(\sum_{i\ge2}p_i=\infty\).
+The second Borel--Cantelli lemma implies that \(B_i=1\) for infinitely
+many indices almost surely. Every activated exponential is strictly
+positive almost surely, so \(T_c>0\) almost surely and the law has no
+atom at zero. Its CDF therefore satisfies
+\[
+F_T(t)=\int_0^t f_{T_c}(u)\,du,\qquad
+F_T'(t)=f_{T_c}(t)>0\quad(t>0).
+\]
+
+\end{proof}
+
+The optical asymptotics imply $\rho(0+,\theta)=0$ uniformly on $\mathcal B_6$.
 
 The tilted product for \(F_X\) is the law of \(X_c=\sum_{i\ge2}B_iE_i\), where \(\mathbb P(B_i=1)=1-\eta_i/\rho_i\) and \(E_i\) is exponential with rate \(\eta_i\). The Weyl laws give \(\eta_i/\rho_i\to(\ell_T/(\ell_X+\ell_T))^2<1\), so the activation probabilities are bounded below by a positive constant for all sufficiently large \(i\). The expected tail sum is finite because \(\sum_i(1-\eta_i/\rho_i)/\eta_i<\infty\), and its tail can be smaller than any prescribed positive number with positive probability. Conditioning on such a tail event, setting finitely many Bernoulli variables to zero, and retaining one activated exponential variable shows that the convolution density is strictly positive at every \(t>0\). Consequently \(F_X'(t)>0\) for every positive time.
 
@@ -1247,11 +1415,156 @@ w_{2,*}=\frac{1-0.04^2}{2(1.1^2-0.04^2)},\quad w_{1,*}=\frac12-w_{2,*},
 \]
 the critical reactivity is \(\kappa_*\simeq5.6973105367406523\), where \(d_\infty=c_1=0\) and \(c_2>0\). The first 120 eigenvalues are isolated by Sturm oscillation and interval bracketing. A reflected-path estimate proves the strict early left lead for \(0<t\le0.001\), while the compact-interval enclosure gives
 \[
-\Delta_{\rm cap}>0\ (0.000999\le t\le0.012),\quad
-\partial_t\Delta_{\rm cap}<0\ (0.012\le t\le0.013),\quad
-\Delta_{\rm cap}<0\ (0.013\le t\le0.5).
+\begin{aligned}
+\Delta_{\rm cap}&>0 &&(0.000999\le t\le0.012),\\
+\partial_t\Delta_{\rm cap}&<0 &&(0.012\le t\le0.013),\\
+\Delta_{\rm cap}&<0 &&(0.013\le t\le0.5).
+\end{aligned}
 \]
-The early root is in \(0.01266184<t_1<0.01266185\). At \(T_0=0.5\), set \(g_n=\lambda_n-\lambda_1\) for \(n\ge2\).
+The early root is in \(0.01266184<t_1<0.01266185\).
+
+\subsection{Uniform persistence of the early zero}
+
+\begin{lemma}[Uniform persistence of the early zero]
+\label{lem:late-pair-early-persistence}
+There is an open neighbourhood \(U_{\rm early}\) of the critical point
+\(\theta_*\) in the \((z,\kappa)\) parameter plane such that every
+\(\theta\in U_{\rm early}\) has exactly one simple zero of
+\(\Delta_{\rm cap}(t;\theta)\) on \(0<t\le1/2\).
+\end{lemma}
+
+\begin{proof}
+Write \(\theta=(z,\kappa)\) for the two local physical parameters, with
+\(D_1=625\), \(D_2=100/121\), and \(D_3=1\) fixed, and let
+\(\theta_*\) denote the critical point above. The optical lengths are
+\[
+\ell_L(z)=\frac{1/2-z}{25}+\frac{11z}{10},
+\qquad \ell_R=\frac12.
+\]
+At \(z=z_*\), \(\ell_L(z_*)<\ell_R\), so
+\[
+\delta_{\rm opt}:=\frac{\ell_R^2-\ell_L(z_*)^2}{4}>0.
+\]
+The reflected-path estimate used for the short-time certificate is an
+explicit continuous inequality in \(z\) and \(\kappa\). Its strict margins
+at \(\theta_*\), together with the strict optical-length gap, persist on
+some compact neighbourhood \(K_{\rm short}\) of \(\theta_*\). After
+shrinking this neighbourhood if necessary, the same estimate yields a
+constant \(q<1\) such that
+\[
+\frac{A_R(t;\theta)}{A_L(t;\theta)}\le q
+\qquad
+(\theta\in K_{\rm short},\ 0<t\le0.001).
+\]
+Hence \(\Delta_{\rm cap}(t;\theta)>0\) uniformly down to \(t=0^+\).
+
+For clarity, the reflected-path estimate can be written explicitly. Put
+\[
+d_1(z)=\frac{1/2-z}{25},\quad d_2(z)=\frac{11z}{10},\quad
+d_3=d_R=\frac12,\quad d_L=d_1+d_2,
+\]
+\[
+\Gamma_0=\frac18\left(1+\frac{25}{10/11}\right)
+\left(1+\frac{10}{11}\right),\qquad
+C(z,\kappa)=\frac{\kappa}{2\Gamma_0},\qquad
+g(z)=\frac{d_R^2-d_L(z)^2}{4}.
+\]
+The Bromwich/reflection and Chernoff estimates give
+\[
+\frac{A_R(t;z,\kappa)}{A_L(t;z,\kappa)}
+\le
+\frac{3\kappa d_L(z)^2\sqrt{\pi}}
+{C(z,\kappa)d_R\sqrt t}\,
+e^{-g(z)/t},\qquad 0<t\le10^{-3},
+\]
+provided
+\[
+\frac{E_W+E_R}{1-E_W}
++\frac{4\sqrt t}{d_L\sqrt\pi}
++\frac{\kappa}{25q_L}<\frac12,\quad
+E_W<1,\quad E_R<\frac13,\quad g(z)>\frac t2,
+\]
+where \(q_L=d_L/(2t)\),
+\[
+E_W=\prod_{j=1}^3(1+e^{-2d_jq_L})-1,
+\qquad E_R=e^{-2d_Rq_L}.
+\]
+All these inequalities have strict margins at \(\theta_*\). The rational
+interval checks give a final ratio bound below \(0.06\) at \(t=10^{-3}\);
+they are reproduced in \texttt{certify\_late\_pair.py}. Each contour-error
+term is increasing in \(t\), so
+the endpoint checks imply the contour conditions on the full interval.
+The bound on the ratio is increasing in \(t\) when \(g(z)>t/2\).
+By continuity, a compact neighbourhood can therefore be chosen on which
+the contour conditions persist and the displayed ratio bound is below
+\(q=0.1\) at \(t=10^{-3}\), hence throughout the short-time interval.
+
+For the remaining compact interval, set
+\[
+I_+=[0.000999,0.012],\quad
+I_0=[0.012,0.013],\quad
+I_-=[0.013,0.5].
+\]
+The interval certificate gives the strictly positive margins
+\[
+m_+:=\min_{t\in I_+}\Delta_{\rm cap}(t;\theta_*)>0,\quad
+m_-:=-\max_{t\in I_-}\Delta_{\rm cap}(t;\theta_*)>0,\quad
+m_0:=-\max_{t\in I_0}\partial_t\Delta_{\rm cap}(t;\theta_*)>0.
+\]
+The eigenvalues and modal coefficients depend continuously on \(\theta\).
+We record the uniform tail estimate that makes this continuity uniform in
+time. On a compact neighbourhood with \(\kappa<6\), the quadratic-form
+comparison gives
+\[
+\lambda_n\ge D_{\min}\pi^2(n-1)^2>8j^2,
+\qquad j=n-1,\quad D_{\min}=\frac{100}{121}.
+\]
+For an \(L^2\)-normalized eigenfunction, choose a point where
+\(|\phi_n|^2\le1\) and integrate \((\phi_n^2)'=2\phi_n\phi_n'\).
+The energy identity and Cauchy--Schwarz give
+\[
+|\phi_n(x)|^2\le
+1+2\|\phi_n\|_2\|\phi_n'\|_2
+\le1+2\sqrt{\lambda_n/D_{\min}}.
+\]
+Using
+\[
+c_n=\frac{\kappa}{\lambda_n}
+\phi_n(1/2)\bigl(\phi_n(0)-\phi_n(1)\bigr),
+\]
+we obtain, for \(j\ge120\) and \(t\ge0.000999\),
+\[
+|c_n|e^{-\lambda_nt}\le100j e^{-8j^2t},\qquad
+\lambda_n|c_n|e^{-\lambda_nt}\le100j e^{-8j^2t}.
+\]
+Here \(\sqrt{\lambda}e^{-\lambda t}\) is decreasing on the relevant
+range, and the ratio of successive Gaussian envelopes is
+\[
+\left(1+\frac1j\right)e^{-8(2j+1)t}<\frac12
+\qquad(j\ge120,\ t\ge0.000999).
+\]
+Consequently both the value tail and its first time-derivative tail are
+bounded by
+\[
+200\cdot120\,e^{-8\cdot120^2t}.
+\]
+This majorant is uniform on the chosen parameter neighbourhood. Thus
+\(\Delta_{\rm cap}\) and \(\partial_t\Delta_{\rm cap}\) depend
+continuously on \(\theta\), uniformly on the three compact intervals.
+Shrinking to a compact neighbourhood \(K_{\rm early}\subset K_{\rm short}\),
+we retain
+\[
+\Delta_{\rm cap}\ge\frac{m_+}{2}\ \text{on }I_+,\qquad
+\Delta_{\rm cap}\le-\frac{m_-}{2}\ \text{on }I_-,\qquad
+\partial_t\Delta_{\rm cap}\le-\frac{m_0}{2}\ \text{on }I_0.
+\]
+The endpoint signs and strict decrease on \(I_0\) give exactly one zero
+there, and that zero is simple. Together with the short-time estimate,
+this proves the claim for the open neighbourhood
+\(U_{\rm early}:=\operatorname{int}K_{\rm early}\).
+\end{proof}
+
+At \(T_0=0.5\), set \(g_n=\lambda_n-\lambda_1\) for \(n\ge2\).
 The corresponding spectral estimate, including its infinite tail, gives
 \[
 \sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
@@ -1262,8 +1575,8 @@ The corresponding spectral estimate, including its infinite tail, gives
 \]
 The left side is decreasing as \(T_0\) increases. The finite modal block is
 continuous in the physical parameters, and the omitted spectral tail has a
-uniform Gaussian majorant on a compact neighbourhood. Hence, after shrinking
-the parameter neighbourhood, there is a fixed \(\eta>0\) such that
+uniform Gaussian majorant on a compact neighbourhood. Hence there is an open
+neighbourhood \(U_{\rm late}\) of \(\theta_*\) and a fixed \(\eta>0\) such that
 \[
 \sum_{n\ge3}|c_n|g_n^2e^{-(\lambda_n-\lambda_2)T_0}
 \le(1-\eta)c_2g_2^2,\qquad c_2>0.
@@ -1386,9 +1699,14 @@ Therefore \(Z\) is strictly decreasing. The two sign changes and the
 eventual negative limit force \(Z\) to take both positive and negative
 values, so it has a unique zero. The physical difference is strictly
 increasing before this critical point and strictly decreasing afterwards.
-The two constructed zeros are simple and are the only late zeros. The
-early root persists on \(0<t\le1/2\), giving exactly one early plus two
-arbitrarily late physical reversals.
+The two constructed zeros are simple and are the only late zeros. Set
+\[
+U_0=U_{\rm early}\cap U_{\rm late}.
+\]
+This is the local chart neighbourhood used in the main theorem: every
+parameter in \(U_0\) has exactly one simple early zero on \(0<t\le1/2\)
+and at most two further distinct zeros on \(t>1/2\). Thus the two
+constructed late reversals give exactly three physical reversals in total.
 
 
 
@@ -1396,8 +1714,12 @@ arbitrarily late physical reversals.
 \label{supp:late-triple}
 The first critical point has
 \[
-D_1=4,\quad D_3=1,\quad w_{1,\mathrm{LT}}=0.20448868701134,\quad
-D_2\simeq0.6583335027765,\quad\kappa_*\simeq7.6171345835013.
+\begin{aligned}
+D_1&=4,\qquad D_3=1,\qquad
+w_{1,\mathrm{LT}}=0.20448868701134,\\
+D_2&\simeq0.6583335027765,\qquad
+\kappa_*\simeq7.6171345835013.
+\end{aligned}
 \]
 The Krawczyk system (Krawczyk, 1969) imposes
 \[
