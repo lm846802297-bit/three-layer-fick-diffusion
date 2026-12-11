@@ -107,13 +107,43 @@
     "per_file_sha256_calculated": true,
     "per_file_hashes": "Committed to LOCAL_SHA256SUMS_2026-12-10 (85 entries; hashes calculated from the exact extracted local files)."
   },
-  "next_required_action": "Transfer each original ZIP and all 85 unpacked files to the repository branch, create stage-local READMEs and manifests, then fetch files back from GitHub and verify SHA-256 before changing any stage status to GITHUB_ARCHIVED_VERIFIED.",
+  "next_required_action": "Restore the five original ZIP archives and all 85 extracted files from the original source bundle locations, place each complete tree under its stage directory, then verify every file and ZIP by SHA-256 after GitHub read-back. Until then keep all stages PARTIALLY_ARCHIVED.",
   "main_modified": false,
-  "submission_pr_35_merged": false,
+  "submission_pr_35_merged": true,
   "repository_commits": {
     "ARCHIVE_STANDARD.md": "278f9e9218ddf5aa47c4ff0af0c355b8de117245",
     "README.md": "15af8016a43578c852e5eacbbfdae7bb367a9115",
     "MASTER_MANIFEST.json": "5b63f2535aa4fdd76807b1b68cd4b056973bbbae",
     "LOCAL_SHA256SUMS_2026-12-10": "d062d4de0b00f24759e62e3b27f11bc4b0f559b7"
+  },
+  "current_repository_branch": "integration/physical-sensitivity-archive-2026-12-11",
+  "repository_transfer": {
+    "date": "2026-12-11",
+    "status": "PARTIAL_TRANSFER_READBACK_VERIFIED",
+    "source_branches": {
+      "physical_sensitivity": "physical-sensitivity-reconstruction-2026-12-10",
+      "physical_sensitivity_source_head": "3213688d9e65879671922497c94c6b0cee6a5649",
+      "physical_observables": "physical-observables-reconstruction-2026-12-10",
+      "physical_observables_source_head": "ffa376c8fdcea198e43d29862af9ae7ed9c7e758"
+    },
+    "target_branch": "integration/physical-sensitivity-archive-2026-12-11",
+    "transferred_paths": {
+      "physical_sensitivity_files": 30,
+      "physical_observables_files": 4,
+      "total": 34
+    },
+    "readback_verification": {
+      "physical_sensitivity_paths_present": 30,
+      "physical_sensitivity_blob_mismatches": 0,
+      "physical_observables_paths_present": 4,
+      "physical_observables_blob_mismatches": 0,
+      "method": "GitHub recursive tree blob SHA comparison against both source branches"
+    },
+    "outstanding": {
+      "original_stage_zip_archives_in_repository": 5,
+      "complete_unpacked_stage_files": 85,
+      "stage_local_manifest_and_sha256_verification": "not complete for the five original stage bundles"
+    },
+    "note": "The transfer preserves available reports, scripts, summary data, manifests and checksum files byte-for-byte. It does not mark any stage GITHUB_ARCHIVED_VERIFIED. The original ZIPs and all 85 extracted files are not present in this branch."
   }
 }
